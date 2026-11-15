@@ -1,3 +1,4 @@
+import { TextBox } from "@/components/chat/text-box";
 import { CAPABILITY_MAP_PAGE } from "@/lib/config/capabilities";
 
 /**
@@ -16,20 +17,18 @@ export default function TheDoor({ className = "" }: { className?: string }) {
       aria-label={door.prompt}
       className={className}
     >
-      <label htmlFor="the-door" className="block text-sm font-medium text-fg-primary">
-        {door.prompt}
-      </label>
-      <div className="mt-2 flex items-stretch gap-2 rounded-control border border-default bg-surface-base p-1.5">
-        <input
+      <div className="flex items-end gap-2">
+        <TextBox
           id="the-door"
           name="title"
-          type="text"
+          label={door.prompt}
+          multiline={false}
+          defaultValue=""
           required
-          minLength={3}
           maxLength={200}
-          autoComplete="off"
+          inputProps={{ minLength: 3, autoComplete: "off" }}
           placeholder={door.placeholder}
-          className="min-h-11 min-w-0 flex-1 bg-transparent px-3 text-base text-fg-primary placeholder:text-fg-tertiary focus:outline-none"
+          className="min-w-0 flex-1"
         />
         <button type="submit" className="btn-frame-accent min-h-11">
           {door.button}

@@ -302,17 +302,12 @@ export default function AmendForm(props: AmendFormProps) {
 
             {draft.base && draft.op !== "repeal" && (
               <div className="space-y-3">
-                <label
-                  className="block text-sm font-medium text-fg-primary"
-                  htmlFor={`h-${draft.key}`}
-                >
-                  {draft.op === "insert" ? t("newHeading") : t("yourWording")}
-                </label>
-                <input
+                <TextBox
                   id={`h-${draft.key}`}
-                  className="field"
+                  label={draft.op === "insert" ? t("newHeading") : t("yourWording")}
+                  multiline={false}
                   value={draft.heading}
-                  onChange={(e) => update(draft.key, { heading: e.target.value })}
+                  onValueChange={(heading) => update(draft.key, { heading })}
                 />
                 <TextBox
                   id={`t-${draft.key}`}
@@ -349,19 +344,15 @@ export default function AmendForm(props: AmendFormProps) {
       </button>
 
       <div className="space-y-5 rounded-surface border border-default bg-surface-base p-5 sm:p-6">
-        <div>
-          <label className="block text-sm font-medium text-fg-primary" htmlFor="am-title">
-            {t("title")}
-          </label>
-          <input
-            id="am-title"
-            className="field mt-2"
-            maxLength={200}
-            value={title}
-            onChange={(e) => setTitle(e.target.value)}
-          />
-          <p className="mt-1.5 text-xs text-fg-tertiary">{t("titleHint")}</p>
-        </div>
+        <TextBox
+          id="am-title"
+          label={t("title")}
+          multiline={false}
+          maxLength={200}
+          value={title}
+          onValueChange={setTitle}
+          hint={t("titleHint")}
+        />
         <div>
           <TextBox
             id="am-why"
