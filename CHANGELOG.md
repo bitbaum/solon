@@ -10,8 +10,8 @@ one to read for the detail. Fixes get the same weight as features.
 
 - **Speak a title instead of typing it.** The one-line fields where you write words of your own
   (a proposal's title, an amendment's title and heading, an organization's name and place, your
-  name on its roster, the question you ask about a statistic) now have the microphone the longer
-  text boxes already had. {#dictation-one-line}
+  name on its roster, the question you ask about a statistic, the question on What you can do) now have the microphone the longer
+  text boxes already had.
 
 ## 2026-11-12
 
