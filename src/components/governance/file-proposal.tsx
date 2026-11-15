@@ -213,18 +213,14 @@ export default function FileProposal({
         )}
       </div>
 
-      <div>
-        <label className="block text-sm font-medium text-fg-primary" htmlFor="p-title">
-          Your suggestion in a sentence
-        </label>
-        <input
-          id="p-title"
-          value={title}
-          onChange={(e) => setTitle(e.target.value)}
-          placeholder="For example: Buy a second cargo bike for deliveries"
-          className="field mt-2"
-        />
-      </div>
+      <TextBox
+        id="p-title"
+        label="Your suggestion in a sentence"
+        multiline={false}
+        value={title}
+        onValueChange={setTitle}
+        placeholder="For example: Buy a second cargo bike for deliveries"
+      />
 
       <div>
         <TextBox

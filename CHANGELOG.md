@@ -4,6 +4,15 @@ What changed for the people who use Solon, newest first. Every entry comes
 from a merged pull request in this repository; the number in brackets is the
 one to read for the detail. Fixes get the same weight as features.
 
+## 2026-11-15
+
+### Changed
+
+- **Speak a title instead of typing it.** The one-line fields where you write words of your own
+  (a proposal's title, an amendment's title and heading, an organization's name and place, your
+  name on its roster, the question you ask about a statistic) now have the microphone the longer
+  text boxes already had. {#dictation-one-line}
+
 ## 2026-11-12
 
 ### Added

@@ -73,18 +73,14 @@ export default function CreateOrganization({
     setProfile(defaultProfileForKind(next));
   }
   const placeField = (key: keyof typeof place, label: string, placeholder: string) => (
-    <div>
-      <label className="block text-sm font-medium text-fg-primary" htmlFor={`org-${key}`}>
-        {label}
-      </label>
-      <input
-        id={`org-${key}`}
-        value={place[key]}
-        onChange={(e) => setPlace({ ...place, [key]: e.target.value })}
-        placeholder={placeholder}
-        className={field}
-      />
-    </div>
+    <TextBox
+      id={`org-${key}`}
+      label={label}
+      multiline={false}
+      value={place[key]}
+      onValueChange={(next) => setPlace({ ...place, [key]: next })}
+      placeholder={placeholder}
+    />
   );
 
   const message =
@@ -154,18 +150,14 @@ export default function CreateOrganization({
         </p>
       </div>
 
-      <div>
-        <label className="block text-sm font-medium text-fg-primary" htmlFor="org-name">
-          Name
-        </label>
-        <input
-          id="org-name"
-          value={name}
-          onChange={(e) => setName(e.target.value)}
-          className={field}
-        />
-        {nameIssue && <p className="mt-1.5 text-xs text-fg-tertiary">{nameIssue}</p>}
-      </div>
+      <TextBox
+        id="org-name"
+        label="Name"
+        multiline={false}
+        value={name}
+        onValueChange={setName}
+        hint={nameIssue || undefined}
+      />
 
       <div>
         <TextBox
@@ -246,17 +238,13 @@ export default function CreateOrganization({
         </p>
       </div>
 
-      <div>
-        <label className="block text-sm font-medium text-fg-primary" htmlFor="org-founder">
-          Your name on the roster
-        </label>
-        <input
-          id="org-founder"
-          value={founderName}
-          onChange={(e) => setFounderName(e.target.value)}
-          className={field}
-        />
-      </div>
+      <TextBox
+        id="org-founder"
+        label="Your name on the roster"
+        multiline={false}
+        value={founderName}
+        onValueChange={setFounderName}
+      />
 
       <ActStep
         label="Found the organization"
