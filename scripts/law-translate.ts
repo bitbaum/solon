@@ -8,6 +8,10 @@
  *   pnpm run law:translate --authority rso --to en,de      some languages
  *   pnpm run law:translate --authority rso --limit 200     a few at a time
  *
+ * A run asks for at most 500 titles unless --limit says more, and never for more
+ * than 5000: it is safe to rerun, so a big authority takes a few runs. It stops
+ * at once if the model chain holds a paid model.
+ *
  * Needs the model keys the assistants use (ai-kit's chain for SOLON). Safe to
  * stop and rerun: a title already translated is not asked again.
  */
@@ -16,7 +20,7 @@ import { sql } from "drizzle-orm";
 import { locales } from "@/i18n/routing";
 import { db } from "@/lib/db/client";
 import { rowsOf } from "@/lib/db/rows";
-import { translateMissing } from "@/lib/law/translate";
+import { TITLE_RUN, bulkRunRefusal, titleRunLimit, translateMissing } from "@/lib/law/translate";
 
 const arg = (name: string) => {
   const i = process.argv.indexOf(`--${name}`);
@@ -32,7 +36,16 @@ async function main(): Promise<number> {
   const targets = (arg("to")?.split(",") ?? [...locales]).filter((l) =>
     (locales as readonly string[]).includes(l),
   );
-  const limit = Number(arg("limit") ?? "100000");
+  const limit = titleRunLimit(arg("limit"));
+  if (limit === null) {
+    console.error(`--limit is a whole number from 1 to ${TITLE_RUN.max}`);
+    return 2;
+  }
+  const refusal = bulkRunRefusal(freeChain("SOLON"));
+  if (refusal) {
+    console.error(refusal);
+    return 2;
+  }
   const chain = usableChain(freeChain("SOLON"), process.env);
   if (!chain.length) {
     console.error("no model is configured (ai-kit chain SOLON)");
