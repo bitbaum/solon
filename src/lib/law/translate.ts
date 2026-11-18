@@ -210,23 +210,6 @@ export function isCrawler(userAgent: string | null | undefined): boolean {
 }
 
 /**
- * How many titles one `law:translate` run may ask for. The script used to
- * default to 100 000, which is no limit: on 10-11 Nov 2026 one unbounded run
- * sent about 145 000 translations through a chain that had a billed Gemini key
- * in it. A run is safe to repeat (a title already held is not asked again), so
- * a ceiling costs a few reruns and bounds what any one run can spend.
- */
-export const TITLE_RUN = { default: 500, max: 5000 } as const;
-
-/** The limit a run was asked for, or null when it names no whole number in 1..max. */
-export function titleRunLimit(raw: string | undefined): number | null {
-  if (raw === undefined) return TITLE_RUN.default;
-  if (!/^\d+$/.test(raw)) return null;
-  const n = Number(raw);
-  return n >= 1 && n <= TITLE_RUN.max ? n : null;
-}
-
-/**
  * Why a bulk run must not start, or null when it may. Bulk translation is a
  * free-model job: a paid model in its chain is a bill nobody agreed to, so the
  * run stops instead of spending. Judged by provider (ai-kit isPaidProvider:
