@@ -1,5 +1,5 @@
-import { db } from "@/lib/db/client";
-import { databaseKeep, photoByFile, photoBytes } from "@/lib/places/photo-store";
+import { placePhotoKeep } from "@/lib/places/photo-keep-r2";
+import { photoByFile, photoBytes } from "@/lib/places/photo-store";
 
 /**
  * `/api/place-photo/<width>/<Commons file>`: a place's photograph, served from
@@ -18,7 +18,7 @@ export async function GET(
   if (!photo || !Number.isInteger(width) || width < 1 || width > 4000) {
     return new Response("Not found", { status: 404 });
   }
-  const read = await photoBytes(databaseKeep(db), photo, width).catch(() => null);
+  const read = await photoBytes(placePhotoKeep(), photo, width).catch(() => null);
   if (!read) {
     return new Response("Wikimedia did not answer; try again shortly", {
       status: 503,
