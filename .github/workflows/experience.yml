@@ -7,8 +7,6 @@ name: Experience audit
 # parts, which Solon no longer uses, and would fail for that reason alone.
 on:
   pull_request:
-  push:
-    branches: [main]
 permissions:
   contents: read
 jobs:
