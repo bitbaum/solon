@@ -1373,7 +1373,15 @@
       "compareLink": "Confronta due misure tra loro",
       "dimensionsTitle": "Legge, pratica ed esito",
       "dimensionsIntro": "Una dimensione tiene ciò che dice la legge, ciò che accade in pratica e ciò che ne risulta come strati separati, mai ridotti a un solo punteggio, così da vedere il divario tra loro. Uno strato senza serie dice che cosa lo riempirebbe.",
-      "dimensionOpen": "Apri i tre strati"
+      "dimensionOpen": "Apri i tre strati",
+      "placeLabel": "Luogo",
+      "placeShow": "Mostra",
+      "placeCoverage": "Cifre su {covered} misure su {total}. Apri una misura per vedere la cifra di ogni luogo.",
+      "placeAbove": "Più alto del {above} % degli altri {others} luoghi",
+      "placeNoFigure": "Ancora nessuna cifra per {place}",
+      "axesOpen": "Apri il calcolatore",
+      "placeHighest": "Il più alto di {of} luoghi",
+      "placeLowest": "Il più basso di {of} luoghi"
     },
     "metric": {
       "metaTitle": "{metric} · Statistiche",

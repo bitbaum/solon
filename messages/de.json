@@ -1373,7 +1373,15 @@
       "compareLink": "Zwei Messgrössen gegeneinander vergleichen",
       "dimensionsTitle": "Gesetz, Praxis und Ergebnis",
       "dimensionsIntro": "Eine Dimension hält, was das Gesetz sagt, was in der Praxis geschieht und was dabei herauskommt, als getrennte Schichten, nie zu einer Zahl zusammengefasst, damit man die Lücke dazwischen sieht. Eine Schicht ohne Reihe sagt, was sie füllen würde.",
-      "dimensionOpen": "Die drei Schichten öffnen"
+      "dimensionOpen": "Die drei Schichten öffnen",
+      "placeLabel": "Ort",
+      "placeShow": "Anzeigen",
+      "placeCoverage": "Zahlen zu {covered} von {total} Grössen. Eine Grösse öffnen zeigt die Zahl jedes Ortes.",
+      "placeAbove": "Höher als {above} % der {others} anderen Orte",
+      "placeNoFigure": "Noch keine Zahl für {place}",
+      "axesOpen": "Rechner öffnen",
+      "placeHighest": "Höchster Wert von {of} Orten",
+      "placeLowest": "Tiefster Wert von {of} Orten"
     },
     "metric": {
       "metaTitle": "{metric} · Statistik",
