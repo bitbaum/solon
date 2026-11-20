@@ -1,4 +1,4 @@
-import { crossPostUrl, sharedArticle } from "bip-kit";
+import { crossPostUrl, sharedArticle } from "@bitbaum/bip-kit";
 import { ECOSYSTEM_PILLARS } from "@/lib/config/ecosystem";
 import { SITE } from "@/lib/law/site";
 import { blogPost } from "./reading";
