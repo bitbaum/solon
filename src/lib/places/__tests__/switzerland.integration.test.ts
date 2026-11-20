@@ -25,6 +25,7 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import type { ComponentProps } from "react";
 import { NextIntlClientProvider, createTranslator } from "next-intl";
+import { AppRouterContext } from "next/dist/shared/lib/app-router-context.shared-runtime";
 import CompareIndex from "@/components/places/compare-index";
 import CoverageReport from "@/components/places/coverage-report";
 import de from "../../../../messages/de.json";
@@ -668,20 +669,34 @@ describe.skipIf(!RUN)("Switzerland, imported (P1)", () => {
       createElement(
         NextIntlClientProvider,
         { locale: "de", messages: de } as ComponentProps<typeof NextIntlClientProvider>,
-        createElement(CompareIndex, {
-          slugPaths: comparison.columns.map((c) => c.slugPath),
-          comparison,
-          limit: 4,
-          query: "",
-          searchAction: "/de/compare",
-          search: null,
-          t,
-        }),
+        // The picker navigates: rendered outside Next.js it needs a router to hold.
+        createElement(
+          AppRouterContext.Provider,
+          {
+            value: {
+              push() {},
+              replace() {},
+              refresh() {},
+              back() {},
+              forward() {},
+              prefetch() {},
+              bfcacheId: "test",
+            },
+          },
+          createElement(CompareIndex, {
+            comparison,
+            topics: [],
+            limit: 4,
+            guessed: false,
+            suggestions: [],
+            t,
+          }),
+        ),
       ),
     );
     expect(html).toContain("Steuerfuss (Gemeinde)");
     expect(html).toContain("Direkte Bundessteuer");
-    expect(html).toContain("höchstens 4 Orte");
+    expect(html).toContain("4 Orte sind das Maximum eines Vergleichs");
     // Rendered on the server, before the reader has typed anything.
     expect(html).toContain("Geben Sie oben Ihr Einkommen ein");
   });

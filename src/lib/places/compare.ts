@@ -255,6 +255,15 @@ export function comparisonView(input: {
       parentName: parent ? nameOf(parent) : null,
       packKey: pack.key,
       packName: localized(pack.names, locale),
+      chain: chain
+        .filter((p) => p.depth !== null && p.slugPath)
+        .sort((a, b) => (b.depth ?? 0) - (a.depth ?? 0))
+        .map((p) => ({
+          id: p.id,
+          slugPath: p.slugPath!,
+          name: nameOf(p),
+          levelName: levelName(p.levelKey),
+        })),
       taxedBy: chain
         .filter((p) => p.levelKey !== null && taxing.includes(p.levelKey))
         .sort((a, b) => (b.depth ?? -1) - (a.depth ?? -1))
