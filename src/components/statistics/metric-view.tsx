@@ -145,11 +145,6 @@ export default function MetricView(props: MetricViewProps) {
                 caption: t("metric.mapCaption", { metric: label, unit }),
               }}
               texts={{
-                zoomIn: t("metric.mapZoomIn"),
-                zoomOut: t("metric.mapZoomOut"),
-                home: t("metric.mapHome"),
-                loading: t("metric.mapLoading"),
-                unavailable: t("metric.mapUnavailable"),
                 open: t("metric.mapOpen"),
                 place: t("metric.mapColPlace"),
                 value: t("metric.mapColValue"),

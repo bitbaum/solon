@@ -19,8 +19,8 @@ import { pointAt } from "./world";
 /** From the whole Earth to a street of a city commune, on one globe. */
 export const ATLAS_LIMITS: Limits = { minZoom: 0.7, maxZoom: 3000, maxTilt: 75 };
 
-/** Within this many pixels of a dot, a tap or a hover is that dot's place. */
-const DOT_REACH = 12;
+/** Within this many pixels of a dot, a tap or a hover is that dot's place: a 44px target round it. */
+const DOT_REACH = 22;
 
 /** A drawn place's name, where it stands and how far it reaches (lon/lat), so it is written only where it fits. */
 export interface PlaceName {
@@ -91,12 +91,19 @@ export default function AtlasCanvas(props: AtlasCanvasProps) {
 
   const built = useMemo(() => shapesFromFeatures([...shapes]), [shapes]);
 
+  /** The nearest dot within reach: towns stand close, and the one under the finger must win. */
   const dotHit = (x: number, y: number, projection: GeoProjection): string | null => {
+    let best: string | null = null;
+    let bestDistance = DOT_REACH;
     for (const [id, point] of live.current.dots) {
       const at = pointAt(point, projection);
-      if (at && Math.hypot(at[0] - x, at[1] - y) <= DOT_REACH) return id;
+      const distance = at ? Math.hypot(at[0] - x, at[1] - y) : Infinity;
+      if (distance <= bestDistance) {
+        best = id;
+        bestDistance = distance;
+      }
     }
-    return null;
+    return best;
   };
 
   useEffect(() => {
@@ -212,7 +219,7 @@ export default function AtlasCanvas(props: AtlasCanvasProps) {
           const at = pointAt(point, projection);
           if (!at) continue;
           ctx.beginPath();
-          ctx.arc(at[0], at[1], 4, 0, Math.PI * 2);
+          ctx.arc(at[0], at[1], 3.5, 0, Math.PI * 2);
           ctx.fill();
           ctx.stroke();
         }
@@ -224,6 +231,10 @@ export default function AtlasCanvas(props: AtlasCanvasProps) {
         setTip(text ? { text, x, y } : null);
       },
     });
+    // A vertical swipe over the globe scrolls the page, as everywhere else on a phone; a sideways
+    // drag turns it, two fingers pinch it, a tap chooses. geo-kit asks for every gesture ("none"),
+    // which on a phone traps the reader inside a globe as tall as the screen.
+    el.style.touchAction = "pan-y";
     const resize = new ResizeObserver(() =>
       controller.resize(container.clientWidth, container.clientHeight),
     );

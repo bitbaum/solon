@@ -60,6 +60,7 @@ describe("placeFinder", () => {
     name,
     parentName: null,
     groups: [],
+    law: 0,
   });
   const names = (found: { place: MapPlace }[]) => found.map((f) => f.place.name);
   const find = placeFinder(

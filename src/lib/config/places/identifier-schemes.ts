@@ -7,6 +7,8 @@ import type { IdentifierSchemeInput } from "./schema";
  */
 /** The scheme a country is known by: what national statistics name their countries with. */
 export const COUNTRY_SCHEME = "iso_3166_1";
+/** The scheme a country's first-level subdivision is known by: what the world's outlines name theirs with. */
+export const SUBDIVISION_SCHEME = "iso_3166_2";
 
 export const IDENTIFIER_SCHEMES: readonly IdentifierSchemeInput[] = [
   {
@@ -135,7 +137,7 @@ export const IDENTIFIER_SCHEMES: readonly IdentifierSchemeInput[] = [
     // A country's subdivision by its ISO 3166-2 code: the country's ISO 3166-1
     // code, a hyphen and up to three letters or digits. A US state's is `US-`
     // and its postal code (US-WY), the code the law registry keys a state by.
-    key: "iso_3166_2",
+    key: SUBDIVISION_SCHEME,
     label: { en: "ISO 3166-2 subdivision code", de: "Code der Unterteilung ISO 3166-2" },
     pattern: "[A-Z]{2}-[A-Z0-9]{1,3}",
     wikidataProperty: "P300",
