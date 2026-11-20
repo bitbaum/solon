@@ -83,6 +83,25 @@ export interface MapData {
   sources: PlaceSource[];
 }
 
+/**
+ * What this build reads from `/api/v1/places/map`. The browser keeps that
+ * answer for an hour and may use a stale copy for a day, so a page asks with
+ * `shape=` and a change to `MapData`'s fields raises it: a copy cached before
+ * a deploy is never read by the code after it (2026-11-20: a stale copy
+ * without `above` crashed the globe for anyone who had opened it that day).
+ */
+export const MAP_DATA_SHAPE = "2";
+
+/** Map data as this build reads it, whatever an older server or cache sent. */
+export function readMapData(raw: MapData): MapData {
+  return {
+    ...raw,
+    places: (raw.places ?? []).map((p) => ({ ...p, law: p.law ?? 0 })),
+    above: raw.above ?? [],
+    regions: raw.regions ?? [],
+  };
+}
+
 /** The facts the tax model reads for one place: its chain's groups together. */
 export function placeFacts(data: MapData, place: MapPlace): Fact[] {
   return place.groups.flatMap((i) => data.factGroups[i] ?? []);

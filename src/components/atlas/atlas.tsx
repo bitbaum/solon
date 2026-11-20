@@ -27,6 +27,8 @@ import {
   areaBounds,
   areaHolds,
   type AreaGeometry,
+  MAP_DATA_SHAPE,
+  readMapData,
   type MapData,
   type MapPlace,
 } from "@/lib/places/map-view";
@@ -352,9 +354,11 @@ export default function Atlas({ mode, initial = null, layer = "places", metric }
     const pack = place?.pack && place.drawn ? place.pack : null;
     const placesOf = async (): Promise<{ data: MapData; drawn: Drawn } | null> => {
       if (!pack) return null;
-      const res = await fetch(`/api/v1/places/map?${new URLSearchParams({ pack, locale })}`);
+      const res = await fetch(
+        `/api/v1/places/map?${new URLSearchParams({ pack, locale, shape: MAP_DATA_SHAPE })}`,
+      );
       if (!res.ok) throw new Error(`map data: ${res.status}`);
-      const mapData = (await res.json()) as MapData;
+      const mapData = readMapData((await res.json()) as MapData);
       return { data: mapData, drawn: await loadDrawn(mapData, new AbortController().signal) };
     };
     // A country left before it loads still loads: a reader coming back finds it ready.

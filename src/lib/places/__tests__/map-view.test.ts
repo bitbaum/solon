@@ -9,7 +9,9 @@ import {
   classOf,
   placeFinder,
   quantileBreaks,
+  readMapData,
   type AreaGeometry,
+  type MapData,
   type MapPlace,
 } from "../map-view";
 
@@ -160,5 +162,26 @@ describe("areaHolds and areaBounds", () => {
 
   it("bounds every polygon's outer ring", () => {
     expect(areaBounds(area)).toEqual([0, 0, 22, 10]);
+  });
+});
+
+describe("readMapData", () => {
+  it("reads a copy cached before the globe's levels as one with none, never a crash", () => {
+    const old = {
+      places: [
+        {
+          feature: "1",
+          slugPath: "a/b",
+          canonicalPath: "a/b",
+          name: "B",
+          parentName: null,
+          groups: [],
+        },
+      ],
+    } as unknown as MapData;
+    const read = readMapData(old);
+    expect(read.above).toEqual([]);
+    expect(read.regions).toEqual([]);
+    expect(read.places[0]!.law).toBe(0);
   });
 });
