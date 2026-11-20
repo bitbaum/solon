@@ -4,6 +4,33 @@ What changed for the people who use Solon, newest first. Every entry comes
 from a merged pull request in this repository; the number in brackets is the
 one to read for the detail. Fixes get the same weight as features.
 
+## 2026-11-20
+
+### Added
+
+- **Compare from where you are.** /compare opens on your own country, guessed from your browser's
+  language and marked as a guess; "Start from where I am" finds your commune on your device (the
+  position is never sent; Solon is asked only which place carries your country's code). Where you
+  already allowed location, it starts there without asking. {#compare-where-you-are}
+
+- **Change places where they are shown.** Each place shows its levels in one row (commune,
+  district, canton, country): one tap compares at another level. "Add a place" sits beside them,
+  with places near you, the ones you compared before (kept on this device only), suggestions and a
+  search. The tax table's own Remove links are gone; the × on each place is the one way.
+
+- **What the law says, and how it is enforced, kept apart.** For each coded topic the page shows
+  the written scale from the end that leaves the most to the person to the end that leaves the
+  least, each place on the point its own statute puts it, with the articles and their words. How
+  the law is enforced is a separate block: who said it, for which years, how far it can be trusted
+  and why. It never moves a place on the scale. First topic: using cannabis yourself, in Zürich
+  (a fine, ten grams exempt), Vaduz (a fine of up to CHF 50,000) and Monaco (prison possible),
+  with five enforcement statements, each with its source and confidence.
+
+### Fixed
+
+- **The source checker reads umlauts written as entities.** Liechtenstein's law pages write every
+  umlaut as `&uuml;`; no German word on them could be checked before.
+
 ## 2026-11-15
 
 ### Changed

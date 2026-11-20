@@ -13,12 +13,7 @@ import { RUBRICS } from "@/lib/config/statistics/rubrics";
 import { cite } from "@/lib/i18n/config-catalog";
 import { DIMENSIONS } from "@/lib/config/statistics/dimensions";
 import { freerOrder, pointOf, type Rubric } from "@/lib/statistics/assessments";
-import {
-  currentRecords,
-  findAct,
-  loadAssessments,
-  type AssessmentRow,
-} from "@/lib/statistics/read";
+import { currentRecords, loadAssessments, type AssessmentRow } from "@/lib/statistics/read";
 import type { ActRef, EnforcementBody } from "@/lib/statistics/records";
 import type { AssessmentConfidence } from "@/lib/statistics/vocabulary";
 import type { CompareColumn } from "./compare-view";
@@ -240,7 +235,8 @@ export async function loadLawTopics(
   const links = new Map<string, LawLink>();
   for (const row of codings) {
     for (const [i, p] of row.body.provisions.entries()) {
-      const actId = row.provisions[i]?.actId ?? (await findAct(db, p.act));
+      // loadAssessments has looked each act up already: null means the register does not hold it.
+      const actId = row.provisions[i]?.actId ?? null;
       const link = provisionLink(p.label, p.act, actId, p.provision, row.body.evidence[0]?.url);
       if (link) links.set(`${row.recordKey}|${p.label}`, link);
     }
