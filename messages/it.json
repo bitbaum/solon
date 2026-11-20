@@ -1415,7 +1415,6 @@
         "related": "Pubblica invece un valore vicino:"
       },
       "timelineCaption": "Il diritto e gli eventi negli stessi anni. Un segno è il giorno in cui una versione di un atto collegato è entrata in vigore, o un evento registrato.",
-      "timelineEmpty": "In questi anni nessuna versione di un atto collegato è entrata in vigore, e nessun evento è registrato.",
       "versionInForce": "{act}: nuova versione in vigore",
       "caveat": "Una linea che si muove dopo un cambiamento di legge non mostra che sia stata la legge a muoverla. Confronta i luoghi, leggi gli eventi e le definizioni prima di leggervi una causa.",
       "lawTitle": "La legge di cui parla",
@@ -1458,12 +1457,39 @@
       "mapLow": "Più basso",
       "mapHigh": "Più alto",
       "mapNone": "Nessun dato in Solon",
-      "mapCaption": "{metric}, {unit}: l'ultimo valore di ogni luogo che Solon tiene, sfumato dal più basso al più alto. I luoghi grigi non hanno ancora dati qui. Tocca un luogo per valore e anno.",
+      "mapCaption": "{metric}: l'ultimo valore di ogni luogo che Solon tiene, sfumato dal più basso al più alto. I luoghi grigi non hanno ancora dati qui. Tocca un luogo per valore e anno.",
       "mapOpen": "Apri la serie di questo luogo",
-      "mapColPlace": "Luogo",
-      "mapColValue": "Valore",
       "mapColYear": "Anno",
-      "preliminary": "provvisorio, stimato o previsione"
+      "preliminary": "provvisorio, stimato o previsione",
+      "pickLabel": "Luogo",
+      "pickAll": "Tutti i luoghi",
+      "headlineWhere": "{place} · {year}",
+      "rank": "Posto {rank} su {of} luoghi, dal più alto",
+      "change": "{direction, select, up {In aumento da {value} nel {year}.} down {In calo da {value} nel {year}.} other {Uguale al {year}.}}",
+      "figureSource": "Fonte: {publisher}, letto il {date}.",
+      "checkFigure": "Verificare questo dato alla fonte",
+      "quality": {
+        "estimated": "Una stima, secondo l'editore stesso.",
+        "provisional": "Provvisorio: l'editore può ancora rivederlo.",
+        "forecast": "Una previsione, non ancora misurata."
+      },
+      "spreadIntro": "{count} luoghi hanno un dato. Il più recente:",
+      "spread": {
+        "highest": "Il più alto",
+        "middle": "A metà",
+        "lowest": "Il più basso"
+      },
+      "spreadPick": "Scegliete un luogo qui sopra per vederne il dato, la posizione e l'andamento.",
+      "compareTitle": "Dove si colloca {place}",
+      "compareTitleAll": "Dove si collocano i luoghi",
+      "rankHow": "Il dato più recente di ogni luogo, dal più alto. Un nome apre quel luogo; un dato apre la pagina dell'editore da cui è stato letto.",
+      "rankAll": "Tutti i {count} luoghi",
+      "overTimeTitle": "Anno per anno",
+      "compareMore": "Confrontare più luoghi o altri anni",
+      "compareMoreHint": "Spuntate i luoghi, scegliete gli anni",
+      "sourcesEach": "Il dato di ogni altro luogo apre la pagina del suo editore dalla classifica qui sopra.",
+      "moreTitle": "Di più su questi dati",
+      "moreHint": "Cosa copre la serie, i controlli sui dati, la legge, una spiegazione"
     },
     "view": {
       "metaTitle": "Vista salvata · {metric}",

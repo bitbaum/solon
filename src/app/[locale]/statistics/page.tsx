@@ -120,7 +120,7 @@ export default async function StatisticsPage({
         .map(({ metric, series }) => ({
           key: metric.key,
           label: localized(metric.label, locale),
-          href: metricPath(metric.key),
+          href: `${metricPath(metric.key)}?p=${encodeURIComponent(place.code)}`,
           unit: unitLabel(metric, t),
           standing: standingOf(metric, series, place.code),
         })),

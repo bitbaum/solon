@@ -1415,7 +1415,6 @@
         "related": "Publie à la place une valeur voisine :"
       },
       "timelineCaption": "Le droit et les événements sur les mêmes années. Une marque est le jour où une version d'un acte lié est entrée en vigueur, ou un événement enregistré.",
-      "timelineEmpty": "Aucune version d'un acte lié n'est entrée en vigueur ces années-là, et aucun événement n'est enregistré.",
       "versionInForce": "{act} : nouvelle version en vigueur",
       "caveat": "Une courbe qui bouge après un changement de loi ne montre pas que la loi l'a fait bouger. Comparez les lieux, lisez les événements et les définitions avant d'y lire une cause.",
       "lawTitle": "La loi dont elle parle",
@@ -1458,12 +1457,39 @@
       "mapLow": "Le plus bas",
       "mapHigh": "Le plus haut",
       "mapNone": "Aucun chiffre dans Solon",
-      "mapCaption": "{metric}, {unit} : la dernière valeur de chaque lieu que Solon détient, nuancée du plus bas au plus haut. Les lieux gris n'ont pas encore de chiffres ici. Touchez un lieu pour sa valeur et son année.",
+      "mapCaption": "{metric} : la dernière valeur de chaque lieu que Solon détient, nuancée du plus bas au plus haut. Les lieux gris n'ont pas encore de chiffres ici. Touchez un lieu pour sa valeur et son année.",
       "mapOpen": "Ouvrir la série de ce lieu",
-      "mapColPlace": "Lieu",
-      "mapColValue": "Valeur",
       "mapColYear": "Année",
-      "preliminary": "provisoire, estimé ou prévision"
+      "preliminary": "provisoire, estimé ou prévision",
+      "pickLabel": "Lieu",
+      "pickAll": "Tous les lieux",
+      "headlineWhere": "{place} · {year}",
+      "rank": "Rang {rank} sur {of} lieux, du plus élevé au plus bas",
+      "change": "{direction, select, up {En hausse depuis {value} en {year}.} down {En baisse depuis {value} en {year}.} other {Identique à {year}.}}",
+      "figureSource": "Source : {publisher}, lu le {date}.",
+      "checkFigure": "Vérifier ce chiffre à la source",
+      "quality": {
+        "estimated": "Une estimation, selon l'éditeur lui-même.",
+        "provisional": "Provisoire : l'éditeur peut encore le réviser.",
+        "forecast": "Une prévision, pas encore mesurée."
+      },
+      "spreadIntro": "{count} lieux ont un chiffre. Le plus récent :",
+      "spread": {
+        "highest": "Le plus élevé",
+        "middle": "Au milieu",
+        "lowest": "Le plus bas"
+      },
+      "spreadPick": "Choisissez un lieu ci-dessus pour voir son chiffre, sa place et son évolution.",
+      "compareTitle": "Où se situe {place}",
+      "compareTitleAll": "Où se situent les lieux",
+      "rankHow": "Le chiffre le plus récent de chaque lieu, du plus élevé au plus bas. Un nom ouvre ce lieu ; un chiffre ouvre la page de l'éditeur où il a été lu.",
+      "rankAll": "Les {count} lieux",
+      "overTimeTitle": "Année par année",
+      "compareMore": "Comparer plusieurs lieux ou d'autres années",
+      "compareMoreHint": "Cochez les lieux, fixez les années",
+      "sourcesEach": "Le chiffre de chaque autre lieu ouvre la page de son éditeur depuis le classement ci-dessus.",
+      "moreTitle": "En savoir plus sur ces chiffres",
+      "moreHint": "Ce que couvre la série, les contrôles des données, la loi, une explication"
     },
     "view": {
       "metaTitle": "Vue enregistrée · {metric}",

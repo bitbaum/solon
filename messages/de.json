@@ -1415,7 +1415,6 @@
         "related": "Veröffentlicht stattdessen einen nahen Wert:"
       },
       "timelineCaption": "Das Recht und Ereignisse über dieselben Jahre. Eine Marke ist der Tag, an dem eine Fassung eines verknüpften Erlasses in Kraft trat, oder ein erfasstes Ereignis.",
-      "timelineEmpty": "In diesen Jahren trat keine Fassung eines verknüpften Erlasses in Kraft, und kein Ereignis ist erfasst.",
       "versionInForce": "{act}: neue Fassung in Kraft",
       "caveat": "Eine Linie, die sich nach einer Rechtsänderung bewegt, zeigt nicht, dass das Gesetz sie bewegt hat. Vergleichen Sie die Orte, lesen Sie die Ereignisse und die Definitionen, bevor Sie eine Ursache hineinlesen.",
       "lawTitle": "Das Gesetz, um das es geht",
@@ -1458,12 +1457,39 @@
       "mapLow": "Niedrigster",
       "mapHigh": "Höchster",
       "mapNone": "Keine Zahlen in Solon",
-      "mapCaption": "{metric}, {unit}: der neueste Wert für jeden Ort, den Solon hält, vom niedrigsten bis zum höchsten schattiert. Graue Orte haben hier noch keine Zahlen. Tippen Sie auf einen Ort für Wert und Jahr.",
+      "mapCaption": "{metric}: der neueste Wert für jeden Ort, den Solon hält, vom niedrigsten bis zum höchsten schattiert. Graue Orte haben hier noch keine Zahlen. Tippen Sie auf einen Ort für Wert und Jahr.",
       "mapOpen": "Reihe dieses Ortes öffnen",
-      "mapColPlace": "Ort",
-      "mapColValue": "Wert",
       "mapColYear": "Jahr",
-      "preliminary": "vorläufig, geschätzt oder Prognose"
+      "preliminary": "vorläufig, geschätzt oder Prognose",
+      "pickLabel": "Ort",
+      "pickAll": "Alle Orte",
+      "headlineWhere": "{place} · {year}",
+      "rank": "Rang {rank} von {of} Orten, der höchste zuerst",
+      "change": "{direction, select, up {Gestiegen von {value} im Jahr {year}.} down {Gesunken von {value} im Jahr {year}.} other {Gleich wie im Jahr {year}.}}",
+      "figureSource": "Quelle: {publisher}, gelesen am {date}.",
+      "checkFigure": "Diese Zahl an der Quelle prüfen",
+      "quality": {
+        "estimated": "Eine Schätzung, nach Angabe des Herausgebers.",
+        "provisional": "Vorläufig: Der Herausgeber kann sie noch ändern.",
+        "forecast": "Eine Prognose, noch nicht gemessen."
+      },
+      "spreadIntro": "{count} Orte haben eine Zahl. Ihre neueste:",
+      "spread": {
+        "highest": "Am höchsten",
+        "middle": "In der Mitte",
+        "lowest": "Am tiefsten"
+      },
+      "spreadPick": "Wählen Sie oben einen Ort, um seine Zahl zu sehen, wo er steht und wie sie sich bewegt hat.",
+      "compareTitle": "Wie {place} im Vergleich steht",
+      "compareTitleAll": "Wie die Orte im Vergleich stehen",
+      "rankHow": "Die neueste Zahl jedes Orts, die höchste zuerst. Ein Name öffnet diesen Ort; eine Zahl öffnet die Seite des Herausgebers, von der sie gelesen wurde.",
+      "rankAll": "Alle {count} Orte",
+      "overTimeTitle": "Jahr für Jahr",
+      "compareMore": "Mehrere Orte oder andere Jahre vergleichen",
+      "compareMoreHint": "Orte ankreuzen, Jahre setzen",
+      "sourcesEach": "Die Zahl jedes anderen Orts öffnet in der Rangliste oben die Seite ihres Herausgebers.",
+      "moreTitle": "Mehr zu diesen Zahlen",
+      "moreHint": "Was die Reihe abdeckt, Prüfungen der Daten, das Gesetz, eine Erklärung"
     },
     "view": {
       "metaTitle": "Gespeicherte Ansicht · {metric}",
