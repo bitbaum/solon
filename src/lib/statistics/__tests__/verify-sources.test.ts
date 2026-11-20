@@ -30,6 +30,10 @@ describe("comparing a page with the words a record expects of it", () => {
       "<html><head><style>p{}</style></head><body><p>The  vote was&nbsp;58&#32;to <b>33</b>.</p><script>x=1</script></body></html>";
     expect(missingWords(html, ["the vote was 58 to 33", "x=1"], "text/html")).toEqual(["x=1"]);
     expect(comparable("A&amp;B", "text/html")).toBe("a&b");
+    // gesetze.li writes umlauts as entities; a German word must still match.
+    expect(
+      comparable("<p>&Uuml;bertretung mit Busse, F&auml;llen, gro&szlig;</p>", "text/html"),
+    ).toBe(comparable("Übertretung mit Busse, Fällen, groß", "text/plain"));
   });
 
   it("leaves data formats as they are, so a field and its value can be expected", () => {
