@@ -8,13 +8,13 @@ export default defineConfig({
     // next-intl's ESM imports `next/navigation` without an extension, which
     // Node cannot resolve on its own; Vite can, when it bundles next-intl.
     server: { deps: { inline: ["next-intl"] } },
-    // The merge check runs `verify` at low priority on whichever machine is
-    // free (forge-ops: the laptop, Oracle, the Nürnberg box), often beside
-    // another job. Three CPU-heavy tests (fuzzy place search, the literal
-    // scan, a PDF check) pass alone but overran 5 s under that load and
-    // failed a correct change (solon#607, 2026-11-20). A test that hangs
-    // still fails, just later.
-    testTimeout: process.env.CI ? 30_000 : 5_000,
+    // `verify` runs on shared machines (the merge check at low priority on
+    // the laptop, Oracle or the Nürnberg box; the laptop beside the agents).
+    // Three CPU-heavy tests (fuzzy place search, the literal scan, a PDF
+    // check) take ~1 s alone and over 6 s under that load, which failed a
+    // correct change twice (solon#607, 2026-11-20). A test that hangs still
+    // fails, just later.
+    testTimeout: 30_000,
     // Measured by `pnpm run test:coverage`, which is what `verify` runs. Every
     // source file counts, tested or not, so the figure is of the codebase and
     // not of the files that happen to have a test. The thresholds are a floor
