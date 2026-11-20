@@ -1954,7 +1954,15 @@
       "compareLink": "Compare two measures against each other",
       "dimensionsTitle": "Law, practice and outcome",
       "dimensionsIntro": "A dimension holds what the law says, what happens in practice and what results as separate layers, never collapsed into one score, so the gap between them can be seen. A layer with no series says what would fill it.",
-      "dimensionOpen": "Open the three layers"
+      "dimensionOpen": "Open the three layers",
+      "placeLabel": "Place",
+      "placeShow": "Show",
+      "placeCoverage": "Figures on {covered} of {total} measures. Open a measure to see every place's figure.",
+      "placeAbove": "Higher than {above}% of the {others} other places",
+      "placeNoFigure": "No figure for {place} yet",
+      "axesOpen": "Open the calculator",
+      "placeHighest": "Highest of {of} places",
+      "placeLowest": "Lowest of {of} places"
     },
     "metric": {
       "metaTitle": "{metric} · Statistics",

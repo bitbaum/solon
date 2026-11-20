@@ -1373,7 +1373,15 @@
       "compareLink": "Comparer deux mesures l'une à l'autre",
       "dimensionsTitle": "Loi, pratique et résultat",
       "dimensionsIntro": "Une dimension tient ce que dit la loi, ce qui se passe en pratique et ce qui en résulte comme couches séparées, jamais réunies en un seul score, afin que l'écart entre elles se voie. Une couche sans série dit ce qui la remplirait.",
-      "dimensionOpen": "Ouvrir les trois couches"
+      "dimensionOpen": "Ouvrir les trois couches",
+      "placeLabel": "Lieu",
+      "placeShow": "Afficher",
+      "placeCoverage": "Des chiffres pour {covered} mesures sur {total}. Ouvrez une mesure pour voir le chiffre de chaque lieu.",
+      "placeAbove": "Plus élevé que {above} % des {others} autres lieux",
+      "placeNoFigure": "Pas encore de chiffre pour {place}",
+      "axesOpen": "Ouvrir le calculateur",
+      "placeHighest": "Le plus élevé de {of} lieux",
+      "placeLowest": "Le plus bas de {of} lieux"
     },
     "metric": {
       "metaTitle": "{metric} · Statistiques",

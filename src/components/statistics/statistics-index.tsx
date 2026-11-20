@@ -1,18 +1,23 @@
-import { BarChart } from "@bitbaum/chartkit/react";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
 import PageLayout from "@/components/ui/page-layout";
 import type { Metric } from "@/lib/config/places/schema";
-import { cite } from "@/lib/i18n/config-catalog";
-import { localized } from "@/lib/places/place-view";
-import { chartValue, latestPoint, metricPath } from "@/lib/statistics/present";
 import type { PlaceSeries } from "@/lib/statistics/read";
 import AxisBuilder from "./axis-builder";
 import AxisPanel, { type AxisPanelProps } from "./axis-panel";
-import { publishersText, unitLabel, type StatisticsTranslator } from "./shared";
+import PlaceOverview, { type OverviewTheme } from "./place-overview";
+import type { PlaceOption } from "@/lib/statistics/place-summary";
+import type { StatisticsTranslator } from "./shared";
 
 interface StatisticsIndexProps {
   statistics: { metric: Metric; series: PlaceSeries[] }[];
+  /** The place the overview is read for, the places to choose from, and its rows by theme. */
+  overview: {
+    place: PlaceOption;
+    options: PlaceOption[];
+    themes: OverviewTheme[];
+    keep: [string, string][];
+  };
   axes: Omit<AxisPanelProps, "t" | "locale">[];
   /** The dimensions held in layers, for the section that opens them. */
   dimensions: { key: string; label: string; summary: string }[];
@@ -24,12 +29,14 @@ interface StatisticsIndexProps {
 }
 
 /**
- * /statistics: every statistic as its latest value per place, ranked, each
- * bar opening the publisher's figures and each card the series over time;
- * then the axes, read with the reader's weights or a group's.
+ * /statistics: one place across every statistic, grouped by theme (the full
+ * ranking of every place is on each statistic's own page); then the
+ * dimensions; then the axes, folded until a reader opens them or a link
+ * carries weights.
  */
 export default function StatisticsIndex({
   statistics,
+  overview,
   axes,
   dimensions,
   custom,
@@ -40,61 +47,7 @@ export default function StatisticsIndex({
   return (
     <PageLayout title={t("index.title")} kicker={t("kicker")} description={t("index.intro")}>
       <div className="max-w-5xl space-y-12">
-        <ul className="grid gap-6 md:grid-cols-2">
-          {statistics.map(({ metric, series }) => {
-            const label = localized(metric.label, locale);
-            const statistic = metric.statistic!;
-            const unit = unitLabel(metric, t);
-            const rows = series.flatMap((s) => {
-              const p = latestPoint(s);
-              return p
-                ? [
-                    {
-                      label: s.name,
-                      value: chartValue(metric, p.value),
-                      note: t("index.latestNote", { year: p.year }),
-                      href: s.source.page,
-                    },
-                  ]
-                : [];
-            });
-            return (
-              <li
-                key={metric.key}
-                className="min-w-0 space-y-4 rounded-surface border border-default bg-surface-base p-6"
-              >
-                <h2 className="text-xl font-semibold text-fg-primary">{label}</h2>
-                {rows.length > 0 ? (
-                  <BarChart
-                    rows={rows}
-                    unit={unit}
-                    locale={locale}
-                    caption={t("index.latestCaption", {
-                      metric: label,
-                      unit,
-                      publisher: publishersText(metric, series, locale),
-                    })}
-                  />
-                ) : (
-                  <p className="text-sm text-fg-secondary">
-                    {t("index.empty", { publisher: cite(statistic.series.publisher, locale) })}{" "}
-                    <a href={statistic.series.url} className="underline" rel="noopener">
-                      {cite(statistic.series.publisher, locale)}
-                    </a>
-                  </p>
-                )}
-                {statistic.scope && (
-                  <p className="mb-0 text-sm text-fg-tertiary">
-                    {t("metric.scopeLabel")} {localized(statistic.scope, locale)}
-                  </p>
-                )}
-                <Link href={metricPath(metric.key)} className="btn-secondary min-h-11">
-                  {t("index.open")}
-                </Link>
-              </li>
-            );
-          })}
-        </ul>
+        <PlaceOverview {...overview} locale={locale} t={t} />
 
         <section className="space-y-4">
           <div className="space-y-2">
@@ -131,11 +84,17 @@ export default function StatisticsIndex({
           </ul>
         </section>
 
-        <section className="space-y-6">
-          <div className="space-y-2">
+        <details
+          open={custom !== null || builder.chosen !== null || undefined}
+          className="group space-y-6 rounded-surface border border-default bg-surface-base p-6"
+        >
+          <summary className="cursor-pointer list-none space-y-2">
             <h2 className="text-2xl font-semibold text-fg-primary">{t("index.axesTitle")}</h2>
-            <p className="max-w-3xl text-fg-secondary">{t("index.axesIntro")}</p>
-          </div>
+            <p className="mb-0 max-w-3xl text-fg-secondary">{t("index.axesIntro")}</p>
+            <span className="btn-secondary mt-2 min-h-11 group-open:hidden">
+              {t("index.axesOpen")}
+            </span>
+          </summary>
           {axes.map((axis) => (
             <AxisPanel
               key={`${axis.axis.key}-${axis.axis.version}`}
@@ -156,7 +115,7 @@ export default function StatisticsIndex({
               {t("index.compareLink")}
             </Link>
           </p>
-        </section>
+        </details>
       </div>
     </PageLayout>
   );

@@ -44,11 +44,16 @@ describe("law counts", () => {
   it("never counts within less than own, and within is own plus the authorities below", () => {
     const held = new Map(LAW_AUTHORITIES.map((a, i) => [a.key, i % 7]));
     const counts = rollUp(held);
+    // Each authority's chain once, not once per pair: the pairwise rebuild made this
+    // test take 5–11 s and time out on a loaded machine.
+    const above = new Map(
+      LAW_AUTHORITIES.map((b) => [b.key, new Set(chainOf(b.key).map((x) => x.key))]),
+    );
     for (const a of LAW_AUTHORITIES) {
       const c = counts.get(a.key) ?? { own: 0, within: 0 };
       expect(c.within, a.key).toBeGreaterThanOrEqual(c.own);
       const below = LAW_AUTHORITIES.filter(
-        (b) => b.key !== a.key && chainOf(b.key).some((x) => x.key === a.key),
+        (b) => b.key !== a.key && above.get(b.key)!.has(a.key),
       ).reduce((sum, b) => sum + (held.get(b.key) ?? 0), 0);
       expect(c.within, a.key).toBe((held.get(a.key) ?? 0) + below);
     }
