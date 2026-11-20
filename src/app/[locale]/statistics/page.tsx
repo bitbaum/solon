@@ -3,6 +3,9 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { getPathname } from "@/i18n/navigation";
 import { toLocale } from "@/i18n/routing";
 import StatisticsIndex from "@/components/statistics/statistics-index";
+import { unitLabel } from "@/components/statistics/shared";
+import { STATISTIC_THEMES, themeOf } from "@/lib/config/statistics/themes";
+import { placeOptions, standingOf } from "@/lib/statistics/place-summary";
 import { placesConfig } from "@/lib/config/places";
 import { EXAMPLE_AXES } from "@/lib/config/statistics/axes";
 import { DIMENSIONS } from "@/lib/config/statistics/dimensions";
@@ -18,8 +21,8 @@ import {
   weightsFromQuery,
   type Axis,
 } from "@/lib/statistics/axes";
-import { statisticMetrics } from "@/lib/statistics/present";
-import { loadSeries } from "@/lib/statistics/read";
+import { metricPath, statisticMetrics } from "@/lib/statistics/present";
+import { loadSeriesFor } from "@/lib/statistics/read";
 import { customAxisFromQuery } from "@/lib/statistics/compare";
 import { viewSpecSchema } from "@/lib/statistics/views";
 
@@ -53,7 +56,10 @@ async function axesFor(org: string | undefined): Promise<readonly Axis[]> {
   return parsed.success ? parsed.data.axes : EXAMPLE_AXES;
 }
 
-/** Every statistic at a glance, and the axes read with the reader's weights. */
+/** The place the overview opens on when the link names none. */
+const DEFAULT_PLACE = "CH";
+
+/** One place across every statistic, by theme; the dimensions; the axes with the reader's weights. */
 export default async function StatisticsPage({
   params,
   searchParams,
@@ -65,13 +71,19 @@ export default async function StatisticsPage({
   setRequestLocale(locale);
   const q = await searchParams;
   const metrics = statisticMetrics(placesConfig);
-  const statistics = await Promise.all(
-    metrics.map(async (metric) => ({
-      metric,
-      series: await loadSeries(db, placesConfig, metric.key, locale),
-    })),
+  // Every statistic's latest plausible value per place, in one query: what the index and the
+  // axes read, however many statistics there are.
+  const byMetric = await loadSeriesFor(
+    db,
+    placesConfig,
+    metrics.map((m) => m.key),
+    locale,
+    { latestOnly: true },
   );
-  const byMetric = new Map(statistics.map((s) => [s.metric.key, s.series]));
+  const statistics = metrics.map((metric) => ({
+    metric,
+    series: byMetric.get(metric.key) ?? [],
+  }));
   const org = typeof q.org === "string" ? q.org : undefined;
   const base = `${SITE}${getPathname({ href: "/statistics", locale })}`;
   const axes = (await axesFor(org)).map((axis) => {
@@ -91,6 +103,29 @@ export default async function StatisticsPage({
     };
   });
   const t = await getTranslations({ locale, namespace: "Statistics" });
+  const options = placeOptions(statistics, locale);
+  const asked = typeof q.place === "string" ? q.place.toUpperCase() : DEFAULT_PLACE;
+  const place = options.find((o) => o.code === asked) ??
+    options.find((o) => o.code === DEFAULT_PLACE) ??
+    options[0] ?? { code: asked, name: asked };
+  const overview = {
+    place,
+    options,
+    keep: org ? ([["org", org]] as [string, string][]) : [],
+    themes: STATISTIC_THEMES.map((theme) => ({
+      key: theme.key,
+      label: localized(theme.label, locale),
+      rows: statistics
+        .filter(({ metric }) => themeOf(metric.key) === theme)
+        .map(({ metric, series }) => ({
+          key: metric.key,
+          label: localized(metric.label, locale),
+          href: metricPath(metric.key),
+          unit: unitLabel(metric, t),
+          standing: standingOf(metric, series, place.code),
+        })),
+    })).filter((theme) => theme.rows.length > 0),
+  };
   const metricMap = new Map(metrics.map((m) => [m.key, m]));
   const builtAxis = customAxisFromQuery(
     q,
@@ -132,6 +167,7 @@ export default async function StatisticsPage({
   return (
     <StatisticsIndex
       statistics={statistics}
+      overview={overview}
       axes={axes}
       dimensions={DIMENSIONS.map((d) => ({
         key: d.key,

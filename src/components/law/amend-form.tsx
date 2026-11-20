@@ -3,7 +3,7 @@
 import { useMemo, useState, type ReactNode } from "react";
 import { useTranslations } from "next-intl";
 import { useRouter } from "@/i18n/navigation";
-import DictateButton from "@/components/ui/dictate-button";
+import { TextBox } from "@/components/chat/text-box";
 import {
   provisionHash,
   redline,
@@ -198,16 +198,6 @@ export default function AmendForm(props: AmendFormProps) {
 
   const headingOf = (path: string | null) =>
     props.contents.find((c) => c.path === path)?.heading ?? path ?? "";
-  const dictationProps = {
-    label: t("dictate"),
-    stopLabel: t("stopDictating"),
-    problems: {
-      mic: t("dictationProblems.mic"),
-      silence: t("dictationProblems.silence"),
-      unavailable: t("dictationProblems.unavailable"),
-      fileTooLarge: t("dictationProblems.fileTooLarge"),
-    },
-  };
 
   return (
     <div className="space-y-8">
@@ -312,44 +302,20 @@ export default function AmendForm(props: AmendFormProps) {
 
             {draft.base && draft.op !== "repeal" && (
               <div className="space-y-3">
-                <label
-                  className="block text-sm font-medium text-fg-primary"
-                  htmlFor={`h-${draft.key}`}
-                >
-                  {draft.op === "insert" ? t("newHeading") : t("yourWording")}
-                </label>
-                <input
+                <TextBox
                   id={`h-${draft.key}`}
-                  className="field"
+                  label={draft.op === "insert" ? t("newHeading") : t("yourWording")}
+                  multiline={false}
                   value={draft.heading}
-                  onChange={(e) => update(draft.key, { heading: e.target.value })}
+                  onValueChange={(heading) => update(draft.key, { heading })}
                 />
-                {draft.op === "insert" && (
-                  <label
-                    className="block text-sm font-medium text-fg-primary"
-                    htmlFor={`t-${draft.key}`}
-                  >
-                    {t("newText")}
-                  </label>
-                )}
-                <textarea
+                <TextBox
                   id={`t-${draft.key}`}
-                  aria-label={draft.op === "insert" ? t("newText") : t("yourWording")}
-                  className="field min-h-40 py-3"
+                  label={draft.op === "insert" ? t("newText") : undefined}
+                  ariaLabel={draft.op === "insert" ? t("newText") : t("yourWording")}
+                  rows={8}
                   value={draft.text}
-                  onChange={(e) => update(draft.key, { text: e.target.value })}
-                />
-                <DictateButton
-                  {...dictationProps}
-                  onText={(said) =>
-                    setDrafts((all) =>
-                      all.map((d) =>
-                        d.key === draft.key
-                          ? { ...d, text: d.text ? `${d.text} ${said}` : said }
-                          : d,
-                      ),
-                    )
-                  }
+                  onValueChange={(text) => update(draft.key, { text })}
                 />
               </div>
             )}
@@ -378,36 +344,24 @@ export default function AmendForm(props: AmendFormProps) {
       </button>
 
       <div className="space-y-5 rounded-surface border border-default bg-surface-base p-5 sm:p-6">
+        <TextBox
+          id="am-title"
+          label={t("title")}
+          multiline={false}
+          maxLength={200}
+          value={title}
+          onValueChange={setTitle}
+          hint={t("titleHint")}
+        />
         <div>
-          <label className="block text-sm font-medium text-fg-primary" htmlFor="am-title">
-            {t("title")}
-          </label>
-          <input
-            id="am-title"
-            className="field mt-2"
-            maxLength={200}
-            value={title}
-            onChange={(e) => setTitle(e.target.value)}
-          />
-          <p className="mt-1.5 text-xs text-fg-tertiary">{t("titleHint")}</p>
-        </div>
-        <div>
-          <label className="block text-sm font-medium text-fg-primary" htmlFor="am-why">
-            {t("rationale")}
-          </label>
-          <textarea
+          <TextBox
             id="am-why"
-            className="field mt-2 min-h-32 py-3"
+            label={t("rationale")}
+            rows={5}
             value={rationale}
-            onChange={(e) => setRationale(() => e.target.value)}
+            onValueChange={(text) => setRationale(() => text)}
+            hint={t("rationaleHint")}
           />
-          <div className="mt-1.5 flex items-center justify-between gap-4">
-            <p className="text-xs text-fg-tertiary">{t("rationaleHint")}</p>
-            <DictateButton
-              {...dictationProps}
-              onText={(said) => setRationale((r) => (r ? `${r} ${said}` : said))}
-            />
-          </div>
         </div>
       </div>
 

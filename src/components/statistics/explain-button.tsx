@@ -1,5 +1,6 @@
 "use client";
 
+import { TextBox } from "@/components/chat/text-box";
 import { useState } from "react";
 
 export interface ExplainTexts {
@@ -94,16 +95,15 @@ export default function ExplainButton({
   const busy = state.phase === "asking";
   return (
     <div className="space-y-3">
-      <label className="flex flex-col gap-1 text-sm text-fg-secondary">
-        {texts.questionLabel}
-        <input
-          value={question}
-          onChange={(e) => setQuestion(e.target.value)}
-          maxLength={300}
-          placeholder={texts.questionPlaceholder}
-          className="field w-full"
-        />
-      </label>
+      <TextBox
+        label={texts.questionLabel}
+        multiline={false}
+        value={question}
+        onValueChange={setQuestion}
+        maxLength={300}
+        placeholder={texts.questionPlaceholder}
+        onSubmit={run}
+      />
       <button type="button" onClick={run} disabled={busy} className="btn-secondary min-h-11">
         {busy ? texts.asking : state.phase === "done" ? texts.again : texts.ask}
       </button>

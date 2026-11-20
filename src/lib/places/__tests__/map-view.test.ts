@@ -56,9 +56,11 @@ describe("placeFinder", () => {
   const place = (name: string): MapPlace => ({
     feature: name,
     slugPath: name.toLowerCase(),
+    canonicalPath: name.toLowerCase(),
     name,
     parentName: null,
     groups: [],
+    law: 0,
   });
   const names = (found: { place: MapPlace }[]) => found.map((f) => f.place.name);
   const find = placeFinder(

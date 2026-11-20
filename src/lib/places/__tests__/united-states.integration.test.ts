@@ -26,6 +26,9 @@ import type { GeometryStore } from "../importer/geometry-store";
 import { runImport, type ImportReport } from "../importer/run";
 import type { SnapshotStore } from "../importer/snapshots";
 import { loadAtlasPlace } from "../atlas-place";
+import { findPlace } from "../paths";
+import { placeHref } from "../place-href";
+import { loadPlacePage } from "../place-page";
 import { findPlaceByIdentifier } from "../by-identifier";
 import { countWithin } from "../ancestors";
 import { loadMapData } from "../map-data";
@@ -169,6 +172,21 @@ describe.skipIf(!RUN)("United States, imported", () => {
     expect(map?.places).toHaveLength(23);
   });
 
+  it("gives the globe the level between the nation and the counties, and every state's page", async () => {
+    const map = (await loadMapData(db, config, PACK, ON, "en"))!;
+    // Wyoming is a level of its own, so the globe opens it before its counties.
+    expect(map.above.map((a) => [a.slugPath, a.name])).toEqual([
+      ["united_states/wyoming", "Wyoming"],
+    ]);
+    expect(map.places.every((p) => p.slugPath.startsWith("united_states/wyoming/"))).toBe(true);
+    // Every state by its ISO 3166-2 code, drawn or not, so Texas opens its page too.
+    expect(map.regions).toHaveLength(51);
+    const texas = map.regions.find((r) => r.code === "US-TX");
+    expect(texas?.name).toBe("Texas");
+    expect(texas?.canonicalPath).toMatch(/\/texas$/);
+    expect(map.places.every((p) => Number.isInteger(p.law) && p.law >= 0)).toBe(true);
+  });
+
   it("finds Wyoming by its FIPS code and by its ISO code", async () => {
     const wyoming = await findPlaceByIdentifier(db, { scheme: "us_state_fips", value: "56" }, ON);
     expect(wyoming).toMatch(/\/wyoming$/);
@@ -190,6 +208,62 @@ describe.skipIf(!RUN)("United States, imported", () => {
     expect(state?.chain.map((c) => c.name)).toEqual(["United States"]);
     expect(state?.children[0]?.places).toHaveLength(23);
     expect(state?.drawn).toEqual({ children: 23, total: 23 });
+  });
+
+  it("answers the old form of a path with the canonical one at every depth, the same for the page and the atlas", async () => {
+    const wyoming = (await findPlaceByIdentifier(
+      db,
+      { scheme: "us_state_fips", value: "56" },
+      ON,
+    ))!;
+    const county = (await loadAtlasPlace(db, config, wyoming, ON, "en"))!.children[0]!.places[0]!;
+    const countyOld = county.path.replace(/^\/places\/united-/, "united_");
+    const hyphen = (path: string) => path.replace(/^united_states/, "united-states");
+    for (const old of [PACK, wyoming, countyOld]) {
+      expect(old.startsWith("united_states")).toBe(true);
+      const canonical = hyphen(old);
+      for (const asked of [old, canonical]) {
+        const atlas = await loadAtlasPlace(db, config, asked, ON, "en");
+        const page = await loadPlacePage(db, config, asked, ON, "en");
+        expect(atlas?.canonicalPath, asked).toBe(canonical);
+        expect(page?.canonicalPath, asked).toBe(canonical);
+        expect(page?.id, asked).toBeDefined();
+      }
+    }
+    expect(await loadAtlasPlace(db, config, "united-states/nowhere", ON, "en")).toBeNull();
+    expect(await loadPlacePage(db, config, "united-states/nowhere", ON, "en")).toBeNull();
+  });
+
+  it("links every place by its canonical path, so no click answers 308", async () => {
+    const wyoming = (await findPlaceByIdentifier(
+      db,
+      { scheme: "us_state_fips", value: "56" },
+      ON,
+    ))!;
+    const hrefs = new Set<string>();
+    for (const path of [PACK, wyoming]) {
+      const page = (await loadPlacePage(db, config, path, ON, "en"))!;
+      const atlas = (await loadAtlasPlace(db, config, path, ON, "en"))!;
+      for (const link of [...page.partOf, ...page.parts.flatMap((g) => g.places)]) {
+        if (link.canonicalPath) hrefs.add(placeHref(link.canonicalPath));
+      }
+      hrefs.add(atlas.place.path);
+      for (const link of [...atlas.chain, ...atlas.children.flatMap((g) => g.places)]) {
+        hrefs.add(link.path);
+      }
+    }
+    for (const hit of (await searchPlaces(db, config, "Laramie County", ON, "en")).hits) {
+      hrefs.add(placeHref(hit.canonicalPath));
+    }
+    for (const place of (await loadMapData(db, config, PACK, ON, "en"))!.places) {
+      hrefs.add(placeHref(place.canonicalPath));
+    }
+    expect(hrefs.size).toBeGreaterThan(10);
+    for (const href of hrefs) {
+      const asked = href.replace(/^\/places\//, "");
+      const found = await findPlace(db, config, asked);
+      expect(found?.canonicalPath, href).toBe(asked);
+    }
   });
 
   it("knows what lies within the nation and within Wyoming, at every depth", async () => {

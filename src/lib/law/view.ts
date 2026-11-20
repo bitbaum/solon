@@ -14,7 +14,11 @@ export interface ActView {
   authority: string;
   kind: string;
   inForce: boolean;
+  /** False when the publisher does not say whether the act is in force; `inForce` then says nothing. */
+  statusStated: boolean;
   title: string | null;
+  /** True when Solon built the title from the act's text; the publisher gives none. */
+  titleDerived: boolean;
   systematicNumber: string | null;
   officialUrl: string | null;
   version: {
@@ -28,7 +32,7 @@ export interface ActView {
     retrievedOn: string;
     provisionCount: number;
   } | null;
-  provisions: { path: string; heading: string; text: string }[];
+  provisions: { path: string; heading: string; text: string; headingPath?: string[] }[];
 }
 
 /** The act, and one page (or with `all`, up to 5,000) of the provisions of its current version in `lang`. */
@@ -37,8 +41,8 @@ export async function loadActView(
   input: { id: string; lang: string; page: number; all?: boolean },
 ): Promise<ActView | null> {
   const acts = await db.execute(sql`
-    SELECT a.id, a.authority, a.kind, a.in_force AS "inForce",
-           n.text AS title, num.value AS "systematicNumber", ou.value AS "officialUrl"
+    SELECT a.id, a.authority, a.kind, a.in_force AS "inForce", a.status_stated AS "statusStated",
+           n.text AS title, n.derived AS "titleDerived", num.value AS "systematicNumber", ou.value AS "officialUrl"
     FROM legal_acts a
     LEFT JOIN legal_act_names n
       ON n.act_id = a.id AND n.kind = 'title' AND n.superseded_at IS NULL
@@ -70,7 +74,7 @@ export async function loadActView(
 
   const offset = Math.max(0, input.page - 1) * PROVISIONS_PER_PAGE;
   const provisions = await db.execute(sql`
-    SELECT path, heading, text FROM legal_provisions
+    SELECT path, heading, text, heading_path AS "headingPath" FROM legal_provisions
     WHERE version_id = ${versionId}
     ORDER BY ord
     LIMIT ${input.all ? 5000 : PROVISIONS_PER_PAGE} OFFSET ${input.all ? 0 : offset}

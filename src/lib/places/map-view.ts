@@ -19,11 +19,42 @@ export interface MapPlace {
   /** The feature that draws it in the boundary file. */
   feature: string;
   slugPath: string;
+  /** The path its page has; what its link is built from. */
+  canonicalPath: string;
   name: string;
   /** The place it is part of, when it has one. */
   parentName: string | null;
   /** Indexes into `MapData.factGroups`: the facts each place in its chain holds. */
   groups: number[];
+  /** Acts in force whose text Solon holds, of this place and every authority within it (`counts.ts`). */
+  law: number;
+}
+
+/**
+ * A place between the country and the places drawn (Wyoming, between the
+ * United States and its counties; a canton and its district), so the globe
+ * opens one level at a time. Its outline is the union of the drawn places
+ * under it: `slugPath` is the prefix theirs begin with.
+ */
+export interface MapAbove {
+  slugPath: string;
+  canonicalPath: string;
+  name: string;
+  /** As `MapPlace.law`. */
+  law: number;
+}
+
+/**
+ * A place of the pack with an ISO 3166-2 code (a US state, a Swiss canton),
+ * so the world's first-level subdivisions open its page even where none of
+ * its places is drawn (Texas, while only Wyoming's counties are).
+ */
+export interface MapRegion {
+  code: string;
+  slugPath: string;
+  canonicalPath: string;
+  name: string;
+  law: number;
 }
 
 export interface MapData {
@@ -46,6 +77,9 @@ export interface MapData {
   /** Facts shared by the places whose chains hold them (a canton's, the nation's). */
   factGroups: Fact[][];
   places: MapPlace[];
+  /** Every place between the country and `places`, by the paths theirs begin with. */
+  above: MapAbove[];
+  regions: MapRegion[];
   sources: PlaceSource[];
 }
 

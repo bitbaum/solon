@@ -1,0 +1,61 @@
+import type { Metric } from "@/lib/config/places/schema";
+import { chartValue, latestPoint } from "./present";
+import type { PlaceSeries } from "./read";
+
+/** Where one place stands on one statistic, from each place's latest value. */
+export interface PlaceStanding {
+  /** The place's latest value, scaled for display (a share as a percentage). */
+  value: number;
+  year: number;
+  /** 1 is the highest value; places with equal values share a rank. */
+  rank: number;
+  /** How many places have a latest value to compare. */
+  of: number;
+  /** The share of the others with a lower value, 0–100, rounded. */
+  above: number;
+}
+
+/** A place a reader can pick: every place with at least one latest value. */
+export interface PlaceOption {
+  code: string;
+  name: string;
+}
+
+/** One statistic's standing for `code`, or null when the place has no figure. */
+export function standingOf(
+  metric: Pick<Metric, "unit">,
+  series: readonly PlaceSeries[],
+  code: string,
+): PlaceStanding | null {
+  const latest = series.flatMap((s) => {
+    const p = latestPoint(s);
+    return p ? [{ code: s.code, value: p.value, year: p.year }] : [];
+  });
+  const mine = latest.find((x) => x.code === code);
+  if (!mine) return null;
+  const higher = latest.filter((x) => x.value > mine.value).length;
+  const lower = latest.filter((x) => x.value < mine.value).length;
+  const others = latest.length - 1;
+  return {
+    value: chartValue(metric, mine.value),
+    year: mine.year,
+    rank: higher + 1,
+    of: latest.length,
+    above: others > 0 ? Math.round((lower / others) * 100) : 0,
+  };
+}
+
+/** Every place with a latest value on any statistic, by name in the reader's language. */
+export function placeOptions(
+  statistics: readonly { series: readonly PlaceSeries[] }[],
+  locale: string,
+): PlaceOption[] {
+  const byCode = new Map<string, string>();
+  for (const { series } of statistics) {
+    for (const s of series) if (latestPoint(s) && !byCode.has(s.code)) byCode.set(s.code, s.name);
+  }
+  const collator = new Intl.Collator(locale);
+  return [...byCode]
+    .map(([code, name]) => ({ code, name }))
+    .sort((a, b) => collator.compare(a.name, b.name));
+}

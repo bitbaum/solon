@@ -6,8 +6,12 @@
 import type { useTranslations } from "next-intl";
 import type { Locale } from "@/i18n/routing";
 import type { Metric } from "@/lib/config/places/schema";
+import { UNITS } from "@/lib/config/places/units";
+import { cite } from "@/lib/i18n/config-catalog";
+import { publishersOf } from "@/lib/statistics/present";
 import type { EventRow, LinkedAct, PlaceSeries } from "@/lib/statistics/read";
 import type { EnforcementBody } from "@/lib/statistics/records";
+import type { StatisticSearch } from "@/lib/config/statistics/searches";
 import type { SanityFinding } from "@/lib/statistics/sanity";
 import type { ViewSpec } from "@/lib/statistics/views";
 import type { MapValue } from "./metric-map";
@@ -32,6 +36,8 @@ export interface MetricViewProps {
   spec: ViewSpec;
   /** What the checks on the figures found: warnings, and figures left out. */
   sanity: SanityFinding[];
+  /** For a place asked for that has no figures: where Solon looked for one. */
+  searches?: StatisticSearch[];
   /** The page's own address, absolute, for the texts that cite it. */
   selfUrl: string;
   /** Shown above the chart on a saved view's page. */
@@ -48,5 +54,17 @@ export function formatDay(day: string, locale: string): string {
 
 /** The unit a chart names: per cent for a ratio, "per 100,000" for a rate, none otherwise. */
 export function unitLabel(metric: Pick<Metric, "unit">, t: StatisticsTranslator): string {
-  return metric.unit === "ratio" || metric.unit === "per_100k" ? t(`units.${metric.unit}`) : "";
+  const label = UNITS[metric.unit].label;
+  return label ? t(`units.${label}`) : "";
+}
+
+/** The publishers of the series shown, as the reader's language lists them ("A and B"). */
+export function publishersText(
+  metric: Metric,
+  shown: readonly PlaceSeries[],
+  locale: string,
+): string {
+  return new Intl.ListFormat(locale, { type: "conjunction" }).format(
+    publishersOf(metric, shown).map((p) => cite(p, locale)),
+  );
 }

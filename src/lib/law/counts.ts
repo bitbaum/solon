@@ -8,14 +8,15 @@
  * - `within`: this place's own and those of every authority within it (the
  *   national law and every canton's and commune's).
  *
- * Both count acts in force whose text Solon holds, from the tables
- * (`loadLawCoverage`). The roll-up follows the tree derived from
+ * Both count acts whose text Solon holds, from the tables (`loadLawCoverage`);
+ * an act whose publisher states no status is counted, and the pages that show
+ * it say its status is not stated. The roll-up follows the tree derived from
  * `LAW_AUTHORITIES` (`chainOf`), so a new country, a territory or a union needs
  * no code. Design: docs/design/2026-11-place-navigation.md, QA item 4.
  */
 import type { Database } from "@/lib/db/client";
 import { chainOf } from "./places";
-import { loadLawCoverage } from "./register/coverage";
+import { loadLawCoverage, type LawCoverage } from "./register/coverage";
 
 /** What a number of laws counts. A bare number is never shown: say which. */
 export type CountScope = "own" | "within";
@@ -59,8 +60,14 @@ export function rollUp(held: ReadonlyMap<string, number>): Map<string, LawCount>
   return out;
 }
 
+/**
+ * What a count counts, said once: per authority, the acts in force whose text
+ * Solon holds. Every surface that prints a number of laws builds it from this.
+ */
+export const heldOf = (coverage: Pick<LawCoverage, "authorities">): Map<string, number> =>
+  new Map(coverage.authorities.map((a) => [a.key, a.withText]));
+
 /** Every authority's counts, read from the database in one coverage query. */
 export async function loadLawCounts(db: Database): Promise<Map<string, LawCount>> {
-  const coverage = await loadLawCoverage(db);
-  return rollUp(new Map(coverage.authorities.map((a) => [a.key, a.withText])));
+  return rollUp(heldOf(await loadLawCoverage(db)));
 }

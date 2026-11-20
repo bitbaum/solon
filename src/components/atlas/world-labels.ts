@@ -67,30 +67,6 @@ export function loadTowns(a2: string, index: WorldIndex): Promise<Town[]> {
   return p;
 }
 
-/** A country's towns are fetched from this level; the world file names the biggest before that. */
-export const TOWNS_FROM_LEVEL = 5.5;
-
-/**
- * The zoom level a town of this many people is named from: a million from 3,
- * then about a level for every factor of three fewer, down to a village of a
- * thousand at about 10, so a valley's villages appear as the reader reaches it.
- */
-export const townLevel = (pop: number, seat: number) =>
-  Math.min(11, Math.max(3, 3 + 1.9 * Math.log10(1e6 / Math.max(pop, 1000)))) - seat * 0.8;
-
-/** One country's towns as labels; ranked by size so a city always wins over its suburbs. */
-export function townLabels(a2: string, towns: readonly Town[], radius: number): MapLabel[] {
-  return towns.map(([lon, lat, name, pop, seat], i) => ({
-    id: `g:${a2}:${i}`,
-    text: name,
-    at: [lon, lat],
-    rank: (seat === 2 ? 10 : 30) - Math.log10(Math.max(pop, 1)) - seat,
-    kind: seat === 2 ? "capital" : "town",
-    dot: true,
-    minZoom: zoomOfLevel(Math.max(townLevel(pop, seat), TOWNS_FROM_LEVEL - 1), radius),
-  }));
-}
-
 let labelsPromise: Promise<WorldLabels> | null = null;
 export function loadWorldLabels(): Promise<WorldLabels> {
   labelsPromise ??= fetch(`${ROOT}/labels.json`).then((r) => {
@@ -261,37 +237,4 @@ export function labelStyles(colours: {
       padding: 7,
     },
   };
-}
-
-/** The countries whose bounds meet a box around the centre, nearest first. */
-export function countriesNear(
-  index: WorldIndex,
-  center: [number, number],
-  reach: number,
-  most = 8,
-): string[] {
-  const [lon, lat] = center;
-  const dLon = Math.min(180, reach / Math.max(Math.cos((lat * Math.PI) / 180), 0.2));
-  const box = [lon - dLon, lat - reach, lon + dLon, lat + reach];
-  // A box across the antimeridian has west > east: unwrap it east.
-  const unwrap = (b: [number, number, number, number]) =>
-    b[0] > b[2] ? ([b[0], b[1], b[2] + 360, b[3]] as const) : b;
-  const meets = (raw: [number, number, number, number]) => {
-    const b = unwrap(raw);
-    if (b[1] > box[3]! || b[3] < box[1]!) return false;
-    const shifts = [-360, 0, 360];
-    return shifts.some((s) => b[0] + s <= box[2]! && b[2] + s >= box[0]!);
-  };
-  const dist = (raw: [number, number, number, number]) => {
-    const b = unwrap(raw);
-    const cx = (b[0] + b[2]) / 2;
-    const cy = (b[1] + b[3]) / 2;
-    const dx = Math.min(Math.abs(cx - lon), 360 - Math.abs(cx - lon));
-    return Math.hypot(dx, cy - lat);
-  };
-  return Object.entries(index.countries)
-    .filter(([, c]) => meets(c.bounds))
-    .sort(([, a], [, b]) => dist(a.bounds) - dist(b.bounds))
-    .slice(0, most)
-    .map(([a2]) => a2);
 }
