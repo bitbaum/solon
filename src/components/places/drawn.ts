@@ -1,5 +1,5 @@
 import { loadGeographyManifest, loadGeographyResources } from "@bitbaum/geo-kit";
-import { feature as topologyFeatures } from "topojson-client";
+import { merge as topologyMerge, feature as topologyFeatures } from "topojson-client";
 import type { GeometryCollection, Topology } from "topojson-specification";
 import type { FeatureCollection, Geometry } from "geojson";
 import { areaBounds, type AreaGeometry, type MapData } from "@/lib/places/map-view";
@@ -13,6 +13,12 @@ export interface Drawn {
   bounds: Bounds;
   /** Each feature's geometry and bounds, to find which place holds an address. */
   areas: Map<string, { geometry: AreaGeometry; bounds: Bounds }>;
+  /**
+   * The outline of several places as one, from the shared arcs of the boundary
+   * file, so a state drawn from its counties has no seams and no second
+   * border: what the globe draws for a place between the country and these.
+   */
+  merge: (codes: readonly string[]) => Geometry;
 }
 
 /** The boundary file, verified against the manifest by geo-kit, as GeoJSON features. */
@@ -62,5 +68,18 @@ export async function loadDrawn(data: MapData, signal: AbortSignal): Promise<Dra
     Math.max(...all.map((b) => b[2])),
     Math.max(...all.map((b) => b[3])),
   ];
-  return { features, bounds, areas };
+  const geometries = new Map(
+    (object as GeometryCollection).geometries.flatMap((g) =>
+      g.id === undefined ? [] : [[String(g.id), g] as const],
+    ),
+  );
+  const merge = (codes: readonly string[]): Geometry =>
+    topologyMerge(
+      topology,
+      codes.flatMap((code) => {
+        const g = geometries.get(code);
+        return g && (g.type === "Polygon" || g.type === "MultiPolygon") ? [g] : [];
+      }),
+    );
+  return { features, bounds, areas, merge };
 }

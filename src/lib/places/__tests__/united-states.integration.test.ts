@@ -172,6 +172,21 @@ describe.skipIf(!RUN)("United States, imported", () => {
     expect(map?.places).toHaveLength(23);
   });
 
+  it("gives the globe the level between the nation and the counties, and every state's page", async () => {
+    const map = (await loadMapData(db, config, PACK, ON, "en"))!;
+    // Wyoming is a level of its own, so the globe opens it before its counties.
+    expect(map.above.map((a) => [a.slugPath, a.name])).toEqual([
+      ["united_states/wyoming", "Wyoming"],
+    ]);
+    expect(map.places.every((p) => p.slugPath.startsWith("united_states/wyoming/"))).toBe(true);
+    // Every state by its ISO 3166-2 code, drawn or not, so Texas opens its page too.
+    expect(map.regions).toHaveLength(51);
+    const texas = map.regions.find((r) => r.code === "US-TX");
+    expect(texas?.name).toBe("Texas");
+    expect(texas?.canonicalPath).toMatch(/\/texas$/);
+    expect(map.places.every((p) => Number.isInteger(p.law) && p.law >= 0)).toBe(true);
+  });
+
   it("finds Wyoming by its FIPS code and by its ISO code", async () => {
     const wyoming = await findPlaceByIdentifier(db, { scheme: "us_state_fips", value: "56" }, ON);
     expect(wyoming).toMatch(/\/wyoming$/);

@@ -3,20 +3,18 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { geoCentroid } from "d3-geo";
+import type { Geometry } from "geojson";
 import {
-  cameraFor,
   cameraForBounds,
-  createFocus,
   type Camera,
-  type FocusController,
-  type FocusView,
   type MapController,
   type MapFeature,
+  type MapLabel,
 } from "@bitbaum/geo-kit/map";
 import { Link, useRouter } from "@/i18n/navigation";
 import { REGISTER_POLICY_DEFAULTS } from "@/lib/config/places/policies";
 import {
-  WORLD,
+  WORLD as WORLD_REGIONS,
   regionFeature,
   regionName,
   worldRegionByCode,
@@ -25,8 +23,14 @@ import {
 import type { GlobePlace } from "@/lib/law/globe";
 import type { AddressHit } from "@/lib/places/address-search";
 import { compareHref, formatMoney } from "@/lib/places/compare-view";
-import { areaHolds, type MapData, type MapPlace } from "@/lib/places/map-view";
-import { loadDrawn, type Bounds, type Drawn } from "@/components/places/drawn";
+import {
+  areaBounds,
+  areaHolds,
+  type AreaGeometry,
+  type MapData,
+  type MapPlace,
+} from "@/lib/places/map-view";
+import { loadDrawn, type Drawn } from "@/components/places/drawn";
 import { useMapColours } from "@/components/places/map-colours";
 import MapCard from "@/components/places/map-card";
 import MapLegend from "@/components/places/map-legend";
@@ -35,15 +39,7 @@ import MapSearch from "@/components/places/map-search";
 import SourceList from "@/components/places/source-list";
 import TaxSituation from "@/components/places/tax-situation";
 import { useTaxLayer } from "@/components/places/tax-layer";
-import {
-  BEYOND,
-  SUB,
-  focusCamera,
-  focusChildren,
-  focusParent,
-  type FocusInputs,
-} from "./focus-tree";
-import AtlasCanvas, { ATLAS_LIMITS, type PlaceName } from "./atlas-canvas";
+import type { MapValue } from "./metric-value";
 import { packHref, placeHref, regionHref as entryHref } from "@/lib/places/place-href";
 import { COUNTRIES } from "@/lib/config/world/countries";
 import {
@@ -53,21 +49,25 @@ import {
   kindOf,
   type PlaceKind,
 } from "@/lib/config/world/kinds";
-import { atlasPalette, loadWorld, readAtlasTokens, shadeOf, type AtlasTokens } from "./world";
+import AtlasCanvas, { ATLAS_LIMITS, type PlaceName } from "./atlas-canvas";
 import {
-  ADMIN1,
-  ADMIN1_FROM_LEVEL,
-  countriesNear,
+  WORLD,
+  cameraOf,
+  createDrill,
+  type CountryDetail,
+  type CountrySource,
+  type DrillNode,
+} from "./drill";
+import GlobeLegend from "./globe-legend";
+import { lawColour, lawLegend, type LegendItem } from "./law-scale";
+import { atlasPalette, loadWorld, readAtlasTokens, type AtlasTokens } from "./world";
+import {
   labelStyles,
   loadAdmin1,
   loadTowns,
   loadWorldIndex,
   loadWorldLabels,
-  TOWNS_FROM_LEVEL,
-  townLabels,
   worldLabels,
-  type Town,
-  zoomOfLevel,
   type WorldIndex,
   type WorldLabels,
 } from "./world-labels";
@@ -76,33 +76,63 @@ import {
 const HOME: Camera = { center: [8, 40], k: 1 };
 /** Roughly a street's width around an address, so the map zooms to it rather than the whole place. */
 const ADDRESS_SPAN = 0.004;
-/** A country with this many places or fewer lists them all, open; a larger one keeps the list closed. */
+/** A place with this many places inside or fewer lists them all, open; a larger one keeps the list closed. */
 const PLACE_LIST_OPEN = 30;
+/** A place with no outline, only a dot (South Ossetia), in the "beyond the UN" view. */
+const BEYOND = "beyond:";
+/** A drawn place painted under the places one level up, for the tax layer's colours. */
+const UNDER = "u:";
+/** The place open, painted under its children, so a county among its towns reads as one place. */
+const HERE = "here:";
+
+/** The statistics' layer: the world coloured by one measure, a country the deepest level. */
+export interface MetricLayer {
+  values: readonly MapValue[];
+  /** What the colours mean: the lowest, the highest, none, and a sentence. */
+  legend: { low: string; high: string; none: string; caption: string };
+  label: string;
+  /** The button that opens a country's series. */
+  open: string;
+}
 
 interface AtlasProps {
   /**
-   * `preview` is the home page's: the world only, a tap opening the country in
-   * the atlas on /places. `full` is /places: a tap flies into the country.
+   * `preview` is the globe alone, with what it is showing and its legend (the
+   * home page, a statistic); `full` adds the panel beside it with the law,
+   * places and tax of the country open (/places, /places/tax).
    */
   mode: "preview" | "full";
-  /** The law key of the country open at first (`?in=`), in full mode. */
+  /** The law key of the country open at first (`?in=`). */
   initial?: string | null;
   /**
-   * In full mode, what a country's places show: `places` (/places) draws them
-   * plainly, a tap opening the place's page; `tax` (/places/tax) colours them
-   * by what tax would cost the reader, with the form that drives it.
+   * What the colours say. `places` (the default): how much law Solon holds
+   * there. `tax`: what tax would cost the reader in each place of a country.
+   * `metric`: one statistic, by country.
    */
-  layer?: "places" | "tax";
+  layer?: "places" | "tax" | "metric";
+  metric?: MetricLayer;
 }
 
+/** What is known inside one country opened: the drill's part, and what the panel shows. */
+interface Loaded {
+  detail: CountryDetail;
+  data: MapData | null;
+  drawn: Drawn | null;
+  failed: boolean;
+}
+
+/** A town has no outline: its place in the tree is said by where it stands. */
+const outlineOf = (n: DrillNode) => n.geometry as AreaGeometry | undefined;
+
 /**
- * The atlas (one for all of Solon): the Earth, every place whose law Solon
- * holds shaded by how much, and, inside a country, its places, coloured by
- * what tax would cost the reader there. Beside it, what Solon holds for the
- * place in view: its law, its places, its tax. Estimates run in the browser;
- * an income never leaves it.
+ * The globe: one for all of Solon. The world, every place shaded by how much
+ * of its law Solon holds; a tap opens a place one level deeper (a country, its
+ * states or cantons, the places Solon draws inside them, then their towns), and
+ * Back goes up one. What is drawn and what a tap can reach follow the place
+ * chosen (`drill.ts`), never the zoom. One colour scale, read out by the
+ * legend under the globe, means the same on every level and every page.
  */
-export default function Atlas({ mode, initial = null, layer = "places" }: AtlasProps) {
+export default function Atlas({ mode, initial = null, layer = "places", metric }: AtlasProps) {
   const t = useTranslations("Atlas");
   const tg = useTranslations("Law.globe");
   const tm = useTranslations("Places.map");
@@ -111,9 +141,9 @@ export default function Atlas({ mode, initial = null, layer = "places" }: AtlasP
   const locale = useLocale();
   const router = useRouter();
   const colours = useMapColours();
+  const isMetric = layer === "metric";
   // What the world view shows: every place, or only those beyond the UN's member states.
   const [show, setShow] = useState<"all" | "beyond">("all");
-  const beyond = mode === "full" && layer === "places" && show === "beyond";
   const [tokens, setTokens] = useState<AtlasTokens | null>(null);
   useEffect(() => {
     const read = () => setTokens(readAtlasTokens());
@@ -126,26 +156,29 @@ export default function Atlas({ mode, initial = null, layer = "places" }: AtlasP
   // What Solon holds where.
   const [places, setPlaces] = useState<GlobePlace[]>([]);
   useEffect(() => {
+    if (isMetric) return;
     const controller = new AbortController();
     fetch("/api/v1/law/globe", { signal: controller.signal })
       .then((res) => (res.ok ? res.json() : { places: [] }))
       .then((body: { places: GlobePlace[] }) => setPlaces(body.places))
       .catch(() => undefined);
     return () => controller.abort();
-  }, []);
-  const named = useMemo(() => {
-    const regions = new Intl.DisplayNames([locale], { type: "region" });
-    return places.map((p) => ({
-      ...p,
-      name: p.region ? (regions.of(p.region) ?? p.name) : p.name,
-    }));
-  }, [places, locale]);
+  }, [isMetric]);
+  const regionNames = useMemo(() => new Intl.DisplayNames([locale], { type: "region" }), [locale]);
+  const named = useMemo(
+    () =>
+      places.map((p) => ({
+        ...p,
+        name: p.region ? (regionNames.of(p.region) ?? p.name) : p.name,
+      })),
+    [places, regionNames],
+  );
   const byFeature = useMemo(() => new Map(named.map((p) => [p.feature, p])), [named]);
   // Every country and territory drawn on the globe, so one Solon holds nothing for still opens its page.
   const regionByFeature = useMemo(
     () =>
       new Map(
-        WORLD.flatMap((r) => {
+        WORLD_REGIONS.flatMap((r) => {
           const feature = regionFeature(r);
           return feature ? [[feature, r] as const] : [];
         }),
@@ -153,13 +186,13 @@ export default function Atlas({ mode, initial = null, layer = "places" }: AtlasP
     [],
   );
   /** The page of a country Solon holds, by its law place: its pack's root, else where the world list has it. */
-  const pageOf = useCallback((place: GlobePlace | null) => {
+  const pageOf = useCallback((place: GlobePlace | null | undefined) => {
     if (!place) return null;
     if (place.pack) return packHref(place.pack);
     const region = place.region ? worldRegionByCode(place.region) : undefined;
     return region ? entryHref(region) : null;
   }, []);
-  // A world region's page: its pack's root when Solon holds the country's places (the globe says), else where the world list has it.
+  // A world region's page: its pack's root when Solon holds the country's places, else where the world list has it.
   const regionHref = useCallback(
     (region: WorldRegion) => {
       const held = region.code
@@ -171,27 +204,20 @@ export default function Atlas({ mode, initial = null, layer = "places" }: AtlasP
   );
 
   // The world's outlines.
-  const stateIds = useMemo(
-    () =>
-      new Set(places.filter((p) => p.feature.startsWith("states:")).map((p) => p.feature.slice(7))),
-    [places],
-  );
-  const stateKey = [...stateIds].sort().join(",");
   const [world, setWorld] = useState<MapFeature[] | null>(null);
   const [broken, setBroken] = useState(false);
   useEffect(() => {
     let cancelled = false;
-    loadWorld(new Set(stateKey ? stateKey.split(",") : [])).then(
+    loadWorld().then(
       (f) => !cancelled && setWorld(f),
       () => !cancelled && setBroken(true),
     );
     return () => {
       cancelled = true;
     };
-  }, [stateKey]);
-  const worldById = useMemo(() => new Map((world ?? []).map((f) => [f.id, f])), [world]);
+  }, []);
 
-  // Names and subdivisions for the whole world, once the globe is on screen.
+  // Names for the whole world and the index of each country's files, once the globe is on screen.
   const [labelData, setLabelData] = useState<WorldLabels | null>(null);
   const [worldIndex, setWorldIndex] = useState<WorldIndex | null>(null);
   useEffect(() => {
@@ -199,10 +225,11 @@ export default function Atlas({ mode, initial = null, layer = "places" }: AtlasP
     loadWorldLabels().then(setLabelData, () => undefined);
     loadWorldIndex().then(setWorldIndex, () => undefined);
   }, [world]);
-  const [cam, setCam] = useState<{ camera: Camera; radius: number } | null>(null);
-  const onCamera = useCallback((camera: Camera, radius: number) => setCam({ camera, radius }), []);
-  const radius = Math.round((cam?.radius ?? 280) / 20) * 20;
-  // ISO two-letter code to the world's shape id, and back, from the labels file.
+  const [radius, setRadius] = useState(280);
+  const onCamera = useCallback(
+    (_camera: Camera, r: number) => setRadius(Math.round(r / 20) * 20),
+    [],
+  );
   const featureOfA2 = useMemo(
     () =>
       new Map(
@@ -218,204 +245,269 @@ export default function Atlas({ mode, initial = null, layer = "places" }: AtlasP
     () => new Map((labelData?.regions ?? []).map((r) => [r.code, r])),
     [labelData],
   );
-  const [admin1, setAdmin1] = useState<Map<string, MapFeature[]>>(new Map());
-  const [towns, setTowns] = useState<Map<string, Town[]>>(new Map());
-  // Asked once per country; a result is kept whenever it lands, so a newer view never drops it.
-  const askedTowns = useRef(new Set<string>());
-  useEffect(() => {
-    if (!cam || !worldIndex) return;
-    const { camera } = cam;
-    if (camera.k < zoomOfLevel(TOWNS_FROM_LEVEL, cam.radius)) return;
-    const reach = (Math.asin(Math.min(1, 1.4 / camera.k)) * 180) / Math.PI;
-    for (const a2 of countriesNear(worldIndex, camera.center, reach, 6)) {
-      if (askedTowns.current.has(a2)) continue;
-      askedTowns.current.add(a2);
-      loadTowns(a2, worldIndex).then(
-        (list) => setTowns((was) => (was.has(a2) ? was : new Map(was).set(a2, list))),
-        () => askedTowns.current.delete(a2),
-      );
-    }
-  }, [cam, worldIndex]);
-  const askedAdmin1 = useRef(new Set<string>());
-  useEffect(() => {
-    if (!cam || !worldIndex) return;
-    const { camera } = cam;
-    if (camera.k < zoomOfLevel(ADMIN1_FROM_LEVEL, cam.radius)) return;
-    const reach = (Math.asin(Math.min(1, 1.4 / camera.k)) * 180) / Math.PI;
-    for (const a2 of countriesNear(worldIndex, camera.center, reach)) {
-      if (askedAdmin1.current.has(a2)) continue;
-      askedAdmin1.current.add(a2);
-      loadAdmin1(a2, worldIndex).then(
-        (features) => setAdmin1((was) => (was.has(a2) ? was : new Map(was).set(a2, features))),
-        () => askedAdmin1.current.delete(a2),
-      );
-    }
-  }, [cam, worldIndex]);
+  const metricByFeature = useMemo(
+    () => new Map((metric?.values ?? []).map((v) => [v.feature, v])),
+    [metric],
+  );
 
-  // The country open, by its law key, and its places when drawn.
-  const [open, setOpen] = useState<string | null>(mode === "full" ? initial : null);
-  const country = named.find((p) => p.key === open) ?? null;
-  // What was loaded for a country, kept with the country it is for, so another's never shows.
-  const [loaded, setLoaded] = useState<{
-    pack: string;
-    data: MapData | null;
-    drawn: Drawn | null;
-    failed?: boolean;
-  } | null>(null);
-  const wanted = country?.pack && country.drawn ? country.pack : null;
-  useEffect(() => {
-    if (!wanted) return;
-    const controller = new AbortController();
-    fetch(`/api/v1/places/map?${new URLSearchParams({ pack: wanted, locale })}`, {
-      signal: controller.signal,
-    })
-      .then((res) => {
-        if (!res.ok) throw new Error(`map data: ${res.status}`);
-        return res.json() as Promise<MapData>;
-      })
-      .then(async (mapData) => {
-        setLoaded({ pack: wanted, data: mapData, drawn: null });
-        const drawnPlaces = await loadDrawn(mapData, controller.signal);
-        setLoaded({ pack: wanted, data: mapData, drawn: drawnPlaces });
-      })
-      .catch(() => {
-        if (!controller.signal.aborted) {
-          setLoaded((was) => ({
-            pack: wanted,
-            data: was?.pack === wanted ? was.data : null,
-            drawn: null,
-            failed: true,
-          }));
+  // Every country on the globe, as the drill's world level.
+  const countries = useMemo<CountrySource[]>(
+    () =>
+      (world ?? []).map((f) => {
+        const place = byFeature.get(f.id);
+        const region = regionByFeature.get(f.id);
+        const a2 = a2OfFeature.get(f.id) ?? null;
+        let name = place?.name ?? (region ? regionName(region, locale) : "");
+        if (!name && a2) {
+          try {
+            name = regionNames.of(a2) ?? a2;
+          } catch {
+            name = a2;
+          }
         }
-      });
-    return () => controller.abort();
-  }, [wanted, locale]);
-  const current = loaded && loaded.pack === wanted ? loaded : null;
-  const data = current?.data ?? null;
-  const drawn = current?.drawn ?? null;
-  const failed = Boolean(current?.failed);
-  const loading = Boolean(wanted) && !drawn && !failed;
+        return {
+          id: f.id,
+          name: isMetric ? (metricByFeature.get(f.id)?.name ?? name) : name,
+          a2,
+          href: pageOf(place) ?? (region ? regionHref(region) : null),
+          law: place?.acts ?? 0,
+          geometry: f.geometry,
+        };
+      }),
+    [
+      world,
+      byFeature,
+      regionByFeature,
+      a2OfFeature,
+      locale,
+      regionNames,
+      pageOf,
+      regionHref,
+      isMetric,
+      metricByFeature,
+    ],
+  );
 
-  const tax = useTaxLayer(data, colours);
-  const [selected, setSelected] = useState<string | null>(null);
-  const map = useRef<MapController | null>(null);
-  const fly = (camera: Camera | null) => {
-    if (camera) map.current?.flyTo(camera);
-  };
-  // Which place the map is about is geo-kit's rule (`createFocus`): choosing a place frames its own
-  // outline, never a child's, and draws what it is part of faintly. The tree below only says where
-  // each outline is, read from what is loaded when a choice is made.
-  const treeState = useRef<FocusInputs>({
-    world: new Map(),
-    country: null,
-    drawn: null,
-  });
-  const [focusView, setFocusView] = useState<FocusView | null>(null);
-  const focus = useRef<FocusController | null>(null);
+  const [loaded, setLoaded] = useState<ReadonlyMap<string, Loaded>>(new Map());
+  const drill = useMemo(
+    () => createDrill({ countries, detail: (id) => loaded.get(id)?.detail ?? null }),
+    [countries, loaded],
+  );
+
+  // The place open: the reader's last choice, or, until they make one, the country the address asks for.
+  const [chosen, setChosen] = useState<string | null>(null);
+  const askedFor = initial ? (named.find((p) => p.key === initial)?.feature ?? null) : null;
+  // What the globe draws for the place open, worked out once per choice and per load.
+  const level = useMemo(() => {
+    const wanted = chosen ?? askedFor ?? WORLD;
+    const node = drill.node(wanted) ?? drill.node(WORLD)!;
+    const country = node.country ? drill.node(node.country) : null;
+    const countryLoaded = node.country ? (loaded.get(node.country) ?? null) : null;
+    // The statistics stop at a country; everything else goes on down to a town.
+    const below = !isMetric || node.kind === "world" ? drill.children(node.id) : [];
+    const loading = !isMetric && node.kind === "country" && !countryLoaded && below.length === 0;
+    // The place whose children are drawn: the one chosen, or, for a place with nothing inside (a
+    // town, a county with no towns), its parent, with the chosen one marked among its siblings.
+    const display =
+      node.id === WORLD || below.length > 0 || loading
+        ? node
+        : (drill.node(node.parent ?? WORLD) ?? node);
+    return {
+      node,
+      parent: node.parent ? drill.node(node.parent) : null,
+      country,
+      countryLoaded,
+      below,
+      loading,
+      display,
+      shown: display.id === node.id ? below : drill.children(display.id),
+      marked: display.id === node.id ? null : node.id,
+      countries: drill.children(WORLD),
+    };
+  }, [drill, chosen, askedFor, isMetric, loaded]);
+  const {
+    node: focusNode,
+    country: countryNode,
+    countryLoaded,
+    below: focusChildren,
+    loading: loadingFocus,
+    display,
+    shown,
+    marked,
+  } = level;
+  const focus = focusNode.id;
+  const worldCountries = level.countries;
+  const countryId = countryNode?.id ?? null;
+  const country = countryId ? (byFeature.get(countryId) ?? null) : null;
+  const data = countryLoaded?.data ?? null;
+  const drawn = countryLoaded?.drawn ?? null;
+
+  // Open a country's insides the first time it is chosen.
+  const asked = useRef(new Set<string>());
   useEffect(() => {
-    focus.current = createFocus(
-      {
-        home: HOME,
-        cameraOf: (id) => focusCamera(treeState.current, id),
-        childrenOf: (id) => focusChildren(treeState.current, id),
-        parentOf: (id) => focusParent(treeState.current, id),
-      },
-      (next) => {
-        setFocusView(next);
-        setSelected(next.selected);
-        if (next.camera) map.current?.flyTo(next.camera);
-      },
-    );
+    if (isMetric || !countryId || !worldIndex || asked.current.has(countryId)) return;
+    asked.current.add(countryId);
+    const a2 = a2OfFeature.get(countryId);
+    const place = byFeature.get(countryId);
+    const pack = place?.pack && place.drawn ? place.pack : null;
+    const placesOf = async (): Promise<{ data: MapData; drawn: Drawn } | null> => {
+      if (!pack) return null;
+      const res = await fetch(`/api/v1/places/map?${new URLSearchParams({ pack, locale })}`);
+      if (!res.ok) throw new Error(`map data: ${res.status}`);
+      const mapData = (await res.json()) as MapData;
+      return { data: mapData, drawn: await loadDrawn(mapData, new AbortController().signal) };
+    };
+    // A country left before it loads still loads: a reader coming back finds it ready.
+    void Promise.all([
+      a2 ? loadAdmin1(a2, worldIndex).catch(() => []) : Promise.resolve([]),
+      a2 ? loadTowns(a2, worldIndex).catch(() => []) : Promise.resolve([]),
+      placesOf().then(
+        (p) => ({ p, failed: false }),
+        () => ({ p: null, failed: Boolean(pack) }),
+      ),
+    ]).then(([admin1, towns, { p, failed }]) => {
+      const detail: CountryDetail = {
+        admin1: admin1.map((f) => {
+          const code = f.id.slice(f.id.indexOf(":") + 1);
+          const label = regionByCode.get(code);
+          return { code, name: label?.names[locale] ?? label?.name ?? code, geometry: f.geometry };
+        }),
+        places: p
+          ? { data: p.data, areas: p.drawn.areas, merge: p.drawn.merge, href: placeHref }
+          : null,
+        towns,
+      };
+      setLoaded((was) =>
+        new Map(was).set(countryId, {
+          detail,
+          data: p?.data ?? null,
+          drawn: p?.drawn ?? null,
+          failed,
+        }),
+      );
+    });
+  }, [isMetric, countryId, worldIndex, a2OfFeature, byFeature, locale, regionByCode]);
+
+  const map = useRef<MapController | null>(null);
+  const [mapReady, setMapReady] = useState(false);
+  const onMap = useCallback((controller: MapController | null) => {
+    map.current = controller;
+    setMapReady(Boolean(controller));
   }, []);
-  const choose = (id: string | null) => focus.current?.choose(id);
-  const [view, setView] = useState<"map" | "list">("map");
+  // The camera follows the place drawn, once per place: what lands inside it later moves nothing.
+  const nextCamera = useRef<Camera | null>(null);
+  const framed = useRef<string>(WORLD);
+  useEffect(() => {
+    if (!mapReady || !map.current || framed.current === display.id) return;
+    framed.current = display.id;
+    const camera = nextCamera.current ?? cameraOf(display, ATLAS_LIMITS, HOME);
+    nextCamera.current = null;
+    if (camera) map.current.flyTo(camera);
+  }, [mapReady, display]);
+
   const [notice, setNotice] = useState<string | null>(null);
-  const [tray, setTray] = useState<MapPlace[]>([]);
+  const [view, setView] = useState<"map" | "list">("map");
+  const goTo = useCallback((id: string) => {
+    setNotice(null);
+    setChosen(id);
+  }, []);
+  const back = () => goTo(focusNode.parent ?? WORLD);
 
   // Keep the address in step, so a view can be shared: /places?in=ch.
   useEffect(() => {
     if (mode !== "full") return;
     const url = new URL(window.location.href);
-    if (open) url.searchParams.set("in", open);
+    if (country) url.searchParams.set("in", country.key);
     else url.searchParams.delete("in");
     window.history.replaceState(window.history.state, "", url);
-  }, [mode, open]);
+  }, [mode, country]);
 
-  const openCountry = useCallback(
-    (place: GlobePlace | undefined) => {
-      if (!place) return;
-      if (mode === "preview") {
-        router.push(`/places?in=${place.key}`);
-        return;
+  const placeByFeature = useMemo(
+    () => new Map((data?.places ?? []).map((p) => [p.feature, p])),
+    [data],
+  );
+  /** Which of the places shown holds the drawn place `feature` (a county's state, on the tax layer). */
+  const shownHolding = (feature: string): string | null => {
+    const place = placeByFeature.get(feature);
+    if (!place) return null;
+    return (
+      shown.find((n) => {
+        if (n.feature) return n.feature === feature;
+        return n.id.startsWith("p:") && place.slugPath.startsWith(`${n.id.slice(2)}/`);
+      })?.id ?? null
+    );
+  };
+
+  const onSelect = (id: string | null) => {
+    if (!id) return;
+    if (id.startsWith(BEYOND)) {
+      const region = WORLD_REGIONS.find((r) => `${BEYOND}${r.slug}` === id);
+      if (region) router.push(regionHref(region));
+      return;
+    }
+    const hit = id.startsWith(UNDER) ? shownHolding(id.slice(UNDER.length)) : id;
+    const next = drill.tap(display.id, hit);
+    if (next) goTo(next);
+  };
+
+  const tax = useTaxLayer(layer === "tax" ? data : null, colours);
+  const beyond = mode === "full" && layer === "places" && show === "beyond" && focus === WORLD;
+
+  /**
+   * A place's colour for the layer shown. Every place that can be tapped wears
+   * a colour from the legend, "none yet" included; the land round them, which
+   * cannot, is the page's plain surface, so what can be chosen stands out.
+   */
+  const fillOf = useCallback(
+    (n: DrillNode): string | undefined => {
+      if (!colours) return undefined;
+      if (isMetric) {
+        const values = metric?.values ?? [];
+        const v = metricByFeature.get(n.id);
+        if (!v || values.length === 0) return colours.noData;
+        const lo = Math.min(...values.map((x) => x.value));
+        const hi = Math.max(...values.map((x) => x.value));
+        const last = colours.scale.length - 1;
+        return colours.scale[hi === lo ? last : Math.round(((v.value - lo) / (hi - lo)) * last)];
       }
-      setNotice(null);
-      setView("map");
-      setOpen(place.key);
-      // The tree reads the country that is opening, not the one the last render held.
-      treeState.current = { ...treeState.current, country: place.feature, drawn: null };
-      choose(place.feature);
+      // On the tax layer a country's places carry the colour, painted under their outlines.
+      if (layer === "tax" && n.kind !== "country") return "transparent";
+      return lawColour(n.law, colours);
     },
-    [mode, router],
+    [colours, isMetric, metric, metricByFeature, layer],
   );
 
-  // Facing the country asked for in the address, once both the map and the country are known.
-  const faced = useRef(false);
-  useEffect(() => {
-    treeState.current = {
-      ...treeState.current,
-      world: worldById,
-      country: country?.feature ?? null,
-      drawn,
-    };
-  }, [worldById, country?.feature, drawn]);
-  const onMap = useCallback((controller: MapController | null) => {
-    map.current = controller;
-  }, []);
-  useEffect(() => {
-    if (faced.current || !country || !world || !map.current) return;
-    faced.current = true;
-    choose(country.feature);
-  });
-  // What the focus tree reads, kept current. Its places arriving moves nothing: the camera stays on
-  // the place that was chosen, whatever happens to be drawn inside it.
-
-  const openA2 = drawn ? (country?.region ?? null) : null;
   const shapes = useMemo<MapFeature[]>(() => {
-    const all = world ?? [];
-    const countries = all.filter((f) => f.id.startsWith("countries:"));
-    const rest = all.filter((f) => !f.id.startsWith("countries:"));
-    // Each lies over the one before, so each is its own layer (geo-kit never merges layers into one path).
-    const subdivisions = [...admin1]
-      .flatMap(([a2, features]) => (a2 === openA2 ? [] : features))
-      .map((f) => ({ ...f, layer: 1 }));
-    const base = [...countries, ...subdivisions, ...rest.map((f) => ({ ...f, layer: 2 }))];
-    if (!drawn) return base;
-    // The country's coarse outline from the world file (Natural Earth, a few dozen points for
-    // Liechtenstein) stays as plain land under its own places, so no gap shows where the two do not
-    // meet. It is never outlined as the selection (see `selected` below): that would be a second,
-    // mismatched border over the places.
-    return [
-      ...base,
-      ...drawn.features.features.map((f) => ({
-        id: SUB + f.properties.code,
-        geometry: f.geometry,
-        properties: {},
-        layer: 3,
-      })),
-    ];
-  }, [world, drawn, admin1, openA2]);
+    const base = world ?? [];
+    if (display.id === WORLD) return base;
+    const out: MapFeature[] = [...base];
+    if (display.geometry) {
+      out.push({ id: HERE + display.id, geometry: display.geometry, properties: {}, layer: 1 });
+    }
+    if (layer === "tax" && drawn && data) {
+      const prefix = display.id.startsWith("p:") ? `${display.id.slice(2)}/` : "";
+      for (const p of data.places) {
+        if (!p.slugPath.startsWith(prefix)) continue;
+        const area = drawn.areas.get(p.feature);
+        if (area) {
+          out.push({
+            id: UNDER + p.feature,
+            geometry: area.geometry as Geometry,
+            properties: {},
+            layer: 2,
+          });
+        }
+      }
+    }
+    for (const n of shown) {
+      if (n.geometry) out.push({ id: n.id, geometry: n.geometry, properties: {}, layer: 3 });
+    }
+    return out;
+  }, [world, display, shown, layer, drawn, data]);
 
   const fills = useMemo(() => {
     const out = new Map<string, string>();
     if (!colours) return out;
-    if (open) {
-      if (layer === "tax") {
-        for (const [code, fill] of tax.fills) out.set(SUB + code, fill);
-      } else {
-        for (const place of data?.places ?? []) out.set(SUB + place.feature, colours.scale[1]!);
-      }
-      return out;
-    }
     if (beyond) {
       // Only the places beyond the UN's member states, in one shade: their kind is said in the list.
       for (const [feature, region] of regionByFeature) {
@@ -423,233 +515,102 @@ export default function Atlas({ mode, initial = null, layer = "places" }: AtlasP
       }
       return out;
     }
-    for (const p of named) if (p.acts > 0) out.set(p.feature, shadeOf(p.acts, colours.scale));
-    // A subdivision is drawn over its country, so it wears the country's shade.
-    for (const [a2, features] of admin1) {
-      const fill = out.get(featureOfA2.get(a2) ?? "");
-      if (fill) for (const f of features) out.set(f.id, fill);
+    const painted = display.id === WORLD ? worldCountries : shown;
+    if (display.id !== WORLD) {
+      const here = fillOf(display);
+      if (here && here !== "transparent") out.set(HERE + display.id, here);
     }
+    for (const n of painted) {
+      const fill = fillOf(n);
+      if (fill) out.set(n.id, fill);
+    }
+    if (layer === "tax") for (const [code, fill] of tax.fills) out.set(UNDER + code, fill);
     return out;
-  }, [colours, open, layer, tax.fills, data, named, admin1, featureOfA2, beyond, regionByFeature]);
+  }, [colours, beyond, regionByFeature, display, worldCountries, shown, fillOf, layer, tax.fills]);
 
-  // A dot on each country Solon holds law for, so the small ones can be found; none inside a country.
+  // A dot on each country Solon holds something for, so the small ones can be found; a town is a dot.
   const dots = useMemo(() => {
-    if (open) return new Map<string, [number, number]>();
     if (beyond) {
-      // A dot where a place beyond the UN has no outline to fill: a proclaimed state, a special
-      // jurisdiction, a place that governs itself the world's outlines do not draw.
       return new Map(
-        WORLD.flatMap((r) => {
+        WORLD_REGIONS.flatMap((r) => {
           const point = r.point ?? (regionFeature(r) ? undefined : SELF_GOVERNING_POINTS[r.slug]);
-          return point && BEYOND_UN.has(kindOf(r)) ? [[`beyond:${r.slug}`, point] as const] : [];
+          return point && BEYOND_UN.has(kindOf(r)) ? [[`${BEYOND}${r.slug}`, point] as const] : [];
         }),
       );
     }
-    return new Map(
-      named.flatMap((p) => {
-        const shape = worldById.get(p.feature);
-        return p.acts > 0 && shape
-          ? [[p.feature, geoCentroid(shape.geometry as never) as [number, number]] as const]
-          : [];
-      }),
-    );
-  }, [open, named, worldById, beyond]);
-
-  const regionNames = useMemo(() => new Intl.DisplayNames([locale], { type: "region" }), [locale]);
-  const countryName = (a2: string | undefined): string => {
-    if (!a2) return "";
-    try {
-      return regionNames.of(a2) ?? a2;
-    } catch {
-      return a2;
+    if (display.id === WORLD) {
+      return new Map(
+        worldCountries.flatMap((n) =>
+          n.geometry && (isMetric ? metricByFeature.has(n.id) : n.law > 0)
+            ? [[n.id, geoCentroid(n.geometry as never) as [number, number]] as const]
+            : [],
+        ),
+      );
     }
-  };
+    return new Map(shown.flatMap((n) => (n.point ? [[n.id, n.point] as const] : [])));
+  }, [beyond, display.id, worldCountries, shown, isMetric, metricByFeature]);
 
-  // The names of a country's places, written on the map wherever one fits inside its shape.
+  // The names of the places shown, written inside each where it fits.
   const placeNames = useMemo(() => {
     const out = new Map<string, PlaceName>();
-    if (!open || !drawn || !data) return out;
-    for (const place of data.places) {
-      const area = drawn.areas.get(place.feature);
-      if (!area) continue;
-      out.set(SUB + place.feature, {
-        text: place.name,
-        point: geoCentroid(area.geometry as never) as [number, number],
-        bounds: area.bounds,
+    if (display.id === WORLD) return out;
+    for (const n of shown) {
+      const outline = outlineOf(n);
+      if (!outline) continue;
+      out.set(n.id, {
+        text: n.name,
+        point: geoCentroid(outline as never) as [number, number],
+        bounds: areaBounds(outline),
       });
     }
     return out;
-  }, [open, drawn, data]);
+  }, [display.id, shown]);
 
-  const placeByFeature = useMemo(
-    () => new Map((data?.places ?? []).map((p) => [p.feature, p])),
-    [data],
-  );
-  const describe = (id: string): string => {
-    if (id.startsWith(SUB)) {
-      const code = id.slice(SUB.length);
-      return layer === "tax"
-        ? tax.describe(code, tm("notYet"))
-        : (placeByFeature.get(code)?.name ?? "");
+  // The world's names (countries, and its great towns until a place below a country is open), and the towns shown.
+  const { labels, labelAt } = useMemo(() => {
+    const at = new Map<string, [number, number]>();
+    if (!labelData) return { labels: [] as MapLabel[], labelAt: at };
+    const deep = display.kind !== "world" && display.kind !== "country";
+    const openA2 = display.country ? a2OfFeature.get(display.country) : undefined;
+    const out = worldLabels(labelData, locale, radius).filter(
+      (l) =>
+        !l.id.startsWith("r:") &&
+        !(deep && l.id.startsWith("t:")) &&
+        // The open country is named in the bar above; its places carry the names on it.
+        l.id !== `c:${openA2}`,
+    );
+    for (const l of out) at.set(l.id, l.at);
+    for (const n of shown) {
+      if (!n.point) continue;
+      out.push({
+        id: n.id,
+        text: n.name,
+        at: n.point,
+        rank: 30 - Math.log10(Math.max(n.population ?? 1, 1)),
+        kind: "town",
+      });
+      at.set(n.id, n.point);
     }
-    if (id.startsWith(ADMIN1)) {
-      const region = regionByCode.get(id.slice(ADMIN1.length));
-      if (!region) return "";
-      const place = byFeature.get(featureOfA2.get(region.a2) ?? "");
-      const name = `${region.names[locale] ?? region.name}, ${countryName(region.a2)}`;
-      return place && place.own > 0 ? tg("held", { name, count: place.own }) : name;
-    }
-    const place = byFeature.get(id);
-    // The figure printed is the place's own law, as its place page and Law page print it; the
-    // shade is everything within it.
-    if (place && place.own > 0) return tg("held", { name: place.name, count: place.own });
-    const region = regionByFeature.get(id);
-    return region ? regionName(region, locale) : (place?.name ?? countryName(a2OfFeature.get(id)));
-  };
-
-  const onSelect = (id: string | null) => {
-    setNotice(null);
-    if (!id) {
-      setSelected(null);
-      return;
-    }
-    if (id.startsWith(SUB) || id.startsWith(BEYOND)) {
-      choose(id);
-      return;
-    }
-    // A subdivision answers for its country.
-    const countryFeature = id.startsWith(ADMIN1)
-      ? (featureOfA2.get(regionByCode.get(id.slice(ADMIN1.length))?.a2 ?? "") ?? "")
-      : id;
-    const place = byFeature.get(countryFeature);
-    if (place && (place.acts > 0 || place.pack)) {
-      if (place.key !== open) openCountry(place);
-      return;
-    }
-    // A country Solon holds nothing for yet: its own page says so, and can be shared.
-    const region = regionByFeature.get(countryFeature);
-    if (region) router.push(regionHref(region));
-    // Outside every list, it is still named and outlined, so a tap always answers.
-    else setSelected(id);
-  };
-
+    return { labels: out, labelAt: at };
+  }, [labelData, locale, radius, display.kind, display.country, a2OfFeature, shown]);
+  /**
+   * A name tapped on the map chooses the place it names when that place is one
+   * level down, else the place it stands in: "United States" written across the
+   * open country chooses the state under it, as a tap beside the name would.
+   */
   const onSelectLabel = (id: string) => {
-    if (!labelData || !cam) return;
-    const [kind, key] = [id.slice(0, 2), id.slice(2)];
-    const r = cam.radius;
-    if (kind === "c:") {
-      const feature = featureOfA2.get(key);
-      if (feature) onSelect(feature);
-      return;
-    }
-    if (kind === "r:") {
-      const region = regionByCode.get(key);
-      if (!region) return;
-      setSelected(ADMIN1 + key);
-      fly({ center: region.at, k: Math.max(cam.camera.k, zoomOfLevel(region.z + 1.5, r)) });
-      return;
-    }
-    if (kind === "g:") {
-      const [a2, i] = key.split(":");
-      const t = towns.get(a2 ?? "")?.[Number(i)];
-      if (t) fly({ center: [t[0], t[1]], k: Math.max(cam.camera.k * 2, zoomOfLevel(10, r)) });
-      return;
-    }
-    const town = labelData.towns[Number(key)];
-    if (town) fly({ center: town.at, k: Math.max(cam.camera.k * 1.5, zoomOfLevel(town.z + 2, r)) });
+    if (shown.some((n) => n.id === id)) return onSelect(id);
+    const at = labelAt.get(id);
+    if (!at) return;
+    const holder = shown.find((n) => {
+      const outline = outlineOf(n);
+      return outline && areaHolds(outline, at);
+    });
+    if (holder) onSelect(holder.id);
   };
-
-  const showPlace = (place: MapPlace) => {
-    setNotice(null);
-    setView("map");
-    choose(SUB + place.feature);
-  };
-  const showAddress = (hit: AddressHit) => {
-    const [x, y] = hit.position;
-    const holder = [...(drawn?.areas ?? [])].find(
-      ([code, area]) =>
-        tax.byFeature.has(code) &&
-        x >= area.bounds[0] &&
-        x <= area.bounds[2] &&
-        y >= area.bounds[1] &&
-        y <= area.bounds[3] &&
-        areaHolds(area.geometry, hit.position),
-    );
-    if (!holder) {
-      setNotice(tm("addressOutside", { address: hit.label }));
-      return;
-    }
-    setNotice(null);
-    setView("map");
-    choose(SUB + holder[0]);
-    // The address, not the whole place, is what was asked for: the one choice that frames closer.
-    fly(
-      cameraForBounds(
-        [x - ADDRESS_SPAN, y - ADDRESS_SPAN, x + ADDRESS_SPAN, y + ADDRESS_SPAN],
-        ATLAS_LIMITS,
-        0.6,
-      ),
-    );
-  };
-
-  const backToWorld = () => {
-    setOpen(null);
-    setNotice(null);
-    treeState.current = { ...treeState.current, country: null, drawn: null };
-    choose(null);
-  };
-
-  const limit = REGISTER_POLICY_DEFAULTS.compareLimit;
-  const toggleCompare = (place: MapPlace) =>
-    setTray((current) =>
-      current.some((p) => p.slugPath === place.slugPath)
-        ? current.filter((p) => p.slugPath !== place.slugPath)
-        : current.length < limit
-          ? [...current, place]
-          : current,
-    );
-
-  const selectedRow = selected ? tax.byFeature.get(selected.slice(SUB.length)) : undefined;
-  const selectedTotal =
-    selectedRow?.estimate.kind === "estimate" ? selectedRow.estimate.estimate.total : null;
-  const rank =
-    selectedTotal === null
-      ? null
-      : {
-          rank: tax.totals.filter((total) => total < selectedTotal - 0.5).length + 1,
-          count: tax.totals.length,
-        };
-  const caption =
-    data && tax.taxPack && tax.money
-      ? tax.example
-        ? tm("legendExample", {
-            amount: formatMoney(tax.taxPack.exampleBase!, tax.money),
-            year: data.period.slice(0, 4),
-          })
-        : data.earlierYear
-          ? tm("legendEarlier", { year: data.period.slice(0, 4) })
-          : tm("legend", { year: data.period.slice(0, 4) })
-      : "";
-
-  const labels = useMemo(
-    () =>
-      labelData
-        ? [
-            ...worldLabels(
-              labelData,
-              locale,
-              radius,
-              new Set(openA2 ? [openA2] : []),
-              new Set(towns.keys()),
-            ),
-            ...[...towns].flatMap(([a2, list]) => townLabels(a2, list, radius)),
-          ]
-        : [],
-    [labelData, locale, radius, openA2, towns],
-  );
   const styles = useMemo(
     () =>
-      tokens && colours
+      tokens
         ? labelStyles({
             text: tokens.text,
             muted: tokens.muted,
@@ -658,23 +619,31 @@ export default function Atlas({ mode, initial = null, layer = "places" }: AtlasP
             font: tokens.font,
           })
         : null,
-    [tokens, colours],
+    [tokens],
   );
   const palette = useMemo(() => {
     if (!colours || !tokens) return null;
-    const p = atlasPalette(colours, tokens);
-    // Inside an open country its places carry the colour; a wash over the whole country would hide it.
-    return open ? { ...p, selectedFill: undefined } : p;
-  }, [colours, tokens, open]);
-  // What the chosen place is part of, drawn faintly round it (geo-kit's `context`, nearest first).
+    return atlasPalette(colours, tokens);
+  }, [colours, tokens]);
+  // The place open, outlined round its places, so they are seen as its parts.
   const contextOutlines = useMemo(
-    () =>
-      (focusView?.context ?? []).flatMap((id) => {
-        const shape = worldById.get(id);
-        return shape ? [shape.geometry] : [];
-      }),
-    [focusView, worldById],
+    () => (display.id !== WORLD && display.geometry ? [display.geometry] : []),
+    [display],
   );
+
+  const describe = (id: string): string => {
+    if (id.startsWith(UNDER)) {
+      return layer === "tax" ? tax.describe(id.slice(UNDER.length), tm("notYet")) : "";
+    }
+    const n = drill.node(id);
+    if (!n) return "";
+    if (isMetric) {
+      const v = metricByFeature.get(id);
+      return v ? `${v.name}: ${v.text}` : n.name;
+    }
+    return n.law > 0 ? tg("held", { name: n.name, count: n.law }) : n.name;
+  };
+
   const ready = colours && tokens && palette && world && !broken;
   const canvas = ready ? (
     <AtlasCanvas
@@ -682,24 +651,28 @@ export default function Atlas({ mode, initial = null, layer = "places" }: AtlasP
       fills={fills}
       palette={palette}
       dots={dots}
-      dotColour={colours.selected}
+      dotColour={tokens.text}
       names={placeNames}
       nameColour={tokens.text}
-      nameHalo={tokens.page}
-      // A country with its own places drawn is not outlined itself: its coarse edge would be a second
-      // border over theirs. Its places, and the one chosen among them, carry the outline.
-      selected={drawn && selected === country?.feature ? null : selected}
+      nameHalo={tokens.land}
+      selected={marked}
       context={contextOutlines}
       onMap={onMap}
       home={HOME}
-      spin={!open}
+      spin={focus === WORLD}
       onSelect={onSelect}
       labels={labels}
       labelStyles={styles}
       onSelectLabel={onSelectLabel}
       onCamera={onCamera}
       describe={describe}
-      label={country ? t("mapLabelCountry", { country: country.name }) : tg("label")}
+      label={
+        isMetric
+          ? (metric?.label ?? tg("label"))
+          : focus === WORLD
+            ? tg("label")
+            : t("mapLabelCountry", { country: focusNode.name })
+      }
       zoomIn={tg("zoomIn")}
       zoomOut={tg("zoomOut")}
       home_={tg("home")}
@@ -711,54 +684,208 @@ export default function Atlas({ mode, initial = null, layer = "places" }: AtlasP
     </div>
   );
 
+  // What the colours say, under the globe on every page; the tax layer's own key says it inside a country.
+  const legend: { title: string; items: LegendItem[] } | null = !colours
+    ? null
+    : isMetric && metric
+      ? {
+          title: metric.legend.caption,
+          items: [
+            { colour: colours.scale[0]!, label: metric.legend.low },
+            { colour: colours.scale.at(-1)!, label: metric.legend.high },
+            { colour: colours.noData, label: metric.legend.none },
+          ],
+        }
+      : beyond
+        ? {
+            title: t("showLabel"),
+            items: [{ colour: colours.scale.at(-1)!, label: t("showBeyond") }],
+          }
+        : layer === "tax" && focus !== WORLD
+          ? null
+          : {
+              title: t("legendTitle"),
+              items: lawLegend(
+                colours,
+                (from, to) =>
+                  to === null ? t("legendFrom", { from }) : t("legendRange", { from, to }),
+                t("legendNone"),
+              ),
+            };
+
+  // The tax card for a drawn place chosen on the tax layer.
+  const selectedRow =
+    layer === "tax" && focusNode.feature ? tax.byFeature.get(focusNode.feature) : undefined;
+  const selectedTotal =
+    selectedRow?.estimate.kind === "estimate" ? selectedRow.estimate.estimate.total : null;
+  const rank =
+    selectedTotal === null
+      ? null
+      : {
+          rank: tax.totals.filter((total) => total < selectedTotal - 0.5).length + 1,
+          count: tax.totals.length,
+        };
+  const [tray, setTray] = useState<MapPlace[]>([]);
+  const limit = REGISTER_POLICY_DEFAULTS.compareLimit;
+  const toggleCompare = (place: MapPlace) =>
+    setTray((current) =>
+      current.some((p) => p.slugPath === place.slugPath)
+        ? current.filter((p) => p.slugPath !== place.slugPath)
+        : current.length < limit
+          ? [...current, place]
+          : current,
+    );
+
+  /** Open a drawn place found by name or address: every level above it opens on the way. */
+  const reach = (place: MapPlace) => {
+    if (!countryId) return null;
+    const parts = place.slugPath.split("/");
+    let at = countryId;
+    for (let n = 2; n <= parts.length; n++) {
+      const id = `p:${parts.slice(0, n).join("/")}`;
+      if (drill.children(at).some((c) => c.id === id)) at = id;
+    }
+    return at;
+  };
+  const showPlace = (place: MapPlace) => {
+    setView("map");
+    const id = reach(place);
+    if (id) goTo(id);
+  };
+  const showAddress = (hit: AddressHit) => {
+    const [x, y] = hit.position;
+    const holder = [...(drawn?.areas ?? [])].find(
+      ([, area]) =>
+        x >= area.bounds[0] &&
+        x <= area.bounds[2] &&
+        y >= area.bounds[1] &&
+        y <= area.bounds[3] &&
+        areaHolds(area.geometry, hit.position),
+    );
+    const place = holder ? placeByFeature.get(holder[0]) : undefined;
+    if (!place) {
+      setNotice(tm("addressOutside", { address: hit.label }));
+      return;
+    }
+    // The address, not the whole place, is what was asked for: the one choice that frames closer.
+    nextCamera.current = cameraForBounds(
+      [x - ADDRESS_SPAN, y - ADDRESS_SPAN, x + ADDRESS_SPAN, y + ADDRESS_SPAN],
+      ATLAS_LIMITS,
+      0.6,
+    );
+    framed.current = "";
+    showPlace(place);
+  };
+
+  // What the globe is showing, over it: where you are, the way back, and the place's page.
+  const parentNode = level.parent;
+  const parentName = parentNode && parentNode.id !== WORLD ? parentNode.name : t("world");
+  const metricValue = isMetric ? metricByFeature.get(focus) : undefined;
+  const hint =
+    focus === WORLD
+      ? t("tapCountry")
+      : loadingFocus
+        ? t("loadingInside", { place: focusNode.name })
+        : focusChildren.length > 0
+          ? t("tapInside", { place: focusNode.name })
+          : null;
+  const bar = (
+    <div className="space-y-2" aria-live="polite" data-testid="globe-bar">
+      <div className="flex min-h-11 items-center gap-2">
+        {focus !== WORLD && (
+          <button
+            type="button"
+            onClick={back}
+            data-testid="globe-back"
+            className="btn-secondary min-h-11 min-w-11 shrink-0 px-3"
+            aria-label={t("back", { place: parentName })}
+          >
+            <span aria-hidden>←</span>
+            <span aria-hidden className="ml-1 hidden max-w-40 truncate sm:inline">
+              {parentName}
+            </span>
+          </button>
+        )}
+        <div className="min-w-0 flex-1">
+          <p className="truncate font-semibold text-fg-primary" data-testid="globe-place">
+            {focus === WORLD ? t("world") : focusNode.name}
+          </p>
+          {hint && <p className="text-xs text-fg-tertiary">{hint}</p>}
+        </div>
+      </div>
+      {focusNode.kind === "town" && (
+        <p className="text-sm text-fg-secondary">
+          {focusNode.population ? `${t("population", { count: focusNode.population })} · ` : ""}
+          {t("notHeld", { place: focusNode.name })}
+        </p>
+      )}
+      {metricValue ? (
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <p className="mb-0 text-fg-primary">
+            <span className="font-semibold">{metricValue.name}</span>: {metricValue.text}{" "}
+            <span className="text-fg-tertiary">({metricValue.year})</span>
+          </p>
+          <button
+            type="button"
+            className="btn-secondary min-h-11"
+            onClick={() => router.push(metricValue.href)}
+          >
+            {metric?.open}
+          </button>
+        </div>
+      ) : (
+        !isMetric &&
+        focusNode.href && (
+          <Link
+            href={focusNode.href}
+            data-testid="globe-profile"
+            className="btn-primary min-h-11 w-full justify-center sm:w-auto"
+          >
+            {tm("openPlace", { place: focusNode.name })}
+          </Link>
+        )
+      )}
+    </div>
+  );
+  const legendBlock = legend && <GlobeLegend title={legend.title} items={legend.items} />;
+
   if (mode === "preview") {
     return (
-      <figure className="w-full">
-        <div className="relative aspect-square w-full">{canvas}</div>
-        <figcaption className="mt-2 text-xs text-fg-tertiary">{tg("credit")}</figcaption>
+      <figure className="w-full space-y-3">
+        {bar}
+        <div className="relative aspect-square w-full overflow-hidden rounded-surface border border-default bg-surface-raised sm:aspect-[4/3]">
+          {canvas}
+        </div>
+        {legendBlock}
+        <figcaption className="text-xs text-fg-tertiary">{tg("credit")}</figcaption>
       </figure>
     );
   }
 
-  const beyondPlaces = new Map<PlaceKind, typeof WORLD>();
-  for (const r of WORLD) {
+  const beyondPlaces = new Map<PlaceKind, WorldRegion[]>();
+  for (const r of WORLD_REGIONS) {
     const kind = kindOf(r);
     if (BEYOND_UN.has(kind)) beyondPlaces.set(kind, [...(beyondPlaces.get(kind) ?? []), r]);
   }
   for (const list of beyondPlaces.values()) {
-    (list as WorldRegion[]).sort((a, b) =>
-      regionName(a, locale).localeCompare(regionName(b, locale), locale),
-    );
+    list.sort((a, b) => regionName(a, locale).localeCompare(regionName(b, locale), locale));
   }
   const held = named
     .filter((p) => (layer === "tax" ? p.drawn : p.acts > 0 || p.pack))
     .sort((a, b) => b.own - a.own || b.acts - a.acts);
-  const countryPage = pageOf(country);
-  const selectedPlace = selected?.startsWith(SUB)
-    ? placeByFeature.get(selected.slice(SUB.length))
-    : undefined;
-  // A place with no outline, only a dot (South Ossetia): chosen like any other, it offers its page.
-  const selectedDot = selected?.startsWith(BEYOND)
-    ? WORLD.find((r) => `${BEYOND}${r.slug}` === selected)
-    : undefined;
-  const card = selectedPlace
-    ? {
-        name: selectedPlace.name,
-        parentName: selectedPlace.parentName,
-        href: placeHref(selectedPlace.canonicalPath),
-      }
-    : selectedDot
-      ? {
-          name: regionName(selectedDot, locale),
-          parentName: null,
-          href: regionHref(selectedDot),
-        }
-      : null;
-  const pageLink = country && countryPage && (
-    <Link href={countryPage} className="btn-primary min-h-11 w-full justify-center">
-      {t("pageOpen", { country: country.name })}
-    </Link>
-  );
+  const loading = Boolean(countryId && country?.pack && country.drawn && !countryLoaded);
+  const failed = Boolean(countryLoaded?.failed);
+  const caption =
+    data && tax.taxPack && tax.money
+      ? tax.example
+        ? tm("legendExample", {
+            amount: formatMoney(tax.taxPack.exampleBase!, tax.money),
+            year: data.period.slice(0, 4),
+          })
+        : data.earlierYear
+          ? tm("legendEarlier", { year: data.period.slice(0, 4) })
+          : tm("legend", { year: data.period.slice(0, 4) })
+      : "";
   const sourceList = data && data.sources.length > 0 && (
     <details className="rounded-surface border border-default bg-surface-base p-5 text-sm">
       <summary className="cursor-pointer font-semibold text-fg-primary">
@@ -769,50 +896,64 @@ export default function Atlas({ mode, initial = null, layer = "places" }: AtlasP
       </div>
     </details>
   );
+  // Everything one level down, as a list too: the same choices as the map, by keyboard or by name.
+  const inside = focusChildren.length > 0 && focus !== WORLD && (
+    <details
+      open={focusChildren.length <= PLACE_LIST_OPEN}
+      className="rounded-surface border border-default bg-surface-base text-sm"
+    >
+      <summary className="min-h-11 cursor-pointer px-5 py-3 font-semibold text-fg-primary">
+        {t("inside", { place: focusNode.name, count: focusChildren.length })}
+      </summary>
+      <ul className="divide-y divide-default border-t border-default">
+        {[...focusChildren]
+          .sort((a, b) => a.name.localeCompare(b.name, locale))
+          .map((n) => (
+            <li key={n.id}>
+              <button
+                type="button"
+                onClick={() => goTo(n.id)}
+                className="flex min-h-11 w-full items-center justify-between gap-3 px-5 py-3 text-left text-fg-primary hover:bg-surface-raised"
+              >
+                <span>{n.name}</span>
+                {n.law > 0 && (
+                  <span className="text-xs text-fg-tertiary">
+                    {t("lawCount", { count: n.law })}
+                  </span>
+                )}
+              </button>
+            </li>
+          ))}
+      </ul>
+    </details>
+  );
 
-  const head = country ? (
-    <>
-      <div className="space-y-2">
-        <button
-          type="button"
-          onClick={backToWorld}
-          className="text-sm text-fg-secondary hover:text-fg-primary hover:underline"
-        >
-          ← {t("world")}
-        </button>
-        <h2 className="headline text-2xl text-fg-primary">{country.name}</h2>
-      </div>
-
-      {layer === "places" && (
-        <>
-          {pageLink}
-          <section className="space-y-2 rounded-surface border border-default bg-surface-base p-5">
-            <h3 className="font-semibold text-fg-primary">{t("lawTitle")}</h3>
-            {country.acts === 0 ? (
-              <p className="text-sm text-fg-secondary">{t("lawNone", { country: country.name })}</p>
-            ) : country.below > 0 ? (
-              // The nation's count is the one its Law page shows; what lies below it is said apart.
-              <>
-                <p className="text-sm text-fg-secondary">
-                  {t("lawNation", { count: country.own })}
-                </p>
-                <p className="text-sm text-fg-secondary">
-                  {t("lawBelow", { count: country.below })}
-                </p>
-              </>
-            ) : (
-              <p className="text-sm text-fg-secondary">{t("lawHeld", { count: country.own })}</p>
-            )}
-            <Link
-              href={`/law/place/${country.key}`}
-              className="inline-block text-sm font-semibold text-fg-primary hover:underline"
-            >
-              {t("lawOpen")} →
-            </Link>
-          </section>
-        </>
+  const head = countryNode ? (
+    <div className="space-y-4">
+      <h2 className="headline text-2xl text-fg-primary">{countryNode.name}</h2>
+      {layer === "places" && country && (
+        <section className="space-y-2 rounded-surface border border-default bg-surface-base p-5">
+          <h3 className="font-semibold text-fg-primary">{t("lawTitle")}</h3>
+          {country.acts === 0 ? (
+            <p className="text-sm text-fg-secondary">{t("lawNone", { country: country.name })}</p>
+          ) : country.below > 0 ? (
+            // The nation's count is the one its Law page shows; what lies below it is said apart.
+            <>
+              <p className="text-sm text-fg-secondary">{t("lawNation", { count: country.own })}</p>
+              <p className="text-sm text-fg-secondary">{t("lawBelow", { count: country.below })}</p>
+            </>
+          ) : (
+            <p className="text-sm text-fg-secondary">{t("lawHeld", { count: country.own })}</p>
+          )}
+          <Link
+            href={`/law/place/${country.key}`}
+            className="inline-block text-sm font-semibold text-fg-primary hover:underline"
+          >
+            {t("lawOpen")} →
+          </Link>
+        </section>
       )}
-    </>
+    </div>
   ) : (
     <>
       <div className="space-y-2">
@@ -835,7 +976,7 @@ export default function Atlas({ mode, initial = null, layer = "places" }: AtlasP
               type="button"
               aria-pressed={show === v}
               onClick={() => setShow(v)}
-              className={`min-h-10 rounded-control px-4 text-sm font-semibold ${
+              className={`min-h-11 rounded-control px-4 text-sm font-semibold ${
                 show === v ? "bg-accent text-on-accent" : "text-fg-primary hover:bg-surface-raised"
               }`}
             >
@@ -847,60 +988,39 @@ export default function Atlas({ mode, initial = null, layer = "places" }: AtlasP
     </>
   );
 
-  const rest = country ? (
+  const rest = countryNode ? (
     <>
+      {inside}
       {layer === "places" ? (
-        <>
-          {country.pack && (
-            <section className="space-y-2 rounded-surface border border-default bg-surface-base p-5">
-              <h3 className="font-semibold text-fg-primary">{t("placesTitle")}</h3>
-              <p className="text-sm text-fg-secondary">
-                {loading
-                  ? tm("loading")
-                  : drawn && data
-                    ? t("placesDrawn", { level: data.levelName })
+        country?.pack && (
+          <section className="space-y-2 rounded-surface border border-default bg-surface-base p-5">
+            <h3 className="font-semibold text-fg-primary">{t("placesTitle")}</h3>
+            <p className="text-sm text-fg-secondary">
+              {loading
+                ? tm("loading")
+                : drawn && data
+                  ? t("placesDrawn", { level: data.levelName })
+                  : failed
+                    ? tm("loadError")
                     : t("placesNotDrawn")}
-              </p>
-              {drawn && data?.taxPack && (
-                <Link
-                  href={`/places/tax?in=${country.key}`}
-                  className="inline-block text-sm font-semibold text-fg-primary hover:underline"
-                >
-                  {t("taxOpen", { country: country.name })} →
-                </Link>
-              )}
-            </section>
-          )}
-          {drawn && data && data.places.length > 0 && (
-            <details
-              open={data.places.length <= PLACE_LIST_OPEN}
-              className="rounded-surface border border-default bg-surface-base text-sm"
-            >
-              <summary className="min-h-11 cursor-pointer px-5 py-3 font-semibold text-fg-primary">
-                {t("placesList", { count: data.places.length })}
-              </summary>
-              <ul className="divide-y divide-default border-t border-default">
-                {[...data.places]
-                  .sort((a, b) => a.name.localeCompare(b.name, locale))
-                  .map((place) => (
-                    <li key={place.slugPath}>
-                      <Link
-                        href={placeHref(place.canonicalPath)}
-                        className="flex min-h-11 items-center px-5 py-3 text-fg-primary hover:bg-surface-raised"
-                      >
-                        {place.name}
-                      </Link>
-                    </li>
-                  ))}
-              </ul>
-            </details>
-          )}
-        </>
+            </p>
+            {drawn && data?.taxPack && (
+              <Link
+                href={`/places/tax?in=${country.key}`}
+                className="inline-block text-sm font-semibold text-fg-primary hover:underline"
+              >
+                {t("taxOpen", { country: country.name })} →
+              </Link>
+            )}
+          </section>
+        )
       ) : (
         <>
           {loading && <p className="text-sm text-fg-secondary">{tm("loading")}</p>}
           {!loading && !(drawn && tax.taxPack) && (
-            <p className="text-sm text-fg-secondary">{t("taxNone", { country: country.name })}</p>
+            <p className="text-sm text-fg-secondary">
+              {t("taxNone", { country: countryNode.name })}
+            </p>
           )}
           {drawn && tax.taxPack && tax.input && (
             <TaxSituation
@@ -917,26 +1037,11 @@ export default function Atlas({ mode, initial = null, layer = "places" }: AtlasP
               {t("taxSameEverywhere", { amount: formatMoney(tax.totals[0]!, tax.money) })}
             </p>
           ) : null}
-          {drawn &&
-            tax.taxPack &&
-            colours &&
-            tax.money &&
-            tax.totals.length > 0 &&
-            tax.totals[0] !== tax.totals.at(-1) && (
-              <MapLegend
-                breaks={tax.breaks}
-                range={[tax.totals[0]!, tax.totals.at(-1)!]}
-                colours={colours}
-                money={tax.money}
-                caption={caption}
-              />
-            )}
           {drawn && tax.taxPack && (
             <p className="text-xs text-fg-tertiary">
               {tax.taxPack.excludes} {tc("disclaimer")} {tc("privacy")}
             </p>
           )}
-          {pageLink}
         </>
       )}
       {sourceList}
@@ -976,7 +1081,7 @@ export default function Atlas({ mode, initial = null, layer = "places" }: AtlasP
           <li key={p.key}>
             <button
               type="button"
-              onClick={() => openCountry(p)}
+              onClick={() => goTo(p.feature)}
               className="flex min-h-11 w-full items-center justify-between gap-3 px-5 py-3 text-left hover:bg-surface-raised"
             >
               <span className="font-medium text-fg-primary">{p.name}</span>
@@ -1003,9 +1108,6 @@ export default function Atlas({ mode, initial = null, layer = "places" }: AtlasP
   return (
     <div className="space-y-4">
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-start">
-        <div className="space-y-6 lg:col-start-2 lg:row-start-1" aria-live="polite">
-          {head}
-        </div>
         <div className="space-y-3 lg:col-start-1 lg:row-span-2 lg:row-start-1">
           {drawn && data && (
             <div className="flex flex-wrap items-center gap-3">
@@ -1024,7 +1126,7 @@ export default function Atlas({ mode, initial = null, layer = "places" }: AtlasP
                       type="button"
                       aria-pressed={view === v}
                       onClick={() => setView(v)}
-                      className={`min-h-10 rounded-control px-4 text-sm font-semibold ${
+                      className={`min-h-11 rounded-control px-4 text-sm font-semibold ${
                         view === v
                           ? "bg-accent text-on-accent"
                           : "text-fg-primary hover:bg-surface-raised"
@@ -1042,68 +1144,56 @@ export default function Atlas({ mode, initial = null, layer = "places" }: AtlasP
               {notice}
             </p>
           )}
+          {bar}
           {layer === "tax" && view === "list" && drawn && data ? (
             <MapList rows={tax.rows} levelName={data.levelName} onShow={showPlace} />
           ) : (
             <div className="relative h-[60vh] min-h-80 overflow-hidden rounded-surface border border-default bg-surface-raised">
               {canvas}
-              {layer === "tax" && selectedRow && (
-                <div className="absolute inset-x-3 bottom-3 sm:right-auto sm:w-80">
-                  <MapCard
-                    place={selectedRow.place}
-                    estimate={selectedRow.estimate}
-                    taxPack={tax.taxPack}
-                    rank={rank}
-                    aboveCheapest={
-                      selectedTotal === null || tax.totals.length === 0
-                        ? null
-                        : selectedTotal - tax.totals[0]!
-                    }
-                    example={tax.example}
-                    compare={{
-                      holds: tray.some((p) => p.slugPath === selectedRow.place.slugPath),
-                      full: tray.length >= limit,
-                      toggle: () => toggleCompare(selectedRow.place),
-                    }}
-                    onClose={() => setSelected(null)}
-                  />
-                </div>
-              )}
-              {layer === "places" && card && (
-                <div className="absolute inset-x-3 bottom-3 sm:right-auto sm:w-80">
-                  <section
-                    aria-labelledby="atlas-place-title"
-                    className="space-y-3 rounded-surface border border-default bg-surface-overlay p-4"
-                  >
-                    <div className="flex items-start justify-between gap-3">
-                      <div>
-                        <h2 id="atlas-place-title" className="font-semibold text-fg-primary">
-                          {card.name}
-                        </h2>
-                        {card.parentName && (
-                          <p className="text-sm text-fg-tertiary">{card.parentName}</p>
-                        )}
-                      </div>
-                      <button
-                        type="button"
-                        onClick={() => setSelected(null)}
-                        aria-label={tm("close")}
-                        className="-m-2 inline-flex min-h-11 min-w-11 items-center justify-center rounded-control text-fg-secondary hover:bg-surface-raised"
-                      >
-                        <span aria-hidden>×</span>
-                      </button>
-                    </div>
-                    <Link href={card.href} className="btn-primary min-h-11">
-                      {tm("openPlace", { place: card.name })}
-                    </Link>
-                  </section>
-                </div>
-              )}
             </div>
           )}
+          {selectedRow && (
+            <MapCard
+              place={selectedRow.place}
+              estimate={selectedRow.estimate}
+              taxPack={tax.taxPack}
+              rank={rank}
+              aboveCheapest={
+                selectedTotal === null || tax.totals.length === 0
+                  ? null
+                  : selectedTotal - tax.totals[0]!
+              }
+              example={tax.example}
+              compare={{
+                holds: tray.some((p) => p.slugPath === selectedRow.place.slugPath),
+                full: tray.length >= limit,
+                toggle: () => toggleCompare(selectedRow.place),
+              }}
+              onClose={back}
+            />
+          )}
+          {legendBlock}
+          {layer === "tax" &&
+            drawn &&
+            tax.taxPack &&
+            colours &&
+            tax.money &&
+            tax.totals.length > 0 &&
+            tax.totals[0] !== tax.totals.at(-1) && (
+              <MapLegend
+                breaks={tax.breaks}
+                range={[tax.totals[0]!, tax.totals.at(-1)!]}
+                colours={colours}
+                money={tax.money}
+                caption={caption}
+              />
+            )}
           <p className="text-xs text-fg-tertiary">{tg("credit")}</p>
         </div>
 
+        <div className="space-y-6 lg:col-start-2 lg:row-start-1" aria-live="polite">
+          {head}
+        </div>
         <div className="space-y-6 lg:col-start-2 lg:row-start-2" aria-live="polite">
           {rest}
         </div>
