@@ -87,7 +87,7 @@ export const CANNABIS_ASSESSMENTS: readonly CuratedRecordInput[] = [
         en: "Two short articles of the federal Narcotics Act state the fine and the exempt amount; the fixed fine is a line of the federal ordinance.",
       },
       reading: {
-        en: "Federal law, the same in every canton and commune. Using cannabis is punished with a fine (Art. 19a), adults are fined CHF 100 on the spot (fixed-fine ordinance, item 8001), and preparing up to 10 grams for one's own use is not punishable (Art. 19b). A fine with a small amount exempt by law: point 1. Selling and growing stay forbidden outside medical use and the trials Art. 8a allows.",
+        en: "Federal law, the same in every canton and commune. Using cannabis is punished with a fine (Art. 19a), CHF 100 on the spot under the fixed-fine ordinance (item 8001), and preparing up to 10 grams for one's own use is not punishable (Art. 19b). A fine with a small amount exempt by law: point 1. Selling and growing stay forbidden outside medical use and the trials Art. 8a allows.",
       },
       provisions: [
         { act: BETMG, provision: "art_19_a", label: "BetmG Art. 19a" },
@@ -322,12 +322,12 @@ export const CANNABIS_ENFORCEMENT: readonly CuratedRecordInput[] = [
       to: "2026-10-31",
       form: "practice",
       summary: {
-        en: "Under a federally authorised trial, enrolled adults who already use cannabis may buy it legally in the city at pharmacies, the city's drug information centre and social clubs, from March 2023 to October 2026.",
+        en: "Under a federally authorised trial that ran from March 2023 to October 2026, enrolled adults who already used cannabis could buy it legally in the city, at pharmacies, the city's drug information centre and social clubs.",
       },
       statedBy: "Bundesamt für Gesundheit (BAG)",
       confidence: "high",
       confidenceNote: {
-        en: "The federal health office describes its own authorisation. It applies to enrolled participants only, not to every resident.",
+        en: "The federal health office describes its own authorisation. It applied to enrolled participants only, not to every resident, and its stated end has passed.",
       },
       evidence: [ZURICAN],
     },
