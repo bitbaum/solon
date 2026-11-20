@@ -23,6 +23,11 @@ export interface CompareColumn {
   parentName: string | null;
   packKey: string;
   packName: string;
+  /**
+   * The place and every place it lies in, from the country down to itself: what the
+   * reader switches between in one tap, and which places' records apply to it.
+   */
+  chain: { id: string; slugPath: string; name: string; levelName: string }[];
   /** The places in its chain that levy tax, from the root down. */
   taxedBy: ComparePlaceRef[];
   /** The facts its pack's tax model reads, in the model's terms. */

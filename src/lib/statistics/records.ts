@@ -192,6 +192,12 @@ export const enforcementBodySchema = z.object({
   summary: localizedTextSchema,
   /** Who says so: the publisher whose statement this is. */
   statedBy: z.string().min(1),
+  /**
+   * How far the statement bears on the provision: a count of the very offence is high, a count
+   * of every drug offence low. Practice is soft data and always says how soft, and why.
+   */
+  confidence: z.enum(ASSESSMENT_CONFIDENCES),
+  confidenceNote: localizedTextSchema,
   evidence: z.array(evidenceSchema).min(1),
 });
 

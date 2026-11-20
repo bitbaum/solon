@@ -203,6 +203,8 @@ describe("the curated records", () => {
               form: "rate",
               summary: { en: "s" },
               statedBy: "S",
+              confidence: "low",
+              confidenceNote: { en: "c" },
               evidence,
             },
           },

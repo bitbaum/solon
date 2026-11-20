@@ -14,6 +14,7 @@ import { ACT_IDENTIFIER_SCHEMES, LAW_AUTHORITIES } from "@/lib/config/law";
 import { placesConfig } from "@/lib/config/places";
 import { defineCuratedRecords, type CuratedRecordInput } from "@/lib/statistics/records";
 import { ASSESSMENT_RECORDS } from "./assessments";
+import { CANNABIS_ASSESSMENTS, CANNABIS_ENFORCEMENT } from "./assessments-cannabis";
 import { EXIT_ASSESSMENTS } from "./assessments-exit";
 import { HEALTH_ASSESSMENTS } from "./assessments-health";
 import { PENSION_ASSESSMENTS } from "./assessments-pension";
@@ -29,6 +30,8 @@ const RECORDS: readonly CuratedRecordInput[] = [
   ...HEALTH_ASSESSMENTS,
   ...EXIT_ASSESSMENTS,
   ...PENSION_ASSESSMENTS,
+  ...CANNABIS_ASSESSMENTS,
+  ...CANNABIS_ENFORCEMENT,
   {
     // Read 2026-11-08: DBG (SR 642.11) Art. 36 in the version in force from
     // 2026-09-02 states the federal income tax tariff for a single person.

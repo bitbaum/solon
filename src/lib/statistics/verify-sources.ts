@@ -84,6 +84,75 @@ export function collectEvidence(records: readonly CuratedRecord[]): EvidenceItem
   return [...byUrl.values()];
 }
 
+/**
+ * Named entities a publisher may write instead of the character. gesetze.li writes every
+ * umlaut as one (`&uuml;`), so without the Latin-1 letters no German word on it could match.
+ */
+const LATIN_1_LETTERS = "ÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏÐÑÒÓÔÕÖØÙÚÛÜÝÞßàáâãäåæçèéêëìíîïðñòóôõöøùúûüýþÿ";
+const LATIN_1_NAMES = [
+  "Agrave",
+  "Aacute",
+  "Acirc",
+  "Atilde",
+  "Auml",
+  "Aring",
+  "AElig",
+  "Ccedil",
+  "Egrave",
+  "Eacute",
+  "Ecirc",
+  "Euml",
+  "Igrave",
+  "Iacute",
+  "Icirc",
+  "Iuml",
+  "ETH",
+  "Ntilde",
+  "Ograve",
+  "Oacute",
+  "Ocirc",
+  "Otilde",
+  "Ouml",
+  "Oslash",
+  "Ugrave",
+  "Uacute",
+  "Ucirc",
+  "Uuml",
+  "Yacute",
+  "THORN",
+  "szlig",
+  "agrave",
+  "aacute",
+  "acirc",
+  "atilde",
+  "auml",
+  "aring",
+  "aelig",
+  "ccedil",
+  "egrave",
+  "eacute",
+  "ecirc",
+  "euml",
+  "igrave",
+  "iacute",
+  "icirc",
+  "iuml",
+  "eth",
+  "ntilde",
+  "ograve",
+  "oacute",
+  "ocirc",
+  "otilde",
+  "ouml",
+  "oslash",
+  "ugrave",
+  "uacute",
+  "ucirc",
+  "uuml",
+  "yacute",
+  "thorn",
+  "yuml",
+];
 const ENTITIES: Record<string, string> = {
   amp: "&",
   lt: "<",
@@ -92,6 +161,17 @@ const ENTITIES: Record<string, string> = {
   apos: "'",
   nbsp: " ",
   sect: "§",
+  laquo: "«",
+  raquo: "»",
+  ndash: "–",
+  mdash: "—",
+  rsquo: "’",
+  lsquo: "‘",
+  rdquo: "”",
+  ldquo: "“",
+  hellip: "…",
+  euro: "€",
+  ...Object.fromEntries(LATIN_1_NAMES.map((name, i) => [name, LATIN_1_LETTERS[i]!])),
 };
 
 /**
@@ -110,7 +190,10 @@ export function comparable(raw: string, contentType = ""): string {
   text = text
     .replace(/&#(\d+);/g, (_, n: string) => String.fromCodePoint(Number(n)))
     .replace(/&#x([0-9a-f]+);/gi, (_, n: string) => String.fromCodePoint(parseInt(n, 16)))
-    .replace(/&([a-z]+);/gi, (m, name: string) => ENTITIES[name.toLowerCase()] ?? m);
+    .replace(
+      /&([a-z]+);/gi,
+      (m, name: string) => ENTITIES[name] ?? ENTITIES[name.toLowerCase()] ?? m,
+    );
   return text.replace(/[\s ​]+/g, "").toLowerCase();
 }
 

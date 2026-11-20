@@ -140,6 +140,47 @@ export const DIMENSIONS = defineDimensions(
       author:
         "An example in Solon's configuration (version 1, 2026-11-09), built from the World Bank's Worldwide Governance Indicators. Not an index.",
     },
+    {
+      key: "cannabis",
+      version: 1,
+      label: {
+        en: "Using cannabis yourself",
+        de: "Cannabis selbst konsumieren",
+        fr: "Consommer soi-même du cannabis",
+        it: "Consumare cannabis personalmente",
+        ru: "Личное употребление каннабиса",
+      },
+      summary: {
+        en: "What the statute says to an adult who uses cannabis, and, kept apart, what police and courts are reported to do about it. The two often differ: a law can threaten prison where almost nobody is charged, or a fine that is handed out thousands of times a year. Enforcement figures are scarce and usually count every drug offence together, so each one carries its source, its period and how far it bears on cannabis.",
+        de: "Was das Gesetz einer erwachsenen Person sagt, die Cannabis konsumiert, und getrennt davon, was Polizei und Gerichte nachweislich tun. Beides weicht oft ab: Ein Gesetz kann Freiheitsstrafe androhen, wo kaum jemand angezeigt wird, oder eine Busse, die tausendfach im Jahr verteilt wird. Zahlen zur Durchsetzung sind selten und zählen meist alle Drogendelikte zusammen; deshalb trägt jede ihre Quelle, ihren Zeitraum und wie weit sie Cannabis betrifft.",
+        fr: "Ce que la loi dit à un adulte qui consomme du cannabis et, séparément, ce que la police et les tribunaux font selon les sources. Les deux divergent souvent : une loi peut prévoir la prison là où presque personne n'est poursuivi, ou une amende infligée des milliers de fois par an. Les chiffres sur l'application sont rares et comptent le plus souvent toutes les infractions liées aux stupéfiants ensemble ; chacun porte donc sa source, sa période et sa pertinence pour le cannabis.",
+        it: "Ciò che la legge dice a un adulto che consuma cannabis e, separatamente, ciò che polizia e tribunali fanno secondo le fonti. Le due cose spesso divergono: una legge può prevedere il carcere dove quasi nessuno è perseguito, o una multa inflitta migliaia di volte l'anno. I dati sull'applicazione sono scarsi e di solito contano insieme tutti i reati di droga; per questo ciascuno porta la sua fonte, il suo periodo e quanto riguarda la cannabis.",
+        ru: "Что закон говорит взрослому, употребляющему каннабис, и отдельно — что, по источникам, делают полиция и суды. Они часто расходятся: закон может грозить тюрьмой там, где почти никого не преследуют, или штрафом, который выписывают тысячи раз в год. Данные о применении редки и обычно считают все наркотические правонарушения вместе, поэтому у каждого указаны источник, период и насколько он касается каннабиса.",
+      },
+      layers: {
+        de_jure: { rubrics: ["personal.cannabis_use"] },
+        de_facto: {
+          wanted: {
+            en: "Counts of the very offence: fines, reports and convictions for using or holding cannabis for one's own use, per year and per place, from police and justice statistics.",
+            de: "Zählungen genau dieses Delikts: Bussen, Anzeigen und Verurteilungen wegen Konsums oder Besitzes von Cannabis für den eigenen Konsum, pro Jahr und Ort, aus Polizei- und Justizstatistiken.",
+            fr: "Des comptages de cette infraction précise : amendes, signalements et condamnations pour usage ou détention de cannabis pour son propre usage, par an et par lieu, issus des statistiques de police et de justice.",
+            it: "Conteggi proprio di questo reato: multe, denunce e condanne per consumo o detenzione di cannabis per uso personale, per anno e per luogo, dalle statistiche di polizia e giustizia.",
+            ru: "Подсчёты именно этого правонарушения: штрафы, заявления и приговоры за употребление или хранение каннабиса для себя, по годам и местам, из полицейской и судебной статистики.",
+          },
+        },
+        outcome: {
+          wanted: {
+            en: "What follows for people: how many use it, what it costs and how easily it is found, from health surveys and drug monitoring.",
+            de: "Was für die Menschen folgt: wie viele konsumieren, was es kostet und wie leicht es zu finden ist, aus Gesundheitsbefragungen und Drogenmonitoring.",
+            fr: "Ce qui en résulte pour les gens : combien en consomment, ce que cela coûte et la facilité à en trouver, d'après les enquêtes de santé et la surveillance des drogues.",
+            it: "Ciò che ne segue per le persone: quanti la consumano, quanto costa e quanto è facile trovarla, da indagini sanitarie e monitoraggio delle droghe.",
+            ru: "Что из этого следует для людей: сколько человек употребляют, сколько это стоит и насколько легко достать, по данным опросов о здоровье и мониторинга наркотиков.",
+          },
+        },
+      },
+      author:
+        "An example in Solon's configuration (version 1, 2026-11-20), coded from statutes. Not an index.",
+    },
   ],
   new Set(placesConfig.metrics.filter((m) => m.statistic && !m.retired).map((m) => m.key)),
   new Set(RUBRICS.map((r) => r.key)),

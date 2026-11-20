@@ -149,7 +149,7 @@ States' 43.7% and 30.0%. The two numbers answer different questions (the top
 rate applies to the highest incomes, the wedge to the average wage), and the
 page says so. That is the kind of gap the framework exists to make visible.
 
-### The cannabis example (Liechtenstein and Monaco), as a specification **[next]**
+### The cannabis example (Liechtenstein and Monaco), as a specification **[built 2026-11-20, de jure and de facto; outcome open]**
 
 Keep it in three layers on the neutral label "personal possession and use of
 cannabis":
@@ -167,6 +167,14 @@ European drug statistics are compiled for EU member states, and neither is one.
 National police and justice reports are the candidates to read first. Until a
 series exists, the layer says "no series yet" and what would fill it, which is
 already built. Do not fill it with an estimate nobody can trace.
+
+Built (2026-11-20): rubric `personal.cannabis_use` (with `freer: "lower"`, the end
+that leaves the decision to the person), codings for CH (1), LI (2) and MC (3) from
+the statutes, and five enforcement records carrying a confidence and why. No
+international source was found for Liechtenstein or Monaco; the national police
+reports were read, and they count every drug together, so their confidence says so.
+/compare shows the scale, each place on its point, and enforcement apart; an
+enforcement record never moves a place (`src/lib/places/compare-law.ts`, tested).
 
 ## 5. What to measure for the compass, and where it could come from
 

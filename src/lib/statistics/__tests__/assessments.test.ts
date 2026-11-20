@@ -1,12 +1,13 @@
 import { describe, expect, it } from "vitest";
 import { ASSESSMENT_RECORDS } from "@/lib/config/statistics/assessments";
+import { CANNABIS_ASSESSMENTS } from "@/lib/config/statistics/assessments-cannabis";
 import { EXIT_ASSESSMENTS } from "@/lib/config/statistics/assessments-exit";
 import { HEALTH_ASSESSMENTS } from "@/lib/config/statistics/assessments-health";
 import { PENSION_ASSESSMENTS } from "@/lib/config/statistics/assessments-pension";
 import { DIMENSIONS } from "@/lib/config/statistics/dimensions";
 import { RUBRICS } from "@/lib/config/statistics/rubrics";
 import { STATISTIC_RECORDS } from "@/lib/config/statistics/records";
-import { defineRubrics, pointOf } from "../assessments";
+import { defineRubrics, freerOrder, pointOf } from "../assessments";
 import { defineDimensions } from "../dimensions";
 import { defineCuratedRecords, reviewStatus, type CuratedRecordInput } from "../records";
 import { collectEvidence } from "../verify-sources";
@@ -161,7 +162,8 @@ describe("the shipped codings", () => {
       ASSESSMENT_RECORDS.length +
         HEALTH_ASSESSMENTS.length +
         EXIT_ASSESSMENTS.length +
-        PENSION_ASSESSMENTS.length,
+        PENSION_ASSESSMENTS.length +
+        CANNABIS_ASSESSMENTS.length,
     );
     const seen = new Set<string>();
     for (const c of codings) {
@@ -181,6 +183,47 @@ describe("the shipped codings", () => {
     const checked = collectEvidence(codings).filter((e) => !e.unchecked);
     expect(checked.length).toBeGreaterThan(0);
     for (const e of checked) expect(e.expect.length, e.url).toBeGreaterThan(0);
+  });
+});
+
+describe("which end of a scale leaves the person more to decide", () => {
+  const cannabis = RUBRICS.find((r) => r.key === "personal.cannabis_use")!;
+
+  it("orders places from the freer end, sharing a rank on the same point", () => {
+    const order = freerOrder(cannabis, [
+      { item: "MC", value: 3 },
+      { item: "CH", value: 1 },
+      { item: "LI", value: 2 },
+      { item: "XX", value: 1 },
+    ])!;
+    expect(order.map((o) => [o.item, o.rank])).toEqual([
+      ["CH", 1],
+      ["XX", 1],
+      ["LI", 2],
+      ["MC", 3],
+    ]);
+  });
+
+  it("turns round when the higher end is the freer one, and says nothing for a scale without one", () => {
+    const higher = { ...cannabis, freer: "higher" as const };
+    expect(
+      freerOrder(higher, [
+        { item: "a", value: 1 },
+        { item: "b", value: 3 },
+      ])!.map((o) => o.item),
+    ).toEqual(["b", "a"]);
+    const none = RUBRICS.find((r) => r.key === "compulsion.military_service")!;
+    expect(none.freer).toBeUndefined();
+    expect(freerOrder(none, [{ item: "a", value: 1 }])).toBeNull();
+  });
+
+  it("codes Zurich, Vaduz and Monaco from three different statutes, each on its own point", () => {
+    const points = Object.fromEntries(
+      CANNABIS_ASSESSMENTS.flatMap((c) =>
+        c.kind === "assessment" ? [[c.body.place.value, c.body.value]] : [],
+      ),
+    );
+    expect(points).toEqual({ CH: 1, LI: 2, MC: 3 });
   });
 });
 
