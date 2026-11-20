@@ -607,12 +607,6 @@
       "metaDescription": "Fino a quattro luoghi a confronto: quanto ti costerebbero le imposte in ciascuno, e le cifre ufficiali che le fissano.",
       "intro": "Metti fino a {limit} luoghi uno accanto all'altro: che cosa dice la legge su ogni tema e, separatamente, come viene applicata, poi quanto ti costerebbe l'imposta. Ogni riga cita la sua fonte.",
       "empty": "Ancora niente da confrontare. Parti da dove sei, o aggiungi un luogo qui sopra.",
-      "addFirst": "Aggiungi un luogo",
-      "addAnother": "Aggiungi un altro luogo",
-      "add": "Aggiungi",
-      "addNamed": "Aggiungi {place} al confronto",
-      "added": "Aggiunto",
-      "full": "Un confronto comprende al massimo {limit} luoghi. Togline uno per aggiungerne un altro.",
       "notFound": "{count, plural, one {Un luogo di questo link non è registrato ed è stato omesso.} other {# luoghi di questo link non sono registrati e sono stati omessi.}}",
       "yourSituation": "La tua situazione",
       "yourSituationIn": "La tua situazione in {pack}",
@@ -622,8 +616,6 @@
       "cheapest": "Imposta più bassa: {place}, {amount} all’anno.",
       "caption": "I luoghi scelti a confronto",
       "placeIn": "{level} in {parent}",
-      "remove": "Togli",
-      "removeNamed": "Togli {place} dal confronto",
       "money": "Imposte {year}",
       "moneyEarlier": "Imposte {year}: l’ultimo anno di cui tutte le cifre sono pubblicate",
       "moneyNoYear": "Imposte",
@@ -703,7 +695,10 @@
           "high": "Affidabilità: alta.",
           "medium": "Affidabilità: media.",
           "low": "Affidabilità: bassa."
-        }
+        },
+        "noEnforcementAny": "Per questi luoghi non è ancora stata trovata alcuna dichiarazione sull'applicazione.",
+        "fewTitle": "Finora codificato per uno solo di questi luoghi",
+        "codedFor": "codificato per {places}"
       }
     },
     "map": {

@@ -49,6 +49,11 @@ export const levelSchema = z
      * own (a locality within a commune whose rate depends on the locality).
      */
     standsFor: registryKey.optional(),
+    /**
+     * A root that only groups the places under it and holds no law of its own
+     * (the world, above its countries): /compare does not offer it as a level.
+     */
+    grouping: z.literal(true).optional(),
     names: localizedTextSchema,
   })
   .refine((level) => !(level.parent !== null && level.overlaps !== undefined), {

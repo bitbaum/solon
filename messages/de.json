@@ -607,12 +607,6 @@
       "metaDescription": "Bis zu vier Orte nebeneinander: was Sie die Steuern an jedem kosten würden, und die amtlichen Zahlen dahinter.",
       "intro": "Stellen Sie bis zu {limit} Orte nebeneinander: was das Gesetz zu jedem Thema sagt und, davon getrennt, wie es durchgesetzt wird, dann was Sie die Steuer kosten würde. Jede Zeile nennt ihre Quelle.",
       "empty": "Noch nichts zu vergleichen. Beginnen Sie dort, wo Sie sind, oder fügen Sie oben einen Ort hinzu.",
-      "addFirst": "Einen Ort hinzufügen",
-      "addAnother": "Einen weiteren Ort hinzufügen",
-      "add": "Hinzufügen",
-      "addNamed": "{place} zum Vergleich hinzufügen",
-      "added": "Hinzugefügt",
-      "full": "Ein Vergleich umfasst höchstens {limit} Orte. Entfernen Sie einen, um einen anderen hinzuzufügen.",
       "notFound": "{count, plural, one {Ein Ort in diesem Link ist nicht erfasst und wurde weggelassen.} other {# Orte in diesem Link sind nicht erfasst und wurden weggelassen.}}",
       "yourSituation": "Ihre Situation",
       "yourSituationIn": "Ihre Situation in {pack}",
@@ -622,8 +616,6 @@
       "cheapest": "Tiefste Steuer: {place}, {amount} pro Jahr.",
       "caption": "Die gewählten Orte nebeneinander",
       "placeIn": "{level} in {parent}",
-      "remove": "Entfernen",
-      "removeNamed": "{place} aus dem Vergleich entfernen",
       "money": "Steuern {year}",
       "moneyEarlier": "Steuern {year}: das letzte Jahr, dessen Zahlen alle veröffentlicht sind",
       "moneyNoYear": "Steuern",
@@ -703,7 +695,10 @@
           "high": "Sicherheit: hoch.",
           "medium": "Sicherheit: mittel.",
           "low": "Sicherheit: tief."
-        }
+        },
+        "noEnforcementAny": "Für diese Orte wurde noch keine Angabe zur Durchsetzung gefunden.",
+        "fewTitle": "Bisher nur für einen dieser Orte kodiert",
+        "codedFor": "kodiert für {places}"
       }
     },
     "map": {

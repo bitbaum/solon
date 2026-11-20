@@ -248,7 +248,8 @@ export async function loadLawTopics(
   const wanted = new Map<string, string>();
   for (const dimension of DIMENSIONS) {
     const text = dimension.layers.de_facto.wanted;
-    if (!text) continue;
+    // A dimension's words are about its topics together; on one topic they fit only when it is the only one.
+    if (!text || dimension.layers.de_jure.rubrics.length !== 1) continue;
     for (const key of dimension.layers.de_jure.rubrics) wanted.set(key, localized(text, locale));
   }
   return lawTopicsView({

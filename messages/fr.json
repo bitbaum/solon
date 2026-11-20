@@ -607,12 +607,6 @@
       "metaDescription": "Jusqu’à quatre lieux côte à côte : ce que l’impôt vous coûterait dans chacun, et les chiffres officiels qui le fixent.",
       "intro": "Placez jusqu'à {limit} lieux côte à côte : ce que dit la loi sur chaque sujet et, à part, comment elle est appliquée, puis ce que l'impôt vous coûterait. Chaque ligne cite sa source.",
       "empty": "Rien à comparer pour l'instant. Partez de là où vous êtes, ou ajoutez un lieu ci-dessus.",
-      "addFirst": "Ajouter un lieu",
-      "addAnother": "Ajouter un autre lieu",
-      "add": "Ajouter",
-      "addNamed": "Ajouter {place} à la comparaison",
-      "added": "Ajouté",
-      "full": "Une comparaison compte au plus {limit} lieux. Retirez-en un pour en ajouter un autre.",
       "notFound": "{count, plural, one {Un lieu de ce lien n’est pas recensé ; il a été omis.} other {# lieux de ce lien ne sont pas recensés ; ils ont été omis.}}",
       "yourSituation": "Votre situation",
       "yourSituationIn": "Votre situation en {pack}",
@@ -622,8 +616,6 @@
       "cheapest": "Impôt le plus bas : {place}, {amount} par an.",
       "caption": "Les lieux choisis côte à côte",
       "placeIn": "{level} dans {parent}",
-      "remove": "Retirer",
-      "removeNamed": "Retirer {place} de la comparaison",
       "money": "Impôts {year}",
       "moneyEarlier": "Impôts {year} : la dernière année dont tous les chiffres sont publiés",
       "moneyNoYear": "Impôts",
@@ -703,7 +695,10 @@
           "high": "Confiance : élevée.",
           "medium": "Confiance : moyenne.",
           "low": "Confiance : faible."
-        }
+        },
+        "noEnforcementAny": "Aucune déclaration sur l'application n'a encore été trouvée pour ces lieux.",
+        "fewTitle": "Codé pour un seul de ces lieux jusqu'ici",
+        "codedFor": "codé pour {places}"
       }
     },
     "map": {

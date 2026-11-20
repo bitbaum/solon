@@ -176,50 +176,54 @@ function Topic({ topic, t }: { topic: LawTopic; t: PlacesTranslator }) {
           {t("compare.law.enforced")}
         </p>
         <p className="mb-0 text-xs text-fg-secondary">{t("compare.law.enforcedIntro")}</p>
-        <ul className="mb-0 space-y-3">
-          {topic.cells.map((cell) => (
-            <li key={cell.slugPath} className="space-y-2">
-              <p className="mb-0 text-sm font-semibold text-fg-primary">{cell.name}</p>
-              {cell.enforcement.length === 0 ? (
-                <p className="mb-0 text-sm text-fg-secondary">{t("compare.law.noEnforcement")}</p>
-              ) : (
-                <ul className="mb-0 space-y-2">
-                  {cell.enforcement.map((e) => (
-                    <li key={e.recordKey} className="space-y-1 text-sm">
-                      <p className="mb-0 text-fg-primary">{e.summary}</p>
-                      <p className="mb-0 text-xs text-fg-secondary">
-                        {t("compare.law.statedBy", {
-                          by: e.statedBy,
-                          period: period(e.from, e.to, t),
-                        })}
-                        {e.via && <> · {t("compare.law.about", { place: e.via })}</>}
-                      </p>
-                      <p className="mb-0 text-xs text-fg-secondary">
-                        <span className="font-semibold text-fg-primary">
-                          {t(`compare.law.confidence.${e.confidence}`)}
-                        </span>{" "}
-                        {e.confidenceNote}
-                      </p>
-                      <ul className="mb-0 flex flex-wrap gap-x-4 gap-y-1 text-xs">
-                        {e.sources.map((s) => (
-                          <li key={s.url}>
-                            <a href={s.url} rel="noopener noreferrer" className="underline">
-                              {t("compare.law.source")}
-                            </a>{" "}
-                            <span className="text-fg-tertiary">
-                              {t("compare.law.read", { publisher: s.publisher, on: s.read })}
-                            </span>
-                          </li>
-                        ))}
-                      </ul>
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </li>
-          ))}
-        </ul>
-        {topic.wanted && (anyEnforcement || topic.cells.length > 0) && (
+        {!anyEnforcement ? (
+          <p className="mb-0 text-sm text-fg-secondary">{t("compare.law.noEnforcementAny")}</p>
+        ) : (
+          <ul className="mb-0 space-y-3">
+            {topic.cells.map((cell) => (
+              <li key={cell.slugPath} className="space-y-2">
+                <p className="mb-0 text-sm font-semibold text-fg-primary">{cell.name}</p>
+                {cell.enforcement.length === 0 ? (
+                  <p className="mb-0 text-sm text-fg-secondary">{t("compare.law.noEnforcement")}</p>
+                ) : (
+                  <ul className="mb-0 space-y-2">
+                    {cell.enforcement.map((e) => (
+                      <li key={e.recordKey} className="space-y-1 text-sm">
+                        <p className="mb-0 text-fg-primary">{e.summary}</p>
+                        <p className="mb-0 text-xs text-fg-secondary">
+                          {t("compare.law.statedBy", {
+                            by: e.statedBy,
+                            period: period(e.from, e.to, t),
+                          })}
+                          {e.via && <> · {t("compare.law.about", { place: e.via })}</>}
+                        </p>
+                        <p className="mb-0 text-xs text-fg-secondary">
+                          <span className="font-semibold text-fg-primary">
+                            {t(`compare.law.confidence.${e.confidence}`)}
+                          </span>{" "}
+                          {e.confidenceNote}
+                        </p>
+                        <ul className="mb-0 flex flex-wrap gap-x-4 gap-y-1 text-xs">
+                          {e.sources.map((s) => (
+                            <li key={s.url}>
+                              <a href={s.url} rel="noopener noreferrer" className="underline">
+                                {t("compare.law.source")}
+                              </a>{" "}
+                              <span className="text-fg-tertiary">
+                                {t("compare.law.read", { publisher: s.publisher, on: s.read })}
+                              </span>
+                            </li>
+                          ))}
+                        </ul>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </li>
+            ))}
+          </ul>
+        )}
+        {topic.wanted && (
           <p className="mb-0 text-xs text-fg-tertiary">
             {t("compare.law.wanted", { wanted: topic.wanted })}
           </p>
@@ -233,15 +237,46 @@ function Topic({ topic, t }: { topic: LawTopic; t: PlacesTranslator }) {
 /** What the law says on each topic coded for the places compared, and, apart, how it is enforced. */
 export default function LawComparison({ topics, t }: { topics: LawTopic[]; t: PlacesTranslator }) {
   if (topics.length === 0) return null;
+  // A topic two places answer is a comparison; one only one place answers is kept, folded.
+  const coded = (topic: LawTopic) => topic.cells.filter((c) => c.coding).length;
+  const single = topics[0]!.cells.length < 2;
+  const full = topics.filter((topic) => single || coded(topic) >= 2);
+  const few = topics.filter((topic) => !single && coded(topic) < 2);
   return (
     <section className="space-y-4">
       <div className="space-y-1">
         <h2 className="mb-0 text-xl font-semibold text-fg-primary">{t("compare.law.title")}</h2>
         <p className="mb-0 max-w-3xl text-sm text-fg-secondary">{t("compare.law.intro")}</p>
       </div>
-      {topics.map((topic) => (
+      {full.map((topic) => (
         <Topic key={topic.key} topic={topic} t={t} />
       ))}
+      {few.length > 0 && (
+        <div className="space-y-2">
+          <p className="mb-0 text-sm font-semibold text-fg-primary">{t("compare.law.fewTitle")}</p>
+          {few.map((topic) => (
+            <details
+              key={topic.key}
+              className="rounded-surface border border-default bg-surface-base px-4"
+            >
+              <summary className="flex min-h-11 cursor-pointer items-center py-2 text-sm">
+                <span className="font-medium text-fg-primary">{topic.label}</span>
+                <span className="ml-2 text-fg-tertiary">
+                  {t("compare.law.codedFor", {
+                    places: topic.cells
+                      .filter((c) => c.coding)
+                      .map((c) => c.name)
+                      .join(", "),
+                  })}
+                </span>
+              </summary>
+              <div className="pb-4">
+                <Topic topic={topic} t={t} />
+              </div>
+            </details>
+          ))}
+        </div>
+      )}
     </section>
   );
 }

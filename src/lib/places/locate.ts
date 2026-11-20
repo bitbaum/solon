@@ -17,13 +17,38 @@ export type Areas = ReadonlyMap<string, { geometry: AreaGeometry; bounds: Bounds
 const PREFIX = "countries:";
 const byNumeric = new Map(COUNTRIES.flatMap((c) => (c.n3 ? [[c.n3, c.a2] as const] : [])));
 
-/** The ISO 3166-1 alpha-2 code of the country whose outline holds the position, or null at sea. */
-export function countryAt(world: readonly Pickable[], position: Position): string | null {
+function countryHolding(world: readonly Pickable[], position: Position): string | null {
   for (const feature of pickAllAtPosition(world, position)) {
     const id = String(feature.id);
     if (!id.startsWith(PREFIX)) continue;
     const a2 = byNumeric.get(id.slice(PREFIX.length));
     if (a2) return a2;
+  }
+  return null;
+}
+
+/** How far to look for land when the outlines put a position at sea, in kilometres. */
+const SHORE_KM = [2, 5, 10, 20] as const;
+const BEARINGS = 12;
+
+/**
+ * The ISO 3166-1 alpha-2 code of the country whose outline holds the position.
+ * The world's outlines are coarse at the coast (1:50m puts Monte Carlo in the
+ * sea), so a position no outline holds takes the nearest country within 20 km,
+ * looking outward ring by ring; beyond that it is at sea and the answer is null.
+ */
+export function countryAt(world: readonly Pickable[], position: Position): string | null {
+  const held = countryHolding(world, position);
+  if (held) return held;
+  const [lon, lat] = position;
+  for (const km of SHORE_KM) {
+    const dLat = km / 111.32;
+    const dLon = km / (111.32 * Math.max(0.01, Math.cos((lat * Math.PI) / 180)));
+    for (let i = 0; i < BEARINGS; i++) {
+      const a = (2 * Math.PI * i) / BEARINGS;
+      const found = countryHolding(world, [lon + dLon * Math.sin(a), lat + dLat * Math.cos(a)]);
+      if (found) return found;
+    }
   }
   return null;
 }

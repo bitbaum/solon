@@ -11,7 +11,6 @@ import CalendarButton from "./calendar-button";
 import TotalCell from "./total-cell";
 import ComparisonRow, { comparisonCell as cell } from "./comparison-row";
 import {
-  compareHref,
   estimateColumn,
   formatMoney,
   lowestTotals,
@@ -78,8 +77,6 @@ export default function PlaceComparison({ comparison }: { comparison: Comparison
       ? complete.reduce((a, b) => (b.e.estimate.total < a.e.estimate.total ? b : a))
       : null;
 
-  const remaining = (slugPath: string) =>
-    compareHref(columns.map((c) => c.slugPath).filter((path) => path !== slugPath));
   const single = taxPacks.length === 1 ? taxPacks[0] : undefined;
 
   const multiplierRows = mergedMultiplierRows(
@@ -144,14 +141,6 @@ export default function PlaceComparison({ comparison }: { comparison: Comparison
                       ? t("placeIn", { level: column.levelName, parent: column.parentName })
                       : column.levelName}
                   </span>
-                  <Link
-                    href={remaining(column.slugPath)}
-                    prefetch={false}
-                    className="mt-1 inline-block text-xs font-normal text-fg-secondary hover:text-fg-primary hover:underline"
-                    aria-label={t("removeNamed", { place: column.name })}
-                  >
-                    {t("remove")}
-                  </Link>
                 </th>
               ))}
             </tr>

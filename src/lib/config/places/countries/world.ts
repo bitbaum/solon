@@ -34,6 +34,7 @@ export function worldPack(): CountryPackInput {
         // One root, so a country's path is world/<name>, not a pack of 235 roots.
         key: "world",
         parent: null,
+        grouping: true,
         names: { en: "World", de: "Welt", fr: "monde", it: "mondo" },
       },
       {

@@ -110,6 +110,62 @@ function ChoiceRow({
 }
 
 /**
+ * A place's levels in one row, the country first and the place itself chosen:
+ * one tap compares at another level. The chosen one is scrolled into view, and
+ * a name the row holds twice (Zürich the canton, Zürich the commune) says its level.
+ */
+function LevelRow({
+  place,
+  label,
+  onPick,
+}: {
+  place: PickerPlace;
+  label: string;
+  onPick: (slugPath: string) => void;
+}) {
+  const row = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const chosen = row.current?.querySelector<HTMLElement>("[aria-pressed='true']");
+    if (row.current && chosen) {
+      row.current.scrollLeft = chosen.offsetLeft + chosen.offsetWidth - row.current.clientWidth + 8;
+    }
+  }, [place.slugPath]);
+  const twice = (name: string) => place.chain.filter((l) => l.name === name).length > 1;
+  return (
+    <div
+      ref={row}
+      role="group"
+      aria-label={label}
+      className="flex overflow-x-auto rounded-control border border-default p-1"
+    >
+      {place.chain.map((level) => {
+        const current = level.slugPath === place.slugPath;
+        return (
+          <button
+            key={level.slugPath}
+            type="button"
+            aria-pressed={current}
+            title={level.levelName}
+            onClick={() => !current && onPick(level.slugPath)}
+            className={`min-h-11 shrink-0 whitespace-nowrap rounded-control px-3 text-sm font-semibold ${
+              current ? "bg-accent text-on-accent" : "text-fg-primary hover:bg-surface-raised"
+            }`}
+          >
+            {level.name}
+            {twice(level.name) && (
+              <span className={current ? "font-normal" : "font-normal text-fg-tertiary"}>
+                {" "}
+                ({level.levelName})
+              </span>
+            )}
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+
+/**
  * The places compared, at the top of /compare, and everything that changes
  * them without scrolling: remove a place, move it up or down a level in one
  * tap, add one from where you are, nearby, suggestions, what you compared
@@ -126,6 +182,8 @@ export default function ComparePicker({ places, limit, guessed, suggestions }: C
   const [adding, setAdding] = useState(places.length < 2);
   const [locating, setLocating] = useState<"idle" | "busy" | "failed">("idle");
   const [nearby, setNearby] = useState<Suggestion[]>([]);
+  // Where the reader was found this visit: once it is compared, the button has done its job.
+  const [hereAt, setHereAt] = useState<string | null>(null);
   const stored = useSyncExternalStore(recentStore.subscribe, recentStore.read, recentStore.server);
   const recent = useMemo(() => parseRecent(stored), [stored]);
   const [query, setQuery] = useState("");
@@ -165,6 +223,7 @@ export default function ComparePicker({ places, limit, guessed, suggestions }: C
         return;
       }
       setLocating("idle");
+      setHereAt(here.slugPath);
       setNearby(here.nearby.filter((n) => !paths.includes(n.slugPath)));
       if (paths.includes(here.slugPath)) return;
       // A guess is replaced by where the reader is; otherwise where they are comes first.
@@ -209,7 +268,7 @@ export default function ComparePicker({ places, limit, guessed, suggestions }: C
 
   return (
     <section aria-label={t("label")} className="space-y-3">
-      <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      <ul className="grid gap-3 sm:grid-cols-2">
         {places.map((place, i) => (
           <li
             key={place.slugPath}
@@ -230,33 +289,11 @@ export default function ComparePicker({ places, limit, guessed, suggestions }: C
               </button>
             </div>
             {place.chain.length > 1 && (
-              <div
-                role="group"
-                aria-label={t("levels", { place: place.name })}
-                className="flex overflow-x-auto rounded-control border border-default p-1"
-              >
-                {place.chain.map((level) => {
-                  const current = level.slugPath === place.slugPath;
-                  return (
-                    <button
-                      key={level.slugPath}
-                      type="button"
-                      aria-pressed={current}
-                      title={level.levelName}
-                      onClick={() =>
-                        !current && go(paths.map((p, j) => (j === i ? level.slugPath : p)))
-                      }
-                      className={`min-h-11 shrink-0 whitespace-nowrap rounded-control px-3 text-sm font-semibold ${
-                        current
-                          ? "bg-accent text-on-accent"
-                          : "text-fg-primary hover:bg-surface-raised"
-                      }`}
-                    >
-                      {level.name}
-                    </button>
-                  );
-                })}
-              </div>
+              <LevelRow
+                place={place}
+                label={t("levels", { place: place.name })}
+                onPick={(slugPath) => go(paths.map((p, j) => (j === i ? slugPath : p)))}
+              />
             )}
             {i === 0 && guessed && (
               <p className="mb-0 text-sm text-fg-secondary">
@@ -295,17 +332,19 @@ export default function ComparePicker({ places, limit, guessed, suggestions }: C
           id={searchId}
           className="space-y-4 rounded-surface border border-default bg-surface-raised p-4"
         >
-          <div className="flex flex-wrap items-center gap-3">
-            <button
-              type="button"
-              onClick={() => void locate(false)}
-              disabled={locating === "busy"}
-              className="btn-primary min-h-11"
-            >
-              {locating === "busy" ? t("locating") : t("here")}
-            </button>
-            <p className="mb-0 text-xs text-fg-tertiary">{t("privacy")}</p>
-          </div>
+          {!(hereAt && paths.includes(hereAt)) && (
+            <div className="flex flex-wrap items-center gap-3">
+              <button
+                type="button"
+                onClick={() => void locate(false)}
+                disabled={locating === "busy"}
+                className="btn-primary min-h-11"
+              >
+                {locating === "busy" ? t("locating") : t("here")}
+              </button>
+              <p className="mb-0 text-xs text-fg-tertiary">{t("privacy")}</p>
+            </div>
+          )}
           {locating === "failed" && (
             <p role="status" className="mb-0 text-sm text-fg-secondary">
               {t("locateFailed")}

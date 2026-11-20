@@ -44,6 +44,14 @@ describe("where the reader is, on their device", () => {
     expect(countryAt(world, [-30, 40])).toBeNull();
   });
 
+  it("takes the nearest country for a position its coarse outline leaves in the sea", () => {
+    // Monaco is 492; a point 3 km off its edge, as 1:50m outlines put Monte Carlo's harbour.
+    const coast = pickIndex([feature("countries:492", 7.4, 43.72, 0.03)]);
+    expect(countryAt(coast, [7.45, 43.735])).toBe("MC");
+    // Far out at sea it is nobody's.
+    expect(countryAt(coast, [8.5, 43.0])).toBeNull();
+  });
+
   it("finds the drawn place that holds it, and the nearest others", () => {
     const places = [
       place("ch/zh/zurich", "261"),

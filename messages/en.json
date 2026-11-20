@@ -1188,12 +1188,6 @@
       "metaDescription": "Put up to four places side by side: what tax would cost you in each, and the official figures that set it.",
       "intro": "Put up to {limit} places side by side: what the law says on each topic and how it is enforced, kept apart, then what tax would cost you. Every line names its source.",
       "empty": "Nothing to compare yet. Start from where you are, or add a place above.",
-      "addFirst": "Add a place",
-      "addAnother": "Add another place",
-      "add": "Add",
-      "addNamed": "Add {place} to the comparison",
-      "added": "Added",
-      "full": "{limit} places is the most one comparison holds. Remove one to add another.",
       "notFound": "{count, plural, one {One place in this link is not recorded, so it was left out.} other {# places in this link are not recorded, so they were left out.}}",
       "yourSituation": "Your situation",
       "yourSituationIn": "Your situation in {pack}",
@@ -1203,8 +1197,6 @@
       "cheapest": "Lowest tax: {place}, {amount} a year.",
       "caption": "The chosen places side by side",
       "placeIn": "{level} in {parent}",
-      "remove": "Remove",
-      "removeNamed": "Remove {place} from the comparison",
       "money": "Tax, {year}",
       "moneyEarlier": "Tax, {year}: the latest year whose figures are all published",
       "moneyNoYear": "Tax",
@@ -1284,7 +1276,10 @@
           "high": "Confidence: high.",
           "medium": "Confidence: medium.",
           "low": "Confidence: low."
-        }
+        },
+        "noEnforcementAny": "No statement about how this is enforced has been found yet for these places.",
+        "fewTitle": "Coded for only one of these places so far",
+        "codedFor": "coded for {places}"
       }
     },
     "map": {
