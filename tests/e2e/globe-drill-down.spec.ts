@@ -24,6 +24,8 @@ async function tapMiddle(page: Page) {
   await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
 }
 
+// A place's button also says how much law Solon holds there ("Wyoming45 laws"): match the text's start.
+
 /** The list of what lies one level inside the place open, opened if it is closed. */
 async function openInside(page: Page, name: string) {
   const list = page.locator("details", {
@@ -44,11 +46,15 @@ test("the globe opens one level per tap and goes back one level at a time", asyn
   await expect(page.locator("summary", { hasText: /^Inside United States/ })).toBeVisible({
     timeout: 30_000,
   });
-  const wyoming = (await openInside(page, "United States")).getByRole("button", {
-    name: "Wyoming",
-    exact: true,
+  const wyoming = (await openInside(page, "United States")).locator("li button", {
+    hasText: /^Wyoming/,
   });
-  test.skip((await wyoming.count()) === 0, "the database draws no places in the United States");
+  // Counted at once, the list had not opened yet and the check skipped on live (2026-11-20).
+  const drawn = await wyoming.waitFor({ timeout: 10_000 }).then(
+    () => true,
+    () => false,
+  );
+  test.skip(!drawn, "the database draws no places in the United States");
 
   // The middle of the United States is a state, never a county.
   await page.waitForTimeout(1_500); // the flight to the country ends
@@ -62,7 +68,7 @@ test("the globe opens one level per tap and goes back one level at a time", asyn
   await (
     await openInside(page, "United States")
   )
-    .getByRole("button", { name: "Wyoming", exact: true })
+    .locator("li button", { hasText: /^Wyoming/ })
     .click();
   await expect(place(page)).toHaveText("Wyoming");
   await expect(page.getByTestId("globe-profile")).toHaveAttribute("href", /\/wyoming$/);
