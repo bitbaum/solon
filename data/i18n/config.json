@@ -170,6 +170,12 @@
     "it": "Un esempio nella configurazione di Solon (versione 1, 2026-11-09), codificato dalle leggi. Non è un indice.",
     "ru": "Пример в конфигурации Solon (версия 1, 2026-11-09), закодированный по законам. Не индекс."
   },
+  "An example in Solon's configuration (version 1, 2026-11-20), coded from statutes. Not an index.": {
+    "de": "Ein Beispiel in Solons Konfiguration (Version 1, 2026-11-20), aus Gesetzen kodiert. Kein Index.",
+    "fr": "Un exemple dans la configuration de Solon (version 1, 2026-11-20), codé à partir des lois. Pas un indice.",
+    "it": "Un esempio nella configurazione di Solon (versione 1, 2026-11-20), codificato dalle leggi. Non è un indice.",
+    "ru": "Пример в конфигурации Solon (версия 1, 2026-11-20), закодированный по законам. Не индекс."
+  },
   "Appendix 3 to the Law on the State Budget of the Republic of South Ossetia for 2023: allocations by section, as amended": {
     "de": "Anhang 3 zum Gesetz über den Staatshaushalt der Republik Südossetien für 2023: Zuweisungen nach Abschnitt, in geänderter Fassung",
     "fr": "Annexe 3 à la loi sur le budget de l'État de la République d'Ossétie du Sud pour 2023 : crédits par section, tels que modifiés",
@@ -1289,6 +1295,12 @@
     "fr": "Configuration de Solon (version 1, 2026-11-09), écrite pour les dimensions contrainte et départ.",
     "it": "Configurazione di Solon (versione 1, 2026-11-09), scritta per le dimensioni costrizione e uscita.",
     "ru": "Конфигурация Solon (версия 1, 2026-11-09), написанная для измерений принуждения и ухода."
+  },
+  "Solon's configuration (version 1, 2026-11-20), written for the personal use of cannabis.": {
+    "de": "Solons Konfiguration (Version 1, 2026-11-20), geschrieben für den eigenen Konsum von Cannabis.",
+    "fr": "La configuration de Solon (version 1, 2026-11-20), écrite pour l'usage personnel du cannabis.",
+    "it": "La configurazione di Solon (versione 1, 2026-11-20), scritta per il consumo personale di cannabis.",
+    "ru": "Конфигурация Solon (версия 1, 2026-11-20), написанная для личного употребления каннабиса."
   },
   "Some assets (for example large shareholdings) are treated as sold when a person leaves, and the gain is taxed.": {
     "de": "Manche Vermögenswerte (etwa grosse Beteiligungen) gelten beim Weggehen als verkauft, und der Gewinn wird besteuert.",
