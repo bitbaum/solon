@@ -2,7 +2,14 @@ import type { Geometry } from "geojson";
 import { describe, expect, it } from "vitest";
 import { pickIndex, rewound, type MapFeature } from "@bitbaum/geo-kit/map";
 import type { AreaGeometry, MapPlace } from "../map-view";
-import { countryAt, drawnPlaceAt, kilometres, nearestPlaces, regionFromLanguages } from "../locate";
+import {
+  countryAt,
+  drawnPlaceAt,
+  kilometres,
+  nearestPlaces,
+  outlinesAt,
+  regionFromLanguages,
+} from "../locate";
 
 const square = (w: number, s: number, size: number): AreaGeometry => ({
   type: "Polygon",
@@ -42,6 +49,19 @@ describe("where the reader is, on their device", () => {
     expect(countryAt(world, [8.54, 47.37])).toBe("CH");
     expect(countryAt(world, [9.52, 47.14])).toBe("LI");
     expect(countryAt(world, [-30, 40])).toBeNull();
+  });
+
+  it("returns every outline holding a position, the smaller first, on either side of the antimeridian", () => {
+    const index = pickIndex([
+      feature("big", 0, 0, 10),
+      feature("small", 4, 4, 2),
+      feature("strait", 178, -20, 4),
+    ]);
+    expect(outlinesAt(index, [5, 5]).map((f) => f.id)).toEqual(["small", "big"]);
+    expect(outlinesAt(index, [1, 1]).map((f) => f.id)).toEqual(["big"]);
+    expect(outlinesAt(index, [179, -18]).map((f) => f.id)).toEqual(["strait"]);
+    expect(outlinesAt(index, [-120, 30])).toEqual([]);
+    expect(outlinesAt(index, [5, 95])).toEqual([]);
   });
 
   it("takes the nearest country for a position its coarse outline leaves in the sea", () => {

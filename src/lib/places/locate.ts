@@ -5,7 +5,8 @@
  * the country's code is ever asked of the server; the position is not sent.
  * Pure (no fetch, no DOM), so every step is tested without a browser.
  */
-import { pickAllAtPosition, type Pickable } from "@bitbaum/geo-kit/map";
+import { geoOrthographic } from "d3-geo";
+import { pickAllAt, type MapFeature, type Pickable } from "@bitbaum/geo-kit/map";
 import { COUNTRIES } from "@/lib/config/world/countries";
 import { areaHolds, type AreaGeometry, type MapPlace } from "./map-view";
 
@@ -17,8 +18,23 @@ export type Areas = ReadonlyMap<string, { geometry: AreaGeometry; bounds: Bounds
 const PREFIX = "countries:";
 const byNumeric = new Map(COUNTRIES.flatMap((c) => (c.n3 ? [[c.n3, c.a2] as const] : [])));
 
+/**
+ * Every outline holding a position, topmost first. geo-kit 0.8 picks under a
+ * pixel: a globe turned to face the position puts it at the centre pixel, so
+ * the same picking answers. geo-kit's `pickAllAtPosition` (bitbaum/kits#3) does
+ * this without a projection; use it once that version is on npm.
+ */
+export function outlinesAt<P>(
+  index: readonly Pickable<P>[],
+  [lon, lat]: Position,
+): MapFeature<P>[] {
+  if (!Number.isFinite(lon) || !Number.isFinite(lat) || Math.abs(lat) > 90) return [];
+  const facing = geoOrthographic().rotate([-lon, -lat]).translate([0, 0]).scale(100);
+  return pickAllAt(index, facing, 0, 0);
+}
+
 function countryHolding(world: readonly Pickable[], position: Position): string | null {
-  for (const feature of pickAllAtPosition(world, position)) {
+  for (const feature of outlinesAt(world, position)) {
     const id = String(feature.id);
     if (!id.startsWith(PREFIX)) continue;
     const a2 = byNumeric.get(id.slice(PREFIX.length));
