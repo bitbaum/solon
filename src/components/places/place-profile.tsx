@@ -170,10 +170,10 @@ export default function PlaceProfile({
         {view.lawAuthorities && view.lawAuthorities.length > 0 && (
           <div>
             <LawChat
-              scope={{ place: view.name, authorities: view.lawAuthorities, topic: "tax" }}
+              scope={{ place: view.name, authorities: view.lawAuthorities }}
               title={t("ask.title", { place: view.name })}
               placeholder={t("ask.placeholder")}
-              storeKey={`solon-tax:${view.slugPath}`}
+              storeKey={`solon-place:${view.slugPath}`}
               starters={[t("ask.starters.one"), t("ask.starters.two"), t("ask.starters.three")]}
             />
           </div>

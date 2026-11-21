@@ -9,7 +9,7 @@
 import { LAW_AUTHORITIES } from "@/lib/config/law";
 import type { Database } from "@/lib/db/client";
 import { searchProvisions, type ProvisionHit } from "../search";
-import type { Completer, Plan } from "./plan";
+import { HELD_LAW, type Completer, type Plan } from "./plan";
 
 export const MAX_KEPT = 14;
 const KEYS = new Set(LAW_AUTHORITIES.map((a) => a.key));
@@ -19,7 +19,7 @@ interface Review {
   missing: { authorities: string[]; act?: string; groups: string[][] }[];
 }
 
-const PROMPT = `You check the result of a search of the law Solon holds: Switzerland, Liechtenstein, Luxembourg, Estonia and the US states of Wyoming and New Hampshire. Reply with JSON only:
+const PROMPT = `You check the result of a search of the law Solon holds: ${HELD_LAW}. Reply with JSON only:
 {"relevant": [0, 3], "missing": [{"authorities": ["ch"], "act": "Tierschutzverordnung", "groups": [["..."], ["..."]]}]}
 
 - relevant: the numbers of the provisions that bear on the question. A provision about a different subject that happens to share a word is not relevant.

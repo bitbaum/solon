@@ -1,7 +1,7 @@
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
 import type { PlaceOption, PlaceStanding } from "@/lib/statistics/place-summary";
-import type { StatisticsTranslator } from "./shared";
+import { formatFigure, standingText, type StatisticsTranslator } from "./shared";
 
 export interface OverviewRow {
   key: string;
@@ -33,13 +33,6 @@ interface PlaceOverviewProps {
  * statistic is about. The full ranking of every place is one click away, on
  * the statistic's own page.
  */
-/** Where the place stands, said in words: the ends by name, the rest as a share of the others. */
-function standingText(s: PlaceStanding, t: StatisticsTranslator): string {
-  if (s.of > 1 && s.rank === 1) return t("index.placeHighest", { of: s.of });
-  if (s.of > 1 && s.above === 0) return t("index.placeLowest", { of: s.of });
-  return t("index.placeAbove", { above: s.above, others: s.of - 1 });
-}
-
 export default function PlaceOverview({
   place,
   options,
@@ -48,7 +41,6 @@ export default function PlaceOverview({
   locale,
   t,
 }: PlaceOverviewProps) {
-  const number = new Intl.NumberFormat(locale, { maximumFractionDigits: 1 });
   const total = themes.reduce((n, theme) => n + theme.rows.length, 0);
   const covered = themes.reduce((n, theme) => n + theme.rows.filter((r) => r.standing).length, 0);
   return (
@@ -98,11 +90,18 @@ export default function PlaceOverview({
                 </Link>
                 {row.standing ? (
                   <>
-                    <span className="text-right font-mono tabular-nums text-fg-primary">
-                      {number.format(row.standing.value)}
+                    <a
+                      href={row.standing.source}
+                      rel="noopener"
+                      title={t("metric.checkFigure")}
+                      className="inline-flex min-h-11 items-center justify-end gap-1 text-right font-semibold tabular-nums text-fg-primary underline decoration-dotted underline-offset-4"
+                    >
+                      {formatFigure(row.standing.value, locale)}
                       {row.unit ? ` ${row.unit}` : ""}{" "}
-                      <span className="text-xs text-fg-tertiary">{row.standing.year}</span>
-                    </span>
+                      <span className="text-xs font-normal text-fg-tertiary">
+                        {row.standing.year}
+                      </span>
+                    </a>
                     <span className="col-span-2 text-sm text-fg-secondary md:col-span-1 md:text-right">
                       {standingText(row.standing, t)}
                     </span>

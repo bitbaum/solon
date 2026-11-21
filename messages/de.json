@@ -766,13 +766,13 @@
       "calendarSource": "Wo das Datum steht"
     },
     "ask": {
-      "title": "Fragen zu den Steuern in {place}",
+      "title": "{place} fragen",
       "starters": {
-        "one": "Wie wird das Einkommen hier besteuert?",
-        "two": "Bis wann ist die Steuererklärung hier fällig, und kann ich Aufschub bekommen?",
-        "three": "Gibt es hier eine Vermögenssteuer?"
+        "one": "Brauche ich hier eine Bewilligung, um einen Fuchs zu halten?",
+        "two": "Welche Kündigungsfrist gilt hier für Mieter?",
+        "three": "Wie wird das Einkommen hier besteuert?"
       },
-      "placeholder": "Kann ich die Kosten für den Arbeitsweg abziehen?"
+      "placeholder": "Alles zum Recht hier: Miete, Arbeit, Steuern, Tiere, Bauen, eine Firma"
     },
     "summaryIn": "{level} in {place}",
     "share": {
@@ -1031,7 +1031,7 @@
     "ask": {
       "metaTitle": "Das Recht fragen",
       "title": "Das Recht fragen",
-      "description": "Fragen Sie in einfachen Worten, in jeder Sprache. Die Antwort stammt aus dem veröffentlichten Text des Rechts der Schweiz, ihrer Kantone und Liechtensteins und nennt die Bestimmungen, auf die sie sich stützt.",
+      "description": "Fragen Sie in einfachen Worten, in jeder Sprache, getippt oder gesprochen. Die Antwort stammt aus dem veröffentlichten Text des Rechts, das Solon führt (die Schweiz und ihre Kantone, Liechtenstein, Österreich, Deutschland, das Vereinigte Königreich, die EU, Luxemburg, Estland und mehr; siehe Abdeckung) und nennt die Bestimmungen, auf die sie sich stützt. Fragen Sie, wo etwas erlaubt ist, und die Antwort ist eine Karte.",
       "placeholder": "Darf man in Graubünden einen Fuchs halten?",
       "new": "Neues Gespräch",
       "footnote": "Rechtsinformation aus dem veröffentlichten Text, keine Beratung für Ihren Fall. Prüfen Sie die Quellen.",
@@ -1056,6 +1056,20 @@
         "read": "Gelesen: {detail}",
         "law": "Gelesen: {detail}",
         "search": "Erneut im Recht gesucht: {detail}"
+      },
+      "survey": {
+        "title": "Wo das Recht es erlaubt",
+        "caption": "Was das Recht jedes Orts vorsieht, nach den Bestimmungen, die Solon gelesen hat",
+        "open": "Die Bestimmung lesen",
+        "from": "Nach dem Recht von {place}: keine eigene Regel gefunden",
+        "none": "Im Recht, das Solon führt, nichts gefunden für: {places}. Für diese Orte ist das keine Antwort.",
+        "verdict": {
+          "allowed": "Erlaubt",
+          "permit": "Mit Bewilligung erlaubt",
+          "unclear": "Im gefundenen Text nicht geregelt",
+          "forbidden": "Verboten",
+          "none": "Nichts gefunden"
+        }
       }
     },
     "place": {
@@ -1065,7 +1079,14 @@
       "alsoApplies": "Das Recht dieser Orte gilt hier auch:",
       "filterLabel": "Ein Wort im Titel suchen",
       "filterPlaceholder": "Zum Beispiel: Hunde, Bau, Steuer",
-      "empty": "Kein Erlass passt."
+      "empty": "Kein Erlass passt.",
+      "askTitle": "{place} fragen",
+      "askPlaceholder": "Alles zum Recht hier: Miete, Arbeit, Steuern, Tiere, Bauen, eine Firma",
+      "askStarters": {
+        "one": "Brauche ich hier eine Bewilligung, um einen Fuchs zu halten?",
+        "two": "Welche Kündigungsfrist gilt hier für Mieter?",
+        "three": "Wie wird das Einkommen hier besteuert?"
+      }
     },
     "globe": {
       "label": "Der Globus: jeder Ort, dessen Recht Solon führt, je nach Umfang schattiert",
@@ -1475,7 +1496,6 @@
         "related": "Veröffentlicht stattdessen einen nahen Wert:"
       },
       "timelineCaption": "Das Recht und Ereignisse über dieselben Jahre. Eine Marke ist der Tag, an dem eine Fassung eines verknüpften Erlasses in Kraft trat, oder ein erfasstes Ereignis.",
-      "timelineEmpty": "In diesen Jahren trat keine Fassung eines verknüpften Erlasses in Kraft, und kein Ereignis ist erfasst.",
       "versionInForce": "{act}: neue Fassung in Kraft",
       "caveat": "Eine Linie, die sich nach einer Rechtsänderung bewegt, zeigt nicht, dass das Gesetz sie bewegt hat. Vergleichen Sie die Orte, lesen Sie die Ereignisse und die Definitionen, bevor Sie eine Ursache hineinlesen.",
       "lawTitle": "Das Gesetz, um das es geht",
@@ -1518,12 +1538,51 @@
       "mapLow": "Niedrigster",
       "mapHigh": "Höchster",
       "mapNone": "Keine Zahlen in Solon",
-      "mapCaption": "{metric}, {unit}: der neueste Wert für jeden Ort, den Solon hält, vom niedrigsten bis zum höchsten schattiert. Graue Orte haben hier noch keine Zahlen. Tippen Sie auf einen Ort für Wert und Jahr.",
+      "mapCaption": "{metric}: der neueste Wert für jeden Ort, den Solon hält, vom niedrigsten bis zum höchsten schattiert. Graue Orte haben hier noch keine Zahlen. Tippen Sie auf einen Ort für Wert und Jahr.",
       "mapOpen": "Reihe dieses Ortes öffnen",
-      "mapColPlace": "Ort",
-      "mapColValue": "Wert",
       "mapColYear": "Jahr",
-      "preliminary": "vorläufig, geschätzt oder Prognose"
+      "preliminary": "vorläufig, geschätzt oder Prognose",
+      "pickLabel": "Ort",
+      "pickAll": "Alle Orte",
+      "headlineWhere": "{place} · {year}",
+      "rank": "Rang {rank} von {of} Orten, der höchste zuerst",
+      "change": "{direction, select, up {Gestiegen von {value} im Jahr {year}.} down {Gesunken von {value} im Jahr {year}.} other {Gleich wie im Jahr {year}.}}",
+      "figureSource": "Quelle: {publisher}, gelesen am {date}.",
+      "checkFigure": "Diese Zahl an der Quelle prüfen",
+      "quality": {
+        "estimated": "Eine Schätzung, nach Angabe des Herausgebers.",
+        "provisional": "Vorläufig: Der Herausgeber kann sie noch ändern.",
+        "forecast": "Eine Prognose, noch nicht gemessen."
+      },
+      "spreadIntro": "{count} Orte haben eine Zahl. Ihre neueste:",
+      "spread": {
+        "highest": "Am höchsten",
+        "middle": "In der Mitte",
+        "lowest": "Am tiefsten"
+      },
+      "spreadPick": "Wählen Sie oben einen Ort, um seine Zahl zu sehen, wo er steht und wie sie sich bewegt hat.",
+      "compareTitle": "Wie {place} im Vergleich steht",
+      "compareTitleAll": "Wie die Orte im Vergleich stehen",
+      "rankHow": "Die neueste Zahl jedes Orts, die höchste zuerst. Ein Name öffnet diesen Ort; eine Zahl öffnet die Seite des Herausgebers, von der sie gelesen wurde.",
+      "rankAll": "Alle {count} Orte",
+      "overTimeTitle": "Jahr für Jahr",
+      "compareMore": "Mehrere Orte oder andere Jahre vergleichen",
+      "compareMoreHint": "Orte ankreuzen, Jahre setzen",
+      "sourcesEach": "Die Zahl jedes anderen Orts öffnet in der Rangliste oben die Seite ihres Herausgebers.",
+      "moreTitle": "Mehr zu diesen Zahlen",
+      "moreHint": "Was die Reihe abdeckt, Prüfungen der Daten, das Gesetz, eine Erklärung",
+      "dataCsv": "Die Zahlen herunterladen (CSV)",
+      "dataJson": "Dasselbe als JSON",
+      "dataIntro": "Jede Zahl dieser Seite, mit Herausgeber und Quellseite:",
+      "exploreSeries": "Orte",
+      "exploreFrom": "Von",
+      "exploreTo": "Bis",
+      "exploreMode": "Zeigen",
+      "exploreValue": "Zahlen",
+      "exploreChange": "Veränderung seit {period}",
+      "exploreReset": "Wieder alles zeigen",
+      "exploreLast": "Mindestens ein Ort bleibt in der Grafik",
+      "numbers": "Die Zahlen zeigen, jede mit ihrer Quelle"
     },
     "view": {
       "metaTitle": "Gespeicherte Ansicht · {metric}",

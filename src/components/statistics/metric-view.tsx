@@ -8,12 +8,15 @@ import type { StatisticSearch } from "@/lib/config/statistics/searches";
 import { DEFAULT_CATEGORY, proposeHref } from "@/lib/domain/proposal-draft";
 import { cite } from "@/lib/i18n/config-catalog";
 import { localized } from "@/lib/places/place-view";
-import { chartValue, eventPath, latestPoint } from "@/lib/statistics/present";
+import { chartValue, eventPath, latestPoint, metricSlug } from "@/lib/statistics/present";
 import type { EventRow, LinkedAct, PlaceSeries } from "@/lib/statistics/read";
 import type { EnforcementBody } from "@/lib/statistics/records";
 import type { ViewSpec } from "@/lib/statistics/views";
 import EnforcementList from "./enforcement-list";
-import MetricMap, { type MapValue } from "./metric-map";
+import MetricMap from "./metric-map";
+import MetricHeadline from "./metric-headline";
+import MetricRanking, { rankRows } from "./metric-ranking";
+import Disclosure from "./disclosure";
 import QualityPanel from "./quality-panel";
 import ExplainPanel from "./explain-panel";
 import SanityPanel from "./sanity-panel";
@@ -22,6 +25,7 @@ import { buildBrief } from "@/lib/statistics/brief";
 import type { SanityFinding } from "@/lib/statistics/sanity";
 import LawLinks from "./law-links";
 import {
+  figureDigits,
   formatDay,
   publishersText,
   unitLabel,
@@ -33,11 +37,13 @@ const inYears = (year: number, years: MetricViewProps["years"]) =>
   (years.from === null || year >= years.from) && (years.to === null || year <= years.to);
 
 /**
- * One statistic over time (/statistics/[metric]): the places chosen on one
- * chart, the law's changes and recorded events under it on the same years,
- * the law it is about, how that law is enforced, and where every number came
- * from. Every mark opens its source; every law opens its text and a way to
- * propose a change to it.
+ * One statistic (/statistics/[metric]), as one question: what is the figure
+ * for this place, how does it compare, and where does it come from. The
+ * figure leads; then where every place stands, in words and on the globe;
+ * then the place year by year, beside the law's changes; then the source of
+ * every number. What only a careful reader needs (what the series covers,
+ * the checks on it, an AI explanation) is closed until asked for. Every
+ * figure opens the publisher's page it was read from.
  */
 export default function MetricView(props: MetricViewProps) {
   const { metric, locale, all, shown, years, acts, events, spec, selfUrl, mapValues, t } = props;
@@ -90,7 +96,6 @@ export default function MetricView(props: MetricViewProps) {
       return marks.filter((m) => inYears(Number(m.date.slice(0, 4)), years));
     }),
   ];
-  const chosen = new Set(shown.map((s) => s.code));
   const facts = buildBrief(
     {
       metric,
@@ -104,156 +109,215 @@ export default function MetricView(props: MetricViewProps) {
     locale,
   );
 
+  const focus = spec.places.length > 0 ? shown : [];
+  const focusCodes = new Set(focus.map((s) => s.code));
+  const rows = rankRows(metric, all);
+  // The figures behind every number on this page, for the places chosen (or all) and years shown.
+  const dataHref = (format: "csv" | "json") => {
+    const q = new URLSearchParams({ format, locale });
+    for (const s of focus) q.append("p", s.code);
+    if (spec.from !== null) q.set("from", String(spec.from));
+    if (spec.to !== null) q.set("to", String(spec.to));
+    return `/api/v1/statistics/data/${metricSlug(metric.key)}?${q}`;
+  };
+  const digits = figureDigits(rows.map((r) => r.value));
+  const withheld = props.sanity.filter((f) => f.severity === "withheld");
+  const warnings = props.sanity.filter((f) => f.severity !== "withheld");
+  const searches = props.searches ?? [];
+  const placeOptions = [...all].sort((a, b) => a.name.localeCompare(b.name, locale));
+  const lawFound = acts.length > 0;
+  const enforcementFound = props.enforcement.length > 0;
+  const h2 = "text-xl font-semibold text-fg-primary";
+
   return (
     <PageLayout
       title={label}
       kicker={t("kicker")}
       description={localized(statistic.definition, locale)}
     >
-      <div className="max-w-5xl space-y-10">
-        <p className="mb-0 text-sm text-fg-secondary wrap-anywhere">
-          {t("metric.publisher", {
-            publisher: cite(statistic.series.publisher, locale),
-            code: statistic.series.code,
-          })}{" "}
-          <a href={statistic.series.url} className="underline" rel="noopener">
-            {t("metric.sourceSeries")}
-          </a>
-        </p>
-
-        {statistic.scope && (
-          <p className="mb-0 rounded-surface border border-default bg-surface-raised p-4 text-sm text-fg-secondary">
-            <span className="font-semibold text-fg-primary">{t("metric.scopeLabel")}</span>{" "}
-            {localized(statistic.scope, locale)}
-          </p>
-        )}
-
+      <div className="max-w-5xl space-y-12">
         {props.banner}
 
-        <SanityPanel findings={props.sanity} t={t} />
+        <SanityPanel findings={withheld} t={t} />
 
-        {mapValues.length > 0 && (
-          <section className="space-y-3">
-            <h2 className="text-xl font-semibold text-fg-primary">{t("metric.mapTitle")}</h2>
-            <MetricMap
-              values={mapValues}
-              label={t("metric.mapLabel", { metric: label })}
-              legend={{
-                low: t("metric.mapLow"),
-                high: t("metric.mapHigh"),
-                none: t("metric.mapNone"),
-                caption: t("metric.mapCaption", { metric: label, unit }),
-              }}
-              texts={{
-                open: t("metric.mapOpen"),
-                place: t("metric.mapColPlace"),
-                value: t("metric.mapColValue"),
-                year: t("metric.mapColYear"),
-              }}
-            />
-          </section>
-        )}
-
-        <form
-          method="get"
-          className="space-y-3 rounded-surface border border-default bg-surface-base p-5"
-        >
-          <fieldset className="flex flex-wrap gap-x-6 gap-y-2">
-            <legend className="mb-2 font-semibold text-fg-primary">
-              {t("metric.placesLegend")}
-            </legend>
-            {all.map((s) => (
-              <label key={s.code} className="flex min-h-11 items-center gap-2 text-fg-primary">
-                <input
-                  type="checkbox"
-                  name="p"
-                  value={s.code}
-                  defaultChecked={chosen.has(s.code)}
-                />
-                {s.name}
-              </label>
-            ))}
-          </fieldset>
-          <div className="flex flex-wrap items-end gap-4">
-            <label className="flex flex-col text-sm text-fg-secondary">
-              {t("metric.fromLabel")}
-              <input
-                name="from"
-                type="number"
-                defaultValue={years.from ?? ""}
-                className="field w-28"
-              />
-            </label>
-            <label className="flex flex-col text-sm text-fg-secondary">
-              {t("metric.toLabel")}
-              <input name="to" type="number" defaultValue={years.to ?? ""} className="field w-28" />
+        <div className="space-y-4">
+          <form method="get" className="flex flex-wrap items-end gap-3">
+            <label className="flex min-w-0 flex-1 flex-col gap-1 text-sm text-fg-secondary sm:flex-none">
+              {t("metric.pickLabel")}
+              <select
+                name="p"
+                defaultValue={focus[0]?.code ?? ""}
+                className="field min-h-11 sm:min-w-64"
+              >
+                <option value="">{t("metric.pickAll")}</option>
+                {placeOptions.map((s) => (
+                  <option key={s.code} value={s.code}>
+                    {s.name}
+                  </option>
+                ))}
+              </select>
             </label>
             <button type="submit" className="btn-secondary min-h-11">
               {t("metric.apply")}
             </button>
-          </div>
-        </form>
+          </form>
 
-        {series.some((s) => s.points.length > 0) ? (
-          <LineChart
-            series={series}
+          <MetricHeadline
+            data={dataHref("csv")}
+            metric={metric}
+            focus={focus}
+            all={all}
+            rows={rows}
             unit={unit}
+            digits={digits}
             locale={locale}
-            yFrom="zero"
-            preliminaryLabel={t("metric.preliminary")}
-            caption={t("metric.chartCaption", {
-              metric: label,
-              unit,
-              publisher: publishersText(metric, shown, locale),
-            })}
+            t={t}
           />
-        ) : (
-          <div className="space-y-4">
-            <p className="rounded-surface border border-default bg-surface-base p-6 text-fg-secondary">
-              {t("metric.noSeries")}{" "}
-              <a href={statistic.series.url} className="underline" rel="noopener">
-                {t("metric.sourceSeries")}
-              </a>
-            </p>
-            {(props.searches ?? []).map((record) => {
-              const place = localized(record.placeName, locale);
-              return (
-                <SearchRecord
-                  key={record.place}
-                  view={{
-                    title: t("metric.searchTitle", { place }),
-                    intro: t("metric.searchIntro", {
-                      date: formatDay(record.checkedOn, locale),
-                      place,
-                    }),
-                    openLabel: t("metric.searchOpen"),
-                    rows: record.looked.map((l) => ({
-                      publisher: cite(l.publisher, locale),
-                      result: t(`metric.searchResult.${l.result}`, { place }),
-                      note: localized(l.note, locale),
-                      url: l.url,
-                    })),
+
+          {(searches.length > 0 || (focus.length === 0 && (props.asked ?? []).length > 0)) && (
+            <div className="space-y-4">
+              <p className="rounded-surface border border-default bg-surface-base p-5 text-fg-secondary">
+                {t("metric.noSeries")}{" "}
+                <a href={statistic.series.url} className="underline" rel="noopener">
+                  {t("metric.sourceSeries")}
+                </a>
+              </p>
+              {searches.map((record) => {
+                const place = localized(record.placeName, locale);
+                return (
+                  <SearchRecord
+                    key={record.place}
+                    view={{
+                      title: t("metric.searchTitle", { place }),
+                      intro: t("metric.searchIntro", {
+                        date: formatDay(record.checkedOn, locale),
+                        place,
+                      }),
+                      openLabel: t("metric.searchOpen"),
+                      rows: record.looked.map((l) => ({
+                        publisher: cite(l.publisher, locale),
+                        result: t(`metric.searchResult.${l.result}`, { place }),
+                        note: localized(l.note, locale),
+                        url: l.url,
+                      })),
+                    }}
+                  />
+                );
+              })}
+            </div>
+          )}
+        </div>
+
+        {rows.length > 0 && (
+          <section id="ranking" className="scroll-mt-20 space-y-4">
+            <h2 className={h2}>
+              {focus.length === 1
+                ? t("metric.compareTitle", { place: focus[0]!.name })
+                : t("metric.compareTitleAll")}
+            </h2>
+            <div className="grid gap-6 lg:grid-cols-2 lg:items-start">
+              <MetricRanking
+                rows={rows}
+                focus={focusCodes}
+                unit={unit}
+                digits={digits}
+                locale={locale}
+                t={t}
+              />
+              {mapValues.length > 0 && (
+                <MetricMap
+                  values={mapValues}
+                  label={t("metric.mapLabel", { metric: label })}
+                  legend={{
+                    low: t("metric.mapLow"),
+                    high: t("metric.mapHigh"),
+                    none: t("metric.mapNone"),
+                    caption: t("metric.mapCaption", { metric: unit ? `${label}, ${unit}` : label }),
                   }}
+                  texts={{ open: t("metric.mapOpen") }}
                 />
-              );
-            })}
-          </div>
+              )}
+            </div>
+          </section>
         )}
 
-        {timeline.length > 0 && years.from !== null && years.to !== null ? (
-          <Timeline
-            events={timeline}
-            locale={locale}
-            from={`${years.from}-01-01`}
-            to={`${years.to}-12-31`}
-            caption={t("metric.timelineCaption")}
-          />
-        ) : (
-          <p className="text-sm text-fg-secondary">{t("metric.timelineEmpty")}</p>
+        {focus.length > 0 && series.some((s) => s.points.length > 0) && (
+          <section className="space-y-4">
+            <h2 className={h2}>{t("metric.overTimeTitle")}</h2>
+            <LineChart
+              series={series}
+              unit={unit}
+              locale={locale}
+              yFrom="zero"
+              preliminaryLabel={t("metric.preliminary")}
+              caption={t("metric.chartCaption", {
+                metric: label,
+                unit,
+                publisher: publishersText(metric, shown, locale),
+              })}
+            />
+            {timeline.length > 0 && years.from !== null && years.to !== null && (
+              <>
+                <Timeline
+                  events={timeline}
+                  locale={locale}
+                  from={`${years.from}-01-01`}
+                  to={`${years.to}-12-31`}
+                  caption={t("metric.timelineCaption")}
+                />
+                <p className="mb-0 text-sm text-fg-tertiary">{t("metric.caveat")}</p>
+              </>
+            )}
+          </section>
         )}
+
+        <Disclosure title={t("metric.compareMore")} hint={t("metric.compareMoreHint")}>
+          <form method="get" className="space-y-4">
+            <fieldset className="grid grid-cols-1 gap-x-6 sm:grid-cols-2 lg:grid-cols-3">
+              <legend className="mb-2 font-semibold text-fg-primary">
+                {t("metric.placesLegend")}
+              </legend>
+              {placeOptions.map((s) => (
+                <label key={s.code} className="flex min-h-11 items-center gap-2 text-fg-primary">
+                  <input
+                    type="checkbox"
+                    name="p"
+                    value={s.code}
+                    defaultChecked={focusCodes.has(s.code)}
+                  />
+                  {s.name}
+                </label>
+              ))}
+            </fieldset>
+            <div className="flex flex-wrap items-end gap-4">
+              <label className="flex flex-col text-sm text-fg-secondary">
+                {t("metric.fromLabel")}
+                <input
+                  name="from"
+                  type="number"
+                  defaultValue={years.from ?? ""}
+                  className="field min-h-11 w-28"
+                />
+              </label>
+              <label className="flex flex-col text-sm text-fg-secondary">
+                {t("metric.toLabel")}
+                <input
+                  name="to"
+                  type="number"
+                  defaultValue={years.to ?? ""}
+                  className="field min-h-11 w-28"
+                />
+              </label>
+              <button type="submit" className="btn-secondary min-h-11">
+                {t("metric.apply")}
+              </button>
+            </div>
+          </form>
+        </Disclosure>
+
         {events.length > 0 && (
           <section className="space-y-3">
-            <h2 className="text-xl font-semibold text-fg-primary">{t("metric.eventsTitle")}</h2>
+            <h2 className={h2}>{t("metric.eventsTitle")}</h2>
             <p className="mb-0 text-sm text-fg-secondary">{t("metric.eventsIntro")}</p>
             <ul className="divide-y divide-default rounded-surface border border-default bg-surface-base">
               {events.map((e) => (
@@ -276,61 +340,121 @@ export default function MetricView(props: MetricViewProps) {
                 </li>
               ))}
             </ul>
-            <Link href="/statistics/events" className="text-sm text-fg-secondary underline">
+            <Link
+              href="/statistics/events"
+              className="inline-flex min-h-11 items-center text-sm text-fg-secondary underline"
+            >
               {t("metric.eventsAll")}
             </Link>
           </section>
         )}
-        <p className="text-sm text-fg-tertiary">{t("metric.caveat")}</p>
 
-        <LawLinks {...props} label={label} />
-        <EnforcementList {...props} label={label} />
-
-        <QualityPanel shown={shown} t={t} />
-
-        <ExplainPanel
-          facts={facts}
-          locale={locale}
-          t={t}
-          subject={{
-            kind: "metric",
-            metric: metric.key,
-            places: spec.places,
-            ...(spec.from !== null ? { from: String(spec.from) } : {}),
-            ...(spec.to !== null ? { to: String(spec.to) } : {}),
-          }}
-        />
+        {lawFound && <LawLinks {...props} label={label} />}
+        {enforcementFound && <EnforcementList {...props} label={label} />}
 
         <section className="space-y-3">
-          <h2 className="text-xl font-semibold text-fg-primary">{t("metric.sourcesTitle")}</h2>
-          <ul className="space-y-2 text-sm">
-            {shown.map((s) => (
-              <li key={s.code} className="text-fg-secondary">
-                {t("metric.sourceRow", {
-                  place: s.name,
-                  publisher: cite(s.source.publisher, locale),
-                  date: s.source.retrievedAt,
-                })}
-                {latestPoint(s) ? ` (${latestPoint(s)!.year})` : ""}:{" "}
-                <a href={s.source.page} className="underline" rel="noopener">
-                  {t("metric.sourceLink")}
-                </a>
-                {s.source.url && (
-                  <>
-                    {" · "}
-                    <a href={s.source.url} className="underline" rel="noopener">
+          <h2 className={h2}>{t("metric.sourcesTitle")}</h2>
+          <ul className="divide-y divide-subtle rounded-surface border border-default bg-surface-base text-sm">
+            {focus.map((s) => {
+              const latest = latestPoint(s);
+              return (
+                <li
+                  key={s.code}
+                  className="flex flex-wrap items-center gap-x-3 px-4 py-2 text-fg-secondary"
+                >
+                  <span>
+                    {t("metric.sourceRow", {
+                      place: s.name,
+                      publisher: cite(s.source.publisher, locale),
+                      date: formatDay(s.source.retrievedAt.slice(0, 10), locale),
+                    })}
+                    {latest ? ` (${latest.year})` : ""}
+                  </span>
+                  <a
+                    href={s.source.page}
+                    className="inline-flex min-h-11 items-center font-medium text-fg-primary underline"
+                    rel="noopener"
+                  >
+                    {t("metric.sourceLink")}
+                  </a>
+                  {s.source.url && (
+                    <a
+                      href={s.source.url}
+                      className="inline-flex min-h-11 items-center underline"
+                      rel="noopener"
+                    >
                       {t("metric.rawLink")}
                     </a>
-                  </>
-                )}
-              </li>
-            ))}
+                  )}
+                </li>
+              );
+            })}
+            <li className="flex flex-wrap items-center gap-x-3 px-4 py-2 text-fg-secondary">
+              <span className="wrap-anywhere">
+                {t("metric.publisher", {
+                  publisher: cite(statistic.series.publisher, locale),
+                  code: statistic.series.code,
+                })}
+              </span>
+              <a
+                href={statistic.series.url}
+                className="inline-flex min-h-11 items-center font-medium text-fg-primary underline"
+                rel="noopener"
+              >
+                {t("metric.sourceSeries")}
+              </a>
+            </li>
           </ul>
+          {rows.length > focus.length && (
+            <p className="mb-0 text-sm text-fg-tertiary">{t("metric.sourcesEach")}</p>
+          )}
+          <p className="mb-0 flex flex-wrap items-center gap-x-4 text-sm text-fg-secondary">
+            <span>{t("metric.dataIntro")}</span>
+            <a
+              href={dataHref("csv")}
+              download
+              className="inline-flex min-h-11 items-center font-medium text-fg-primary underline"
+            >
+              {t("metric.dataCsv")}
+            </a>
+            <a
+              href={dataHref("json")}
+              className="inline-flex min-h-11 items-center font-medium text-fg-primary underline"
+            >
+              {t("metric.dataJson")}
+            </a>
+          </p>
         </section>
 
-        <section className="space-y-3 rounded-surface border border-default bg-surface-base p-5">
-          <h2 className="text-xl font-semibold text-fg-primary">{t("metric.saveTitle")}</h2>
-          <p className="text-sm text-fg-secondary">{t("metric.saveHint")}</p>
+        <Disclosure title={t("metric.moreTitle")} hint={t("metric.moreHint")}>
+          {statistic.scope && (
+            <p className="mb-0 text-fg-secondary">
+              <span className="font-semibold text-fg-primary">{t("metric.scopeLabel")}</span>{" "}
+              {localized(statistic.scope, locale)}
+            </p>
+          )}
+          <SanityPanel findings={warnings} t={t} />
+          {focus.length > 0 && <QualityPanel shown={focus} t={t} />}
+          {!lawFound && <LawLinks {...props} label={label} />}
+          {!enforcementFound && <EnforcementList {...props} label={label} />}
+          {timeline.length === 0 && <p className="mb-0 text-fg-tertiary">{t("metric.caveat")}</p>}
+          <ExplainPanel
+            facts={facts}
+            locale={locale}
+            t={t}
+            subject={{
+              kind: "metric",
+              metric: metric.key,
+              places: spec.places,
+              ...(spec.from !== null ? { from: String(spec.from) } : {}),
+              ...(spec.to !== null ? { to: String(spec.to) } : {}),
+            }}
+          />
+        </Disclosure>
+
+        <section className="space-y-3">
+          <h2 className={h2}>{t("metric.saveTitle")}</h2>
+          <p className="mb-0 text-sm text-fg-secondary">{t("metric.saveHint")}</p>
           <form method="post" action="/api/v1/statistics/views" className="flex flex-wrap gap-3">
             <input type="hidden" name="spec" value={JSON.stringify(spec)} />
             <input type="hidden" name="locale" value={locale} />

@@ -13,6 +13,8 @@ export interface PlaceStanding {
   of: number;
   /** The share of the others with a lower value, 0–100, rounded. */
   above: number;
+  /** The publisher's page the value can be checked on. */
+  source: string;
 }
 
 /** A place a reader can pick: every place with at least one latest value. */
@@ -29,7 +31,7 @@ export function standingOf(
 ): PlaceStanding | null {
   const latest = series.flatMap((s) => {
     const p = latestPoint(s);
-    return p ? [{ code: s.code, value: p.value, year: p.year }] : [];
+    return p ? [{ code: s.code, value: p.value, year: p.year, source: s.source.page }] : [];
   });
   const mine = latest.find((x) => x.code === code);
   if (!mine) return null;
@@ -42,6 +44,7 @@ export function standingOf(
     rank: higher + 1,
     of: latest.length,
     above: others > 0 ? Math.round((lower / others) * 100) : 0,
+    source: mine.source,
   };
 }
 

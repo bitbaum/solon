@@ -766,13 +766,13 @@
       "calendarSource": "Dove è indicata la data"
     },
     "ask": {
-      "title": "Domande sulle imposte a {place}",
+      "title": "Chiedere a {place}",
       "starters": {
-        "one": "Come è tassato il reddito qui?",
-        "two": "Entro quando va presentata qui la dichiarazione d’imposta, e posso avere una proroga?",
-        "three": "C’è un’imposta sulla sostanza qui?"
+        "one": "Serve un permesso per tenere una volpe qui?",
+        "two": "Quale preavviso deve dare un inquilino qui?",
+        "three": "Come viene tassato il reddito qui?"
       },
-      "placeholder": "Posso dedurre le spese per il tragitto al lavoro?"
+      "placeholder": "Tutto sul diritto di qui: affitto, lavoro, imposte, animali, costruzioni, un'impresa"
     },
     "summaryIn": "{level} in {place}",
     "share": {
@@ -1031,7 +1031,7 @@
     "ask": {
       "metaTitle": "Interrogare il diritto",
       "title": "Interrogare il diritto",
-      "description": "Fate la vostra domanda con parole semplici, in qualsiasi lingua. La risposta viene dal testo pubblicato del diritto della Svizzera, dei suoi cantoni e del Liechtenstein, e indica le disposizioni su cui si basa.",
+      "description": "Fate la vostra domanda con parole semplici, in qualsiasi lingua, scritta o detta. La risposta viene dal testo pubblicato del diritto che Solon detiene (la Svizzera e i suoi cantoni, il Liechtenstein, l'Austria, la Germania, il Regno Unito, l'UE, il Lussemburgo, l'Estonia e altro; vedi la copertura) e indica le disposizioni su cui si basa. Chiedete dove una cosa è permessa e la risposta è una mappa.",
       "placeholder": "È permesso tenere una volpe nei Grigioni?",
       "new": "Nuova conversazione",
       "footnote": "Informazione giuridica tratta dal testo pubblicato, non una consulenza per il vostro caso. Verificate le fonti.",
@@ -1056,6 +1056,20 @@
         "read": "Letto: {detail}",
         "law": "Letto: {detail}",
         "search": "Cercato di nuovo nel diritto: {detail}"
+      },
+      "survey": {
+        "title": "Dove il diritto lo permette",
+        "caption": "Che cosa prevede il diritto di ogni luogo, secondo le disposizioni lette da Solon",
+        "open": "Leggere la disposizione",
+        "from": "Secondo il diritto di {place}: nessuna norma propria trovata",
+        "none": "Nulla trovato nel diritto che Solon detiene per: {places}. Per questi luoghi non è una risposta.",
+        "verdict": {
+          "allowed": "Permesso",
+          "permit": "Permesso con autorizzazione",
+          "unclear": "Non regolato dal testo trovato",
+          "forbidden": "Vietato",
+          "none": "Nulla trovato"
+        }
       }
     },
     "place": {
@@ -1065,7 +1079,14 @@
       "alsoApplies": "Qui si applica anche il diritto di questi luoghi:",
       "filterLabel": "Cerca una parola nel titolo",
       "filterPlaceholder": "Per esempio: cani, costruzione, imposta",
-      "empty": "Nessun atto corrisponde."
+      "empty": "Nessun atto corrisponde.",
+      "askTitle": "Chiedere a {place}",
+      "askPlaceholder": "Tutto sul diritto di qui: affitto, lavoro, imposte, animali, costruzioni, un'impresa",
+      "askStarters": {
+        "one": "Serve un permesso per tenere una volpe qui?",
+        "two": "Quale preavviso deve dare un inquilino qui?",
+        "three": "Come viene tassato il reddito qui?"
+      }
     },
     "globe": {
       "label": "Il globo: ogni luogo di cui Solon conserva il diritto, ombreggiato secondo la quantità",
@@ -1475,7 +1496,6 @@
         "related": "Pubblica invece un valore vicino:"
       },
       "timelineCaption": "Il diritto e gli eventi negli stessi anni. Un segno è il giorno in cui una versione di un atto collegato è entrata in vigore, o un evento registrato.",
-      "timelineEmpty": "In questi anni nessuna versione di un atto collegato è entrata in vigore, e nessun evento è registrato.",
       "versionInForce": "{act}: nuova versione in vigore",
       "caveat": "Una linea che si muove dopo un cambiamento di legge non mostra che sia stata la legge a muoverla. Confronta i luoghi, leggi gli eventi e le definizioni prima di leggervi una causa.",
       "lawTitle": "La legge di cui parla",
@@ -1518,12 +1538,51 @@
       "mapLow": "Più basso",
       "mapHigh": "Più alto",
       "mapNone": "Nessun dato in Solon",
-      "mapCaption": "{metric}, {unit}: l'ultimo valore di ogni luogo che Solon tiene, sfumato dal più basso al più alto. I luoghi grigi non hanno ancora dati qui. Tocca un luogo per valore e anno.",
+      "mapCaption": "{metric}: l'ultimo valore di ogni luogo che Solon tiene, sfumato dal più basso al più alto. I luoghi grigi non hanno ancora dati qui. Tocca un luogo per valore e anno.",
       "mapOpen": "Apri la serie di questo luogo",
-      "mapColPlace": "Luogo",
-      "mapColValue": "Valore",
       "mapColYear": "Anno",
-      "preliminary": "provvisorio, stimato o previsione"
+      "preliminary": "provvisorio, stimato o previsione",
+      "pickLabel": "Luogo",
+      "pickAll": "Tutti i luoghi",
+      "headlineWhere": "{place} · {year}",
+      "rank": "Posto {rank} su {of} luoghi, dal più alto",
+      "change": "{direction, select, up {In aumento da {value} nel {year}.} down {In calo da {value} nel {year}.} other {Uguale al {year}.}}",
+      "figureSource": "Fonte: {publisher}, letto il {date}.",
+      "checkFigure": "Verificare questo dato alla fonte",
+      "quality": {
+        "estimated": "Una stima, secondo l'editore stesso.",
+        "provisional": "Provvisorio: l'editore può ancora rivederlo.",
+        "forecast": "Una previsione, non ancora misurata."
+      },
+      "spreadIntro": "{count} luoghi hanno un dato. Il più recente:",
+      "spread": {
+        "highest": "Il più alto",
+        "middle": "A metà",
+        "lowest": "Il più basso"
+      },
+      "spreadPick": "Scegliete un luogo qui sopra per vederne il dato, la posizione e l'andamento.",
+      "compareTitle": "Dove si colloca {place}",
+      "compareTitleAll": "Dove si collocano i luoghi",
+      "rankHow": "Il dato più recente di ogni luogo, dal più alto. Un nome apre quel luogo; un dato apre la pagina dell'editore da cui è stato letto.",
+      "rankAll": "Tutti i {count} luoghi",
+      "overTimeTitle": "Anno per anno",
+      "compareMore": "Confrontare più luoghi o altri anni",
+      "compareMoreHint": "Spuntate i luoghi, scegliete gli anni",
+      "sourcesEach": "Il dato di ogni altro luogo apre la pagina del suo editore dalla classifica qui sopra.",
+      "moreTitle": "Di più su questi dati",
+      "moreHint": "Cosa copre la serie, i controlli sui dati, la legge, una spiegazione",
+      "dataCsv": "Scaricare i dati (CSV)",
+      "dataJson": "Lo stesso in JSON",
+      "dataIntro": "Ogni dato di questa pagina, con editore e pagina della fonte:",
+      "exploreSeries": "Luoghi",
+      "exploreFrom": "Da",
+      "exploreTo": "A",
+      "exploreMode": "Mostrare",
+      "exploreValue": "Dati",
+      "exploreChange": "Variazione dal {period}",
+      "exploreReset": "Mostrare di nuovo tutto",
+      "exploreLast": "Almeno un luogo resta nel grafico",
+      "numbers": "Mostrare i dati, ognuno con la sua fonte"
     },
     "view": {
       "metaTitle": "Vista salvata · {metric}",

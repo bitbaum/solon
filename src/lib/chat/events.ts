@@ -1,3 +1,5 @@
+import type { SurveyPlace } from "@/lib/law/ask/survey";
+
 export type ChatEvent =
   | { type: "text"; text: string }
   | { type: "done"; text: string; model: string }
@@ -10,4 +12,6 @@ export type LawChatEvent =
   | { type: "activity"; label: string }
   | { type: "plan"; authorities: string[]; acts: string[]; groups: string[][] }
   | { type: "sources"; sources: { id: string; label: string; detail: string; href: string }[] }
+  /** A question about WHERE: each place's verdict, for the map under the answer (survey.ts). */
+  | { type: "survey"; places: SurveyPlace[] }
   | ChatEvent;

@@ -7,7 +7,7 @@ import { REPLIES_INSTRUCTION } from "@bitbaum/chatkit";
 import type { ChatMessage } from "@bitbaum/ai-kit";
 import { LAW_AUTHORITIES } from "@/lib/config/law";
 import type { ProvisionHit } from "../search";
-import type { Plan, Turn } from "./plan";
+import { HELD_LAW, type Plan, type Turn } from "./plan";
 import type { WebSource } from "./research";
 
 export interface Source {
@@ -48,7 +48,7 @@ export function sourcesOf(hits: readonly ProvisionHit[], web: readonly WebSource
 
 const instructions = (
   language: string,
-): string => `You answer questions about the law Solon holds: Switzerland, Liechtenstein, Luxembourg, Estonia and the US states of Wyoming and New Hampshire. You are given the provisions found for this question, each with a handle like [L1].
+): string => `You answer questions about the law Solon holds: ${HELD_LAW}. You are given the provisions found for this question, each with a handle like [L1].
 
 Rules:
 - Answer only from the provisions below. Never add law from memory. If they do not settle the question, say what they do cover and what is missing, and what the person could look for next.

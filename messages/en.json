@@ -1347,13 +1347,13 @@
       "calendarSource": "Where the date is stated"
     },
     "ask": {
-      "title": "Ask about tax in {place}",
+      "title": "Ask {place}",
       "starters": {
-        "one": "How is income taxed here?",
-        "two": "When is the tax return due here, and can I get more time?",
-        "three": "Is there a tax on wealth here?"
+        "one": "Do I need a permit to keep a fox here?",
+        "two": "How much notice must a tenant give here?",
+        "three": "How is income taxed here?"
       },
-      "placeholder": "Can I deduct the cost of getting to work?"
+      "placeholder": "Ask anything about the law here: renting, work, tax, animals, building, a business"
     },
     "summaryIn": "{level} in {place}",
     "share": {
@@ -1612,7 +1612,7 @@
     "ask": {
       "metaTitle": "Ask the law",
       "title": "Ask the law",
-      "description": "Ask in plain words, in any language. The answer comes from the published text of the law of Switzerland, its cantons and Liechtenstein, and names the provisions it rests on.",
+      "description": "Ask in plain words, in any language, typed or spoken. The answer comes from the published text of the law Solon holds (Switzerland and its cantons, Liechtenstein, Austria, Germany, the United Kingdom, the EU, Luxembourg, Estonia and more; see coverage) and names the provisions it rests on. Ask where something is allowed and the answer is a map.",
       "placeholder": "Is it legal to keep a fox in Graubünden?",
       "new": "New conversation",
       "footnote": "Legal information from the published text, not advice for your case. Check the sources.",
@@ -1637,6 +1637,20 @@
         "read": "Read {detail}",
         "law": "Read {detail}",
         "search": "Searched the law again: {detail}"
+      },
+      "survey": {
+        "title": "Where the law allows it",
+        "caption": "What each place's law provides, from the provisions Solon read",
+        "open": "Read the provision",
+        "from": "By {place} law: no rule of its own found",
+        "none": "Nothing found in the law Solon holds for: {places}. That is not an answer for those places.",
+        "verdict": {
+          "allowed": "Allowed",
+          "permit": "Allowed with a permit",
+          "unclear": "Not settled by the text found",
+          "forbidden": "Forbidden",
+          "none": "Nothing found"
+        }
       }
     },
     "place": {
@@ -1646,7 +1660,14 @@
       "alsoApplies": "The law of these places applies here too:",
       "filterLabel": "Look for a word in the title",
       "filterPlaceholder": "For example: dogs, building, tax",
-      "empty": "No act matches."
+      "empty": "No act matches.",
+      "askTitle": "Ask {place}",
+      "askPlaceholder": "Ask anything about the law here: renting, work, tax, animals, building, a business",
+      "askStarters": {
+        "one": "Do I need a permit to keep a fox here?",
+        "two": "How much notice must a tenant give here?",
+        "three": "How is income taxed here?"
+      }
     },
     "globe": {
       "label": "The globe: every place whose law Solon holds, shaded by how much",
@@ -2056,7 +2077,6 @@
         "related": "Publishes a nearby figure instead:"
       },
       "timelineCaption": "The law and events over the same years. A mark is the day a version of a linked act took effect, or a recorded event.",
-      "timelineEmpty": "No version of a linked act took effect in these years, and no event is recorded.",
       "versionInForce": "{act}: a new version in force",
       "caveat": "A line that moves after a law changed does not show that the law moved it. Compare the places, read the events and the definitions before reading a cause into it.",
       "lawTitle": "The law it is about",
@@ -2099,12 +2119,51 @@
       "mapLow": "Lowest",
       "mapHigh": "Highest",
       "mapNone": "No figures in Solon",
-      "mapCaption": "{metric}, {unit}: the latest value for every place Solon holds, shaded from the lowest to the highest of them. Grey places have no figures here yet. Tap a place for its value and year.",
+      "mapCaption": "{metric}: the latest value for every place Solon holds, shaded from the lowest to the highest of them. Grey places have no figures here yet. Tap a place for its value and year.",
       "mapOpen": "Open this place's series",
-      "mapColPlace": "Place",
-      "mapColValue": "Value",
       "mapColYear": "Year",
-      "preliminary": "provisional, estimated or forecast"
+      "preliminary": "provisional, estimated or forecast",
+      "pickLabel": "Place",
+      "pickAll": "All places",
+      "headlineWhere": "{place} · {year}",
+      "rank": "Rank {rank} of {of} places, highest first",
+      "change": "{direction, select, up {Up from {value} in {year}.} down {Down from {value} in {year}.} other {The same as in {year}.}}",
+      "figureSource": "Source: {publisher}, read on {date}.",
+      "checkFigure": "Check this figure at the source",
+      "quality": {
+        "estimated": "An estimate, in the publisher's own words.",
+        "provisional": "Provisional: the publisher may still revise it.",
+        "forecast": "A forecast, not yet measured."
+      },
+      "spreadIntro": "{count} places have a figure. Their latest:",
+      "spread": {
+        "highest": "Highest",
+        "middle": "In the middle",
+        "lowest": "Lowest"
+      },
+      "spreadPick": "Choose a place above to see its figure, where it stands and how it moved.",
+      "compareTitle": "How {place} compares",
+      "compareTitleAll": "How the places compare",
+      "rankHow": "The latest figure of each place, highest first. A name opens that place; a figure opens the publisher's page it was read from.",
+      "rankAll": "All {count} places",
+      "overTimeTitle": "Year by year",
+      "compareMore": "Compare several places or other years",
+      "compareMoreHint": "Tick the places, set the years",
+      "sourcesEach": "Every other place's figure opens its publisher's page from the ranking above.",
+      "moreTitle": "More about these figures",
+      "moreHint": "What the series covers, checks on the data, the law, an explanation",
+      "dataCsv": "Download the figures (CSV)",
+      "dataJson": "The same as JSON",
+      "dataIntro": "Every figure on this page, with its publisher and source page:",
+      "exploreSeries": "Places",
+      "exploreFrom": "From",
+      "exploreTo": "To",
+      "exploreMode": "Show",
+      "exploreValue": "Figures",
+      "exploreChange": "Change since {period}",
+      "exploreReset": "Show everything again",
+      "exploreLast": "At least one place stays on the chart",
+      "numbers": "Show the numbers, each with its source"
     },
     "view": {
       "metaTitle": "Saved view · {metric}",

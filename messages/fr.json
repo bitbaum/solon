@@ -766,13 +766,13 @@
       "calendarSource": "Où la date est indiquée"
     },
     "ask": {
-      "title": "Questions sur l’impôt à {place}",
+      "title": "Interroger {place}",
       "starters": {
-        "one": "Comment le revenu est-il imposé ici ?",
-        "two": "Quand la déclaration d’impôt est-elle due ici, et puis-je obtenir un délai ?",
-        "three": "Y a-t-il un impôt sur la fortune ici ?"
+        "one": "Faut-il une autorisation pour garder un renard ici ?",
+        "two": "Quel préavis un locataire doit-il donner ici ?",
+        "three": "Comment le revenu est-il imposé ici ?"
       },
-      "placeholder": "Puis-je déduire les frais de trajet au travail ?"
+      "placeholder": "Tout sur le droit d'ici : bail, travail, impôts, animaux, construction, entreprise"
     },
     "summaryIn": "{level} dans {place}",
     "share": {
@@ -1031,7 +1031,7 @@
     "ask": {
       "metaTitle": "Interroger le droit",
       "title": "Interroger le droit",
-      "description": "Posez votre question en mots simples, dans n'importe quelle langue. La réponse vient du texte publié du droit de la Suisse, de ses cantons et du Liechtenstein, et nomme les dispositions sur lesquelles elle repose.",
+      "description": "Posez votre question en mots simples, dans n'importe quelle langue, tapée ou dite. La réponse vient du texte publié du droit que Solon détient (la Suisse et ses cantons, le Liechtenstein, l'Autriche, l'Allemagne, le Royaume-Uni, l'UE, le Luxembourg, l'Estonie et plus ; voir la couverture) et nomme les dispositions sur lesquelles elle repose. Demandez où une chose est permise et la réponse est une carte.",
       "placeholder": "Est-il permis de garder un renard aux Grisons ?",
       "new": "Nouvelle conversation",
       "footnote": "Information juridique tirée du texte publié, pas un conseil pour votre cas. Vérifiez les sources.",
@@ -1056,6 +1056,20 @@
         "read": "Lu : {detail}",
         "law": "Lu : {detail}",
         "search": "Recherché à nouveau dans le droit : {detail}"
+      },
+      "survey": {
+        "title": "Où le droit le permet",
+        "caption": "Ce que prévoit le droit de chaque lieu, d'après les dispositions lues par Solon",
+        "open": "Lire la disposition",
+        "from": "Selon le droit de {place} : aucune règle propre trouvée",
+        "none": "Rien trouvé dans le droit que Solon détient pour : {places}. Ce n'est pas une réponse pour ces lieux.",
+        "verdict": {
+          "allowed": "Autorisé",
+          "permit": "Autorisé avec un permis",
+          "unclear": "Non réglé par le texte trouvé",
+          "forbidden": "Interdit",
+          "none": "Rien trouvé"
+        }
       }
     },
     "place": {
@@ -1065,7 +1079,14 @@
       "alsoApplies": "Le droit de ces lieux s’applique aussi ici :",
       "filterLabel": "Chercher un mot dans le titre",
       "filterPlaceholder": "Par exemple : chiens, construction, impôt",
-      "empty": "Aucun acte ne correspond."
+      "empty": "Aucun acte ne correspond.",
+      "askTitle": "Interroger {place}",
+      "askPlaceholder": "Tout sur le droit d'ici : bail, travail, impôts, animaux, construction, entreprise",
+      "askStarters": {
+        "one": "Faut-il une autorisation pour garder un renard ici ?",
+        "two": "Quel préavis un locataire doit-il donner ici ?",
+        "three": "Comment le revenu est-il imposé ici ?"
+      }
     },
     "globe": {
       "label": "Le globe : chaque lieu dont Solon détient le droit, ombré selon l'étendue",
@@ -1475,7 +1496,6 @@
         "related": "Publie à la place une valeur voisine :"
       },
       "timelineCaption": "Le droit et les événements sur les mêmes années. Une marque est le jour où une version d'un acte lié est entrée en vigueur, ou un événement enregistré.",
-      "timelineEmpty": "Aucune version d'un acte lié n'est entrée en vigueur ces années-là, et aucun événement n'est enregistré.",
       "versionInForce": "{act} : nouvelle version en vigueur",
       "caveat": "Une courbe qui bouge après un changement de loi ne montre pas que la loi l'a fait bouger. Comparez les lieux, lisez les événements et les définitions avant d'y lire une cause.",
       "lawTitle": "La loi dont elle parle",
@@ -1518,12 +1538,51 @@
       "mapLow": "Le plus bas",
       "mapHigh": "Le plus haut",
       "mapNone": "Aucun chiffre dans Solon",
-      "mapCaption": "{metric}, {unit} : la dernière valeur de chaque lieu que Solon détient, nuancée du plus bas au plus haut. Les lieux gris n'ont pas encore de chiffres ici. Touchez un lieu pour sa valeur et son année.",
+      "mapCaption": "{metric} : la dernière valeur de chaque lieu que Solon détient, nuancée du plus bas au plus haut. Les lieux gris n'ont pas encore de chiffres ici. Touchez un lieu pour sa valeur et son année.",
       "mapOpen": "Ouvrir la série de ce lieu",
-      "mapColPlace": "Lieu",
-      "mapColValue": "Valeur",
       "mapColYear": "Année",
-      "preliminary": "provisoire, estimé ou prévision"
+      "preliminary": "provisoire, estimé ou prévision",
+      "pickLabel": "Lieu",
+      "pickAll": "Tous les lieux",
+      "headlineWhere": "{place} · {year}",
+      "rank": "Rang {rank} sur {of} lieux, du plus élevé au plus bas",
+      "change": "{direction, select, up {En hausse depuis {value} en {year}.} down {En baisse depuis {value} en {year}.} other {Identique à {year}.}}",
+      "figureSource": "Source : {publisher}, lu le {date}.",
+      "checkFigure": "Vérifier ce chiffre à la source",
+      "quality": {
+        "estimated": "Une estimation, selon l'éditeur lui-même.",
+        "provisional": "Provisoire : l'éditeur peut encore le réviser.",
+        "forecast": "Une prévision, pas encore mesurée."
+      },
+      "spreadIntro": "{count} lieux ont un chiffre. Le plus récent :",
+      "spread": {
+        "highest": "Le plus élevé",
+        "middle": "Au milieu",
+        "lowest": "Le plus bas"
+      },
+      "spreadPick": "Choisissez un lieu ci-dessus pour voir son chiffre, sa place et son évolution.",
+      "compareTitle": "Où se situe {place}",
+      "compareTitleAll": "Où se situent les lieux",
+      "rankHow": "Le chiffre le plus récent de chaque lieu, du plus élevé au plus bas. Un nom ouvre ce lieu ; un chiffre ouvre la page de l'éditeur où il a été lu.",
+      "rankAll": "Les {count} lieux",
+      "overTimeTitle": "Année par année",
+      "compareMore": "Comparer plusieurs lieux ou d'autres années",
+      "compareMoreHint": "Cochez les lieux, fixez les années",
+      "sourcesEach": "Le chiffre de chaque autre lieu ouvre la page de son éditeur depuis le classement ci-dessus.",
+      "moreTitle": "En savoir plus sur ces chiffres",
+      "moreHint": "Ce que couvre la série, les contrôles des données, la loi, une explication",
+      "dataCsv": "Télécharger les chiffres (CSV)",
+      "dataJson": "La même chose en JSON",
+      "dataIntro": "Chaque chiffre de cette page, avec son éditeur et sa page source :",
+      "exploreSeries": "Lieux",
+      "exploreFrom": "De",
+      "exploreTo": "À",
+      "exploreMode": "Afficher",
+      "exploreValue": "Chiffres",
+      "exploreChange": "Évolution depuis {period}",
+      "exploreReset": "Tout afficher à nouveau",
+      "exploreLast": "Au moins un lieu reste sur le graphique",
+      "numbers": "Afficher les chiffres, chacun avec sa source"
     },
     "view": {
       "metaTitle": "Vue enregistrée · {metric}",

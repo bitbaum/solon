@@ -94,7 +94,15 @@ export function screenSeries(
 /** The checks that need the places side by side: what is drawn, and what a ranking compares. */
 export function checkSeries(
   series: readonly PlaceSeries[],
-  options: { fixedByLaw?: boolean } = {},
+  options: {
+    fixedByLaw?: boolean;
+    /**
+     * How many places the page ranks and maps, when that is more than the
+     * series drawn: one place chosen on a page that ranks 187 is not "too few
+     * to compare".
+     */
+    ranked?: number;
+  } = {},
 ): SanityFinding[] {
   const findings: SanityFinding[] = [];
   const withPoints = series.filter((s) => s.points.length > 0);
@@ -143,13 +151,14 @@ export function checkSeries(
     }
   }
 
-  if (withPoints.length > 0 && withPoints.length < MIN_PLACES_FOR_RANKING) {
+  const ranked = Math.max(withPoints.length, options.ranked ?? 0);
+  if (withPoints.length > 0 && ranked < MIN_PLACES_FOR_RANKING) {
     findings.push({
       kind: "few_places",
       severity: "warn",
       places: withPoints.map((s) => s.name),
       years: [],
-      detail: { places: withPoints.length },
+      detail: { places: ranked },
     });
   }
   return findings;

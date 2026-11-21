@@ -98,7 +98,10 @@ export async function loadMetricPage(
   });
   const sanity: SanityFinding[] = [
     ...screened.findings.filter((f) => f.places.some((n) => shown.some((s) => s.name === n))),
-    ...checkSeries(shown, { fixedByLaw: metric.statistic?.fixedByLaw === true }),
+    ...checkSeries(shown, {
+      fixedByLaw: metric.statistic?.fixedByLaw === true,
+      ranked: all.filter((s) => s.points.length > 0).length,
+    }),
   ];
   // A place asked for with no figures: where Solon looked for one (config/statistics/searches.ts).
   const searches = searchesFor(metric.key, query.places).filter(
@@ -106,6 +109,8 @@ export async function loadMetricPage(
   );
   return {
     metric,
+    /** The place codes the query asked for, found or not. */
+    asked: query.places,
     all,
     shown,
     searches,
