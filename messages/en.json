@@ -1339,13 +1339,13 @@
       "calendarSource": "Where the date is stated"
     },
     "ask": {
-      "title": "Ask about tax in {place}",
+      "title": "Ask {place}",
       "starters": {
-        "one": "How is income taxed here?",
-        "two": "When is the tax return due here, and can I get more time?",
-        "three": "Is there a tax on wealth here?"
+        "one": "Do I need a permit to keep a fox here?",
+        "two": "How much notice must a tenant give here?",
+        "three": "How is income taxed here?"
       },
-      "placeholder": "Can I deduct the cost of getting to work?"
+      "placeholder": "Ask anything about the law here: renting, work, tax, animals, building, a business"
     },
     "summaryIn": "{level} in {place}",
     "share": {
@@ -1652,7 +1652,14 @@
       "alsoApplies": "The law of these places applies here too:",
       "filterLabel": "Look for a word in the title",
       "filterPlaceholder": "For example: dogs, building, tax",
-      "empty": "No act matches."
+      "empty": "No act matches.",
+      "askTitle": "Ask {place}",
+      "askPlaceholder": "Ask anything about the law here: renting, work, tax, animals, building, a business",
+      "askStarters": {
+        "one": "Do I need a permit to keep a fox here?",
+        "two": "How much notice must a tenant give here?",
+        "three": "How is income taxed here?"
+      }
     },
     "globe": {
       "label": "The globe: every place whose law Solon holds, shaded by how much",

@@ -758,13 +758,13 @@
       "calendarSource": "Dove è indicata la data"
     },
     "ask": {
-      "title": "Domande sulle imposte a {place}",
+      "title": "Chiedere a {place}",
       "starters": {
-        "one": "Come è tassato il reddito qui?",
-        "two": "Entro quando va presentata qui la dichiarazione d’imposta, e posso avere una proroga?",
-        "three": "C’è un’imposta sulla sostanza qui?"
+        "one": "Serve un permesso per tenere una volpe qui?",
+        "two": "Quale preavviso deve dare un inquilino qui?",
+        "three": "Come viene tassato il reddito qui?"
       },
-      "placeholder": "Posso dedurre le spese per il tragitto al lavoro?"
+      "placeholder": "Tutto sul diritto di qui: affitto, lavoro, imposte, animali, costruzioni, un'impresa"
     },
     "summaryIn": "{level} in {place}",
     "share": {
@@ -1071,7 +1071,14 @@
       "alsoApplies": "Qui si applica anche il diritto di questi luoghi:",
       "filterLabel": "Cerca una parola nel titolo",
       "filterPlaceholder": "Per esempio: cani, costruzione, imposta",
-      "empty": "Nessun atto corrisponde."
+      "empty": "Nessun atto corrisponde.",
+      "askTitle": "Chiedere a {place}",
+      "askPlaceholder": "Tutto sul diritto di qui: affitto, lavoro, imposte, animali, costruzioni, un'impresa",
+      "askStarters": {
+        "one": "Serve un permesso per tenere una volpe qui?",
+        "two": "Quale preavviso deve dare un inquilino qui?",
+        "three": "Come viene tassato il reddito qui?"
+      }
     },
     "globe": {
       "label": "Il globo: ogni luogo di cui Solon conserva il diritto, ombreggiato secondo la quantità",

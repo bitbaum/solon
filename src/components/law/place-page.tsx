@@ -1,3 +1,4 @@
+import { LawChat } from "@/components/law/law-chat";
 import { Link } from "@/i18n/navigation";
 import PageLayout from "@/components/ui/page-layout";
 import { PLACE_ACTS_PER_PAGE, chainOf } from "@/lib/law/places";
@@ -59,6 +60,19 @@ export default async function PlacePage({
             ))}
           </p>
         )}
+
+        {/* Ask this place anything: its own law and every law above it, typed or spoken. */}
+        <LawChat
+          scope={{ place: name, authorities: [authority, ...above.map((a) => a.key)].slice(0, 8) }}
+          title={t("place.askTitle", { place: name })}
+          placeholder={t("place.askPlaceholder")}
+          storeKey={`solon-law-place:${authority}`}
+          starters={[
+            t("place.askStarters.one"),
+            t("place.askStarters.two"),
+            t("place.askStarters.three"),
+          ]}
+        />
 
         <form action={action} method="get" role="search" className="space-y-3">
           <label htmlFor="place-q" className="block font-medium text-fg-primary">

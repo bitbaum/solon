@@ -37,6 +37,16 @@ const hostOf = (url: string) => {
 /** An answer to a question about WHERE carries each place's verdict, kept with the message. */
 export type SurveyAnswer = ChatMessageData & { survey?: SurveyPlace[] };
 
+/**
+ * Some models write a handle in full-width brackets (【L1】) or with spaces ([ L1 ]); chatkit links
+ * only [L1]. Normalised as the text arrives, so every citation is a link.
+ */
+export const plainHandles = (text: string): string =>
+  text.replace(
+    /[【\[]\s*((?:[LW]\d+)(?:\s*,\s*[LW]\d+)*)\s*[】\]]/g,
+    (_, ids: string) => `[${ids.replace(/\s+/g, "")}]`,
+  );
+
 export function lawTransport(
   scope: AskScope | undefined,
   words: LawTransportWords,
@@ -96,10 +106,10 @@ export function lawTransport(
         );
       if (event.type === "text") {
         text += event.text ?? "";
-        turn.update({ text, steps: [...steps] });
+        turn.update({ text: plainHandles(text), steps: [...steps] });
       }
       if (event.type === "survey") survey = event.places;
-      if (event.type === "done") answer = event.text ?? "";
+      if (event.type === "done") answer = plainHandles(event.text ?? "");
     });
     if (!answer.trim()) throw new ChatTurnError(words.failed);
     const result = {

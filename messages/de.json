@@ -758,13 +758,13 @@
       "calendarSource": "Wo das Datum steht"
     },
     "ask": {
-      "title": "Fragen zu den Steuern in {place}",
+      "title": "{place} fragen",
       "starters": {
-        "one": "Wie wird das Einkommen hier besteuert?",
-        "two": "Bis wann ist die Steuererklärung hier fällig, und kann ich Aufschub bekommen?",
-        "three": "Gibt es hier eine Vermögenssteuer?"
+        "one": "Brauche ich hier eine Bewilligung, um einen Fuchs zu halten?",
+        "two": "Welche Kündigungsfrist gilt hier für Mieter?",
+        "three": "Wie wird das Einkommen hier besteuert?"
       },
-      "placeholder": "Kann ich die Kosten für den Arbeitsweg abziehen?"
+      "placeholder": "Alles zum Recht hier: Miete, Arbeit, Steuern, Tiere, Bauen, eine Firma"
     },
     "summaryIn": "{level} in {place}",
     "share": {
@@ -1071,7 +1071,14 @@
       "alsoApplies": "Das Recht dieser Orte gilt hier auch:",
       "filterLabel": "Ein Wort im Titel suchen",
       "filterPlaceholder": "Zum Beispiel: Hunde, Bau, Steuer",
-      "empty": "Kein Erlass passt."
+      "empty": "Kein Erlass passt.",
+      "askTitle": "{place} fragen",
+      "askPlaceholder": "Alles zum Recht hier: Miete, Arbeit, Steuern, Tiere, Bauen, eine Firma",
+      "askStarters": {
+        "one": "Brauche ich hier eine Bewilligung, um einen Fuchs zu halten?",
+        "two": "Welche Kündigungsfrist gilt hier für Mieter?",
+        "three": "Wie wird das Einkommen hier besteuert?"
+      }
     },
     "globe": {
       "label": "Der Globus: jeder Ort, dessen Recht Solon führt, je nach Umfang schattiert",

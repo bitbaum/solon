@@ -758,13 +758,13 @@
       "calendarSource": "Où la date est indiquée"
     },
     "ask": {
-      "title": "Questions sur l’impôt à {place}",
+      "title": "Interroger {place}",
       "starters": {
-        "one": "Comment le revenu est-il imposé ici ?",
-        "two": "Quand la déclaration d’impôt est-elle due ici, et puis-je obtenir un délai ?",
-        "three": "Y a-t-il un impôt sur la fortune ici ?"
+        "one": "Faut-il une autorisation pour garder un renard ici ?",
+        "two": "Quel préavis un locataire doit-il donner ici ?",
+        "three": "Comment le revenu est-il imposé ici ?"
       },
-      "placeholder": "Puis-je déduire les frais de trajet au travail ?"
+      "placeholder": "Tout sur le droit d'ici : bail, travail, impôts, animaux, construction, entreprise"
     },
     "summaryIn": "{level} dans {place}",
     "share": {
@@ -1071,7 +1071,14 @@
       "alsoApplies": "Le droit de ces lieux s’applique aussi ici :",
       "filterLabel": "Chercher un mot dans le titre",
       "filterPlaceholder": "Par exemple : chiens, construction, impôt",
-      "empty": "Aucun acte ne correspond."
+      "empty": "Aucun acte ne correspond.",
+      "askTitle": "Interroger {place}",
+      "askPlaceholder": "Tout sur le droit d'ici : bail, travail, impôts, animaux, construction, entreprise",
+      "askStarters": {
+        "one": "Faut-il une autorisation pour garder un renard ici ?",
+        "two": "Quel préavis un locataire doit-il donner ici ?",
+        "three": "Comment le revenu est-il imposé ici ?"
+      }
     },
     "globe": {
       "label": "Le globe : chaque lieu dont Solon détient le droit, ombré selon l'étendue",
