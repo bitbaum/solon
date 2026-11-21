@@ -24,8 +24,11 @@ export default function MetricHeadline({
   unit,
   digits,
   locale,
+  data,
   t,
 }: {
+  /** The CSV of every figure this page shows: the data behind each number. */
+  data: string;
   digits: number;
   metric: Metric;
   focus: readonly PlaceSeries[];
@@ -91,8 +94,13 @@ export default function MetricHeadline({
               </p>
             )}
             {standing && standing.of > 1 && (
-              <p className="mb-0 text-fg-primary">
-                {t("metric.rank", { rank: standing.rank, of: standing.of })}
+              <p className="mb-0">
+                <a
+                  href="#ranking"
+                  className="inline-flex min-h-11 items-center text-fg-primary underline decoration-dotted underline-offset-4"
+                >
+                  {t("metric.rank", { rank: standing.rank, of: standing.of })}
+                </a>
               </p>
             )}
             {first.year < latest.year && (
@@ -111,6 +119,10 @@ export default function MetricHeadline({
               })}{" "}
               <a href={s.source.page} rel="noopener" className={sourceLink}>
                 {t("metric.checkFigure")}
+              </a>
+              <span aria-hidden="true"> · </span>
+              <a href={data} className={sourceLink} download>
+                {t("metric.dataCsv")}
               </a>
             </p>
           </section>

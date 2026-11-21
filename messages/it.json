@@ -1489,7 +1489,19 @@
       "compareMoreHint": "Spuntate i luoghi, scegliete gli anni",
       "sourcesEach": "Il dato di ogni altro luogo apre la pagina del suo editore dalla classifica qui sopra.",
       "moreTitle": "Di più su questi dati",
-      "moreHint": "Cosa copre la serie, i controlli sui dati, la legge, una spiegazione"
+      "moreHint": "Cosa copre la serie, i controlli sui dati, la legge, una spiegazione",
+      "dataCsv": "Scaricare i dati (CSV)",
+      "dataJson": "Lo stesso in JSON",
+      "dataIntro": "Ogni dato di questa pagina, con editore e pagina della fonte:",
+      "exploreSeries": "Luoghi",
+      "exploreFrom": "Da",
+      "exploreTo": "A",
+      "exploreMode": "Mostrare",
+      "exploreValue": "Dati",
+      "exploreChange": "Variazione dal {period}",
+      "exploreReset": "Mostrare di nuovo tutto",
+      "exploreLast": "Almeno un luogo resta nel grafico",
+      "numbers": "Mostrare i dati, ognuno con la sua fonte"
     },
     "view": {
       "metaTitle": "Vista salvata · {metric}",

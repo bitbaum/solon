@@ -2070,7 +2070,19 @@
       "compareMoreHint": "Tick the places, set the years",
       "sourcesEach": "Every other place's figure opens its publisher's page from the ranking above.",
       "moreTitle": "More about these figures",
-      "moreHint": "What the series covers, checks on the data, the law, an explanation"
+      "moreHint": "What the series covers, checks on the data, the law, an explanation",
+      "dataCsv": "Download the figures (CSV)",
+      "dataJson": "The same as JSON",
+      "dataIntro": "Every figure on this page, with its publisher and source page:",
+      "exploreSeries": "Places",
+      "exploreFrom": "From",
+      "exploreTo": "To",
+      "exploreMode": "Show",
+      "exploreValue": "Figures",
+      "exploreChange": "Change since {period}",
+      "exploreReset": "Show everything again",
+      "exploreLast": "At least one place stays on the chart",
+      "numbers": "Show the numbers, each with its source"
     },
     "view": {
       "metaTitle": "Saved view · {metric}",

@@ -90,13 +90,18 @@ export default function PlaceOverview({
                 </Link>
                 {row.standing ? (
                   <>
-                    <span className="text-right font-semibold tabular-nums text-fg-primary">
+                    <a
+                      href={row.standing.source}
+                      rel="noopener"
+                      title={t("metric.checkFigure")}
+                      className="inline-flex min-h-11 items-center justify-end gap-1 text-right font-semibold tabular-nums text-fg-primary underline decoration-dotted underline-offset-4"
+                    >
                       {formatFigure(row.standing.value, locale)}
                       {row.unit ? ` ${row.unit}` : ""}{" "}
                       <span className="text-xs font-normal text-fg-tertiary">
                         {row.standing.year}
                       </span>
-                    </span>
+                    </a>
                     <span className="col-span-2 text-sm text-fg-secondary md:col-span-1 md:text-right">
                       {standingText(row.standing, t)}
                     </span>

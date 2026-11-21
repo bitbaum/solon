@@ -8,7 +8,7 @@ import type { StatisticSearch } from "@/lib/config/statistics/searches";
 import { DEFAULT_CATEGORY, proposeHref } from "@/lib/domain/proposal-draft";
 import { cite } from "@/lib/i18n/config-catalog";
 import { localized } from "@/lib/places/place-view";
-import { chartValue, eventPath, latestPoint } from "@/lib/statistics/present";
+import { chartValue, eventPath, latestPoint, metricSlug } from "@/lib/statistics/present";
 import type { EventRow, LinkedAct, PlaceSeries } from "@/lib/statistics/read";
 import type { EnforcementBody } from "@/lib/statistics/records";
 import type { ViewSpec } from "@/lib/statistics/views";
@@ -112,6 +112,14 @@ export default function MetricView(props: MetricViewProps) {
   const focus = spec.places.length > 0 ? shown : [];
   const focusCodes = new Set(focus.map((s) => s.code));
   const rows = rankRows(metric, all);
+  // The figures behind every number on this page, for the places chosen (or all) and years shown.
+  const dataHref = (format: "csv" | "json") => {
+    const q = new URLSearchParams({ format, locale });
+    for (const s of focus) q.append("p", s.code);
+    if (spec.from !== null) q.set("from", String(spec.from));
+    if (spec.to !== null) q.set("to", String(spec.to));
+    return `/api/v1/statistics/data/${metricSlug(metric.key)}?${q}`;
+  };
   const digits = figureDigits(rows.map((r) => r.value));
   const withheld = props.sanity.filter((f) => f.severity === "withheld");
   const warnings = props.sanity.filter((f) => f.severity !== "withheld");
@@ -155,6 +163,7 @@ export default function MetricView(props: MetricViewProps) {
           </form>
 
           <MetricHeadline
+            data={dataHref("csv")}
             metric={metric}
             focus={focus}
             all={all}
@@ -200,7 +209,7 @@ export default function MetricView(props: MetricViewProps) {
         </div>
 
         {rows.length > 0 && (
-          <section className="space-y-4">
+          <section id="ranking" className="scroll-mt-20 space-y-4">
             <h2 className={h2}>
               {focus.length === 1
                 ? t("metric.compareTitle", { place: focus[0]!.name })
@@ -399,6 +408,22 @@ export default function MetricView(props: MetricViewProps) {
           {rows.length > focus.length && (
             <p className="mb-0 text-sm text-fg-tertiary">{t("metric.sourcesEach")}</p>
           )}
+          <p className="mb-0 flex flex-wrap items-center gap-x-4 text-sm text-fg-secondary">
+            <span>{t("metric.dataIntro")}</span>
+            <a
+              href={dataHref("csv")}
+              download
+              className="inline-flex min-h-11 items-center font-medium text-fg-primary underline"
+            >
+              {t("metric.dataCsv")}
+            </a>
+            <a
+              href={dataHref("json")}
+              className="inline-flex min-h-11 items-center font-medium text-fg-primary underline"
+            >
+              {t("metric.dataJson")}
+            </a>
+          </p>
         </section>
 
         <Disclosure title={t("metric.moreTitle")} hint={t("metric.moreHint")}>

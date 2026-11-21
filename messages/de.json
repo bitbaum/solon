@@ -1489,7 +1489,19 @@
       "compareMoreHint": "Orte ankreuzen, Jahre setzen",
       "sourcesEach": "Die Zahl jedes anderen Orts öffnet in der Rangliste oben die Seite ihres Herausgebers.",
       "moreTitle": "Mehr zu diesen Zahlen",
-      "moreHint": "Was die Reihe abdeckt, Prüfungen der Daten, das Gesetz, eine Erklärung"
+      "moreHint": "Was die Reihe abdeckt, Prüfungen der Daten, das Gesetz, eine Erklärung",
+      "dataCsv": "Die Zahlen herunterladen (CSV)",
+      "dataJson": "Dasselbe als JSON",
+      "dataIntro": "Jede Zahl dieser Seite, mit Herausgeber und Quellseite:",
+      "exploreSeries": "Orte",
+      "exploreFrom": "Von",
+      "exploreTo": "Bis",
+      "exploreMode": "Zeigen",
+      "exploreValue": "Zahlen",
+      "exploreChange": "Veränderung seit {period}",
+      "exploreReset": "Wieder alles zeigen",
+      "exploreLast": "Mindestens ein Ort bleibt in der Grafik",
+      "numbers": "Die Zahlen zeigen, jede mit ihrer Quelle"
     },
     "view": {
       "metaTitle": "Gespeicherte Ansicht · {metric}",
