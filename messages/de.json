@@ -1553,7 +1553,9 @@
       "exploreChange": "Veränderung seit {period}",
       "exploreReset": "Wieder alles zeigen",
       "exploreLast": "Mindestens ein Ort bleibt in der Grafik",
-      "numbers": "Die Zahlen zeigen, jede mit ihrer Quelle"
+      "numbers": "Die Zahlen zeigen, jede mit ihrer Quelle",
+      "plainTitle": "Was das heisst",
+      "carefulTitle": "Vorsicht bei"
     },
     "view": {
       "metaTitle": "Gespeicherte Ansicht · {metric}",

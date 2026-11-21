@@ -1553,7 +1553,9 @@
       "exploreChange": "Évolution depuis {period}",
       "exploreReset": "Tout afficher à nouveau",
       "exploreLast": "Au moins un lieu reste sur le graphique",
-      "numbers": "Afficher les chiffres, chacun avec sa source"
+      "numbers": "Afficher les chiffres, chacun avec sa source",
+      "plainTitle": "Ce que cela veut dire",
+      "carefulTitle": "Attention à"
     },
     "view": {
       "metaTitle": "Vue enregistrée · {metric}",
