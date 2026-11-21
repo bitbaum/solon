@@ -24,10 +24,18 @@ import {
 import { planResearch, type Completer } from "@/lib/law/ask/plan";
 import { refine } from "@/lib/law/ask/refine";
 import { research, type ToolCaller } from "@/lib/law/ask/research";
+import { readRefs, withinBudget } from "@/lib/law/ask/refs";
 import { retrieve } from "@/lib/law/ask/retrieve";
 import { applyScope, scopeContext } from "@/lib/law/ask/scope";
 import { authoritiesNamed } from "@/lib/law/ask/places";
-import { classifySurvey, isSurvey, surveyBrief, surveyRetrieve } from "@/lib/law/ask/survey";
+import {
+  classifySurvey,
+  isSurvey,
+  SURVEY_AUTHORITIES,
+  surveyMessages,
+  surveyRetrieve,
+} from "@/lib/law/ask/survey";
+import { countryOf } from "@/lib/config/law";
 import { authorityName, loadAuthorityNames } from "@/lib/law/authority-names";
 import { loadActView } from "@/lib/law/view";
 
@@ -138,24 +146,35 @@ export async function POST(req: Request) {
       emit({ type: "plan", authorities: plan.authorities, acts: plan.acts, groups: plan.groups });
       emit({ type: "step", step: "search" });
       // "Where can I …?": every place's law, a verdict for each, a map under the answer.
-      if (!proposal && !scope && isSurvey(plan, authoritiesNamed(turns.at(-1)?.content ?? ""))) {
-        const found = await surveyRetrieve(db, plan);
+      if (!proposal && isSurvey(plan, authoritiesNamed(turns.at(-1)?.content ?? ""))) {
+        // Asked from a place's page, "where" means where within its country (the cantons, for Switzerland).
+        const countries = new Set((scope?.authorities ?? []).map(countryOf).filter(Boolean));
+        const places = countries.size
+          ? SURVEY_AUTHORITIES.filter((a) => countries.has(countryOf(a)))
+          : SURVEY_AUTHORITIES;
+        const found = await surveyRetrieve(db, plan, places);
         emit({ type: "step", step: "check" });
         const names = await loadAuthorityNames(parsed.data.locale);
-        const survey = await classifySurvey(ask, plan, found, undefined, (key) =>
+        const survey = await classifySurvey(ask, plan, found, places, (key) =>
           authorityName(names, key),
         );
         emit({ type: "sources", sources: sourcesOf(survey.hits) });
         emit({ type: "survey", places: survey.places });
         emit({ type: "step", step: "write" });
-        const messages = answerMessages(turns, plan, survey.hits);
-        messages[0] = { ...messages[0]!, content: messages[0]!.content + surveyBrief(survey) };
+        const messages = surveyMessages(turns, plan, survey);
         await write(messages);
         return;
       }
       const found = await retrieve(db, plan);
       emit({ type: "step", step: "check" });
-      const refined = await refine(db, ask, plan, found);
+      const pointed = await readRefs(db, plan.refs ?? []);
+      const refinedAll = await refine(db, ask, plan, found);
+      // The provisions the model pointed at, read from the law, come first; none twice.
+      const seenRef = new Set(pointed.map((h) => `${h.actId}#${h.path}`));
+      const refined = [
+        ...pointed,
+        ...refinedAll.filter((h) => !seenRef.has(`${h.actId}#${h.path}`)),
+      ];
       emit({ type: "step", step: "research" });
       // The same tools /api/mcp offers, and the web when a search backend is set.
       const callTools: ToolCaller = (options) =>
@@ -167,7 +186,7 @@ export async function POST(req: Request) {
           timeoutMs: 20000,
           signal,
         });
-      const { hits, web } = await research({
+      const { hits: researched, web } = await research({
         db,
         turns,
         plan,
@@ -177,6 +196,8 @@ export async function POST(req: Request) {
         onActivity: (label) => emit({ type: "activity", label }),
         ...(proposal ? { purpose: CONSULT_RESEARCH } : {}),
       });
+      // What the answer reads must fit what a free model takes in a minute (refs.ts).
+      const hits = withinBudget(researched);
       emit({ type: "sources", sources: sourcesOf(hits, web) });
       emit({ type: "step", step: "write" });
       await write(

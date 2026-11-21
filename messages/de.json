@@ -758,13 +758,13 @@
       "calendarSource": "Wo das Datum steht"
     },
     "ask": {
-      "title": "Fragen zu den Steuern in {place}",
+      "title": "{place} fragen",
       "starters": {
-        "one": "Wie wird das Einkommen hier besteuert?",
-        "two": "Bis wann ist die Steuererklärung hier fällig, und kann ich Aufschub bekommen?",
-        "three": "Gibt es hier eine Vermögenssteuer?"
+        "one": "Brauche ich hier eine Bewilligung, um einen Fuchs zu halten?",
+        "two": "Welche Kündigungsfrist gilt hier für Mieter?",
+        "three": "Wie wird das Einkommen hier besteuert?"
       },
-      "placeholder": "Kann ich die Kosten für den Arbeitsweg abziehen?"
+      "placeholder": "Alles zum Recht hier: Miete, Arbeit, Steuern, Tiere, Bauen, eine Firma"
     },
     "summaryIn": "{level} in {place}",
     "share": {
@@ -1023,7 +1023,7 @@
     "ask": {
       "metaTitle": "Das Recht fragen",
       "title": "Das Recht fragen",
-      "description": "Fragen Sie in einfachen Worten, in jeder Sprache. Die Antwort stammt aus dem veröffentlichten Text des Rechts der Schweiz, ihrer Kantone und Liechtensteins und nennt die Bestimmungen, auf die sie sich stützt.",
+      "description": "Fragen Sie in einfachen Worten, in jeder Sprache, getippt oder gesprochen. Die Antwort stammt aus dem veröffentlichten Text des Rechts, das Solon führt (die Schweiz und ihre Kantone, Liechtenstein, Österreich, Deutschland, das Vereinigte Königreich, die EU, Luxemburg, Estland und mehr; siehe Abdeckung) und nennt die Bestimmungen, auf die sie sich stützt. Fragen Sie, wo etwas erlaubt ist, und die Antwort ist eine Karte.",
       "placeholder": "Darf man in Graubünden einen Fuchs halten?",
       "new": "Neues Gespräch",
       "footnote": "Rechtsinformation aus dem veröffentlichten Text, keine Beratung für Ihren Fall. Prüfen Sie die Quellen.",
@@ -1071,7 +1071,14 @@
       "alsoApplies": "Das Recht dieser Orte gilt hier auch:",
       "filterLabel": "Ein Wort im Titel suchen",
       "filterPlaceholder": "Zum Beispiel: Hunde, Bau, Steuer",
-      "empty": "Kein Erlass passt."
+      "empty": "Kein Erlass passt.",
+      "askTitle": "{place} fragen",
+      "askPlaceholder": "Alles zum Recht hier: Miete, Arbeit, Steuern, Tiere, Bauen, eine Firma",
+      "askStarters": {
+        "one": "Brauche ich hier eine Bewilligung, um einen Fuchs zu halten?",
+        "two": "Welche Kündigungsfrist gilt hier für Mieter?",
+        "three": "Wie wird das Einkommen hier besteuert?"
+      }
     },
     "globe": {
       "label": "Der Globus: jeder Ort, dessen Recht Solon führt, je nach Umfang schattiert",

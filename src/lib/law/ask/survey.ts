@@ -8,6 +8,8 @@
  * rests on; a place where nothing was found says so and is never guessed.
  * A canton with no rule of its own takes the Confederation's, and says so.
  */
+import { REPLIES_INSTRUCTION } from "@bitbaum/chatkit";
+import type { ChatMessage } from "@bitbaum/ai-kit";
 import { LAW_AUTHORITIES, LISTED_AUTHORITIES, countryOf } from "@/lib/config/law";
 import { GLOBE_FEATURES, globeId } from "@/lib/config/law/globe";
 import type { Database } from "@/lib/db/client";
@@ -63,11 +65,21 @@ export function isSurvey(plan: Plan, named: readonly string[]): boolean {
 
 const plain = (s: string) => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
 
-/** A provision names the thing asked about: a stem of the plan's first idea is in its words. */
-export function namesSubject(hit: ProvisionHit, subject: readonly string[]): boolean {
+/**
+ * How closely a provision names the thing asked about: 2 when it names the
+ * most specific word (the fox itself), 1 when only a broader one (wild
+ * animals), 0 when neither, and it is not kept.
+ */
+export function subjectScore(hit: ProvisionHit, subject: readonly string[]): number {
   const text = plain(`${hit.heading} ${hit.text}`);
-  return subject.some((stem) => stem.length >= 3 && text.includes(plain(stem).slice(0, 6)));
+  const has = (stem: string) => stem.length >= 3 && text.includes(plain(stem).slice(0, 6));
+  if (subject.length > 0 && has(subject[0]!)) return 2;
+  return subject.slice(1).some(has) ? 1 : 0;
 }
+
+/** A provision names the thing asked about: a stem of the plan's first idea is in its words. */
+export const namesSubject = (hit: ProvisionHit, subject: readonly string[]) =>
+  subjectScore(hit, subject) > 0;
 
 /** At most this many provisions per place: the verdict needs the rule, not the act. */
 export const PER_PLACE = 3;
@@ -80,26 +92,44 @@ async function inBatches<T, R>(items: readonly T[], size: number, f: (t: T) => P
   return out;
 }
 
-/** The provisions that name the thing asked about, a few per place, each place's own law. */
+/**
+ * The provisions that name the thing asked about, a few per place, each
+ * place's own law: first in the acts the plan points at (the animal welfare
+ * ordinance), then anywhere; those naming the thing itself first.
+ */
 export async function surveyRetrieve(
   db: Database,
   plan: Plan,
   authorities: readonly string[] = SURVEY_AUTHORITIES,
 ): Promise<Map<string, ProvisionHit[]>> {
   const subject = plan.groups[0] ?? plan.terms;
+  const groups = plan.groups.slice(0, 2);
   const found = await inBatches(authorities, 6, async (authority) => {
-    const hits = await searchProvisions(db, {
-      groups: plan.groups.slice(0, 2),
-      authority,
-      limit: PER_PLACE * 3,
-    });
-    return [
-      authority,
-      hits.filter((h) => h.authority === authority && namesSubject(h, subject)).slice(0, PER_PLACE),
-    ] as const;
+    const lists = await Promise.all([
+      ...plan.acts.map((title) => searchProvisions(db, { groups, title, authority, limit: 4 })),
+      searchProvisions(db, { groups, authority, limit: PER_PLACE * 3 }),
+    ]);
+    const seen = new Set<string>();
+    const hits = lists
+      .flat()
+      .filter((h) => {
+        const id = `${h.actId}#${h.path}`;
+        if (h.authority !== authority || seen.has(id)) return false;
+        seen.add(id);
+        return true;
+      })
+      .map((hit, order) => ({ hit, order, score: subjectScore(hit, subject) }))
+      .filter((x) => x.score > 0)
+      .sort((a, b) => b.score - a.score || a.order - b.order)
+      .slice(0, PER_PLACE)
+      .map((x) => x.hit);
+    return [authority, hits] as const;
   });
   return new Map(found.filter(([, hits]) => hits.length > 0));
 }
+
+/** Places a model is asked about at once: small enough to answer well and in time. */
+export const PER_CALL = 6;
 
 const PROMPT = (
   language: string,
@@ -146,49 +176,60 @@ export async function classifySurvey(
   }
   const decided = new Map<string, { verdict: Verdict; why: string; cite: string[] }>();
   if (hits.length > 0) {
-    const blocks = [...found].map(([authority, list]) => {
+    const block = (authority: string, list: readonly ProvisionHit[]) => {
       const ids = handles.get(authority)!;
       const label = BY_KEY.get(authority)?.label ?? authority;
       return `PLACE ${authority} (${label})\n${list
         .map(
-          (hit, i) => `[${ids[i]}] ${hit.title ?? ""} — ${hit.heading}\n${hit.text.slice(0, 700)}`,
+          (hit, i) => `[${ids[i]}] ${hit.title ?? ""} — ${hit.heading}\n${hit.text.slice(0, 600)}`,
         )
         .join("\n")}`;
-    });
-    let reply: unknown = null;
-    try {
-      reply = parse(
-        (
-          await ask({
-            messages: [
-              { role: "system", content: PROMPT(plan.language) },
-              {
-                role: "user",
-                content: `Question: ${plan.question}\n\n${blocks.join("\n\n")}`,
-              },
-            ],
-            maxTokens: 2400,
-          })
-        ).text,
-      );
-    } catch {
-      reply = null;
-    }
-    const rows = (reply as { places?: unknown })?.places;
-    for (const row of Array.isArray(rows) ? rows : []) {
-      const r = row as { authority?: unknown; verdict?: unknown; why?: unknown; cite?: unknown };
-      if (typeof r.authority !== "string" || !found.has(r.authority)) continue;
-      const own = handles.get(r.authority)!;
-      const cite = (Array.isArray(r.cite) ? r.cite : []).filter(
-        (c): c is string => typeof c === "string" && own.includes(c),
-      );
-      const verdict = VERDICTS.includes(r.verdict as Verdict) ? (r.verdict as Verdict) : "unclear";
-      decided.set(r.authority, {
-        // A verdict that cites nothing it was given is not one.
-        verdict: cite.length > 0 ? verdict : "unclear",
-        why: typeof r.why === "string" ? r.why.slice(0, 240) : "",
-        cite: cite.length > 0 ? cite : own,
-      });
+    };
+    // A few places per call, all at once: one call over every place is too long to answer in time.
+    const entries = [...found];
+    const calls: (typeof entries)[] = [];
+    for (let i = 0; i < entries.length; i += PER_CALL) calls.push(entries.slice(i, i + PER_CALL));
+    const replies = await Promise.all(
+      calls.map(async (batch) => {
+        try {
+          return parse(
+            (
+              await ask({
+                messages: [
+                  { role: "system", content: PROMPT(plan.language) },
+                  {
+                    role: "user",
+                    content: `Question: ${plan.question}\n\n${batch.map(([a, l]) => block(a, l)).join("\n\n")}`,
+                  },
+                ],
+                maxTokens: 900,
+              })
+            ).text,
+          );
+        } catch {
+          return null;
+        }
+      }),
+    );
+    for (const reply of replies) {
+      const rows = (reply as { places?: unknown })?.places;
+      for (const row of Array.isArray(rows) ? rows : []) {
+        const r = row as { authority?: unknown; verdict?: unknown; why?: unknown; cite?: unknown };
+        if (typeof r.authority !== "string" || !found.has(r.authority)) continue;
+        const own = handles.get(r.authority)!;
+        const cite = (Array.isArray(r.cite) ? r.cite : []).filter(
+          (c): c is string => typeof c === "string" && own.includes(c),
+        );
+        const verdict = VERDICTS.includes(r.verdict as Verdict)
+          ? (r.verdict as Verdict)
+          : "unclear";
+        decided.set(r.authority, {
+          // A verdict that cites nothing it was given is not one.
+          verdict: cite.length > 0 ? verdict : "unclear",
+          why: typeof r.why === "string" ? r.why.slice(0, 240) : "",
+          cite: cite.length > 0 ? cite : own,
+        });
+      }
     }
     // A place the model skipped still says what was found there.
     for (const [authority] of found) {
@@ -200,11 +241,13 @@ export async function classifySurvey(
     const feature = GLOBE_FEATURES[authority] ? globeId(GLOBE_FEATURES[authority]!) : null;
     const name = nameOf(authority);
     const own = decided.get(authority);
-    if (own) return { authority, name, feature, ...own };
-    // No rule of its own: the law above it applies there (a canton takes the Confederation's).
+    // The law above it applies there too (a canton is bound by the Confederation's): where its own
+    // provisions do not settle the question, the rule above does, and says whose it is.
     const above =
       BY_KEY.get(authority)?.within ?? (countryOf(authority) === "CH" ? "ch" : undefined);
     const inherited = above && above !== authority ? decided.get(above) : undefined;
+    if (own && (own.verdict !== "unclear" || !inherited || inherited.verdict === "unclear"))
+      return { authority, name, feature, ...own };
     if (inherited) return { authority, name, feature, ...inherited, from: above };
     return { authority, name, feature, verdict: "none", why: "", cite: [] };
   });
@@ -223,4 +266,41 @@ export function surveyBrief(survey: Survey): string {
     .filter((p) => p.verdict === "none")
     .map((p) => BY_KEY.get(p.authority)?.label ?? p.authority);
   return `\n\nThis question asks WHERE. Solon searched the law of every place it holds and decided, for each, from the provisions below:\n${lines.join("\n") || "(no place's law names it)"}\n${none.length ? `Nothing found in the law Solon holds for: ${none.join(", ")}.` : ""}\n\nAnswer grouped by verdict (allowed, allowed with a permit, forbidden, not settled), naming the places in each group with their handles. Swiss cantons that only take the Confederation's rule can be named together ("every canton, by federal law [L1]"). Then say where nothing was found: Solon does not hold every place's law, and that is not an answer for those places. A map of the verdicts is shown under the answer; do not draw one.`;
+}
+
+/**
+ * The answer's prompt for a survey: the verdicts, and the text of only the
+ * provisions they rest on, cut short. Every provision found for every place
+ * at full length is too long to answer from in time (measured live: the fox
+ * question failed while writing).
+ */
+export function surveyMessages(
+  turns: readonly { role: "user" | "assistant"; content: string }[],
+  plan: Plan,
+  survey: Survey,
+): ChatMessage[] {
+  const used = new Set(
+    survey.places.filter((p) => p.verdict !== "none" && !p.from).flatMap((p) => p.cite),
+  );
+  const provisions = survey.hits
+    .map((hit, i) => ({ hit, id: `L${i + 1}` }))
+    .filter(({ id }) => used.has(id))
+    .map(
+      ({ hit, id }) =>
+        `[${id}] ${BY_KEY.get(hit.authority)?.label ?? hit.authority} — ${hit.title ?? ""}, ${hit.heading}\n${hit.text.slice(0, 500)}`,
+    )
+    .join("\n\n");
+  const system = `You answer a question about WHERE something is allowed, from the law Solon holds. Write in ${plan.language}, plainly, short first.
+
+Rules:
+- Use only the verdicts and provisions below. Never add law from memory.
+- Cite every statement with its handle in square brackets right after it, e.g. "A permit is required [L3]." Use only handles listed below.
+- This is legal information from the published text, not advice.
+${surveyBrief(survey)}
+
+${REPLIES_INSTRUCTION}
+
+PROVISIONS
+${provisions || "(none)"}`;
+  return [{ role: "system", content: system }, ...turns.slice(-4)];
 }

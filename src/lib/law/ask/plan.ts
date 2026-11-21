@@ -9,6 +9,7 @@
 import { complete, type ChatMessage, type CompleteOptions } from "@bitbaum/ai-kit";
 import { countryOf, LAW_AUTHORITIES, LISTED_AUTHORITIES } from "@/lib/config/law";
 import { authoritiesNamed } from "./places";
+import { refsOf, type ProvisionRef } from "./refs";
 
 export interface Plan {
   question: string;
@@ -24,6 +25,8 @@ export interface Plan {
   language: string;
   /** The question asks where (in which places) something applies, naming none: see survey.ts. */
   survey?: boolean;
+  /** Provisions the model expects to govern it, read straight from the law (refs.ts). */
+  refs?: ProvisionRef[];
 }
 
 export type Turn = { role: "user" | "assistant"; content: string };
@@ -45,12 +48,13 @@ export const HELD_LAW = `${LISTED_AUTHORITIES.filter(
   .join(", ")}; for Switzerland also every canton and many communes`;
 
 const PROMPT = `You prepare a search of the law Solon holds: ${HELD_LAW}. Reply with JSON only:
-{"question": "...", "language": "...", "survey": false, "authorities": ["..."], "acts": ["..."], "groups": [["..."], ["..."]]}
+{"question": "...", "language": "...", "survey": false, "authorities": ["..."], "acts": ["..."], "refs": [{"authority": "ch", "act": "220", "article": "266c"}], "groups": [["..."], ["..."]]}
 
 - question: the user's latest question as one complete question that needs no earlier messages.
 - authorities: keys of the places the latest question is about, from: ${LAW_AUTHORITIES.map((a) => `${a.key} (${a.label})`).join(", ")}. Include every place named, and for a comparison with an earlier place include both. Leave out "ch".
 - survey: true when the latest question asks WHERE, or in which places, something is allowed or required and names no place ("Where can I keep a fox?", "In which cantons is …?"); then leave authorities empty. Otherwise false.
 - language: the language of the user's latest message, in English ("English", "German", "Russian").
+- refs: up to 4 provisions you expect to govern the question, each with the authority key, the act's official number (a Swiss SR number: 220 for the Code of Obligations, 210 for the Civil Code, 455.1 for the Animal Welfare Ordinance, 822.11 for the Labour Act) or its abbreviation as in its title (BGB, ArbZG, TierSchG), and the article ("266c", "19"). You are only pointing; the text is read from the law, and a provision Solon does not hold is dropped. Leave it empty if you do not know.
 - acts: up to 3 acts that probably govern the question, each as one distinctive word of its title in the law's own language ("Tierschutzverordnung", "Obligationenrecht", "Tulumaksuseadus", "Revenue"). You are only pointing at where to look; what the law says is read from the text, not from you.
 - groups: 2 or 3 ideas the provisions must contain together, each a list of 2 to 4 alternative stems as the LAW would word it, in the language of each place's law: German (and French or Italian for places that speak them; French for Luxembourg), Estonian for Estonia, English for Wyoming, New Hampshire and the United States. The first idea is the thing the question is about, its most specific nouns (["Fuchs","Füchse","Wildtier"]); then the act or duty (["Haltung","halten","Bewilligung"]). Stems that match inflections. Never a question word, never a word that fits any law ("Gesetz", "Person").`;
 
@@ -165,5 +169,6 @@ async function planOnce(turns: readonly Turn[], ask: Completer, prompt: string):
         ? planned.language.trim()
         : "the language of the user's last message",
     survey: planned?.survey === true,
+    refs: refsOf(planned?.refs, KEYS),
   };
 }
