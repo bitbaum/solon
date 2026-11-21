@@ -14,6 +14,16 @@ one to read for the detail. Fixes get the same weight as features.
   only one place, and the sources are folded too. On a phone the page went from about 9,300 px
   to 3,100 px, and nothing scrolls sideways: a place's level is a small menu, not a scrolling
   row, and suggestions wrap.
+- **A place page starts with the place in four numbers.** Under the photograph: the laws in force
+  there, how many took effect in the past twelve months, the official ways to change them, and the
+  places inside it, each a tap to the part that explains it (and opens it). The three newest
+  changes show with the rest one row away; the first group of figures shows and the others fold;
+  how its law is changed, the places inside it and the record are a row each. Switzerland went from
+  about 9,800 px to 6,100 px on a phone, Zürich from 6,400 px to 5,000 px.
+- **The home page's sixteen problems read as one list.** Each card is the problem in the words of
+  the person who has it; what Solon does about it and the page where it happens open under it on a
+  tap. The audience photographs are shorter on a phone. The page went from about 19,800 px to
+  16,400 px.
 
 ## 2026-11-20
 

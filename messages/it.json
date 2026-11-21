@@ -815,7 +815,8 @@
       "level": "{level} ({count})"
     },
     "record": {
-      "title": "Nomi, identificativi e fonti"
+      "title": "Nomi, identificativi e fonti",
+      "hint": "{count, plural, one {# fonte} other {# fonti}}, altri nomi, identificativi ufficiali"
     },
     "taxMap": {
       "title": "L'imposta per luogo",
@@ -920,7 +921,15 @@
       "title": "Cosa è cambiato di recente",
       "intro": "{count, plural, one {# atto} other {# atti}} di {place} e dei luoghi di cui fa parte sono entrati in vigore negli ultimi dodici mesi. I più recenti:",
       "new": "Nuovo, in vigore dal {date}",
-      "amended": "Modificato, in vigore dal {date}"
+      "amended": "Modificato, in vigore dal {date}",
+      "more": "{count, plural, one {altre #} other {altre #}}"
+    },
+    "glance": {
+      "label": "Questo luogo in cifre",
+      "laws": "{count, plural, one {legge in vigore qui} other {leggi in vigore qui}}",
+      "changed": "{count, plural, one {entrata in vigore negli ultimi 12 mesi} other {entrate in vigore negli ultimi 12 mesi}}",
+      "routes": "{count, plural, one {via ufficiale per cambiarle} other {vie ufficiali per cambiarle}}",
+      "places": "{count, plural, one {luogo al suo interno} other {luoghi al suo interno}}"
     }
   },
   "AuthError": {

@@ -9,8 +9,14 @@ export default function Disclosure({
   hint,
   children,
   open = false,
+  id,
   className = "",
 }: {
+  /**
+   * On the summary, so a link to `#id` lands on the row and opens it (the
+   * browser opens a closed <details> around a fragment's target).
+   */
+  id?: string;
   title: React.ReactNode;
   /** What is inside, in a few words, shown under the title while it is closed. */
   hint?: React.ReactNode;
@@ -23,7 +29,10 @@ export default function Disclosure({
       open={open}
       className={`group rounded-surface border border-default bg-surface-base text-sm ${className}`}
     >
-      <summary className="flex min-h-11 cursor-pointer list-none items-center gap-3 px-4 py-2 sm:px-5 [&::-webkit-details-marker]:hidden">
+      <summary
+        id={id}
+        className="flex min-h-11 scroll-mt-24 cursor-pointer list-none items-center gap-3 px-4 py-2 sm:px-5 [&::-webkit-details-marker]:hidden"
+      >
         <span
           aria-hidden
           className="text-fg-tertiary transition-transform group-open:rotate-90 motion-reduce:transition-none"

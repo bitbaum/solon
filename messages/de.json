@@ -815,7 +815,8 @@
       "level": "{level} ({count})"
     },
     "record": {
-      "title": "Namen, Kennungen und Quellen"
+      "title": "Namen, Kennungen und Quellen",
+      "hint": "{count, plural, one {# Quelle} other {# Quellen}}, andere Namen, amtliche Kennungen"
     },
     "taxMap": {
       "title": "Steuer nach Ort",
@@ -920,7 +921,15 @@
       "title": "Was sich zuletzt geändert hat",
       "intro": "{count, plural, one {# Erlass} other {# Erlasse}} von {place} und der übergeordneten Orte traten in den letzten zwölf Monaten in Kraft. Die neuesten:",
       "new": "Neu, in Kraft seit {date}",
-      "amended": "Geändert, in Kraft seit {date}"
+      "amended": "Geändert, in Kraft seit {date}",
+      "more": "{count, plural, one {# weiterer} other {# weitere}}"
+    },
+    "glance": {
+      "label": "Dieser Ort in Zahlen",
+      "laws": "{count, plural, one {Erlass hier in Kraft} other {Erlasse hier in Kraft}}",
+      "changed": "{count, plural, one {in den letzten 12 Monaten in Kraft getreten} other {in den letzten 12 Monaten in Kraft getreten}}",
+      "routes": "{count, plural, one {offizieller Weg, sie zu ändern} other {offizielle Wege, sie zu ändern}}",
+      "places": "{count, plural, one {Ort darin} other {Orte darin}}"
     }
   },
   "AuthError": {

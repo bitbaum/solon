@@ -1396,7 +1396,8 @@
       "level": "{level} ({count})"
     },
     "record": {
-      "title": "Names, identifiers and sources"
+      "title": "Names, identifiers and sources",
+      "hint": "{count, plural, one {# source} other {# sources}}, other names, official identifiers"
     },
     "taxMap": {
       "title": "Tax by place",
@@ -1501,7 +1502,15 @@
       "title": "What changed lately",
       "intro": "{count, plural, one {# law} other {# laws}} of {place} and the places above it took effect in the past twelve months. The newest:",
       "new": "New, in force since {date}",
-      "amended": "Amended, in force since {date}"
+      "amended": "Amended, in force since {date}",
+      "more": "{count, plural, one {# more} other {# more}}"
+    },
+    "glance": {
+      "label": "This place in numbers",
+      "laws": "{count, plural, one {law in force here} other {laws in force here}}",
+      "changed": "{count, plural, one {took effect in the past 12 months} other {took effect in the past 12 months}}",
+      "routes": "{count, plural, one {official way to change them} other {official ways to change them}}",
+      "places": "{count, plural, one {place inside} other {places inside}}"
     }
   },
   "AuthError": {

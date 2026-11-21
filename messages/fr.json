@@ -815,7 +815,8 @@
       "level": "{level} ({count})"
     },
     "record": {
-      "title": "Noms, identifiants et sources"
+      "title": "Noms, identifiants et sources",
+      "hint": "{count, plural, one {# source} other {# sources}}, autres noms, identifiants officiels"
     },
     "taxMap": {
       "title": "L'impôt par lieu",
@@ -920,7 +921,15 @@
       "title": "Ce qui a changé récemment",
       "intro": "{count, plural, one {# acte} other {# actes}} de {place} et des lieux dont il relève sont entrés en vigueur au cours des douze derniers mois. Les plus récents :",
       "new": "Nouveau, en vigueur depuis le {date}",
-      "amended": "Modifié, en vigueur depuis le {date}"
+      "amended": "Modifié, en vigueur depuis le {date}",
+      "more": "{count, plural, one {# de plus} other {# de plus}}"
+    },
+    "glance": {
+      "label": "Ce lieu en chiffres",
+      "laws": "{count, plural, one {loi en vigueur ici} other {lois en vigueur ici}}",
+      "changed": "{count, plural, one {entrée en vigueur ces 12 derniers mois} other {entrées en vigueur ces 12 derniers mois}}",
+      "routes": "{count, plural, one {voie officielle pour les changer} other {voies officielles pour les changer}}",
+      "places": "{count, plural, one {lieu à l’intérieur} other {lieux à l’intérieur}}"
     }
   },
   "AuthError": {
