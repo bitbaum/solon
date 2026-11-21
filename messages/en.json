@@ -2681,6 +2681,25 @@
         "LMC": "lower-middle-income economies",
         "LIC": "low-income economies"
       }
+    },
+    "ask": {
+      "title": "Ask the statistics",
+      "intro": "A question about places, in your own words, typed or spoken. The answer is the places and their latest figures, each from its publisher.",
+      "label": "Your question",
+      "placeholder": "For example: which European country spends most on its government?",
+      "ask": "Ask",
+      "asking": "Looking…",
+      "failed": "Solon could not answer just now.",
+      "none": "No statistic Solon holds answers that. Try naming what you want measured: taxes, spending, homicides, rule of law.",
+      "highestIn": "Highest {metric} in {scope} ({of} places with a figure):",
+      "lowestIn": "Lowest {metric} in {scope} ({of} places with a figure):",
+      "scope": {
+        "all": "the world",
+        "eu": "the European Union"
+      },
+      "source": "Check this figure at the source",
+      "open": "Open the chart of these places",
+      "how": "A model read your question as a statistic and a group of places; the figures and the order are Solon's, from each place's latest figure."
     }
   },
   "Find": {

@@ -6,6 +6,7 @@ import type { PlaceSeries } from "@/lib/statistics/read";
 import AxisBuilder from "./axis-builder";
 import AxisPanel, { type AxisPanelProps } from "./axis-panel";
 import PlaceOverview, { type OverviewTheme } from "./place-overview";
+import StatisticsAsk from "./statistics-ask";
 import type { PlaceOption } from "@/lib/statistics/place-summary";
 import type { StatisticsTranslator } from "./shared";
 
@@ -47,6 +48,8 @@ export default function StatisticsIndex({
   return (
     <PageLayout title={t("index.title")} kicker={t("kicker")} description={t("index.intro")}>
       <div className="max-w-5xl space-y-12">
+        <StatisticsAsk />
+
         <PlaceOverview {...overview} locale={locale} t={t} />
 
         <section className="space-y-4">

@@ -2100,6 +2100,25 @@
         "LMC": "Länder mit unterem mittlerem Einkommen",
         "LIC": "Länder mit niedrigem Einkommen"
       }
+    },
+    "ask": {
+      "title": "Die Statistik fragen",
+      "intro": "Eine Frage zu Orten, in eigenen Worten, getippt oder gesprochen. Die Antwort sind die Orte und ihre neuesten Zahlen, jede von ihrem Herausgeber.",
+      "label": "Ihre Frage",
+      "placeholder": "Zum Beispiel: Welches europäische Land gibt am meisten für den Staat aus?",
+      "ask": "Fragen",
+      "asking": "Wird gesucht…",
+      "failed": "Solon konnte gerade nicht antworten.",
+      "none": "Keine Statistik, die Solon führt, beantwortet das. Nennen Sie, was gemessen werden soll: Steuern, Ausgaben, Tötungsdelikte, Rechtsstaatlichkeit.",
+      "highestIn": "Höchster Wert für {metric} in {scope} ({of} Orte mit einer Zahl):",
+      "lowestIn": "Tiefster Wert für {metric} in {scope} ({of} Orte mit einer Zahl):",
+      "scope": {
+        "all": "der Welt",
+        "eu": "der Europäischen Union"
+      },
+      "source": "Diese Zahl an der Quelle prüfen",
+      "open": "Die Grafik dieser Orte öffnen",
+      "how": "Ein Modell hat Ihre Frage als Statistik und Gruppe von Orten gelesen; die Zahlen und die Reihenfolge sind von Solon, aus der neuesten Zahl jedes Orts."
     }
   },
   "Find": {

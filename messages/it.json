@@ -2100,6 +2100,25 @@
         "LMC": "paesi a reddito medio-basso",
         "LIC": "paesi a basso reddito"
       }
+    },
+    "ask": {
+      "title": "Interrogare le statistiche",
+      "intro": "Una domanda su luoghi, con parole proprie, scritta o detta. La risposta: i luoghi e i loro dati più recenti, ognuno dal suo editore.",
+      "label": "La sua domanda",
+      "placeholder": "Per esempio: quale paese europeo spende di più per lo Stato?",
+      "ask": "Chiedere",
+      "asking": "Ricerca…",
+      "failed": "Solon non ha potuto rispondere ora.",
+      "none": "Nessuna statistica di Solon risponde a questo. Indichi che cosa vuole misurare: imposte, spese, omicidi, Stato di diritto.",
+      "highestIn": "{metric} più alto in {scope} ({of} luoghi con un dato):",
+      "lowestIn": "{metric} più basso in {scope} ({of} luoghi con un dato):",
+      "scope": {
+        "all": "il mondo",
+        "eu": "Unione europea"
+      },
+      "source": "Verificare questo dato alla fonte",
+      "open": "Aprire il grafico di questi luoghi",
+      "how": "Un modello ha letto la sua domanda come una statistica e un gruppo di luoghi; i dati e l'ordine sono di Solon, dal dato più recente di ogni luogo."
     }
   },
   "Find": {

@@ -2100,6 +2100,25 @@
         "LMC": "pays à revenu intermédiaire inférieur",
         "LIC": "pays à faible revenu"
       }
+    },
+    "ask": {
+      "title": "Interroger les statistiques",
+      "intro": "Une question sur des lieux, avec vos mots, tapée ou dite. La réponse : les lieux et leurs chiffres les plus récents, chacun de son éditeur.",
+      "label": "Votre question",
+      "placeholder": "Par exemple : quel pays européen dépense le plus pour son État ?",
+      "ask": "Demander",
+      "asking": "Recherche…",
+      "failed": "Solon n'a pas pu répondre pour l'instant.",
+      "none": "Aucune statistique de Solon ne répond à cela. Nommez ce que vous voulez mesurer : impôts, dépenses, homicides, État de droit.",
+      "highestIn": "{metric} le plus élevé en {scope} ({of} lieux avec un chiffre) :",
+      "lowestIn": "{metric} le plus bas en {scope} ({of} lieux avec un chiffre) :",
+      "scope": {
+        "all": "le monde",
+        "eu": "Union européenne"
+      },
+      "source": "Vérifier ce chiffre à la source",
+      "open": "Ouvrir le graphique de ces lieux",
+      "how": "Un modèle a lu votre question comme une statistique et un groupe de lieux ; les chiffres et l'ordre sont ceux de Solon, d'après le chiffre le plus récent de chaque lieu."
     }
   },
   "Find": {
