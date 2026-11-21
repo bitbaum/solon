@@ -1048,6 +1048,20 @@
         "read": "Gelesen: {detail}",
         "law": "Gelesen: {detail}",
         "search": "Erneut im Recht gesucht: {detail}"
+      },
+      "survey": {
+        "title": "Wo das Recht es erlaubt",
+        "caption": "Was das Recht jedes Orts vorsieht, nach den Bestimmungen, die Solon gelesen hat",
+        "open": "Die Bestimmung lesen",
+        "from": "Nach dem Recht von {place}: keine eigene Regel gefunden",
+        "none": "Im Recht, das Solon führt, nichts gefunden für: {places}. Für diese Orte ist das keine Antwort.",
+        "verdict": {
+          "allowed": "Erlaubt",
+          "permit": "Mit Bewilligung erlaubt",
+          "unclear": "Im gefundenen Text nicht geregelt",
+          "forbidden": "Verboten",
+          "none": "Nichts gefunden"
+        }
       }
     },
     "place": {
