@@ -4,6 +4,17 @@ What changed for the people who use Solon, newest first. Every entry comes
 from a merged pull request in this repository; the number in brackets is the
 one to read for the detail. Fixes get the same weight as features.
 
+## 2026-11-21
+
+### Changed
+
+- **/compare answers on one screen.** Each topic draws its scale as a bar with every place's
+  numbered mark on its step and one line per place saying what the law does; the articles, their
+  words and the enforcement reports are folded underneath, one tap away. Tax, topics coded for
+  only one place, and the sources are folded too. On a phone the page went from about 9,300 px
+  to 3,100 px, and nothing scrolls sideways: a place's level is a small menu, not a scrolling
+  row, and suggestions wrap.
+
 ## 2026-11-20
 
 ### Added

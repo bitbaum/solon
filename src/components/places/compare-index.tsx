@@ -1,3 +1,4 @@
+import Disclosure from "@/components/ui/disclosure";
 import PageLayout from "@/components/ui/page-layout";
 import type { LawTopic } from "@/lib/places/compare-law";
 import type { Comparison } from "@/lib/places/compare-view";
@@ -20,8 +21,8 @@ interface CompareIndexProps {
 /**
  * /compare (design §9.2): the places at the top, changed where they are shown
  * (remove, another level, add from here, nearby, before, suggestions or a
- * search), then what the law says and how it is enforced, then what tax would
- * cost. Which places are compared lives in the link, so a comparison can be
+ * search), then each topic answered on its drawn scale with the why and the
+ * enforcement folded under it, then what tax would cost, folded. Which places are compared lives in the link, so a comparison can be
  * shared; what the reader types for the estimate never does.
  */
 export default function CompareIndex({
@@ -35,8 +36,8 @@ export default function CompareIndex({
   const compared = comparison.columns;
   return (
     <PageLayout title={t("compare.title")} kicker={t("compare.kicker")}>
-      <div className="max-w-5xl space-y-10">
-        <p className="mb-0 max-w-3xl text-fg-secondary">{t("compare.intro", { limit })}</p>
+      <div className="max-w-3xl space-y-8">
+        <p className="mb-0 text-fg-secondary">{t("compare.intro", { limit })}</p>
 
         <ComparePicker
           places={compared.map((c) => ({
@@ -59,12 +60,9 @@ export default function CompareIndex({
         {compared.length > 0 ? (
           <>
             <LawComparison topics={topics} t={t} />
-            <section className="space-y-4">
-              <h2 className="mb-0 text-xl font-semibold text-fg-primary">
-                {t("compare.taxTitle")}
-              </h2>
+            <Disclosure title={t("compare.taxTitle")} hint={t("compare.taxHint")}>
               <PlaceComparison comparison={comparison} />
-            </section>
+            </Disclosure>
           </>
         ) : (
           <p className="rounded-surface border border-default bg-surface-base p-6 text-fg-secondary">
@@ -72,7 +70,14 @@ export default function CompareIndex({
           </p>
         )}
 
-        <SourceList sources={comparison.sources} t={t} />
+        {comparison.sources.length > 0 && (
+          <Disclosure
+            title={t("sources.title")}
+            hint={t("compare.sourcesHint", { count: comparison.sources.length })}
+          >
+            <SourceList sources={comparison.sources} t={t} heading={false} />
+          </Disclosure>
+        )}
       </div>
     </PageLayout>
   );

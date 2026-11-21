@@ -13,6 +13,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { useRouter } from "@/i18n/navigation";
 import { compareHref } from "@/lib/places/compare-view";
 import { locationAllowed, placeHere, readPosition } from "./locate-here";
+import PlaceMark from "./place-mark";
 
 export interface PickerPlace {
   slugPath: string;
@@ -45,6 +46,7 @@ interface Hit {
 const RECENT_KEY = "solon.compare.recent";
 const RECENT_KEPT = 8;
 const DEBOUNCE_MS = 200;
+const CHOICES_SHOWN = 6;
 
 /** What was compared before, as stored on this device; the server has none. */
 const recentStore = {
@@ -75,7 +77,7 @@ function parseRecent(stored: string): Suggestion[] {
   }
 }
 
-/** One row of choices that scrolls sideways rather than wrapping (fleet: one shape per kind). */
+/** A short labelled set of places to add, wrapping onto a second line rather than scrolling sideways. */
 function ChoiceRow({
   label,
   items,
@@ -89,17 +91,20 @@ function ChoiceRow({
 }) {
   if (items.length === 0) return null;
   return (
-    <div className="space-y-1">
+    <div className="space-y-2">
       <p className="mb-0 text-xs font-semibold uppercase tracking-caps text-fg-tertiary">{label}</p>
-      <ul className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1">
-        {items.map((s) => (
-          <li key={s.slugPath} className="shrink-0">
+      <ul className="mb-0 flex flex-wrap gap-2">
+        {items.slice(0, CHOICES_SHOWN).map((s) => (
+          <li key={s.slugPath}>
             <button
               type="button"
               onClick={() => onPick(s)}
               aria-label={addLabel(s.name)}
-              className="btn-secondary min-h-11 whitespace-nowrap"
+              className="inline-flex min-h-11 items-center gap-1 rounded-pill border border-default bg-surface-base px-4 text-sm font-medium text-fg-primary hover:bg-surface-raised"
             >
+              <span aria-hidden className="text-fg-tertiary">
+                +
+              </span>
               {s.name}
             </button>
           </li>
@@ -110,11 +115,12 @@ function ChoiceRow({
 }
 
 /**
- * A place's levels in one row, the country first and the place itself chosen:
- * one tap compares at another level. The chosen one is scrolled into view, and
- * a name the row holds twice (Zürich the canton, Zürich the commune) says its level.
+ * A place's level as a small native menu: the country down to the place
+ * itself. The phone's own picker opens on a tap, so there is no row to scroll
+ * sideways, and every entry says its level (Zürich the canton, Zürich the
+ * commune).
  */
-function LevelRow({
+function LevelMenu({
   place,
   label,
   onPick,
@@ -123,45 +129,26 @@ function LevelRow({
   label: string;
   onPick: (slugPath: string) => void;
 }) {
-  const row = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    const chosen = row.current?.querySelector<HTMLElement>("[aria-pressed='true']");
-    if (row.current && chosen) {
-      row.current.scrollLeft = chosen.offsetLeft + chosen.offsetWidth - row.current.clientWidth + 8;
-    }
-  }, [place.slugPath]);
-  const twice = (name: string) => place.chain.filter((l) => l.name === name).length > 1;
   return (
-    <div
-      ref={row}
-      role="group"
-      aria-label={label}
-      className="flex overflow-x-auto rounded-control border border-default p-1"
-    >
-      {place.chain.map((level) => {
-        const current = level.slugPath === place.slugPath;
-        return (
-          <button
-            key={level.slugPath}
-            type="button"
-            aria-pressed={current}
-            title={level.levelName}
-            onClick={() => !current && onPick(level.slugPath)}
-            className={`min-h-11 shrink-0 whitespace-nowrap rounded-control px-3 text-sm font-semibold ${
-              current ? "bg-accent text-on-accent" : "text-fg-primary hover:bg-surface-raised"
-            }`}
-          >
-            {level.name}
-            {twice(level.name) && (
-              <span className={current ? "font-normal" : "font-normal text-fg-tertiary"}>
-                {" "}
-                ({level.levelName})
-              </span>
-            )}
-          </button>
-        );
-      })}
-    </div>
+    <label className="relative inline-flex min-h-11 max-w-full items-center">
+      <span className="sr-only">{label}</span>
+      <select
+        value={place.slugPath}
+        onChange={(e) => onPick(e.target.value)}
+        className="min-h-9 max-w-full cursor-pointer appearance-none truncate rounded-pill border border-default bg-surface-base py-1 pl-3 pr-8 text-sm text-fg-secondary hover:bg-surface-raised"
+      >
+        {place.chain.map((level) => (
+          <option key={level.slugPath} value={level.slugPath}>
+            {level.slugPath === place.slugPath
+              ? level.levelName
+              : `${level.levelName}: ${level.name}`}
+          </option>
+        ))}
+      </select>
+      <span aria-hidden className="pointer-events-none absolute right-3 text-xs text-fg-tertiary">
+        ▾
+      </span>
+    </label>
   );
 }
 
@@ -268,45 +255,33 @@ export default function ComparePicker({ places, limit, guessed, suggestions }: C
 
   return (
     <section aria-label={t("label")} className="space-y-3">
-      <ul className="grid gap-3 sm:grid-cols-2">
+      <ul className="mb-0 grid gap-2 sm:grid-cols-2">
         {places.map((place, i) => (
           <li
             key={place.slugPath}
-            className="min-w-0 space-y-2 rounded-surface border border-default bg-surface-base p-3"
+            className="flex min-w-0 items-center gap-3 rounded-surface border border-default bg-surface-base py-1 pl-3 pr-1"
           >
-            <div className="flex items-start justify-between gap-2">
-              <div className="min-w-0">
-                <p className="mb-0 truncate font-semibold text-fg-primary">{place.name}</p>
+            <PlaceMark index={i} />
+            <div className="min-w-0 flex-1">
+              <p className="mb-0 truncate font-semibold text-fg-primary">{place.name}</p>
+              {place.chain.length > 1 ? (
+                <LevelMenu
+                  place={place}
+                  label={t("levels", { place: place.name })}
+                  onPick={(slugPath) => go(paths.map((p, j) => (j === i ? slugPath : p)))}
+                />
+              ) : (
                 <p className="mb-0 text-sm text-fg-tertiary">{place.levelName}</p>
-              </div>
-              <button
-                type="button"
-                onClick={() => go(paths.filter((p) => p !== place.slugPath))}
-                aria-label={t("remove", { place: place.name })}
-                className="-mr-1 -mt-1 inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-control text-fg-secondary hover:bg-surface-raised"
-              >
-                <span aria-hidden="true">×</span>
-              </button>
+              )}
             </div>
-            {place.chain.length > 1 && (
-              <LevelRow
-                place={place}
-                label={t("levels", { place: place.name })}
-                onPick={(slugPath) => go(paths.map((p, j) => (j === i ? slugPath : p)))}
-              />
-            )}
-            {i === 0 && guessed && (
-              <p className="mb-0 text-sm text-fg-secondary">
-                {t("guessed")}{" "}
-                <button
-                  type="button"
-                  onClick={() => void locate(false)}
-                  className="min-h-11 font-semibold text-fg-primary underline"
-                >
-                  {t("useLocation")}
-                </button>
-              </p>
-            )}
+            <button
+              type="button"
+              onClick={() => go(paths.filter((p) => p !== place.slugPath))}
+              aria-label={t("remove", { place: place.name })}
+              className="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-control text-lg text-fg-tertiary hover:bg-surface-raised hover:text-fg-primary"
+            >
+              <span aria-hidden="true">×</span>
+            </button>
           </li>
         ))}
         {!full && (
@@ -316,14 +291,27 @@ export default function ComparePicker({ places, limit, guessed, suggestions }: C
               onClick={() => setAdding((a) => !a)}
               aria-expanded={adding}
               aria-controls={searchId}
-              className="flex h-full min-h-16 w-full items-center justify-center gap-2 rounded-surface border border-dashed border-default p-3 font-semibold text-fg-primary hover:bg-surface-raised"
+              className="flex h-full min-h-14 w-full items-center justify-center gap-2 rounded-surface border border-dashed border-default px-3 font-semibold text-fg-primary hover:bg-surface-raised"
             >
-              <span aria-hidden="true">+</span>
+              <span aria-hidden="true">{adding ? "−" : "+"}</span>
               {places.length === 0 ? t("addFirst") : t("add")}
             </button>
           </li>
         )}
       </ul>
+
+      {guessed && places.length > 0 && (
+        <p className="mb-0 text-sm text-fg-secondary">
+          {t("guessed")}{" "}
+          <button
+            type="button"
+            onClick={() => void locate(false)}
+            className="min-h-11 font-semibold text-fg-primary underline underline-offset-4"
+          >
+            {locating === "busy" ? t("locating") : t("useLocation")}
+          </button>
+        </p>
+      )}
 
       {full && <p className="mb-0 text-sm text-fg-secondary">{t("full", { limit })}</p>}
 

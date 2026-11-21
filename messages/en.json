@@ -1186,7 +1186,7 @@
       "kicker": "Places side by side",
       "metaTitle": "Compare places · Places",
       "metaDescription": "Put up to four places side by side: what tax would cost you in each, and the official figures that set it.",
-      "intro": "Put up to {limit} places side by side: what the law says on each topic and how it is enforced, kept apart, then what tax would cost you. Every line names its source.",
+      "intro": "Up to {limit} places side by side. Each topic shows where the law puts every place on one scale; open it for the articles, and, kept apart, how the law is enforced.",
       "empty": "Nothing to compare yet. Start from where you are, or add a place above.",
       "notFound": "{count, plural, one {One place in this link is not recorded, so it was left out.} other {# places in this link are not recorded, so they were left out.}}",
       "yourSituation": "Your situation",
@@ -1246,27 +1246,23 @@
         "full": "{limit} places is the most one comparison holds. Remove one to add another."
       },
       "law": {
-        "title": "What the law says, and how it is enforced",
-        "intro": "Each topic is one question asked of the statute and answered on a written scale, with the articles and their words. How the law is enforced is shown apart: it is scarce and soft, so each statement carries who made it, for which years and how far it can be trusted, and it never moves a place on the scale.",
-        "says": "What the law says",
+        "title": "What the law says",
+        "intro": "One question per topic, answered on a written scale. Further left leaves more of the choice to you. That is not a score and not a verdict on better or worse.",
         "enforced": "How it is enforced",
         "enforcedIntro": "What police and others report doing, kept apart from the law.",
         "freerEnd": "Leaves the most to you",
         "lessFreeEnd": "Leaves the least to you",
-        "freest": "Leaves the most to you: {place}. The rule that decides it is under each place.",
+        "freest": "Leaves the most to you: {place}.",
         "same": "The places compared stand on the same point of this scale.",
         "freerNote": "More free here means the law leaves more of the choice to the person. It is the order of the written scale above, not a score: each place stands where its own words put it, and a different scale could order them differently.",
         "via": "law of {place}",
         "about": "about {place}",
         "words": "The words of the law",
-        "translation": "In English:",
         "open": "Left open:",
         "atPublisher": "(at the publisher)",
         "settled": "Coded by {by} and checked by a second reader.",
         "awaiting": "Coded by {by}; no second reader has checked it yet.",
-        "notCoded": "Not coded yet: {places}.",
         "noEnforcement": "No statement about enforcement found yet.",
-        "statedBy": "Stated by {by}, {period}",
         "period": "{from} to {to}",
         "since": "since {from}",
         "read": "read {on}",
@@ -1278,8 +1274,20 @@
         },
         "noEnforcementAny": "No statement about how this is enforced has been found yet for these places.",
         "fewTitle": "Coded for only one of these places so far",
-        "codedFor": "coded for {places}"
-      }
+        "notCodedShort": "not coded yet",
+        "whyTitle": "Why: the articles and their words",
+        "whyHint": "{count, plural, one {The law behind # place, and the scale} other {The law behind each of # places, and the scale}}",
+        "scaleTitle": "The scale",
+        "enforcedHint": "{count, plural, one {# report, kept apart from the law} other {# reports, kept apart from the law}}",
+        "whySure": "{count, plural, one {How sure, and the source} other {How sure, and the # sources}}",
+        "trust": {
+          "high": "High confidence",
+          "medium": "Medium confidence",
+          "low": "Low confidence"
+        }
+      },
+      "taxHint": "Enter your income for an estimate in each place",
+      "sourcesHint": "{count, plural, one {# source, with its date and licence} other {# sources, each with its date and licence}}"
     },
     "map": {
       "searchLabel": "Find an address, a place or a postcode",
