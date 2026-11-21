@@ -688,8 +688,7 @@
         "statedBy": "Angabe von {by}, {period}",
         "period": "{from} bis {to}",
         "since": "seit {from}",
-        "source": "Quelle",
-        "read": "{publisher}, gelesen am {on}",
+        "read": "gelesen am {on}",
         "wanted": "Was dies fester machen würde: {wanted}",
         "confidence": {
           "high": "Sicherheit: hoch.",

@@ -1269,8 +1269,7 @@
         "statedBy": "Stated by {by}, {period}",
         "period": "{from} to {to}",
         "since": "since {from}",
-        "source": "Source",
-        "read": "{publisher}, read {on}",
+        "read": "read {on}",
         "wanted": "What would make this firmer: {wanted}",
         "confidence": {
           "high": "Confidence: high.",

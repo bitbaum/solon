@@ -688,8 +688,7 @@
         "statedBy": "Déclaré par {by}, {period}",
         "period": "du {from} au {to}",
         "since": "depuis le {from}",
-        "source": "Source",
-        "read": "{publisher}, lu le {on}",
+        "read": "lu le {on}",
         "wanted": "Ce qui rendrait ceci plus solide : {wanted}",
         "confidence": {
           "high": "Confiance : élevée.",
