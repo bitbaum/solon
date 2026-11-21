@@ -1,7 +1,16 @@
 import { describe, expect, it } from "vitest";
 import type { ProvisionHit } from "../../search";
 import type { Completer, Plan } from "../plan";
-import { classifySurvey, isSurvey, namesSubject, surveyBrief, SURVEY_AUTHORITIES } from "../survey";
+import {
+  classifySurvey,
+  isSurvey,
+  namesSubject,
+  PER_CALL,
+  subjectScore,
+  surveyBrief,
+  surveyMessages,
+  SURVEY_AUTHORITIES,
+} from "../survey";
 
 const plan: Plan = {
   question: "Where can I legally keep a fox?",
@@ -95,5 +104,43 @@ describe("each place's verdict", () => {
     };
     const survey = await classifySurvey(failing, plan, found, ["ch", "de"]);
     expect(survey.places.map((p) => p.verdict)).toEqual(["unclear", "unclear"]);
+  });
+});
+
+describe("a survey answered in time, and the federal rule where a canton's own is silent", () => {
+  it("prefers a provision naming the animal over one naming wild animals", () => {
+    expect(subjectScore(hit("ch", "Art. 89", "Füchse halten"), plan.groups[0]!)).toBe(2);
+    expect(subjectScore(hit("ch", "Art. 85", "Wildtiere halten"), plan.groups[0]!)).toBe(1);
+  });
+
+  it("asks a few places per call, and a canton whose own text does not settle it takes the Confederation's", async () => {
+    const keys = ["ch", "zh", "be", "lu", "ur", "sz", "ow", "nw"];
+    const found = new Map(keys.map((k) => [k, [hit(k, "Wildtiere", "Fuchs")]]));
+    let calls = 0;
+    const ask: Completer = async (options) => {
+      calls += 1;
+      const content = options.messages?.at(-1)?.content;
+      const text = typeof content === "string" ? content : "";
+      const asked = [...text.matchAll(/PLACE (\w+)/g)].map((m) => m[1]);
+      return {
+        text: JSON.stringify({
+          places: asked.map((a) => ({
+            authority: a,
+            verdict: a === "ch" ? "permit" : a === "zh" ? "forbidden" : "unclear",
+            cite: [`L${keys.indexOf(a!) + 1}`],
+          })),
+        }),
+      };
+    };
+    const survey = await classifySurvey(ask, plan, found, keys);
+    expect(calls).toBe(Math.ceil(keys.length / PER_CALL));
+    const by = Object.fromEntries(survey.places.map((p) => [p.authority, p]));
+    expect(by.zh).toMatchObject({ verdict: "forbidden" });
+    expect(by.be).toMatchObject({ verdict: "permit", from: "ch", cite: ["L1"] });
+    // The answer reads only the provisions verdicts rest on, not every one found.
+    const system = surveyMessages([{ role: "user", content: plan.question }], plan, survey)[0]!
+      .content;
+    expect(system).toContain("[L1]");
+    expect(system).not.toContain("[L3] ");
   });
 });

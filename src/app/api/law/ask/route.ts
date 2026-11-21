@@ -27,7 +27,7 @@ import { research, type ToolCaller } from "@/lib/law/ask/research";
 import { retrieve } from "@/lib/law/ask/retrieve";
 import { applyScope, scopeContext } from "@/lib/law/ask/scope";
 import { authoritiesNamed } from "@/lib/law/ask/places";
-import { classifySurvey, isSurvey, surveyBrief, surveyRetrieve } from "@/lib/law/ask/survey";
+import { classifySurvey, isSurvey, surveyMessages, surveyRetrieve } from "@/lib/law/ask/survey";
 import { authorityName, loadAuthorityNames } from "@/lib/law/authority-names";
 import { loadActView } from "@/lib/law/view";
 
@@ -148,8 +148,7 @@ export async function POST(req: Request) {
         emit({ type: "sources", sources: sourcesOf(survey.hits) });
         emit({ type: "survey", places: survey.places });
         emit({ type: "step", step: "write" });
-        const messages = answerMessages(turns, plan, survey.hits);
-        messages[0] = { ...messages[0]!, content: messages[0]!.content + surveyBrief(survey) };
+        const messages = surveyMessages(turns, plan, survey);
         await write(messages);
         return;
       }

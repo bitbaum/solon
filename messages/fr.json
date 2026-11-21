@@ -1023,7 +1023,7 @@
     "ask": {
       "metaTitle": "Interroger le droit",
       "title": "Interroger le droit",
-      "description": "Posez votre question en mots simples, dans n'importe quelle langue. La réponse vient du texte publié du droit de la Suisse, de ses cantons et du Liechtenstein, et nomme les dispositions sur lesquelles elle repose.",
+      "description": "Posez votre question en mots simples, dans n'importe quelle langue, tapée ou dite. La réponse vient du texte publié du droit que Solon détient (la Suisse et ses cantons, le Liechtenstein, l'Autriche, l'Allemagne, le Royaume-Uni, l'UE, le Luxembourg, l'Estonie et plus ; voir la couverture) et nomme les dispositions sur lesquelles elle repose. Demandez où une chose est permise et la réponse est une carte.",
       "placeholder": "Est-il permis de garder un renard aux Grisons ?",
       "new": "Nouvelle conversation",
       "footnote": "Information juridique tirée du texte publié, pas un conseil pour votre cas. Vérifiez les sources.",

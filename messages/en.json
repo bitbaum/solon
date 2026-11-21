@@ -1604,7 +1604,7 @@
     "ask": {
       "metaTitle": "Ask the law",
       "title": "Ask the law",
-      "description": "Ask in plain words, in any language. The answer comes from the published text of the law of Switzerland, its cantons and Liechtenstein, and names the provisions it rests on.",
+      "description": "Ask in plain words, in any language, typed or spoken. The answer comes from the published text of the law Solon holds (Switzerland and its cantons, Liechtenstein, Austria, Germany, the United Kingdom, the EU, Luxembourg, Estonia and more; see coverage) and names the provisions it rests on. Ask where something is allowed and the answer is a map.",
       "placeholder": "Is it legal to keep a fox in Graubünden?",
       "new": "New conversation",
       "footnote": "Legal information from the published text, not advice for your case. Check the sources.",

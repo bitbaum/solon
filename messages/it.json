@@ -1023,7 +1023,7 @@
     "ask": {
       "metaTitle": "Interrogare il diritto",
       "title": "Interrogare il diritto",
-      "description": "Fate la vostra domanda con parole semplici, in qualsiasi lingua. La risposta viene dal testo pubblicato del diritto della Svizzera, dei suoi cantoni e del Liechtenstein, e indica le disposizioni su cui si basa.",
+      "description": "Fate la vostra domanda con parole semplici, in qualsiasi lingua, scritta o detta. La risposta viene dal testo pubblicato del diritto che Solon detiene (la Svizzera e i suoi cantoni, il Liechtenstein, l'Austria, la Germania, il Regno Unito, l'UE, il Lussemburgo, l'Estonia e altro; vedi la copertura) e indica le disposizioni su cui si basa. Chiedete dove una cosa è permessa e la risposta è una mappa.",
       "placeholder": "È permesso tenere una volpe nei Grigioni?",
       "new": "Nuova conversazione",
       "footnote": "Informazione giuridica tratta dal testo pubblicato, non una consulenza per il vostro caso. Verificate le fonti.",
