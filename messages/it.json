@@ -688,8 +688,7 @@
         "statedBy": "Dichiarato da {by}, {period}",
         "period": "dal {from} al {to}",
         "since": "dal {from}",
-        "source": "Fonte",
-        "read": "{publisher}, letto il {on}",
+        "read": "letto il {on}",
         "wanted": "Che cosa lo renderebbe più solido: {wanted}",
         "confidence": {
           "high": "Affidabilità: alta.",

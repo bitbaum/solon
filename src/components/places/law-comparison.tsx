@@ -206,12 +206,14 @@ function Topic({ topic, t }: { topic: LawTopic; t: PlacesTranslator }) {
                         <ul className="mb-0 flex flex-wrap gap-x-4 gap-y-1 text-xs">
                           {e.sources.map((s) => (
                             <li key={s.url}>
-                              <a href={s.url} rel="noopener noreferrer" className="underline">
-                                {t("compare.law.source")}
-                              </a>{" "}
-                              <span className="text-fg-tertiary">
-                                {t("compare.law.read", { publisher: s.publisher, on: s.read })}
-                              </span>
+                              <a
+                                href={s.url}
+                                rel="noopener noreferrer"
+                                title={t("compare.law.read", { on: s.read })}
+                                className="text-fg-tertiary underline"
+                              >
+                                {s.publisher}
+                              </a>
                             </li>
                           ))}
                         </ul>

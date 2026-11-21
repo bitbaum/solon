@@ -688,8 +688,7 @@
         "statedBy": "Источник: {by}, {period}",
         "period": "с {from} по {to}",
         "since": "с {from}",
-        "source": "Источник",
-        "read": "{publisher}, прочитано {on}",
+        "read": "прочитано {on}",
         "wanted": "Что сделало бы это надёжнее: {wanted}",
         "confidence": {
           "high": "Надёжность: высокая.",
