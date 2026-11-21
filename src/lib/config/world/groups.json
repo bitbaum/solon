@@ -1,0 +1,893 @@
+{
+  "source": {
+    "publisher": "World Bank",
+    "url": "https://datahelpdesk.worldbank.org/knowledgebase/articles/906519-world-bank-country-and-lending-groups",
+    "api": "https://api.worldbank.org/v2/country?format=json&per_page=400",
+    "retrieved": "2026-11-21"
+  },
+  "regions": {
+    "LCN": "Latin America & Caribbean",
+    "MEA": "Middle East, North Africa, Afghanistan & Pakistan",
+    "SSF": "Sub-Saharan Africa",
+    "ECS": "Europe & Central Asia",
+    "EAS": "East Asia & Pacific",
+    "SAS": "South Asia",
+    "NAC": "North America"
+  },
+  "incomes": {
+    "HIC": "High income",
+    "LIC": "Low income",
+    "LMC": "Lower middle income",
+    "UMC": "Upper middle income"
+  },
+  "economies": {
+    "AD": {
+      "region": "ECS",
+      "income": "HIC"
+    },
+    "AE": {
+      "region": "MEA",
+      "income": "HIC"
+    },
+    "AF": {
+      "region": "MEA",
+      "income": "LIC"
+    },
+    "AG": {
+      "region": "LCN",
+      "income": "HIC"
+    },
+    "AL": {
+      "region": "ECS",
+      "income": "UMC"
+    },
+    "AM": {
+      "region": "ECS",
+      "income": "UMC"
+    },
+    "AO": {
+      "region": "SSF",
+      "income": "LMC"
+    },
+    "AR": {
+      "region": "LCN",
+      "income": "UMC"
+    },
+    "AS": {
+      "region": "EAS",
+      "income": "HIC"
+    },
+    "AT": {
+      "region": "ECS",
+      "income": "HIC"
+    },
+    "AU": {
+      "region": "EAS",
+      "income": "HIC"
+    },
+    "AW": {
+      "region": "LCN",
+      "income": "HIC"
+    },
+    "AZ": {
+      "region": "ECS",
+      "income": "UMC"
+    },
+    "BA": {
+      "region": "ECS",
+      "income": "UMC"
+    },
+    "BB": {
+      "region": "LCN",
+      "income": "HIC"
+    },
+    "BD": {
+      "region": "SAS",
+      "income": "LMC"
+    },
+    "BE": {
+      "region": "ECS",
+      "income": "HIC"
+    },
+    "BF": {
+      "region": "SSF",
+      "income": "LIC"
+    },
+    "BG": {
+      "region": "ECS",
+      "income": "HIC"
+    },
+    "BH": {
+      "region": "MEA",
+      "income": "HIC"
+    },
+    "BI": {
+      "region": "SSF",
+      "income": "LIC"
+    },
+    "BJ": {
+      "region": "SSF",
+      "income": "LMC"
+    },
+    "BM": {
+      "region": "NAC",
+      "income": "HIC"
+    },
+    "BN": {
+      "region": "EAS",
+      "income": "HIC"
+    },
+    "BO": {
+      "region": "LCN",
+      "income": "LMC"
+    },
+    "BR": {
+      "region": "LCN",
+      "income": "UMC"
+    },
+    "BS": {
+      "region": "LCN",
+      "income": "HIC"
+    },
+    "BT": {
+      "region": "SAS",
+      "income": "LMC"
+    },
+    "BW": {
+      "region": "SSF",
+      "income": "UMC"
+    },
+    "BY": {
+      "region": "ECS",
+      "income": "UMC"
+    },
+    "BZ": {
+      "region": "LCN",
+      "income": "UMC"
+    },
+    "CA": {
+      "region": "NAC",
+      "income": "HIC"
+    },
+    "CD": {
+      "region": "SSF",
+      "income": "LIC"
+    },
+    "CF": {
+      "region": "SSF",
+      "income": "LIC"
+    },
+    "CG": {
+      "region": "SSF",
+      "income": "LMC"
+    },
+    "CH": {
+      "region": "ECS",
+      "income": "HIC"
+    },
+    "CI": {
+      "region": "SSF",
+      "income": "LMC"
+    },
+    "CL": {
+      "region": "LCN",
+      "income": "HIC"
+    },
+    "CM": {
+      "region": "SSF",
+      "income": "LMC"
+    },
+    "CN": {
+      "region": "EAS",
+      "income": "UMC"
+    },
+    "CO": {
+      "region": "LCN",
+      "income": "UMC"
+    },
+    "CR": {
+      "region": "LCN",
+      "income": "HIC"
+    },
+    "CU": {
+      "region": "LCN",
+      "income": "UMC"
+    },
+    "CV": {
+      "region": "SSF",
+      "income": "UMC"
+    },
+    "CW": {
+      "region": "LCN",
+      "income": "HIC"
+    },
+    "CY": {
+      "region": "ECS",
+      "income": "HIC"
+    },
+    "CZ": {
+      "region": "ECS",
+      "income": "HIC"
+    },
+    "DE": {
+      "region": "ECS",
+      "income": "HIC"
+    },
+    "DJ": {
+      "region": "MEA",
+      "income": "LMC"
+    },
+    "DK": {
+      "region": "ECS",
+      "income": "HIC"
+    },
+    "DM": {
+      "region": "LCN",
+      "income": "UMC"
+    },
+    "DO": {
+      "region": "LCN",
+      "income": "UMC"
+    },
+    "DZ": {
+      "region": "MEA",
+      "income": "UMC"
+    },
+    "EC": {
+      "region": "LCN",
+      "income": "UMC"
+    },
+    "EE": {
+      "region": "ECS",
+      "income": "HIC"
+    },
+    "EG": {
+      "region": "MEA",
+      "income": "LMC"
+    },
+    "ER": {
+      "region": "SSF",
+      "income": "LIC"
+    },
+    "ES": {
+      "region": "ECS",
+      "income": "HIC"
+    },
+    "ET": {
+      "region": "SSF",
+      "income": "LIC"
+    },
+    "FI": {
+      "region": "ECS",
+      "income": "HIC"
+    },
+    "FJ": {
+      "region": "EAS",
+      "income": "UMC"
+    },
+    "FM": {
+      "region": "EAS",
+      "income": "UMC"
+    },
+    "FO": {
+      "region": "ECS",
+      "income": "HIC"
+    },
+    "FR": {
+      "region": "ECS",
+      "income": "HIC"
+    },
+    "GA": {
+      "region": "SSF",
+      "income": "UMC"
+    },
+    "GB": {
+      "region": "ECS",
+      "income": "HIC"
+    },
+    "GD": {
+      "region": "LCN",
+      "income": "UMC"
+    },
+    "GE": {
+      "region": "ECS",
+      "income": "UMC"
+    },
+    "GH": {
+      "region": "SSF",
+      "income": "LMC"
+    },
+    "GI": {
+      "region": "ECS",
+      "income": "HIC"
+    },
+    "GL": {
+      "region": "ECS",
+      "income": "HIC"
+    },
+    "GM": {
+      "region": "SSF",
+      "income": "LIC"
+    },
+    "GN": {
+      "region": "SSF",
+      "income": "LMC"
+    },
+    "GQ": {
+      "region": "SSF",
+      "income": "UMC"
+    },
+    "GR": {
+      "region": "ECS",
+      "income": "HIC"
+    },
+    "GT": {
+      "region": "LCN",
+      "income": "UMC"
+    },
+    "GU": {
+      "region": "EAS",
+      "income": "HIC"
+    },
+    "GW": {
+      "region": "SSF",
+      "income": "LIC"
+    },
+    "GY": {
+      "region": "LCN",
+      "income": "HIC"
+    },
+    "HK": {
+      "region": "EAS",
+      "income": "HIC"
+    },
+    "HN": {
+      "region": "LCN",
+      "income": "LMC"
+    },
+    "HR": {
+      "region": "ECS",
+      "income": "HIC"
+    },
+    "HT": {
+      "region": "LCN",
+      "income": "LMC"
+    },
+    "HU": {
+      "region": "ECS",
+      "income": "HIC"
+    },
+    "ID": {
+      "region": "EAS",
+      "income": "UMC"
+    },
+    "IE": {
+      "region": "ECS",
+      "income": "HIC"
+    },
+    "IL": {
+      "region": "MEA",
+      "income": "HIC"
+    },
+    "IM": {
+      "region": "ECS",
+      "income": "HIC"
+    },
+    "IN": {
+      "region": "SAS",
+      "income": "LMC"
+    },
+    "IQ": {
+      "region": "MEA",
+      "income": "UMC"
+    },
+    "IR": {
+      "region": "MEA",
+      "income": "UMC"
+    },
+    "IS": {
+      "region": "ECS",
+      "income": "HIC"
+    },
+    "IT": {
+      "region": "ECS",
+      "income": "HIC"
+    },
+    "JG": {
+      "region": "ECS",
+      "income": "HIC"
+    },
+    "JM": {
+      "region": "LCN",
+      "income": "UMC"
+    },
+    "JO": {
+      "region": "MEA",
+      "income": "UMC"
+    },
+    "JP": {
+      "region": "EAS",
+      "income": "HIC"
+    },
+    "KE": {
+      "region": "SSF",
+      "income": "LMC"
+    },
+    "KG": {
+      "region": "ECS",
+      "income": "LMC"
+    },
+    "KH": {
+      "region": "EAS",
+      "income": "LMC"
+    },
+    "KI": {
+      "region": "EAS",
+      "income": "LMC"
+    },
+    "KM": {
+      "region": "SSF",
+      "income": "LMC"
+    },
+    "KN": {
+      "region": "LCN",
+      "income": "HIC"
+    },
+    "KP": {
+      "region": "EAS",
+      "income": "LIC"
+    },
+    "KR": {
+      "region": "EAS",
+      "income": "HIC"
+    },
+    "KW": {
+      "region": "MEA",
+      "income": "HIC"
+    },
+    "KY": {
+      "region": "LCN",
+      "income": "HIC"
+    },
+    "KZ": {
+      "region": "ECS",
+      "income": "UMC"
+    },
+    "LA": {
+      "region": "EAS",
+      "income": "LMC"
+    },
+    "LB": {
+      "region": "MEA",
+      "income": "LMC"
+    },
+    "LC": {
+      "region": "LCN",
+      "income": "UMC"
+    },
+    "LI": {
+      "region": "ECS",
+      "income": "HIC"
+    },
+    "LK": {
+      "region": "SAS",
+      "income": "UMC"
+    },
+    "LR": {
+      "region": "SSF",
+      "income": "LIC"
+    },
+    "LS": {
+      "region": "SSF",
+      "income": "LMC"
+    },
+    "LT": {
+      "region": "ECS",
+      "income": "HIC"
+    },
+    "LU": {
+      "region": "ECS",
+      "income": "HIC"
+    },
+    "LV": {
+      "region": "ECS",
+      "income": "HIC"
+    },
+    "LY": {
+      "region": "MEA",
+      "income": "UMC"
+    },
+    "MA": {
+      "region": "MEA",
+      "income": "LMC"
+    },
+    "MC": {
+      "region": "ECS",
+      "income": "HIC"
+    },
+    "MD": {
+      "region": "ECS",
+      "income": "UMC"
+    },
+    "ME": {
+      "region": "ECS",
+      "income": "UMC"
+    },
+    "MF": {
+      "region": "LCN",
+      "income": "HIC"
+    },
+    "MG": {
+      "region": "SSF",
+      "income": "LIC"
+    },
+    "MH": {
+      "region": "EAS",
+      "income": "UMC"
+    },
+    "MK": {
+      "region": "ECS",
+      "income": "UMC"
+    },
+    "ML": {
+      "region": "SSF",
+      "income": "LIC"
+    },
+    "MM": {
+      "region": "EAS",
+      "income": "LMC"
+    },
+    "MN": {
+      "region": "EAS",
+      "income": "UMC"
+    },
+    "MO": {
+      "region": "EAS",
+      "income": "HIC"
+    },
+    "MP": {
+      "region": "EAS",
+      "income": "HIC"
+    },
+    "MR": {
+      "region": "SSF",
+      "income": "LMC"
+    },
+    "MT": {
+      "region": "MEA",
+      "income": "HIC"
+    },
+    "MU": {
+      "region": "SSF",
+      "income": "UMC"
+    },
+    "MV": {
+      "region": "SAS",
+      "income": "UMC"
+    },
+    "MW": {
+      "region": "SSF",
+      "income": "LIC"
+    },
+    "MX": {
+      "region": "LCN",
+      "income": "UMC"
+    },
+    "MY": {
+      "region": "EAS",
+      "income": "UMC"
+    },
+    "MZ": {
+      "region": "SSF",
+      "income": "LIC"
+    },
+    "NA": {
+      "region": "SSF",
+      "income": "LMC"
+    },
+    "NC": {
+      "region": "EAS",
+      "income": "HIC"
+    },
+    "NE": {
+      "region": "SSF",
+      "income": "LIC"
+    },
+    "NG": {
+      "region": "SSF",
+      "income": "LMC"
+    },
+    "NI": {
+      "region": "LCN",
+      "income": "LMC"
+    },
+    "NL": {
+      "region": "ECS",
+      "income": "HIC"
+    },
+    "NO": {
+      "region": "ECS",
+      "income": "HIC"
+    },
+    "NP": {
+      "region": "SAS",
+      "income": "LMC"
+    },
+    "NR": {
+      "region": "EAS",
+      "income": "HIC"
+    },
+    "NZ": {
+      "region": "EAS",
+      "income": "HIC"
+    },
+    "OM": {
+      "region": "MEA",
+      "income": "HIC"
+    },
+    "PA": {
+      "region": "LCN",
+      "income": "HIC"
+    },
+    "PE": {
+      "region": "LCN",
+      "income": "UMC"
+    },
+    "PF": {
+      "region": "EAS",
+      "income": "HIC"
+    },
+    "PG": {
+      "region": "EAS",
+      "income": "LMC"
+    },
+    "PH": {
+      "region": "EAS",
+      "income": "UMC"
+    },
+    "PK": {
+      "region": "MEA",
+      "income": "LMC"
+    },
+    "PL": {
+      "region": "ECS",
+      "income": "HIC"
+    },
+    "PR": {
+      "region": "LCN",
+      "income": "HIC"
+    },
+    "PS": {
+      "region": "MEA",
+      "income": "LMC"
+    },
+    "PT": {
+      "region": "ECS",
+      "income": "HIC"
+    },
+    "PW": {
+      "region": "EAS",
+      "income": "HIC"
+    },
+    "PY": {
+      "region": "LCN",
+      "income": "UMC"
+    },
+    "QA": {
+      "region": "MEA",
+      "income": "HIC"
+    },
+    "RO": {
+      "region": "ECS",
+      "income": "HIC"
+    },
+    "RS": {
+      "region": "ECS",
+      "income": "UMC"
+    },
+    "RU": {
+      "region": "ECS",
+      "income": "HIC"
+    },
+    "RW": {
+      "region": "SSF",
+      "income": "LIC"
+    },
+    "SA": {
+      "region": "MEA",
+      "income": "HIC"
+    },
+    "SB": {
+      "region": "EAS",
+      "income": "LMC"
+    },
+    "SC": {
+      "region": "SSF",
+      "income": "HIC"
+    },
+    "SD": {
+      "region": "SSF",
+      "income": "LIC"
+    },
+    "SE": {
+      "region": "ECS",
+      "income": "HIC"
+    },
+    "SG": {
+      "region": "EAS",
+      "income": "HIC"
+    },
+    "SI": {
+      "region": "ECS",
+      "income": "HIC"
+    },
+    "SK": {
+      "region": "ECS",
+      "income": "HIC"
+    },
+    "SL": {
+      "region": "SSF",
+      "income": "LIC"
+    },
+    "SM": {
+      "region": "ECS",
+      "income": "HIC"
+    },
+    "SN": {
+      "region": "SSF",
+      "income": "LMC"
+    },
+    "SO": {
+      "region": "SSF",
+      "income": "LIC"
+    },
+    "SR": {
+      "region": "LCN",
+      "income": "UMC"
+    },
+    "SS": {
+      "region": "SSF",
+      "income": "LIC"
+    },
+    "ST": {
+      "region": "SSF",
+      "income": "LMC"
+    },
+    "SV": {
+      "region": "LCN",
+      "income": "UMC"
+    },
+    "SX": {
+      "region": "LCN",
+      "income": "HIC"
+    },
+    "SY": {
+      "region": "MEA",
+      "income": "LIC"
+    },
+    "SZ": {
+      "region": "SSF",
+      "income": "LMC"
+    },
+    "TC": {
+      "region": "LCN",
+      "income": "HIC"
+    },
+    "TD": {
+      "region": "SSF",
+      "income": "LIC"
+    },
+    "TG": {
+      "region": "SSF",
+      "income": "LMC"
+    },
+    "TH": {
+      "region": "EAS",
+      "income": "UMC"
+    },
+    "TJ": {
+      "region": "ECS",
+      "income": "LMC"
+    },
+    "TL": {
+      "region": "EAS",
+      "income": "LMC"
+    },
+    "TM": {
+      "region": "ECS",
+      "income": "UMC"
+    },
+    "TN": {
+      "region": "MEA",
+      "income": "LMC"
+    },
+    "TO": {
+      "region": "EAS",
+      "income": "UMC"
+    },
+    "TR": {
+      "region": "ECS",
+      "income": "UMC"
+    },
+    "TT": {
+      "region": "LCN",
+      "income": "HIC"
+    },
+    "TV": {
+      "region": "EAS",
+      "income": "UMC"
+    },
+    "TZ": {
+      "region": "SSF",
+      "income": "LMC"
+    },
+    "UA": {
+      "region": "ECS",
+      "income": "UMC"
+    },
+    "UG": {
+      "region": "SSF",
+      "income": "LIC"
+    },
+    "US": {
+      "region": "NAC",
+      "income": "HIC"
+    },
+    "UY": {
+      "region": "LCN",
+      "income": "HIC"
+    },
+    "UZ": {
+      "region": "ECS",
+      "income": "LMC"
+    },
+    "VC": {
+      "region": "LCN",
+      "income": "UMC"
+    },
+    "VE": {
+      "region": "LCN",
+      "income": "LMC"
+    },
+    "VG": {
+      "region": "LCN",
+      "income": "HIC"
+    },
+    "VI": {
+      "region": "LCN",
+      "income": "HIC"
+    },
+    "VN": {
+      "region": "EAS",
+      "income": "UMC"
+    },
+    "VU": {
+      "region": "EAS",
+      "income": "LMC"
+    },
+    "WS": {
+      "region": "EAS",
+      "income": "UMC"
+    },
+    "XK": {
+      "region": "ECS",
+      "income": "UMC"
+    },
+    "YE": {
+      "region": "MEA",
+      "income": "LIC"
+    },
+    "ZA": {
+      "region": "SSF",
+      "income": "UMC"
+    },
+    "ZM": {
+      "region": "SSF",
+      "income": "LMC"
+    },
+    "ZW": {
+      "region": "SSF",
+      "income": "LMC"
+    }
+  }
+}

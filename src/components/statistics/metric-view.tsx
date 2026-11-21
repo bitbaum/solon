@@ -1,4 +1,5 @@
-import { LineChart, Timeline, type TimelineEvent } from "@bitbaum/chartkit/react";
+import { Timeline, type TimelineEvent } from "@bitbaum/chartkit/react";
+import { UNITS } from "@/lib/config/places/units";
 import type { useTranslations } from "next-intl";
 import { getPathname, Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
@@ -7,18 +8,27 @@ import type { Metric } from "@/lib/config/places/schema";
 import type { StatisticSearch } from "@/lib/config/statistics/searches";
 import { DEFAULT_CATEGORY, proposeHref } from "@/lib/domain/proposal-draft";
 import { PLAIN } from "@/lib/config/statistics/plain";
+import { groupLine } from "@/lib/statistics/groups";
 import { cite } from "@/lib/i18n/config-catalog";
 import { localized } from "@/lib/places/place-view";
-import { chartValue, eventPath, latestPoint, metricSlug } from "@/lib/statistics/present";
+import {
+  chartValue,
+  eventPath,
+  latestPoint,
+  metricPath,
+  metricSlug,
+} from "@/lib/statistics/present";
 import type { EventRow, LinkedAct, PlaceSeries } from "@/lib/statistics/read";
 import type { EnforcementBody } from "@/lib/statistics/records";
 import type { ViewSpec } from "@/lib/statistics/views";
 import EnforcementList from "./enforcement-list";
+import MetricExplorer from "./metric-explorer";
 import MetricMap from "./metric-map";
 import MetricHeadline from "./metric-headline";
 import MetricRanking, { rankRows } from "./metric-ranking";
 import Disclosure from "./disclosure";
 import QualityPanel from "./quality-panel";
+import RankLab from "./rank-lab";
 import ExplainPanel from "./explain-panel";
 import SanityPanel from "./sanity-panel";
 import SearchRecord from "./search-record";
@@ -52,18 +62,17 @@ export default function MetricView(props: MetricViewProps) {
   const statistic = metric.statistic!;
   const plain = PLAIN[metric.key];
   const unit = unitLabel(metric, t);
+  // Every year: the explorer narrows the years itself, from the address, without a reload.
   const series = shown.map((s) => ({
     id: s.code,
     label: s.name,
-    points: s.points
-      .filter((p) => inYears(p.year, years))
-      .map((p) => ({
-        x: String(p.year),
-        y: chartValue(metric, p.value),
-        href: s.source.page,
-        // The publisher's own word that the figure will be revised or is not an observation.
-        preliminary: p.quality !== "normal",
-      })),
+    points: s.points.map((p) => ({
+      x: String(p.year),
+      y: chartValue(metric, p.value),
+      href: s.source.page,
+      // The publisher's own word that the figure will be revised or is not an observation.
+      preliminary: p.quality !== "normal",
+    })),
   }));
   const actName = (a: LinkedAct) => a.title ?? `${a.link.act.authority} ${a.link.act.value}`;
   const timeline: TimelineEvent[] = [
@@ -122,6 +131,39 @@ export default function MetricView(props: MetricViewProps) {
     if (spec.to !== null) q.set("to", String(spec.to));
     return `/api/v1/statistics/data/${metricSlug(metric.key)}?${q}`;
   };
+  // Beside the place chosen first: the median of its World Bank region and income group,
+  // each point opening the figures it is the median of.
+  const groupSeries =
+    focus.length === 0
+      ? []
+      : (["region", "income"] as const).flatMap((kind) => {
+          const line = groupLine(metric, all, focus[0]!.code, kind);
+          if (!line) return [];
+          const figures = (year: number) => {
+            const q = new URLSearchParams({
+              format: "csv",
+              locale,
+              from: String(year),
+              to: String(year),
+            });
+            for (const code of line.members) q.append("p", code);
+            return `/api/v1/statistics/data/${metricSlug(metric.key)}?${q}`;
+          };
+          return [
+            {
+              id: `group:${kind}`,
+              label: t("metric.groupMedian", {
+                group: t(`groups.${kind}.${line.id}` as "groups.region.ECS"),
+              }),
+              colour: kind === "region" ? 3 : 6,
+              points: line.points.map((p) => ({
+                x: String(p.year),
+                y: p.value,
+                href: figures(p.year),
+              })),
+            },
+          ];
+        });
   const digits = figureDigits(rows.map((r) => r.value));
   const withheld = props.sanity.filter((f) => f.severity === "withheld");
   const warnings = props.sanity.filter((f) => f.severity !== "withheld");
@@ -248,7 +290,20 @@ export default function MetricView(props: MetricViewProps) {
               />
               {mapValues.length > 0 && (
                 <MetricMap
-                  values={mapValues}
+                  values={
+                    focus.length === 0
+                      ? mapValues
+                      : // With a place chosen, a tap adds the country to the comparison.
+                        mapValues.map((v) => {
+                          // Each value links to its own place's view: `?p=<code>`.
+                          const code = new URLSearchParams(v.href.split("?")[1] ?? "").get("p");
+                          if (!code || focusCodes.has(code)) return v;
+                          const q = new URLSearchParams();
+                          for (const f of focus) q.append("p", f.code);
+                          q.append("p", code);
+                          return { ...v, href: `${metricPath(metric.key)}?${q}` };
+                        })
+                  }
                   label={t("metric.mapLabel", { metric: label })}
                   legend={{
                     low: t("metric.mapLow"),
@@ -256,27 +311,89 @@ export default function MetricView(props: MetricViewProps) {
                     none: t("metric.mapNone"),
                     caption: t("metric.mapCaption", { metric: unit ? `${label}, ${unit}` : label }),
                   }}
-                  texts={{ open: t("metric.mapOpen") }}
+                  texts={{ open: focus.length === 0 ? t("metric.mapOpen") : t("metric.mapAdd") }}
                 />
               )}
             </div>
+            {focus.length === 1 && (
+              <Disclosure title={t("metric.lab.title")} hint={t("metric.lab.hint")}>
+                <RankLab
+                  focus={{ code: focus[0]!.code, name: focus[0]!.name }}
+                  locale={locale}
+                  series={all.map((s) => ({
+                    code: s.code,
+                    name: s.name,
+                    points: s.points.map(
+                      (p) =>
+                        [p.year, chartValue(metric, p.value), p.quality === "normal"] as [
+                          number,
+                          number,
+                          boolean,
+                        ],
+                    ),
+                  }))}
+                  texts={{
+                    title: t("metric.lab.title"),
+                    intro: t("metric.lab.intro"),
+                    finalOnly: t("metric.lab.finalOnly"),
+                    sameYear: t("metric.lab.sameYear", { year: "{year}" }),
+                    latest: t("metric.lab.latest"),
+                    yearLabel: t("metric.lab.yearLabel"),
+                    lowestFirst: t("metric.lab.lowestFirst"),
+                    result: t("metric.lab.result", {
+                      place: "{place}",
+                      rank: "{rank}",
+                      of: "{of}",
+                    }),
+                    resultNone: t("metric.lab.resultNone", { place: "{place}" }),
+                    left: t("metric.lab.left", { left: "{left}", rank: "{rank}", of: "{of}" }),
+                    sameAsPage: t("metric.lab.sameAsPage"),
+                  }}
+                />
+              </Disclosure>
+            )}
           </section>
         )}
 
         {focus.length > 0 && series.some((s) => s.points.length > 0) && (
           <section className="space-y-4">
             <h2 className={h2}>{t("metric.overTimeTitle")}</h2>
-            <LineChart
-              series={series}
+            {groupSeries.length > 0 && (
+              <p className="mb-0 text-sm text-fg-secondary">
+                {t("metric.groupNote", { place: focus[0]!.name })}
+              </p>
+            )}
+            <MetricExplorer
+              series={[...series, ...groupSeries]}
+              defaultHidden={
+                groupSeries.some((g) => g.id === "group:income") ? ["group:income"] : []
+              }
               unit={unit}
+              changeUnit={UNITS[metric.unit].percent ? t("metric.changeUnitPercent") : unit}
               locale={locale}
-              yFrom="zero"
               preliminaryLabel={t("metric.preliminary")}
+              numbers={t("metric.numbers")}
               caption={t("metric.chartCaption", {
                 metric: label,
                 unit,
                 publisher: publishersText(metric, shown, locale),
               })}
+              texts={{
+                series: t("metric.exploreSeries"),
+                from: t("metric.exploreFrom"),
+                to: t("metric.exploreTo"),
+                mode: t("metric.exploreMode"),
+                value: t("metric.exploreValue"),
+                change: t("metric.exploreChange", { period: "{period}" }),
+                reset: t("metric.exploreReset"),
+                lastSeries: t("metric.exploreLast"),
+              }}
+              add={{
+                label: t("metric.exploreAdd"),
+                options: placeOptions
+                  .filter((o) => !focusCodes.has(o.code))
+                  .map((o) => ({ code: o.code, name: o.name })),
+              }}
             />
             {timeline.length > 0 && years.from !== null && years.to !== null && (
               <>
@@ -292,6 +409,20 @@ export default function MetricView(props: MetricViewProps) {
             )}
           </section>
         )}
+
+        {/* Ask in plain words, typed or spoken: the answer is drawn from this page's figures and cites them. */}
+        <ExplainPanel
+          facts={facts}
+          locale={locale}
+          t={t}
+          subject={{
+            kind: "metric",
+            metric: metric.key,
+            places: spec.places,
+            ...(spec.from !== null ? { from: String(spec.from) } : {}),
+            ...(spec.to !== null ? { to: String(spec.to) } : {}),
+          }}
+        />
 
         <Disclosure title={t("metric.compareMore")} hint={t("metric.compareMoreHint")}>
           <form method="get" className="space-y-4">
@@ -460,18 +591,6 @@ export default function MetricView(props: MetricViewProps) {
           {!lawFound && <LawLinks {...props} label={label} />}
           {!enforcementFound && <EnforcementList {...props} label={label} />}
           {timeline.length === 0 && <p className="mb-0 text-fg-tertiary">{t("metric.caveat")}</p>}
-          <ExplainPanel
-            facts={facts}
-            locale={locale}
-            t={t}
-            subject={{
-              kind: "metric",
-              metric: metric.key,
-              places: spec.places,
-              ...(spec.from !== null ? { from: String(spec.from) } : {}),
-              ...(spec.to !== null ? { to: String(spec.to) } : {}),
-            }}
-          />
         </Disclosure>
 
         <section className="space-y-3">

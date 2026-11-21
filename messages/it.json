@@ -1541,7 +1541,7 @@
       "compareMoreHint": "Spuntate i luoghi, scegliete gli anni",
       "sourcesEach": "Il dato di ogni altro luogo apre la pagina del suo editore dalla classifica qui sopra.",
       "moreTitle": "Di più su questi dati",
-      "moreHint": "Cosa copre la serie, i controlli sui dati, la legge, una spiegazione",
+      "moreHint": "Cosa copre la serie, i controlli sui dati, la legge",
       "dataCsv": "Scaricare i dati (CSV)",
       "dataJson": "Lo stesso in JSON",
       "dataIntro": "Ogni dato di questa pagina, con editore e pagina della fonte:",
@@ -1551,11 +1551,30 @@
       "exploreMode": "Mostrare",
       "exploreValue": "Dati",
       "exploreChange": "Variazione dal {period}",
-      "exploreReset": "Mostrare di nuovo tutto",
+      "exploreReset": "Ricominciare",
       "exploreLast": "Almeno un luogo resta nel grafico",
       "numbers": "Mostrare i dati, ognuno con la sua fonte",
       "plainTitle": "Che cosa significa",
-      "carefulTitle": "Attenzione a"
+      "carefulTitle": "Attenzione a",
+      "exploreAdd": "Aggiungere un luogo da confrontare",
+      "changeUnitPercent": "punti percentuali",
+      "groupMedian": "Mediana: {group}",
+      "groupNote": "Le linee più chiare: la mediana della regione e del gruppo di reddito di {place} secondo la Banca mondiale, ogni anno con almeno tre dati. Un punto apre i dati dietro.",
+      "lab": {
+        "title": "Come si stabilisce la posizione: provare",
+        "hint": "Cambiare le regole e vedere la posizione muoversi",
+        "intro": "La classifica qui sopra prende il dato più recente di ogni luogo, di qualunque anno, e mette il più alto in cima. Qui si possono cambiare queste regole.",
+        "finalOnly": "Solo i dati che l'editore dichiara definitivi (niente stime né dati provvisori)",
+        "sameYear": "Tutti nel {year}",
+        "latest": "Il dato più recente di ogni luogo (come nella pagina)",
+        "yearLabel": "Quali dati confrontare",
+        "lowestFirst": "Il più basso per primo",
+        "result": "{place}: posizione {rank} su {of}",
+        "resultNone": "{place} non ha un dato con queste regole.",
+        "left": "{left} luoghi escono con queste regole. Nella pagina: posizione {rank} su {of}.",
+        "sameAsPage": "Sono le regole che usa la pagina."
+      },
+      "mapAdd": "Aggiungerlo al confronto"
     },
     "view": {
       "metaTitle": "Vista salvata · {metric}",
@@ -2063,6 +2082,23 @@
         "body": "Niente di tutto questo dice a qualcuno cosa fare. Su Solon un gruppo può scegliere le proprie misure e i propri pesi per voto, chiedere una misura a un ufficio statistico con una proposta, e proporre una modifica a una legge accanto ai numeri che l'hanno motivata.",
         "cta": "Proponi qualcosa",
         "secondary": "Apri le statistiche"
+      }
+    },
+    "groups": {
+      "region": {
+        "EAS": "Asia orientale e Pacifico",
+        "ECS": "Europa e Asia centrale",
+        "LCN": "America latina e Caraibi",
+        "MEA": "Medio Oriente, Nord Africa, Afghanistan e Pakistan",
+        "NAC": "America del Nord",
+        "SAS": "Asia meridionale",
+        "SSF": "Africa subsahariana"
+      },
+      "income": {
+        "HIC": "paesi ad alto reddito",
+        "UMC": "paesi a reddito medio-alto",
+        "LMC": "paesi a reddito medio-basso",
+        "LIC": "paesi a basso reddito"
       }
     }
   },

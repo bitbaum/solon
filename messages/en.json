@@ -2122,7 +2122,7 @@
       "compareMoreHint": "Tick the places, set the years",
       "sourcesEach": "Every other place's figure opens its publisher's page from the ranking above.",
       "moreTitle": "More about these figures",
-      "moreHint": "What the series covers, checks on the data, the law, an explanation",
+      "moreHint": "What the series covers, checks on the data, the law",
       "dataCsv": "Download the figures (CSV)",
       "dataJson": "The same as JSON",
       "dataIntro": "Every figure on this page, with its publisher and source page:",
@@ -2132,11 +2132,30 @@
       "exploreMode": "Show",
       "exploreValue": "Figures",
       "exploreChange": "Change since {period}",
-      "exploreReset": "Show everything again",
+      "exploreReset": "Start again",
       "exploreLast": "At least one place stays on the chart",
       "numbers": "Show the numbers, each with its source",
       "plainTitle": "What this means",
-      "carefulTitle": "Careful with"
+      "carefulTitle": "Careful with",
+      "exploreAdd": "Add a place to compare",
+      "changeUnitPercent": "percentage points",
+      "groupMedian": "Median of {group}",
+      "groupNote": "The lighter lines: the median of {place}'s World Bank region and income group, each year with at least three figures. Tap a point for the figures behind it.",
+      "lab": {
+        "title": "How the rank is worked out: try it",
+        "hint": "Change the rules and watch the rank move",
+        "intro": "The ranking above takes each place's latest figure, whatever year it is from, and puts the highest first. Change those rules here.",
+        "finalOnly": "Only figures the publisher calls final (no estimates or provisional figures)",
+        "sameYear": "Everyone in {year}",
+        "latest": "Each place's latest figure (as on the page)",
+        "yearLabel": "Which figures to compare",
+        "lowestFirst": "Rank the lowest first",
+        "result": "{place}: rank {rank} of {of}",
+        "resultNone": "{place} has no figure under these rules.",
+        "left": "{left} places drop out under these rules. On the page: rank {rank} of {of}.",
+        "sameAsPage": "These are the rules the page uses."
+      },
+      "mapAdd": "Add it to the comparison"
     },
     "view": {
       "metaTitle": "Saved view · {metric}",
@@ -2644,6 +2663,23 @@
         "body": "None of this tells anyone what to do. On Solon a group can choose its own measures and weights by vote, ask a statistics office for a measure by proposal, and propose a change to a law beside the numbers that prompted it.",
         "cta": "Propose something",
         "secondary": "Open the statistics"
+      }
+    },
+    "groups": {
+      "region": {
+        "EAS": "East Asia & Pacific",
+        "ECS": "Europe & Central Asia",
+        "LCN": "Latin America & Caribbean",
+        "MEA": "Middle East, North Africa, Afghanistan & Pakistan",
+        "NAC": "North America",
+        "SAS": "South Asia",
+        "SSF": "Sub-Saharan Africa"
+      },
+      "income": {
+        "HIC": "high-income economies",
+        "UMC": "upper-middle-income economies",
+        "LMC": "lower-middle-income economies",
+        "LIC": "low-income economies"
       }
     }
   },

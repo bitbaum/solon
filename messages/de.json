@@ -1541,7 +1541,7 @@
       "compareMoreHint": "Orte ankreuzen, Jahre setzen",
       "sourcesEach": "Die Zahl jedes anderen Orts öffnet in der Rangliste oben die Seite ihres Herausgebers.",
       "moreTitle": "Mehr zu diesen Zahlen",
-      "moreHint": "Was die Reihe abdeckt, Prüfungen der Daten, das Gesetz, eine Erklärung",
+      "moreHint": "Was die Reihe abdeckt, Prüfungen der Daten, das Gesetz",
       "dataCsv": "Die Zahlen herunterladen (CSV)",
       "dataJson": "Dasselbe als JSON",
       "dataIntro": "Jede Zahl dieser Seite, mit Herausgeber und Quellseite:",
@@ -1551,11 +1551,30 @@
       "exploreMode": "Zeigen",
       "exploreValue": "Zahlen",
       "exploreChange": "Veränderung seit {period}",
-      "exploreReset": "Wieder alles zeigen",
+      "exploreReset": "Von vorn",
       "exploreLast": "Mindestens ein Ort bleibt in der Grafik",
       "numbers": "Die Zahlen zeigen, jede mit ihrer Quelle",
       "plainTitle": "Was das heisst",
-      "carefulTitle": "Vorsicht bei"
+      "carefulTitle": "Vorsicht bei",
+      "exploreAdd": "Einen Ort zum Vergleich hinzufügen",
+      "changeUnitPercent": "Prozentpunkte",
+      "groupMedian": "Median: {group}",
+      "groupNote": "Die helleren Linien: der Median der Weltbank-Region und der Einkommensgruppe von {place}, in jedem Jahr mit mindestens drei Zahlen. Ein Punkt öffnet die Zahlen dahinter.",
+      "lab": {
+        "title": "Wie der Rang zustande kommt: ausprobieren",
+        "hint": "Regeln ändern und zusehen, wie sich der Rang verschiebt",
+        "intro": "Die Rangliste oben nimmt von jedem Ort die neueste Zahl, aus welchem Jahr auch immer, und setzt die höchste zuoberst. Hier lassen sich diese Regeln ändern.",
+        "finalOnly": "Nur Zahlen, die der Herausgeber als endgültig bezeichnet (keine Schätzungen, keine vorläufigen Zahlen)",
+        "sameYear": "Alle im Jahr {year}",
+        "latest": "Die neueste Zahl jedes Orts (wie auf der Seite)",
+        "yearLabel": "Welche Zahlen verglichen werden",
+        "lowestFirst": "Die tiefste zuerst",
+        "result": "{place}: Rang {rank} von {of}",
+        "resultNone": "{place} hat nach diesen Regeln keine Zahl.",
+        "left": "{left} Orte fallen nach diesen Regeln weg. Auf der Seite: Rang {rank} von {of}.",
+        "sameAsPage": "Das sind die Regeln, die die Seite verwendet."
+      },
+      "mapAdd": "Zum Vergleich hinzufügen"
     },
     "view": {
       "metaTitle": "Gespeicherte Ansicht · {metric}",
@@ -2063,6 +2082,23 @@
         "body": "Nichts davon sagt jemandem, was zu tun ist. Auf Solon kann eine Gruppe ihre eigenen Messgrössen und Gewichte per Abstimmung wählen, ein Statistikamt per Vorschlag um eine Messgrösse bitten und eine Gesetzesänderung neben den Zahlen vorschlagen, die dazu Anlass gaben.",
         "cta": "Etwas vorschlagen",
         "secondary": "Zur Statistik"
+      }
+    },
+    "groups": {
+      "region": {
+        "EAS": "Ostasien und Pazifik",
+        "ECS": "Europa und Zentralasien",
+        "LCN": "Lateinamerika und Karibik",
+        "MEA": "Naher Osten, Nordafrika, Afghanistan und Pakistan",
+        "NAC": "Nordamerika",
+        "SAS": "Südasien",
+        "SSF": "Afrika südlich der Sahara"
+      },
+      "income": {
+        "HIC": "Länder mit hohem Einkommen",
+        "UMC": "Länder mit oberem mittlerem Einkommen",
+        "LMC": "Länder mit unterem mittlerem Einkommen",
+        "LIC": "Länder mit niedrigem Einkommen"
       }
     }
   },

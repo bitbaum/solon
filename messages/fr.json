@@ -1541,7 +1541,7 @@
       "compareMoreHint": "Cochez les lieux, fixez les années",
       "sourcesEach": "Le chiffre de chaque autre lieu ouvre la page de son éditeur depuis le classement ci-dessus.",
       "moreTitle": "En savoir plus sur ces chiffres",
-      "moreHint": "Ce que couvre la série, les contrôles des données, la loi, une explication",
+      "moreHint": "Ce que couvre la série, les contrôles des données, la loi",
       "dataCsv": "Télécharger les chiffres (CSV)",
       "dataJson": "La même chose en JSON",
       "dataIntro": "Chaque chiffre de cette page, avec son éditeur et sa page source :",
@@ -1551,11 +1551,30 @@
       "exploreMode": "Afficher",
       "exploreValue": "Chiffres",
       "exploreChange": "Évolution depuis {period}",
-      "exploreReset": "Tout afficher à nouveau",
+      "exploreReset": "Recommencer",
       "exploreLast": "Au moins un lieu reste sur le graphique",
       "numbers": "Afficher les chiffres, chacun avec sa source",
       "plainTitle": "Ce que cela veut dire",
-      "carefulTitle": "Attention à"
+      "carefulTitle": "Attention à",
+      "exploreAdd": "Ajouter un lieu à comparer",
+      "changeUnitPercent": "points de pourcentage",
+      "groupMedian": "Médiane : {group}",
+      "groupNote": "Les lignes plus claires : la médiane de la région et du groupe de revenu de {place} selon la Banque mondiale, chaque année avec au moins trois chiffres. Un point ouvre les chiffres derrière.",
+      "lab": {
+        "title": "Comment le rang est établi : à essayer",
+        "hint": "Changer les règles et voir le rang bouger",
+        "intro": "Le classement ci-dessus prend le chiffre le plus récent de chaque lieu, quelle que soit son année, et met le plus élevé en premier. Ces règles se changent ici.",
+        "finalOnly": "Seulement les chiffres que l'éditeur dit définitifs (ni estimations ni chiffres provisoires)",
+        "sameYear": "Tous en {year}",
+        "latest": "Le chiffre le plus récent de chaque lieu (comme sur la page)",
+        "yearLabel": "Quels chiffres comparer",
+        "lowestFirst": "Le plus bas en premier",
+        "result": "{place} : rang {rank} sur {of}",
+        "resultNone": "{place} n'a pas de chiffre selon ces règles.",
+        "left": "{left} lieux sortent selon ces règles. Sur la page : rang {rank} sur {of}.",
+        "sameAsPage": "Ce sont les règles qu'utilise la page."
+      },
+      "mapAdd": "L'ajouter à la comparaison"
     },
     "view": {
       "metaTitle": "Vue enregistrée · {metric}",
@@ -2063,6 +2082,23 @@
         "body": "Rien de tout cela ne dit à qui que ce soit quoi faire. Sur Solon, un groupe peut choisir ses propres mesures et pondérations par vote, demander une mesure à un office statistique par proposition, et proposer un changement de la loi à côté des chiffres qui l'ont motivé.",
         "cta": "Proposer quelque chose",
         "secondary": "Voir les statistiques"
+      }
+    },
+    "groups": {
+      "region": {
+        "EAS": "Asie de l'Est et Pacifique",
+        "ECS": "Europe et Asie centrale",
+        "LCN": "Amérique latine et Caraïbes",
+        "MEA": "Moyen-Orient, Afrique du Nord, Afghanistan et Pakistan",
+        "NAC": "Amérique du Nord",
+        "SAS": "Asie du Sud",
+        "SSF": "Afrique subsaharienne"
+      },
+      "income": {
+        "HIC": "pays à revenu élevé",
+        "UMC": "pays à revenu intermédiaire supérieur",
+        "LMC": "pays à revenu intermédiaire inférieur",
+        "LIC": "pays à faible revenu"
       }
     }
   },
