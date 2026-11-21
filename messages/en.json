@@ -1571,7 +1571,11 @@
       "browseHint": "Begin with where you live. The law of your canton and of the Confederation applies there too.",
       "placeActs": "{count, plural, one {# act} other {# acts}}",
       "communes": "{count, plural, one {# commune} other {# communes}}",
-      "didYouMean": "Did you mean:"
+      "didYouMean": "Did you mean:",
+      "held": "{acts} laws from {places} places, each searchable in plain words.",
+      "allPlaces": "{count, plural, one {# more place} other {# more places}}",
+      "regionsTitle": "Cantons, states and communes",
+      "regionsHint": "{count, plural, one {# place below a country} other {# places below a country}}"
     },
     "act": {
       "kicker": "Law",
@@ -2788,7 +2792,8 @@
       "label": "Show money in",
       "converted": "Amounts in {to}, converted from {from} at {year}'s average rate ({sources}).",
       "notConverted": "Amounts in {from}: Solon holds no {year} rate to convert them to {to}."
-    }
+    },
+    "chartTitle": "What each government spent in its newest year, in {currency}"
   },
   "MethodLab": {
     "tablist": "How to count the same preferences",

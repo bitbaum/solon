@@ -990,7 +990,11 @@
       "browseHint": "Beginnen Sie bei Ihrem Wohnort. Dort gilt auch das Recht Ihres Kantons und des Bundes.",
       "placeActs": "{count, plural, one {# Erlass} other {# Erlasse}}",
       "communes": "{count, plural, one {# Gemeinde} other {# Gemeinden}}",
-      "didYouMean": "Meinten Sie:"
+      "didYouMean": "Meinten Sie:",
+      "held": "{acts} Erlasse aus {places} Orten, jeder in einfachen Worten durchsuchbar.",
+      "allPlaces": "{count, plural, one {# weiterer Ort} other {# weitere Orte}}",
+      "regionsTitle": "Kantone, Bundesstaaten und Gemeinden",
+      "regionsHint": "{count, plural, one {# Ort unterhalb eines Landes} other {# Orte unterhalb eines Landes}}"
     },
     "act": {
       "kicker": "Recht",
@@ -2207,7 +2211,8 @@
       "label": "Geld zeigen in",
       "converted": "Beträge in {to}, umgerechnet aus {from} zum Durchschnittskurs von {year} ({sources}).",
       "notConverted": "Beträge in {from}: Solon hält keinen Kurs für {year}, um sie in {to} umzurechnen."
-    }
+    },
+    "chartTitle": "Was jede Regierung im neuesten Jahr ausgab, in {currency}"
   },
   "MethodLab": {
     "tablist": "Wie dieselben Vorlieben gezählt werden",

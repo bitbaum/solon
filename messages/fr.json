@@ -990,7 +990,11 @@
       "browseHint": "Commencez par votre lieu de domicile. Le droit de votre canton et celui de la Confédération s’y appliquent aussi.",
       "placeActs": "{count, plural, one {# acte} other {# actes}}",
       "communes": "{count, plural, one {# commune} other {# communes}}",
-      "didYouMean": "Vouliez-vous dire :"
+      "didYouMean": "Vouliez-vous dire :",
+      "held": "{acts} textes de {places} lieux, chacun consultable en mots simples.",
+      "allPlaces": "{count, plural, one {# autre lieu} other {# autres lieux}}",
+      "regionsTitle": "Cantons, États et communes",
+      "regionsHint": "{count, plural, one {# lieu sous un pays} other {# lieux sous un pays}}"
     },
     "act": {
       "kicker": "Droit",
@@ -2207,7 +2211,8 @@
       "label": "Montrer l'argent en",
       "converted": "Montants en {to}, convertis depuis {from} au cours moyen de {year} ({sources}).",
       "notConverted": "Montants en {from} : Solon ne détient aucun cours de {year} pour les convertir en {to}."
-    }
+    },
+    "chartTitle": "Ce que chaque gouvernement a dépensé lors de sa dernière année, en {currency}"
   },
   "MethodLab": {
     "tablist": "Comment compter les mêmes préférences",

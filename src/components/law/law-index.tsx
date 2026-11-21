@@ -8,6 +8,7 @@ import { getLocale } from "next-intl/server";
 import { db } from "@/lib/db/client";
 import { translatedTitles } from "@/lib/law/translate";
 import ActRow from "./act-row";
+import LawPlaces from "./law-places";
 import type { LawTranslator } from "./coverage-report";
 import Excerpt from "./excerpt";
 import { authorityName, readerAuthorityNames } from "@/lib/law/authority-names";
@@ -28,21 +29,6 @@ interface LawIndexProps {
 }
 
 const listClass = "divide-y divide-default rounded-surface border border-default bg-surface-base";
-
-async function PlaceLink({ node, t }: { node: PlaceNode; t: LawTranslator }) {
-  const names = await readerAuthorityNames();
-  return (
-    <Link
-      href={`/law/place/${node.key}`}
-      className="flex min-h-11 items-center justify-between gap-4 px-5 py-2 hover:bg-surface-raised"
-    >
-      <span className="font-medium text-fg-primary">{authorityName(names, node.key)}</span>
-      <span className="shrink-0 text-sm tabular-nums text-fg-tertiary">
-        {t("index.placeActs", { count: node.inForce + node.statusNotStated })}
-      </span>
-    </Link>
-  );
-}
 
 /**
  * Finding the law. One search box over titles and over the text of every act,
@@ -101,18 +87,16 @@ export default async function LawIndex({
         </form>
 
         {!searched && (
-          <p className="text-sm text-fg-secondary">
-            {t("index.examplesTitle")}{" "}
-            {(["one", "two", "three"] as const).map((key, i) => (
-              <span key={key}>
-                {i > 0 && " · "}
-                <Link
-                  href={`/law?q=${encodeURIComponent(t(`index.examples.${key}`))}`}
-                  className="underline"
-                >
-                  {t(`index.examples.${key}`)}
-                </Link>
-              </span>
+          <p className="flex flex-wrap items-center gap-2 text-sm text-fg-secondary">
+            {t("index.examplesTitle")}
+            {(["one", "two", "three"] as const).map((key) => (
+              <Link
+                key={key}
+                href={`/law?q=${encodeURIComponent(t(`index.examples.${key}`))}`}
+                className="inline-flex min-h-11 items-center rounded-pill border border-default bg-surface-base px-4 text-fg-primary hover:bg-surface-raised"
+              >
+                {t(`index.examples.${key}`)}
+              </Link>
             ))}
           </p>
         )}
@@ -181,58 +165,16 @@ export default async function LawIndex({
           </div>
         )}
 
-        <section className="space-y-4" aria-labelledby="law-browse">
-          <div className="space-y-1">
-            <h2 id="law-browse" className="font-semibold text-fg-primary">
-              {t("index.browseTitle")}
-            </h2>
-            <p className="text-sm text-fg-secondary">{t("index.browseHint")}</p>
-          </div>
-          {places.map((country) => (
-            <div key={country.key} className="space-y-3">
-              <ul className={listClass}>
-                <li>
-                  <PlaceLink node={country} t={t} />
-                </li>
-                {country.children.map((region) => (
-                  <li key={region.key}>
-                    {region.children.length === 0 ? (
-                      <PlaceLink node={region} t={t} />
-                    ) : (
-                      <details>
-                        <summary className="flex min-h-11 cursor-pointer items-center justify-between gap-4 px-5 py-2 hover:bg-surface-raised">
-                          <span className="font-medium text-fg-primary">{region.name}</span>
-                          <span className="shrink-0 text-sm text-fg-tertiary">
-                            {t("index.communes", { count: region.children.length })}
-                          </span>
-                        </summary>
-                        <ul className="divide-y divide-default border-t border-default">
-                          <li>
-                            <PlaceLink node={region} t={t} />
-                          </li>
-                          {region.children.map((commune) => (
-                            <li key={commune.key} className="pl-4">
-                              <PlaceLink node={commune} t={t} />
-                            </li>
-                          ))}
-                        </ul>
-                      </details>
-                    )}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </section>
+        <LawPlaces places={places} t={t} />
 
-        <p className="space-x-4 text-sm">
-          <Link href="/law/ask" className="font-medium text-fg-primary underline">
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-3 text-sm">
+          <Link href="/law/ask" className="btn-secondary min-h-11">
             {t("index.askLink")}
           </Link>
           <Link href="/law/coverage" className="text-fg-secondary underline">
             {t("index.coverageLink")}
           </Link>
-        </p>
+        </div>
       </div>
     </PageLayout>
   );

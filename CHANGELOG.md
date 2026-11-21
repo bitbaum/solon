@@ -24,6 +24,12 @@ one to read for the detail. Fixes get the same weight as features.
   the person who has it; what Solon does about it and the page where it happens open under it on a
   tap. The audience photographs are shorter on a phone. The page went from about 19,800 px to
   16,400 px.
+- **/law starts from the search and the places with the most law.** The examples are buttons; the
+  places are tiles with their count and a bar against the largest, deepest first; places with a
+  handful of acts, and the cantons, states and communes, fold to a row each. 5,400 px to 2,900 px
+  on a phone.
+- **/budgets is one chart.** Every government's newest spending as a bar in the reader's currency,
+  largest first, with where most of it went and the balance under it.
 
 ## 2026-11-20
 
