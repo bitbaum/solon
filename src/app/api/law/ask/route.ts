@@ -1,4 +1,10 @@
-import { complete, completeStream, freeChain, usableChain } from "@bitbaum/ai-kit";
+import {
+  complete,
+  completeStream,
+  freeChain,
+  usableChain,
+  type ChatMessage,
+} from "@bitbaum/ai-kit";
 import { sseResponse } from "@bitbaum/ai-kit/sse";
 import { z } from "zod";
 import { selfOriginOf } from "@/lib/auth/actor";
@@ -20,6 +26,9 @@ import { refine } from "@/lib/law/ask/refine";
 import { research, type ToolCaller } from "@/lib/law/ask/research";
 import { retrieve } from "@/lib/law/ask/retrieve";
 import { applyScope, scopeContext } from "@/lib/law/ask/scope";
+import { authoritiesNamed } from "@/lib/law/ask/places";
+import { classifySurvey, isSurvey, surveyBrief, surveyRetrieve } from "@/lib/law/ask/survey";
+import { authorityName, loadAuthorityNames } from "@/lib/law/authority-names";
 import { loadActView } from "@/lib/law/view";
 
 export const maxDuration = 120;
@@ -41,6 +50,8 @@ const Body = z.object({
   proposal: proposalSchema.optional(),
   /** Text files attached to the last question; read as context. */
   attachments: attachmentsSchema,
+  /** The reader's language, for the places' names on a survey's map. */
+  locale: z.enum(["en", "de", "fr", "it", "ru"]).default("en"),
 });
 
 /** Public: the law is public. Bounded by origin, size and a per-address rate. */
@@ -82,6 +93,27 @@ export async function POST(req: Request) {
   return sseResponse<LawChatEvent>(
     async (emit, signal) => {
       emit({ type: "step", step: "plan" });
+      // The answer, streamed: what the reader reads, whichever way it was researched.
+      const write = async (messages: ChatMessage[]) => {
+        let finished = false;
+        for await (const delta of completeStream({
+          chain,
+          env: process.env,
+          feature: "law-ask",
+          messages,
+          maxTokens: 2400,
+          timeoutMs: 40000,
+          signal,
+        })) {
+          if (delta.type === "text") emit({ type: "text", text: delta.text });
+          if (delta.type === "end") {
+            if (!delta.text.trim()) throw new Error("Empty answer");
+            emit({ type: "done", text: delta.text, model: delta.id });
+            finished = true;
+          }
+        }
+        if (!finished && !signal.aborted) throw new Error("Incomplete answer");
+      };
       const ask: Completer = (options) =>
         complete({
           ...options,
@@ -105,6 +137,22 @@ export async function POST(req: Request) {
       const plan = applyScope(await planResearch(turns, ask, askAgain, context), scope);
       emit({ type: "plan", authorities: plan.authorities, acts: plan.acts, groups: plan.groups });
       emit({ type: "step", step: "search" });
+      // "Where can I …?": every place's law, a verdict for each, a map under the answer.
+      if (!proposal && !scope && isSurvey(plan, authoritiesNamed(turns.at(-1)?.content ?? ""))) {
+        const found = await surveyRetrieve(db, plan);
+        emit({ type: "step", step: "check" });
+        const names = await loadAuthorityNames(parsed.data.locale);
+        const survey = await classifySurvey(ask, plan, found, undefined, (key) =>
+          authorityName(names, key),
+        );
+        emit({ type: "sources", sources: sourcesOf(survey.hits) });
+        emit({ type: "survey", places: survey.places });
+        emit({ type: "step", step: "write" });
+        const messages = answerMessages(turns, plan, survey.hits);
+        messages[0] = { ...messages[0]!, content: messages[0]!.content + surveyBrief(survey) };
+        await write(messages);
+        return;
+      }
       const found = await retrieve(db, plan);
       emit({ type: "step", step: "check" });
       const refined = await refine(db, ask, plan, found);
@@ -131,27 +179,11 @@ export async function POST(req: Request) {
       });
       emit({ type: "sources", sources: sourcesOf(hits, web) });
       emit({ type: "step", step: "write" });
-      let finished = false;
-      for await (const delta of completeStream({
-        chain,
-        env: process.env,
-        feature: "law-ask",
-        messages:
-          proposal && act
-            ? consultMessages(turns, plan, hits, web, proposal, act)
-            : answerMessages(turns, plan, hits, web),
-        maxTokens: 2400,
-        timeoutMs: 40000,
-        signal,
-      })) {
-        if (delta.type === "text") emit({ type: "text", text: delta.text });
-        if (delta.type === "end") {
-          if (!delta.text.trim()) throw new Error("Empty answer");
-          emit({ type: "done", text: delta.text, model: delta.id });
-          finished = true;
-        }
-      }
-      if (!finished && !signal.aborted) throw new Error("Incomplete answer");
+      await write(
+        proposal && act
+          ? consultMessages(turns, plan, hits, web, proposal, act)
+          : answerMessages(turns, plan, hits, web),
+      );
     },
     {
       signal: req.signal,

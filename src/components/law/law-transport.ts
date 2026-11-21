@@ -15,6 +15,7 @@ import { textAttachmentsOf } from "@/lib/chat/attachments";
 import type { LawChatEvent } from "@/lib/chat/events";
 import type { Proposal } from "@/lib/law/ask/consult";
 import type { AskScope } from "@/lib/law/ask/scope";
+import type { SurveyPlace } from "@/lib/law/ask/survey";
 
 type Citations = NonNullable<ChatMessageData["citations"]>;
 
@@ -33,11 +34,15 @@ const hostOf = (url: string) => {
   }
 };
 
+/** An answer to a question about WHERE carries each place's verdict, kept with the message. */
+export type SurveyAnswer = ChatMessageData & { survey?: SurveyPlace[] };
+
 export function lawTransport(
   scope: AskScope | undefined,
   words: LawTransportWords,
   /** While drafting a change: the draft as it stands when the turn is sent. */
   proposal?: () => Proposal | null,
+  locale = "en",
 ): ChatTransport {
   return async (turn) => {
     const messages = [
@@ -54,6 +59,7 @@ export function lawTransport(
         scope,
         proposal: proposal?.() ?? undefined,
         attachments: textAttachmentsOf(turn.attachments),
+        locale,
       }),
       signal: turn.signal,
     });
@@ -68,6 +74,7 @@ export function lawTransport(
     let text = "";
     let answer = "";
     let citations: Citations = {};
+    let survey: SurveyPlace[] | undefined;
     await readEventStream<LawChatEvent>(response.body, (event) => {
       if (event.type === "error") throw new ChatTurnError(event.error || words.failed);
       if (event.type === "step") {
@@ -91,9 +98,16 @@ export function lawTransport(
         text += event.text ?? "";
         turn.update({ text, steps: [...steps] });
       }
+      if (event.type === "survey") survey = event.places;
       if (event.type === "done") answer = event.text ?? "";
     });
     if (!answer.trim()) throw new ChatTurnError(words.failed);
-    return { content: answer, citations, thinking: { durationMs: Date.now() - started, steps } };
+    const result = {
+      content: answer,
+      citations,
+      thinking: { durationMs: Date.now() - started, steps },
+    };
+    // chatkit keeps every field of an answer with the message, so the map survives a reload.
+    return survey ? Object.assign(result, { survey }) : result;
   };
 }

@@ -9,7 +9,8 @@ import { useChatLabels } from "@/components/chat/use-chat-labels";
 import { Link } from "@/i18n/navigation";
 import type { Proposal } from "@/lib/law/ask/consult";
 import type { AskScope } from "@/lib/law/ask/scope";
-import { lawTransport } from "./law-transport";
+import { lawTransport, type SurveyAnswer } from "./law-transport";
+import SurveyMap from "./survey-map";
 
 /**
  * Ask the law a question in plain words, in any language, and read the answer
@@ -61,8 +62,9 @@ export function LawChat({
           failed: t("failed"),
         },
         draft === undefined ? undefined : () => JSON.parse(draft) as Proposal | null,
+        locale,
       ),
-    [place, authorities, topic, t, draft],
+    [place, authorities, topic, t, draft, locale],
   );
   const name = title ?? t("title");
   return (
@@ -83,6 +85,15 @@ export function LawChat({
         thread={{
           labels: labels.thread,
           share: { title: name },
+          // A question about WHERE: the places' verdicts on the globe, under the answer.
+          renderFooter: (m) => {
+            const survey = (m as SurveyAnswer).survey;
+            if (!survey?.length) return null;
+            const links = Object.fromEntries(
+              Object.entries(m.citations ?? {}).map(([id, c]) => [id, c.href ?? ""]),
+            );
+            return <SurveyMap places={survey} links={links} />;
+          },
           renderLink: ({ href, internal, className, children }) =>
             internal ? (
               <Link href={href} className={className}>

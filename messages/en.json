@@ -1629,6 +1629,20 @@
         "read": "Read {detail}",
         "law": "Read {detail}",
         "search": "Searched the law again: {detail}"
+      },
+      "survey": {
+        "title": "Where the law allows it",
+        "caption": "What each place's law provides, from the provisions Solon read",
+        "open": "Read the provision",
+        "from": "By {place} law: no rule of its own found",
+        "none": "Nothing found in the law Solon holds for: {places}. That is not an answer for those places.",
+        "verdict": {
+          "allowed": "Allowed",
+          "permit": "Allowed with a permit",
+          "unclear": "Not settled by the text found",
+          "forbidden": "Forbidden",
+          "none": "Nothing found"
+        }
       }
     },
     "place": {

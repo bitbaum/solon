@@ -1048,6 +1048,20 @@
         "read": "Letto: {detail}",
         "law": "Letto: {detail}",
         "search": "Cercato di nuovo nel diritto: {detail}"
+      },
+      "survey": {
+        "title": "Dove il diritto lo permette",
+        "caption": "Che cosa prevede il diritto di ogni luogo, secondo le disposizioni lette da Solon",
+        "open": "Leggere la disposizione",
+        "from": "Secondo il diritto di {place}: nessuna norma propria trovata",
+        "none": "Nulla trovato nel diritto che Solon detiene per: {places}. Per questi luoghi non è una risposta.",
+        "verdict": {
+          "allowed": "Permesso",
+          "permit": "Permesso con autorizzazione",
+          "unclear": "Non regolato dal testo trovato",
+          "forbidden": "Vietato",
+          "none": "Nulla trovato"
+        }
       }
     },
     "place": {
