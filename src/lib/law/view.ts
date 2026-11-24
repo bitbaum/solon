@@ -22,6 +22,8 @@ export interface ActView {
   systematicNumber: string | null;
   officialUrl: string | null;
   version: {
+    /** The version's id: what an amendment written against this text names as its base. */
+    id: string;
     lang: string;
     inForceFrom: string;
     /** `publisher` when `inForceFrom` is the publisher's date; `retrieved` when it is the day Solon read the page. */
@@ -68,9 +70,9 @@ export async function loadActView(
     ORDER BY (v.lang = ${input.lang}) DESC, v.in_force_from DESC
     LIMIT 1
   `);
-  const found = versions.rows[0] as (NonNullable<ActView["version"]> & { id: string }) | undefined;
-  if (!found) return { ...act, version: null, provisions: [] };
-  const { id: versionId, ...version } = found;
+  const version = versions.rows[0] as NonNullable<ActView["version"]> | undefined;
+  if (!version) return { ...act, version: null, provisions: [] };
+  const versionId = version.id;
 
   const offset = Math.max(0, input.page - 1) * PROVISIONS_PER_PAGE;
   const provisions = await db.execute(sql`

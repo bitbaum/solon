@@ -225,6 +225,7 @@ describe("a copy's provenance", () => {
       systematicNumber: null,
       officialUrl: PDF,
       version: {
+        id: "00000000-0000-4000-8000-000000000001",
         lang: "de",
         inForceFrom: "2026-11-08",
         dateBasis: "retrieved",
