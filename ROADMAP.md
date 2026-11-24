@@ -52,7 +52,12 @@ authority that decides, and the record says so.
 - [ ] Signing a proposal or a support with one's own Bitcoin key from the page (the API takes signatures today; the page offers one click) {#law-sign-on-page}
 - [ ] A conversation under each proposal, the fleet's shared comment thread {#law-discuss}
 - [ ] The official route for each place, as data: who can put a change on the ballot or before the legislature, how many signatures in how long (a federal popular initiative in Switzerland: 100,000 in 18 months), with the source of each rule {#law-route}
+  - [x] The City of Zürich, whole: petition (open to everyone), Einzelinitiative and Volksinitiative (Swiss voters living in the city; 3,000 signatures in six months), motion or postulate (a member of the Gemeinderat), and contesting one's own fine (Stadtpolizei, then Einsprache at the Stadtrichteramt within 10 days), each with whom it is open to and its source, shown on a proposal as "What it takes to make this real here"
+  - [ ] Every other place Solon holds law for: start with the cantons and the largest Swiss communes
 - [ ] A proposal that reaches the place's bar is handed on in the form the authority accepts, with its supporters counted and the record linked {#law-handoff}
+  - [x] The letter for the route a person chooses, written from the proposal: a petition to the Gemeinderat or the Stadtrat, or the text of an Einzelinitiative, addressed as the authority publishes it, with the writer's details (typed on their device and never sent to Solon), the support counted and the record linked with its hash, as a PDF to print, sign and post; whoever may not take a route is shown the petition, which anyone may. First place: the City of Zürich
+  - [ ] First case: the residents' parking card in Zürich (`data/law/amendments/bfs261-parkkarte-art-8.json`), filed and supportable; next, the letter for the other Zürich routes and for other places
+  - [ ] Sign and send online where the authority takes it (a cantonal e-petition, an e-ID signature), still from the writer's own device
 - [ ] What applies here: pick a point and see every layer of law in force there — federal, state or canton, commune — each with "propose a change" {#law-here}
 
 ### Contested law: one place, two sets of law, side by side {#contested}

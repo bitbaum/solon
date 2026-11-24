@@ -4,6 +4,30 @@ What changed for the people who use Solon, newest first. Every entry comes
 from a merged pull request in this repository; the number in brackets is the
 one to read for the detail. Fixes get the same weight as features.
 
+## 2026-11-24
+
+### Added
+
+- **What it takes to make this real here.** A proposed change to the City of Zürich's law now shows,
+  under that heading, every way the city's law is changed, each with whom it is open to and the
+  provision that says so: a petition to the Gemeinderat or the Stadtrat (open to everyone, no Swiss
+  passport needed), an Einzelinitiative and a Volksinitiative (Swiss voters living in the city; 3,000
+  signatures in six months), a motion or postulate (filed by a member of the Gemeinderat), and, apart,
+  how to contest your own fine (an objection to the Stadtpolizei, then an Einsprache at the
+  Stadtrichteramt within 10 days). {#law-route}
+
+- **Write the letter.** From a proposal, Solon writes the petition or the Einzelinitiative in German,
+  addressed as the city publishes it, with the change, the reasons, the support counted on Solon and
+  the link to the public record with its hash, and makes the PDF to print, sign and post. Your name
+  and address are typed and turned into the PDF on your own device; nothing you type is sent to
+  Solon or kept. Anyone who is not a Swiss voter in the city is shown the petition, which is open to
+  everyone. Solon takes no side, and the letter says the support is evidence, not signatures under
+  the law. {#law-handoff}
+
+- **Filing a change with your own key.** The act API now gives the id of the version in force, so a
+  signer can compute the hash of what they file and sign it without an account
+  (`scripts/amendment-file.ts`).
+
 ## 2026-11-20
 
 ### Added
