@@ -1344,7 +1344,20 @@
       "revisionRow": "Revisione {revision} · {date} · {support}",
       "chain": "Ogni proposta e ogni sostegno è una voce di un'unica catena di hash che chiunque può verificare.",
       "chainLink": "Leggi la catena",
-      "routeShare": "Firme di {who} pari al {percent}% di {of}"
+      "routeShare": "Firme di {who} pari al {percent}% di {of}",
+      "realHere": "Che cosa serve qui perché diventi realtà",
+      "caseRoutes": "Se avete ricevuto voi stessi una multa",
+      "caseRoutesIntro": "Queste vie non cambiano la legge. Servono a una persona per contestare una multa inflitta in base a essa.",
+      "openTo": {
+        "everyone": "Aperto a tutti: non servono cittadinanza né diritto di voto",
+        "voters": "Solo per chi ha diritto di voto qui",
+        "members": "Presentato da un membro del parlamento",
+        "person_concerned": "Per la persona a cui è indirizzata la multa"
+      },
+      "writeLetter": {
+        "petition": "Scrivere la petizione",
+        "single_initiative": "Scrivere l'Einzelinitiative"
+      }
     },
     "list": {
       "metaTitle": "Modifiche proposte alla legge",
@@ -1370,6 +1383,34 @@
         "three": "Come rendere più chiara la formulazione?"
       },
       "startersTitle": "Domande per iniziare"
+    },
+    "letter": {
+      "title": "Scrivere la lettera",
+      "back": "Torna alla proposta",
+      "none": "Solon non sa ancora redigere una lettera per le vie di questo luogo. Le vie sulla pagina della proposta indicano a chi rivolgersi.",
+      "which": "Quale lettera",
+      "voterQuestion": "Siete cittadini svizzeri con diritto di voto e abitate a {place}?",
+      "yes": "Sì",
+      "no": "No",
+      "notOpen": "Allora la via «{route}» non vi è aperta. La via «{other}» è aperta a tutti, con o senza passaporto svizzero, e porta la stessa proposta.",
+      "switchTo": "Scrivere invece: {route}",
+      "to": "A",
+      "you": "I vostri dati",
+      "private": "Ciò che scrivete qui resta su questo dispositivo. La lettera e il PDF sono creati nel vostro browser; nulla viene inviato a Solon né salvato, e tutto sparisce quando chiudete la pagina.",
+      "field": {
+        "name": "Nome e cognome",
+        "street": "Via e numero",
+        "town": "NPA e località",
+        "email": "E-mail (facoltativa)"
+      },
+      "preview": "La lettera",
+      "addressSource": "Indirizzo come lo pubblica l'autorità:",
+      "download": "Scarica il PDF",
+      "answerFirst": "Rispondete prima alla domanda sopra, oppure scrivete la petizione.",
+      "fillFirst": "Inserite nome e indirizzo per scaricarla.",
+      "failed": "Il PDF non ha potuto essere creato in questo browser. Potete copiare il testo sopra in una vostra lettera.",
+      "send": "Stampatela, firmatela a mano e inviatela all'indirizzo in alto, oppure consegnatela lì. La inviate voi; Solon non invia nulla a vostro nome.",
+      "neutral": "Solon non prende posizione sulla proposta. Il sostegno contato mostra che delle persone vogliono il cambiamento; non sono firme ai sensi della legge."
     }
   },
   "Atlas": {

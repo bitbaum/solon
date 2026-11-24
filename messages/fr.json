@@ -1344,7 +1344,20 @@
       "revisionRow": "Révision {revision} · {date} · {support}",
       "chain": "Chaque proposition et chaque soutien est une entrée d'une même chaîne de hachage que chacun peut vérifier.",
       "chainLink": "Lire la chaîne",
-      "routeShare": "Signatures de {who} égales à {percent} % de {of}"
+      "routeShare": "Signatures de {who} égales à {percent} % de {of}",
+      "realHere": "Ce qu'il faut ici pour que cela devienne réalité",
+      "caseRoutes": "Si vous avez vous-même reçu une amende",
+      "caseRoutesIntro": "Ces voies ne changent pas la loi. Elles permettent à une personne de contester une amende infligée en vertu de celle-ci.",
+      "openTo": {
+        "everyone": "Ouvert à toutes et à tous : ni nationalité ni droit de vote requis",
+        "voters": "Réservé aux personnes ayant le droit de vote ici",
+        "members": "Déposé par un membre du parlement",
+        "person_concerned": "Pour la personne à qui l'amende est adressée"
+      },
+      "writeLetter": {
+        "petition": "Rédiger la pétition",
+        "single_initiative": "Rédiger l'Einzelinitiative"
+      }
     },
     "list": {
       "metaTitle": "Modifications proposées de la loi",
@@ -1370,6 +1383,34 @@
         "three": "Comment rendre la formulation plus claire ?"
       },
       "startersTitle": "Questions pour commencer"
+    },
+    "letter": {
+      "title": "Rédiger la lettre",
+      "back": "Retour à la proposition",
+      "none": "Solon ne sait pas encore rédiger de lettre pour les voies de ce lieu. Les voies indiquées sur la page de la proposition disent à qui s'adresser.",
+      "which": "Quelle lettre",
+      "voterQuestion": "Êtes-vous de nationalité suisse, avec le droit de vote, et habitez-vous {place} ?",
+      "yes": "Oui",
+      "no": "Non",
+      "notOpen": "Dans ce cas, la voie « {route} » ne vous est pas ouverte. La voie « {other} » est ouverte à toutes et à tous, avec ou sans passeport suisse, et porte la même proposition.",
+      "switchTo": "Rédiger plutôt : {route}",
+      "to": "À",
+      "you": "Vos coordonnées",
+      "private": "Ce que vous saisissez ici reste sur cet appareil. La lettre et son PDF sont créés dans votre navigateur ; rien n'est envoyé à Solon ni enregistré, et tout disparaît quand vous fermez la page.",
+      "field": {
+        "name": "Prénom et nom",
+        "street": "Rue et numéro",
+        "town": "NPA et localité",
+        "email": "E-mail (facultatif)"
+      },
+      "preview": "La lettre",
+      "addressSource": "Adresse telle que l'autorité la publie :",
+      "download": "Télécharger le PDF",
+      "answerFirst": "Répondez d'abord à la question ci-dessus, ou rédigez la pétition.",
+      "fillFirst": "Indiquez votre nom et votre adresse pour la télécharger.",
+      "failed": "Le PDF n'a pas pu être créé dans ce navigateur. Vous pouvez copier le texte ci-dessus dans votre propre lettre.",
+      "send": "Imprimez-la, signez-la à la main et envoyez-la à l'adresse indiquée en haut, ou déposez-la sur place. C'est vous qui l'envoyez ; Solon n'envoie rien en votre nom.",
+      "neutral": "Solon ne prend pas parti sur la proposition. Le soutien compté montre que des personnes veulent ce changement ; ce ne sont pas des signatures au sens de la loi."
     }
   },
   "Atlas": {
