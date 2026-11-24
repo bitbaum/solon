@@ -122,7 +122,12 @@ export default async function AmendmentPage({ params }: { params: Params }) {
           </section>
         )}
 
-        <OfficialRoutes routes={amendment.routes} locale={locale} />
+        <OfficialRoutes
+          routes={amendment.routes}
+          locale={locale}
+          title={t("realHere")}
+          letterHref={(route) => `/law/amendments/${amendment.id}/letter?route=${route}`}
+        />
 
         <section className="space-y-3" aria-labelledby="revisions">
           <h2 id="revisions" className="headline text-2xl text-fg-primary">
