@@ -52,13 +52,16 @@
     "world:profiles": "tsx scripts/world-profiles.ts",
     "places:photos": "tsx scripts/places-photos.ts",
     "places:photos:warm": "tsx scripts/places-photos-warm.ts",
-    "places:photos:to-r2": "tsx scripts/places-photos-to-r2.ts"
+    "places:photos:to-r2": "tsx scripts/places-photos-to-r2.ts",
+    "media:render": "tsx scripts/media-render.ts",
+    "media:upload": "tsx scripts/media-upload.ts"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.1172.0",
     "@better-auth/passkey": "^1.7.14",
     "@bitbaum/accountkit": "^0.32.1",
     "@bitbaum/ai-kit": "^1.31.0",
+    "@bitbaum/bip-kit": "^0.10.0",
     "@bitbaum/chartkit": "^0.8.0",
     "@bitbaum/chatkit": "^0.45.0",
     "@bitbaum/geo-kit": "^0.8.0",
@@ -72,7 +75,6 @@
     "@noble/secp256k1": "3.2.0",
     "@scure/base": "^2.4.0",
     "better-auth": "^1.7.14",
-    "@bitbaum/bip-kit": "^0.10.0",
     "bs58check": "^4.0.0",
     "clsx": "2.1.1",
     "d3-geo": "3.1.1",
@@ -122,6 +124,7 @@
     "postcss": "8.5.32",
     "prettier": "3.9.10",
     "puppeteer": "25.16.0",
+    "sharp": "0.35.5",
     "ts-node": "10.9.2",
     "tsx": "^4.23.15",
     "typescript": "^6.0.3",

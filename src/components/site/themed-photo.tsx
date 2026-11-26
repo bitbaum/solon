@@ -1,4 +1,4 @@
-import Image from "next/image";
+import MediaImage from "@/lib/media/media-image";
 import { useTranslations } from "next-intl";
 import { lightCounterpart, type Photo } from "@/lib/content/photos";
 
@@ -27,7 +27,7 @@ export default function ThemedPhoto({
   const alt = useTranslations("Photos");
   const light = alwaysDark ? null : lightCounterpart(photo);
   const draw = (p: Photo, extra: string, eager: boolean) => (
-    <Image
+    <MediaImage
       src={p.image}
       alt={alt(p.id)}
       fill

@@ -153,6 +153,29 @@ publisher has one, else a cached machine translation labelled as such
 `pnpm run law:translate --authority <key>` translates an authority's titles ahead of readers;
 texts are translated when a page is first read.
 
+## Photos
+
+The app box sends no photograph bytes and resizes nothing once
+`NEXT_PUBLIC_MEDIA_BASE` (the R2 bucket's public address) is set at build time.
+
+- The site's own photographs (`src/assets/images`, registered in
+  `src/lib/content/photos.ts`) are rendered at fixed widths as AVIF and WebP by
+  `pnpm run media:render` (sharp, on a developer's machine), which writes
+  `src/lib/media/manifest.json` (committed) and the variants into `.media/`
+  (not committed); `pnpm run media:upload --apply` puts them in the bucket. A
+  new or changed photograph needs both before it ships;
+  `src/lib/media/__tests__/variants.test.ts` fails while the manifest lags.
+  Draw one with `MediaImage` (`src/lib/media/media-image.tsx`), never bare
+  `next/image`: it serves AVIF with a WebP fallback and keeps the blur.
+- Place photographs are objects `place-photos/<Commons file>@<width>` in the
+  same bucket. With a base set, `photoUrl` points at them directly; unset (or
+  `PLACE_PHOTOS_VIA_APP=1`), `/api/place-photo` serves them as before.
+  `pnpm run places:photos:to-r2 --apply` fills the bucket (from
+  `place_photo_bytes`, then Commons); rerun it after `places:photos`.
+- `src/lib/media/` and its two scripts import nothing from the app: Heidi has
+  the same pipeline, and both are to move into `@bitbaum/sitekit`. That
+  extraction is pending; until it lands, change the two copies together.
+
 ## Chat and text boxes
 
 - Every chat is chatkit's `ChatApp` or `Composer`, with the microphone and the

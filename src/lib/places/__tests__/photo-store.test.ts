@@ -5,6 +5,8 @@ import {
   photoBytes,
   photoStep,
   photoUrl,
+  placePhotoBase,
+  shownWidths,
   type PhotoBytes,
   type PhotoKeep,
 } from "../photo-store";
@@ -31,6 +33,30 @@ function memoryKeep() {
   };
   return { keep, rows };
 }
+
+describe("photo addresses", () => {
+  it("serves through Solon's route while no public base is set", () => {
+    expect(placePhotoBase(undefined, undefined)).toBeNull();
+    expect(photoUrl(photo, 960, null)).toBe("/api/place-photo/960/Cervino%20cloud.jpg");
+  });
+
+  it("points straight at the bucket's object when one is", () => {
+    const base = placePhotoBase("https://media.example/", undefined);
+    expect(base).toBe("https://media.example");
+    expect(photoUrl(photo, 1000, base)).toBe(
+      "https://media.example/place-photos/Cervino%20cloud.jpg%401280",
+    );
+  });
+
+  it("keeps the route while the bucket is being filled", () => {
+    expect(placePhotoBase("https://media.example", "1")).toBeNull();
+  });
+
+  it("names the widths a page draws, which the bucket must hold", () => {
+    expect(shownWidths(photo)).toEqual([960, 1920]);
+    expect(shownWidths({ shape: "banner" })).toEqual([1920]);
+  });
+});
 
 describe("photo store", () => {
   it("serves a request at the next width Wikimedia keeps", () => {

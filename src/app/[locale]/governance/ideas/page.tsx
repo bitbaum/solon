@@ -1,4 +1,4 @@
-import Image from "next/image";
+import MediaImage from "@/lib/media/media-image";
 import { use } from "react";
 import { useTranslations } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -88,7 +88,7 @@ export default function IdeasPage({ params }: Params) {
               )}
               {"painting" in idea && (
                 <figure className="mt-8">
-                  <Image
+                  <MediaImage
                     src={PHOTOS.landsgemeindePainting.image}
                     alt={alt("landsgemeindePainting")}
                     placeholder="blur"

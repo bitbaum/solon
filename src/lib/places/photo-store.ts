@@ -19,9 +19,49 @@ const USER_AGENT = "SolonPlacePhotos/1.0 (https://solon.orangecat.ch/credits; pl
 export const photoStep = (width: number) =>
   PHOTO_STEPS.find((s) => s >= width) ?? PHOTO_STEPS[PHOTO_STEPS.length - 1];
 
-/** The address on Solon a photograph is served at: by its Commons file and a width. */
-export const photoUrl = (photo: Pick<PlacePhoto, "file">, width: number) =>
+/** The key a photograph is kept under at a width: `<Commons file>@<step>`. */
+export const photoKey = (file: string, width: number) => `${file}@${photoStep(width)}`;
+
+const PREFIX = "place-photos";
+
+/** Its object key in the bucket: `place-photos/<file>@<width>`. */
+export const objectKeyFor = (key: string) => `${PREFIX}/${key}`;
+
+/** The route on Solon that reads a photograph from the keep (or Commons) and sends its bytes. */
+export const photoRouteUrl = (photo: Pick<PlacePhoto, "file">, width: number) =>
   `/api/place-photo/${photoStep(width)}/${encodeURIComponent(photo.file)}`;
+
+/**
+ * The public base place photographs are read from straight from the bucket,
+ * or null when the app's route serves them. The base is the one bundled
+ * photographs use (src/lib/media); `PLACE_PHOTOS_VIA_APP=1` keeps the route
+ * while the bucket is still being filled (`pnpm run places:photos:to-r2`).
+ */
+export function placePhotoBase(
+  base: string | undefined = process.env.NEXT_PUBLIC_MEDIA_BASE,
+  viaApp: string | undefined = process.env.PLACE_PHOTOS_VIA_APP,
+): string | null {
+  if (!base || viaApp === "1" || viaApp === "true") return null;
+  return base.replace(/\/+$/, "");
+}
+
+/**
+ * The address a page draws a photograph from: the object in the bucket when a
+ * public base is set, so the app box sends no bytes and resizes nothing; else
+ * Solon's route, as before.
+ */
+export const photoUrl = (
+  photo: Pick<PlacePhoto, "file">,
+  width: number,
+  base: string | null = placePhotoBase(),
+) =>
+  base
+    ? `${base}/${PREFIX}/${encodeURIComponent(photoKey(photo.file, width))}`
+    : photoRouteUrl(photo, width);
+
+/** The widths a page draws a photograph at (PlaceTile, PlaceHero): what the bucket must hold. */
+export const shownWidths = (photo: Pick<PlacePhoto, "shape">): number[] =>
+  photo.shape === "banner" ? [1920] : [960, 1920];
 
 /** The Commons thumbnail of a photograph at a width (its `src` is the 1920 one). */
 export const commonsUrl = (photo: Pick<PlacePhoto, "src">, width: number): string =>
@@ -100,7 +140,7 @@ export async function photoBytes(
   doFetch: typeof fetch = fetch,
 ): Promise<PhotoBytes | null> {
   const step = photoStep(width);
-  const key = `${photo.file}@${step}`;
+  const key = photoKey(photo.file, step);
   const held = await keep.get(key);
   if (held) return held;
   const url = commonsUrl(photo, step);
