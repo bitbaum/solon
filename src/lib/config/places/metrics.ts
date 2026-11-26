@@ -941,6 +941,36 @@ export const METRICS: readonly MetricInput[] = [
     unit: "ratio",
     plausible: { min: 0, max: 1 },
   },
+  {
+    // The share of valid votes that said yes to one federal proposal: the variant names the
+    // proposal by its FSO number, and the figure holds for the day of the vote.
+    key: "vote.federal.yes_share",
+    label: {
+      en: "Yes in a federal popular vote",
+      de: "Ja-Anteil in einer eidgenössischen Volksabstimmung",
+      fr: "Part de oui lors d’une votation populaire fédérale",
+      it: "Quota di sì in una votazione popolare federale",
+      ru: "Доля голосов «за» на федеральном референдуме",
+    },
+    valueType: "number",
+    unit: "ratio",
+    plausible: { min: 0, max: 1 },
+  },
+  {
+    // Ballots cast as a share of everyone entitled to vote, for the same proposal.
+    key: "vote.federal.turnout",
+    label: {
+      en: "Turnout in a federal popular vote",
+      de: "Stimmbeteiligung in einer eidgenössischen Volksabstimmung",
+      fr: "Participation à une votation populaire fédérale",
+      it: "Partecipazione a una votazione popolare federale",
+      ru: "Явка на федеральном референдуме",
+    },
+    valueType: "number",
+    unit: "ratio",
+    plausible: { min: 0, max: 1 },
+  },
+
   // Budgets: generated from the taxonomies (src/lib/config/budgets/metrics.ts).
   ...BUDGET_METRICS,
 ];

@@ -142,8 +142,16 @@ export async function loadSeriesFor(
   config: PlacesConfig,
   metricKeys: readonly string[],
   locale: string,
-  { latestOnly = false }: { latestOnly?: boolean } = {},
+  {
+    latestOnly = false,
+    variant = null,
+  }: {
+    latestOnly?: boolean;
+    /** One variant of the metrics (the proposal a vote result is of); the plain figures without. */
+    variant?: string | null;
+  } = {},
 ): Promise<Map<string, PlaceSeries[]>> {
+  const ofVariant = variant === null ? sql`f.variant IS NULL` : sql`f.variant = ${variant}`;
   const metrics = new Map(config.metrics.map((m) => [m.key, m]));
   const keys = [...new Set(metricKeys)].filter((k) => metrics.has(k));
   const out = new Map<string, PlaceSeries[]>(keys.map((k) => [k, []]));
@@ -174,7 +182,7 @@ export async function loadSeriesFor(
           FROM facts f
           JOIN (VALUES ${bands}) AS b(metric_key, lo, hi) ON b.metric_key = f.metric_key
           JOIN sources s ON s.id = f.source_id
-          WHERE f.superseded_at IS NULL AND f.value_numeric IS NOT NULL AND f.variant IS NULL
+          WHERE f.superseded_at IS NULL AND f.value_numeric IS NOT NULL AND ${ofVariant}
             AND (b.lo IS NULL OR f.value_numeric >= b.lo)
             AND (b.hi IS NULL OR f.value_numeric <= b.hi)
           ORDER BY f.metric_key, f.jurisdiction_id, f.valid_from DESC`
@@ -184,7 +192,7 @@ export async function loadSeriesFor(
           FROM facts f
           JOIN (VALUES ${bands}) AS b(metric_key, lo, hi) ON b.metric_key = f.metric_key
           JOIN sources s ON s.id = f.source_id
-          WHERE f.superseded_at IS NULL AND f.value_numeric IS NOT NULL AND f.variant IS NULL
+          WHERE f.superseded_at IS NULL AND f.value_numeric IS NOT NULL AND ${ofVariant}
           ORDER BY f.metric_key, f.jurisdiction_id, f.valid_from`,
     ),
   );

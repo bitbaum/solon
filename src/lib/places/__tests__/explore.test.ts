@@ -1,11 +1,13 @@
 import { describe, expect, it } from "vitest";
 import {
   EXPLORE_COLUMNS,
+  FEDERAL_VOTES,
   axisPosition,
   axisTicks,
   columnOf,
   correlation,
   exploreRows,
+  seriesKey,
   sortRows,
 } from "@/lib/places/explore";
 import type { PlaceSeries } from "@/lib/statistics/read";
@@ -74,6 +76,27 @@ describe("columnOf", () => {
     expect(columnOf("nope", "growth").key).toBe("growth");
     expect(columnOf("aged65", "growth").key).toBe("aged65");
     expect(EXPLORE_COLUMNS.every((c) => columnOf(c.key, "population") === c)).toBe(true);
+  });
+});
+
+describe("vote columns", () => {
+  const counted = FEDERAL_VOTES.find((v) => v.counted)!;
+  const upcoming = FEDERAL_VOTES.find((v) => !v.counted);
+
+  it("reads a counted vote from the address, its results under their own key", () => {
+    const column = columnOf(`vote-${counted.id}`, "population");
+    expect(column.variant).toBe(counted.id);
+    expect(column.percent).toBe(true);
+    const rows = exploreRows(
+      new Map([[seriesKey(column), [series("261", "Zürich", [[2024, 0.38]])]]]),
+      [column],
+    );
+    expect(rows[0]!.values[column.key]).toBeCloseTo(38);
+  });
+
+  it("falls back for a vote not yet counted or unknown", () => {
+    if (upcoming) expect(columnOf(`vote-${upcoming.id}`, "growth").key).toBe("growth");
+    expect(columnOf("vote-1", "growth").key).toBe("growth");
   });
 });
 

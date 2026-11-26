@@ -1217,6 +1217,49 @@ export const SOURCES: readonly SourceInput[] = [
     packs: ["switzerland"],
   },
   {
+    // Every federal popular vote since 2015, as each commune voted. Read from the FSO's
+    // open data for vote days (one file a day), the communes as they stand today: the
+    // office maps older results onto today's communes itself. Votes abroad, counted by
+    // canton, are left out. The proposals' titles and national results are in
+    // src/lib/config/places/federal-votes.json, written by the same script.
+    key: "ch-bfs-federal-votes",
+    publisher: "Federal Statistical Office (FSO)",
+    dataset: "Federal popular votes: results by commune (sd-t-17-02)",
+    homepage:
+      "https://opendata.swiss/de/dataset/echtzeitdaten-am-abstimmungstag-zu-eidgenoessischen-abstimmungsvorlagen",
+    licence: "LicenseRef-opendata-swiss-open",
+    attribution: {
+      en: "Federal Statistical Office (FSO), results of federal popular votes",
+      de: "Bundesamt für Statistik (BFS), Ergebnisse der eidgenössischen Volksabstimmungen",
+      fr: "Office fédéral de la statistique (OFS), résultats des votations populaires fédérales",
+      it: "Ufficio federale di statistica (UST), risultati delle votazioni popolari federali",
+      ru: "Федеральное статистическое управление Швейцарии (FSO), результаты федеральных референдумов",
+    },
+    // Nothing to fetch: the file is handed in after each vote day.
+    cadence: "0 6 * 3,6,9,11 1",
+    adapter: "csv_facts",
+    options: {
+      place: { scheme: "bfs_municipality", column: "commune" },
+      dateColumn: "date",
+      facts: [
+        {
+          metric: "vote.federal.yes_share",
+          column: "yes_percent",
+          variantColumn: "vote",
+          divideBy: 100,
+        },
+        {
+          metric: "vote.federal.turnout",
+          column: "turnout_percent",
+          variantColumn: "vote",
+          divideBy: 100,
+        },
+      ],
+    },
+    packs: ["switzerland"],
+  },
+
+  {
     // Kept by hand: each canton's own page to file a tax return, to pay and to
     // ask for more time, and the usual filing deadline with the page that
     // states it. Every row was opened on the canton's site before it was

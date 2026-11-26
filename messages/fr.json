@@ -598,7 +598,8 @@
       "coverageLink": "Ce que couvrent les lieux, et la fraîcheur de chaque source →",
       "worldLink": "Chaque pays et chaque territoire →",
       "taxLink": "Ce que l'impôt vous coûterait, lieu par lieu →",
-      "exploreLink": "Chaque commune suisse en chiffres : un tableau et deux chiffres l'un contre l'autre →"
+      "exploreLink": "Chaque commune suisse en chiffres : un tableau et deux chiffres l'un contre l'autre →",
+      "votesLink": "Comment chaque commune a voté lors de chaque votation populaire fédérale depuis 2015 →"
     },
     "compareLink": "Comparer avec d’autres lieux →",
     "compare": {
@@ -938,7 +939,42 @@
         "growth": "Variation depuis 2020",
         "foreign": "Ressortissants étrangers",
         "aged65": "65 ans et plus"
-      }
+      },
+      "voteColumn": "{date} : {title}",
+      "figures": "Chiffres",
+      "votes": "Votations populaires fédérales",
+      "voteAccepted": "Voté le {date} : accepté, avec {yes} % de oui dans tout le pays.",
+      "voteRejected": "Voté le {date} : rejeté, avec {yes} % de oui dans tout le pays.",
+      "allVotes": "Toutes les votations fédérales →",
+      "voteAxis": "Oui, votation du {date}"
+    },
+    "votes": {
+      "title": "Votations populaires fédérales",
+      "intro": "Chaque votation populaire fédérale depuis 2015, avec le oui du peuple, les cantons lorsque la double majorité était requise, et le vote de chaque commune. Ouvrez un objet pour voir le résultat de chaque commune à côté de ses chiffres.",
+      "summary": "{count} objets lors de {days} jours de votation ; {accepted} acceptés.",
+      "accepted": "Accepté",
+      "rejected": "Rejeté",
+      "yes": "{yes} de oui",
+      "cantons": "cantons {yes} contre {no}",
+      "turnout": "participation {turnout}",
+      "provisional": "résultat provisoire",
+      "next": "Prochain jour de votation : {date}",
+      "source": "Résultats : Office fédéral de la statistique (OFS), votations populaires fédérales, par commune dans leur état actuel. Les votes de l’étranger sont comptés par canton et ne figurent pas par commune.",
+      "explore": "Chaque commune en chiffres",
+      "deciding": "Question subsidiaire : {share} ont préféré l’initiative"
+    },
+    "communeData": {
+      "title": "{place} en chiffres",
+      "rank": "rang {rank} sur {of}, du plus élevé au plus bas ({year})",
+      "votesTitle": "Comment {place} a voté",
+      "along": "Lors de {along} des {count} votations fédérales, une majorité à {place} a voté dans le même sens que le peuple dans son ensemble.",
+      "date": "Date",
+      "proposal": "Objet",
+      "here": "Oui ici",
+      "country": "Oui en Suisse",
+      "moreVotes": "{count} votations antérieures",
+      "explore": "Comparer avec chaque commune",
+      "allVotes": "Toutes les votations fédérales"
     }
   },
   "AuthError": {
