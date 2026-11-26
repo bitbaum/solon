@@ -2,7 +2,7 @@
  * Makes sure the world list's photographs are held, so no reader is the first
  * to ask for one: `pnpm run places:photos:warm`
  * (BASE=https://solon.orangecat.ch for production; the deploy's follow-up runs
- * it). With NEXT_PUBLIC_MEDIA_BASE set, a photograph already in the bucket is
+ * it). With a public base (NEXT_PUBLIC_MEDIA_BASE or MEDIA_PUBLIC_BASE) set, a photograph already in the bucket is
  * only looked at there (one HEAD, nothing through the app); one that is not is
  * asked of the site's route, which reads it from Wikimedia once and keeps it.
  * A subdivision's photograph, one of thousands, is filled by
@@ -15,7 +15,10 @@ import { photoRouteUrl, photoUrl, placePhotoBase } from "@/lib/places/photo-stor
 /** The widths the pages ask for: a tile, the share card, the hero. */
 const WIDTHS = [960, 1280, 1920];
 const base = (process.env.BASE ?? "http://localhost:3000").replace(/\/$/, "");
-const bucket = placePhotoBase(process.env.NEXT_PUBLIC_MEDIA_BASE, undefined);
+const bucket = placePhotoBase(
+  process.env.NEXT_PUBLIC_MEDIA_BASE ?? process.env.MEDIA_PUBLIC_BASE,
+  "1",
+);
 const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
 async function main() {

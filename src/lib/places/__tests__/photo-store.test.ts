@@ -41,15 +41,15 @@ describe("photo addresses", () => {
   });
 
   it("points straight at the bucket's object when one is", () => {
-    const base = placePhotoBase("https://media.example/", undefined);
+    const base = placePhotoBase("https://media.example/", "1");
     expect(base).toBe("https://media.example");
     expect(photoUrl(photo, 1000, base)).toBe(
       "https://media.example/place-photos/Cervino%20cloud.jpg%401280",
     );
   });
 
-  it("keeps the route while the bucket is being filled", () => {
-    expect(placePhotoBase("https://media.example", "1")).toBeNull();
+  it("keeps the route by default, while the bucket fills", () => {
+    expect(placePhotoBase("https://media.example", undefined)).toBeNull();
   });
 
   it("names the widths a page draws, which the bucket must hold", () => {

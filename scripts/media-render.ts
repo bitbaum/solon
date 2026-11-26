@@ -15,6 +15,7 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 
 import { dirname, extname, join } from "node:path";
 import sharp, { type Sharp } from "sharp";
 import {
+  MEDIA_ENCODE,
   MEDIA_FORMATS,
   variantKey,
   widthsFor,
@@ -30,8 +31,8 @@ const MANIFEST = join(ROOT, "src/lib/media/manifest.json");
 const IMAGE = /\.(webp|jpe?g|png|avif)$/i;
 
 const ENCODE: Record<MediaFormat, (s: Sharp) => Sharp> = {
-  avif: (s) => s.avif({ quality: 55, effort: 4 }),
-  webp: (s) => s.webp({ quality: 78, effort: 5 }),
+  avif: (s) => s.avif(MEDIA_ENCODE.avif),
+  webp: (s) => s.webp(MEDIA_ENCODE.webp),
 };
 
 export async function describe(file: string): Promise<MediaEntry> {

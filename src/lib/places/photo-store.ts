@@ -33,15 +33,17 @@ export const photoRouteUrl = (photo: Pick<PlacePhoto, "file">, width: number) =>
 
 /**
  * The public base place photographs are read from straight from the bucket,
- * or null when the app's route serves them. The base is the one bundled
- * photographs use (src/lib/media); `PLACE_PHOTOS_VIA_APP=1` keeps the route
- * while the bucket is still being filled (`pnpm run places:photos:to-r2`).
+ * or null when the app's route serves them. Off by default: the route copies a
+ * photograph held only in the database into the bucket the first time it is
+ * asked for, so the bucket fills over time. `PLACE_PHOTOS_DIRECT=1` (with a
+ * public base, src/lib/media) is the later, explicit switch to direct
+ * addresses, once `pnpm run places:photos:to-r2` reports nothing missing.
  */
 export function placePhotoBase(
   base: string | undefined = process.env.NEXT_PUBLIC_MEDIA_BASE,
-  viaApp: string | undefined = process.env.PLACE_PHOTOS_VIA_APP,
+  direct: string | undefined = process.env.PLACE_PHOTOS_DIRECT,
 ): string | null {
-  if (!base || viaApp === "1" || viaApp === "true") return null;
+  if (!base || (direct !== "1" && direct !== "true")) return null;
   return base.replace(/\/+$/, "");
 }
 

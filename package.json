@@ -9,7 +9,7 @@
   "license": "MIT",
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "tsx scripts/media-ensure.ts; next build",
     "start": "next start",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
@@ -54,7 +54,8 @@
     "places:photos:warm": "tsx scripts/places-photos-warm.ts",
     "places:photos:to-r2": "tsx scripts/places-photos-to-r2.ts",
     "media:render": "tsx scripts/media-render.ts",
-    "media:upload": "tsx scripts/media-upload.ts"
+    "media:upload": "tsx scripts/media-upload.ts",
+    "media:ensure": "MEDIA_ENSURE=1 tsx scripts/media-ensure.ts"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.1172.0",

@@ -23,6 +23,12 @@ export const MEDIA_CONTENT_TYPE: Record<MediaFormat, string> = {
   webp: "image/webp",
 };
 
+/** sharp's settings per format: one place, for media:render and the build's media:ensure. */
+export const MEDIA_ENCODE = {
+  avif: { quality: 55, effort: 4 },
+  webp: { quality: 78, effort: 5 },
+} as const satisfies Record<MediaFormat, { quality: number; effort: number }>;
+
 /** One photograph: its content hash and the widths it was rendered at. */
 export interface MediaEntry {
   /** First characters of the original's sha256: a changed original gets new keys. */
