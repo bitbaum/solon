@@ -28,10 +28,13 @@ async function main() {
   for (const photo of photos) {
     for (const width of WIDTHS) {
       if (bucket) {
-        const head = await fetch(photoUrl(photo, width, bucket), {
-          method: "HEAD",
-          signal: AbortSignal.timeout(30_000),
-        }).catch(() => null);
+        const head = await fetch(
+          photoUrl(photo, width, bucket, () => true),
+          {
+            method: "HEAD",
+            signal: AbortSignal.timeout(30_000),
+          },
+        ).catch(() => null);
         if (head?.ok) {
           read++;
           continue;

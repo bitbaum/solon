@@ -134,11 +134,13 @@ place, a country or a commune:
   it): the Earth from Apollo 17 for the world, Switzerland's Matterhorn,
   Liechtenstein's Vaduz Castle, Georgia's Gergeti Trinity Church, a West Bank
   landscape for Palestine.
-- Solon serves the photographs itself (`/api/place-photo/<width>/<file>`,
-  `src/lib/places/photo-store.ts`): each Commons thumbnail is read once, one
-  request at a time with Solon's own user agent, and kept in
-  `place_photo_bytes`, so a reader's browser never asks Wikimedia, a page never
-  waits on it twice and a deploy never empties the store. Only files
+- Solon keeps the photographs itself (`src/lib/places/photo-store.ts`): each
+  Commons thumbnail is read once, one request at a time with Solon's own user
+  agent, and kept in the R2 bucket (until 2026-11 in `place_photo_bytes`,
+  which the app now drains), so a reader's browser never asks Wikimedia, a
+  page never waits on it twice and a deploy never empties the store. A page
+  draws one straight from the bucket once it is there, else through
+  `/api/place-photo/<width>/<file>` (AGENTS.md, "Photos"). Only files
   `photos.json` names are served. After a deploy that changed `photos.json` or
   the photo code, the places-data workflow reads the world list's photographs
   (`places:photos:warm`); a subdivision's is read the first time it is opened.

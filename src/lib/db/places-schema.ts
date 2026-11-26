@@ -758,6 +758,10 @@ const bytea = customType<{ data: Buffer; driverData: Buffer }>({ dataType: () =>
  * never waits on Wikimedia and a deploy never empties the store. Keyed by the
  * Commons file and the width; a file is never rewritten, so a row is never
  * updated.
+ *
+ * Retired: photographs live in the R2 bucket. With one configured this table
+ * is only read, and src/lib/places/photo-drain.ts empties it; dropping it is
+ * the one manual step left (AGENTS.md, "Photos").
  */
 export const placePhotoBytes = pgTable("place_photo_bytes", {
   /** `<Commons file name>@<width>`. */
