@@ -597,7 +597,8 @@
       "levelLink": "{level} ({count})",
       "coverageLink": "Was Orte abdeckt und wie aktuell jede Quelle ist →",
       "worldLink": "Jedes Land und jedes Gebiet →",
-      "taxLink": "Was die Steuer Sie kosten würde, Ort für Ort →"
+      "taxLink": "Was die Steuer Sie kosten würde, Ort für Ort →",
+      "exploreLink": "Jede Schweizer Gemeinde in Zahlen: eine Tabelle und je zwei Werte gegeneinander →"
     },
     "compareLink": "Mit anderen Orten vergleichen →",
     "compare": {
@@ -913,6 +914,31 @@
       "intro": "{count, plural, one {# Erlass} other {# Erlasse}} von {place} und der übergeordneten Orte traten in den letzten zwölf Monaten in Kraft. Die neuesten:",
       "new": "Neu, in Kraft seit {date}",
       "amended": "Geändert, in Kraft seit {date}"
+    },
+    "explore": {
+      "title": "Die Schweizer Gemeinden in Zahlen",
+      "intro": "Jede Gemeinde der Schweiz mit den Zahlen, die das Bundesamt für Statistik für sie veröffentlicht. Sortieren Sie die Tabelle nach jeder Spalte oder tragen Sie zwei Werte gegeneinander ab, um zu sehen, wie sich die Gemeinden verteilen.",
+      "xLabel": "Waagrecht",
+      "yLabel": "Senkrecht",
+      "show": "Anzeigen",
+      "empty": "Noch keine Gemeinde hat beide Werte.",
+      "logScale": "logarithmisch",
+      "plotLabel": "{count} Gemeinden: {y} gegen {x}",
+      "caption": "Ein Punkt je Gemeinde mit beiden Werten ({count}). Fahren Sie über einen Punkt für den Namen; wählen Sie eine Gemeinde in der Tabelle, um sie zu markieren.",
+      "correlation": "Korrelation über alle: r = {r}. Eine Korrelation sagt, dass sich die Werte gemeinsam bewegen, nicht dass der eine den anderen bewirkt.",
+      "tableCaption": "{shown} von {count} Gemeinden",
+      "commune": "Gemeinde",
+      "onPlot": "Im Diagramm",
+      "showAll": "Alle {count} Gemeinden zeigen",
+      "source": "Quelle: {publisher}, gelesen am {date}.",
+      "sourceLink": "Die Tabelle des Herausgebers",
+      "back": "Alle Orte",
+      "columns": {
+        "population": "Einwohner",
+        "growth": "Veränderung seit 2020",
+        "foreign": "Ausländische Staatsangehörige",
+        "aged65": "65 Jahre und älter"
+      }
     }
   },
   "AuthError": {
