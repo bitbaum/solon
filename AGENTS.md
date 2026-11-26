@@ -153,6 +153,43 @@ publisher has one, else a cached machine translation labelled as such
 `pnpm run law:translate --authority <key>` translates an authority's titles ahead of readers;
 texts are translated when a page is first read.
 
+## Photos
+
+The app box sends no photograph bytes and resizes nothing once the build has
+switched the bucket on. **All an operator does:** give the R2 bucket a public
+domain, and put `PHOTOS_S3_ENDPOINT`, `PHOTOS_S3_BUCKET`,
+`PHOTOS_S3_ACCESS_KEY_ID`, `PHOTOS_S3_SECRET_ACCESS_KEY` and
+`MEDIA_PUBLIC_BASE` (that domain) in `/opt/fleet/env`. The next deploy does
+the rest.
+
+- `pnpm run build` starts with `scripts/media-ensure.ts`. On the box's build
+  (`SELF_HOST=1`; `pnpm run media:ensure` elsewhere) with those five set, it
+  HEADs every variant the manifest names, renders (sharp, one image at a time)
+  and uploads only the missing ones, reads one back through the public base,
+  and only if that answers with the image writes `NEXT_PUBLIC_MEDIA_BASE` into
+  `.env.production.local` (gitignored) for `next build`. Anything missing or
+  failing is one log line and photographs stay on the app; it never fails the
+  build. Keys carry the original's content hash, so a deploy with no new
+  photograph only looks. An explicit `NEXT_PUBLIC_MEDIA_BASE` overrides it.
+- The site's own photographs (`src/assets/images`, registered in
+  `src/lib/content/photos.ts`) are listed in `src/lib/media/manifest.json`,
+  written by `pnpm run media:render` (also renders into `.media/` for
+  `pnpm run media:upload`, the manual path). A new or changed photograph needs
+  `media:render` before it ships; `src/lib/media/__tests__/variants.test.ts`
+  fails while the manifest lags. Draw one with `MediaImage`
+  (`src/lib/media/media-image.tsx`), never bare `next/image`: it serves AVIF
+  with a WebP fallback and keeps the blur.
+- Place photographs are objects `place-photos/<Commons file>@<width>` in the
+  same bucket. They stay on `/api/place-photo` by default, which copies a
+  photograph held only in `place_photo_bytes` into the bucket the first time
+  it is asked for. Direct addresses are a later, explicit step:
+  `PLACE_PHOTOS_DIRECT=1`, once `pnpm run places:photos:to-r2` (dry run by
+  default; `--apply` copies from the database, then reads the rest from
+  Commons) reports nothing missing.
+- `src/lib/media/` and its scripts import nothing from the app: Heidi has
+  the same pipeline, and both are to move into `@bitbaum/sitekit`. That
+  extraction is pending; until it lands, change the two copies together.
+
 ## Chat and text boxes
 
 - Every chat is chatkit's `ChatApp` or `Composer`, with the microphone and the

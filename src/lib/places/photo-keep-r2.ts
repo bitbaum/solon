@@ -1,6 +1,6 @@
 import { GetObjectCommand, NoSuchKey, PutObjectCommand, S3Client } from "@aws-sdk/client-s3";
 import { db } from "@/lib/db/client";
-import { databaseKeep, type PhotoBytes, type PhotoKeep } from "./photo-store";
+import { databaseKeep, objectKeyFor, type PhotoBytes, type PhotoKeep } from "./photo-store";
 
 /**
  * Where Solon keeps the place photographs it read from Wikimedia Commons.
@@ -16,8 +16,7 @@ import { databaseKeep, type PhotoBytes, type PhotoKeep } from "./photo-store";
  * first time it is asked for. New photographs go to R2 only.
  */
 
-/** An object key per photograph: `place-photos/<file>@<width>`. */
-export const objectKeyFor = (key: string) => `place-photos/${key}`;
+export { objectKeyFor };
 
 /** The keep in an S3-compatible bucket (R2). */
 export const objectKeep = (client: S3Client, bucket: string): PhotoKeep => ({
