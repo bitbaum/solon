@@ -597,7 +597,8 @@
       "levelLink": "{level} ({count})",
       "coverageLink": "Cosa coprono i luoghi e quanto è aggiornata ogni fonte →",
       "worldLink": "Ogni paese e ogni territorio →",
-      "taxLink": "Quanto ti costerebbe l'imposta, luogo per luogo →"
+      "taxLink": "Quanto ti costerebbe l'imposta, luogo per luogo →",
+      "exploreLink": "Ogni comune svizzero in cifre: una tabella e due cifre l'una contro l'altra →"
     },
     "compareLink": "Confronta con altri luoghi →",
     "compare": {
@@ -913,6 +914,31 @@
       "intro": "{count, plural, one {# atto} other {# atti}} di {place} e dei luoghi di cui fa parte sono entrati in vigore negli ultimi dodici mesi. I più recenti:",
       "new": "Nuovo, in vigore dal {date}",
       "amended": "Modificato, in vigore dal {date}"
+    },
+    "explore": {
+      "title": "I comuni svizzeri in cifre",
+      "intro": "Ogni comune della Svizzera, con le cifre che l'Ufficio federale di statistica pubblica per esso. Ordinate la tabella per qualsiasi colonna, o mettete due cifre l'una contro l'altra per vedere come si distribuiscono i comuni.",
+      "xLabel": "In orizzontale",
+      "yLabel": "In verticale",
+      "show": "Mostra",
+      "empty": "Nessun comune ha ancora entrambe le cifre.",
+      "logScale": "scala logaritmica",
+      "plotLabel": "{count} comuni: {y} rispetto a {x}",
+      "caption": "Un punto per ogni comune che ha entrambe le cifre ({count}). Passate su un punto per il nome; scegliete un comune nella tabella per segnarlo.",
+      "correlation": "Correlazione su tutti: r = {r}. Una correlazione dice che le cifre variano insieme, non che l'una causi l'altra.",
+      "tableCaption": "{shown} di {count} comuni",
+      "commune": "Comune",
+      "onPlot": "Nel grafico",
+      "showAll": "Mostra tutti i {count} comuni",
+      "source": "Fonte: {publisher}, letta il {date}.",
+      "sourceLink": "La tabella dell'editore",
+      "back": "Tutti i luoghi",
+      "columns": {
+        "population": "Abitanti",
+        "growth": "Variazione dal 2020",
+        "foreign": "Cittadini stranieri",
+        "aged65": "65 anni e più"
+      }
     }
   },
   "AuthError": {

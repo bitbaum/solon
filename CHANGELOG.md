@@ -4,6 +4,17 @@ What changed for the people who use Solon, newest first. Every entry comes
 from a merged pull request in this repository; the number in brackets is the
 one to read for the detail. Fixes get the same weight as features.
 
+## 2026-11-26
+
+### Added
+
+- **Swiss communes in numbers.** `/places/explore` lists all 2,115 communes of Switzerland with
+  their residents, their change since 2020, the share of foreign nationals and the share aged 65 or
+  over, from the Federal Statistical Office's STATPOP (end of 2025). Sort by any column, or plot any
+  two figures against each other: one dot per commune, a log scale for population, the correlation
+  across them stated with what it does not mean, and any commune marked on the plot from the table.
+  Each name leads to the commune's own page. Linked from Places.
+
 ## 2026-11-24
 
 ### Added

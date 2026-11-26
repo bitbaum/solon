@@ -899,6 +899,48 @@ export const METRICS: readonly MetricInput[] = [
       ru: "Контроль коррупции",
     },
   }),
+  {
+    // A commune's permanent resident population on 31 December (FSO, STATPOP).
+    key: "population.residents",
+    label: {
+      en: "Permanent residents",
+      de: "Ständige Wohnbevölkerung",
+      fr: "Population résidante permanente",
+      it: "Popolazione residente permanente",
+      ru: "Постоянное население",
+    },
+    valueType: "number",
+    unit: "count",
+    plausible: { min: 0, max: 100_000_000 },
+  },
+  {
+    // Residents without the country's citizenship, as a share of all permanent residents.
+    key: "population.foreign_share",
+    label: {
+      en: "Share of foreign nationals",
+      de: "Anteil ausländische Staatsangehörige",
+      fr: "Part des ressortissants étrangers",
+      it: "Quota di cittadini stranieri",
+      ru: "Доля иностранных граждан",
+    },
+    valueType: "number",
+    unit: "ratio",
+    plausible: { min: 0, max: 1 },
+  },
+  {
+    // Residents aged 65 or over, as a share of all permanent residents.
+    key: "population.aged_65_plus_share",
+    label: {
+      en: "Share aged 65 or over",
+      de: "Anteil 65-Jährige und Ältere",
+      fr: "Part des 65 ans et plus",
+      it: "Quota di persone di 65 anni e più",
+      ru: "Доля лиц в возрасте 65 лет и старше",
+    },
+    valueType: "number",
+    unit: "ratio",
+    plausible: { min: 0, max: 1 },
+  },
   // Budgets: generated from the taxonomies (src/lib/config/budgets/metrics.ts).
   ...BUDGET_METRICS,
 ];

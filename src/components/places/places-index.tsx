@@ -147,6 +147,11 @@ export default function PlacesIndex({
             </Link>
           </li>
           <li>
+            <Link href="/places/explore" className="text-fg-primary hover:underline">
+              {t("index.exploreLink")}
+            </Link>
+          </li>
+          <li>
             <Link href="/places/coverage" className="text-fg-primary hover:underline">
               {t("index.coverageLink")}
             </Link>

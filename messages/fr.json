@@ -597,7 +597,8 @@
       "levelLink": "{level} ({count})",
       "coverageLink": "Ce que couvrent les lieux, et la fraîcheur de chaque source →",
       "worldLink": "Chaque pays et chaque territoire →",
-      "taxLink": "Ce que l'impôt vous coûterait, lieu par lieu →"
+      "taxLink": "Ce que l'impôt vous coûterait, lieu par lieu →",
+      "exploreLink": "Chaque commune suisse en chiffres : un tableau et deux chiffres l'un contre l'autre →"
     },
     "compareLink": "Comparer avec d’autres lieux →",
     "compare": {
@@ -913,6 +914,31 @@
       "intro": "{count, plural, one {# acte} other {# actes}} de {place} et des lieux dont il relève sont entrés en vigueur au cours des douze derniers mois. Les plus récents :",
       "new": "Nouveau, en vigueur depuis le {date}",
       "amended": "Modifié, en vigueur depuis le {date}"
+    },
+    "explore": {
+      "title": "Les communes suisses en chiffres",
+      "intro": "Chaque commune de Suisse, avec les chiffres que l'Office fédéral de la statistique publie pour elle. Triez le tableau selon n'importe quelle colonne, ou placez deux chiffres l'un contre l'autre pour voir comment les communes se répartissent.",
+      "xLabel": "À l'horizontale",
+      "yLabel": "À la verticale",
+      "show": "Afficher",
+      "empty": "Aucune commune n'a encore les deux chiffres.",
+      "logScale": "échelle logarithmique",
+      "plotLabel": "{count} communes : {y} selon {x}",
+      "caption": "Un point par commune qui a les deux chiffres ({count}). Survolez un point pour son nom ; choisissez une commune dans le tableau pour la marquer.",
+      "correlation": "Corrélation sur l'ensemble : r = {r}. Une corrélation dit que les chiffres varient ensemble, pas que l'un cause l'autre.",
+      "tableCaption": "{shown} communes sur {count}",
+      "commune": "Commune",
+      "onPlot": "Sur le graphique",
+      "showAll": "Afficher les {count} communes",
+      "source": "Source : {publisher}, lu le {date}.",
+      "sourceLink": "Le tableau de l'éditeur",
+      "back": "Tous les lieux",
+      "columns": {
+        "population": "Habitants",
+        "growth": "Variation depuis 2020",
+        "foreign": "Ressortissants étrangers",
+        "aged65": "65 ans et plus"
+      }
     }
   },
   "AuthError": {

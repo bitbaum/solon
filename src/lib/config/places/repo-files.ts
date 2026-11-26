@@ -36,6 +36,10 @@ export const PLACES_REPO_FILES: readonly { source: string; file: string }[] = [
   { source: "ch-per-head-taxes", file: "data/places/switzerland/per-head-taxes.json" },
   { source: "ch-cantonal-adjustments", file: "data/places/switzerland/cantonal-adjustments.json" },
   { source: "estv-tax-localities", file: "data/places/switzerland/tax-localities.json" },
+  {
+    source: "ch-bfs-communes-population",
+    file: "data/places/switzerland/communes-population.csv",
+  },
   { source: "vs-income-tax", file: "data/places/switzerland/valais-income-tax.json" },
   { source: "vd-income-tax-limit", file: "data/places/switzerland/vd-income-tax-limit.csv" },
   {

@@ -1177,6 +1177,46 @@ export const SOURCES: readonly SourceInput[] = [
     packs: ["liechtenstein"],
   },
   {
+    // Each commune's permanent resident population on 31 December 2020 and 2025, with
+    // the share of foreign nationals and of residents aged 65 or over, read from the
+    // FSO's STATPOP table px-x-0102010000_101 through its PxWeb API on 2026-11-26
+    // (communes as they stand in the register, so a merged commune's 2020 figure is
+    // the sum of its former parts). The shares are computed from the table's counts
+    // and kept to two decimals of a per cent. Opendata.swiss terms: free use, source named.
+    key: "ch-bfs-communes-population",
+    publisher: "Federal Statistical Office (FSO)",
+    dataset:
+      "STATPOP: permanent resident population by commune, nationality and age (px-x-0102010000_101)",
+    homepage: "https://www.pxweb.bfs.admin.ch/pxweb/de/px-x-0102010000_101/px-x-0102010000_101.px/",
+    licence: "LicenseRef-opendata-swiss-open",
+    attribution: {
+      en: "Federal Statistical Office (FSO), Population and Households Statistics (STATPOP)",
+      de: "Bundesamt für Statistik (BFS), Statistik der Bevölkerung und der Haushalte (STATPOP)",
+      fr: "Office fédéral de la statistique (OFS), Statistique de la population et des ménages (STATPOP)",
+      it: "Ufficio federale di statistica (UST), Statistica della popolazione e delle economie domestiche (STATPOP)",
+      ru: "Федеральное статистическое управление Швейцарии (FSO), статистика населения и домохозяйств (STATPOP)",
+    },
+    // Nothing to fetch: the file is handed in (`places:import`) after each edit.
+    cadence: "0 6 5 9 *",
+    adapter: "csv_facts",
+    options: {
+      place: { scheme: "bfs_municipality", column: "commune" },
+      yearColumn: "year",
+      // The latest year's figures stand until the office publishes the next.
+      inForceUntilNext: true,
+      facts: [
+        { metric: "population.residents", column: "population" },
+        { metric: "population.foreign_share", column: "foreign_percent", divideBy: 100 },
+        {
+          metric: "population.aged_65_plus_share",
+          column: "aged_65_plus_percent",
+          divideBy: 100,
+        },
+      ],
+    },
+    packs: ["switzerland"],
+  },
+  {
     // Kept by hand: each canton's own page to file a tax return, to pay and to
     // ask for more time, and the usual filing deadline with the page that
     // states it. Every row was opened on the canton's site before it was

@@ -1178,7 +1178,8 @@
       "levelLink": "{level} ({count})",
       "coverageLink": "What Places covers, and how fresh each source is →",
       "worldLink": "Every country and territory →",
-      "taxLink": "What tax would cost you, place by place →"
+      "taxLink": "What tax would cost you, place by place →",
+      "exploreLink": "Every Swiss commune in numbers: a table and a plot of any two figures →"
     },
     "compareLink": "Compare with other places →",
     "compare": {
@@ -1494,6 +1495,31 @@
       "intro": "{count, plural, one {# law} other {# laws}} of {place} and the places above it took effect in the past twelve months. The newest:",
       "new": "New, in force since {date}",
       "amended": "Amended, in force since {date}"
+    },
+    "explore": {
+      "title": "Swiss communes in numbers",
+      "intro": "Every commune of Switzerland, each with the figures the Federal Statistical Office publishes for it. Sort the table by any column, or plot any two figures against each other to see how the communes spread.",
+      "xLabel": "Across",
+      "yLabel": "Up",
+      "show": "Show",
+      "empty": "No commune has both figures yet.",
+      "logScale": "log scale",
+      "plotLabel": "{count} communes: {y} against {x}",
+      "caption": "One dot per commune that has both figures ({count}). Hover a dot for its name; choose a commune in the table to mark it.",
+      "correlation": "Correlation across them: r = {r}. A correlation says the figures move together, not that one causes the other.",
+      "tableCaption": "{shown} of {count} communes",
+      "commune": "Commune",
+      "onPlot": "On the plot",
+      "showAll": "Show all {count} communes",
+      "source": "Source: {publisher}, read {date}.",
+      "sourceLink": "The publisher's table",
+      "back": "All places",
+      "columns": {
+        "population": "Residents",
+        "growth": "Change since 2020",
+        "foreign": "Foreign nationals",
+        "aged65": "Aged 65 or over"
+      }
     }
   },
   "AuthError": {
