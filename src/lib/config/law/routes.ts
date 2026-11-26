@@ -9,9 +9,18 @@
  * adds the two together: support on Solon is not an official signature.
  */
 import type { Locale } from "@/i18n/routing";
+import type { LetterTemplate } from "@/lib/law/amend/letter";
 import type { ActKind } from "./index";
 
 export type RouteVenue = "voters" | "legislature" | "town_meeting" | "authorities";
+
+/**
+ * Whom a route is open to, so a page can tell a reader which way is theirs
+ * and never leave them at one that is not: everyone; those entitled to vote
+ * where the law applies; members of the legislature; or the person a decision
+ * is addressed to (a fine).
+ */
+export type RouteOpenTo = "everyone" | "voters" | "members" | "person_concerned";
 
 /**
  * A route's words in one language, written from the source's own words. Every
@@ -62,6 +71,16 @@ export interface OfficialRoute {
   source: { title: string; provision: string; url: string; readOn: string };
   /** The route's words in other languages; English (the fields above) is the fallback. */
   text?: Partial<Record<Exclude<Locale, "en">, RouteText>>;
+  /** Whom the route is open to, when its source says. */
+  openTo?: RouteOpenTo;
+  /**
+   * "law" (the default): the route changes the law. "case": it is how one
+   * person contests a decision taken under the law, such as their own fine;
+   * it changes nothing for anyone else.
+   */
+  purpose?: "law" | "case";
+  /** The letter Solon drafts for this route: where it goes and what the place's law makes it say. */
+  letter?: LetterTemplate;
 }
 
 const LV_DE = "Verfassung des Fürstentums Liechtenstein (LR 101)";
@@ -85,7 +104,268 @@ const COMMUNE_DE: RouteText = {
   provision: "Art. 41 und Art. 42",
 };
 
+/** The City of Zürich (BFS 261), read 2026-11-24. */
+const ZH_READ = "2026-11-24";
+const ZH_GO_URL =
+  "https://www.stadt-zuerich.ch/dam/web/de/politik-verwaltung/politik-recht/amtliche-sammlung/101/100/101.100-gemeindeordnung-2025.11-v31.pdf";
+const ZH_GO_EN = "Gemeindeordnung der Stadt Zürich (AS 101.100)";
+const ZH_GEMEINDERAT: LetterTemplate["addressees"][number] = {
+  key: "gemeinderat",
+  lines: [
+    "Gemeinderat der Stadt Zürich",
+    "Geschäftsleitung",
+    "Parlamentsdienste",
+    "Stadthausquai 17",
+    "Postfach",
+    "8022 Zürich",
+  ],
+  source: {
+    url: "https://www.stadt-zuerich.ch/de/politik-und-verwaltung/behoerden-und-organe/gemeinderat.html",
+    readOn: ZH_READ,
+  },
+};
+const ZH_STADTRAT: LetterTemplate["addressees"][number] = {
+  key: "stadtrat",
+  lines: ["Stadtrat von Zürich", "Stadtkanzlei", "Stadthaus", "Stadthausquai 17", "8001 Zürich"],
+  source: {
+    url: "https://www.stadt-zuerich.ch/de/politik-und-verwaltung/stadtverwaltung/skz.html",
+    readOn: ZH_READ,
+  },
+};
+/** Kinds of act the city's collection holds; an initiative is further limited by GO Art. 31. */
+const ZH_KINDS: readonly ActKind[] = ["constitution", "ordinance", "decree", "regulation", "other"];
+
+const ZURICH_CITY: readonly OfficialRoute[] = [
+  {
+    key: "bfs261-petition",
+    authority: "bfs261",
+    name: "Petition to the Gemeinderat or the Stadtrat",
+    appliesTo: ZH_KINDS,
+    venue: "authorities",
+    openTo: "everyone",
+    whoMaySign:
+      "Every person capable of judgement, also without the right to vote in the City of Zürich",
+    signatures: null,
+    alsoRequired: [
+      "Handed directly to the authority responsible (city of Zürich, political rights page)",
+      "A petition to the Gemeinderat is answered by its Geschäftsleitung or passed to the committee or office responsible (GeschO GR, AS 171.100, Art. 22 lit. a)",
+    ],
+    window: null,
+    outcome:
+      "The authority must examine the petition and respond within six months (Art. 16 KV); nobody may be put at a disadvantage for it (Art. 33 BV).",
+    source: {
+      title: "Verfassung des Kantons Zürich (LS 101)",
+      provision: "Art. 16; Art. 33 BV",
+      url: "https://www.zh.ch/de/politik-staat/gesetze-beschluesse/gesetzessammlung/zhlex-ls/erlass-101-2005_02_27-2006_01_01-129.html",
+      readOn: ZH_READ,
+    },
+    letter: {
+      kind: "petition",
+      lang: "de",
+      addressees: [ZH_GEMEINDERAT, ZH_STADTRAT],
+      opening:
+        "Gestützt auf Art. 33 der Bundesverfassung und Art. 16 der Verfassung des Kantons Zürich reiche ich folgende Petition ein. Sie ersucht Sie, {act} wie folgt zu ändern.",
+      request:
+        "Ich bitte Sie, die Petition zu prüfen und innert sechs Monaten dazu Stellung zu nehmen (Art. 16 KV).",
+    },
+    text: {
+      de: {
+        name: "Petition an den Gemeinderat oder den Stadtrat",
+        whoMaySign:
+          "jeder urteilsfähigen Person, auch ohne Stimm- und Wahlrecht in der Stadt Zürich",
+        alsoRequired: [
+          "Direkt bei der zuständigen Behörde einzureichen (Stadt Zürich, Politische Rechte)",
+          "Petitionen an den Gemeinderat beantwortet die Geschäftsleitung oder leitet sie an die zuständige Kommission oder Amtsstelle weiter (GeschO GR, AS 171.100, Art. 22 lit. a)",
+        ],
+        outcome:
+          "Die Behörde muss die Petition prüfen und innert sechs Monaten dazu Stellung nehmen (Art. 16 KV); niemandem dürfen daraus Nachteile erwachsen (Art. 33 BV).",
+        sourceTitle: "Verfassung des Kantons Zürich (LS 101)",
+        provision: "Art. 16; Art. 33 BV",
+      },
+    },
+  },
+  {
+    key: "bfs261-single-initiative",
+    authority: "bfs261",
+    name: "Einzelinitiative (individual initiative)",
+    appliesTo: ZH_KINDS,
+    venue: "legislature",
+    openTo: "voters",
+    whoMaySign:
+      "One or more persons entitled to vote in the City of Zürich: Swiss citizens living there, aged 18 or over (Art. 22 KV)",
+    signatures: null,
+    alsoRequired: [
+      "Filed with the Geschäftsleitung of the Gemeinderat (GO Art. 33)",
+      "It goes further only if 42 members of the Gemeinderat support it provisionally (GO Art. 32 para. 3); the Gemeinderat decides on that within six months (GPR § 139 para. 2, applied by § 155)",
+    ],
+    cannotChange:
+      "Only matters subject to the obligatory or optional referendum (GO Art. 31; GPR § 147 para. 2)",
+    window: null,
+    outcome:
+      "Supported provisionally, it goes to the Stadtrat, which must present its report and proposal within 18 months; otherwise it is closed (GPR §§ 139, 139a, applied by § 155).",
+    source: {
+      title: ZH_GO_EN,
+      provision: "Art. 31-33",
+      url: ZH_GO_URL,
+      readOn: ZH_READ,
+    },
+    letter: {
+      kind: "single_initiative",
+      lang: "de",
+      addressees: [ZH_GEMEINDERAT],
+      opening:
+        "Gestützt auf Art. 31 bis 33 der Gemeindeordnung der Stadt Zürich reiche ich folgende Einzelinitiative ein. Sie verlangt, {act} wie folgt zu ändern.",
+      request:
+        "Ich ersuche die Geschäftsleitung, das Zustandekommen der Einzelinitiative festzustellen (Art. 22 lit. b GeschO GR), und den Gemeinderat, über ihre vorläufige Unterstützung zu entscheiden (Art. 32 Abs. 3 GO).",
+      declaration: "Ich bestätige, dass ich in der Stadt Zürich stimmberechtigt bin.",
+    },
+    text: {
+      de: {
+        name: "Einzelinitiative",
+        whoMaySign:
+          "einer oder mehreren Stimmberechtigten der Stadt Zürich: Schweizerinnen und Schweizern, die dort wohnen und das 18. Lebensjahr zurückgelegt haben (Art. 22 KV)",
+        alsoRequired: [
+          "Bei der Geschäftsleitung des Gemeinderats einzureichen (Art. 33 GO)",
+          "Sie geht nur weiter, wenn 42 Mitglieder des Gemeinderats sie vorläufig unterstützen (Art. 32 Abs. 3 GO); darüber entscheidet der Gemeinderat innert sechs Monaten (§ 139 Abs. 2 GPR, anwendbar nach § 155)",
+        ],
+        cannotChange:
+          "Nur Gegenstände, die dem obligatorischen oder fakultativen Referendum unterstehen (Art. 31 GO; § 147 Abs. 2 GPR)",
+        outcome:
+          "Vorläufig unterstützt geht sie an den Stadtrat, der innert 18 Monaten Bericht und Antrag vorlegen muss; sonst ist sie erledigt (§§ 139, 139a GPR, anwendbar nach § 155).",
+        sourceTitle: "Gemeindeordnung der Stadt Zürich (AS 101.100)",
+        provision: "Art. 31-33",
+      },
+    },
+  },
+  {
+    key: "bfs261-popular-initiative",
+    authority: "bfs261",
+    name: "Volksinitiative (popular initiative)",
+    appliesTo: ZH_KINDS,
+    venue: "voters",
+    openTo: "voters",
+    whoMaySign: "persons entitled to vote in the City of Zürich",
+    signatures: { count: 3_000 },
+    alsoRequired: [
+      "Before collecting, the committee hands the signature list to the city's Rechtskonsulent for preliminary review, done within one month (city of Zürich, preliminary review page)",
+      "The six months run from the publication of the initiative's title in the official gazette (GPR § 125, applied by § 155; Art. 27 KV)",
+      "The request and the signatures go to the Stadtrat (GO Art. 33); the Stadtkanzlei receives them (city of Zürich, political rights page)",
+      "With fewer than 3,000 valid signatures it is treated as an Einzelinitiative (GO Art. 32 para. 4)",
+    ],
+    cannotChange:
+      "Only matters subject to the obligatory or optional referendum (GO Art. 31; GPR § 147 para. 2)",
+    window: { months: 6 },
+    outcome:
+      "The Stadtrat has the signatures checked and states within three months whether the initiative has come about (GPR § 127 paras. 3-4, applied by § 155); the Gemeinderat then deals with it (GO Art. 57 lit. c).",
+    source: {
+      title: ZH_GO_EN,
+      provision: "Art. 31-33; Art. 27 KV",
+      url: ZH_GO_URL,
+      readOn: ZH_READ,
+    },
+    text: {
+      de: {
+        name: "Volksinitiative",
+        whoMaySign: "Stimmberechtigten der Stadt Zürich",
+        alsoRequired: [
+          "Vor der Sammlung reicht das Komitee die Unterschriftenliste dem Rechtskonsulenten der Stadt zur Vorprüfung ein; sie erfolgt innerhalb eines Monats (Stadt Zürich, Vorprüfung Volksinitiativen)",
+          "Die sechs Monate laufen ab der Veröffentlichung des Titels im Amtsblatt (§ 125 GPR, anwendbar nach § 155; Art. 27 KV)",
+          "Begehren und Unterschriften gehen an den Stadtrat (Art. 33 GO); entgegen nimmt sie die Stadtkanzlei (Stadt Zürich, Politische Rechte)",
+          "Mit weniger als 3000 gültigen Unterschriften wird das Begehren als Einzelinitiative behandelt (Art. 32 Abs. 4 GO)",
+        ],
+        cannotChange:
+          "Nur Gegenstände, die dem obligatorischen oder fakultativen Referendum unterstehen (Art. 31 GO; § 147 Abs. 2 GPR)",
+        outcome:
+          "Der Stadtrat lässt die Unterschriften prüfen und stellt innert drei Monaten fest, ob die Initiative zustande gekommen ist (§ 127 Abs. 3-4 GPR, anwendbar nach § 155); danach behandelt sie der Gemeinderat (Art. 57 lit. c GO).",
+        sourceTitle: "Gemeindeordnung der Stadt Zürich (AS 101.100)",
+        provision: "Art. 31-33; Art. 27 KV",
+      },
+    },
+  },
+  {
+    key: "bfs261-motion",
+    authority: "bfs261",
+    name: "Motion or postulate in the Gemeinderat",
+    appliesTo: ZH_KINDS,
+    venue: "legislature",
+    openTo: "members",
+    whoMaySign: "Any member of the Gemeinderat",
+    signatures: null,
+    alsoRequired: [
+      "A motion obliges the Stadtrat to present a draft that enacts, changes or repeals a decision within the competence of the commune or the Gemeinderat (GeschO GR Art. 126)",
+      "A postulate asks the Stadtrat to examine whether to take a measure or a decision (GeschO GR Art. 132)",
+    ],
+    window: null,
+    outcome:
+      "A motion the Gemeinderat refers to the Stadtrat must come back as a proposal within 24 months (GeschO GR Art. 130 para. 1); for a postulate the Stadtrat says within three months whether it accepts it (GeschO GR Art. 133 para. 2).",
+    source: {
+      title: ZH_GO_EN,
+      provision: "Art. 51",
+      url: ZH_GO_URL,
+      readOn: ZH_READ,
+    },
+    text: {
+      de: {
+        name: "Motion oder Postulat im Gemeinderat",
+        whoMaySign: "jedem Mitglied des Gemeinderats",
+        alsoRequired: [
+          "Eine Motion verpflichtet den Stadtrat, einen Entwurf für den Erlass, die Änderung oder die Aufhebung eines Beschlusses vorzulegen, der in die Zuständigkeit der Gemeinde oder des Gemeinderats fällt (Art. 126 GeschO GR)",
+          "Ein Postulat fordert den Stadtrat auf zu prüfen, ob eine Massnahme zu treffen oder ein Beschluss zu fassen sei (Art. 132 GeschO GR)",
+        ],
+        outcome:
+          "Eine an den Stadtrat überwiesene Motion muss innert 24 Monaten als Vorlage zurückkommen (Art. 130 Abs. 1 GeschO GR); bei einem Postulat gibt der Stadtrat innert drei Monaten bekannt, ob er es entgegennimmt (Art. 133 Abs. 2 GeschO GR).",
+        sourceTitle: "Gemeindeordnung der Stadt Zürich (AS 101.100)",
+        provision: "Art. 51",
+      },
+    },
+  },
+  {
+    key: "bfs261-fine",
+    authority: "bfs261",
+    name: "Contest your own fine",
+    appliesTo: ["ordinance", "regulation", "decree"],
+    venue: "authorities",
+    purpose: "case",
+    openTo: "person_concerned",
+    whoMaySign: "The person fined, or the vehicle's holder for a parked car",
+    signatures: null,
+    alsoRequired: [
+      "Before paying: an objection (Einwand) with reasons to the Stadtpolizei within the 30 days given to pay, online, at the counter of the Zentralstelle für Verkehrs- und Ordnungsbussen (Bahnhofquai 5, 8001 Zürich) or by post (Stadtpolizei Zürich, Bussenportal)",
+      "A fine on a parked car goes to the vehicle's holder; unpaid within 30 days, the ordinary criminal procedure follows (OBG Art. 7 paras. 2-3)",
+      "Against the Strafbefehl that follows: an Einsprache in writing within 10 days of receiving it, by post with your own signature, to the Stadtrichteramt, Eggbühlstrasse 23, Postfach, 8050 Zürich; you need not give reasons (StPO Art. 354, 357; Stadtrichteramt Zürich)",
+      "The ordinary procedure at the Stadtrichteramt carries costs (Stadtrichteramt Zürich)",
+    ],
+    window: null,
+    outcome:
+      "The Stadtpolizei examines an objection and tells you the result. Without a valid Einsprache, a Strafbefehl becomes a final judgment (StPO Art. 354 para. 3).",
+    source: {
+      title: "Swiss Criminal Procedure Code (SR 312.0)",
+      provision: "Art. 354 and 357",
+      url: "https://www.fedlex.admin.ch/eli/cc/2010/267/de#art_354",
+      readOn: ZH_READ,
+    },
+    text: {
+      de: {
+        name: "Gegen die eigene Busse vorgehen",
+        whoMaySign:
+          "der gebüssten Person, bei einem parkierten Fahrzeug der Halterin oder dem Halter",
+        alsoRequired: [
+          "Vor dem Bezahlen: ein begründeter Einwand bei der Stadtpolizei innerhalb der Zahlungsfrist von 30 Tagen, online, am Schalter der Zentralstelle für Verkehrs- und Ordnungsbussen (Bahnhofquai 5, 8001 Zürich) oder per Post (Stadtpolizei Zürich, Bussenportal)",
+          "Eine Busse an einem parkierten Fahrzeug geht an die Halterin oder den Halter; wird sie nicht innert 30 Tagen bezahlt, folgt das ordentliche Strafverfahren (Art. 7 Abs. 2-3 OBG)",
+          "Gegen den folgenden Strafbefehl: Einsprache schriftlich innert 10 Tagen ab Erhalt, per Post mit eigener Unterschrift, beim Stadtrichteramt, Eggbühlstrasse 23, Postfach, 8050 Zürich; eine Begründung ist nicht nötig (Art. 354, 357 StPO; Stadtrichteramt Zürich)",
+          "Das ordentliche Strafverfahren beim Stadtrichteramt ist kostenpflichtig (Stadtrichteramt Zürich)",
+        ],
+        outcome:
+          "Die Stadtpolizei prüft einen Einwand und teilt das Ergebnis mit. Ohne gültige Einsprache wird ein Strafbefehl zum rechtskräftigen Urteil (Art. 354 Abs. 3 StPO).",
+        sourceTitle: "Schweizerische Strafprozessordnung (SR 312.0)",
+        provision: "Art. 354 und 357",
+      },
+    },
+  },
+];
+
 export const OFFICIAL_ROUTES: readonly OfficialRoute[] = [
+  ...ZURICH_CITY,
   {
     key: "ch-popular-initiative",
     authority: "ch",

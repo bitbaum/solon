@@ -1925,7 +1925,20 @@
       "revisionRow": "Revision {revision} · {date} · {support}",
       "chain": "Every proposal and every support is an entry in one hash chain that anyone can check.",
       "chainLink": "Read the chain",
-      "routeShare": "Signatures from {who} equal to {percent}% of {of}"
+      "routeShare": "Signatures from {who} equal to {percent}% of {of}",
+      "realHere": "What it takes to make this real here",
+      "caseRoutes": "If you were fined yourself",
+      "caseRoutesIntro": "These do not change the law. They are how one person contests a fine given under it.",
+      "openTo": {
+        "everyone": "Open to everyone: no citizenship or right to vote needed",
+        "voters": "Only for those entitled to vote here",
+        "members": "Filed by a member of the legislature",
+        "person_concerned": "For the person the fine is addressed to"
+      },
+      "writeLetter": {
+        "petition": "Write the petition",
+        "single_initiative": "Write the Einzelinitiative"
+      }
     },
     "list": {
       "metaTitle": "Proposed changes to the law",
@@ -1951,6 +1964,34 @@
         "three": "How could the wording be clearer?"
       },
       "startersTitle": "Questions to start with"
+    },
+    "letter": {
+      "title": "Write the letter",
+      "back": "Back to the proposal",
+      "none": "Solon cannot draft a letter for this place's routes yet. The routes on the proposal's page say where to turn.",
+      "which": "Which letter",
+      "voterQuestion": "Are you a Swiss citizen entitled to vote, living in {place}?",
+      "yes": "Yes",
+      "no": "No",
+      "notOpen": "Then the {route} is not open to you. The {other} is open to everyone, with or without a Swiss passport, and carries the same proposal.",
+      "switchTo": "Write the {route} instead",
+      "to": "To",
+      "you": "Your details",
+      "private": "What you type here stays on this device. The letter and its PDF are made in your browser; nothing you type is sent to Solon or stored, and it is gone when you close the page.",
+      "field": {
+        "name": "First and last name",
+        "street": "Street and number",
+        "town": "Postcode and town",
+        "email": "Email (optional)"
+      },
+      "preview": "The letter",
+      "addressSource": "Address as the authority publishes it:",
+      "download": "Download the PDF",
+      "answerFirst": "Answer the question above first, or write the petition.",
+      "fillFirst": "Fill in your name and address to download it.",
+      "failed": "The PDF could not be made in this browser. The text above can be copied into a letter of your own.",
+      "send": "Print it, sign it by hand and post it to the address at the top, or hand it in there. You send it yourself; Solon sends nothing on your behalf.",
+      "neutral": "Solon takes no side on the proposal. The support it counts is evidence that people want the change, not signatures under the law."
     }
   },
   "Atlas": {
