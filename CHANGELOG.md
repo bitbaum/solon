@@ -14,6 +14,14 @@ one to read for the detail. Fixes get the same weight as features.
   two figures against each other: one dot per commune, a log scale for population, the correlation
   across them stated with what it does not mean, and any commune marked on the plot from the table.
   Each name leads to the commune's own page. Linked from Places.
+- **How every commune voted.** `/places/votes` lists all 102 federal popular votes since 2015 with
+  the people's yes, the cantons where both majorities were needed and the turnout, and shows the
+  proposals of the next vote day. Each proposal opens the explorer with every commune's yes share,
+  to plot against any of their figures. Results from the Federal Statistical Office, by commune as
+  communes stand today.
+- **A commune's own page now shows it in numbers.** Its residents, change since 2020, foreign
+  nationals and residents aged 65 or over, each with its rank among all communes, and how it voted
+  on each federal proposal beside the country, with how often its majority went the country's way.
 
 ## 2026-11-24
 

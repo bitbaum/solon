@@ -1179,7 +1179,8 @@
       "coverageLink": "What Places covers, and how fresh each source is →",
       "worldLink": "Every country and territory →",
       "taxLink": "What tax would cost you, place by place →",
-      "exploreLink": "Every Swiss commune in numbers: a table and a plot of any two figures →"
+      "exploreLink": "Every Swiss commune in numbers: a table and a plot of any two figures →",
+      "votesLink": "How every commune voted in every federal popular vote since 2015 →"
     },
     "compareLink": "Compare with other places →",
     "compare": {
@@ -1519,7 +1520,42 @@
         "growth": "Change since 2020",
         "foreign": "Foreign nationals",
         "aged65": "Aged 65 or over"
-      }
+      },
+      "voteColumn": "{date}: {title}",
+      "figures": "Figures",
+      "votes": "Federal popular votes",
+      "voteAccepted": "Voted on {date}: accepted, with {yes} % yes across the country.",
+      "voteRejected": "Voted on {date}: rejected, with {yes} % yes across the country.",
+      "allVotes": "All federal votes →",
+      "voteAxis": "Yes, vote of {date}"
+    },
+    "votes": {
+      "title": "Federal popular votes",
+      "intro": "Every federal popular vote since 2015, with the people's yes, the cantons where both were needed, and how each commune voted. Open a proposal to see every commune's result beside its figures.",
+      "summary": "{count} proposals on {days} vote days; {accepted} accepted.",
+      "accepted": "Accepted",
+      "rejected": "Rejected",
+      "yes": "{yes} yes",
+      "cantons": "cantons {yes} to {no}",
+      "turnout": "turnout {turnout}",
+      "provisional": "provisional result",
+      "next": "Next vote day: {date}",
+      "source": "Results: Federal Statistical Office (FSO), federal popular votes, by commune as communes stand today. Votes cast abroad are counted by canton and not shown by commune.",
+      "explore": "Every commune in numbers",
+      "deciding": "Deciding question: {share} preferred the initiative"
+    },
+    "communeData": {
+      "title": "{place} in numbers",
+      "rank": "rank {rank} of {of}, highest first ({year})",
+      "votesTitle": "How {place} voted",
+      "along": "In {along} of {count} federal votes, a majority in {place} voted the same way as the people as a whole.",
+      "date": "Date",
+      "proposal": "Proposal",
+      "here": "Yes here",
+      "country": "Yes nationally",
+      "moreVotes": "{count} earlier votes",
+      "explore": "Compare with every commune",
+      "allVotes": "All federal votes"
     }
   },
   "AuthError": {

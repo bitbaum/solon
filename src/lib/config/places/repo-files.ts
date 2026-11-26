@@ -40,6 +40,7 @@ export const PLACES_REPO_FILES: readonly { source: string; file: string }[] = [
     source: "ch-bfs-communes-population",
     file: "data/places/switzerland/communes-population.csv",
   },
+  { source: "ch-bfs-federal-votes", file: "data/places/switzerland/federal-votes.csv" },
   { source: "vs-income-tax", file: "data/places/switzerland/valais-income-tax.json" },
   { source: "vd-income-tax-limit", file: "data/places/switzerland/vd-income-tax-limit.csv" },
   {

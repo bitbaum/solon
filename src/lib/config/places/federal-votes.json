@@ -1,0 +1,2138 @@
+[
+  {
+    "id": "6930",
+    "date": "2026-11-29",
+    "kind": 2,
+    "title": {
+      "en": "Amendment to the War Materiel Act",
+      "de": "Änderung des Bundesgesetzes über das Kriegsmaterial (KMG)",
+      "fr": "Modification de la loi fédérale sur le matériel de guerre (LFMG)",
+      "it": "Modifica della legge federale sul materiale bellico (LMB)",
+      "rm": "Lescha federala davart il material da guerra (LMG)"
+    },
+    "doubleMajority": false,
+    "counted": false,
+    "provisional": true
+  },
+  {
+    "id": "6920",
+    "date": "2026-11-29",
+    "kind": 3,
+    "title": {
+      "en": "Popular initiative ‘Yes to fair federal taxes for married couples, finally ending discrimination against marriage!’",
+      "de": "Volksinitiative «Ja zu fairen Bundessteuern auch für Ehepaare – Diskriminierung der Ehe endlich abschaffen!»",
+      "fr": "Initiative populaire « Oui à des impôts fédéraux équitables pour les couples mariés – Pour enfin en finir avec la discrimination du mariage ! »",
+      "it": "Iniziativa popolare «Sì a imposte federali eque anche per i coniugi – Basta con la discriminazione del matrimonio!»",
+      "rm": "Iniziativa dal pievel «Gea a taglias federalas gistas er per ils pèrs maridads – Per finalmain metter ina fin a la discriminaziun da la lètg!»"
+    },
+    "doubleMajority": true,
+    "counted": false,
+    "provisional": true
+  },
+  {
+    "id": "6910",
+    "date": "2026-11-29",
+    "kind": 3,
+    "title": {
+      "en": "Popular initiative ‘For a restriction on fireworks’",
+      "de": "Volksinitiative «Für eine Einschränkung von Feuerwerk»",
+      "fr": "Initiative populaire « Pour une limitation des feux d’artifice »",
+      "it": "Iniziativa popolare «Per una limitazione dei fuochi d’artificio»",
+      "rm": "Iniziativa dal pievel «Per ina limitaziun dals fieus artifizials»"
+    },
+    "doubleMajority": true,
+    "counted": false,
+    "provisional": true
+  },
+  {
+    "id": "6900",
+    "date": "2026-11-29",
+    "kind": 1,
+    "title": {
+      "en": "Federal Decree on Additional Funding for OASI Pensions by increasing the Rate of VAT",
+      "de": "Bundesbeschluss über die Zusatzfinanzierung der AHV durch eine Erhöhung der Mehrwertsteuer",
+      "fr": "Arrêté fédéral sur le financement additionnel de l’AVS par le biais d’un relèvement de la TVA",
+      "it": "Decreto federale sul finanziamento supplementare dell’AVS mediante l’aumento dell’imposta sul valore aggiunto",
+      "rm": "Conclus federal davart la finanziaziun supplementara da la AVS tras in augment da la taglia sin la plivalur"
+    },
+    "doubleMajority": true,
+    "counted": false,
+    "provisional": true
+  },
+  {
+    "id": "6890",
+    "date": "2026-09-27",
+    "kind": 3,
+    "title": {
+      "en": "Popular Initiative 'For food security – through increased sustainable domestic production, more plant-based food and clean drinking water (Food Initiative)'",
+      "de": "Volksinitiative «Für eine sichere Ernährung – durch Stärkung einer nachhaltigen inländischen Produktion, mehr pflanzliche Lebensmittel und sauberes Trinkwasser (Ernährungsinitiative)»",
+      "fr": "Initiative populaire « Pour une alimentation sûre – grâce au renforcement de la protection indigène durable, à davantage de denrées alimentaires végétales et à une eau potable propre (initiative sur l’alimentation) »",
+      "it": "Iniziativa popolare «Per un’alimentazione sicura – mediante il rafforzamento di una produzione nazionale sostenibile, più derrate alimentari vegetali e acqua potabile pulita (Iniziativa sull’alimentazione)»",
+      "rm": "Iniziativa dal pievel «Per in’alimentaziun segira – grazia al rinforzament d’ina producziun indigena duraivla, a dapli victualias vegetalas ed ad aua da baiver netta (Iniziativa d’alimentaziun)»"
+    },
+    "doubleMajority": true,
+    "counted": true,
+    "provisional": true,
+    "accepted": false,
+    "yesPercent": 27.47,
+    "turnoutPercent": 47.04,
+    "cantons": {
+      "yes": 0,
+      "no": 23
+    }
+  },
+  {
+    "id": "6880",
+    "date": "2026-09-27",
+    "kind": 3,
+    "title": {
+      "en": "Popular Initiative 'Safeguard Swiss neutrality (Neutrality Initiative)'",
+      "de": "Volksinitiative «Wahrung der schweizerischen Neutralität (Neutralitätsinitiative)»",
+      "fr": "Initiative populaire « Sauvegarder la neutralité suisse (initiative sur la neutralité) »",
+      "it": "Iniziativa popolare «Salvaguardia della neutralità svizzera (Iniziativa sulla neutralità)»",
+      "rm": "Iniziativa dal pievel «Mantegnair la neutralitad svizra (Iniziativa da neutralitad)»"
+    },
+    "doubleMajority": true,
+    "counted": true,
+    "provisional": true,
+    "accepted": false,
+    "yesPercent": 29.84,
+    "turnoutPercent": 47.07,
+    "cantons": {
+      "yes": 0,
+      "no": 23
+    }
+  },
+  {
+    "id": "6870",
+    "date": "2026-06-14",
+    "kind": 2,
+    "title": {
+      "en": "Amendment to the Civilian Service Act",
+      "de": "Änderung des Bundesgesetzes über den zivilen Ersatzdienst (Zivildienstgesetz, ZDG)",
+      "fr": "Modification de la loi fédérale sur le service civil (LSC)",
+      "it": "Modifica della legge federale sul servizio civile sostitutivo (Legge sul servizio civile, LSC)",
+      "rm": "Midada da la Lescha federala davart il servetsch civil"
+    },
+    "doubleMajority": false,
+    "counted": true,
+    "provisional": true,
+    "accepted": true,
+    "yesPercent": 52.46,
+    "turnoutPercent": 58.26
+  },
+  {
+    "id": "6860",
+    "date": "2026-06-14",
+    "kind": 3,
+    "title": {
+      "en": "Popular initiative: 'No to Switzerland of 10 million! (Sustainability Initiative)'",
+      "de": "Volksinitiative «Keine 10-Millionen-Schweiz! (Nachhaltigkeitsinitiative)»",
+      "fr": "Initiative populaire «Pas de Suisse à 10 millions ! (initiative pour la durabilité)»",
+      "it": "Iniziativa popolare «No a una Svizzera da 10 milioni! (Iniziativa per la sostenibilità)»",
+      "rm": "Iniziativa dal pievel «Na ad ina Svizra da 10 milliuns! (Iniziativa per la persistenza)»"
+    },
+    "doubleMajority": true,
+    "counted": true,
+    "provisional": true,
+    "accepted": false,
+    "yesPercent": 45.21,
+    "turnoutPercent": 58.86,
+    "cantons": {
+      "yes": 10,
+      "no": 13
+    }
+  },
+  {
+    "id": "6850",
+    "date": "2026-03-08",
+    "kind": 2,
+    "title": {
+      "en": "Federal Act on Individual Taxation",
+      "de": "Bundesgesetz über die Individualbesteuerung",
+      "fr": "Loi fédérale sur l’imposition individuelle",
+      "it": "Legge federale sull’imposizione individuale",
+      "rm": "Lescha federala davart l'imposiziun da taglia individuala"
+    },
+    "doubleMajority": false,
+    "counted": true,
+    "provisional": true,
+    "accepted": true,
+    "yesPercent": 54.26,
+    "turnoutPercent": 55.69
+  },
+  {
+    "id": "6840",
+    "date": "2026-03-08",
+    "kind": 3,
+    "title": {
+      "en": "Popular Initiative ‘For a fair energy and climate policy: Investing for prosperity, jobs and the environment (Climate Fund Initiative)’",
+      "de": "Volksinitiative «Für eine gerechte Energie- und Klimapolitik: Investieren für Wohlstand, Arbeit und Umwelt (Klimafonds-Initiative)»",
+      "fr": "Initiative populaire « Pour une politique énergétique et climatique équitable : investir pour la prospérité, le travail et l'environnement (initiative pour un fonds climat) »",
+      "it": "Iniziativa popolare «Per una politica energetica e climatica equa: investire per la prosperità, il lavoro e l’ambiente (Iniziativa per un fondo per il clima)»",
+      "rm": "Iniziativa dal pievel «Per inapolitica energetica e climatica gista: investir per la prosperitad, la lavur e l'ambient (Iniziativa per in fond per il clima)»"
+    },
+    "doubleMajority": true,
+    "counted": true,
+    "provisional": true,
+    "accepted": false,
+    "yesPercent": 29.29,
+    "turnoutPercent": 55.58,
+    "cantons": {
+      "yes": 0,
+      "no": 23
+    }
+  },
+  {
+    "id": "6830",
+    "date": "2026-03-08",
+    "kind": 3,
+    "title": {
+      "en": "Popular Initiative ‘200 francs is enough! (SBC Initiative)’",
+      "de": "Volksinitiative «200 Franken sind genug! (SRG-Initiative)»",
+      "fr": "Initiative populaire « 200 francs, ça suffit ! (initiative SSR) »",
+      "it": "Iniziativa popolare «200 franchi bastano! (Iniziativa SSR)»",
+      "rm": "Iniziativa dal pievel «200 francs bastan! (Iniziativa SSR)»"
+    },
+    "doubleMajority": true,
+    "counted": true,
+    "provisional": true,
+    "accepted": false,
+    "yesPercent": 38.05,
+    "turnoutPercent": 55.82,
+    "cantons": {
+      "yes": 0,
+      "no": 23
+    }
+  },
+  {
+    "id": "6823",
+    "date": "2026-03-08",
+    "kind": 6,
+    "title": {
+      "en": "Cash Initiative and Counter-Proposal: Deciding Question",
+      "de": "Bargeldinitiative und Gegenvorschlag: Stichfrage",
+      "fr": "Initiative pour l’argent liquide et contre-projet: question subsidiaire",
+      "it": "Iniziativa denaro contante e controprogetto: domanda sussidiaria",
+      "rm": "Iniziativa per il daner contant e cuntraproposta: Dumonda decisiva"
+    },
+    "doubleMajority": true,
+    "counted": true,
+    "provisional": true,
+    "accepted": false,
+    "yesPercent": 37.36,
+    "turnoutPercent": 55.4,
+    "cantons": {
+      "yes": 2,
+      "no": 21
+    }
+  },
+  {
+    "id": "6822",
+    "date": "2026-03-08",
+    "kind": 5,
+    "title": {
+      "en": "Federal decree on Swiss currency and cash supply (counter-proposal to Cash Initiative)",
+      "de": "Bundesbeschluss über die schweizerische Währung und die Bargeldversorgung (Gegenvorschlag zur Bargeldinitiative)",
+      "fr": "Arrêté fédéral sur la monnaie suisse et l’approvisionnement en numéraire (contre-projet à l'initiative pour l’argent liquide)",
+      "it": "Decreto federale concernente l’unità monetaria svizzera e l’approvvigionamento in numerario (controprogetto all'iniziativa denaro contante)",
+      "rm": "Conclus federal davart la valuta svizra ed il provediment cundaner contant (cuntraproposta directa a l'iniziativa per il daner contant)"
+    },
+    "doubleMajority": true,
+    "counted": true,
+    "provisional": true,
+    "accepted": true,
+    "yesPercent": 73.41,
+    "turnoutPercent": 55.4,
+    "cantons": {
+      "yes": 23,
+      "no": 0
+    }
+  },
+  {
+    "id": "6821",
+    "date": "2026-03-08",
+    "kind": 4,
+    "title": {
+      "en": "Popular Initiative 'Yes to an independent and free Swiss currency with coins or banknotes (Cash is freedom)'",
+      "de": "Volksinitiative «Ja zu einer unabhängigen, freien Schweizer Währung mit Münzen oder Banknoten (Bargeld ist Freiheit)»",
+      "fr": "Initiative populaire « Oui à une monnaie suisse libre et indépendante sous forme de pièces ou de billets (l'argent liquide, c'est la liberté) »",
+      "it": "Iniziativa popolare «Sì a una valuta svizzera indipendente e libera con monete o banconote (Il denaro contante è libertà)»",
+      "rm": "Iniziativa dal pievel «Gea ad ina valuta svizra libra ed independenta cun munaida u bancnotas (Il daner contant è libertad)»"
+    },
+    "doubleMajority": true,
+    "counted": true,
+    "provisional": true,
+    "accepted": false,
+    "yesPercent": 45.61,
+    "turnoutPercent": 55.4,
+    "cantons": {
+      "yes": 9,
+      "no": 14
+    }
+  },
+  {
+    "id": "6810",
+    "date": "2025-11-30",
+    "kind": 3,
+    "title": {
+      "en": "Popular Initiative 'For a social climate policy – financed fairly through taxation (Initiative for a Future)'",
+      "de": "Volksinitiative «Für eine soziale Klimapolitik – steuerlich gerecht finanziert (Initiative für eine Zukunft)»",
+      "fr": "Initiative populaire « Pour une politique climatique sociale financée de manière juste fiscalement (initiative pour l’avenir) »",
+      "it": "Iniziativa popolare «Per una politica climatica sociale finanziata in modo fiscalmente equo (Iniziativa per il futuro)»",
+      "rm": "Iniziativa dal pievel «Per ina politica dal clima sociala finanziada en moda fiscalmain gista (Iniziativa per l'avegnir)»"
+    },
+    "doubleMajority": true,
+    "counted": true,
+    "provisional": false,
+    "accepted": false,
+    "yesPercent": 21.72,
+    "turnoutPercent": 42.95,
+    "cantons": {
+      "yes": 0,
+      "no": 23
+    }
+  },
+  {
+    "id": "6800",
+    "date": "2025-11-30",
+    "kind": 3,
+    "title": {
+      "en": "Popular Initiative 'For a civically engaged Switzerland (Civic Duty Initiative)'",
+      "de": "Volksinitiative «Für eine engagierte Schweiz (Service-citoyen-Initiative)»",
+      "fr": "Initiative populaire « Pour une suisse qui s’engage (initiative service citoyen) »",
+      "it": "Iniziativa popolare «Per una Svizzera che si impegna (Iniziativa Servizio civico)»",
+      "rm": "Iniziativa dal pievel «Per ina Svizra che s'engascha (Iniziativa servetsch civic)»"
+    },
+    "doubleMajority": true,
+    "counted": true,
+    "provisional": false,
+    "accepted": false,
+    "yesPercent": 15.85,
+    "turnoutPercent": 42.94,
+    "cantons": {
+      "yes": 0,
+      "no": 23
+    }
+  },
+  {
+    "id": "6790",
+    "date": "2025-09-28",
+    "kind": 2,
+    "title": {
+      "en": "Federal Act on Electronic Identification Services (e-ID Act)",
+      "de": "Bundesgesetz über den elektronischen Identitätsnachweis und andere elektronische Nachweise (E-ID-Gesetz, BGEID)",
+      "fr": "Loi fédérale sur l'identité électronique et d'autres moyens de preuves électroniques (Loi sur l'e-ID, LeID)",
+      "it": "Legge federale sul mezzo d'identificazione elettronico e altri mezzi di autenticazione elettronici (Legge sull'Id-e, LIdE)",
+      "rm": "Lescha federala davart la cumprova electronica da l'identitad ed auters meds da cumprova electronics (Lescha e-ID, LFEID)"
+    },
+    "doubleMajority": false,
+    "counted": true,
+    "provisional": false,
+    "accepted": true,
+    "yesPercent": 50.39,
+    "turnoutPercent": 49.58
+  },
+  {
+    "id": "6780",
+    "date": "2025-09-28",
+    "kind": 1,
+    "title": {
+      "en": "Federal decree on cantonal property taxes on second homes",
+      "de": "Bundesbeschluss über die kantonalen Liegenschaftssteuern auf Zweitliegenschaften",
+      "fr": "Arrêté fédéral relatif à l'impôt immobilier cantonal sur les résidences secondaires",
+      "it": "Decreto federale concernente l'imposta immobiliare cantonale sulle abitazioni secondarie",
+      "rm": "Conclus federal davart las taglias immobigliaras chantunalas sin abitaziuns secundaras"
+    },
+    "doubleMajority": true,
+    "counted": true,
+    "provisional": false,
+    "accepted": true,
+    "yesPercent": 57.73,
+    "turnoutPercent": 49.53,
+    "cantons": {
+      "yes": 16.5,
+      "no": 6.5
+    }
+  },
+  {
+    "id": "6770",
+    "date": "2025-02-09",
+    "kind": 3,
+    "title": {
+      "en": "Popular Initiative 'For a responsible economy within our planet’s limits (Environmental Responsibility Initiative)'",
+      "de": "Volksinitiative «Für eine verantwortungsvolle Wirtschaft innerhalb der planetaren Grenzen (Umweltverantwortungsinitiative)»",
+      "fr": "Initiative populaire «Pour une économie responsable respectant les limites planétaires (initiative pour la responsabilité environnementale)»",
+      "it": "Iniziativa popolare «Per un’economia responsabile entro i limiti del pianeta (Iniziativa per la responsabilità ambientale)»",
+      "rm": "Iniziativa dal pievel «Per in'economia responsabla entaifer las limitas dal planet (Iniziativa da responsabladad per l'ambient)»"
+    },
+    "doubleMajority": true,
+    "counted": true,
+    "provisional": false,
+    "accepted": false,
+    "yesPercent": 30.25,
+    "turnoutPercent": 38.05,
+    "cantons": {
+      "yes": 0,
+      "no": 23
+    }
+  },
+  {
+    "id": "6760",
+    "date": "2024-11-24",
+    "kind": 2,
+    "title": {
+      "en": "Amendment to the Health Insurance Act (standardised financing of benefits)",
+      "de": "Änderung des Bundesgesetzes über die Krankenversicherung (KVG) (Einheitliche Finanzierung der Leistungen)",
+      "fr": "Modification de la loi fédérale sur l’assurance-maladie (LAMal) (financement uniforme des prestations)",
+      "it": "Modifica della legge federale sull’assicurazione malattie (LAMal) (Finanziamento uniforme delle prestazioni)",
+      "rm": "Midada da la Lescha federala davart l'assicuranza da malsauns (LAMal) (finanziaziun unitara da las prestaziuns)"
+    },
+    "doubleMajority": false,
+    "counted": true,
+    "provisional": false,
+    "accepted": true,
+    "yesPercent": 53.31,
+    "turnoutPercent": 44.89
+  },
+  {
+    "id": "6750",
+    "date": "2024-11-24",
+    "kind": 2,
+    "title": {
+      "en": "Amendment to the Code of Obligations (tenancy law: termination to permit personal use)",
+      "de": "Änderung des Obligationenrechts (Mietrecht: Kündigung wegen Eigenbedarfs)",
+      "fr": "Modification du code des obligations (droit du bail: résiliation pour besoin propre)",
+      "it": "Modifica del Codice delle obbligazioni (Diritto di locazione: disdetta per bisogno personale)",
+      "rm": "Midada dal Dretg d'obligaziuns (dretg da locaziun: disditga pervia d'in agen basegn)"
+    },
+    "doubleMajority": false,
+    "counted": true,
+    "provisional": false,
+    "accepted": false,
+    "yesPercent": 46.17,
+    "turnoutPercent": 44.91
+  },
+  {
+    "id": "6740",
+    "date": "2024-11-24",
+    "kind": 2,
+    "title": {
+      "en": "Amendment to the Code of Obligations (tenancy law: subletting)",
+      "de": "Änderung des Obligationenrechts (Mietrecht: Untermiete)",
+      "fr": "Modification du code des obligations (droit du bail: sous-location)",
+      "it": "Modifica del Codice delle obbligazioni (Diritto di locazione: sublocazione)",
+      "rm": "Midada dal Dretg d'obligaziuns (dretg da locaziun: sutlocaziun)"
+    },
+    "doubleMajority": false,
+    "counted": true,
+    "provisional": false,
+    "accepted": false,
+    "yesPercent": 48.42,
+    "turnoutPercent": 44.9
+  },
+  {
+    "id": "6730",
+    "date": "2024-11-24",
+    "kind": 2,
+    "title": {
+      "en": "Federal Decree on the 2023 expansion programme for the national highways",
+      "de": "Bundesbeschluss über den Ausbauschritt 2023 für die Nationalstrassen",
+      "fr": "Arrêté fédéral sur l’étape d’aménagement 2023 des routes nationales",
+      "it": "Decreto federale sulla Fase di potenziamento 2023 delle strade nazionali",
+      "rm": "Conclus federal davart il pass da cumplettaziun 2023 da las vias naziunalas"
+    },
+    "doubleMajority": false,
+    "counted": true,
+    "provisional": false,
+    "accepted": false,
+    "yesPercent": 47.3,
+    "turnoutPercent": 45.06
+  },
+  {
+    "id": "6720",
+    "date": "2024-09-22",
+    "kind": 2,
+    "title": {
+      "en": "Amendment to the federal law on retirement, survivors’ and disability pension plans (BVG/LPP)",
+      "de": "Änderung des Bundesgesetzes über die berufliche Alters-, Hinterlassenen- und Invalidenvorsorge (BVG) (Reform der beruflichen Vorsorge)",
+      "fr": "Modification de la loi fédérale sur la prévoyance professionnelle vieillesse, survivants et invalidité (LPP) (Réforme de la prévoyance professionnelle)",
+      "it": "Modifica della legge federale sulla previdenza professionale per la vecchiaia, i superstiti e l’invalidità (LPP) (Riforma della previdenza professionale)",
+      "rm": "Midada da la Lescha federala davart il provediment professiunal per vegls, survivents ed invaliditad (LPP) (refurma dal provediment professiunal)"
+    },
+    "doubleMajority": false,
+    "counted": true,
+    "provisional": false,
+    "accepted": false,
+    "yesPercent": 32.87,
+    "turnoutPercent": 45.04
+  },
+  {
+    "id": "6710",
+    "date": "2024-09-22",
+    "kind": 3,
+    "title": {
+      "en": "Popular initiative 'For the future of our nature and our landscape'",
+      "de": "Volksinitiative «Für die Zukunft unserer Natur und Landschaft (Biodiversitätsinitiative)»",
+      "fr": "Initiative populaire «Pour l’avenir de notre nature et de notre paysage (Initiative biodiversité)»",
+      "it": "Iniziativa popolare «Per il futuro della nostra natura e del nostro paesaggio (Iniziativa biodiversità)»",
+      "rm": "Iniziativa dal pievel «Per l'avegnir da nossa natira e da nossa cuntrada (Iniziativa da la biodiversitad)»"
+    },
+    "doubleMajority": true,
+    "counted": true,
+    "provisional": false,
+    "accepted": false,
+    "yesPercent": 36.96,
+    "turnoutPercent": 45.19,
+    "cantons": {
+      "yes": 1.5,
+      "no": 21.5
+    }
+  },
+  {
+    "id": "6700",
+    "date": "2024-06-09",
+    "kind": 2,
+    "title": {
+      "en": "Federal Act on a Secure Electricity Supply from Renewable Energy Sources",
+      "de": "Bundesgesetz über eine sichere Stromversorgung mit erneuerbaren Energien (Änderung des Energiegesetzes und des Stromversorgungsgesetzes)",
+      "fr": "Loi fédérale relative à un approvisionnement en électricité sûr reposant sur des énergies renouvelables (modification de la loi sur l’énergie et de la loi sur l’approvisionnement en électricité)",
+      "it": "Legge federale su un approvvigionamento elettrico sicuro con le energie rinnovabili (Modifica della legge federale sull’energia e della legge sull’approvvigionamento elettrico)",
+      "rm": "Lescha federala davart in provediment d'electricitad segir cun energias regenerablas (midada da la Lescha d'energia e da la Lescha davart il provediment d'electricitad)"
+    },
+    "doubleMajority": false,
+    "counted": true,
+    "provisional": false,
+    "accepted": true,
+    "yesPercent": 68.72,
+    "turnoutPercent": 45.42
+  },
+  {
+    "id": "6690",
+    "date": "2024-06-09",
+    "kind": 3,
+    "title": {
+      "en": "Popular initiative ‘For freedom and physical integrity’",
+      "de": "Volksinitiative «Für Freiheit und körperliche Unversehrtheit»",
+      "fr": "Initiative populaire «Pour la liberté et l’intégrité physique»",
+      "it": "Iniziativa popolare «Per la libertà e l’integrità fisica»",
+      "rm": "Iniziativa dal pievel «Per la libertad e l'integritad corporala»"
+    },
+    "doubleMajority": true,
+    "counted": true,
+    "provisional": false,
+    "accepted": false,
+    "yesPercent": 26.27,
+    "turnoutPercent": 45.37,
+    "cantons": {
+      "yes": 0,
+      "no": 23
+    }
+  },
+  {
+    "id": "6680",
+    "date": "2024-06-09",
+    "kind": 3,
+    "title": {
+      "en": "Popular initiative ‘For lower premiums – a cost brake in the health-care system (Cost-Brake Initiative)'",
+      "de": "Volksinitiative «Für tiefere Prämien – Kostenbremse im Gesundheitswesen (Kostenbremse-Initiative)»",
+      "fr": "Initiative populaire « Pour des primes plus basses. Frein aux coûts dans le système de santé (initiative pour un frein aux coûts) »",
+      "it": "Iniziativa popolare «Per premi più bassi – Freno ai costi nel settore sanitario (Iniziativa per un freno ai costi)»",
+      "rm": "Iniziativa dal pievel «Per premias pli bassas - Frain dals custs en la sanadad publica (Iniziativa dal frain dals custs)»"
+    },
+    "doubleMajority": true,
+    "counted": true,
+    "provisional": false,
+    "accepted": false,
+    "yesPercent": 37.23,
+    "turnoutPercent": 45.4,
+    "cantons": {
+      "yes": 5,
+      "no": 18
+    }
+  },
+  {
+    "id": "6670",
+    "date": "2024-06-09",
+    "kind": 3,
+    "title": {
+      "en": "Popular initiative ‘Keep health insurance premiums to no more than 10% of income (Premium Relief Initiative)’",
+      "de": "Volksinitiative «Maximal 10% des Einkommens für die Krankenkassenprämien (Prämien-Entlastungs-Initiative)»",
+      "fr": "Initiative populaire « Maximum 10% du revenu pour les primes d’assurance-maladie (initiative d’allègement des primes) »",
+      "it": "Iniziativa popolare «Al massimo il 10 per cento del reddito per i premi delle casse malati (Iniziativa per premi meno onerosi)»",
+      "rm": "Iniziativa dal pievel «Maximalmain 10 % da las entradas per las premias da las cassas da malsauns (Iniziativa da distgargia da las premias)»"
+    },
+    "doubleMajority": true,
+    "counted": true,
+    "provisional": false,
+    "accepted": false,
+    "yesPercent": 44.53,
+    "turnoutPercent": 45.45,
+    "cantons": {
+      "yes": 7.5,
+      "no": 15.5
+    }
+  },
+  {
+    "id": "6660",
+    "date": "2024-03-03",
+    "kind": 3,
+    "title": {
+      "en": "Pensions Initiative (retirement age)",
+      "de": "Volksinitiative «Für eine sichere und nachhaltige Altersvorsorge (Renteninitiative)»",
+      "fr": "Initiative populaire «Pour une prévoyance vieillesse sûre et pérenne (initiative sur les rentes)»",
+      "it": "Iniziativa popolare «Per una previdenza vecchiaia sicura e sostenibile (Iniziativa sulle pensioni)»",
+      "rm": "Iniziativa dal pievel «Per in provediment da vegliadetgna segir e duraivel (Iniziativa da rentas)»"
+    },
+    "doubleMajority": true,
+    "counted": true,
+    "provisional": false,
+    "accepted": false,
+    "yesPercent": 25.25,
+    "turnoutPercent": 58.13,
+    "cantons": {
+      "yes": 0,
+      "no": 23
+    }
+  },
+  {
+    "id": "6650",
+    "date": "2024-03-03",
+    "kind": 3,
+    "title": {
+      "en": "Initiative for a 13th OASI pension payment",
+      "de": "Volksinitiative «Für ein besseres Leben im Alter (Initiative für eine 13. AHV-Rente)»",
+      "fr": "Initiative populaire «Mieux vivre à la retraite (initiative pour une 13e rente AVS)»",
+      "it": "Iniziativa popolare «Vivere meglio la pensione (Iniziativa per una 13esima mensilità AVS)»",
+      "rm": "Iniziativa dal pievel «Viver meglier en la pensiun (Iniziativa per ina 13avla renta da la AVS)»"
+    },
+    "doubleMajority": true,
+    "counted": true,
+    "provisional": false,
+    "accepted": true,
+    "yesPercent": 58.25,
+    "turnoutPercent": 58.36,
+    "cantons": {
+      "yes": 15,
+      "no": 8
+    }
+  },
+  {
+    "id": "6640",
+    "date": "2023-06-18",
+    "kind": 2,
+    "title": {
+      "en": "Amendment to the COVID-19 Act",
+      "de": "Änderung des Bundesgesetzes über die gesetzlichen Grundlagen für Verordnungen des Bundesrates zur Bewältigung der Covid-19-Epidemie (Covid-19-Gesetz)",
+      "fr": "Modification de la loi fédérale sur les bases légales des ordonnances du Conseil fédéral visant à surmonter l’épidémie de COVID-19 (Loi COVID-19)",
+      "it": "Modifica della legge federale sulle basi legali delle ordinanze del Consiglio federale volte a far fronte all’epidemia di COVID-19 (Legge COVID-19)",
+      "rm": "Midada da la Lescha federala davart las basas legalas da las ordinaziuns dal Cussegl federal per superar l'epidemia da COVID-19 (Lescha COVID-19)"
+    },
+    "doubleMajority": false,
+    "counted": true,
+    "provisional": false,
+    "accepted": true,
+    "yesPercent": 61.94,
+    "turnoutPercent": 42.46
+  },
+  {
+    "id": "6630",
+    "date": "2023-06-18",
+    "kind": 2,
+    "title": {
+      "en": "Federal Act on Climate Protection Targets, Innovation and Strengthening Energy Security (KIG)",
+      "de": "Bundesgesetz über die Ziele im Klimaschutz, die Innovation und die Stärkung der Energiesicherheit (KlG)",
+      "fr": "Loi fédérale sur les objectifs en matière de protection du climat, sur l’innovation et sur le renforcement de la sécurité énergétique (LCl)",
+      "it": "Legge federale sugli obiettivi in materia di protezione del clima, l’innovazione e il rafforzamento della sicurezza energetica (LOCli)",
+      "rm": "Lescha federala davart las finamiras en la protecziun dal clima, davart l'innovaziun e davart il rinforzament da la segirezza energetica (LCl)"
+    },
+    "doubleMajority": false,
+    "counted": true,
+    "provisional": false,
+    "accepted": true,
+    "yesPercent": 59.07,
+    "turnoutPercent": 42.51
+  },
+  {
+    "id": "6620",
+    "date": "2023-06-18",
+    "kind": 1,
+    "title": {
+      "en": "Implementation of the OECD/G20 project on the taxation of large corporate groups",
+      "de": "Bundesbeschluss über eine besondere Besteuerung grosser Unternehmensgruppen (Umsetzung des OECD/G20-Projekts zur Besteuerung grosser Unternehmensgruppen)",
+      "fr": "Arrêté fédéral sur une imposition particulière des grands groupes d’entreprises (Mise en oeuvre du projet conjoint de l’OCDE et du G20 sur l’imposition des grands groupes d’entreprises)",
+      "it": "Decreto federale concernente un’imposizione speciale dei grandi gruppi di imprese (Attuazione del progetto dell’OSCE e del G20 sull’imposizione dei grandi gruppi di imprese)",
+      "rm": "Conclus federal davart l'imposiziun speziala da las grondas gruppas d'interpresas (realisaziun dal project OECD/G20 davart l'imposiziun da las grondas gruppas d'interpresas)"
+    },
+    "doubleMajority": true,
+    "counted": true,
+    "provisional": false,
+    "accepted": true,
+    "yesPercent": 78.45,
+    "turnoutPercent": 42.34,
+    "cantons": {
+      "yes": 23,
+      "no": 0
+    }
+  },
+  {
+    "id": "6610",
+    "date": "2022-09-25",
+    "kind": 2,
+    "title": {
+      "en": "Amendment to the Federal Act on Withholding Tax",
+      "de": "Änderung des Bundesgesetzes über die Verrechnungssteuer (Stärkung des Fremdkapitalmarkts)",
+      "fr": "Modification de la loi fédérale sur l’impôt anticipé (Renforcement du marché des capitaux de tiers)",
+      "it": "Modifica della legge federale sull’imposta preventiva (Rafforzamento del mercato dei capitali di terzi)",
+      "rm": "Midada da la Lescha davart la taglia anticipada"
+    },
+    "doubleMajority": false,
+    "counted": true,
+    "provisional": false,
+    "accepted": false,
+    "yesPercent": 47.99,
+    "turnoutPercent": 51.71
+  },
+  {
+    "id": "6600",
+    "date": "2022-09-25",
+    "kind": 2,
+    "title": {
+      "en": "Amendment to the Federal Act on Old-Age and Survivors' Insurance (OASI 21)",
+      "de": "Änderung des Bundesgesetzes über die Alters- und Hinterlassenenversicherung (AHV 21)",
+      "fr": "Modification de la loi fédérale sur l’assurance-vieillesse et survivants (AVS 21)",
+      "it": "Modifica della legge federale sull’assicurazione per la vecchiaia e per i superstiti (AVS 21)",
+      "rm": "Midada da la Lescha davart l'assicuranza per vegls e survivents (AVS 21)"
+    },
+    "doubleMajority": false,
+    "counted": true,
+    "provisional": false,
+    "accepted": true,
+    "yesPercent": 50.55,
+    "turnoutPercent": 52.19
+  },
+  {
+    "id": "6590",
+    "date": "2022-09-25",
+    "kind": 1,
+    "title": {
+      "en": "Supplementary financing of OASI by increasing Value Added Tax",
+      "de": "Bundesbeschluss über die Zusatzfinanzierung der AHV durch eine Erhöhung der Mehrwertsteuer",
+      "fr": "Arrêté fédéral sur le financement additionnel de l’AVS par le biais d’un relèvement de la TVA",
+      "it": "Decreto federale sul finanziamento supplementare dell’AVS mediante l’aumento dell’imposta sul valore aggiunto",
+      "rm": "Conclus federal davart la finanziaziun supplementara da la AVS tras in augment da la taglia sin la plivalur"
+    },
+    "doubleMajority": true,
+    "counted": true,
+    "provisional": false,
+    "accepted": true,
+    "yesPercent": 55.07,
+    "turnoutPercent": 52.16,
+    "cantons": {
+      "yes": 18,
+      "no": 5
+    }
+  },
+  {
+    "id": "6580",
+    "date": "2022-09-25",
+    "kind": 3,
+    "title": {
+      "en": "Factory Faming Initiative",
+      "de": "Volksinitiative «Keine Massentierhaltung in der Schweiz (Massentierhaltungsinitiative)»",
+      "fr": "Initiative populaire «Non à l’élevage intensif en Suisse (initiative sur l’élevage intensif)»",
+      "it": "Iniziativa popolare «No all’allevamento intensivo in Svizzera (Iniziativa sull’allevamento intensivo)»",
+      "rm": "Iniziativa davart l'allevament intensiv"
+    },
+    "doubleMajority": true,
+    "counted": true,
+    "provisional": false,
+    "accepted": false,
+    "yesPercent": 37.13,
+    "turnoutPercent": 52.28,
+    "cantons": {
+      "yes": 0.5,
+      "no": 22.5
+    }
+  },
+  {
+    "id": "6570",
+    "date": "2022-05-15",
+    "kind": 2,
+    "title": {
+      "en": "Adoption of the Regulation on the European Border and Coast Guard and repealing Regulations (Development of the Schengen Acquis).",
+      "de": "Übernahme der EU-Verordnung über die Europäische Grenz- und Küstenwache (Weiterentwicklung des Schengen-Besitzstands)",
+      "fr": "Reprise du règlement de l’UE relatif au corps européen de garde-frontières et de garde-côtes (développement de l’acquis de Schengen)",
+      "it": "Recepimento del regolamento UE relativo alla guardia di frontiera e costiera europea (Sviluppo dell'acquis di Schengen)",
+      "rm": "Surpigliada da l'Ordinaziun da la UE davart la Guardia europeica da cunfin e da costa"
+    },
+    "doubleMajority": false,
+    "counted": true,
+    "provisional": false,
+    "accepted": true,
+    "yesPercent": 71.48,
+    "turnoutPercent": 39.98
+  },
+  {
+    "id": "6560",
+    "date": "2022-05-15",
+    "kind": 2,
+    "title": {
+      "en": "Transplantation Act",
+      "de": "Änderung des Bundesgesetzes über die Transplantation von Organen, Geweben und Zellen (Transplantationsgesetz)",
+      "fr": "Modification de la loi fédérale sur la transplantation d'organes, de tissus et de cellules (Loi sur la transplantation)",
+      "it": "Modifica della legge federale sul trapianto di organi, tessuti e cellule (Legge sui trapianti)",
+      "rm": "Midada da la Lescha da transplantaziun"
+    },
+    "doubleMajority": false,
+    "counted": true,
+    "provisional": false,
+    "accepted": true,
+    "yesPercent": 60.2,
+    "turnoutPercent": 40.26
+  },
+  {
+    "id": "6550",
+    "date": "2022-05-15",
+    "kind": 2,
+    "title": {
+      "en": "Amendment to the Federal Act on Film Production and Film Culture",
+      "de": "Änderung des Bundesgesetzes über Filmproduktion und Filmkultur (Filmgesetz, FiG)",
+      "fr": "Modification de la loi fédérale sur la culture et la production cinématographiques (Loi sur le cinéma, LCin)",
+      "it": "Modifica della legge federale sulla produzione e la cultura cinematografiche (Legge sul cinema, LCin)",
+      "rm": "Midada da la Lescha da films"
+    },
+    "doubleMajority": false,
+    "counted": true,
+    "provisional": false,
+    "accepted": true,
+    "yesPercent": 58.42,
+    "turnoutPercent": 40.03
+  },
+  {
+    "id": "6540",
+    "date": "2022-02-13",
+    "kind": 2,
+    "title": {
+      "en": "Federal Act on a Package of Measures to benefit the Media",
+      "de": "Bundesgesetz über ein Massnahmenpaket zugunsten der Medien",
+      "fr": "Loi fédérale sur un train de mesures en faveur des médias",
+      "it": "Legge federale su un pacchetto di misure a favore dei media",
+      "rm": "Lescha federala davart in pachet da mesiras a favur da las medias"
+    },
+    "doubleMajority": false,
+    "counted": true,
+    "provisional": false,
+    "accepted": false,
+    "yesPercent": 45.42,
+    "turnoutPercent": 44.14
+  },
+  {
+    "id": "6530",
+    "date": "2022-02-13",
+    "kind": 2,
+    "title": {
+      "en": "Amendment of the Federal Act on Stamp Duties",
+      "de": "Änderung des Bundesgesetzes über die Stempelabgaben (StG)",
+      "fr": "Modification de la loi fédérale sur les droits de timbre (LT)",
+      "it": "Modifica della legge federale sulle tasse di bollo (LTB)",
+      "rm": "Midada da la Lescha federala davart las taxas da bul"
+    },
+    "doubleMajority": false,
+    "counted": true,
+    "provisional": false,
+    "accepted": false,
+    "yesPercent": 37.37,
+    "turnoutPercent": 44.03
+  },
+  {
+    "id": "6520",
+    "date": "2022-02-13",
+    "kind": 3,
+    "title": {
+      "en": "Popular initiative 'Yes to protecting children and young adults from tobacco advertising' (No tobacco ads for children and young adults)",
+      "de": "Volksinitiative «Ja zum Schutz der Kinder und Jugendlichen vor Tabakwerbung» (Kinder und Jugendliche ohne Tabakwerbung)",
+      "fr": "Initiative populaire «Oui à la protection des enfants et des jeunes contre la publicité pour le tabac» (enfants et jeunes sans publicité pour le tabac)",
+      "it": "Iniziativa popolare «Sì alla protezione dei fanciulli e degli adolescenti dalla pubblicità per il tabacco (Fanciulli e adolescenti senza pubblicità per il tabacco)»",
+      "rm": "Iniziativa dal pievel «Gea a la protecziun dals uffants e dals giuvenils cunter la reclama da tubac (Uffants e giuvenils senza reclama da tubac)»"
+    },
+    "doubleMajority": true,
+    "counted": true,
+    "provisional": false,
+    "accepted": true,
+    "yesPercent": 56.65,
+    "turnoutPercent": 44.24,
+    "cantons": {
+      "yes": 15,
+      "no": 8
+    }
+  },
+  {
+    "id": "6510",
+    "date": "2022-02-13",
+    "kind": 3,
+    "title": {
+      "en": "Popular initiative 'Yes to the ban on animal and human experiments – Yes to research that brings safety and progress'",
+      "de": "Volksinitiative «Ja zum Tier- und Menschenversuchsverbot – Ja zu Forschungswegen mit Impulsen für Sicherheit und Fortschritt»",
+      "fr": "Initiative populaire «Oui à l'interdiction de l'expérimentation animale et humaine - Oui aux approches de recherche qui favorisent la sécurité et le progrès»",
+      "it": "Iniziativa popolare «Sì al divieto degli esperimenti sugli animali e sugli esseri umani – Sì ad approcci di ricerca che favoriscano la sicurezza e il progresso»",
+      "rm": "Iniziativa dal pievel «Scumond da far experiments cun animals e cun umans»"
+    },
+    "doubleMajority": true,
+    "counted": true,
+    "provisional": false,
+    "accepted": false,
+    "yesPercent": 20.86,
+    "turnoutPercent": 44.2,
+    "cantons": {
+      "yes": 0,
+      "no": 23
+    }
+  },
+  {
+    "id": "6500",
+    "date": "2021-11-28",
+    "kind": 2,
+    "title": {
+      "en": "Amendment to the COVID-19 Act",
+      "de": "Änderung des Bundesgesetzes über die gesetzlichen Grundlagen für Verordnungen des Bundesrates zur Bewältigung der Covid-19-Epidemie (Covid-19-Gesetz) (Härtefälle, Arbeitslosenversicherung, familienergänzende Kinderbetreuung, Kulturschaffende, Veranstaltungen)",
+      "fr": "Modification de la loi fédérale sur les bases légales des ordonnances du Conseil fédéral visant à surmonter l’épidémie de COVID-19) (Loi COVID-19) (Cas de rigueur, assurance-chômage, accueil extra-familial pour enfants, acteurs culturels, manifestations)",
+      "it": "Modifica della legge federale sulle basi legali delle ordinanze del Consiglio federale volte a far fronte all’epidemia di COVID-19 (Legge COVID-19) (Casi di rigore, assicurazione contro la disoccupazione, custodia di bambini complementare alla famiglia, operatori culturali, eventi)",
+      "rm": "Midada da la Lescha COVID-19"
+    },
+    "doubleMajority": false,
+    "counted": true,
+    "provisional": false,
+    "accepted": true,
+    "yesPercent": 62.02,
+    "turnoutPercent": 65.73
+  },
+  {
+    "id": "6490",
+    "date": "2021-11-28",
+    "kind": 3,
+    "title": {
+      "en": "Judge Initiative",
+      "de": "Volksinitiative «Bestimmung der Bundesrichterinnen und Bundesrichter im Losverfahren» (Justiz-Initiative)",
+      "fr": "Initiative populaire «Désignation des juges fédéraux par tirage au sort» (Initiative sur la justice)",
+      "it": "Iniziativa popolare «Per la designazione dei giudici federali mediante sorteggio» (Iniziativa sulla giustizia)",
+      "rm": "Iniziativa da giustia"
+    },
+    "doubleMajority": true,
+    "counted": true,
+    "provisional": false,
+    "accepted": false,
+    "yesPercent": 31.92,
+    "turnoutPercent": 64.68,
+    "cantons": {
+      "yes": 0,
+      "no": 23
+    }
+  },
+  {
+    "id": "6480",
+    "date": "2021-11-28",
+    "kind": 3,
+    "title": {
+      "en": "Nursing initiative",
+      "de": "Volksinitiative «Für eine starke Pflege» (Pflegeinitiative)",
+      "fr": "Initiative populaire «Pour des soins infirmiers forts» (Initiative sur les soins infirmiers)",
+      "it": "Iniziativa popolare «Per cure infermieristiche forti» (Iniziativa sulle cure infermieristiche)",
+      "rm": "Iniziativa da tgira"
+    },
+    "doubleMajority": true,
+    "counted": true,
+    "provisional": false,
+    "accepted": true,
+    "yesPercent": 60.98,
+    "turnoutPercent": 65.31,
+    "cantons": {
+      "yes": 22.5,
+      "no": 0.5
+    }
+  },
+  {
+    "id": "6470",
+    "date": "2021-09-26",
+    "kind": 2,
+    "title": {
+      "en": "Marriage for all",
+      "de": "Änderung des Schweizerischen Zivilgesetzbuches (Ehe für alle)",
+      "fr": "Modification du code civil suisse (Mariage pour tous)",
+      "it": "Modifica del Codice civile svizzero (Matrimonio per tutti)",
+      "rm": "Lètg per tuts"
+    },
+    "doubleMajority": false,
+    "counted": true,
+    "provisional": false,
+    "accepted": true,
+    "yesPercent": 64.1,
+    "turnoutPercent": 52.6
+  },
+  {
+    "id": "6460",
+    "date": "2021-09-26",
+    "kind": 3,
+    "title": {
+      "en": "Federal Popular Initiative 'Reduce tax on salaries, tax capital fairly'",
+      "de": "Volksinitiative «Löhne entlasten, Kapital gerecht besteuern»",
+      "fr": "Initiative populaire «Alléger les impôts sur les salaires, imposer équitablement le capital»",
+      "it": "Iniziativa popolare «Sgravare i salari, tassare equamente il capitale»",
+      "rm": "Iniziativa dal pievel «Distgargiar ils salaris, imponertaglias gistas sin il chapital»"
+    },
+    "doubleMajority": true,
+    "counted": true,
+    "provisional": false,
+    "accepted": false,
+    "yesPercent": 35.12,
+    "turnoutPercent": 52.23,
+    "cantons": {
+      "yes": 0,
+      "no": 23
+    }
+  },
+  {
+    "id": "6450",
+    "date": "2021-06-13",
+    "kind": 2,
+    "title": {
+      "en": "Federal Act on Police Measures to Combat Terrorism (PMCT)",
+      "de": "Bundesgesetz über polizeiliche Massnahmen zur Bekämpfung von Terrorismus (PMT)",
+      "fr": "Loi fédérale sur les mesures policières de lutte contre le terrorisme (MPT)",
+      "it": "Legge federale sulle misure di polizia per la lotta al terrorismo (MPT)",
+      "rm": "Lescha federala davart las mesiras polizialas per cumbatter cunter il terrorissem (MPT)"
+    },
+    "doubleMajority": false,
+    "counted": true,
+    "provisional": false,
+    "accepted": true,
+    "yesPercent": 56.58,
+    "turnoutPercent": 59.57
+  },
+  {
+    "id": "6440",
+    "date": "2021-06-13",
+    "kind": 2,
+    "title": {
+      "en": "Federal Act on the Reduction of Greenhouse Gas Emissions (CO2 Act)",
+      "de": "Bundesgesetz über die Verminderung von Treibhausgasemissionen (CO2-Gesetz)",
+      "fr": "Loi fédérale sur la réduction des émissions de gaz à effet de serre (Loi sur le CO2)",
+      "it": "Legge federale sulla riduzione delle emissioni di gas a effetto serra (Legge sul CO2)",
+      "rm": "Lescha federala la reducziun da las emissiuns da gas cun effect da serra (Lescha davart il CO2)"
+    },
+    "doubleMajority": false,
+    "counted": true,
+    "provisional": false,
+    "accepted": false,
+    "yesPercent": 48.41,
+    "turnoutPercent": 59.7
+  },
+  {
+    "id": "6430",
+    "date": "2021-06-13",
+    "kind": 2,
+    "title": {
+      "en": "Federal Act on the Statutory Principles for Federal Council Ordinances on Combating the COVID-19 Epidemic (COVID-19 Act)",
+      "de": "Bundesgesetz über die gesetzlichen Grundlagen für Verordnungen des Bundesrates zur Bewältigung der Covid-19-Epidemie (Covid-19-Gesetz)",
+      "fr": "Loi fédérale sur les bases légales des ordonnances du Conseil fédéral visant à surmonter l’épidémie de COVID-19 (Loi COVID-19)",
+      "it": "Legge federale sulle basi legali delle ordinanze del Consiglio federale volte a far fronte all’epidemia di COVID-19 (Legge COVID-19)",
+      "rm": "Lescha federala davart las basas legalas da las ordinaziuns dal Cussegl federal per superar l’epidemia da COVID-19 (Lescha COVID-19)"
+    },
+    "doubleMajority": false,
+    "counted": true,
+    "provisional": false,
+    "accepted": true,
+    "yesPercent": 60.2,
+    "turnoutPercent": 59.66
+  },
+  {
+    "id": "6420",
+    "date": "2021-06-13",
+    "kind": 3,
+    "title": {
+      "en": "Popular initiative 'For a Switzerland without artificial pesticides'",
+      "de": "Volksinitiative «Für eine Schweiz ohne synthetische Pestizide»",
+      "fr": "Initiative populaire «Pour une Suisse libre de pesticides de synthèse»",
+      "it": "Iniziativa popolare «Per una Svizzera senza pesticidi sintetici»",
+      "rm": "Iniziativa dal pievel «Per ina Svizra senza pesticids sintetics»"
+    },
+    "doubleMajority": true,
+    "counted": true,
+    "provisional": false,
+    "accepted": false,
+    "yesPercent": 39.44,
+    "turnoutPercent": 59.76,
+    "cantons": {
+      "yes": 0.5,
+      "no": 22.5
+    }
+  },
+  {
+    "id": "6410",
+    "date": "2021-06-13",
+    "kind": 3,
+    "title": {
+      "en": "Popular initiative 'For clean drinking water and healthy food'",
+      "de": "Volksinitiative «Für sauberes Trinkwasser und gesunde Nahrung – Keine Subventionen für den Pestizid- und den prophylaktischen Antibiotika-Einsatz»",
+      "fr": "Initiative populaire «Pour une eau potable propre et une alimentation saine – Pas de subventions pour l’utilisation de pesticides et l’utilisation d’antibiotiques à titre prophylactique»",
+      "it": "Iniziativa popolare «Acqua potabile pulita e cibo sano – No alle sovvenzioni per l’impiego di pesticidi e l’uso profilattico di antibiotici»",
+      "rm": "Iniziativa dal pievel «Per aua da baiver netta e vivonda sauna - Naginas subvenziuns per l’utilisaziun da pesticids ed il diever profilactic d’antibiotica»"
+    },
+    "doubleMajority": true,
+    "counted": true,
+    "provisional": false,
+    "accepted": false,
+    "yesPercent": 39.31,
+    "turnoutPercent": 59.78,
+    "cantons": {
+      "yes": 0.5,
+      "no": 22.5
+    }
+  },
+  {
+    "id": "6400",
+    "date": "2021-03-07",
+    "kind": 2,
+    "title": {
+      "en": "Economic partnership agreement with Indonesia",
+      "de": "Bundesbeschluss über die Genehmigung des Umfassenden Wirtschaftspartnerschaftsabkommens zwischen den EFTA-Staaten und Indonesien",
+      "fr": "Arrêté fédéral portant approbation de l’Accord de partenariat économique de large portée entre les États de l’AELE et l’Indonésie",
+      "it": "Decreto federale che approva l’Accordo di partenariato economico globale tra gli Stati dell’AELS e l’Indonesia",
+      "rm": "Cunvegna davart il partenadi economic cun l’Indonesia"
+    },
+    "doubleMajority": false,
+    "counted": true,
+    "provisional": false,
+    "accepted": true,
+    "yesPercent": 51.65,
+    "turnoutPercent": 51.1
+  },
+  {
+    "id": "6390",
+    "date": "2021-03-07",
+    "kind": 2,
+    "title": {
+      "en": "Federal Act on Electronic Identification Services (e-ID Act)",
+      "de": "Bundesgesetz über elektronische Identifizierungsdienste (EID-Gesetz, BGEID)",
+      "fr": "Loi fédérale sur les services d’identification électronique (LSIE)",
+      "it": "Legge federale sui servizi d’identificazione elettronica (Legge sull’Ie, LSIe)",
+      "rm": "Lescha federala davart ils servetschs d’identificaziun electronica (Lescha e-ID)"
+    },
+    "doubleMajority": false,
+    "counted": true,
+    "provisional": false,
+    "accepted": false,
+    "yesPercent": 35.64,
+    "turnoutPercent": 51.29
+  },
+  {
+    "id": "6380",
+    "date": "2021-03-07",
+    "kind": 3,
+    "title": {
+      "en": "Popular initiative ‘Yes to a ban on full facial coverings’",
+      "de": "Volksinitiative «Ja zum Verhüllungsverbot»",
+      "fr": "Initiative «Oui à l’interdiction de se dissimuler le visage»",
+      "it": "Iniziativa popolare «Sì al divieto di dissimulare il proprio viso»",
+      "rm": "Iniziativa dal pievel «Gea al scumond da cuvrirla fatscha»"
+    },
+    "doubleMajority": true,
+    "counted": true,
+    "provisional": false,
+    "accepted": true,
+    "yesPercent": 51.19,
+    "turnoutPercent": 51.42,
+    "cantons": {
+      "yes": 18,
+      "no": 5
+    }
+  },
+  {
+    "id": "6370",
+    "date": "2020-11-29",
+    "kind": 3,
+    "title": {
+      "en": "Federal Popular Initiative: 'For a ban on financing war material manufacturers'",
+      "de": "Volksinitiative «Für ein Verbot der Finanzierung von Kriegsmaterialproduzenten»",
+      "fr": "Initiative populaire «Pour une interdiction du financement des producteurs de matériel de guerre»",
+      "it": "Iniziativa popolare «Per il divieto di finanziare i produttori di materiale bellico»",
+      "rm": "Iniziativa federala dal pievel «Per in scumond da finanziar ils producents da material da guerra»"
+    },
+    "doubleMajority": true,
+    "counted": true,
+    "provisional": false,
+    "accepted": false,
+    "yesPercent": 42.55,
+    "turnoutPercent": 46.95,
+    "cantons": {
+      "yes": 3.5,
+      "no": 19.5
+    }
+  },
+  {
+    "id": "6360",
+    "date": "2020-11-29",
+    "kind": 3,
+    "title": {
+      "en": "Federal Popular Initiative 'For responsible businesses – protecting human rights and the environment'",
+      "de": "Volksinitiative «Für verantwortungsvolle Unternehmen – zum Schutz von Mensch und Umwelt»",
+      "fr": "Initiative populaire « Entreprises responsables – pour protéger l’être humain et l’environnement »",
+      "it": "Iniziativa popolare «Per imprese responsabili – a tutela dell’essere umano e dell’ambiente»",
+      "rm": "Iniziativa federala dal pievel «Per interpresas responsablas - per proteger ils umans e l'ambient»"
+    },
+    "doubleMajority": true,
+    "counted": true,
+    "provisional": false,
+    "accepted": false,
+    "yesPercent": 50.73,
+    "turnoutPercent": 47.04,
+    "cantons": {
+      "yes": 8.5,
+      "no": 14.5
+    }
+  },
+  {
+    "id": "6350",
+    "date": "2020-09-27",
+    "kind": 2,
+    "title": {
+      "en": "Federal Decree on the Procurement of New Fighter Aircraft",
+      "de": "Bundesbeschluss über die Beschaffung neuer Kampfflugzeuge",
+      "fr": "Arrêté fédéral relatif à l’acquisition de nouveaux avions de combat",
+      "it": "Decreto federale concernente l’acquisto di nuovi aerei da combattimento",
+      "rm": "Conclus federal davart la cumpra da novs aviuns da cumbat"
+    },
+    "doubleMajority": false,
+    "counted": true,
+    "provisional": false,
+    "accepted": true,
+    "yesPercent": 50.13,
+    "turnoutPercent": 59.43
+  },
+  {
+    "id": "6340",
+    "date": "2020-09-27",
+    "kind": 2,
+    "title": {
+      "en": "Amendment of the Loss of Earnings Compensation Act",
+      "de": "Erwerbsersatzgesetz (indirekter Gegenvorschlag zur Volksinitiative «Für einen vernünftigen Vaterschaftsurlaub - zum Nutzen der ganzen Familie»)",
+      "fr": "Loi sur les allocations pour perte de gain (contre-projet indirect à l’initiative populaire « Pour un congé de paternité raisonnable – en faveur de toute la famille »)",
+      "it": "Legge sulle indennità di perdita di guadagno (controprogetto indiretto all’iniziativa popolare «Per un congedo di paternità ragionevole – a favore di tutta la famiglia»)",
+      "rm": "Lescha federala davart l’urden da cumpensaziun dal gudogn (cuntraproposta indirecta tar l’Iniziativa dal pievel «Per in congedi da paternitad raschunaivel - a favur da tut la famiglia»)"
+    },
+    "doubleMajority": false,
+    "counted": true,
+    "provisional": false,
+    "accepted": true,
+    "yesPercent": 60.34,
+    "turnoutPercent": 59.36
+  },
+  {
+    "id": "6330",
+    "date": "2020-09-27",
+    "kind": 2,
+    "title": {
+      "en": "Amendment of the Federal Act on Direct Federal Taxation",
+      "de": "Bundesgesetz über die direkte Bundessteuer (DBG) (Steuerliche Berücksichtigung der Kinderdrittbetreuungskosten)",
+      "fr": "Loi fédérale sur l’impôt fédéral direct (LIFD) (Déduction fiscale des frais de garde des enfants par des tiers)",
+      "it": "Legge federale sull’imposta federale diretta (LIFD) (Trattamento fiscale delle spese per la cura dei figli da parte di terzi)",
+      "rm": "Lescha federala davart la taglia federala directa (LTFD) (resguard fiscal dals custs per la tgira d’uffants tras terzas persunas)"
+    },
+    "doubleMajority": false,
+    "counted": true,
+    "provisional": false,
+    "accepted": false,
+    "yesPercent": 36.76,
+    "turnoutPercent": 59.21
+  },
+  {
+    "id": "6320",
+    "date": "2020-09-27",
+    "kind": 2,
+    "title": {
+      "en": "Amendment of the Hunting Act",
+      "de": "Bundesgesetz über die Jagd und den Schutz wildlebender Säugetiere und Vögel (Jagdgesetz, JSG)",
+      "fr": "Loi fédérale sur la chasse et la protection des mammifères et oiseaux sauvages (Loi sur la chasse, LChP)",
+      "it": "Legge federale sulla caccia e la protezione dei mammiferi e degli uccelli selvatici (Legge sulla caccia, LCP)",
+      "rm": "Lescha federala davart la chatscha e la protecziun dals mamifers e dals utschels selvadis (Lescha da chatscha, LChP)"
+    },
+    "doubleMajority": false,
+    "counted": true,
+    "provisional": false,
+    "accepted": false,
+    "yesPercent": 48.07,
+    "turnoutPercent": 59.34
+  },
+  {
+    "id": "6310",
+    "date": "2020-09-27",
+    "kind": 3,
+    "title": {
+      "en": "Popular initiative ‘For moderate immigration (Limitation Initiative)’",
+      "de": "Volksinitiative «Für eine massvolle Zuwanderung (Begrenzungsinitiative)»",
+      "fr": "Initiative populaire «Pour une immigration modérée (initiative de limitation)»",
+      "it": "Iniziativa popolare «Per un’immigrazione moderata (Iniziativa per la limitazione)»",
+      "rm": "Iniziativa federala dal pievel «Per ina immigraziun moderada (Iniziativa da limitaziun)»"
+    },
+    "doubleMajority": true,
+    "counted": true,
+    "provisional": false,
+    "accepted": false,
+    "yesPercent": 38.29,
+    "turnoutPercent": 59.49,
+    "cantons": {
+      "yes": 3.5,
+      "no": 19.5
+    }
+  },
+  {
+    "id": "6300",
+    "date": "2020-02-09",
+    "kind": 2,
+    "title": {
+      "en": "Ban on discrimination based on sexual orientation",
+      "de": "Strafgesetzbuch und des Militärstrafgesetz (Diskriminierung und Aufruf zu Hass aufgrund der sexuellen Orientierung)",
+      "fr": "Code pénal et code pénal militaire (Discrimination et incitation à la haine en raison de l’orientation sexuelle)",
+      "it": "Codice penale e Codice penale militare (Discriminazione e incitamento all’odio basati sull’orientamento sessuale)",
+      "rm": "Midada dals 14 da december 2018 dal Cudesch penal e da la Lescha penala militara (Discriminaziun ed incitaziun a l'odi pervia da l'orientaziun sexuala)"
+    },
+    "doubleMajority": false,
+    "counted": true,
+    "provisional": false,
+    "accepted": true,
+    "yesPercent": 63.09,
+    "turnoutPercent": 41.69
+  },
+  {
+    "id": "6290",
+    "date": "2020-02-09",
+    "kind": 3,
+    "title": {
+      "en": "Popular Initiative ‘More affordable homes’",
+      "de": "Volksinitiative «Mehr bezahlbare Wohnungen»",
+      "fr": "Initiative populaire «Davantage de logements abordables»",
+      "it": "Iniziativa popolare «Più abitazioni a prezzi accessibili»",
+      "rm": "Iniziativa dal pievel «Per dapli abitaziuns pajablas»"
+    },
+    "doubleMajority": true,
+    "counted": true,
+    "provisional": false,
+    "accepted": false,
+    "yesPercent": 42.95,
+    "turnoutPercent": 41.68,
+    "cantons": {
+      "yes": 4.5,
+      "no": 18.5
+    }
+  },
+  {
+    "id": "6280",
+    "date": "2019-05-19",
+    "kind": 2,
+    "title": {
+      "en": "Federal Decree on the Approval and Implementation of the Exchange of Notes between Switzerland and the EU on the adoption of Directive (EU) 2017/853 amending the EU Weapons Directive (Development of the Schengen acquis)",
+      "de": "Bundesbeschluss über die Genehmigung und die Umsetzung des Notenaustauschs zwischen der Schweiz und der EU betreffend die Übernahme der Richtlinie (EU) 2017/853 zur Änderung der EU-Waffenrichtlinie (Weiterentwicklung des Schengen-Besitzstands)",
+      "fr": "Arrêté fédéral portant approbation et mise en oeuvre de l'échange de notes entre la Suisse et l'UE concernant la reprise de la directive (UE) 2017/853 modifiant la directive de l'UE sur les armes (Développement de l'acquis de Schengen)",
+      "it": "Decreto federale che approva e traspone nel diritto svizzero lo scambio di note tra la Svizzera e l'UE concernente il recepimento della direttiva (UE) 2017/853 che modifica la direttiva UE sulle armi (Sviluppo dell’acquis di Schengen)",
+      "rm": "Realisaziun d’ina midada da la directiva da la UE davart las armas (Svilup da l’acquist da Schengen)"
+    },
+    "doubleMajority": false,
+    "counted": true,
+    "provisional": false,
+    "accepted": true,
+    "yesPercent": 63.74,
+    "turnoutPercent": 43.88
+  },
+  {
+    "id": "6270",
+    "date": "2019-05-19",
+    "kind": 2,
+    "title": {
+      "en": "Federal Act on Tax Reform and AHV Financing (TRAF)",
+      "de": "Bundesgesetz über die Steuerreform und die AHV-Finanzierung (STAF)",
+      "fr": "Loi fédérale relative à la réforme fiscale et au financement de l'AVS (RFFA)",
+      "it": "Legge federale concernente la riforma fiscale e il finanziamento dell'AVS (RFFA)",
+      "rm": "Lescha federala davart la refurma fiscala e la finanziaziun da la AVS (RFFA)"
+    },
+    "doubleMajority": false,
+    "counted": true,
+    "provisional": false,
+    "accepted": true,
+    "yesPercent": 66.38,
+    "turnoutPercent": 43.74
+  },
+  {
+    "id": "6260",
+    "date": "2019-02-10",
+    "kind": 3,
+    "title": {
+      "en": "Popular initiative 'Stop urban sprawl - for sustainable urban development (urban sprawl initiative)'",
+      "de": "Volksinitiative «Zersiedelung stoppen – für eine nachhaltige Siedlungsentwicklung (Zersiedelungsinitiative)»",
+      "fr": "Initiative populaire «Stopper le mitage – pour un développement durable du milieu bâti (initiative contre le mitage)»",
+      "it": "Iniziativa popolare «Fermare la dispersione degli insediamenti – per uno sviluppo insediativo sostenibile (Iniziativa contro la dispersione degli insediamenti)».",
+      "rm": "Iniziativa dal pievel «Franar laconstrucziun dischordinada – per in svilup durabel dals abitadis (Iniziativa cunter la construcziun dischordinada)»."
+    },
+    "doubleMajority": true,
+    "counted": true,
+    "provisional": false,
+    "accepted": false,
+    "yesPercent": 36.34,
+    "turnoutPercent": 37.92,
+    "cantons": {
+      "yes": 0,
+      "no": 23
+    }
+  },
+  {
+    "id": "6250",
+    "date": "2018-11-25",
+    "kind": 2,
+    "title": {
+      "en": "Statutory basis for monitoring claimants",
+      "de": "Änderung des Bundesgesetzes über den Allgemeinen Teil des Sozialversicherungsrechts (ATSG) (Gesetzliche Grundlage für die Überwachung von Versicherten)",
+      "fr": "Modification de la loi fédérale sur la partie générale du droit des assurances sociales (LPGA) (Base légale pour la surveillance des assurés)",
+      "it": "Modifica della legge federale sulla parte generale del diritto delle assicurazioni sociali (LPGA) (Base legale per la sorveglianza degli assicurati)",
+      "rm": "Basa legala per survegliar persunas assicuradas"
+    },
+    "doubleMajority": false,
+    "counted": true,
+    "provisional": false,
+    "accepted": true,
+    "yesPercent": 64.72,
+    "turnoutPercent": 48.38
+  },
+  {
+    "id": "6240",
+    "date": "2018-11-25",
+    "kind": 3,
+    "title": {
+      "en": "Popular initiative 'Swiss law, not foreign judges' (Self-determination Initiative)",
+      "de": "Volksinitiative «Schweizer Recht statt fremde Richter (Selbstbestimmungsinitiative)»",
+      "fr": "Initiative populaire «Le droit suisse au lieu de juges étrangers (initiative pour l’autodétermination)»",
+      "it": "Iniziativa popolare «Il diritto svizzero anziché giudici stranieri (Iniziativa per l’autodeterminazione)»",
+      "rm": "Iniziativa dal pievel «Il dretg svizzer empè da derschaders esters (Iniziativa per l’autodeterminaziun)»"
+    },
+    "doubleMajority": true,
+    "counted": true,
+    "provisional": false,
+    "accepted": false,
+    "yesPercent": 33.73,
+    "turnoutPercent": 48.41,
+    "cantons": {
+      "yes": 0,
+      "no": 23
+    }
+  },
+  {
+    "id": "6230",
+    "date": "2018-11-25",
+    "kind": 3,
+    "title": {
+      "en": "Popular initiative 'For the dignity of farm animals' (Horned Cow Initiative)",
+      "de": "Volksinitiative «Für die Würde der landwirtschaftlichen Nutztiere (Hornkuh-Initiative)»",
+      "fr": "Initiative populaire «Pour la dignité des animaux de rente agricoles (initiative pour les vaches à cornes)»",
+      "it": "Iniziativa popolare «Per la dignità degli animali da reddito agricoli (Iniziativa per vacche con le corna)»",
+      "rm": "Iniziativa dal pievel «Per la dignitad dals animals da niz agriculs (Iniziativa davart las vatgas cun corna)»"
+    },
+    "doubleMajority": true,
+    "counted": true,
+    "provisional": false,
+    "accepted": false,
+    "yesPercent": 45.27,
+    "turnoutPercent": 48.3,
+    "cantons": {
+      "yes": 5,
+      "no": 18
+    }
+  },
+  {
+    "id": "6220",
+    "date": "2018-09-23",
+    "kind": 3,
+    "title": {
+      "en": "Federal Popular Initiative ‘For food sovereignty. Agriculture affects us all’",
+      "de": "Volksinitiative «Für Ernährungssouveränität. Die Landwirtschaft betrifft uns alle»",
+      "fr": "Initiative populaire «Pour la souveraineté alimentaire. L'agriculture nous concerne toutes et tous»",
+      "it": "Iniziativa popolare «Per la sovranità alimentare. L'agricoltura riguarda noi tutti»",
+      "rm": "Iniziativa dal pievel «Per la suveranitad alimentara. L’agricultura pertutga nus tuts»"
+    },
+    "doubleMajority": true,
+    "counted": true,
+    "provisional": false,
+    "accepted": false,
+    "yesPercent": 31.62,
+    "turnoutPercent": 37.47,
+    "cantons": {
+      "yes": 4,
+      "no": 19
+    }
+  },
+  {
+    "id": "6210",
+    "date": "2018-09-23",
+    "kind": 3,
+    "title": {
+      "en": "Federal Popular Initiative ‘For healthy, environmentally-friendly food fairly produced (Fair Food Initiative)’",
+      "de": "Volksinitiative «Für gesunde sowie umweltfreundlich und fair hergestellte Lebensmittel (Fair-Food-Initiative)»",
+      "fr": "Initiative populaire «Pour des denrées alimentaires saines et produites dans des conditions équitables et écologiques (initiative pour des aliments équitables)»",
+      "it": "Iniziativa popolare «Per derrate alimentari sane, prodotte nel rispetto dell'ambiente e in modo equo (Iniziativa per alimenti equi)»",
+      "rm": "Iniziativa dal pievel «Per victualias saunas sco er produ cidas en moda ecologica e faira (Iniziativa da fair-food)»"
+    },
+    "doubleMajority": true,
+    "counted": true,
+    "provisional": false,
+    "accepted": false,
+    "yesPercent": 38.7,
+    "turnoutPercent": 37.52,
+    "cantons": {
+      "yes": 4,
+      "no": 19
+    }
+  },
+  {
+    "id": "6200",
+    "date": "2018-09-23",
+    "kind": 1,
+    "title": {
+      "en": "Direct counter-proposal to the Bike Initiative",
+      "de": "Bundesbeschluss über die Velowege sowie die Fuss- und Wanderwege (direkter Gegenentwurf zur Volksinitiative «Zur Förderung der Velo-, Fuss- und Wanderwege [Velo-Initiative]»)",
+      "fr": "Arrêté fédéral concernant les voies cyclables et les chemins et sentiers pédestres (contre-projet direct à l’initiative populaire « Pour la promotion des voies cyclables et des chemins et sentiers pédestres [initiative vélo] »)",
+      "it": "Decreto federale concernente le vie ciclabili, i sentieri e i percorsi pedonali (controprogetto diretto all'iniziativa popolare «Per la promozione delle vie ciclabili e dei sentieri e percorsi pedonali [Iniziativa per la bici]»)",
+      "rm": "Conclus federal davart las vias da velo sco er las vias e sendas da viandar"
+    },
+    "doubleMajority": true,
+    "counted": true,
+    "provisional": false,
+    "accepted": true,
+    "yesPercent": 73.59,
+    "turnoutPercent": 37.48,
+    "cantons": {
+      "yes": 23,
+      "no": 0
+    }
+  },
+  {
+    "id": "6190",
+    "date": "2018-06-10",
+    "kind": 2,
+    "title": {
+      "en": "Federal Act on Gambling (Gambling Act)",
+      "de": "Bundesgesetz über Geldspiele (Geldspielgesetz)",
+      "fr": "Loi fédérale sur les jeux d'argent",
+      "it": "Legge federale sui giochi in denaro",
+      "rm": "Lescha federala dals 29 da settember 2017 davart gieus per daners (Lescha da gieus per daners, LGD)"
+    },
+    "doubleMajority": false,
+    "counted": true,
+    "provisional": false,
+    "accepted": true,
+    "yesPercent": 72.94,
+    "turnoutPercent": 34.52
+  },
+  {
+    "id": "6180",
+    "date": "2018-06-10",
+    "kind": 3,
+    "title": {
+      "en": "Popular initiative ‘For crisis-safe money: Money creation by the National Bank only! (Sovereign Money Initiative)’",
+      "de": "Volksinitiative «Für krisensicheres Geld: Geldschöpfung allein durch die Nationalbank! (Vollgeld-Initiative)",
+      "fr": "Initiative populaire «Pour une monnaie à l’abri des crises: émission monétaire uniquement par la Banque nationale! (Initiative Monnaie pleine)»",
+      "it": "Iniziativa popolare «Per soldi a prova di crisi: emissione di moneta riservata alla Banca nazionale! (Iniziativa Moneta intera)»",
+      "rm": "Iniziativa dal pievel dal 1. da december 2015 «Per daners segirs en ina crisa: emissiuns monetaras mo da la Banca naziunala! (Iniziativa per il daner cumplain)»"
+    },
+    "doubleMajority": true,
+    "counted": true,
+    "provisional": false,
+    "accepted": false,
+    "yesPercent": 24.28,
+    "turnoutPercent": 34.55,
+    "cantons": {
+      "yes": 0,
+      "no": 23
+    }
+  },
+  {
+    "id": "6170",
+    "date": "2018-03-04",
+    "kind": 3,
+    "title": {
+      "en": "Popular initiative 'Say yes to abolishing radio and television fees (Abolition of Billag fees)'",
+      "de": "Volksinitiative «Ja zur Abschaffung der Radio- und Fernsehgebühren (Abschaffung der Billag-Gebühren)»",
+      "fr": "Initiative populaire «Oui à la suppression des redevances radio et télévision (suppression des redevances Billag)»",
+      "it": "Iniziativa popolare «Sì all'abolizione del canone radiotelevisivo (Abolizione del canone Billag)»",
+      "rm": "Iniziativa dal pievel dals 11 da december 2015 «Gea per abolir las taxas da radio e televisiun (Abolir las taxas Billag)»"
+    },
+    "doubleMajority": true,
+    "counted": true,
+    "provisional": false,
+    "accepted": false,
+    "yesPercent": 28.44,
+    "turnoutPercent": 54.84,
+    "cantons": {
+      "yes": 0,
+      "no": 23
+    }
+  },
+  {
+    "id": "6160",
+    "date": "2018-03-04",
+    "kind": 1,
+    "title": {
+      "en": "Federal Decree on the 2021 New Financial Regime",
+      "de": "Bundesbeschluss über die neue Finanzordnung 2021",
+      "fr": "Arrêté fédéral concernant le nouveau régime financier 2021",
+      "it": "Decreto federale concernente il nuovo ordinamento finanziario 2021",
+      "rm": "Conclus federal dals 16 da zercladur 2017 davart il nov urden da finanzas 2021"
+    },
+    "doubleMajority": true,
+    "counted": true,
+    "provisional": false,
+    "accepted": true,
+    "yesPercent": 84.11,
+    "turnoutPercent": 53.87,
+    "cantons": {
+      "yes": 23,
+      "no": 0
+    }
+  },
+  {
+    "id": "6150",
+    "date": "2017-09-24",
+    "kind": 2,
+    "title": {
+      "en": "Federal Act on the 2020 Pension Reforms",
+      "de": "Bundesgesetz über die Reform der Altersvorsorge 2020",
+      "fr": "Loi fédérale sur la réforme de la prévoyance vieillesse 2020",
+      "it": "Legge federale sulla riforma della previdenza per la vecchiaia 2020",
+      "rm": "Lescha federala dals 17 da mars 2017 davart la refurma da la prevenziun da vegliadetgna 2020"
+    },
+    "doubleMajority": false,
+    "counted": true,
+    "provisional": false,
+    "accepted": false,
+    "yesPercent": 47.31,
+    "turnoutPercent": 47.39
+  },
+  {
+    "id": "6140",
+    "date": "2017-09-24",
+    "kind": 1,
+    "title": {
+      "en": "Federal Decree on Additional Funding for OASI Pensions",
+      "de": "Bundesbeschluss über die Zusatzfinanzierung der AHV durch eine Erhöhung der Mehrwertsteuer",
+      "fr": "Arrêté fédéral sur le financement additionnel de l'AVS par le biais d'un relèvement de la taxe sur la valeur ajoutée",
+      "it": "Decreto federale sul finanziamento supplementare dell'AVS mediante l'aumento dell’imposta sul valore aggiunto",
+      "rm": "Conclus federal dals 17 da mars 2017 davart la finanziaziun supplementara da l'AVS cun in augment da la taglia sin la plivalur"
+    },
+    "doubleMajority": true,
+    "counted": true,
+    "provisional": false,
+    "accepted": false,
+    "yesPercent": 49.95,
+    "turnoutPercent": 47.39,
+    "cantons": {
+      "yes": 9.5,
+      "no": 13.5
+    }
+  },
+  {
+    "id": "6130",
+    "date": "2017-09-24",
+    "kind": 1,
+    "title": {
+      "en": "Federal Decree on Food Security",
+      "de": "Bundesbeschluss über die Ernährungssicherheit",
+      "fr": "Arrêté fédéral sur la sécurité alimentaire",
+      "it": "Decreto federale sulla sicurezza alimentare",
+      "rm": "Conclus federal dals 14 da mars 2017 davart la segirezza alimentara (Cuntraproposta directa a l’iniziativa dal pievel retratga «Per la segirezza alimentara»)"
+    },
+    "doubleMajority": true,
+    "counted": true,
+    "provisional": false,
+    "accepted": true,
+    "yesPercent": 78.73,
+    "turnoutPercent": 47.11,
+    "cantons": {
+      "yes": 23,
+      "no": 0
+    }
+  },
+  {
+    "id": "6120",
+    "date": "2017-05-21",
+    "kind": 2,
+    "title": {
+      "en": "Energy Act (EnA)",
+      "de": "Energiegesetz (EnG)",
+      "fr": "Loi sur l'énergie (LEne)",
+      "it": "Legge federale sull'energia (LEne)",
+      "rm": "Lescha d’energia (LEn) dals 30 da settember 2016"
+    },
+    "doubleMajority": false,
+    "counted": true,
+    "provisional": false,
+    "accepted": true,
+    "yesPercent": 58.22,
+    "turnoutPercent": 42.89
+  },
+  {
+    "id": "6110",
+    "date": "2017-02-12",
+    "kind": 2,
+    "title": {
+      "en": "Corporate Tax Reform Act III",
+      "de": "Bundesgesetz über steuerliche Massnahmen zur Stärkung der Wettbewerbsfähigkeit des Unternehmensstandorts Schweiz",
+      "fr": "Loi fédérale sur l'amélioration des conditions fiscales en vue de renforcer la compétitivité du site entrepreneurial suisse",
+      "it": "Legge federale concernente misure fiscali volte a rafforzare la competitività della piazza imprenditoriale svizzera",
+      "rm": "Lescha federala dals 17 da zercladur 2016 davart mesiras fiscalas per rinforzar la cumpetitivitad da la Svizra sco lieu d'interpresas (Lescha davart la refurma da la taglia sin interpresas III)"
+    },
+    "doubleMajority": false,
+    "counted": true,
+    "provisional": false,
+    "accepted": false,
+    "yesPercent": 40.92,
+    "turnoutPercent": 46.61
+  },
+  {
+    "id": "6100",
+    "date": "2017-02-12",
+    "kind": 1,
+    "title": {
+      "en": "Federal Decree on Establishing a Fund for National Roads and Urban Traffic (NRUTF)",
+      "de": "Bundesbeschluss über die Schaffung eines Fonds für die Nationalstrassen und den Agglomerationsverkehr",
+      "fr": "Arrêté fédéral sur la création d'un fonds pour les routes nationales et pour le trafic d'agglomération",
+      "it": "Decreto federale concernente la creazione di un fondo per le strade nazionali e il traffico d'agglomerato",
+      "rm": "Conclus federal dals 30 da settember 2016 davart la creaziun d’in fond per las vias naziunalas ed il traffic d’aglomeraziun"
+    },
+    "doubleMajority": true,
+    "counted": true,
+    "provisional": false,
+    "accepted": true,
+    "yesPercent": 61.95,
+    "turnoutPercent": 46.62,
+    "cantons": {
+      "yes": 23,
+      "no": 0
+    }
+  },
+  {
+    "id": "6090",
+    "date": "2017-02-12",
+    "kind": 1,
+    "title": {
+      "en": "Federal Decree on the Simplified Naturalisation of Third-Generation Immigrants",
+      "de": "Bundesbeschluss über die erleichterte Einbürgerung von Personen der dritten Ausländergeneration",
+      "fr": "Arrêté fédéral concernant la naturalisation facilitée des étrangers de la troisième génération",
+      "it": "Decreto federale concernente la naturalizzazione agevolata degli stranieri della terza generazione",
+      "rm": "Conclus federal dals 30 da settember 2016 davart la natiralisaziun facilitada da persunas estras da la terza generaziun"
+    },
+    "doubleMajority": true,
+    "counted": true,
+    "provisional": false,
+    "accepted": true,
+    "yesPercent": 60.41,
+    "turnoutPercent": 46.84,
+    "cantons": {
+      "yes": 17,
+      "no": 6
+    }
+  },
+  {
+    "id": "6080",
+    "date": "2016-11-27",
+    "kind": 3,
+    "title": {
+      "en": "Popular initiative 'For an orderly withdrawal from the nuclear energy programme (Nuclear Withdrawal Initiative)'",
+      "de": "Volksinitiative «Für den geordneten Ausstieg aus der Atomenergie»",
+      "fr": "Initiative populaire «Pour la sortie programmée de l'énergie nucléaire»",
+      "it": "Iniziativa popolare «Per un abbandono pianificato dell'energia nucleare»",
+      "rm": "Iniziativa dal pievel dals 16 da november 2012 «Per l’abandun programmà da l’energia nucleara (Iniziativa per l’abandun da l’energia nucleara)»"
+    },
+    "doubleMajority": true,
+    "counted": true,
+    "provisional": false,
+    "accepted": false,
+    "yesPercent": 45.8,
+    "turnoutPercent": 45.37,
+    "cantons": {
+      "yes": 5,
+      "no": 18
+    }
+  },
+  {
+    "id": "6070",
+    "date": "2016-09-25",
+    "kind": 2,
+    "title": {
+      "en": "Federal Act on the Intelligence Service (Intelligence Service Act, ISA)",
+      "de": "Bundesgesetz über den Nachrichtendienst (Nachrichtendienstgesetz, NDG)",
+      "fr": "Loi fédérale sur le renseignement (Lrens)",
+      "it": "Legge federale sulle attività informative (LAIn)",
+      "rm": "Lescha federala dals 25 da settember 2015 davart il servetsch d’infurmaziun (Lescha davart il servetsch d'infurmaziun, LSI)"
+    },
+    "doubleMajority": false,
+    "counted": true,
+    "provisional": false,
+    "accepted": true,
+    "yesPercent": 65.51,
+    "turnoutPercent": 42.94
+  },
+  {
+    "id": "6060",
+    "date": "2016-09-25",
+    "kind": 3,
+    "title": {
+      "en": "Popular initiative: ‘OASIplus: for a decent old-age pension’",
+      "de": "Volksinitiative «AHVplus: für eine starke AHV»",
+      "fr": "Initiative populaire «AVSplus: pour une AVS forte»",
+      "it": "Iniziativa popolare «AVSplus: per un'AVS forte»",
+      "rm": "Iniziativa dal pievel dals 17 da december 2013 «AVSplus: per ina AVS ferma»"
+    },
+    "doubleMajority": true,
+    "counted": true,
+    "provisional": false,
+    "accepted": false,
+    "yesPercent": 40.6,
+    "turnoutPercent": 43.13,
+    "cantons": {
+      "yes": 5,
+      "no": 18
+    }
+  },
+  {
+    "id": "6050",
+    "date": "2016-09-25",
+    "kind": 3,
+    "title": {
+      "en": "Popular initiative: ‘For a sustainable and resource-efficient economy (Green Economy)’",
+      "de": "Volksinitiative «Für eine nachhaltige und ressourceneffiziente Wirtschaft (Grüne Wirtschaft)»",
+      "fr": "Initiative populaire «Pour une économie durable et fondée sur une gestion efficiente des ressources (économie verte)»",
+      "it": "Iniziativa popolare «Per un'economia sostenibile ed efficiente in materia di gestione delle risorse (economia verde)»",
+      "rm": "Iniziativa dal pievel dals 6 da settember 2012 «Per in’economia duraivla ed effizienta areguard la gestiun da las resursas (economia verda)»"
+    },
+    "doubleMajority": true,
+    "counted": true,
+    "provisional": false,
+    "accepted": false,
+    "yesPercent": 36.43,
+    "turnoutPercent": 43,
+    "cantons": {
+      "yes": 1,
+      "no": 22
+    }
+  },
+  {
+    "id": "6040",
+    "date": "2016-06-05",
+    "kind": 2,
+    "title": {
+      "en": "Amendment to the Asylum Act (AsylA)",
+      "de": "Änderung des Asylgesetzes (AsylG)",
+      "fr": "Modification de la loi sur l'asile (LAsi)",
+      "it": "Modifica della legge sull'asilo (LAsi)",
+      "rm": "Modificaziun dals 25 da settember 2015 da la lescha d’asil (LAsil)"
+    },
+    "doubleMajority": false,
+    "counted": true,
+    "provisional": false,
+    "accepted": true,
+    "yesPercent": 66.78,
+    "turnoutPercent": 46.79
+  },
+  {
+    "id": "6030",
+    "date": "2016-06-05",
+    "kind": 2,
+    "title": {
+      "en": "Amendment to the Reproductive Medicine Act (RMA)",
+      "de": "Bundesgesetz über die medizinisch unterstützte Fortpflanzung (Fortpflanzungsmedizingesetz, FMedG)",
+      "fr": "Loi fédérale sur la procréation médicalement assistée (LPMA)",
+      "it": "Legge federale concernente la procreazione con assistenza medica (Legge sulla medicina della procreazione, LPAM)",
+      "rm": "Modificaziun dals 12 da december 2014 da la lescha federala davart la reproducziun cun assistenza medicala (Lescha davart la medischina da reproducziun, LRAM)"
+    },
+    "doubleMajority": false,
+    "counted": true,
+    "provisional": false,
+    "accepted": true,
+    "yesPercent": 62.42,
+    "turnoutPercent": 46.68
+  },
+  {
+    "id": "6020",
+    "date": "2016-06-05",
+    "kind": 3,
+    "title": {
+      "en": "For fairer transport funding popular initiative",
+      "de": "Volksinitiative «Für eine faire Verkehrsfinanzierung»",
+      "fr": "Initiative populaire «Pour un financement équitable des transports»",
+      "it": "Iniziativa popolare «Per un equo finanziamento dei trasporti»",
+      "rm": "Iniziativa dal pievel dals 10 da mars 2014 «Per ina finanziaziun gista dal traffic»"
+    },
+    "doubleMajority": true,
+    "counted": true,
+    "provisional": false,
+    "accepted": false,
+    "yesPercent": 29.22,
+    "turnoutPercent": 46.78,
+    "cantons": {
+      "yes": 0,
+      "no": 23
+    }
+  },
+  {
+    "id": "6010",
+    "date": "2016-06-05",
+    "kind": 3,
+    "title": {
+      "en": "Popular initiative 'Unconditional basic income'",
+      "de": "Volksinitiative «Für ein bedingungsloses Grundeinkommen»",
+      "fr": "Initiative populaire «Pour un revenu de base inconditionnel»",
+      "it": "Iniziativa popolare «Per un reddito di base incondizionato»",
+      "rm": "Iniziativa dal pievel dals 4 d'october 2013 «Per in’entrada da basa nuncundiziunada»"
+    },
+    "doubleMajority": true,
+    "counted": true,
+    "provisional": false,
+    "accepted": false,
+    "yesPercent": 23.06,
+    "turnoutPercent": 46.95,
+    "cantons": {
+      "yes": 0,
+      "no": 23
+    }
+  },
+  {
+    "id": "6000",
+    "date": "2016-06-05",
+    "kind": 3,
+    "title": {
+      "en": "Popular initiative 'Pro public service'",
+      "de": "Volksinitiative «Pro Service public»",
+      "fr": "Initiative populaire «En faveur du service public»",
+      "it": "Iniziativa popolare «A favore del servizio pubblico»",
+      "rm": "Iniziativa dal pievel dals 30 da matg 2013 «A favur dal servetsch public»"
+    },
+    "doubleMajority": true,
+    "counted": true,
+    "provisional": false,
+    "accepted": false,
+    "yesPercent": 32.38,
+    "turnoutPercent": 46.77,
+    "cantons": {
+      "yes": 0,
+      "no": 23
+    }
+  },
+  {
+    "id": "5990",
+    "date": "2016-02-28",
+    "kind": 2,
+    "title": {
+      "en": "Amendment to the Federal Act on transit Road Traffic in the Alpine Region (renovation of the Gotthard road tunnel)",
+      "de": "Bundesgesetz über den Strassentransitverkehr im Alpengebiet (Sanierung Gotthard-Strassentunnel)",
+      "fr": "Loi fédérale sur le transit routier dans la région alpine (Réfection du tunnel routier du Gothard)",
+      "it": "Legge federale concernente il transito stradale nella regione alpina (Risanamento della galleria autostradale del San Gottardo)",
+      "rm": "Modificaziun dals 26 da settember 2014 da la lescha federala davart il traffic da transit sin via en il territori da las Alps (LTTV) (Sanaziun dal tunnel da via tras il Gottard)"
+    },
+    "doubleMajority": false,
+    "counted": true,
+    "provisional": false,
+    "accepted": true,
+    "yesPercent": 57.01,
+    "turnoutPercent": 63.47
+  },
+  {
+    "id": "5980",
+    "date": "2016-02-28",
+    "kind": 3,
+    "title": {
+      "en": "Popular initiative 'No speculation with foodstuffs'",
+      "de": "Volksinitiative «Keine Spekulation mit Nahrungsmitteln!»",
+      "fr": "Initiative populaire «Pas de spéculation sur les denrées alimentaires»",
+      "it": "Iniziativa popolare «Contro la speculazione sulle derrate alimentari»",
+      "rm": "Iniziativa dal pievel dals 24 da mars 2014 «Nagina speculaziun cun nutriment!»"
+    },
+    "doubleMajority": true,
+    "counted": true,
+    "provisional": false,
+    "accepted": false,
+    "yesPercent": 40.07,
+    "turnoutPercent": 62.91,
+    "cantons": {
+      "yes": 1.5,
+      "no": 21.5
+    }
+  },
+  {
+    "id": "5970",
+    "date": "2016-02-28",
+    "kind": 3,
+    "title": {
+      "en": "Popular initiative 'For the enforcement of the explusion of foreign criminals (enforcement initiative)'",
+      "de": "Volksinitiative «Zur Durchsetzung der Ausschaffung krimineller Ausländer (Durchsetzungsinitiative)»",
+      "fr": "Initiative populaire «Pour le renvoi effectif des étrangers criminels (initiative de mise en oeuvre)»",
+      "it": "Iniziativa popolare «Per l'attuazione dell'espulsione degli stranieri che commettono reati (Iniziativa per l'attuazione)»",
+      "rm": "Iniziativa dal pievel dals 28 da december 2012 «Per il repatriament effectiv da las persunas estras criminalas (Iniziativa per il repatriament effectiv)»"
+    },
+    "doubleMajority": true,
+    "counted": true,
+    "provisional": false,
+    "accepted": false,
+    "yesPercent": 41.15,
+    "turnoutPercent": 63.73,
+    "cantons": {
+      "yes": 4.5,
+      "no": 18.5
+    }
+  },
+  {
+    "id": "5960",
+    "date": "2016-02-28",
+    "kind": 3,
+    "title": {
+      "en": "Popular initiative 'For marriage and family - against the marriage penalty'",
+      "de": "Volksinitiative «Für Ehe und Familie - gegen die Heiratsstrafe»",
+      "fr": "Initiative populaire «Pour le couple et la famille - Non à la pénalisation du mariage»",
+      "it": "Iniziativa popolare «Per il matrimonio e la famiglia - No agli svantaggi per le coppie sposate»",
+      "rm": "Iniziativa dal pievel dals 5 da november 2012 «Per la lètg e la famiglia – Na als dischavantatgs per pèrs maridads»"
+    },
+    "doubleMajority": true,
+    "counted": true,
+    "provisional": false,
+    "accepted": false,
+    "yesPercent": 49.16,
+    "turnoutPercent": 63.25,
+    "cantons": {
+      "yes": 16.5,
+      "no": 6.5
+    }
+  },
+  {
+    "id": "5950",
+    "date": "2015-06-14",
+    "kind": 2,
+    "title": {
+      "en": "Amendment to the Federal Act on Radio and Television",
+      "de": "Bundesgesetz über Radio und Fernsehen",
+      "fr": "Loi fédérale sur la radio et la télévision",
+      "it": "Legge federale sulla radiotelevisione",
+      "rm": "Modificaziun dals 26 da settember 2014 da la lescha federala davart radio e televisiun (LRTV)"
+    },
+    "doubleMajority": false,
+    "counted": true,
+    "provisional": false,
+    "accepted": true,
+    "yesPercent": 50.08,
+    "turnoutPercent": 43.65
+  },
+  {
+    "id": "5940",
+    "date": "2015-06-14",
+    "kind": 3,
+    "title": {
+      "en": "Popular initiative ‘Tax multimillion-franc inheritances for our AHV (inheritance tax reform)’",
+      "de": "Volksinitiative «Millionen-Erbschaften besteuern für unsere AHV (Erbschaftssteuerreform)»",
+      "fr": "Initiative populaire «Imposer les successions de plusieurs millions pour financer notre AVS (Réforme de la fiscalité successorale)»",
+      "it": "Iniziativa popolare «Tassare le eredità milionarie per finanziare la nostra AVS (Riforma dell'imposta sulle successioni)»",
+      "rm": "Iniziativa dal pievel dals 15 da favrer 2013 «Far pajar taglias sin iertas da milliuns per finanziar nossa AVS (Refurma da la taglia sin l’ierta)»"
+    },
+    "doubleMajority": true,
+    "counted": true,
+    "provisional": false,
+    "accepted": false,
+    "yesPercent": 28.96,
+    "turnoutPercent": 43.71,
+    "cantons": {
+      "yes": 0,
+      "no": 23
+    }
+  },
+  {
+    "id": "5930",
+    "date": "2015-06-14",
+    "kind": 3,
+    "title": {
+      "en": "Popular initiative ‘Scholarship initiative’",
+      "de": "Volksinitiative «Stipendieninitiative»",
+      "fr": "Initiative populaire «Initiative sur les bourses d'études»",
+      "it": "Iniziativa popolare «Sulle borse di studio»",
+      "rm": "Iniziativa dal pievel dals 20 da schaner 2012 «Iniziativa davart ils stipendis»"
+    },
+    "doubleMajority": true,
+    "counted": true,
+    "provisional": false,
+    "accepted": false,
+    "yesPercent": 27.46,
+    "turnoutPercent": 43.45,
+    "cantons": {
+      "yes": 0,
+      "no": 23
+    }
+  },
+  {
+    "id": "5920",
+    "date": "2015-06-14",
+    "kind": 1,
+    "title": {
+      "en": "Federal decree on the amendment to the constitutional provision on reproductive medicine and genetic engineering involving human beings",
+      "de": "Bundesbeschluss über die Änderung der Verfassungsbestimmung zur Fortpflanzungsmedizin und Gentechnologie im Humanbereich",
+      "fr": "Arrêté fédéral concernant la modification de l'article constitutionnel relatif à la procréation médicalement assistée et au génie génétique dans le domaine humain",
+      "it": "Decreto federale concernente la modifica dell'articolo costituzionale relativo alla medicina riproduttiva e all'ingegneria genetica in ambito umano",
+      "rm": "Conclus federal dals 12 da december 2014 davart la modificaziun da l’artitgel constituziunal concernent la medischina da reproducziun e la tecnologia da gens en il sectur uman"
+    },
+    "doubleMajority": true,
+    "counted": true,
+    "provisional": false,
+    "accepted": true,
+    "yesPercent": 61.93,
+    "turnoutPercent": 43.51,
+    "cantons": {
+      "yes": 18.5,
+      "no": 4.5
+    }
+  },
+  {
+    "id": "5910",
+    "date": "2015-03-08",
+    "kind": 3,
+    "title": {
+      "en": "Popular initiative 'Energy tax instead of VAT'",
+      "de": "Volksinitiative «Energie- statt Mehrwertsteuer»",
+      "fr": "Initiative populaire «Remplacer la taxe sur la valeur ajoutée par une taxe sur l'énergie»",
+      "it": "Iniziativa popolare «Imposta sull'energia invece dell'IVA»",
+      "rm": "Iniziativa dal pievel dals 17 da december 2012 «Taglia sin l’energia empè da la taglia sin la plivalur»"
+    },
+    "doubleMajority": true,
+    "counted": true,
+    "provisional": false,
+    "accepted": false,
+    "yesPercent": 8.03,
+    "turnoutPercent": 42.06,
+    "cantons": {
+      "yes": 0,
+      "no": 23
+    }
+  },
+  {
+    "id": "5900",
+    "date": "2015-03-08",
+    "kind": 3,
+    "title": {
+      "en": "Popular initiative 'Strengthen families! Tax-free child and educational allowances'",
+      "de": "Volksinitiative «Familien stärken! Steuerfreie Kinder- und Ausbildungszulagen»",
+      "fr": "Initiative populaire «Aider les familles! Pour des allocations pour enfant et des allocations de formation professionnelle exonérées de l'impôt»",
+      "it": "Iniziativa popolare «Sostenere le famiglie! Esentare dalle imposte gli assegni per i figli e gli assegni di formazione»",
+      "rm": "Iniziativa dal pievel dals 5 da november 2012 «Sustegnair las famiglias! Nagina taglia sin supplements per uffants e sin supplements da scolaziun»"
+    },
+    "doubleMajority": true,
+    "counted": true,
+    "provisional": false,
+    "accepted": false,
+    "yesPercent": 24.58,
+    "turnoutPercent": 42.07,
+    "cantons": {
+      "yes": 0,
+      "no": 23
+    }
+  }
+]

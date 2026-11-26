@@ -8,15 +8,47 @@ import {
   type ExploreColumn,
   type ExploreColumnKey,
 } from "@/lib/config/places/explore-columns";
+import { FEDERAL_VOTES, VOTE_METRICS, type FederalVote } from "@/lib/config/places/federal-votes";
 
 import type { PlaceSeries } from "@/lib/statistics/read";
 
-export { EXPLORE_COLUMNS, type ExploreColumn, type ExploreColumnKey };
+export {
+  EXPLORE_COLUMNS,
+  FEDERAL_VOTES,
+  type ExploreColumn,
+  type ExploreColumnKey,
+  type FederalVote,
+};
 
 export const EXPLORE_METRICS = [...new Set(EXPLORE_COLUMNS.map((c) => c.metric))];
 
-export const columnOf = (key: string | undefined, fallback: string): ExploreColumn =>
-  EXPLORE_COLUMNS.find((c) => c.key === key) ?? EXPLORE_COLUMNS.find((c) => c.key === fallback)!;
+/** A counted federal vote's yes share, as a column. */
+export const voteColumn = (vote: FederalVote): ExploreColumn => ({
+  key: `vote-${vote.id}`,
+  metric: VOTE_METRICS.yes,
+  variant: vote.id,
+  kind: "latest",
+  percent: true,
+  log: false,
+});
+
+/** The vote a column reads, if it reads one. */
+export const voteOf = (column: ExploreColumn): FederalVote | undefined =>
+  column.variant === undefined ? undefined : FEDERAL_VOTES.find((v) => v.id === column.variant);
+
+/** The column a key in the address names: a fixed one, or a counted vote's. */
+export const columnOf = (key: string | undefined, fallback: string): ExploreColumn => {
+  const fixed = EXPLORE_COLUMNS.find((c) => c.key === key);
+  if (fixed) return fixed;
+  const vote = key?.startsWith("vote-")
+    ? FEDERAL_VOTES.find((v) => v.counted && `vote-${v.id}` === key)
+    : undefined;
+  return vote ? voteColumn(vote) : EXPLORE_COLUMNS.find((c) => c.key === fallback)!;
+};
+
+/** Where a column's series sit in the loaded map: by metric, and variant where it has one. */
+export const seriesKey = (column: ExploreColumn): string =>
+  column.variant === undefined ? column.metric : `${column.metric}#${column.variant}`;
 
 export interface ExploreRow {
   jurisdictionId: string;
@@ -47,7 +79,7 @@ export function exploreRows(
 ): ExploreRow[] {
   const rows = new Map<string, ExploreRow>();
   for (const column of columns) {
-    for (const s of series.get(column.metric) ?? []) {
+    for (const s of series.get(seriesKey(column)) ?? []) {
       const value = columnValue(column, s);
       if (value === undefined || !Number.isFinite(value)) continue;
       let row = rows.get(s.jurisdictionId);

@@ -598,7 +598,8 @@
       "coverageLink": "Was Orte abdeckt und wie aktuell jede Quelle ist →",
       "worldLink": "Jedes Land und jedes Gebiet →",
       "taxLink": "Was die Steuer Sie kosten würde, Ort für Ort →",
-      "exploreLink": "Jede Schweizer Gemeinde in Zahlen: eine Tabelle und je zwei Werte gegeneinander →"
+      "exploreLink": "Jede Schweizer Gemeinde in Zahlen: eine Tabelle und je zwei Werte gegeneinander →",
+      "votesLink": "Wie jede Gemeinde seit 2015 bei jeder eidgenössischen Volksabstimmung gestimmt hat →"
     },
     "compareLink": "Mit anderen Orten vergleichen →",
     "compare": {
@@ -938,7 +939,42 @@
         "growth": "Veränderung seit 2020",
         "foreign": "Ausländische Staatsangehörige",
         "aged65": "65 Jahre und älter"
-      }
+      },
+      "voteColumn": "{date}: {title}",
+      "figures": "Kennzahlen",
+      "votes": "Eidgenössische Volksabstimmungen",
+      "voteAccepted": "Abgestimmt am {date}: angenommen, mit {yes} % Ja schweizweit.",
+      "voteRejected": "Abgestimmt am {date}: abgelehnt, mit {yes} % Ja schweizweit.",
+      "allVotes": "Alle eidgenössischen Abstimmungen →",
+      "voteAxis": "Ja, Abstimmung vom {date}"
+    },
+    "votes": {
+      "title": "Eidgenössische Volksabstimmungen",
+      "intro": "Jede eidgenössische Volksabstimmung seit 2015, mit dem Ja des Volkes, den Ständen, wo beide nötig waren, und dem Ergebnis jeder Gemeinde. Öffnen Sie eine Vorlage, um das Ergebnis jeder Gemeinde neben ihren Kennzahlen zu sehen.",
+      "summary": "{count} Vorlagen an {days} Abstimmungstagen; {accepted} angenommen.",
+      "accepted": "Angenommen",
+      "rejected": "Abgelehnt",
+      "yes": "{yes} Ja",
+      "cantons": "Stände {yes} zu {no}",
+      "turnout": "Stimmbeteiligung {turnout}",
+      "provisional": "provisorisches Ergebnis",
+      "next": "Nächster Abstimmungstag: {date}",
+      "source": "Ergebnisse: Bundesamt für Statistik (BFS), eidgenössische Volksabstimmungen, nach Gemeinden im heutigen Stand. Stimmen aus dem Ausland werden nach Kanton gezählt und nicht nach Gemeinde gezeigt.",
+      "explore": "Jede Gemeinde in Zahlen",
+      "deciding": "Stichfrage: {share} bevorzugten die Initiative"
+    },
+    "communeData": {
+      "title": "{place} in Zahlen",
+      "rank": "Rang {rank} von {of}, höchster Wert zuerst ({year})",
+      "votesTitle": "Wie {place} gestimmt hat",
+      "along": "Bei {along} von {count} eidgenössischen Abstimmungen stimmte eine Mehrheit in {place} gleich wie das Volk insgesamt.",
+      "date": "Datum",
+      "proposal": "Vorlage",
+      "here": "Ja hier",
+      "country": "Ja schweizweit",
+      "moreVotes": "{count} frühere Abstimmungen",
+      "explore": "Mit jeder Gemeinde vergleichen",
+      "allVotes": "Alle eidgenössischen Abstimmungen"
     }
   },
   "AuthError": {

@@ -3,12 +3,15 @@ import type { Locale } from "@/i18n/routing";
 import PageLayout from "@/components/ui/page-layout";
 import {
   EXPLORE_COLUMNS,
+  FEDERAL_VOTES,
   axisPosition,
   axisTicks,
   correlation,
+  voteOf,
   type ExploreColumn,
   type ExploreRow,
 } from "@/lib/places/explore";
+import { voteTitle } from "@/lib/places/federal-votes";
 import { placeHref } from "@/lib/places/place-href";
 import type { PlaceSeries } from "@/lib/statistics/read";
 import type { PlacesTranslator } from "./translator";
@@ -16,6 +19,8 @@ import type { PlacesTranslator } from "./translator";
 interface ExploreViewProps {
   /** Every commune, in the order the table shows them. */
   rows: ExploreRow[];
+  /** The table's columns: the fixed ones, then any vote chosen. */
+  columns: readonly ExploreColumn[];
   x: ExploreColumn;
   y: ExploreColumn;
   sort: string;
@@ -39,6 +44,7 @@ const FIRST = 50;
  */
 export default function ExploreView({
   rows,
+  columns,
   x,
   y,
   sort,
@@ -53,7 +59,23 @@ export default function ExploreView({
     c.percent
       ? `${v.toLocaleString(locale, { maximumFractionDigits: 1, minimumFractionDigits: 1 })} %`
       : Math.round(v).toLocaleString(locale);
-  const label = (c: ExploreColumn) => t(`explore.columns.${c.key}`);
+  const fixedLabel = (key: string) =>
+    t(`explore.columns.${key as (typeof EXPLORE_COLUMNS)[number]["key"]}`);
+  /** A column's name; a vote's is its day and title, shortened where a table head has no room. */
+  const label = (c: ExploreColumn, short = false) => {
+    const vote = voteOf(c);
+    if (!vote) return fixedLabel(c.key);
+    const title = voteTitle(vote, locale);
+    const name = short && title.length > 48 ? `${title.slice(0, 46)}…` : title;
+    return t("explore.voteColumn", { date: vote.date, title: name });
+  };
+  /** An axis is named briefly: a vote by its day, its title shown above the plot. */
+  const axisLabel = (c: ExploreColumn) => {
+    const vote = voteOf(c);
+    return vote ? t("explore.voteAxis", { date: vote.date }) : label(c);
+  };
+  const counted = FEDERAL_VOTES.filter((v) => v.counted);
+  const chosenVotes = [x, y].map(voteOf).filter((v, i, all) => v && all.indexOf(v) === i);
   /** This page's address with some of its parameters changed. */
   const href = (change: Record<string, string | null>) => {
     const p = new URLSearchParams({ x: x.key, y: y.key, sort, dir });
@@ -95,11 +117,23 @@ export default function ExploreView({
             >
               {t(`explore.${axis}Label`)}
               <select name={axis} defaultValue={(axis === "x" ? x : y).key} className="field">
-                {EXPLORE_COLUMNS.map((c) => (
-                  <option key={c.key} value={c.key}>
-                    {label(c)}
-                  </option>
-                ))}
+                <optgroup label={t("explore.figures")}>
+                  {EXPLORE_COLUMNS.map((c) => (
+                    <option key={c.key} value={c.key}>
+                      {label(c)}
+                    </option>
+                  ))}
+                </optgroup>
+                <optgroup label={t("explore.votes")}>
+                  {counted.map((v) => (
+                    <option key={v.id} value={`vote-${v.id}`}>
+                      {t("explore.voteColumn", {
+                        date: v.date,
+                        title: voteTitle(v, locale).slice(0, 90),
+                      })}
+                    </option>
+                  ))}
+                </optgroup>
               </select>
             </label>
           ))}
@@ -110,13 +144,31 @@ export default function ExploreView({
           </button>
         </form>
 
+        {chosenVotes.map((vote) =>
+          vote ? (
+            <p key={vote.id} className="text-sm text-fg-secondary">
+              <span className="text-fg-primary">{voteTitle(vote, locale)}</span>{" "}
+              {t(vote.accepted ? "explore.voteAccepted" : "explore.voteRejected", {
+                date: vote.date,
+                yes: (vote.yesPercent ?? 0).toLocaleString(locale, {
+                  maximumFractionDigits: 1,
+                  minimumFractionDigits: 1,
+                }),
+              })}{" "}
+              <Link href="/places/votes" className="hover:underline">
+                {t("explore.allVotes")}
+              </Link>
+            </p>
+          ) : null,
+        )}
+
         {plotted.length === 0 ? (
           <p className="text-fg-secondary">{t("explore.empty")}</p>
         ) : (
           <figure id="plot" className="ck-chart space-y-3">
             <div className="grid grid-cols-[auto_1fr] gap-x-3">
               <p className="mb-0 self-center text-sm text-fg-secondary [writing-mode:vertical-rl] rotate-180">
-                {label(y)}
+                {axisLabel(y)}
                 {y.log ? ` (${t("explore.logScale")})` : ""}
               </p>
               <div className="space-y-2">
@@ -181,7 +233,7 @@ export default function ExploreView({
                   ) : null}
                 </div>
                 <p className="mb-0 ml-14 pt-5 text-center text-sm text-fg-secondary">
-                  {label(x)}
+                  {axisLabel(x)}
                   {x.log ? ` (${t("explore.logScale")})` : ""}
                 </p>
               </div>
@@ -208,7 +260,7 @@ export default function ExploreView({
             <thead>
               <tr className="text-left text-fg-tertiary">
                 <th className="py-1 pr-4 font-normal">{t("explore.commune")}</th>
-                {EXPLORE_COLUMNS.map((c) => {
+                {columns.map((c) => {
                   const active = c.key === sort;
                   const next = active && dir === "desc" ? "asc" : "desc";
                   return (
@@ -221,7 +273,7 @@ export default function ExploreView({
                         href={href({ sort: c.key, dir: next })}
                         className={`hover:underline ${active ? "text-fg-primary" : ""}`}
                       >
-                        {label(c)}
+                        {label(c, true)}
                         {active ? (dir === "asc" ? " ↑" : " ↓") : ""}
                       </Link>
                     </th>
@@ -247,12 +299,12 @@ export default function ExploreView({
                       row.name
                     )}
                   </th>
-                  {EXPLORE_COLUMNS.map((c) => (
+                  {columns.map((c) => (
                     <td key={c.key} className="py-1 pr-4 text-right tabular-nums">
                       {row.values[c.key] === undefined ? "–" : fmt(c, row.values[c.key]!)}
                     </td>
                   ))}
-                  <td className="py-1 text-right">
+                  <td className="whitespace-nowrap py-1 text-right">
                     <Link
                       href={`${href({ hl: row.code })}#plot`}
                       className="text-fg-tertiary hover:underline"

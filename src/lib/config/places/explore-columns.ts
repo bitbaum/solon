@@ -4,13 +4,17 @@
  */
 
 /** The columns the explorer offers, by the key its address and its messages use. */
-export type ExploreColumnKey = "population" | "growth" | "foreign" | "aged65";
+export type FixedColumnKey = "population" | "growth" | "foreign" | "aged65";
+/** A fixed column, or one federal vote's yes share (`vote-<FSO number>`). */
+export type ExploreColumnKey = FixedColumnKey | `vote-${string}`;
 
 /** A column the explorer offers: a stored metric, or one derived from it. */
 export interface ExploreColumn {
   key: ExploreColumnKey;
   /** The stored metric it reads. */
   metric: string;
+  /** The metric's variant (the proposal a vote result is of); absent for plain figures. */
+  variant?: string;
   /** `latest`: the newest value. `change`: the change between `from` and the newest year, in per cent. */
   kind: "latest" | "change";
   from?: number;
@@ -20,7 +24,7 @@ export interface ExploreColumn {
   log: boolean;
 }
 
-export const EXPLORE_COLUMNS: readonly ExploreColumn[] = [
+export const EXPLORE_COLUMNS: readonly (ExploreColumn & { key: FixedColumnKey })[] = [
   { key: "population", metric: "population.residents", kind: "latest", percent: false, log: true },
   {
     key: "growth",

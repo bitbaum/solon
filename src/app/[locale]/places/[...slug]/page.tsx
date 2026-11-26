@@ -31,6 +31,10 @@ import { hyphenated } from "@/lib/places/world-slug-redirects";
 import { countryPlaceId, loadProfileFigures } from "@/lib/places/profile-figures";
 import { recentChanges } from "@/lib/law/recent";
 import { WORLD_PACK } from "@/lib/config/places/countries/world";
+import PlaceCommuneData from "@/components/places/place-commune-data";
+import { loadPlaceVotes } from "@/lib/places/federal-votes";
+import { loadPlaceNumbers } from "@/lib/places/place-numbers";
+import { placeLabels } from "@/lib/statistics/read";
 
 // Rendered on every visit. ISR was tried and left (2026-11-12): Next keeps every rendered URL on
 // the server's disk, a few thousand places in five languages and any made-up path besides, with
@@ -146,6 +150,14 @@ export default async function PlacePage({ params }: { params: Params }) {
     const budget = await budgetLink(country, locale);
     const profile = await profileOf(country, locale);
     const hero = placeViewHero({ view, country: country?.slug ?? null, profile, law, t });
+    const [numbers, votes] = await Promise.all([
+      loadPlaceNumbers(db, view.id),
+      loadPlaceVotes(db, view.id),
+    ]);
+    const code =
+      numbers.length > 0 || votes.length > 0
+        ? ((await placeLabels(db, placesConfig, [view.id], locale)).get(view.id)?.code ?? null)
+        : null;
     return (
       <PlaceProfile
         view={view}
@@ -162,6 +174,16 @@ export default async function PlacePage({ params }: { params: Params }) {
           today(),
           locale,
         )}
+        local={
+          <PlaceCommuneData
+            place={view.name}
+            code={code}
+            numbers={numbers}
+            votes={votes}
+            locale={locale}
+            t={t}
+          />
+        }
         locale={locale}
         t={t}
       />

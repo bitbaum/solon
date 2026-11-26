@@ -598,7 +598,8 @@
       "coverageLink": "Cosa coprono i luoghi e quanto è aggiornata ogni fonte →",
       "worldLink": "Ogni paese e ogni territorio →",
       "taxLink": "Quanto ti costerebbe l'imposta, luogo per luogo →",
-      "exploreLink": "Ogni comune svizzero in cifre: una tabella e due cifre l'una contro l'altra →"
+      "exploreLink": "Ogni comune svizzero in cifre: una tabella e due cifre l'una contro l'altra →",
+      "votesLink": "Come ogni comune ha votato in ogni votazione popolare federale dal 2015 →"
     },
     "compareLink": "Confronta con altri luoghi →",
     "compare": {
@@ -938,7 +939,42 @@
         "growth": "Variazione dal 2020",
         "foreign": "Cittadini stranieri",
         "aged65": "65 anni e più"
-      }
+      },
+      "voteColumn": "{date}: {title}",
+      "figures": "Cifre",
+      "votes": "Votazioni popolari federali",
+      "voteAccepted": "Votato il {date}: accettato, con il {yes} % di sì in tutto il Paese.",
+      "voteRejected": "Votato il {date}: respinto, con il {yes} % di sì in tutto il Paese.",
+      "allVotes": "Tutte le votazioni federali →",
+      "voteAxis": "Sì, votazione del {date}"
+    },
+    "votes": {
+      "title": "Votazioni popolari federali",
+      "intro": "Ogni votazione popolare federale dal 2015, con il sì del popolo, i Cantoni dove era richiesta la doppia maggioranza e il voto di ogni comune. Aprite un oggetto per vedere il risultato di ogni comune accanto alle sue cifre.",
+      "summary": "{count} oggetti in {days} giorni di votazione; {accepted} accettati.",
+      "accepted": "Accettato",
+      "rejected": "Respinto",
+      "yes": "{yes} di sì",
+      "cantons": "Cantoni {yes} a {no}",
+      "turnout": "partecipazione {turnout}",
+      "provisional": "risultato provvisorio",
+      "next": "Prossimo giorno di votazione: {date}",
+      "source": "Risultati: Ufficio federale di statistica (UST), votazioni popolari federali, per comune nello stato attuale. I voti dall’estero sono contati per Cantone e non figurano per comune.",
+      "explore": "Ogni comune in cifre",
+      "deciding": "Domanda risolutiva: il {share} ha preferito l’iniziativa"
+    },
+    "communeData": {
+      "title": "{place} in cifre",
+      "rank": "posto {rank} su {of}, dal valore più alto ({year})",
+      "votesTitle": "Come ha votato {place}",
+      "along": "In {along} delle {count} votazioni federali, una maggioranza a {place} ha votato come il popolo nel suo insieme.",
+      "date": "Data",
+      "proposal": "Oggetto",
+      "here": "Sì qui",
+      "country": "Sì in Svizzera",
+      "moreVotes": "{count} votazioni precedenti",
+      "explore": "Confronta con ogni comune",
+      "allVotes": "Tutte le votazioni federali"
     }
   },
   "AuthError": {
