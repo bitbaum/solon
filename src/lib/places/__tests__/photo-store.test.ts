@@ -5,6 +5,8 @@ import {
   photoBytes,
   photoStep,
   photoUrl,
+  legacyObjectKeyFor,
+  objectKeyFor,
   placePhotoBase,
   shownWidths,
   type PhotoBytes,
@@ -35,21 +37,42 @@ function memoryKeep() {
 }
 
 describe("photo addresses", () => {
+  const inBucket = new Set<string>();
+  const has = (key: string) => inBucket.has(key);
+
   it("serves through Solon's route while no public base is set", () => {
     expect(placePhotoBase(undefined, undefined)).toBeNull();
-    expect(photoUrl(photo, 960, null)).toBe("/api/place-photo/960/Cervino%20cloud.jpg");
+    expect(photoUrl(photo, 960, null, () => true)).toBe("/api/place-photo/960/Cervino%20cloud.jpg");
   });
 
-  it("points straight at the bucket's object when one is", () => {
-    const base = placePhotoBase("https://media.example/", "1");
+  it("uses the route for a photograph the bucket is not known to hold", () => {
+    const base = placePhotoBase("https://media.example/", undefined);
     expect(base).toBe("https://media.example");
-    expect(photoUrl(photo, 1000, base)).toBe(
-      "https://media.example/place-photos/Cervino%20cloud.jpg%401280",
-    );
+    expect(photoUrl(photo, 1000, base, has)).toBe("/api/place-photo/1280/Cervino%20cloud.jpg");
   });
 
-  it("keeps the route by default, while the bucket fills", () => {
-    expect(placePhotoBase("https://media.example", undefined)).toBeNull();
+  it("points straight at the bucket once it holds that photograph at that width", () => {
+    inBucket.add(objectKeyFor("Cervino cloud.jpg@1280"));
+    const url = photoUrl(photo, 1000, "https://media.example", has);
+    expect(url).toBe(`https://media.example/${objectKeyFor("Cervino cloud.jpg@1280")}`);
+    // Another width of the same photograph is not there yet.
+    expect(photoUrl(photo, 1920, "https://media.example", has)).toMatch(/^\/api\/place-photo\//);
+  });
+
+  it("keeps every photograph on the route with the kill switch", () => {
+    expect(placePhotoBase("https://media.example", "0")).toBeNull();
+  });
+
+  it("names objects so the public address needs no decoding", () => {
+    for (const file of ["Cervino cloud.jpg", "Zürich @ night (1).jpg", "100%_ü+é.png"]) {
+      const key = objectKeyFor(`${file}@960`);
+      expect(key).toMatch(/^place-photos\/v2\/[0-9a-f]{24}\/960$/);
+      expect(encodeURI(key)).toBe(key);
+    }
+    expect(objectKeyFor("a.jpg@960")).not.toBe(objectKeyFor("b.jpg@960"));
+    // The width is the part after the LAST @: a file name may hold one.
+    expect(objectKeyFor("x@y.jpg@500")).toMatch(/\/500$/);
+    expect(legacyObjectKeyFor("Cervino cloud.jpg@960")).toBe("place-photos/Cervino cloud.jpg@960");
   });
 
   it("names the widths a page draws, which the bucket must hold", () => {

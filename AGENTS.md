@@ -179,13 +179,32 @@ the rest.
   fails while the manifest lags. Draw one with `MediaImage`
   (`src/lib/media/media-image.tsx`), never bare `next/image`: it serves AVIF
   with a WebP fallback and keeps the blur.
-- Place photographs are objects `place-photos/<Commons file>@<width>` in the
-  same bucket. They stay on `/api/place-photo` by default, which copies a
-  photograph held only in `place_photo_bytes` into the bucket the first time
-  it is asked for. Direct addresses are a later, explicit step:
-  `PLACE_PHOTOS_DIRECT=1`, once `pnpm run places:photos:to-r2` (dry run by
-  default; `--apply` copies from the database, then reads the rest from
-  Commons) reports nothing missing.
+- Place photographs live in the bucket only, as
+  `place-photos/v2/<sha256 of the Commons file name, 24 hex>/<width>`: only
+  `[0-9a-z/]`, so the public address is the key and needs no decoding. An
+  object under the old raw key (`place-photos/<file>@<width>`) is copied to
+  its current key inside the bucket the first time it is read. With a bucket
+  configured nothing writes `place_photo_bytes` any more; it is only read, and
+  the app drains it by itself (`src/lib/places/photo-drain.ts`, started from
+  `src/instrumentation.ts`, under a Postgres advisory lock): batches of 8 at
+  about 512 kB/s, each row deleted only after a HEAD shows the bucket holds
+  the same length, type and MD5; errors back off up to 15 minutes; the empty
+  table is TRUNCATEd (or, if the app's role may not, left to autovacuum).
+  `/api/health` shows `placePhotos` (rows and bytes left, how it ended).
+  `PHOTO_DRAIN=0` stops it; `PHOTO_DRAIN_KBPS` sets the pace.
+- A page draws a place photograph straight from the bucket only when a public
+  base is set AND the bucket is known to hold that photograph at that width
+  (`photo-bucket-index.ts`: a listing every 15 minutes, plus every write);
+  otherwise `/api/place-photo`, which puts it in the bucket for next time.
+  `PLACE_PHOTOS_DIRECT=0` is the kill switch. The share card reads the
+  bucket only. `pnpm run places:photos:to-r2` (dry run by default) reads
+  photographs the bucket lacks from Commons ahead of readers; optional.
+- **One manual item left:** dropping the then-empty `place_photo_bytes`.
+  `apply-schema.sh` (Loki) refuses any pending migration with `DROP TABLE`
+  and aborts the deploy, so the drop is applied by hand on the box and its tag
+  recorded in `_deploy_schema_history`, then removed from
+  `src/lib/db/places-schema.ts` in the same change. Until then the table stays,
+  empty and truncated.
 - `src/lib/media/` and its scripts import nothing from the app: Heidi has
   the same pipeline, and both are to move into `@bitbaum/sitekit`. That
   extraction is pending; until it lands, change the two copies together.
