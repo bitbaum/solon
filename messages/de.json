@@ -1175,7 +1175,20 @@
       "revisionRow": "Fassung {revision} · {date} · {support}",
       "chain": "Jeder Vorschlag und jede Unterstützung ist ein Eintrag in einer einzigen Hashkette, die jede Person überprüfen kann.",
       "chainLink": "Die Kette lesen",
-      "routeShare": "Unterschriften von {who} im Umfang von {percent} % von {of}"
+      "routeShare": "Unterschriften von {who} im Umfang von {percent} % von {of}",
+      "realHere": "Was es hier braucht, damit es Wirklichkeit wird",
+      "caseRoutes": "Wenn Sie selbst gebüsst wurden",
+      "caseRoutesIntro": "Diese Wege ändern das Gesetz nicht. Mit ihnen wehrt sich eine Person gegen eine Busse, die nach ihm ausgesprochen wurde.",
+      "openTo": {
+        "everyone": "Offen für alle: weder Bürgerrecht noch Stimmrecht nötig",
+        "voters": "Nur für Stimmberechtigte hier",
+        "members": "Eingereicht von einem Mitglied des Parlaments",
+        "person_concerned": "Für die Person, an die sich die Busse richtet"
+      },
+      "writeLetter": {
+        "petition": "Petition schreiben",
+        "single_initiative": "Einzelinitiative schreiben"
+      }
     },
     "list": {
       "metaTitle": "Vorgeschlagene Änderungen des Rechts",
@@ -1201,6 +1214,34 @@
         "three": "Wie könnte der Wortlaut klarer gefasst werden?"
       },
       "startersTitle": "Fragen für den Anfang"
+    },
+    "letter": {
+      "title": "Den Brief schreiben",
+      "back": "Zurück zum Vorschlag",
+      "none": "Für die Wege dieses Orts kann Solon noch keinen Brief entwerfen. Die Wege auf der Seite des Vorschlags sagen, an wen Sie sich wenden.",
+      "which": "Welcher Brief",
+      "voterQuestion": "Sind Sie Schweizerin oder Schweizer, stimmberechtigt und wohnen in {place}?",
+      "yes": "Ja",
+      "no": "Nein",
+      "notOpen": "Dann steht Ihnen die {route} nicht offen. Die {other} steht allen offen, mit oder ohne Schweizer Pass, und trägt denselben Vorschlag.",
+      "switchTo": "Stattdessen die {route} schreiben",
+      "to": "An",
+      "you": "Ihre Angaben",
+      "private": "Was Sie hier eingeben, bleibt auf diesem Gerät. Brief und PDF entstehen in Ihrem Browser; nichts davon wird an Solon gesendet oder gespeichert, und es ist weg, sobald Sie die Seite schliessen.",
+      "field": {
+        "name": "Vor- und Nachname",
+        "street": "Strasse und Nummer",
+        "town": "PLZ und Ort",
+        "email": "E-Mail (freiwillig)"
+      },
+      "preview": "Der Brief",
+      "addressSource": "Adresse, wie die Behörde sie veröffentlicht:",
+      "download": "PDF herunterladen",
+      "answerFirst": "Beantworten Sie zuerst die Frage oben, oder schreiben Sie die Petition.",
+      "fillFirst": "Geben Sie Name und Adresse ein, um es herunterzuladen.",
+      "failed": "Das PDF konnte in diesem Browser nicht erstellt werden. Den Text oben können Sie in einen eigenen Brief kopieren.",
+      "send": "Drucken, von Hand unterschreiben und an die Adresse oben senden oder dort abgeben. Sie senden ihn selbst; Solon sendet nichts in Ihrem Namen.",
+      "neutral": "Solon nimmt zum Vorschlag nicht Stellung. Die gezählte Unterstützung zeigt, dass Menschen die Änderung wollen; sie ist keine Unterschriftensammlung im Sinne des Gesetzes."
     }
   },
   "LostPassword": {

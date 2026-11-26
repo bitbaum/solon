@@ -100,6 +100,24 @@ route's bar beside Solon's count and never adds them up.
 Writes go through `resolveActor` (`src/lib/auth/actor.ts`): a signature in the
 body, or the signed-in account on a same-origin request.
 
+A signer computes the content hash from the act as `GET /api/v1/law/acts/{id}`
+gives it: `version.id` is the base version, and each change's `baseHash` is the
+sha256 of the provision's `text`. `scripts/amendment-file.ts` does this and
+files a spec signed with the signer's own key.
+
+## Handing a proposal on
+
+`src/lib/config/law/routes.ts` says, per route, whom it is open to
+(`openTo`), whether it changes the law or is one person's own case
+(`purpose`), and, where Solon drafts a letter, the letter's addressees with the
+page that publishes each address and the sentences the place's law makes it
+say (`letter`). `src/lib/law/amend/letter.ts` turns a proposal and the
+writer's details into the letter; `letter-pdf.ts` makes the PDF. Both run in
+the writer's browser (`/law/amendments/{id}/letter`): the name and address are
+never sent to Solon, never stored, and the page is not indexed. A route open
+only to voters is offered beside one open to everyone, so nobody is left at a
+route they cannot take.
+
 ## Known limits, stated so they are not mistaken for features
 
 - **One person, two names.** A person who supports once with their account and
