@@ -1615,7 +1615,9 @@
       "exploreChange": "Variazione dal {period}",
       "exploreReset": "Mostrare di nuovo tutto",
       "exploreLast": "Almeno un luogo resta nel grafico",
-      "numbers": "Mostrare i dati, ognuno con la sua fonte"
+      "numbers": "Mostrare i dati, ognuno con la sua fonte",
+      "plainTitle": "Che cosa significa",
+      "carefulTitle": "Attenzione a"
     },
     "view": {
       "metaTitle": "Vista salvata · {metric}",

@@ -2196,7 +2196,9 @@
       "exploreChange": "Change since {period}",
       "exploreReset": "Show everything again",
       "exploreLast": "At least one place stays on the chart",
-      "numbers": "Show the numbers, each with its source"
+      "numbers": "Show the numbers, each with its source",
+      "plainTitle": "What this means",
+      "carefulTitle": "Careful with"
     },
     "view": {
       "metaTitle": "Saved view · {metric}",
