@@ -122,7 +122,7 @@ Solon strengthens both.
 **Exit:** comparison makes leaving an informed choice instead of a leap. And inside Solon, a member or a whole group can leave and take their history with them.
 
 ```mermaid
-flowchart LR
+flowchart TD
   subgraph Voice
     V1["Propose a change<br/>to any article"] --> V2["Vote on the record"]
   end
