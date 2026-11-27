@@ -5,16 +5,26 @@ import { STATISTIC_RECORDS } from "@/lib/config/statistics/records";
 import { DIMENSIONS } from "@/lib/config/statistics/dimensions";
 import { numericOf } from "@/lib/config/statistics/world";
 import { defineDimensions, measuresOf, type DimensionInput } from "../dimensions";
-import { filterEvents, pivotYear } from "../event-page";
+import {
+  decadesOf,
+  EVENTS_PER_PAGE,
+  eventsHref,
+  eventsQuery,
+  nearestEvents,
+  parseEventsFilter,
+  pivotYear,
+} from "../event-page";
 import { scoreAxis, weightsFromQuery, type Axis } from "../axes";
 import { qualityOfObsStatus } from "@/lib/places/adapters/oecd-sdmx";
 import { assessSeries } from "../quality";
 import { customAxisFromQuery, parallelData, scatterPoints } from "../compare";
 import { placesFromQuery, specQuery } from "../metric-page";
 import {
+  changedLaw,
   chartValue,
   compareAround,
   eventPath,
+  eventsForSeries,
   findStatistic,
   metricFromSlug,
   metricSlug,
@@ -381,17 +391,89 @@ describe("the numbers around a change", () => {
     expect(windowAround([], 2025, 3)).toEqual({ from: 2022, to: 2028 });
   });
 
-  it("opens an event by its slug and filters the list by place and kind", () => {
+  it("opens an event by its slug and pivots on the year the change applies", () => {
     expect(eventPath("x-y")).toBe("/statistics/event/x-y");
-    const rows = [
-      { placeCode: "EE", body: { category: "statute" } },
-      { placeCode: "CH", body: { category: "referendum" } },
-    ] as never;
-    expect(filterEvents(rows, { place: "CH" })).toHaveLength(1);
-    expect(filterEvents(rows, { kind: "statute", place: "EE" })).toHaveLength(1);
-    expect(filterEvents(rows, {})).toHaveLength(2);
     expect(pivotYear({ on: "2023-06-19", effective: "2025-01-01" })).toBe(2025);
     expect(pivotYear({ on: "2011-02-13" })).toBe(2011);
+  });
+
+  it("reads the list's filter from its address and narrows nothing on what it cannot read", () => {
+    expect(parseEventsFilter({})).toEqual({ place: "", kind: "", series: "", decade: "", page: 1 });
+    const filter = parseEventsFilter({
+      place: "CH",
+      kind: "referendum",
+      series: "tax.revenue.general",
+      decade: "1990",
+      page: "3",
+    });
+    expect(eventsQuery(filter)).toEqual({
+      place: "CH",
+      kind: "referendum",
+      series: "tax.revenue.general",
+      fromYear: 1990,
+      toYear: 1999,
+      limit: EVENTS_PER_PAGE,
+      offset: 2 * EVENTS_PER_PAGE,
+    });
+    expect(parseEventsFilter({ decade: "1994", page: "0" })).toMatchObject({ decade: "", page: 1 });
+    expect(parseEventsFilter({ page: "x" }).page).toBe(1);
+    expect(eventsQuery(parseEventsFilter({}))).toEqual({ limit: EVENTS_PER_PAGE, offset: 0 });
+  });
+
+  it("keeps the filter from one page of the list to the next", () => {
+    const filter = parseEventsFilter({ place: "CH", decade: "2010" });
+    expect(eventsHref(filter, 2)).toBe("/statistics/events?place=CH&decade=2010&page=2");
+    expect(eventsHref(filter, 1)).toBe("/statistics/events?place=CH&decade=2010");
+    expect(eventsHref(parseEventsFilter({}), 1)).toBe("/statistics/events");
+  });
+
+  it("offers every decade the events touch, newest first", () => {
+    expect(decadesOf({ from: 1848, to: 1871 })).toEqual([1870, 1860, 1850, 1840]);
+    expect(decadesOf({ from: 2026, to: 2026 })).toEqual([2020]);
+    expect(decadesOf(null)).toEqual([]);
+  });
+
+  const ev = (key: string, on: string, extra: object = {}) =>
+    ({ recordKey: key, body: { on, votes: [], ...extra } }) as never;
+
+  it("names the events decided nearest in time beside an event, never the event itself", () => {
+    const self = ev("self", "2011-02-13");
+    const others = [
+      self,
+      ev("far", "1891-07-05"),
+      ev("near", "2010-11-28"),
+      ev("later", "2012-03-11"),
+      ...["a", "b", "c", "d", "e"].map((k, i) => ev(k, `201${i + 3}-01-01`)),
+    ];
+    const keys = nearestEvents(self, others).map((e) => e.recordKey);
+    expect(keys).toHaveLength(6);
+    expect(keys).not.toContain("self");
+    expect(keys).not.toContain("far");
+    expect(keys[0]).toBe("d");
+    expect(keys.at(-1)).toBe("near");
+  });
+
+  it("says an event changed the law when it took effect or its last vote adopted it", () => {
+    expect(changedLaw({ effective: "2025-01-01", votes: [] })).toBe(true);
+    expect(changedLaw({ votes: [{ outcome: "rejected" }, { outcome: "adopted" }] })).toBe(true);
+    expect(changedLaw({ votes: [{ outcome: "adopted" }, { outcome: "rejected" }] })).toBe(false);
+    expect(changedLaw({ votes: [] })).toBe(false);
+  });
+
+  it("shows every event of a series with few, and the charted, law-changing ones of a series with many", () => {
+    const few = [ev("a", "2001-01-01"), ev("b", "1990-01-01")];
+    expect(eventsForSeries(few, { from: 1995, to: 2020 }, 2)).toHaveLength(2);
+    const many = [
+      ev("old-adopted", "1950-01-01", { votes: [{ outcome: "adopted" }] }),
+      ev("charted-rejected", "2000-01-01", { votes: [{ outcome: "rejected" }] }),
+      ev("charted-adopted", "1999-01-01", { votes: [{ outcome: "adopted" }] }),
+      ev("charted-effective", "2005-01-01", { effective: "2006-01-01" }),
+    ];
+    const shown = eventsForSeries(many, { from: 1995, to: 2020 }, 2).map(
+      (e) => (e as { recordKey: string }).recordKey,
+    );
+    expect(shown).toEqual(["charted-effective", "charted-adopted"]);
+    expect(eventsForSeries(many, { from: null, to: null }, 3)).toHaveLength(3);
   });
 });
 

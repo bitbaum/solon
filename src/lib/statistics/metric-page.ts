@@ -12,6 +12,7 @@ import {
   latestPoint,
   metricPath,
   pickPlaces,
+  eventsForSeries,
   pickYears,
 } from "./present";
 import { currentRecords, linkedActs, loadEvents, loadSeries, placeLabels } from "./read";
@@ -62,9 +63,11 @@ export async function loadMetricPage(
   const labels = ids.length > 0 ? await placeLabels(db, config, ids, locale) : new Map();
   const placeNames = new Map<string, string>([...labels].map(([id, l]) => [id, l.name]));
   // An event is charted by every statistic it names, wherever its record is filed.
-  const events = (await loadEvents(db, config, locale)).filter(
-    (e) => e.body.series.includes(metric.key) && shownIds.has(e.jurisdictionId),
+  const everyEvent = (await loadEvents(db, config, locale, { series: metric.key })).filter((e) =>
+    shownIds.has(e.jurisdictionId),
   );
+  // Every federal vote on a policy area charts its measures: the page shows a few and links the rest.
+  const events = eventsForSeries(everyEvent, years);
   const enforcement = records
     .filter((r) => r.kind === "enforcement")
     .map((r) => ({
@@ -117,6 +120,8 @@ export async function loadMetricPage(
     years,
     acts,
     events,
+    /** How many events chart this series for the places shown, listed here or not. */
+    eventsTotal: everyEvent.length,
     enforcement,
     placeNames,
     spec,

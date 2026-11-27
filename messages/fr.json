@@ -961,7 +961,8 @@
       "next": "Prochain jour de votation : {date}",
       "source": "Résultats : Office fédéral de la statistique (OFS), votations populaires fédérales, par commune dans leur état actuel. Les votes de l’étranger sont comptés par canton et ne figurent pas par commune.",
       "explore": "Chaque commune en chiffres",
-      "deciding": "Question subsidiaire : {share} ont préféré l’initiative"
+      "deciding": "Question subsidiaire : {share} ont préféré l’initiative",
+      "event": "Qui a pris quelle position, et les chiffres autour"
     },
     "communeData": {
       "title": "{place} en chiffres",
@@ -1679,7 +1680,8 @@
       "exploreLast": "Au moins un lieu reste sur le graphique",
       "numbers": "Afficher les chiffres, chacun avec sa source",
       "plainTitle": "Ce que cela veut dire",
-      "carefulTitle": "Attention à"
+      "carefulTitle": "Attention à",
+      "eventsAllCount": "Les {count} événements pour cette mesure"
     },
     "view": {
       "metaTitle": "Vue enregistrée · {metric}",
@@ -1707,7 +1709,8 @@
         "place": "S'applique à",
         "decided": "Décidé",
         "effective": "Entre en vigueur",
-        "noneEffective": "Rien n'a changé"
+        "noneEffective": "Rien n'a changé",
+        "effectiveUnknown": "Jour non consigné"
       },
       "englishOnly": "La fiche de cet événement est rédigée en anglais ; les noms et les textes de loi cités gardent leurs propres mots.",
       "summaryTitle": "Ce qui s'est passé",
@@ -1775,7 +1778,9 @@
       "suggest": "Suggérer une correction ou une autre source",
       "suggestTitle": "Correction de « {title} »",
       "suggestBody": "Événement : {url}\nCe qu'il faut corriger ou ajouter : \nOù cela a été lu (une page que vous avez ouverte) : \n",
-      "peersCaption": "{metric}, {unit}, de {from} à {to}, pour les autres lieux que Solon détient, sur leur propre échelle."
+      "peersCaption": "{metric}, {unit}, de {from} à {to}, pour les autres lieux que Solon détient, sur leur propre échelle.",
+      "communeResults": "Comment chaque commune a voté",
+      "noNumbersPlain": "Solon ne tient aucune série qui mesure cela. Vous pouvez en proposer une ci-dessous."
     },
     "events": {
       "metaTitle": "Événements juridiques",
@@ -1789,7 +1794,16 @@
       "empty": "Aucun événement ne correspond.",
       "decided": "décidé le {date}",
       "effective": "entre en vigueur le {date}",
-      "counts": "{steps, plural, one {# étape} other {# étapes}}, {votes, plural, one {# vote} other {# votes}}, {actors, plural, one {# personne ou organe} other {# personnes et organes}}"
+      "counts": "{steps, plural, one {# étape} other {# étapes}}, {votes, plural, one {# vote} other {# votes}}, {actors, plural, one {# personne ou organe} other {# personnes et organes}}",
+      "filterDecade": "Années",
+      "decade": "{from}–{to}",
+      "total": "{count, plural, one {# événement} other {# événements}}",
+      "totalSeries": "{count, plural, one {# événement présente} other {# événements présentent}} « {series} ».",
+      "clearSeries": "Afficher tous les événements",
+      "pagesLabel": "Pages des événements",
+      "newer": "Plus récents",
+      "older": "Plus anciens",
+      "pageOf": "Page {page} sur {pages}"
     },
     "compare": {
       "metaTitle": "Comparer deux mesures",

@@ -19,6 +19,7 @@ import { EXIT_ASSESSMENTS } from "./assessments-exit";
 import { HEALTH_ASSESSMENTS } from "./assessments-health";
 import { PENSION_ASSESSMENTS } from "./assessments-pension";
 import { EVENT_RECORDS } from "./events";
+import { SWISSVOTES_EVENTS } from "./events-swissvotes";
 import { RUBRICS } from "./rubrics";
 
 const FEDLEX = "Fedlex, the Federal Chancellery's publication platform";
@@ -26,6 +27,7 @@ const RIIGI_TEATAJA = "Riigi Teataja (State Gazette)";
 
 const RECORDS: readonly CuratedRecordInput[] = [
   ...EVENT_RECORDS,
+  ...SWISSVOTES_EVENTS,
   ...ASSESSMENT_RECORDS,
   ...HEALTH_ASSESSMENTS,
   ...EXIT_ASSESSMENTS,

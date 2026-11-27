@@ -2,15 +2,14 @@ import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
 import PageLayout from "@/components/ui/page-layout";
 import {
+  DECIDING_QUESTION,
   FEDERAL_VOTES,
   upcomingVotes,
+  voteEventPath,
   voteTitle,
   type FederalVote,
 } from "@/lib/places/federal-votes";
 import type { PlacesTranslator } from "./translator";
-
-/** The FSO's kind for the question between an initiative and its counter-proposal: no yes or no. */
-const DECIDING_QUESTION = 5;
 
 /**
  * /places/votes: the federal popular votes, by vote day. Each proposal shows
@@ -63,6 +62,11 @@ export default function VotesView({ locale, t }: { locale: Locale; t: PlacesTran
           : ""}
         {v.provisional ? ` · ${t("votes.provisional")}` : ""}
       </p>
+      {voteEventPath(v) && (
+        <Link href={voteEventPath(v)!} className="text-sm text-fg-secondary underline">
+          {t("votes.event")}
+        </Link>
+      )}
     </li>
   );
 

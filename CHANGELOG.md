@@ -4,6 +4,31 @@ What changed for the people who use Solon, newest first. Every entry comes
 from a merged pull request in this repository; the number in brackets is the
 one to read for the detail. Fixes get the same weight as features.
 
+## 2026-11-27
+
+### Added
+
+- **Every federal vote since 1848 is a law event.** `/statistics/events` now holds all 710 decided
+  federal popular votes, from the constitution of 1848 on, beside the events written up by hand.
+  Each has its own page: the result with the cantonal votes, how the National Council and the
+  Council of States voted, who started it and with how many signatures, and which parties and
+  associations recommended a yes or a no. Votes since 1995 also chart the statistics of their
+  policy area (social protection spending beside a pension vote), with a note that the measures
+  are chosen by area and show no cause. The data is the Swissvotes dataset of Année Politique
+  Suisse, University of Bern. The list filters by decade and comes a page at a time; a
+  statistic's page lists ten of its events and links the rest.
+- **From a vote to its communes and back.** Each proposal on `/places/votes` links to its law
+  event, and the event links to every commune's result in the explorer.
+
+### Fixed
+
+- **The deciding question of 8 March 2026 was shown on the wrong proposal.** `/places/votes` read
+  the counter-proposal to the Cash Initiative as the deciding question and the deciding question
+  as a rejected proposal. The counter-proposal now shows as accepted with 73.4 % yes, and the
+  deciding question as a preference. Commune pages no longer count it as a vote with or against
+  the country.
+- **An accepted vote with no recorded start date no longer says "Nothing changed".**
+
 ## 2026-11-26
 
 ### Added

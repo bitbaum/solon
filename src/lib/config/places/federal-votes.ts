@@ -14,11 +14,14 @@ export const VOTE_METRICS = {
 
 /**
  * The FSO's kinds of proposal (vorlagenArtId): 1 a mandatory referendum, 2 an
- * optional referendum, 3 a popular initiative, 4 a direct counter-proposal, 5
- * the deciding question between the two, 6 a counter-proposal to an initiative
- * withdrawn on condition.
+ * optional referendum, 3 a popular initiative, 4 a popular initiative put to
+ * the vote beside a counter-proposal, 5 that counter-proposal, 6 the deciding
+ * question between the two.
  */
 export type FederalVoteKind = 1 | 2 | 3 | 4 | 5 | 6;
+
+/** The kind whose yes share is the share preferring the initiative, not a yes to a proposal. */
+export const DECIDING_QUESTION: FederalVoteKind = 6;
 
 export interface FederalVote {
   /** The FSO's number for the proposal. */

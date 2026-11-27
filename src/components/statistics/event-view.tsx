@@ -5,7 +5,7 @@ import { DEFAULT_CATEGORY, proposeHref } from "@/lib/domain/proposal-draft";
 import { localized } from "@/lib/places/place-view";
 import type { EventChart } from "@/lib/statistics/event-page";
 import type { EventRow } from "@/lib/statistics/read";
-import { eventPath } from "@/lib/statistics/present";
+import { changedLaw, eventPath } from "@/lib/statistics/present";
 import { ActorList, NumbersAround, Sources, VoteCard } from "./event-parts";
 import { formatDay, type StatisticsTranslator } from "./shared";
 
@@ -15,6 +15,8 @@ interface EventViewProps {
   act: { actId: string | null; title: string | null; versions: string[] } | null;
   related: EventRow[];
   pivot: number;
+  /** Pages elsewhere on Solon that hold more of this event (each commune's result of a vote). */
+  more?: { href: string; label: string }[];
   locale: Locale;
   selfUrl: string;
   t: StatisticsTranslator;
@@ -51,6 +53,7 @@ export default function EventView({
   act,
   related,
   pivot,
+  more = [],
   locale,
   selfUrl,
   t,
@@ -79,7 +82,11 @@ export default function EventView({
           <div>
             <dt className="text-sm text-fg-tertiary">{t("event.facts.effective")}</dt>
             <dd className="mb-0 font-medium text-fg-primary">
-              {body.effective ? formatDay(body.effective, locale) : t("event.facts.noneEffective")}
+              {body.effective
+                ? formatDay(body.effective, locale)
+                : t(
+                    changedLaw(body) ? "event.facts.effectiveUnknown" : "event.facts.noneEffective",
+                  )}
             </dd>
           </div>
         </dl>
@@ -90,6 +97,15 @@ export default function EventView({
           <p className="mb-0 max-w-3xl text-lg text-fg-secondary">
             {localized(body.summary, locale)}
           </p>
+          {more.length > 0 && (
+            <div className="flex flex-wrap gap-3">
+              {more.map((m) => (
+                <Link key={m.href} href={m.href} className="btn-secondary min-h-11">
+                  {m.label}
+                </Link>
+              ))}
+            </div>
+          )}
         </section>
 
         {body.change && (
@@ -219,7 +235,7 @@ export default function EventView({
             ))
           ) : (
             <p className="mb-0 rounded-surface border border-default bg-surface-base p-5 text-fg-secondary">
-              {t("event.noNumbers")}
+              {t(body.reported.length > 0 ? "event.noNumbers" : "event.noNumbersPlain")}
             </p>
           )}
         </section>
