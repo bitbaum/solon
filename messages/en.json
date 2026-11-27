@@ -1542,7 +1542,8 @@
       "next": "Next vote day: {date}",
       "source": "Results: Federal Statistical Office (FSO), federal popular votes, by commune as communes stand today. Votes cast abroad are counted by canton and not shown by commune.",
       "explore": "Every commune in numbers",
-      "deciding": "Deciding question: {share} preferred the initiative"
+      "deciding": "Deciding question: {share} preferred the initiative",
+      "event": "Who stood where, and the numbers around it"
     },
     "communeData": {
       "title": "{place} in numbers",
@@ -2260,7 +2261,8 @@
       "exploreLast": "At least one place stays on the chart",
       "numbers": "Show the numbers, each with its source",
       "plainTitle": "What this means",
-      "carefulTitle": "Careful with"
+      "carefulTitle": "Careful with",
+      "eventsAllCount": "All {count} events for this measure"
     },
     "view": {
       "metaTitle": "Saved view · {metric}",
@@ -2288,7 +2290,8 @@
         "place": "Applies to",
         "decided": "Decided",
         "effective": "Takes effect",
-        "noneEffective": "Nothing changed"
+        "noneEffective": "Nothing changed",
+        "effectiveUnknown": "Day not recorded"
       },
       "englishOnly": "The record of this event is written in English; names and quoted laws keep their own words.",
       "summaryTitle": "What happened",
@@ -2356,7 +2359,9 @@
       "suggest": "Suggest a correction or another source",
       "suggestTitle": "Correction to “{title}”",
       "suggestBody": "Event: {url}\nWhat to correct or add: \nWhere it was read (a page you opened): \n",
-      "peersCaption": "{metric}, {unit}, {from} to {to}, for the other places Solon holds, on a scale of their own."
+      "peersCaption": "{metric}, {unit}, {from} to {to}, for the other places Solon holds, on a scale of their own.",
+      "communeResults": "How each commune voted",
+      "noNumbersPlain": "Solon holds no series that measures this. You can suggest one below."
     },
     "events": {
       "metaTitle": "Law events",
@@ -2370,7 +2375,16 @@
       "empty": "No event matches.",
       "decided": "decided {date}",
       "effective": "takes effect {date}",
-      "counts": "{steps, plural, one {# step} other {# steps}}, {votes, plural, one {# vote} other {# votes}}, {actors, plural, one {# person or body} other {# people and bodies}}"
+      "counts": "{steps, plural, one {# step} other {# steps}}, {votes, plural, one {# vote} other {# votes}}, {actors, plural, one {# person or body} other {# people and bodies}}",
+      "filterDecade": "Years",
+      "decade": "{from}–{to}",
+      "total": "{count, plural, one {# event} other {# events}}",
+      "totalSeries": "{count, plural, one {# event charts} other {# events chart}} “{series}”.",
+      "clearSeries": "Show every event",
+      "pagesLabel": "Pages of events",
+      "newer": "Newer",
+      "older": "Older",
+      "pageOf": "Page {page} of {pages}"
     },
     "compare": {
       "metaTitle": "Compare two measures",

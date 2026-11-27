@@ -149,5 +149,40 @@ export function windowAround(
   };
 }
 
+/** The events a series' page lists and marks on its chart before it links to the rest. */
+export const EVENTS_ON_A_SERIES = 10;
+
+/** Whether an event changed the law: it took effect, or its last vote adopted it. */
+export const changedLaw = (body: {
+  effective?: string;
+  votes: readonly { outcome: "adopted" | "rejected" }[];
+}): boolean => body.effective !== undefined || body.votes.at(-1)?.outcome === "adopted";
+
+/**
+ * The events a series' page shows when it has more than fit: those decided in
+ * the years charted come first, among them those that changed the law, then
+ * the newest. Newest first in the result. A series with few events shows all.
+ */
+export function eventsForSeries<
+  E extends {
+    body: { on: string; effective?: string; votes: readonly { outcome: "adopted" | "rejected" }[] };
+  },
+>(
+  events: readonly E[],
+  years: { from: number | null; to: number | null },
+  cap = EVENTS_ON_A_SERIES,
+): E[] {
+  if (events.length <= cap) return [...events];
+  const charted = (e: E) => {
+    const year = Number(e.body.on.slice(0, 4));
+    return (years.from === null || year >= years.from) && (years.to === null || year <= years.to);
+  };
+  const rank = (e: E) => (charted(e) ? 2 : 0) + (changedLaw(e.body) ? 1 : 0);
+  return [...events]
+    .sort((a, b) => rank(b) - rank(a) || b.body.on.localeCompare(a.body.on))
+    .slice(0, cap)
+    .sort((a, b) => b.body.on.localeCompare(a.body.on));
+}
+
 /** The path of an event's page, without the locale. */
 export const eventPath = (slug: string): string => `/statistics/event/${slug}`;

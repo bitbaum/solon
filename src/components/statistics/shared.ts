@@ -31,6 +31,8 @@ export interface MetricViewProps {
   years: { from: number | null; to: number | null };
   acts: LinkedAct[];
   events: EventRow[];
+  /** How many events chart this series for the places shown; `events` holds the few listed. */
+  eventsTotal: number;
   enforcement: { body: EnforcementBody; placeName: string }[];
   placeNames: Map<string, string>;
   /** The latest value per place, for the map. */

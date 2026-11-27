@@ -384,29 +384,109 @@ export interface EventRow {
   placeName: string;
 }
 
-/** Every event currently asserted, with its place named for the reader, newest decision first. */
+/** Which events to read. Every part narrows; none means all of them. */
+export interface EventQuery {
+  /** The place as its record names it (an ISO code). */
+  place?: string;
+  kind?: string;
+  /** Only events that chart this statistic. */
+  series?: string;
+  slug?: string;
+  /** Decided in these years, both included. */
+  fromYear?: number;
+  toYear?: number;
+  limit?: number;
+  offset?: number;
+}
+
+/** The latest row of each event record that asserts it and matches the query. */
+function eventRows(query: EventQuery) {
+  const { place, kind, series, slug, fromYear, toYear } = query;
+  return sql`
+    FROM (
+      SELECT DISTINCT ON (record_key) record_key, state, jurisdiction_id, body
+      FROM statistic_records
+      WHERE kind = 'event'
+      ORDER BY record_key, recorded_at DESC, id DESC
+    ) latest
+    WHERE state = 'asserted' AND jurisdiction_id IS NOT NULL
+      ${place ? sql`AND body->'place'->>'value' = ${place}` : sql``}
+      ${kind ? sql`AND body->>'category' = ${kind}` : sql``}
+      ${series ? sql`AND body->'series' ? ${series}` : sql``}
+      ${slug ? sql`AND body->>'slug' = ${slug}` : sql``}
+      ${fromYear ? sql`AND body->>'on' >= ${`${fromYear}-01-01`}` : sql``}
+      ${toYear ? sql`AND body->>'on' <= ${`${toYear}-12-31`}` : sql``}`;
+}
+
+/**
+ * The events currently asserted that match a query, each with its place named
+ * for the reader, newest decision first. The database narrows and pages them:
+ * there is one for every federal vote since 1848, so no page reads them all.
+ */
 export async function loadEvents(
   db: Database,
   config: PlacesConfig,
   locale: string,
+  query: EventQuery = {},
 ): Promise<EventRow[]> {
-  const records = await currentRecords(db, { kinds: ["event"] });
-  const ids = [...new Set(records.flatMap((r) => (r.jurisdictionId ? [r.jurisdictionId] : [])))];
+  const result = await db.execute(sql`
+    SELECT record_key, jurisdiction_id, body ${eventRows(query)}
+    ORDER BY body->>'on' DESC, record_key DESC
+    ${query.limit === undefined ? sql`` : sql`LIMIT ${query.limit}`}
+    ${query.offset ? sql`OFFSET ${query.offset}` : sql``}`);
+  const records = rowsOf<{ record_key: string; jurisdiction_id: string; body: unknown }>(result);
+  const ids = [...new Set(records.map((r) => r.jurisdiction_id))];
   if (ids.length === 0) return [];
   const labels = await placeLabels(db, config, ids, locale);
   return records
-    .filter((r) => r.jurisdictionId && labels.has(r.jurisdictionId))
+    .filter((r) => labels.has(r.jurisdiction_id))
     .map((r) => {
-      const label = labels.get(r.jurisdictionId!)!;
+      const label = labels.get(r.jurisdiction_id)!;
       return {
-        recordKey: r.recordKey,
-        jurisdictionId: r.jurisdictionId!,
-        body: r.body as EventBody,
+        recordKey: r.record_key,
+        jurisdictionId: r.jurisdiction_id,
+        body: BODY_SCHEMAS.event.parse(r.body),
         placeCode: label.code,
         placeName: label.name,
       };
-    })
-    .sort((a, b) => b.body.on.localeCompare(a.body.on));
+    });
+}
+
+/** How many events match a query, whatever its page. */
+export async function countEvents(db: Database, query: EventQuery = {}): Promise<number> {
+  const result = await db.execute(sql`SELECT count(*)::int AS n ${eventRows(query)}`);
+  return rowsOf<{ n: number }>(result)[0]?.n ?? 0;
+}
+
+/** What the events can be narrowed by: the places that have one, and the years they span. */
+export async function eventFacets(
+  db: Database,
+  config: PlacesConfig,
+  locale: string,
+): Promise<{
+  places: { code: string; name: string }[];
+  years: { from: number; to: number } | null;
+}> {
+  const result = await db.execute(sql`
+    SELECT jurisdiction_id, min(body->>'on') AS first, max(body->>'on') AS last
+    ${eventRows({})}
+    GROUP BY jurisdiction_id`);
+  const rows = rowsOf<{ jurisdiction_id: string; first: string; last: string }>(result);
+  if (rows.length === 0) return { places: [], years: null };
+  const labels = await placeLabels(
+    db,
+    config,
+    rows.map((r) => r.jurisdiction_id),
+    locale,
+  );
+  const places = [...labels.values()]
+    .map((l) => ({ code: l.code, name: l.name }))
+    .sort((a, b) => a.name.localeCompare(b.name, locale));
+  const years = {
+    from: Math.min(...rows.map((r) => Number(r.first.slice(0, 4)))),
+    to: Math.max(...rows.map((r) => Number(r.last.slice(0, 4)))),
+  };
+  return { places, years };
 }
 
 /** The law register's act for a reference, with its title and the days its versions took effect. */

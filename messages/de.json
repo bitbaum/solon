@@ -961,7 +961,8 @@
       "next": "Nächster Abstimmungstag: {date}",
       "source": "Ergebnisse: Bundesamt für Statistik (BFS), eidgenössische Volksabstimmungen, nach Gemeinden im heutigen Stand. Stimmen aus dem Ausland werden nach Kanton gezählt und nicht nach Gemeinde gezeigt.",
       "explore": "Jede Gemeinde in Zahlen",
-      "deciding": "Stichfrage: {share} bevorzugten die Initiative"
+      "deciding": "Stichfrage: {share} bevorzugten die Initiative",
+      "event": "Wer wo stand, und die Zahlen darum herum"
     },
     "communeData": {
       "title": "{place} in Zahlen",
@@ -1679,7 +1680,8 @@
       "exploreLast": "Mindestens ein Ort bleibt in der Grafik",
       "numbers": "Die Zahlen zeigen, jede mit ihrer Quelle",
       "plainTitle": "Was das heisst",
-      "carefulTitle": "Vorsicht bei"
+      "carefulTitle": "Vorsicht bei",
+      "eventsAllCount": "Alle {count} Ereignisse zu dieser Kennzahl"
     },
     "view": {
       "metaTitle": "Gespeicherte Ansicht · {metric}",
@@ -1707,7 +1709,8 @@
         "place": "Gilt für",
         "decided": "Beschlossen",
         "effective": "Tritt in Kraft",
-        "noneEffective": "Nichts änderte sich"
+        "noneEffective": "Nichts änderte sich",
+        "effectiveUnknown": "Tag nicht verzeichnet"
       },
       "englishOnly": "Der Eintrag zu diesem Ereignis ist auf Englisch geschrieben; Namen und zitierte Gesetze behalten ihren Wortlaut.",
       "summaryTitle": "Was geschah",
@@ -1775,7 +1778,9 @@
       "suggest": "Eine Korrektur oder weitere Quelle vorschlagen",
       "suggestTitle": "Korrektur zu «{title}»",
       "suggestBody": "Ereignis: {url}\nWas zu korrigieren oder zu ergänzen ist: \nWo es gelesen wurde (eine Seite, die Sie geöffnet haben): \n",
-      "peersCaption": "{metric}, {unit}, {from} bis {to}, für die anderen Orte, die Solon hält, auf eigener Skala."
+      "peersCaption": "{metric}, {unit}, {from} bis {to}, für die anderen Orte, die Solon hält, auf eigener Skala.",
+      "communeResults": "Wie jede Gemeinde stimmte",
+      "noNumbersPlain": "Solon führt keine Reihe, die das misst. Unten können Sie eine vorschlagen."
     },
     "events": {
       "metaTitle": "Rechtsereignisse",
@@ -1789,7 +1794,16 @@
       "empty": "Kein Ereignis passt.",
       "decided": "beschlossen {date}",
       "effective": "tritt in Kraft {date}",
-      "counts": "{steps, plural, one {# Schritt} other {# Schritte}}, {votes, plural, one {# Abstimmung} other {# Abstimmungen}}, {actors, plural, one {# Person oder Stelle} other {# Personen und Stellen}}"
+      "counts": "{steps, plural, one {# Schritt} other {# Schritte}}, {votes, plural, one {# Abstimmung} other {# Abstimmungen}}, {actors, plural, one {# Person oder Stelle} other {# Personen und Stellen}}",
+      "filterDecade": "Jahre",
+      "decade": "{from}–{to}",
+      "total": "{count, plural, one {# Ereignis} other {# Ereignisse}}",
+      "totalSeries": "{count, plural, one {# Ereignis zeigt} other {# Ereignisse zeigen}} «{series}».",
+      "clearSeries": "Alle Ereignisse zeigen",
+      "pagesLabel": "Seiten der Ereignisse",
+      "newer": "Neuere",
+      "older": "Ältere",
+      "pageOf": "Seite {page} von {pages}"
     },
     "compare": {
       "metaTitle": "Zwei Messgrössen vergleichen",

@@ -1,12 +1,9 @@
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
 import { EXPLORE_COLUMNS } from "@/lib/places/explore";
-import { voteTitle, type PlaceVote } from "@/lib/places/federal-votes";
+import { DECIDING_QUESTION, voteTitle, type PlaceVote } from "@/lib/places/federal-votes";
 import type { PlaceNumber } from "@/lib/places/place-numbers";
 import type { PlacesTranslator } from "./translator";
-
-/** The FSO's kind for the question between an initiative and its counter-proposal. */
-const DECIDING_QUESTION = 5;
 
 /** Votes shown before the rest fold away. */
 const FIRST_VOTES = 8;

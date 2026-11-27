@@ -9,6 +9,7 @@ import { DEFAULT_CATEGORY, proposeHref } from "@/lib/domain/proposal-draft";
 import { PLAIN } from "@/lib/config/statistics/plain";
 import { cite } from "@/lib/i18n/config-catalog";
 import { localized } from "@/lib/places/place-view";
+import { eventsHref } from "@/lib/statistics/event-page";
 import { chartValue, eventPath, latestPoint, metricSlug } from "@/lib/statistics/present";
 import type { EventRow, LinkedAct, PlaceSeries } from "@/lib/statistics/read";
 import type { EnforcementBody } from "@/lib/statistics/records";
@@ -363,10 +364,21 @@ export default function MetricView(props: MetricViewProps) {
               ))}
             </ul>
             <Link
-              href="/statistics/events"
+              href={eventsHref(
+                {
+                  place: shown.length === 1 ? shown[0]!.code.toUpperCase() : "",
+                  kind: "",
+                  series: metric.key,
+                  decade: "",
+                  page: 1,
+                },
+                1,
+              )}
               className="inline-flex min-h-11 items-center text-sm text-fg-secondary underline"
             >
-              {t("metric.eventsAll")}
+              {props.eventsTotal > events.length
+                ? t("metric.eventsAllCount", { count: props.eventsTotal })
+                : t("metric.eventsAll")}
             </Link>
           </section>
         )}
