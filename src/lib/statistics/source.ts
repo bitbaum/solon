@@ -4,12 +4,34 @@
  * the presentation (present.ts) can both use it.
  */
 import { findSource, type Metric, type PlacesConfig } from "@/lib/config/places/schema";
+import { alpha3Of } from "@/lib/config/world/countries";
 
-/** The publisher's own page for the series, narrowed to one place where the publisher can. */
+/** How many of the latest years the OECD's table opens on. */
+const OECD_YEARS = 10;
+
+/**
+ * The publisher's own page for the series, narrowed to one place where the publisher can: the
+ * World Bank's chart of that country, the OECD's table of exactly the series read (the country,
+ * the measure and nothing else, its latest years), so the figure on the page is the one shown here.
+ */
 export function seriesPageFor(metric: Metric, placeCode: string | null): string {
-  const url = new URL(metric.statistic!.series.url);
+  const series = metric.statistic!.series;
+  const url = new URL(series.url);
   if (placeCode && url.hostname === "data.worldbank.org") {
     url.searchParams.set("locations", placeCode);
+  }
+  if (placeCode && url.hostname === "data-explorer.oecd.org" && series.key) {
+    let country: string;
+    try {
+      country = alpha3Of(placeCode);
+    } catch {
+      return url.toString();
+    }
+    url.searchParams.set("dq", series.key.replace("{iso3}", country));
+    url.searchParams.set("lom", "LASTNPERIODS");
+    url.searchParams.set("lo", String(OECD_YEARS));
+    url.searchParams.set("to[TIME_PERIOD]", "false");
+    url.searchParams.set("vw", "tb");
   }
   return url.toString();
 }

@@ -22,6 +22,13 @@ one to read for the detail. Fixes get the same weight as features.
 
 ### Fixed
 
+- **Latvia's top income tax rate showed as 0 %.** The OECD's table holds 0 for Latvia in 2025,
+  an empty cell on its side, and Solon showed it as a rate. A rate of nothing is now refused for
+  this figure, so Latvia shows its last published rate, 31.2 % for 2024. The same check removes
+  the World Bank's zeros for Venezuela's government consumption, 1991 to 2011.
+- **A figure's source link opens the exact series.** A link to the OECD used to open the whole
+  dataset with the OECD's default selection. It now opens the table of that country and that
+  measure, so the number on the OECD's page is the one Solon shows.
 - **A vote results file could not be loaded a second time.** Loading the file of commune results
   again, as after each vote day, stopped with "Maximum call stack size exceeded" once the results
   were already held. It now loads.
