@@ -29,6 +29,10 @@ one to read for the detail. Fixes get the same weight as features.
 - **A figure's source link opens the exact series.** A link to the OECD used to open the whole
   dataset with the OECD's default selection. It now opens the table of that country and that
   measure, so the number on the OECD's page is the one Solon shows.
+- **Law events arrive with the release that carries them.** The 710 federal votes merged on
+  27 November were still missing from `/statistics/events` more than an hour after their
+  release, because they waited for an hourly job on the server. The site now writes its
+  curated records when it starts.
 - **A vote results file could not be loaded a second time.** Loading the file of commune results
   again, as after each vote day, stopped with "Maximum call stack size exceeded" once the results
   were already held. It now loads.
