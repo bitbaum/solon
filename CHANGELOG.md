@@ -66,6 +66,14 @@ one to read for the detail. Fixes get the same weight as features.
 
 ### Fixed
 
+- **The site stopped answering on the morning of 28 November.** Every commune page worked out
+  where the commune ranks among all 2,115 by reading every commune's figures and checking them
+  afresh, about 100,000 rows a page view; a crawler walking the communes kept the server too busy
+  to answer anyone, and three releases were rolled back because the server did not answer in
+  time. The rankings are now worked out once every ten minutes and shared (a commune page's
+  figures take 0.02 ms instead of 250 ms), and the explorer keeps the series it reads for ten
+  minutes too.
+
 - **A figure is no longer compared with neighbours years away.** Run over Substrata's 574
   figures, the checks marked one: the 2018 low of the uranium enrichment price, read between
   figures for 2009 and 2024. It is real, and the case is now a test.
