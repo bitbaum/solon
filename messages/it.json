@@ -946,7 +946,8 @@
         "party-mitte": "Alleanza del Centro",
         "party-fdp": "PLR",
         "party-gruene": "I Verdi",
-        "party-glp": "Verdi liberali"
+        "party-glp": "Verdi liberali",
+        "tax": "Imposta sul reddito per {amount} di reddito imponibile"
       },
       "voteColumn": "{date}: {title}",
       "figures": "Cifre",
@@ -956,7 +957,9 @@
       "allVotes": "Tutte le votazioni federali →",
       "voteAxis": "Sì, votazione del {date}",
       "parties": "Elezione del Consiglio nazionale 2023: forza dei partiti",
-      "partyColumn": "{party}, elezione del Consiglio nazionale"
+      "partyColumn": "{party}, elezione del Consiglio nazionale",
+      "taxNote": "La colonna dell’imposta è la stima di Solon dell’imposta federale, cantonale e comunale sul reddito per una persona sola senza imposta di culto, in base alle aliquote pubblicate da ogni cantone e comune. Inserite il vostro reddito sulla mappa fiscale.",
+      "taxMap": "Mappa fiscale →"
     },
     "votes": {
       "title": "Votazioni popolari federali",

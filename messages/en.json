@@ -1527,7 +1527,8 @@
         "party-mitte": "The Centre",
         "party-fdp": "FDP",
         "party-gruene": "Greens",
-        "party-glp": "Green Liberals"
+        "party-glp": "Green Liberals",
+        "tax": "Income tax on {amount} of taxable income"
       },
       "voteColumn": "{date}: {title}",
       "figures": "Figures",
@@ -1537,7 +1538,9 @@
       "allVotes": "All federal votes →",
       "voteAxis": "Yes, vote of {date}",
       "parties": "National Council election 2023: party strength",
-      "partyColumn": "{party}, National Council election"
+      "partyColumn": "{party}, National Council election",
+      "taxNote": "The tax column is Solon's own estimate of federal, cantonal and communal income tax for a single person without church tax, from each canton's and commune's published rates. Enter your own income on the tax map.",
+      "taxMap": "Tax map →"
     },
     "votes": {
       "title": "Federal popular votes",

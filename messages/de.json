@@ -946,7 +946,8 @@
         "party-mitte": "Die Mitte",
         "party-fdp": "FDP",
         "party-gruene": "Grüne",
-        "party-glp": "Grünliberale"
+        "party-glp": "Grünliberale",
+        "tax": "Einkommenssteuer auf {amount} steuerbares Einkommen"
       },
       "voteColumn": "{date}: {title}",
       "figures": "Kennzahlen",
@@ -956,7 +957,9 @@
       "allVotes": "Alle eidgenössischen Abstimmungen →",
       "voteAxis": "Ja, Abstimmung vom {date}",
       "parties": "Nationalratswahl 2023: Parteistärke",
-      "partyColumn": "{party}, Nationalratswahl"
+      "partyColumn": "{party}, Nationalratswahl",
+      "taxNote": "Die Steuerspalte ist Solons eigene Schätzung der Einkommenssteuer von Bund, Kanton und Gemeinde für eine alleinstehende Person ohne Kirchensteuer, aus den veröffentlichten Sätzen jedes Kantons und jeder Gemeinde. Ihr eigenes Einkommen geben Sie auf der Steuerkarte ein.",
+      "taxMap": "Steuerkarte →"
     },
     "votes": {
       "title": "Eidgenössische Volksabstimmungen",

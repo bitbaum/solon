@@ -5,12 +5,15 @@ import { placesConfig } from "@/lib/config/places";
 import { db } from "@/lib/db/client";
 import {
   EXPLORE_METRICS,
+  EXPLORE_PACK,
   TABLE_COLUMNS,
   columnOf,
   exploreRows,
   seriesKey,
   sortRows,
+  withComputed,
 } from "@/lib/places/explore";
+import { loadExampleTax } from "@/lib/places/explore-tax";
 import { loadSeriesFor } from "@/lib/statistics/read";
 
 export const dynamic = "force-dynamic";
@@ -58,13 +61,25 @@ export default async function ExplorePage({
       !TABLE_COLUMNS.some((o) => o.key === c.key) && all.findIndex((o) => o.key === c.key) === i,
   );
   for (const c of chosen) {
+    if (c.computed) continue;
     const loaded = await loadSeriesFor(db, placesConfig, [c.metric], locale, {
       variant: c.variant ?? null,
     });
     series.set(seriesKey(c), loaded.get(c.metric) ?? []);
   }
   const columns = [...TABLE_COLUMNS, ...chosen];
-  const rows = sortRows(exploreRows(series, columns), sort.key, dir, locale);
+  const unsorted = exploreRows(
+    series,
+    columns.filter((c) => !c.computed),
+  );
+  // The tax model's example income names the tax column; its estimates are worked out when chosen.
+  const pack = placesConfig.packs.find((p) => p.key === EXPLORE_PACK);
+  const taxBase = pack?.taxLabels?.exampleBase ?? null;
+  if (chosen.some((c) => c.computed === "tax")) {
+    const tax = await loadExampleTax(db, placesConfig, EXPLORE_PACK, locale).catch(() => null);
+    if (tax) withComputed(unsorted, "tax", tax.byCode);
+  }
+  const rows = sortRows(unsorted, sort.key, dir, locale);
   // The page credits the publisher of its first column, the one every row has.
   const source = series.get(EXPLORE_METRICS[0] ?? "")?.[0]?.source ?? null;
   const t = await getTranslations({ locale, namespace: "Places" });
@@ -79,6 +94,15 @@ export default async function ExplorePage({
       all={q.all === "1"}
       highlight={q.hl && /^[0-9]{1,5}$/.test(q.hl) ? q.hl : null}
       source={source}
+      taxExample={
+        pack && taxBase !== null
+          ? new Intl.NumberFormat(pack.region ? `${locale}-${pack.region}` : locale, {
+              style: "currency",
+              currency: pack.currency,
+              maximumFractionDigits: 0,
+            }).format(taxBase)
+          : null
+      }
       locale={locale}
       t={t}
     />

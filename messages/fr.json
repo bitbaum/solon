@@ -946,7 +946,8 @@
         "party-mitte": "Le Centre",
         "party-fdp": "PLR",
         "party-gruene": "Les Vert-e-s",
-        "party-glp": "Vert’libéraux"
+        "party-glp": "Vert’libéraux",
+        "tax": "Impôt sur le revenu pour {amount} de revenu imposable"
       },
       "voteColumn": "{date} : {title}",
       "figures": "Chiffres",
@@ -956,7 +957,9 @@
       "allVotes": "Toutes les votations fédérales →",
       "voteAxis": "Oui, votation du {date}",
       "parties": "Élection du Conseil national 2023 : force des partis",
-      "partyColumn": "{party}, élection du Conseil national"
+      "partyColumn": "{party}, élection du Conseil national",
+      "taxNote": "La colonne d’impôt est l’estimation de Solon de l’impôt fédéral, cantonal et communal sur le revenu pour une personne seule sans impôt ecclésiastique, d’après les taux publiés par chaque canton et commune. Saisissez votre propre revenu sur la carte fiscale.",
+      "taxMap": "Carte fiscale →"
     },
     "votes": {
       "title": "Votations populaires fédérales",

@@ -15,6 +15,10 @@ one to read for the detail. Fixes get the same weight as features.
   shows its own figures with its rank among the communes. The data is the Federal Statistical
   Office's, for 2,112 of the 2,115 communes (2,106 for the elections); the office publishes no
   current rents by commune, so there are none.
+- **Tax beside every other figure.** The explorer has a column for the income tax of all three
+  levels on CHF 100,000 of taxable income, for a single person without church tax: Solon's own
+  estimate from each canton's and commune's published rates, the same the tax map shows. Plot it
+  against how a commune votes, how fast it grows or how much it builds.
 
 ### Fixed
 

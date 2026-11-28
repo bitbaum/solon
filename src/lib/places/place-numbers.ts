@@ -21,7 +21,7 @@ export interface PlaceNumber {
 }
 
 /** Every metric a column reads, and the variants read of it. */
-const METRICS = [...new Set(EXPLORE_COLUMNS.map((c) => c.metric))];
+const METRICS = [...new Set(EXPLORE_COLUMNS.filter((c) => !c.computed).map((c) => c.metric))];
 const VARIANTS = [...new Set(EXPLORE_COLUMNS.flatMap((c) => c.variant ?? []))];
 /** A fact of one of the columns: a plain figure, or one of the variants a column names. */
 const ofColumns = sql`metric_key IN (${sql.join(
