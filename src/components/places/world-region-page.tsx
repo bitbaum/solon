@@ -7,6 +7,7 @@ import CountryProfile from "./country-profile";
 import type { WorldProfileView } from "@/lib/places/world-profile";
 import { PlaceLawCard } from "./place-head";
 import PlaceFigures from "./place-figures";
+import PlaceGlance from "./place-glance";
 import { PlaceRecentChanges, PlaceRoutes, routesAlong } from "./place-change";
 import type { RecentChange } from "@/lib/law/recent";
 import type { Locale } from "@/i18n/routing";
@@ -50,20 +51,29 @@ export default function WorldRegionPage({
   t,
 }: WorldRegionPageProps) {
   return (
-    <ProfileFrame hero={hero} aside={profile ? <CountryProfile profile={profile} t={t} /> : null}>
+    <ProfileFrame
+      hero={hero}
+      glance={
+        <PlaceGlance
+          counts={{ law, changed: recent?.total ?? 0, places: 0 }}
+          locale={locale}
+          t={t}
+        />
+      }
+      aside={profile ? <CountryProfile profile={profile} t={t} /> : null}
+    >
       <>
         {contest && <ContestNote {...contest} statusShown={!!profile} t={t} />}
 
         <PlaceLawCard law={law} name={name} t={t} />
 
-        <PlaceFigures figures={figures} place={name} locale={locale} t={t} />
-
-        {/* Async parts are mounted only when they have something to show. */}
-        {routesAlong(law).length > 0 && <PlaceRoutes law={law} locale={locale} t={t} />}
-
         {recent && recent.changes.length > 0 && (
           <PlaceRecentChanges recent={recent} law={law} place={name} locale={locale} t={t} />
         )}
+
+        <PlaceFigures figures={figures} place={name} locale={locale} t={t} />
+
+        {routesAlong(law).length > 0 && <PlaceRoutes law={law} locale={locale} t={t} />}
 
         {budget && <BudgetLinkCard {...budget} />}
 

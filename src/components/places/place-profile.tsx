@@ -19,6 +19,8 @@ import type { RecentChange } from "@/lib/law/recent";
 import type { Locale } from "@/i18n/routing";
 import type { ProfileFigureView } from "@/lib/places/profile-figures";
 import PlaceParts from "./place-parts";
+import PlaceGlance from "./place-glance";
+import Disclosure from "@/components/ui/disclosure";
 import SourceList from "./source-list";
 import { WORLD_PACK } from "@/lib/config/places/countries/world";
 import { placeHref } from "@/lib/places/place-href";
@@ -60,9 +62,10 @@ function PlaceName({ place }: { place: PlaceLink }) {
 /**
  * One place, at any level — a country, a canton, a commune, a quarter — on a
  * page of its own that can be shared. Read top-down: where it sits, the law
- * that applies there, the places inside it, then tax (a summary; the
- * calculator is its own page), what a resident can do, and the record behind
- * it all, closed until asked for. Every word of structure comes from the pack;
+ * a place in four numbers, the law that applies there and what changed in
+ * it, the figures, then the reference parts folded to a row each: how its law
+ * is changed, the places inside it, tax (a summary; the calculator is its own
+ * page), what a resident can do, and the record behind it all. Every word of structure comes from the pack;
  * nothing here knows a country.
  */
 export default function PlaceProfile({
@@ -87,26 +90,43 @@ export default function PlaceProfile({
   );
 
   return (
-    <ProfileFrame hero={hero} aside={profile ? <CountryProfile profile={profile} t={t} /> : null}>
+    <ProfileFrame
+      hero={hero}
+      glance={
+        <PlaceGlance
+          counts={{
+            law,
+            changed: recent?.total ?? 0,
+            places: view.parts.reduce((sum, group) => sum + group.places.length, 0),
+          }}
+          locale={locale}
+          t={t}
+        />
+      }
+      aside={profile ? <CountryProfile profile={profile} t={t} /> : null}
+    >
       <>
         {contest && <ContestNote {...contest} statusShown={!!profile} t={t} />}
 
         <PlaceLawCard law={law} name={view.name} t={t} />
 
-        <PlaceFigures figures={figures} place={view.name} locale={locale} t={t} />
-
-        {local}
-
-        {/* Async parts are mounted only when they have something to show. */}
-        {routesAlong(law).length > 0 && <PlaceRoutes law={law} locale={locale} t={t} />}
-
         {recent && recent.changes.length > 0 && (
           <PlaceRecentChanges recent={recent} law={law} place={view.name} locale={locale} t={t} />
         )}
 
-        {budget && <BudgetLinkCard {...budget} />}
+        <PlaceFigures figures={figures} place={view.name} locale={locale} t={t} />
 
-        {view.parts.length > 0 && <PlaceParts view={view} t={t} />}
+        {local}
+
+        {/* The reference parts, a row each until asked for. */}
+        {(routesAlong(law).length > 0 || view.parts.length > 0) && (
+          <div className="space-y-3">
+            {routesAlong(law).length > 0 && <PlaceRoutes law={law} locale={locale} t={t} />}
+            {view.parts.length > 0 && <PlaceParts view={view} t={t} />}
+          </div>
+        )}
+
+        {budget && <BudgetLinkCard {...budget} />}
 
         {view.alsoServedBy.length > 0 && (
           <section>
@@ -184,47 +204,45 @@ export default function PlaceProfile({
           </div>
         )}
 
-        <details className="rounded-surface border border-default bg-surface-base p-5 text-sm sm:p-6">
-          <summary className="cursor-pointer font-semibold text-fg-primary">
-            {t("record.title")}
-          </summary>
-          <div className="mt-4 space-y-6">
-            <p className="text-fg-secondary">
-              {t("official")}: {t("officialNote")}
-            </p>
-            {(view.otherNames.length > 0 || view.identifiers.length > 0) && (
-              <dl className="space-y-2">
-                {view.otherNames.length > 0 &&
-                  row(
-                    t("otherNames"),
-                    view.otherNames.map((n) => (
-                      <span key={`${n.locale}-${n.name}`} className="block" lang={n.locale}>
-                        {n.name} <span className="text-fg-tertiary">({n.locale})</span>
-                      </span>
-                    )),
-                  )}
-                {view.identifiers.map((id) =>
-                  row(
-                    id.label,
-                    id.url ? (
-                      <a
-                        href={id.url}
-                        className="font-mono hover:underline"
-                        rel="noopener noreferrer"
-                      >
-                        {id.value}
-                      </a>
-                    ) : (
-                      <span className="font-mono">{id.value}</span>
-                    ),
-                    `${id.label}-${id.value}`,
-                  ),
+        <Disclosure
+          title={t("record.title")}
+          hint={t("record.hint", { count: view.sources.length })}
+        >
+          <p className="text-fg-secondary">
+            {t("official")}: {t("officialNote")}
+          </p>
+          {(view.otherNames.length > 0 || view.identifiers.length > 0) && (
+            <dl className="space-y-2">
+              {view.otherNames.length > 0 &&
+                row(
+                  t("otherNames"),
+                  view.otherNames.map((n) => (
+                    <span key={`${n.locale}-${n.name}`} className="block" lang={n.locale}>
+                      {n.name} <span className="text-fg-tertiary">({n.locale})</span>
+                    </span>
+                  )),
                 )}
-              </dl>
-            )}
-            <SourceList sources={view.sources} t={t} />
-          </div>
-        </details>
+              {view.identifiers.map((id) =>
+                row(
+                  id.label,
+                  id.url ? (
+                    <a
+                      href={id.url}
+                      className="font-mono hover:underline"
+                      rel="noopener noreferrer"
+                    >
+                      {id.value}
+                    </a>
+                  ) : (
+                    <span className="font-mono">{id.value}</span>
+                  ),
+                  `${id.label}-${id.value}`,
+                ),
+              )}
+            </dl>
+          )}
+          <SourceList sources={view.sources} t={t} />
+        </Disclosure>
       </>
     </ProfileFrame>
   );
