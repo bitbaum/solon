@@ -34,6 +34,7 @@ export default function VotesView({ locale, t }: { locale: Locale; t: PlacesTran
   const proposal = (v: FederalVote) => (
     <li key={v.id} className="space-y-1 border-t border-subtle pt-3">
       <Link
+        rel="nofollow"
         href={`/places/explore?x=population&y=vote-${v.id}&sort=vote-${v.id}#plot`}
         className="text-fg-primary hover:underline"
       >
