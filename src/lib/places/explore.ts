@@ -20,7 +20,14 @@ export {
   type FederalVote,
 };
 
-export const EXPLORE_METRICS = [...new Set(EXPLORE_COLUMNS.map((c) => c.metric))];
+/** The columns the explorer's table always shows; the others join it when chosen. */
+export const TABLE_COLUMNS = EXPLORE_COLUMNS.filter((c) => !c.optional);
+/** The plain figures the explorer offers beside the table's own. */
+export const FIGURE_COLUMNS = EXPLORE_COLUMNS.filter((c) => c.variant === undefined);
+/** A party's strength at the latest National Council election, one column a party. */
+export const PARTY_COLUMNS = EXPLORE_COLUMNS.filter((c) => c.variant !== undefined);
+
+export const EXPLORE_METRICS = [...new Set(TABLE_COLUMNS.map((c) => c.metric))];
 
 /** A counted federal vote's yes share, as a column. */
 export const voteColumn = (vote: FederalVote): ExploreColumn => ({
@@ -34,7 +41,9 @@ export const voteColumn = (vote: FederalVote): ExploreColumn => ({
 
 /** The vote a column reads, if it reads one. */
 export const voteOf = (column: ExploreColumn): FederalVote | undefined =>
-  column.variant === undefined ? undefined : FEDERAL_VOTES.find((v) => v.id === column.variant);
+  column.metric === VOTE_METRICS.yes
+    ? FEDERAL_VOTES.find((v) => v.id === column.variant)
+    : undefined;
 
 /** The column a key in the address names: a fixed one, or a counted vote's. */
 export const columnOf = (key: string | undefined, fallback: string): ExploreColumn => {

@@ -918,7 +918,7 @@
     },
     "explore": {
       "title": "Les communes suisses en chiffres",
-      "intro": "Chaque commune de Suisse, avec les chiffres que l'Office fédéral de la statistique publie pour elle. Triez le tableau selon n'importe quelle colonne, ou placez deux chiffres l'un contre l'autre pour voir comment les communes se répartissent.",
+      "intro": "Chaque commune de Suisse, avec les chiffres que l’Office fédéral de la statistique publie pour elle : qui y habite, combien d’emplois s’y trouvent, combien on y construit, comment elle vote. Triez le tableau par colonne ou comparez deux chiffres pour voir comment les communes se répartissent.",
       "xLabel": "À l'horizontale",
       "yLabel": "À la verticale",
       "show": "Afficher",
@@ -938,7 +938,15 @@
         "population": "Habitants",
         "growth": "Variation depuis 2020",
         "foreign": "Ressortissants étrangers",
-        "aged65": "65 ans et plus"
+        "aged65": "65 ans et plus",
+        "jobs": "Emplois pour 100 habitants",
+        "housing": "Logements construits par an pour 1000 habitants",
+        "party-svp": "UDC",
+        "party-sp": "PS",
+        "party-mitte": "Le Centre",
+        "party-fdp": "PLR",
+        "party-gruene": "Les Vert-e-s",
+        "party-glp": "Vert’libéraux"
       },
       "voteColumn": "{date} : {title}",
       "figures": "Chiffres",
@@ -946,7 +954,9 @@
       "voteAccepted": "Voté le {date} : accepté, avec {yes} % de oui dans tout le pays.",
       "voteRejected": "Voté le {date} : rejeté, avec {yes} % de oui dans tout le pays.",
       "allVotes": "Toutes les votations fédérales →",
-      "voteAxis": "Oui, votation du {date}"
+      "voteAxis": "Oui, votation du {date}",
+      "parties": "Élection du Conseil national 2023 : force des partis",
+      "partyColumn": "{party}, élection du Conseil national"
     },
     "votes": {
       "title": "Votations populaires fédérales",

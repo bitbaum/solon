@@ -91,10 +91,21 @@ export default function PlaceCommuneData({
           {numbers.map((n) => (
             <div key={n.column.key}>
               <dt className="text-sm text-fg-secondary">
-                {t(`explore.columns.${n.column.key as (typeof EXPLORE_COLUMNS)[number]["key"]}`)}
+                {n.column.variant === undefined
+                  ? t(`explore.columns.${n.column.key as (typeof EXPLORE_COLUMNS)[number]["key"]}`)
+                  : t("explore.partyColumn", {
+                      party: t(
+                        `explore.columns.${n.column.key as (typeof EXPLORE_COLUMNS)[number]["key"]}`,
+                      ),
+                    })}
               </dt>
               <dd className="text-lg text-fg-primary tabular-nums">
-                {n.column.percent ? pct(n.value) : Math.round(n.value).toLocaleString(locale)}
+                {n.column.percent
+                  ? pct(n.value)
+                  : n.value.toLocaleString(locale, {
+                      maximumFractionDigits: n.column.decimals ?? 0,
+                      minimumFractionDigits: n.column.decimals ?? 0,
+                    })}
                 <span className="ml-2 text-sm text-fg-tertiary">
                   {t("communeData.rank", {
                     rank: n.rank.toLocaleString(locale),

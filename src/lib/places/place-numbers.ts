@@ -7,7 +7,7 @@
 import { sql } from "drizzle-orm";
 import type { Database } from "@/lib/db/client";
 import { rowsOf } from "@/lib/db/rows";
-import { EXPLORE_COLUMNS, EXPLORE_METRICS, columnValue, type ExploreColumn } from "./explore";
+import { EXPLORE_COLUMNS, columnValue, seriesKey, type ExploreColumn } from "./explore";
 import type { PlaceSeries } from "@/lib/statistics/read";
 
 export interface PlaceNumber {
@@ -20,6 +20,18 @@ export interface PlaceNumber {
   of: number;
 }
 
+/** Every metric a column reads, and the variants read of it. */
+const METRICS = [...new Set(EXPLORE_COLUMNS.map((c) => c.metric))];
+const VARIANTS = [...new Set(EXPLORE_COLUMNS.flatMap((c) => c.variant ?? []))];
+/** A fact of one of the columns: a plain figure, or one of the variants a column names. */
+const ofColumns = sql`metric_key IN (${sql.join(
+  METRICS.map((m) => sql`${m}`),
+  sql`, `,
+)}) AND (variant IS NULL OR variant IN (${sql.join(
+  VARIANTS.map((v) => sql`${v}`),
+  sql`, `,
+)}))`;
+
 export async function loadPlaceNumbers(
   db: Database,
   jurisdictionId: string,
@@ -27,36 +39,35 @@ export async function loadPlaceNumbers(
   const held = rowsOf<{ n: number }>(
     await db.execute(sql`
       SELECT count(*)::int AS n FROM facts
-      WHERE jurisdiction_id = ${jurisdictionId} AND variant IS NULL AND superseded_at IS NULL
-        AND metric_key IN (${sql.join(
-          EXPLORE_METRICS.map((m) => sql`${m}`),
-          sql`, `,
-        )})`),
+      WHERE jurisdiction_id = ${jurisdictionId} AND superseded_at IS NULL AND ${ofColumns}`),
   );
   if ((held[0]?.n ?? 0) === 0) return [];
-  const rows = rowsOf<{ metric_key: string; jurisdiction_id: string; year: number; value: string }>(
+  const rows = rowsOf<{
+    metric_key: string;
+    variant: string | null;
+    jurisdiction_id: string;
+    year: number;
+    value: string;
+  }>(
     await db.execute(sql`
-      SELECT metric_key, jurisdiction_id, extract(year FROM valid_from)::int AS year,
+      SELECT metric_key, variant, jurisdiction_id, extract(year FROM valid_from)::int AS year,
              value_numeric::text AS value
       FROM facts
-      WHERE variant IS NULL AND superseded_at IS NULL AND value_numeric IS NOT NULL
-        AND metric_key IN (${sql.join(
-          EXPLORE_METRICS.map((m) => sql`${m}`),
-          sql`, `,
-        )})`),
+      WHERE superseded_at IS NULL AND value_numeric IS NOT NULL AND ${ofColumns}`),
   );
   // Each metric's points, by place.
   const points = new Map<string, Map<string, PlaceSeries["points"]>>();
   for (const r of rows) {
-    const byPlace = points.get(r.metric_key) ?? new Map<string, PlaceSeries["points"]>();
-    points.set(r.metric_key, byPlace);
+    const key = r.variant === null ? r.metric_key : `${r.metric_key}#${r.variant}`;
+    const byPlace = points.get(key) ?? new Map<string, PlaceSeries["points"]>();
+    points.set(key, byPlace);
     const list = byPlace.get(r.jurisdiction_id) ?? [];
     byPlace.set(r.jurisdiction_id, list);
     list.push({ year: r.year, value: Number(r.value), quality: "normal" });
   }
   const out: PlaceNumber[] = [];
   for (const column of EXPLORE_COLUMNS) {
-    const byPlace = points.get(column.metric);
+    const byPlace = points.get(seriesKey(column));
     const own = byPlace?.get(jurisdictionId);
     if (!byPlace || !own) continue;
     const valueOf = (p: PlaceSeries["points"]) => columnValue(column, { points: p } as PlaceSeries);

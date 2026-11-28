@@ -1499,7 +1499,7 @@
     },
     "explore": {
       "title": "Swiss communes in numbers",
-      "intro": "Every commune of Switzerland, each with the figures the Federal Statistical Office publishes for it. Sort the table by any column, or plot any two figures against each other to see how the communes spread.",
+      "intro": "Every commune of Switzerland, each with the figures the Federal Statistical Office publishes for it: who lives there, how many jobs there are, how much is being built, how it votes. Sort the table by any column, or plot any two figures against each other to see how the communes spread.",
       "xLabel": "Across",
       "yLabel": "Up",
       "show": "Show",
@@ -1519,7 +1519,15 @@
         "population": "Residents",
         "growth": "Change since 2020",
         "foreign": "Foreign nationals",
-        "aged65": "Aged 65 or over"
+        "aged65": "Aged 65 or over",
+        "jobs": "Jobs per 100 residents",
+        "housing": "Dwellings built a year per 1,000 residents",
+        "party-svp": "SVP",
+        "party-sp": "SP",
+        "party-mitte": "The Centre",
+        "party-fdp": "FDP",
+        "party-gruene": "Greens",
+        "party-glp": "Green Liberals"
       },
       "voteColumn": "{date}: {title}",
       "figures": "Figures",
@@ -1527,7 +1535,9 @@
       "voteAccepted": "Voted on {date}: accepted, with {yes} % yes across the country.",
       "voteRejected": "Voted on {date}: rejected, with {yes} % yes across the country.",
       "allVotes": "All federal votes →",
-      "voteAxis": "Yes, vote of {date}"
+      "voteAxis": "Yes, vote of {date}",
+      "parties": "National Council election 2023: party strength",
+      "partyColumn": "{party}, National Council election"
     },
     "votes": {
       "title": "Federal popular votes",

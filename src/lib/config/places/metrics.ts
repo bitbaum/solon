@@ -971,6 +971,95 @@ export const METRICS: readonly MetricInput[] = [
     plausible: { min: 0, max: 1 },
   },
 
+  {
+    // Jobs counted in the commune (STATENT, every job subject to old-age insurance) for every
+    // 100 permanent residents on 31 December of the same year. A commune people commute into
+    // stands above 100.
+    key: "economy.jobs.per_100_residents",
+    label: {
+      en: "Jobs per 100 residents",
+      de: "Beschäftigte je 100 Einwohner",
+      fr: "Emplois pour 100 habitants",
+      it: "Addetti ogni 100 abitanti",
+      ru: "Рабочих мест на 100 жителей",
+    },
+    valueType: "number",
+    unit: "count",
+    plausible: { min: 0, max: 2000 },
+  },
+  {
+    // The same in full-time equivalents.
+    key: "economy.jobs.fte_per_100_residents",
+    label: {
+      en: "Full-time equivalent jobs per 100 residents",
+      de: "Vollzeitäquivalente je 100 Einwohner",
+      fr: "Équivalents plein temps pour 100 habitants",
+      it: "Equivalenti a tempo pieno ogni 100 abitanti",
+      ru: "Рабочих мест в пересчёте на полную занятость на 100 жителей",
+    },
+    valueType: "number",
+    unit: "count",
+    plausible: { min: 0, max: 2000 },
+  },
+  {
+    // Every job counted in the commune, full-time or part-time.
+    key: "economy.jobs",
+    label: {
+      en: "Jobs",
+      de: "Beschäftigte",
+      fr: "Emplois",
+      it: "Addetti",
+      ru: "Рабочие места",
+    },
+    valueType: "number",
+    unit: "count",
+    plausible: { min: 0, max: 10_000_000 },
+  },
+  {
+    // Dwellings completed in the year.
+    key: "housing.dwellings.built",
+    label: {
+      en: "Dwellings built",
+      de: "Neu erstellte Wohnungen",
+      fr: "Logements construits",
+      it: "Abitazioni costruite",
+      ru: "Построено жилья",
+    },
+    valueType: "number",
+    unit: "count",
+    plausible: { min: 0, max: 10_000_000 },
+  },
+  {
+    // Dwellings completed a year for every 1,000 residents, the average of the year and the
+    // four before it: one year's building in a village is a handful of dwellings or none.
+    key: "housing.dwellings.built_per_1000_residents",
+    label: {
+      en: "Dwellings built a year per 1,000 residents (five-year average)",
+      de: "Neu erstellte Wohnungen pro Jahr je 1000 Einwohner (Fünfjahresmittel)",
+      fr: "Logements construits par an pour 1000 habitants (moyenne sur cinq ans)",
+      it: "Abitazioni costruite all’anno ogni 1000 abitanti (media su cinque anni)",
+      ru: "Построено жилья в год на 1000 жителей (среднее за пять лет)",
+    },
+    valueType: "number",
+    unit: "count",
+    plausible: { min: 0, max: 500 },
+  },
+  {
+    // A party's share of the party votes cast in the commune at a National Council election:
+    // the variant names the party (config/places/explore-columns.ts), the year is the election's.
+    key: "election.national.party_strength",
+    label: {
+      en: "Party strength at the National Council election",
+      de: "Parteistärke bei der Nationalratswahl",
+      fr: "Force des partis à l’élection du Conseil national",
+      it: "Forza dei partiti all’elezione del Consiglio nazionale",
+      ru: "Доля голосов партии на выборах в Национальный совет",
+    },
+    valueType: "number",
+    unit: "ratio",
+    plausible: { min: 0, max: 1 },
+  },
+
   // Budgets: generated from the taxonomies (src/lib/config/budgets/metrics.ts).
   ...BUDGET_METRICS,
 ];

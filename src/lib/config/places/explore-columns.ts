@@ -4,7 +4,13 @@
  */
 
 /** The columns the explorer offers, by the key its address and its messages use. */
-export type FixedColumnKey = "population" | "growth" | "foreign" | "aged65";
+export type FixedColumnKey =
+  "population" | "growth" | "foreign" | "aged65" | "jobs" | "housing" | `party-${PartyKey}`;
+/** The parties whose strength the explorer offers: those with a group of their own in the National Council elected in 2023. */
+export const PARTIES = ["svp", "sp", "mitte", "fdp", "gruene", "glp"] as const;
+export type PartyKey = (typeof PARTIES)[number];
+/** The stored metric a party's strength is kept under, the variant naming the party. */
+export const PARTY_METRIC = "election.national.party_strength";
 /** A fixed column, or one federal vote's yes share (`vote-<FSO number>`). */
 export type ExploreColumnKey = FixedColumnKey | `vote-${string}`;
 
@@ -13,7 +19,7 @@ export interface ExploreColumn {
   key: ExploreColumnKey;
   /** The stored metric it reads. */
   metric: string;
-  /** The metric's variant (the proposal a vote result is of); absent for plain figures. */
+  /** The metric's variant (the proposal a vote result is of, the party a strength is of); absent for plain figures. */
   variant?: string;
   /** `latest`: the newest value. `change`: the change between `from` and the newest year, in per cent. */
   kind: "latest" | "change";
@@ -22,6 +28,10 @@ export interface ExploreColumn {
   percent: boolean;
   /** Spread over orders of magnitude (a city of 400,000 beside a village of 40): drawn on a log scale. */
   log: boolean;
+  /** Decimals shown for a figure that is not in per cent; none where absent. */
+  decimals?: number;
+  /** Joins the explorer's table only when chosen; a place's own page shows it always. */
+  optional?: boolean;
 }
 
 export const EXPLORE_COLUMNS: readonly (ExploreColumn & { key: FixedColumnKey })[] = [
@@ -48,4 +58,32 @@ export const EXPLORE_COLUMNS: readonly (ExploreColumn & { key: FixedColumnKey })
     percent: true,
     log: false,
   },
+  // Jobs in the commune for every 100 people living there: above 100, more work there than live there.
+  {
+    key: "jobs",
+    metric: "economy.jobs.per_100_residents",
+    kind: "latest",
+    percent: false,
+    log: true,
+    optional: true,
+  },
+  // Dwellings built a year for every 1,000 residents, averaged over five years.
+  {
+    key: "housing",
+    metric: "housing.dwellings.built_per_1000_residents",
+    kind: "latest",
+    percent: false,
+    log: false,
+    decimals: 1,
+    optional: true,
+  },
+  ...PARTIES.map((party) => ({
+    key: `party-${party}` as const,
+    metric: PARTY_METRIC,
+    variant: party,
+    kind: "latest" as const,
+    percent: true,
+    log: false,
+    optional: true,
+  })),
 ];

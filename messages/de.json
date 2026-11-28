@@ -918,7 +918,7 @@
     },
     "explore": {
       "title": "Die Schweizer Gemeinden in Zahlen",
-      "intro": "Jede Gemeinde der Schweiz mit den Zahlen, die das Bundesamt für Statistik für sie veröffentlicht. Sortieren Sie die Tabelle nach jeder Spalte oder tragen Sie zwei Werte gegeneinander ab, um zu sehen, wie sich die Gemeinden verteilen.",
+      "intro": "Jede Gemeinde der Schweiz mit den Zahlen, die das Bundesamt für Statistik für sie veröffentlicht: wer dort wohnt, wie viele Arbeitsplätze es gibt, wie viel gebaut wird, wie sie abstimmt. Sortieren Sie die Tabelle nach einer Spalte oder tragen Sie zwei Zahlen gegeneinander auf, um zu sehen, wie sich die Gemeinden verteilen.",
       "xLabel": "Waagrecht",
       "yLabel": "Senkrecht",
       "show": "Anzeigen",
@@ -938,7 +938,15 @@
         "population": "Einwohner",
         "growth": "Veränderung seit 2020",
         "foreign": "Ausländische Staatsangehörige",
-        "aged65": "65 Jahre und älter"
+        "aged65": "65 Jahre und älter",
+        "jobs": "Beschäftigte je 100 Einwohner",
+        "housing": "Neue Wohnungen pro Jahr je 1000 Einwohner",
+        "party-svp": "SVP",
+        "party-sp": "SP",
+        "party-mitte": "Die Mitte",
+        "party-fdp": "FDP",
+        "party-gruene": "Grüne",
+        "party-glp": "Grünliberale"
       },
       "voteColumn": "{date}: {title}",
       "figures": "Kennzahlen",
@@ -946,7 +954,9 @@
       "voteAccepted": "Abgestimmt am {date}: angenommen, mit {yes} % Ja schweizweit.",
       "voteRejected": "Abgestimmt am {date}: abgelehnt, mit {yes} % Ja schweizweit.",
       "allVotes": "Alle eidgenössischen Abstimmungen →",
-      "voteAxis": "Ja, Abstimmung vom {date}"
+      "voteAxis": "Ja, Abstimmung vom {date}",
+      "parties": "Nationalratswahl 2023: Parteistärke",
+      "partyColumn": "{party}, Nationalratswahl"
     },
     "votes": {
       "title": "Eidgenössische Volksabstimmungen",
