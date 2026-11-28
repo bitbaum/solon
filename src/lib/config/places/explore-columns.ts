@@ -37,7 +37,7 @@ export interface ExploreColumn {
   computed?: "tax";
   /**
    * Nothing is an ordinary value of the figure (no dwellings built, no list of a party, no
-   * foreign resident in a hamlet): the checks then never doubt a zero (src/lib/datakit).
+   * foreign resident in a hamlet): the checks then never doubt a zero (@bitbaum/datakit).
    */
   canBeZero?: boolean;
   /** Decimals shown for a figure that is not in per cent; none where absent. */

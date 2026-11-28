@@ -9,7 +9,7 @@
  */
 import { readdirSync, readFileSync } from "node:fs";
 import { placesConfig } from "@/lib/config/places";
-import { runBenchmark, type BenchmarkSeries } from "@/lib/datakit/benchmark";
+import { runBenchmark, type BenchmarkSeries } from "@bitbaum/datakit";
 
 const SITE = "https://solon.orangecat.ch";
 

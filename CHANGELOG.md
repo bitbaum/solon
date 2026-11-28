@@ -8,6 +8,9 @@ one to read for the detail. Fixes get the same weight as features.
 
 ### Added
 
+- **The checks are a shared package.** `@bitbaum/datakit` 0.1.0 is published on npm from the
+  bitbaum kits, and Solon now uses it rather than its own copy, so every app that shows
+  numbers judges them with the same checks. Solon keeps its own release gate on the score.
 - **A rule that makes the checks worse cannot be released.** Six real series of each national
   statistic are kept as a sample, and the checks must keep their score on mistakes planted
   into it: no true figure held, and floors just under today's catch rates.

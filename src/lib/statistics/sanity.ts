@@ -7,7 +7,7 @@
  * can bear the weight a reader would put on it. Pure, so pages, scripts and
  * tests read one answer.
  */
-import { assessSeries, stateOf, type SeriesContext } from "@/lib/datakit";
+import { assessSeries, stateOf, type SeriesContext } from "@bitbaum/datakit";
 import type { ScatterPoint } from "./compare";
 import type { PlaceSeries } from "./read";
 
@@ -68,7 +68,7 @@ export function screenSeries(
 ): { series: PlaceSeries[]; findings: SanityFinding[] } {
   const findings: SanityFinding[] = [];
   const inBand = screenBand(plausible, series, findings);
-  // Then each figure beside the rest of its own series (src/lib/datakit): one that is almost
+  // Then each figure beside the rest of its own series (@bitbaum/datakit): one that is almost
   // surely a slip is held back and listed, one that is only unusual is shown and listed.
   const kept = inBand.map((s) => {
     const doubts = assessSeries(
