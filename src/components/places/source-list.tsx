@@ -5,16 +5,19 @@ import type { PlacesTranslator } from "./translator";
 export default function SourceList({
   sources,
   t,
+  heading = true,
 }: {
   sources: PlaceSource[];
   t: PlacesTranslator;
+  /** False where the list sits under a title of its own (a folded part). */
+  heading?: boolean;
 }) {
   if (sources.length === 0) {
     return null;
   }
   return (
     <section>
-      <h2 className="mb-3 font-semibold text-fg-primary">{t("sources.title")}</h2>
+      {heading && <h2 className="mb-3 font-semibold text-fg-primary">{t("sources.title")}</h2>}
       <ul className="space-y-3 text-sm">
         {sources.map((source) => (
           <li key={`${source.publisher}-${source.dataset}`} className="text-fg-secondary">

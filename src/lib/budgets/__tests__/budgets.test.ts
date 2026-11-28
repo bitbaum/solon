@@ -308,6 +308,8 @@ describe("which budget a page shows", () => {
     const [row] = budgetIndexRows(budgets, DISPLAY);
     expect(row).toMatchObject({ slug: "germany", year: 2024, spending: "49%", balance: "-3%" });
     expect(row?.largest).toMatch(/^Social protection · 41%$/);
+    // A share of GDP is not money: the index draws no bar against money for it.
+    expect(row?.spendingAmount).toBeNull();
   });
 
   it("orders a holder's sections by scope, outturn before allocation", () => {
@@ -363,6 +365,8 @@ describe("one currency for the reader", () => {
     );
     expect(conversionOf(de!, DISPLAY)).toMatchObject({ from: "EUR", to: "CHF", converted: true });
     expect(conversionOf(de!, { ...DISPLAY, currency: "EUR" })).toBeNull();
+    // The index draws the same amount as a bar, as a number.
+    expect(budgetIndexRows([de!], DISPLAY)[0]?.spendingAmount).toBeCloseTo(chf, -3);
   });
 
   it("South Ossetia's roubles reach the reader in francs, at 2023's rates", () => {
