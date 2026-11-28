@@ -7,7 +7,7 @@ import AxisPanel from "@/components/statistics/axis-panel";
 import MetricView from "@/components/statistics/metric-view";
 import PageLayout from "@/components/ui/page-layout";
 import { scoreAxis } from "@/lib/statistics/axes";
-import { loadSeriesFor } from "@/lib/statistics/read";
+import { loadLatestChecked } from "@/lib/statistics/quality-log";
 import { placesConfig } from "@/lib/config/places";
 import { db } from "@/lib/db/client";
 import { proposalEvidence } from "@/lib/db/statistics-schema";
@@ -52,12 +52,11 @@ export default async function SavedViewPage({ params }: { params: Params }) {
       placesConfig.metrics.filter((m) => m.statistic && !m.retired).map((m) => [m.key, m]),
     );
     // Scored as the index scores it: each place's latest plausible value.
-    const byMetric = await loadSeriesFor(
+    const byMetric = await loadLatestChecked(
       db,
       placesConfig,
       definition.components.map((c) => c.metric),
       locale,
-      { latestOnly: true },
     );
     const url = `${SITE}${getPathname({ href: viewPath(sha), locale })}`;
     return (

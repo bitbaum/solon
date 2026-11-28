@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { assessSeries, stateOf, type Observation } from "../index";
+import { assessSeries, checkIdentity, compareSources, stateOf, type Observation } from "../index";
 
 const series = (from: number, values: number[]): Observation[] =>
   values.map((value, i) => ({ period: from + i, value }));
@@ -64,5 +64,51 @@ describe("how likely a published figure is a mistake", () => {
     );
     expect(found.map((f) => f.check)).toEqual(["outside_band", "not_a_number"]);
     expect(found.every((f) => stateOf(f.likelihood) === "held")).toBe(true);
+  });
+
+  it("holds a lone figure of the opposite sign", () => {
+    const found = assessSeries(series(2015, [41, 42, 41.5, 42, -41.8, 42.2, 42, 41.9]));
+    expect(found).toEqual([expect.objectContaining({ period: 2019, check: "sign_break" })]);
+    expect(stateOf(found[0]!.likelihood)).toBe("held");
+    // A balance that goes into surplus once is no sign lost.
+    expect(assessSeries(series(2015, [-3.1, -2.2, -0.8, 0.3, -0.9, -6.5, -4.1, -2.8]))).toEqual([]);
+  });
+});
+
+describe("parts that must add up to their whole", () => {
+  const part = (values: number[]) => series(2020, values);
+
+  it("passes a table that adds up within rounding", () => {
+    const result = checkIdentity(
+      part([0.48, 0.5]),
+      [part([0.2, 0.21]), part([0.181, 0.19]), part([0.1, 0.1])],
+      { grain: 0.001 },
+    );
+    expect(result).toEqual({ compared: 2, gaps: [] });
+  });
+
+  it("finds the year a part is a tenth of its size", () => {
+    const result = checkIdentity(
+      part([0.48, 0.5]),
+      [part([0.2, 0.021]), part([0.18, 0.19]), part([0.1, 0.1])],
+      { grain: 0.001 },
+    );
+    expect(result.gaps.map((g) => g.period)).toEqual([2021]);
+  });
+
+  it("compares only the years every part is published", () => {
+    expect(checkIdentity(part([0.5, 0.5]), [part([0.5])], { grain: 0.001 }).compared).toBe(1);
+  });
+});
+
+describe("two publishers' figures for the same thing", () => {
+  it("counts the years they agree, and lists the ones they do not", () => {
+    const result = compareSources(
+      series(2020, [0.33, 0.34, 0.5]),
+      series(2020, [0.332, 0.341, 0.35]),
+    );
+    expect(result.compared).toBe(3);
+    expect(result.agreed).toBe(2);
+    expect(result.disagreements.map((d) => d.period)).toEqual([2022]);
   });
 });

@@ -2217,6 +2217,115 @@
         "cta": "Etwas vorschlagen",
         "secondary": "Zur Statistik"
       }
+    },
+    "checks": {
+      "title": "Wie die Zahlen geprüft werden",
+      "intro": "Eine Zahl eines Statistikamts oder einer internationalen Datenbank ist eine Aussage ihres Herausgebers, und Herausgeber machen Fehler. Jede Zahl auf diesen Seiten wird geprüft, bevor sie gezeigt wird. Diese Seite sagt wie, listet auf, was die Prüfungen heute zurückhalten oder markieren, und zeigt, wie gut die Prüfungen sind, wenn absichtlich Fehler eingebaut werden.",
+      "count": {
+        "figures": "Geprüfte Zahlen",
+        "series": "Reihen",
+        "held": "Zurückgehalten",
+        "marked": "Markiert"
+      },
+      "workedOut": "Berechnet am {on} aus den {metrics} Statistiken dieser Seite, durch ein Programm. Nichts hier wird von Hand bearbeitet.",
+      "how": {
+        "title": "Die Prüfungen",
+        "intro": "Jede Prüfung gibt einer Zahl eine Wahrscheinlichkeit, ein Fehler zu sein. Ab {hold} wird die Zahl zurückgehalten: Sie erscheint nirgends auf der Seite, und die letzte geprüfte Zahl bleibt stehen. Ab {mark} wird sie wie veröffentlicht gezeigt und zur Prüfung an der Quelle markiert. Die Wahrscheinlichkeiten sind Einschätzungen, die im Code neben jeder Regel begründet sind, keine gemessenen Häufigkeiten.",
+        "band": {
+          "name": "Kann das überhaupt sein?",
+          "text": "Ein Anteil kann nicht unter 0 oder über 100 % liegen; ein Steuersatz von nichts ist kein Satz. Eine Zahl ausserhalb dessen, was ihr Mass sein kann, wird zurückgehalten."
+        },
+        "zero": {
+          "name": "Eine Null, wo nichts nahe null liegt.",
+          "text": "Eine exakte 0 in einer Reihe, die sonst weit davon entfernt bleibt, ist meist eine leere Zelle, die als Zahl veröffentlicht wurde. Nullen, die kommen und gehen, eine Reihe, die null kreuzt, und ein Anteil, der auf nichts rundet, bleiben unberührt."
+        },
+        "sign": {
+          "name": "Eine einzelne Zahl mit umgekehrtem Vorzeichen.",
+          "text": "Eine negative Zahl unter gleich grossen positiven ist ein unterwegs verlorenes Vorzeichen."
+        },
+        "spike": {
+          "name": "Ein Ausschlag, der zurückkehrt.",
+          "text": "Eine Zahl weit entfernt von den Jahren auf beiden Seiten, während diese Jahre miteinander übereinstimmen. Sie wird markiert, nicht zurückgehalten: Die meisten bisher gefundenen Ausschläge waren echte Ereignisse."
+        },
+        "newest": {
+          "name": "Eine neueste Zahl weit von allem davor.",
+          "text": "Ohne späteres Jahr zur Bestätigung wird sie bis zur nächsten Veröffentlichung des Herausgebers markiert."
+        },
+        "sum": {
+          "name": "Ergeben die Teile die Summe?",
+          "text": "Wo die Tabelle eines Herausgebers ein Total und seine Teile hat, müssen die Teile innerhalb der Rundung das Total ergeben."
+        },
+        "second": {
+          "name": "Stimmt ein zweiter Herausgeber überein?",
+          "text": "Wo zwei Herausgeber dasselbe angeben, werden ihre Zahlen Jahr für Jahr verglichen."
+        },
+        "limits": "Was die Prüfungen nicht sehen: eine Zahl, die falsch, aber neben ihren Nachbarn noch plausibel ist, etwa zwei vertauschte Ziffern, sofern nicht ein Total oder ein zweiter Herausgeber widerspricht. Die Bewertung unten sagt, wie oft das vorkommt."
+      },
+      "held": {
+        "title": "Heute zurückgehalten: {count}",
+        "intro": "Auf keiner Seite und in keinem Download gezeigt. Der Wert ist der des Herausgebers, wie veröffentlicht.",
+        "none": "Heute wird keine Zahl zurückgehalten."
+      },
+      "marked": {
+        "title": "Zur Prüfung markiert: {count}",
+        "intro": "Wie veröffentlicht gezeigt, mit einem Hinweis auf der Seite der Statistik.",
+        "none": "Heute ist keine Zahl markiert."
+      },
+      "entry": {
+        "published": "Veröffentlicht als {value}.",
+        "likelihood": "Fehlerwahrscheinlichkeit nach unseren Prüfungen: {likelihood} %.",
+        "source": "Die Reihe bei {publisher}"
+      },
+      "kind": {
+        "implausible": "Ausserhalb dessen, was dieses Mass sein kann.",
+        "non_finite": "Keine Zahl.",
+        "likely_error": "Weit entfernt von jedem anderen Jahr der eigenen Reihe.",
+        "doubted": "Ungewöhnlich neben der eigenen Reihe."
+      },
+      "sum": {
+        "title": "Tabellen, die aufgehen müssen",
+        "intro": "Jede Zeile ist die eigene Tabelle eines Herausgebers, geprüft für jedes Land und Jahr, in dem das Total und alle Teile veröffentlicht sind.",
+        "expenditure": "Staatsausgaben: die zehn Aufgabenbereiche gegen die Gesamtausgaben.",
+        "revenue": "Staatseinnahmen: die acht Arten gegen die Gesamteinnahmen.",
+        "result": "{compared} Tabellen aus {places} Ländern verglichen; {gaps, plural, =0 {alle gehen auf} one {# geht nicht auf} other {# gehen nicht auf}}."
+      },
+      "pairs": {
+        "title": "Zwei Herausgeber, eine Zahl",
+        "intro": "Übereinstimmung zwischen Herausgebern ist nur so weit ein Beleg, wie sie die Zahl getrennt erheben.",
+        "government_expenditure": "Gesamte Staatsausgaben als Anteil am BIP: OECD gegen Eurostat.",
+        "result": "{compared} Länderjahre aus {places} Ländern verglichen; {agreed} stimmen innerhalb von {within} überein.",
+        "independent": "Die beiden erheben die Zahl getrennt.",
+        "related": "Die beiden sind nicht unabhängig: Für EU-Mitglieder beruhen beide auf denselben volkswirtschaftlichen Gesamtrechnungen; die Übereinstimmung zeigt nur, dass keiner die Zahl falsch übernommen hat."
+      },
+      "known": {
+        "title": "Bisher gefundene Fehler von Herausgebern",
+        "intro": "Jeder bleibt als Test erhalten: Eine Änderung der Prüfungen, die ihn wieder durchlässt, kann nicht veröffentlicht werden.",
+        "row": "Veröffentlicht als {published}; gefunden am {found}",
+        "byReader": "von einer Leserin oder einem Leser.",
+        "byCheck": "von den Prüfungen.",
+        "caught": "Heute zurückgehalten.",
+        "notCaught": "Heute nicht zurückgehalten."
+      },
+      "score": {
+        "title": "Wie gut sind die Prüfungen?",
+        "intro": "Die Reihen dieser Seite gelten als richtig, und sieben Arten von Fehlern werden einzeln eingebaut, die Hälfte bei der neuesten Zahl. Die Tabelle zählt, wie viele die Prüfungen finden.",
+        "mistake": "Eingebauter Fehler",
+        "planted": "Eingebaut",
+        "held": "Zurückgehalten",
+        "caught": "Zurückgehalten oder markiert",
+        "kinds": {
+          "zero": "Leere Zelle als 0",
+          "times10": "Zehnmal zu gross",
+          "tenth": "Ein Zehntel der Grösse",
+          "times100": "Hundertmal zu gross",
+          "times1000": "Tausendmal zu gross",
+          "signFlip": "Vorzeichen verloren oder hinzugefügt",
+          "digitSwap": "Zwei führende Ziffern vertauscht"
+        },
+        "clean": "Von {figures} richtigen Zahlen halten die Prüfungen {held} zurück und markieren {marked}.",
+        "weak": "Die schwächsten Zeilen sind Fehler, die neben ihren Nachbarn plausibel bleiben. Nur ein Total, das nicht mehr aufgeht, oder ein zweiter Herausgeber kann sie finden, und erst einige Zahlen haben eines von beiden."
+      },
+      "report": "Eine Zahl gesehen, die falsch aussieht? Melden Sie sie über die Schaltfläche «Feedback». Ein bestätigter Fehler kommt in die Liste oben und wird zum Test."
     }
   },
   "Find": {

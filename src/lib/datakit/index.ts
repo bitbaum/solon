@@ -40,6 +40,8 @@ export type CheckKind =
   | "outside_band"
   /** Exactly zero in a series that is otherwise well away from zero. */
   | "zero_in_nonzero_series"
+  /** The one figure of the opposite sign in a series that keeps well to one side of zero. */
+  | "sign_break"
   /** Far from both neighbours, which agree with each other: a spike that returns. */
   | "isolated_spike"
   /** The newest figure is far from everything before it, with nothing after it to confirm. */
@@ -143,6 +145,26 @@ export function assessSeries(
     lowest > level / 2 &&
     lowest > ZERO_STEPS * step;
 
+  // The index of a lone figure of the opposite sign, where every other real figure has one
+  // sign and stands well away from zero.
+  const positives = values.filter((v) => v > 0).length;
+  const negatives = values.filter((v) => v < 0).length;
+  let signBreakAt = -1;
+  if (nonZero.length >= ZERO_HISTORY + 1 && Math.min(positives, negatives) === 1) {
+    const lone = values.findIndex((v) => (positives === 1 ? v > 0 : v < 0));
+    const others = values.filter((v, k) => k !== lone && v !== 0).map(Math.abs);
+    const othersLevel = median(others);
+    const size = Math.abs(values[lone]!);
+    if (
+      Math.min(...others) > othersLevel / 2 &&
+      Math.min(...others) > ZERO_STEPS * usualStep(values.filter((_, k) => k !== lone)) &&
+      size > othersLevel / 2 &&
+      size < othersLevel * 2
+    ) {
+      signBreakAt = lone;
+    }
+  }
+
   for (const p of points) {
     if (!Number.isFinite(p.value)) {
       out.push({ ...p, check: "not_a_number", likelihood: 1, expected: null });
@@ -161,6 +183,13 @@ export function assessSeries(
     if (neighbours.length === 0) continue;
     const expected = neighbours.reduce((sum, v) => sum + v, 0) / neighbours.length;
 
+    if (p.value !== 0 && signBreakAt === i) {
+      // The only figure on the other side of zero, as large as its neighbours are on theirs:
+      // a sign lost or added on the way. A series that crosses zero by itself (a balance,
+      // a growth rate) has more than one, or comes near zero first, and is left alone.
+      out.push({ ...p, check: "sign_break", likelihood: 0.9, expected: -p.value });
+      continue;
+    }
     if (p.value === 0 && awayFromZero) {
       // The nearest real figures on each side; a zero before the series' first real figure
       // is a measure that did not exist yet (a tax not yet levied), and is left alone.
@@ -208,6 +237,91 @@ export function assessSeries(
       // marked, not held, since real breaks also look like this at first.
       out.push({ ...p, check: "unconfirmed_break", likelihood: 0.5, expected });
     }
+  }
+  return out;
+}
+
+export interface IdentityGap {
+  period: number;
+  /** What the publisher states as the whole. */
+  total: number;
+  /** What its parts add up to. */
+  sum: number;
+  gap: number;
+}
+
+export interface IdentityResult {
+  /** Periods where the whole and every part were published. */
+  compared: number;
+  /** Those where the parts do not add up to the whole, beyond what rounding explains. */
+  gaps: IdentityGap[];
+}
+
+/**
+ * Do the parts add up to the whole? A publisher's own table that does not add
+ * up holds a wrong figure somewhere, and this is the check that sees a figure a
+ * tenth of its size or two digits swapped, which no look at one series can.
+ * `grain` is the step the figures are written in (0.001 for a tenth of a per
+ * cent of GDP); each part may be off by half of it.
+ */
+export function checkIdentity(
+  total: readonly Observation[],
+  parts: readonly (readonly Observation[])[],
+  { grain: step, relative = 0.005 }: { grain: number; relative?: number },
+): IdentityResult {
+  const result: IdentityResult = { compared: 0, gaps: [] };
+  const byPeriod = parts.map((part) => new Map(part.map((o) => [o.period, o.value])));
+  for (const whole of total) {
+    const values = byPeriod.map((m) => m.get(whole.period));
+    if (values.some((v) => v === undefined) || !Number.isFinite(whole.value)) continue;
+    result.compared += 1;
+    const sum = (values as number[]).reduce((a, b) => a + b, 0);
+    const gap = sum - whole.value;
+    // Rounding: each part and the whole within half a grain; then a little for the publisher's own arithmetic.
+    const allowed = ((parts.length + 1) * step) / 2 + Math.abs(whole.value) * relative;
+    if (Math.abs(gap) > allowed)
+      result.gaps.push({ period: whole.period, total: whole.value, sum, gap });
+  }
+  return result;
+}
+
+export interface SourceDisagreement {
+  period: number;
+  a: number;
+  b: number;
+  /** The difference as a share of the larger figure. */
+  relative: number;
+}
+
+export interface SourceComparison {
+  /** Periods both sources publish. */
+  compared: number;
+  agreed: number;
+  disagreements: SourceDisagreement[];
+}
+
+/**
+ * Two publishers' figures for the same thing, period by period. Agreement is
+ * evidence only as far as the two are independent, which the caller must say
+ * where it shows the result: an international database that republishes a
+ * national office's figure is one source twice.
+ */
+export function compareSources(
+  a: readonly Observation[],
+  b: readonly Observation[],
+  { relative = 0.05, absolute = 0 }: { relative?: number; absolute?: number } = {},
+): SourceComparison {
+  const other = new Map(b.map((o) => [o.period, o.value]));
+  const out: SourceComparison = { compared: 0, agreed: 0, disagreements: [] };
+  for (const o of a) {
+    const v = other.get(o.period);
+    if (v === undefined || !Number.isFinite(v) || !Number.isFinite(o.value)) continue;
+    out.compared += 1;
+    const diff = Math.abs(o.value - v);
+    const scale = Math.max(Math.abs(o.value), Math.abs(v));
+    const share = scale === 0 ? 0 : diff / scale;
+    if (diff <= absolute || share <= relative) out.agreed += 1;
+    else out.disagreements.push({ period: o.period, a: o.value, b: v, relative: share });
   }
   return out;
 }
