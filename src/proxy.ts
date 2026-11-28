@@ -4,6 +4,7 @@ import { COUNTRY_PACKS } from "@/lib/config/places/countries";
 import { WORLD } from "@/lib/config/world";
 import { redirectWorldSlug, worldSlugRedirects } from "@/lib/places/world-slug-redirects";
 import { routing } from "./i18n/routing";
+import { CRAWLER_RETRY_AFTER_S, crawlerMayRender } from "@/lib/crawler-budget";
 
 const intl = createMiddleware(routing);
 
@@ -37,11 +38,17 @@ const SLUG_REDIRECTS = worldSlugRedirects(COUNTRY_PACKS, WORLD);
  * 308 to the pack's path, so one place has one page.
  */
 export default function proxy(request: NextRequest) {
-  const plain = crawlerRedirect(
-    request.nextUrl.pathname,
-    request.nextUrl.search,
-    request.headers.get("user-agent") ?? "",
-  );
+  const userAgent = request.headers.get("user-agent") ?? "";
+  // Crawlers share one budget of pages a second; people are never limited
+  // (src/lib/crawler-budget.ts). robots.txt, sitemaps and assets are outside
+  // this matcher, so a refused crawler can still read where to come back.
+  if (CRAWLER.test(userAgent) && !crawlerMayRender()) {
+    return new NextResponse("Too many requests from crawlers; please retry later.", {
+      status: 429,
+      headers: { "Retry-After": String(CRAWLER_RETRY_AFTER_S), "Cache-Control": "no-store" },
+    });
+  }
+  const plain = crawlerRedirect(request.nextUrl.pathname, request.nextUrl.search, userAgent);
   if (plain) {
     const url = request.nextUrl.clone();
     url.pathname = plain;
