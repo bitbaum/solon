@@ -31,6 +31,13 @@ export interface SeriesContext {
    * nothing is.
    */
   fixedByLaw?: boolean;
+  /**
+   * Nothing is an ordinary value of the measure: a count of rare things in a small place
+   * (dwellings built in a commune of 86 people), or a rate worked out from one. A zero is
+   * then never doubted for being a zero. Only the caller knows this; the default is that
+   * the measure, like a share of GDP or a tax rate, is not expected to be nothing.
+   */
+  canBeZero?: boolean;
 }
 
 export type CheckKind =
@@ -138,6 +145,7 @@ export function assessSeries(
     if (values[k] === 0 && values[k - 1] !== 0) zeroRuns += 1;
   }
   const awayFromZero =
+    !context.canBeZero &&
     oneSign &&
     zeroRuns === 1 &&
     nonZero.length >= ZERO_HISTORY &&

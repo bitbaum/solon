@@ -38,6 +38,15 @@ describe("how likely a published figure is a mistake", () => {
     expect(assessSeries(series(2000, [0, 0, 0, 0, 0, 0, 0, 0]))).toEqual([]);
   });
 
+  it("needs telling where nothing is an ordinary value", () => {
+    // Dwellings built a year per 1,000 residents, five-year average, FSO commune 535 (86
+    // residents): four dwellings in 2019 and none since, so the average falls to 0 in 2024.
+    const commune = series(2019, [10.99, 11.63, 9.2, 9.09, 9.3, 0]);
+    expect(assessSeries(commune, { canBeZero: true })).toEqual([]);
+    // Without being told, the same shape is held: it is Latvia's.
+    expect(assessSeries(commune)).toHaveLength(1);
+  });
+
   it("marks a spike that returns, without holding it", () => {
     // Capital transfers received, share of GDP: Iceland 2016 is real (stability contributions).
     const iceland = series(2011, [0.004, 0.005, 0.004, 0.005, 0.003, 0.155, 0.006, 0.004]);
