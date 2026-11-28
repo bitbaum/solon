@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { placesConfig } from "@/lib/config/places";
-import { runBenchmark, type BenchmarkSeries } from "../benchmark";
+import { runBenchmark, type BenchmarkSeries } from "@bitbaum/datakit";
 import sample from "./fixtures/national-sample.json";
 
 const FLOORS = {

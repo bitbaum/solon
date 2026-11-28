@@ -13,8 +13,8 @@ import {
   type KnownError,
   type SourcePair,
 } from "@/lib/config/statistics/quality";
-import { checkIdentity, compareSources, type Observation } from "@/lib/datakit";
-import { runBenchmark, type BenchmarkScore } from "@/lib/datakit/benchmark";
+import { checkIdentity, compareSources, type Observation } from "@bitbaum/datakit";
+import { runBenchmark, type BenchmarkScore } from "@bitbaum/datakit";
 import type { Database } from "@/lib/db/client";
 import { statisticMetrics } from "./present";
 import { loadSeriesFor, type PlaceSeries } from "./read";

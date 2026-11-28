@@ -2,7 +2,7 @@
  * What the quality log (/statistics/quality) checks beyond each series by
  * itself: tables whose parts must add up to their whole, pairs of publishers
  * that state the same thing, and the publisher's mistakes found so far. The
- * mechanism is src/lib/datakit and src/lib/statistics/quality-log.ts.
+ * mechanism is @bitbaum/datakit and src/lib/statistics/quality-log.ts.
  */
 
 /** A whole and the parts a publisher's own table says make it up. */

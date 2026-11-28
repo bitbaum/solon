@@ -10,7 +10,7 @@ import {
   type ExploreColumnKey,
 } from "@/lib/config/places/explore-columns";
 import { FEDERAL_VOTES, VOTE_METRICS, type FederalVote } from "@/lib/config/places/federal-votes";
-import { HOLD_AT, assessSeries } from "@/lib/datakit";
+import { HOLD_AT, assessSeries } from "@bitbaum/datakit";
 
 import type { PlaceSeries } from "@/lib/statistics/read";
 
@@ -77,7 +77,7 @@ export interface ExploreRow {
 
 /**
  * A series without the figures the checks hold back as almost surely a publisher's slip
- * (src/lib/datakit): the explorer then shows the last figure that passed, as the statistics do.
+ * (@bitbaum/datakit): the explorer then shows the last figure that passed, as the statistics do.
  */
 export function checkedPoints(column: ExploreColumn, series: PlaceSeries): PlaceSeries["points"] {
   const points = [...series.points].sort((a, b) => a.year - b.year);
