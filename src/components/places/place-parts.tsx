@@ -1,5 +1,4 @@
 import { Link } from "@/i18n/navigation";
-import Disclosure from "@/components/ui/disclosure";
 import { placePhoto } from "@/lib/places/place-photo";
 import type { PlaceView } from "@/lib/places/place-view";
 import PlaceTile from "./place-tile";
@@ -16,14 +15,10 @@ const MAX_TILES = 120;
  */
 export default function PlaceParts({ view, t }: { view: PlaceView; t: PlacesTranslator }) {
   return (
-    // Folded: a way down to a canton or a commune, not something every visit reads.
-    <Disclosure
-      id="place-parts"
-      title={t("parts.title", { place: view.name })}
-      hint={view.parts
-        .map((group) => t("parts.level", { level: group.levelName, count: group.places.length }))
-        .join(" · ")}
-    >
+    <section aria-labelledby="place-parts" className="space-y-6">
+      <h2 id="place-parts" className="headline text-2xl text-fg-primary">
+        {t("parts.title", { place: view.name })}
+      </h2>
       {view.parts.map((group) => {
         const places = group.places.map((place) => ({
           ...place,
@@ -35,11 +30,9 @@ export default function PlaceParts({ view, t }: { view: PlaceView; t: PlacesTran
           places.every((p) => p.canonicalPath);
         return (
           <div key={group.levelName} className="space-y-3">
-            {view.parts.length > 1 && (
-              <h3 className="text-sm font-semibold text-fg-secondary">
-                {t("parts.level", { level: group.levelName, count: group.places.length })}
-              </h3>
-            )}
+            <h3 className="text-sm font-semibold text-fg-secondary">
+              {t("parts.level", { level: group.levelName, count: group.places.length })}
+            </h3>
             {tiles ? (
               <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3">
                 {places.map((place, i) => (
@@ -78,6 +71,6 @@ export default function PlaceParts({ view, t }: { view: PlaceView; t: PlacesTran
           </div>
         );
       })}
-    </Disclosure>
+    </section>
   );
 }

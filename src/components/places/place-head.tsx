@@ -61,7 +61,7 @@ export function PlaceLawCard({
       className="rounded-surface border border-default bg-surface-base"
     >
       <div className="p-5 sm:p-6">
-        <h2 id="place-law" className="scroll-mt-24 font-semibold text-fg-primary">
+        <h2 id="place-law" className="font-semibold text-fg-primary">
           {t("law.title")}
         </h2>
         <p className="mt-1 text-sm text-fg-secondary">

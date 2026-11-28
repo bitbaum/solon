@@ -42,8 +42,7 @@ export default function AudienceTile({
       </div>
     </>
   );
-  const box =
-    "group relative flex min-h-72 items-end sm:min-h-[26rem] overflow-hidden bg-surface-page";
+  const box = "group relative flex min-h-[26rem] items-end overflow-hidden bg-surface-page";
   return href ? (
     <Link href={href} className={box}>
       {inner}

@@ -1,9 +1,8 @@
 import { getFormatter } from "next-intl/server";
 import OfficialRoutes from "@/components/law/official-routes";
-import Disclosure from "@/components/ui/disclosure";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
-import { localizeRoute, routesOfAuthority } from "@/lib/config/law/routes";
+import { routesOfAuthority } from "@/lib/config/law/routes";
 import type { PlaceLaw } from "@/lib/law/place-law";
 import type { RecentChange } from "@/lib/law/recent";
 import type { PlacesTranslator } from "./translator";
@@ -31,13 +30,14 @@ export async function PlaceRoutes({
 }) {
   const withRoutes = routesAlong(law);
   if (withRoutes.length === 0) return null;
-  // Folded: the bars and provisions are for the reader about to sign, not for every visit.
-  const names = [
-    ...new Set(withRoutes.flatMap((a) => a.routes.map((r) => localizeRoute(r, locale).name))),
-  ];
   return (
-    <Disclosure id="place-routes" title={t("change.title")} hint={names.join(" · ")}>
-      <p className="mb-0 text-fg-secondary">{t("change.intro")}</p>
+    <section aria-labelledby="place-routes" className="space-y-6">
+      <div>
+        <h2 id="place-routes" className="headline text-2xl text-fg-primary">
+          {t("change.title")}
+        </h2>
+        <p className="mb-0 mt-2 text-sm text-fg-secondary">{t("change.intro")}</p>
+      </div>
       {withRoutes.map(({ authority, routes }) => (
         <div key={authority.key} className="space-y-3">
           {withRoutes.length > 1 && (
@@ -46,12 +46,9 @@ export async function PlaceRoutes({
           <OfficialRoutes routes={routes} locale={locale} heading={false} />
         </div>
       ))}
-    </Disclosure>
+    </section>
   );
 }
-
-/** The newest changes shown; the rest of the year is one row away. */
-const SHOWN = 3;
 
 export async function PlaceRecentChanges({
   recent,
@@ -71,48 +68,40 @@ export async function PlaceRecentChanges({
   const names = new Map(law.map((a) => [a.key, a.name]));
   const date = (iso: string) =>
     format.dateTime(new Date(`${iso}T00:00:00Z`), { dateStyle: "medium", timeZone: "UTC" });
-  const changeList = (changes: readonly RecentChange[]) => (
-    <ul className="divide-y divide-default overflow-hidden rounded-surface border border-default bg-surface-base">
-      {changes.map((c) => (
-        <li key={c.actId}>
-          <Link
-            href={`/law/${c.actId}`}
-            className="flex min-h-11 flex-col gap-1 px-5 py-3 hover:bg-surface-raised sm:flex-row sm:items-baseline sm:justify-between sm:gap-6"
-          >
-            <span className="min-w-0">
-              <span className="block font-medium text-fg-primary [overflow-wrap:anywhere]">
-                {c.title}
-              </span>
-              {law.length > 1 && (
-                <span className="block text-xs text-fg-tertiary">
-                  {names.get(c.authority) ?? c.authority}
-                </span>
-              )}
-            </span>
-            <span className="shrink-0 text-sm text-fg-tertiary">
-              {t(c.amended ? "recent.amended" : "recent.new", { date: date(c.inForceFrom) })}
-            </span>
-          </Link>
-        </li>
-      ))}
-    </ul>
-  );
   return (
     <section aria-labelledby="place-recent" className="space-y-4">
       <div>
-        <h2 id="place-recent" className="headline scroll-mt-24 text-2xl text-fg-primary">
+        <h2 id="place-recent" className="headline text-2xl text-fg-primary">
           {t("recent.title")}
         </h2>
         <p className="mb-0 mt-2 text-sm text-fg-secondary">
           {t("recent.intro", { place, count: recent.total })}
         </p>
       </div>
-      {changeList(recent.changes.slice(0, SHOWN))}
-      {recent.changes.length > SHOWN && (
-        <Disclosure title={t("recent.more", { count: recent.changes.length - SHOWN })}>
-          {changeList(recent.changes.slice(SHOWN))}
-        </Disclosure>
-      )}
+      <ul className="divide-y divide-default overflow-hidden rounded-surface border border-default bg-surface-base">
+        {recent.changes.map((c) => (
+          <li key={c.actId}>
+            <Link
+              href={`/law/${c.actId}`}
+              className="flex min-h-11 flex-col gap-1 px-5 py-3 hover:bg-surface-raised sm:flex-row sm:items-baseline sm:justify-between sm:gap-6"
+            >
+              <span className="min-w-0">
+                <span className="block font-medium text-fg-primary [overflow-wrap:anywhere]">
+                  {c.title}
+                </span>
+                {law.length > 1 && (
+                  <span className="block text-xs text-fg-tertiary">
+                    {names.get(c.authority) ?? c.authority}
+                  </span>
+                )}
+              </span>
+              <span className="shrink-0 text-sm text-fg-tertiary">
+                {t(c.amended ? "recent.amended" : "recent.new", { date: date(c.inForceFrom) })}
+              </span>
+            </Link>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }

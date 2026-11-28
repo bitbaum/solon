@@ -112,25 +112,10 @@ export interface BudgetIndexRow {
   scope: string;
   year: number;
   spending: string | null;
-  /**
-   * Spending as a number in the reader's currency, so the index can draw it
-   * against the others; null where it is a share of GDP or has no rate for
-   * its year, which a bar in the reader's money would misstate.
-   */
-  spendingAmount: number | null;
   revenue: string | null;
   balance: string | null;
   /** The function with the largest share of spending, and that share. */
   largest: string | null;
-}
-
-/** A figure in the reader's currency as a number, where the budget is money and a rate exists for its year. */
-function amountIn(v: number | undefined | null, b: Budget, display: MoneyDisplay): number | null {
-  if (v === undefined || v === null || b.measure.kind !== "money") return null;
-  return (
-    convert(display.rates, v * b.measure.unit, b.measure.currency, display.currency, b.year)
-      ?.amount ?? null
-  );
 }
 
 /** One row per holder and scope: the budget `pickBudget` shows, every figure in the budget's own measure. */
@@ -160,7 +145,6 @@ export function budgetIndexRows(
       scope: scope ? localized(scope.label, locale) : b.scope,
       year: b.year,
       spending: value(b.expenditure.get(BUDGET_TAXONOMIES.expenditure.total)),
-      spendingAmount: amountIn(b.expenditure.get(BUDGET_TAXONOMIES.expenditure.total), b, display),
       revenue: value(b.revenue.get(BUDGET_TAXONOMIES.revenue.total)),
       balance: value(b.balance),
       largest:
