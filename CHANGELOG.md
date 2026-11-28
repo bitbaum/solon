@@ -8,6 +8,12 @@ one to read for the detail. Fixes get the same weight as features.
 
 ### Added
 
+- **The checks can be told that nothing is an ordinary value.** Run over the commune figures
+  added today, the zero rule would have held 20 true figures: in a commune of 86 people the
+  five-year average of dwellings built really does fall to nothing. A measure can now be
+  declared able to be zero, and that case is a test. The commune explorer and each commune's
+  page now run the same checks: of the 57,972 jobs, building and election figures none is
+  held.
 - **A public page on how the figures are checked.** `/statistics/quality` states each check in
   plain words, lists every figure held back or marked today with the publisher's value and a
   link to its series at the source, and shows the score of the checks on planted mistakes,

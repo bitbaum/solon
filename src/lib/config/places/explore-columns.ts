@@ -35,6 +35,11 @@ export interface ExploreColumn {
    * (src/lib/places/explore-tax.ts). `metric` then names no stored figure.
    */
   computed?: "tax";
+  /**
+   * Nothing is an ordinary value of the figure (no dwellings built, no list of a party, no
+   * foreign resident in a hamlet): the checks then never doubt a zero (src/lib/datakit).
+   */
+  canBeZero?: boolean;
   /** Decimals shown for a figure that is not in per cent; none where absent. */
   decimals?: number;
   /** Joins the explorer's table only when chosen; a place's own page shows it always. */
@@ -54,6 +59,7 @@ export const EXPLORE_COLUMNS: readonly (ExploreColumn & { key: FixedColumnKey })
   {
     key: "foreign",
     metric: "population.foreign_share",
+    canBeZero: true,
     kind: "latest",
     percent: true,
     log: false,
@@ -92,12 +98,14 @@ export const EXPLORE_COLUMNS: readonly (ExploreColumn & { key: FixedColumnKey })
     percent: false,
     log: false,
     decimals: 1,
+    canBeZero: true,
     optional: true,
   },
   ...PARTIES.map((party) => ({
     key: `party-${party}` as const,
     metric: PARTY_METRIC,
     variant: party,
+    canBeZero: true,
     kind: "latest" as const,
     percent: true,
     log: false,

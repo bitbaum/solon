@@ -4,9 +4,11 @@ import {
   PARTY_COLUMNS,
   TABLE_COLUMNS,
   columnOf,
+  columnValue,
   seriesKey,
   voteOf,
 } from "../explore";
+import type { PlaceSeries } from "@/lib/statistics/read";
 
 describe("the explorer's columns", () => {
   it("keeps the table to the figures every commune has, and offers the rest to choose", () => {
@@ -25,5 +27,22 @@ describe("the explorer's columns", () => {
 
   it("falls back for a key it does not know", () => {
     expect(columnOf("party-nobody", "population").key).toBe("population");
+  });
+});
+
+describe("the explorer's figures, checked", () => {
+  const seriesOf = (values: number[]): PlaceSeries =>
+    ({
+      points: values.map((value, i) => ({ year: 2018 + i, value, quality: "normal" })),
+    }) as unknown as PlaceSeries;
+
+  it("shows the last figure that passed where the newest is a publisher's zero", () => {
+    const column = columnOf("population", "population");
+    expect(columnValue(column, seriesOf([4100, 4150, 4180, 4200, 4230, 4260, 0]))).toBe(4260);
+  });
+
+  it("keeps a zero where nothing is an ordinary value", () => {
+    const column = columnOf("housing", "population");
+    expect(columnValue(column, seriesOf([10.99, 11.63, 9.2, 9.09, 9.3, 0]))).toBe(0);
   });
 });
