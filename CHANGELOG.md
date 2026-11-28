@@ -4,6 +4,24 @@ What changed for the people who use Solon, newest first. Every entry comes
 from a merged pull request in this repository; the number in brackets is the
 one to read for the detail. Fixes get the same weight as features.
 
+## 2026-11-28
+
+### Added
+
+- **Jobs, building and party strengths for every commune.** `/places/explore` now offers, beside
+  the population figures and the votes: jobs per 100 residents, dwellings built a year per 1,000
+  residents (a five-year average), and the strength of the six largest parties at the 2023
+  National Council election. Any two can be plotted against each other, and each commune's page
+  shows its own figures with its rank among the communes. The data is the Federal Statistical
+  Office's, for 2,112 of the 2,115 communes (2,106 for the elections); the office publishes no
+  current rents by commune, so there are none.
+
+### Fixed
+
+- **A vote results file could not be loaded a second time.** Loading the file of commune results
+  again, as after each vote day, stopped with "Maximum call stack size exceeded" once the results
+  were already held. It now loads.
+
 ## 2026-11-27
 
 ### Added

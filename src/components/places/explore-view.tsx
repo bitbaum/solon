@@ -4,6 +4,8 @@ import PageLayout from "@/components/ui/page-layout";
 import {
   EXPLORE_COLUMNS,
   FEDERAL_VOTES,
+  FIGURE_COLUMNS,
+  PARTY_COLUMNS,
   axisPosition,
   axisTicks,
   correlation,
@@ -58,13 +60,20 @@ export default function ExploreView({
   const fmt = (c: ExploreColumn, v: number) =>
     c.percent
       ? `${v.toLocaleString(locale, { maximumFractionDigits: 1, minimumFractionDigits: 1 })} %`
-      : Math.round(v).toLocaleString(locale);
+      : v.toLocaleString(locale, {
+          maximumFractionDigits: c.decimals ?? 0,
+          minimumFractionDigits: c.decimals ?? 0,
+        });
   const fixedLabel = (key: string) =>
     t(`explore.columns.${key as (typeof EXPLORE_COLUMNS)[number]["key"]}`);
   /** A column's name; a vote's is its day and title, shortened where a table head has no room. */
   const label = (c: ExploreColumn, short = false) => {
     const vote = voteOf(c);
-    if (!vote) return fixedLabel(c.key);
+    if (!vote) {
+      return c.variant === undefined
+        ? fixedLabel(c.key)
+        : t("explore.partyColumn", { party: fixedLabel(c.key) });
+    }
     const title = voteTitle(vote, locale);
     const name = short && title.length > 48 ? `${title.slice(0, 46)}…` : title;
     return t("explore.voteColumn", { date: vote.date, title: name });
@@ -118,9 +127,16 @@ export default function ExploreView({
               {t(`explore.${axis}Label`)}
               <select name={axis} defaultValue={(axis === "x" ? x : y).key} className="field">
                 <optgroup label={t("explore.figures")}>
-                  {EXPLORE_COLUMNS.map((c) => (
+                  {FIGURE_COLUMNS.map((c) => (
                     <option key={c.key} value={c.key}>
                       {label(c)}
+                    </option>
+                  ))}
+                </optgroup>
+                <optgroup label={t("explore.parties")}>
+                  {PARTY_COLUMNS.map((c) => (
+                    <option key={c.key} value={c.key}>
+                      {fixedLabel(c.key)}
                     </option>
                   ))}
                 </optgroup>

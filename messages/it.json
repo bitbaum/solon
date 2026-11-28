@@ -918,7 +918,7 @@
     },
     "explore": {
       "title": "I comuni svizzeri in cifre",
-      "intro": "Ogni comune della Svizzera, con le cifre che l'Ufficio federale di statistica pubblica per esso. Ordinate la tabella per qualsiasi colonna, o mettete due cifre l'una contro l'altra per vedere come si distribuiscono i comuni.",
+      "intro": "Ogni comune della Svizzera, con le cifre che l’Ufficio federale di statistica pubblica per esso: chi ci vive, quanti posti di lavoro ci sono, quanto si costruisce, come vota. Ordinate la tabella per colonna o confrontate due cifre per vedere come si distribuiscono i comuni.",
       "xLabel": "In orizzontale",
       "yLabel": "In verticale",
       "show": "Mostra",
@@ -938,7 +938,15 @@
         "population": "Abitanti",
         "growth": "Variazione dal 2020",
         "foreign": "Cittadini stranieri",
-        "aged65": "65 anni e più"
+        "aged65": "65 anni e più",
+        "jobs": "Addetti ogni 100 abitanti",
+        "housing": "Abitazioni costruite all’anno ogni 1000 abitanti",
+        "party-svp": "UDC",
+        "party-sp": "PS",
+        "party-mitte": "Alleanza del Centro",
+        "party-fdp": "PLR",
+        "party-gruene": "I Verdi",
+        "party-glp": "Verdi liberali"
       },
       "voteColumn": "{date}: {title}",
       "figures": "Cifre",
@@ -946,7 +954,9 @@
       "voteAccepted": "Votato il {date}: accettato, con il {yes} % di sì in tutto il Paese.",
       "voteRejected": "Votato il {date}: respinto, con il {yes} % di sì in tutto il Paese.",
       "allVotes": "Tutte le votazioni federali →",
-      "voteAxis": "Sì, votazione del {date}"
+      "voteAxis": "Sì, votazione del {date}",
+      "parties": "Elezione del Consiglio nazionale 2023: forza dei partiti",
+      "partyColumn": "{party}, elezione del Consiglio nazionale"
     },
     "votes": {
       "title": "Votazioni popolari federali",
