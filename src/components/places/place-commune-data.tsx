@@ -46,6 +46,7 @@ export default function PlaceCommuneData({
       <td className="py-1.5 pr-3 text-fg-tertiary tabular-nums whitespace-nowrap">{vote.date}</td>
       <th scope="row" className="py-1.5 pr-3 text-left font-normal">
         <Link
+          rel="nofollow"
           href={`/places/explore?x=population&y=vote-${vote.id}&sort=vote-${vote.id}${hl}#plot`}
           className="text-fg-primary hover:underline"
         >
@@ -143,6 +144,7 @@ export default function PlaceCommuneData({
       )}
       <p className="flex flex-wrap gap-x-6 gap-y-2 text-sm font-semibold">
         <Link
+          rel="nofollow"
           href={`/places/explore?${code ? `hl=${code}` : ""}#plot`}
           className="text-fg-primary hover:underline"
         >

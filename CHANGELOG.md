@@ -66,6 +66,10 @@ one to read for the detail. Fixes get the same weight as features.
 
 ### Fixed
 
+- **Crawlers no longer walk the commune explorer's 200,000 addresses.** Every vote on every
+  commune page linked to the explorer with its own columns, sort and marked commune, each address
+  drawing all 2,115 communes. Crawlers now get the explorer's plain address, robots.txt asks them
+  to leave the variants alone, and those links are marked nofollow. People keep every address.
 - **The site stopped answering on the morning of 28 November.** Every commune page worked out
   where the commune ranks among all 2,115 by reading every commune's figures and checking them
   afresh, about 100,000 rows a page view; a crawler walking the communes kept the server too busy

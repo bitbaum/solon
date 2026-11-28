@@ -300,6 +300,7 @@ export default function ExploreView({
                       aria-sort={active ? (dir === "asc" ? "ascending" : "descending") : undefined}
                     >
                       <Link
+                        rel="nofollow"
                         href={href({ sort: c.key, dir: next })}
                         className={`hover:underline ${active ? "text-fg-primary" : ""}`}
                       >
@@ -336,6 +337,7 @@ export default function ExploreView({
                   ))}
                   <td className="whitespace-nowrap py-1 text-right">
                     <Link
+                      rel="nofollow"
                       href={`${href({ hl: row.code })}#plot`}
                       className="text-fg-tertiary hover:underline"
                     >
@@ -349,7 +351,11 @@ export default function ExploreView({
         </div>
         {!all && rows.length > FIRST ? (
           <p className="text-sm">
-            <Link href={href({ all: "1" })} className="text-fg-primary hover:underline">
+            <Link
+              rel="nofollow"
+              href={href({ all: "1" })}
+              className="text-fg-primary hover:underline"
+            >
               {t("explore.showAll", { count: rows.length })}
             </Link>
           </p>
