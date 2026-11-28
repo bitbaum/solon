@@ -9,6 +9,7 @@ import {
   voteOf,
 } from "../explore";
 import type { PlaceSeries } from "@/lib/statistics/read";
+import { countAbove } from "../place-numbers";
 
 describe("the explorer's columns", () => {
   it("keeps the table to the figures every commune has, and offers the rest to choose", () => {
@@ -44,5 +45,16 @@ describe("the explorer's figures, checked", () => {
   it("keeps a zero where nothing is an ordinary value", () => {
     const column = columnOf("housing", "population");
     expect(columnValue(column, seriesOf([10.99, 11.63, 9.2, 9.09, 9.3, 0]))).toBe(0);
+  });
+});
+
+describe("a commune's rank among the communes", () => {
+  it("counts the values above it in a list sorted highest first", () => {
+    const sorted = [9, 7, 7, 5, 3];
+    expect(countAbove(sorted, 9)).toBe(0);
+    expect(countAbove(sorted, 7)).toBe(1);
+    expect(countAbove(sorted, 5)).toBe(3);
+    expect(countAbove(sorted, 1)).toBe(5);
+    expect(countAbove([], 4)).toBe(0);
   });
 });

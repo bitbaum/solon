@@ -14,7 +14,8 @@ import {
   withComputed,
 } from "@/lib/places/explore";
 import { loadExampleTax } from "@/lib/places/explore-tax";
-import { loadSeriesFor } from "@/lib/statistics/read";
+import { keptSeries } from "@/lib/places/explore-cache";
+import type { PlaceSeries } from "@/lib/statistics/read";
 
 export const dynamic = "force-dynamic";
 
@@ -53,7 +54,13 @@ export default async function ExplorePage({
   const y = columnOf(q.y, x.key === "foreign" ? "population" : "foreign");
   const sort = columnOf(q.sort, "population");
   const dir = q.dir === "asc" ? "asc" : "desc";
-  const series = await loadSeriesFor(db, placesConfig, EXPLORE_METRICS, locale);
+  const series = new Map<string, PlaceSeries[]>(
+    await Promise.all(
+      EXPLORE_METRICS.map(
+        async (m) => [m, await keptSeries(db, placesConfig, m, locale)] as [string, PlaceSeries[]],
+      ),
+    ),
+  );
   // A figure beyond the table's own, chosen on an axis or to sort by (a vote, a party, jobs):
   // it is loaded, and joins the table.
   const chosen = [x, y, sort].filter(
@@ -62,10 +69,10 @@ export default async function ExplorePage({
   );
   for (const c of chosen) {
     if (c.computed) continue;
-    const loaded = await loadSeriesFor(db, placesConfig, [c.metric], locale, {
-      variant: c.variant ?? null,
-    });
-    series.set(seriesKey(c), loaded.get(c.metric) ?? []);
+    series.set(
+      seriesKey(c),
+      await keptSeries(db, placesConfig, c.metric, locale, c.variant ?? null),
+    );
   }
   const columns = [...TABLE_COLUMNS, ...chosen];
   const unsorted = exploreRows(
