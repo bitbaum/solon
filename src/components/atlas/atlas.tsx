@@ -95,6 +95,12 @@ export interface MetricLayer {
   label: string;
   /** The button that opens a country's series. */
   open: string;
+  /**
+   * Kinds instead of a range (allowed, with a permit, forbidden): each wears
+   * the scale's colour at `at` (0 the lightest, 1 the darkest), and the legend
+   * lists them. A value's `category` says which.
+   */
+  categories?: readonly { label: string; at: number }[];
 }
 
 interface AtlasProps {
@@ -469,6 +475,11 @@ export default function Atlas({ mode, initial = null, layer = "places", metric }
         const values = metric?.values ?? [];
         const v = metricByFeature.get(n.id);
         if (!v || values.length === 0) return colours.noData;
+        const kind = v.category === undefined ? undefined : metric?.categories?.[v.category];
+        if (metric?.categories)
+          return kind
+            ? colours.scale[Math.round(kind.at * (colours.scale.length - 1))]
+            : colours.noData;
         const lo = Math.min(...values.map((x) => x.value));
         const hi = Math.max(...values.map((x) => x.value));
         const last = colours.scale.length - 1;
@@ -695,8 +706,15 @@ export default function Atlas({ mode, initial = null, layer = "places", metric }
       ? {
           title: metric.legend.caption,
           items: [
-            { colour: colours.scale[0]!, label: metric.legend.low },
-            { colour: colours.scale.at(-1)!, label: metric.legend.high },
+            ...(metric.categories
+              ? metric.categories.map((c) => ({
+                  colour: colours.scale[Math.round(c.at * (colours.scale.length - 1))]!,
+                  label: c.label,
+                }))
+              : [
+                  { colour: colours.scale[0]!, label: metric.legend.low },
+                  { colour: colours.scale.at(-1)!, label: metric.legend.high },
+                ]),
             { colour: colours.noData, label: metric.legend.none },
           ],
         }
@@ -826,8 +844,10 @@ export default function Atlas({ mode, initial = null, layer = "places", metric }
       {metricValue ? (
         <div className="flex flex-wrap items-center justify-between gap-3">
           <p className="mb-0 text-fg-primary">
-            <span className="font-semibold">{metricValue.name}</span>: {metricValue.text}{" "}
-            <span className="text-fg-tertiary">({metricValue.year})</span>
+            <span className="font-semibold">{metricValue.name}</span>: {metricValue.text}
+            {metricValue.year !== undefined && (
+              <span className="text-fg-tertiary"> ({metricValue.year})</span>
+            )}
           </p>
           <button
             type="button"

@@ -597,7 +597,9 @@
       "levelLink": "{level} ({count})",
       "coverageLink": "Cosa coprono i luoghi e quanto è aggiornata ogni fonte →",
       "worldLink": "Ogni paese e ogni territorio →",
-      "taxLink": "Quanto ti costerebbe l'imposta, luogo per luogo →"
+      "taxLink": "Quanto ti costerebbe l'imposta, luogo per luogo →",
+      "exploreLink": "Ogni comune svizzero in cifre: una tabella e due cifre l'una contro l'altra →",
+      "votesLink": "Come ogni comune ha votato in ogni votazione popolare federale dal 2015 →"
     },
     "compareLink": "Confronta con altri luoghi →",
     "compare": {
@@ -766,13 +768,13 @@
       "calendarSource": "Dove è indicata la data"
     },
     "ask": {
-      "title": "Domande sulle imposte a {place}",
+      "title": "Chiedere a {place}",
       "starters": {
-        "one": "Come è tassato il reddito qui?",
-        "two": "Entro quando va presentata qui la dichiarazione d’imposta, e posso avere una proroga?",
-        "three": "C’è un’imposta sulla sostanza qui?"
+        "one": "Serve un permesso per tenere una volpe qui?",
+        "two": "Quale preavviso deve dare un inquilino qui?",
+        "three": "Come viene tassato il reddito qui?"
       },
-      "placeholder": "Posso dedurre le spese per il tragitto al lavoro?"
+      "placeholder": "Tutto sul diritto di qui: affitto, lavoro, imposte, animali, costruzioni, un'impresa"
     },
     "summaryIn": "{level} in {place}",
     "share": {
@@ -921,6 +923,80 @@
       "intro": "{count, plural, one {# atto} other {# atti}} di {place} e dei luoghi di cui fa parte sono entrati in vigore negli ultimi dodici mesi. I più recenti:",
       "new": "Nuovo, in vigore dal {date}",
       "amended": "Modificato, in vigore dal {date}"
+    },
+    "explore": {
+      "title": "I comuni svizzeri in cifre",
+      "intro": "Ogni comune della Svizzera, con le cifre che l’Ufficio federale di statistica pubblica per esso: chi ci vive, quanti posti di lavoro ci sono, quanto si costruisce, come vota. Ordinate la tabella per colonna o confrontate due cifre per vedere come si distribuiscono i comuni.",
+      "xLabel": "In orizzontale",
+      "yLabel": "In verticale",
+      "show": "Mostra",
+      "empty": "Nessun comune ha ancora entrambe le cifre.",
+      "logScale": "scala logaritmica",
+      "plotLabel": "{count} comuni: {y} rispetto a {x}",
+      "caption": "Un punto per ogni comune che ha entrambe le cifre ({count}). Passate su un punto per il nome; scegliete un comune nella tabella per segnarlo.",
+      "correlation": "Correlazione su tutti: r = {r}. Una correlazione dice che le cifre variano insieme, non che l'una causi l'altra.",
+      "tableCaption": "{shown} di {count} comuni",
+      "commune": "Comune",
+      "onPlot": "Nel grafico",
+      "showAll": "Mostra tutti i {count} comuni",
+      "source": "Fonte: {publisher}, letta il {date}.",
+      "sourceLink": "La tabella dell'editore",
+      "back": "Tutti i luoghi",
+      "columns": {
+        "population": "Abitanti",
+        "growth": "Variazione dal 2020",
+        "foreign": "Cittadini stranieri",
+        "aged65": "65 anni e più",
+        "jobs": "Addetti ogni 100 abitanti",
+        "housing": "Abitazioni costruite all’anno ogni 1000 abitanti",
+        "party-svp": "UDC",
+        "party-sp": "PS",
+        "party-mitte": "Alleanza del Centro",
+        "party-fdp": "PLR",
+        "party-gruene": "I Verdi",
+        "party-glp": "Verdi liberali",
+        "tax": "Imposta sul reddito per {amount} di reddito imponibile"
+      },
+      "voteColumn": "{date}: {title}",
+      "figures": "Cifre",
+      "votes": "Votazioni popolari federali",
+      "voteAccepted": "Votato il {date}: accettato, con il {yes} % di sì in tutto il Paese.",
+      "voteRejected": "Votato il {date}: respinto, con il {yes} % di sì in tutto il Paese.",
+      "allVotes": "Tutte le votazioni federali →",
+      "voteAxis": "Sì, votazione del {date}",
+      "parties": "Elezione del Consiglio nazionale 2023: forza dei partiti",
+      "partyColumn": "{party}, elezione del Consiglio nazionale",
+      "taxNote": "La colonna dell’imposta è la stima di Solon dell’imposta federale, cantonale e comunale sul reddito per una persona sola senza imposta di culto, in base alle aliquote pubblicate da ogni cantone e comune. Inserite il vostro reddito sulla mappa fiscale.",
+      "taxMap": "Mappa fiscale →"
+    },
+    "votes": {
+      "title": "Votazioni popolari federali",
+      "intro": "Ogni votazione popolare federale dal 2015, con il sì del popolo, i Cantoni dove era richiesta la doppia maggioranza e il voto di ogni comune. Aprite un oggetto per vedere il risultato di ogni comune accanto alle sue cifre.",
+      "summary": "{count} oggetti in {days} giorni di votazione; {accepted} accettati.",
+      "accepted": "Accettato",
+      "rejected": "Respinto",
+      "yes": "{yes} di sì",
+      "cantons": "Cantoni {yes} a {no}",
+      "turnout": "partecipazione {turnout}",
+      "provisional": "risultato provvisorio",
+      "next": "Prossimo giorno di votazione: {date}",
+      "source": "Risultati: Ufficio federale di statistica (UST), votazioni popolari federali, per comune nello stato attuale. I voti dall’estero sono contati per Cantone e non figurano per comune.",
+      "explore": "Ogni comune in cifre",
+      "deciding": "Domanda risolutiva: il {share} ha preferito l’iniziativa",
+      "event": "Chi ha preso quale posizione, e i numeri intorno"
+    },
+    "communeData": {
+      "title": "{place} in cifre",
+      "rank": "posto {rank} su {of}, dal valore più alto ({year})",
+      "votesTitle": "Come ha votato {place}",
+      "along": "In {along} delle {count} votazioni federali, una maggioranza a {place} ha votato come il popolo nel suo insieme.",
+      "date": "Data",
+      "proposal": "Oggetto",
+      "here": "Sì qui",
+      "country": "Sì in Svizzera",
+      "moreVotes": "{count} votazioni precedenti",
+      "explore": "Confronta con ogni comune",
+      "allVotes": "Tutte le votazioni federali"
     }
   },
   "AuthError": {
@@ -1031,7 +1107,7 @@
     "ask": {
       "metaTitle": "Interrogare il diritto",
       "title": "Interrogare il diritto",
-      "description": "Fate la vostra domanda con parole semplici, in qualsiasi lingua. La risposta viene dal testo pubblicato del diritto della Svizzera, dei suoi cantoni e del Liechtenstein, e indica le disposizioni su cui si basa.",
+      "description": "Fate la vostra domanda con parole semplici, in qualsiasi lingua, scritta o detta. La risposta viene dal testo pubblicato del diritto che Solon detiene (la Svizzera e i suoi cantoni, il Liechtenstein, l'Austria, la Germania, il Regno Unito, l'UE, il Lussemburgo, l'Estonia e altro; vedi la copertura) e indica le disposizioni su cui si basa. Chiedete dove una cosa è permessa e la risposta è una mappa.",
       "placeholder": "È permesso tenere una volpe nei Grigioni?",
       "new": "Nuova conversazione",
       "footnote": "Informazione giuridica tratta dal testo pubblicato, non una consulenza per il vostro caso. Verificate le fonti.",
@@ -1056,6 +1132,20 @@
         "read": "Letto: {detail}",
         "law": "Letto: {detail}",
         "search": "Cercato di nuovo nel diritto: {detail}"
+      },
+      "survey": {
+        "title": "Dove il diritto lo permette",
+        "caption": "Che cosa prevede il diritto di ogni luogo, secondo le disposizioni lette da Solon",
+        "open": "Leggere la disposizione",
+        "from": "Secondo il diritto di {place}: nessuna norma propria trovata",
+        "none": "Nulla trovato nel diritto che Solon detiene per: {places}. Per questi luoghi non è una risposta.",
+        "verdict": {
+          "allowed": "Permesso",
+          "permit": "Permesso con autorizzazione",
+          "unclear": "Non regolato dal testo trovato",
+          "forbidden": "Vietato",
+          "none": "Nulla trovato"
+        }
       }
     },
     "place": {
@@ -1065,7 +1155,14 @@
       "alsoApplies": "Qui si applica anche il diritto di questi luoghi:",
       "filterLabel": "Cerca una parola nel titolo",
       "filterPlaceholder": "Per esempio: cani, costruzione, imposta",
-      "empty": "Nessun atto corrisponde."
+      "empty": "Nessun atto corrisponde.",
+      "askTitle": "Chiedere a {place}",
+      "askPlaceholder": "Tutto sul diritto di qui: affitto, lavoro, imposte, animali, costruzioni, un'impresa",
+      "askStarters": {
+        "one": "Serve un permesso per tenere una volpe qui?",
+        "two": "Quale preavviso deve dare un inquilino qui?",
+        "three": "Come viene tassato il reddito qui?"
+      }
     },
     "globe": {
       "label": "Il globo: ogni luogo di cui Solon conserva il diritto, ombreggiato secondo la quantità",
@@ -1331,7 +1428,20 @@
       "revisionRow": "Revisione {revision} · {date} · {support}",
       "chain": "Ogni proposta e ogni sostegno è una voce di un'unica catena di hash che chiunque può verificare.",
       "chainLink": "Leggi la catena",
-      "routeShare": "Firme di {who} pari al {percent}% di {of}"
+      "routeShare": "Firme di {who} pari al {percent}% di {of}",
+      "realHere": "Che cosa serve qui perché diventi realtà",
+      "caseRoutes": "Se avete ricevuto voi stessi una multa",
+      "caseRoutesIntro": "Queste vie non cambiano la legge. Servono a una persona per contestare una multa inflitta in base a essa.",
+      "openTo": {
+        "everyone": "Aperto a tutti: non servono cittadinanza né diritto di voto",
+        "voters": "Solo per chi ha diritto di voto qui",
+        "members": "Presentato da un membro del parlamento",
+        "person_concerned": "Per la persona a cui è indirizzata la multa"
+      },
+      "writeLetter": {
+        "petition": "Scrivere la petizione",
+        "single_initiative": "Scrivere l'Einzelinitiative"
+      }
     },
     "list": {
       "metaTitle": "Modifiche proposte alla legge",
@@ -1357,6 +1467,34 @@
         "three": "Come rendere più chiara la formulazione?"
       },
       "startersTitle": "Domande per iniziare"
+    },
+    "letter": {
+      "title": "Scrivere la lettera",
+      "back": "Torna alla proposta",
+      "none": "Solon non sa ancora redigere una lettera per le vie di questo luogo. Le vie sulla pagina della proposta indicano a chi rivolgersi.",
+      "which": "Quale lettera",
+      "voterQuestion": "Siete cittadini svizzeri con diritto di voto e abitate a {place}?",
+      "yes": "Sì",
+      "no": "No",
+      "notOpen": "Allora la via «{route}» non vi è aperta. La via «{other}» è aperta a tutti, con o senza passaporto svizzero, e porta la stessa proposta.",
+      "switchTo": "Scrivere invece: {route}",
+      "to": "A",
+      "you": "I vostri dati",
+      "private": "Ciò che scrivete qui resta su questo dispositivo. La lettera e il PDF sono creati nel vostro browser; nulla viene inviato a Solon né salvato, e tutto sparisce quando chiudete la pagina.",
+      "field": {
+        "name": "Nome e cognome",
+        "street": "Via e numero",
+        "town": "NPA e località",
+        "email": "E-mail (facoltativa)"
+      },
+      "preview": "La lettera",
+      "addressSource": "Indirizzo come lo pubblica l'autorità:",
+      "download": "Scarica il PDF",
+      "answerFirst": "Rispondete prima alla domanda sopra, oppure scrivete la petizione.",
+      "fillFirst": "Inserite nome e indirizzo per scaricarla.",
+      "failed": "Il PDF non ha potuto essere creato in questo browser. Potete copiare il testo sopra in una vostra lettera.",
+      "send": "Stampatela, firmatela a mano e inviatela all'indirizzo in alto, oppure consegnatela lì. La inviate voi; Solon non invia nulla a vostro nome.",
+      "neutral": "Solon non prende posizione sulla proposta. Il sostegno contato mostra che delle persone vogliono il cambiamento; non sono firme ai sensi della legge."
     }
   },
   "Atlas": {
@@ -1475,7 +1613,6 @@
         "related": "Pubblica invece un valore vicino:"
       },
       "timelineCaption": "Il diritto e gli eventi negli stessi anni. Un segno è il giorno in cui una versione di un atto collegato è entrata in vigore, o un evento registrato.",
-      "timelineEmpty": "In questi anni nessuna versione di un atto collegato è entrata in vigore, e nessun evento è registrato.",
       "versionInForce": "{act}: nuova versione in vigore",
       "caveat": "Una linea che si muove dopo un cambiamento di legge non mostra che sia stata la legge a muoverla. Confronta i luoghi, leggi gli eventi e le definizioni prima di leggervi una causa.",
       "lawTitle": "La legge di cui parla",
@@ -1518,12 +1655,54 @@
       "mapLow": "Più basso",
       "mapHigh": "Più alto",
       "mapNone": "Nessun dato in Solon",
-      "mapCaption": "{metric}, {unit}: l'ultimo valore di ogni luogo che Solon tiene, sfumato dal più basso al più alto. I luoghi grigi non hanno ancora dati qui. Tocca un luogo per valore e anno.",
+      "mapCaption": "{metric}: l'ultimo valore di ogni luogo che Solon tiene, sfumato dal più basso al più alto. I luoghi grigi non hanno ancora dati qui. Tocca un luogo per valore e anno.",
       "mapOpen": "Apri la serie di questo luogo",
-      "mapColPlace": "Luogo",
-      "mapColValue": "Valore",
       "mapColYear": "Anno",
-      "preliminary": "provvisorio, stimato o previsione"
+      "preliminary": "provvisorio, stimato o previsione",
+      "pickLabel": "Luogo",
+      "pickAll": "Tutti i luoghi",
+      "headlineWhere": "{place} · {year}",
+      "rank": "Posto {rank} su {of} luoghi, dal più alto",
+      "change": "{direction, select, up {In aumento da {value} nel {year}.} down {In calo da {value} nel {year}.} other {Uguale al {year}.}}",
+      "figureSource": "Fonte: {publisher}, letto il {date}.",
+      "checkFigure": "Verificare questo dato alla fonte",
+      "quality": {
+        "estimated": "Una stima, secondo l'editore stesso.",
+        "provisional": "Provvisorio: l'editore può ancora rivederlo.",
+        "forecast": "Una previsione, non ancora misurata."
+      },
+      "spreadIntro": "{count} luoghi hanno un dato. Il più recente:",
+      "spread": {
+        "highest": "Il più alto",
+        "middle": "A metà",
+        "lowest": "Il più basso"
+      },
+      "spreadPick": "Scegliete un luogo qui sopra per vederne il dato, la posizione e l'andamento.",
+      "compareTitle": "Dove si colloca {place}",
+      "compareTitleAll": "Dove si collocano i luoghi",
+      "rankHow": "Il dato più recente di ogni luogo, dal più alto. Un nome apre quel luogo; un dato apre la pagina dell'editore da cui è stato letto.",
+      "rankAll": "Tutti i {count} luoghi",
+      "overTimeTitle": "Anno per anno",
+      "compareMore": "Confrontare più luoghi o altri anni",
+      "compareMoreHint": "Spuntate i luoghi, scegliete gli anni",
+      "sourcesEach": "Il dato di ogni altro luogo apre la pagina del suo editore dalla classifica qui sopra.",
+      "moreTitle": "Di più su questi dati",
+      "moreHint": "Cosa copre la serie, i controlli sui dati, la legge, una spiegazione",
+      "dataCsv": "Scaricare i dati (CSV)",
+      "dataJson": "Lo stesso in JSON",
+      "dataIntro": "Ogni dato di questa pagina, con editore e pagina della fonte:",
+      "exploreSeries": "Luoghi",
+      "exploreFrom": "Da",
+      "exploreTo": "A",
+      "exploreMode": "Mostrare",
+      "exploreValue": "Dati",
+      "exploreChange": "Variazione dal {period}",
+      "exploreReset": "Mostrare di nuovo tutto",
+      "exploreLast": "Almeno un luogo resta nel grafico",
+      "numbers": "Mostrare i dati, ognuno con la sua fonte",
+      "plainTitle": "Che cosa significa",
+      "carefulTitle": "Attenzione a",
+      "eventsAllCount": "Tutti i {count} eventi per questa misura"
     },
     "view": {
       "metaTitle": "Vista salvata · {metric}",
@@ -1551,7 +1730,8 @@
         "place": "Si applica a",
         "decided": "Deciso",
         "effective": "Entra in vigore",
-        "noneEffective": "Non è cambiato nulla"
+        "noneEffective": "Non è cambiato nulla",
+        "effectiveUnknown": "Giorno non registrato"
       },
       "englishOnly": "La scheda di questo evento è scritta in inglese; i nomi e le leggi citate conservano le loro parole.",
       "summaryTitle": "Che cosa è successo",
@@ -1619,7 +1799,9 @@
       "suggest": "Suggerisci una correzione o un'altra fonte",
       "suggestTitle": "Correzione di «{title}»",
       "suggestBody": "Evento: {url}\nCosa correggere o aggiungere: \nDove è stato letto (una pagina che hai aperto): \n",
-      "peersCaption": "{metric}, {unit}, dal {from} al {to}, per gli altri luoghi che Solon tiene, su una scala propria."
+      "peersCaption": "{metric}, {unit}, dal {from} al {to}, per gli altri luoghi che Solon tiene, su una scala propria.",
+      "communeResults": "Come ha votato ogni comune",
+      "noNumbersPlain": "Solon non tiene alcuna serie che lo misuri. Puoi proporne una qui sotto."
     },
     "events": {
       "metaTitle": "Eventi giuridici",
@@ -1633,7 +1815,16 @@
       "empty": "Nessun evento corrisponde.",
       "decided": "deciso il {date}",
       "effective": "entra in vigore il {date}",
-      "counts": "{steps, plural, one {# passaggio} other {# passaggi}}, {votes, plural, one {# voto} other {# voti}}, {actors, plural, one {# persona o organo} other {# persone e organi}}"
+      "counts": "{steps, plural, one {# passaggio} other {# passaggi}}, {votes, plural, one {# voto} other {# voti}}, {actors, plural, one {# persona o organo} other {# persone e organi}}",
+      "filterDecade": "Anni",
+      "decade": "{from}–{to}",
+      "total": "{count, plural, one {# evento} other {# eventi}}",
+      "totalSeries": "{count, plural, one {# evento mostra} other {# eventi mostrano}} «{series}».",
+      "clearSeries": "Mostra tutti gli eventi",
+      "pagesLabel": "Pagine degli eventi",
+      "newer": "Più recenti",
+      "older": "Più vecchi",
+      "pageOf": "Pagina {page} di {pages}"
     },
     "compare": {
       "metaTitle": "Confronta due misure",
@@ -1711,7 +1902,8 @@
       "how": "Calcolato da un programma sulle cifre di questa pagina. Una cifra che non può essere reale è esclusa ed elencata; tutto il resto porta solo un avviso.",
       "withheld": {
         "non_finite": "Escluso perché non è un numero ({places}, {years}).",
-        "implausible": "Escluso perché fuori da ciò che questa misura può essere, da {min} a {max}: {places}, {years}. Probabilmente un errore nella fonte o nella lettura."
+        "implausible": "Escluso perché fuori da ciò che questa misura può essere, da {min} a {max}: {places}, {years}. Probabilmente un errore nella fonte o nella lettura.",
+        "likely_error": "Trattenuto come probabile errore della fonte ({likelihood} % secondo i nostri controlli): {places}, {years}. Il valore è lontano da tutti gli altri anni della propria serie, per lo più una cella vuota pubblicata come numero. Resta l’ultimo valore verificato."
       },
       "warn": {
         "year_spread": "I luoghi non sono letti alla stessa data: le ultime cifre vanno dal {from} al {to}, {spread} anni di distanza. Confrontare con cautela; i più vecchi sono {places}.",
@@ -1719,7 +1911,8 @@
         "constant_series": "{places}: lo stesso valore per {run} anni di fila, dal {from} al {to}. Può essere una regola invariata o una cifra riportata invece che misurata; controllare la fonte.",
         "few_places": "Solo {places} luogo/luoghi da confrontare. Una classifica o una mappa di così pochi dice poco.",
         "thin_scatter": "Solo {points} punti. Troppo pochi per leggervi uno schema.",
-        "scatter_years": "I punti sono di anni diversi, dal {from} al {to} ({spread} anni di distanza); i più vecchi sono {places}."
+        "scatter_years": "I punti sono di anni diversi, dal {from} al {to} ({spread} anni di distanza); i più vecchi sono {places}.",
+        "doubted": "Insolito rispetto alla propria serie, mostrato come pubblicato: {places}, {years}. Da verificare alla fonte."
       }
     },
     "explain": {
@@ -2032,6 +2225,115 @@
         "cta": "Proponi qualcosa",
         "secondary": "Apri le statistiche"
       }
+    },
+    "checks": {
+      "title": "Come vengono controllate le cifre",
+      "intro": "Una cifra di un ufficio di statistica o di una banca dati internazionale è un’affermazione del suo editore, e gli editori sbagliano. Ogni cifra di queste pagine è controllata prima di essere mostrata. Questa pagina dice come, elenca ciò che i controlli trattengono o segnalano oggi e mostra quanto valgono i controlli quando vi si inseriscono errori di proposito.",
+      "count": {
+        "figures": "Cifre controllate",
+        "series": "Serie",
+        "held": "Trattenute",
+        "marked": "Segnalate"
+      },
+      "workedOut": "Calcolato il {on} dalle {metrics} statistiche di questo sito, da un programma. Nulla qui è modificato a mano.",
+      "how": {
+        "title": "I controlli",
+        "intro": "Ogni controllo assegna a una cifra una probabilità di essere un errore. Da {hold} in su la cifra è trattenuta: non compare in nessuna parte del sito e resta l’ultima cifra verificata. Da {mark} è mostrata come pubblicata e segnalata per la verifica alla fonte. Le probabilità sono giudizi motivati nel codice accanto a ogni regola, non frequenze misurate.",
+        "band": {
+          "name": "Può essere?",
+          "text": "Una quota non può essere sotto 0 né sopra il 100 %; un’aliquota nulla non è un’aliquota. Una cifra fuori da ciò che la sua misura può essere è trattenuta."
+        },
+        "zero": {
+          "name": "Uno zero dove nulla è vicino a zero.",
+          "text": "Uno 0 esatto in una serie che per il resto ne sta ben lontana è di solito una cella vuota pubblicata come numero. Gli zeri che vanno e vengono, una serie che attraversa lo zero e una quota così piccola da arrotondarsi a nulla non vengono toccati."
+        },
+        "sign": {
+          "name": "Una sola cifra di segno opposto.",
+          "text": "Una cifra negativa tra positive della stessa grandezza è un segno perso per strada."
+        },
+        "spike": {
+          "name": "Un picco che rientra.",
+          "text": "Una cifra lontana dagli anni ai due lati, mentre quegli anni concordano tra loro. È segnalata, non trattenuta: la maggior parte dei picchi trovati finora erano eventi reali."
+        },
+        "newest": {
+          "name": "Un’ultima cifra lontana da tutto ciò che precede.",
+          "text": "Senza un anno successivo che la confermi, è segnalata fino alla prossima pubblicazione dell’editore."
+        },
+        "sum": {
+          "name": "Le parti danno il totale?",
+          "text": "Dove la tabella di un editore ha un totale e le sue parti, le parti devono dare il totale, salvo arrotondamento."
+        },
+        "second": {
+          "name": "Un secondo editore concorda?",
+          "text": "Dove due editori indicano la stessa cosa, le loro cifre sono confrontate anno per anno."
+        },
+        "limits": "Ciò che i controlli non vedono: una cifra sbagliata ma ancora plausibile accanto alle vicine, come due cifre scambiate, a meno che un totale o un secondo editore la contraddica. Il punteggio qui sotto dice quanto spesso accade."
+      },
+      "held": {
+        "title": "Trattenute oggi: {count}",
+        "intro": "Non mostrate in nessuna pagina né in nessun download. Il valore è quello dell’editore, come pubblicato.",
+        "none": "Oggi nessuna cifra è trattenuta."
+      },
+      "marked": {
+        "title": "Segnalate per la verifica: {count}",
+        "intro": "Mostrate come pubblicate, con una nota nella pagina della statistica.",
+        "none": "Oggi nessuna cifra è segnalata."
+      },
+      "entry": {
+        "published": "Pubblicata come {value}.",
+        "likelihood": "Probabilità di errore secondo i nostri controlli: {likelihood} %.",
+        "source": "La serie presso {publisher}"
+      },
+      "kind": {
+        "implausible": "Fuori da ciò che questa misura può essere.",
+        "non_finite": "Non è un numero.",
+        "likely_error": "Lontana da ogni altro anno della propria serie.",
+        "doubted": "Insolita rispetto alla propria serie."
+      },
+      "sum": {
+        "title": "Tabelle che devono tornare",
+        "intro": "Ogni riga è la tabella di un editore, controllata per ogni paese e anno in cui il totale e tutte le sue parti sono pubblicati.",
+        "expenditure": "Spesa pubblica: le dieci funzioni rispetto alla spesa totale.",
+        "revenue": "Entrate pubbliche: le otto categorie rispetto alle entrate totali.",
+        "result": "{compared} tabelle di {places} paesi confrontate; {gaps, plural, =0 {tornano tutte} one {# non torna} other {# non tornano}}."
+      },
+      "pairs": {
+        "title": "Due editori, una cifra",
+        "intro": "L’accordo tra editori è una prova solo nella misura in cui raccolgono la cifra separatamente.",
+        "government_expenditure": "Spesa pubblica totale in quota del PIL: OCSE rispetto a Eurostat.",
+        "result": "{compared} paesi-anno di {places} paesi confrontati; {agreed} concordano entro il {within}.",
+        "independent": "I due raccolgono la cifra separatamente.",
+        "related": "I due non sono indipendenti: per i membri dell’UE entrambi poggiano sugli stessi conti nazionali; l’accordo mostra solo che nessuno ha copiato male la cifra."
+      },
+      "known": {
+        "title": "Errori degli editori trovati finora",
+        "intro": "Ognuno resta come test: una modifica ai controlli che lo lasci passare di nuovo non può essere pubblicata.",
+        "row": "Pubblicata come {published}; trovata il {found}",
+        "byReader": "da un lettore.",
+        "byCheck": "dai controlli.",
+        "caught": "Trattenuta oggi.",
+        "notCaught": "Non trattenuta oggi."
+      },
+      "score": {
+        "title": "Quanto valgono i controlli?",
+        "intro": "Le serie di questo sito sono prese per vere e vi si inseriscono sette tipi di errore, uno alla volta, metà sull’ultima cifra. La tabella conta quanti i controlli ne colgono.",
+        "mistake": "Errore inserito",
+        "planted": "Inseriti",
+        "held": "Trattenuti",
+        "caught": "Trattenuti o segnalati",
+        "kinds": {
+          "zero": "Cella vuota come 0",
+          "times10": "Dieci volte troppo grande",
+          "tenth": "Un decimo della sua grandezza",
+          "times100": "Cento volte troppo grande",
+          "times1000": "Mille volte troppo grande",
+          "signFlip": "Segno perso o aggiunto",
+          "digitSwap": "Prime due cifre scambiate"
+        },
+        "clean": "Su {figures} cifre vere, i controlli ne trattengono {held} e ne segnalano {marked}.",
+        "weak": "Le righe più deboli sono gli errori che restano plausibili accanto alle cifre vicine. Solo un totale che non torna più o un secondo editore può coglierli, e per ora solo alcune cifre hanno l’uno o l’altro."
+      },
+      "report": "Avete visto una cifra che sembra sbagliata? Segnalatela con il pulsante «Feedback». Un errore confermato viene aggiunto all’elenco qui sopra e diventa un test."
     }
   },
   "Find": {

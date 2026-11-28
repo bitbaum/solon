@@ -106,6 +106,17 @@ describe("checks on places side by side", () => {
     );
   });
 
+  it("does not call one chosen place too few when the page ranks many", () => {
+    const one = [
+      series(
+        "A",
+        run(2000, 2020, (y) => y / 100),
+      ),
+    ];
+    expect(checkSeries(one).map((x) => x.kind)).toContain("few_places");
+    expect(checkSeries(one, { ranked: 187 }).map((x) => x.kind)).not.toContain("few_places");
+  });
+
   it("lets a rate fixed by law stay put for years, if the run does not reach the latest year", () => {
     const plateau = series("A", [
       ...run(2000, 2012, () => 0.2),

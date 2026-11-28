@@ -41,6 +41,8 @@ interface PlaceProfileProps {
   figures?: readonly ProfileFigureView[];
   /** What changed in its law over the past year. */
   recent?: { total: number; changes: readonly RecentChange[] } | null;
+  /** Its own figures among its peers and how it voted, where it has any. */
+  local?: React.ReactNode;
   locale?: Locale;
   t: PlacesTranslator;
 }
@@ -73,6 +75,7 @@ export default function PlaceProfile({
   hero,
   figures = [],
   recent = null,
+  local = null,
   locale = "en",
   t,
 }: PlaceProfileProps) {
@@ -91,6 +94,8 @@ export default function PlaceProfile({
         <PlaceLawCard law={law} name={view.name} t={t} />
 
         <PlaceFigures figures={figures} place={view.name} locale={locale} t={t} />
+
+        {local}
 
         {/* Async parts are mounted only when they have something to show. */}
         {routesAlong(law).length > 0 && <PlaceRoutes law={law} locale={locale} t={t} />}
@@ -170,10 +175,10 @@ export default function PlaceProfile({
         {view.lawAuthorities && view.lawAuthorities.length > 0 && (
           <div>
             <LawChat
-              scope={{ place: view.name, authorities: view.lawAuthorities, topic: "tax" }}
+              scope={{ place: view.name, authorities: view.lawAuthorities }}
               title={t("ask.title", { place: view.name })}
               placeholder={t("ask.placeholder")}
-              storeKey={`solon-tax:${view.slugPath}`}
+              storeKey={`solon-place:${view.slugPath}`}
               starters={[t("ask.starters.one"), t("ask.starters.two"), t("ask.starters.three")]}
             />
           </div>

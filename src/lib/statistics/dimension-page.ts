@@ -51,7 +51,9 @@ export async function loadDimensionPage(
   for (const { metric: mk, layer } of wanted) {
     const metric = findStatistic(config, mk);
     if (!metric) continue;
-    const screened = screenSeries(metric.plausible, loaded.get(mk) ?? []);
+    const screened = screenSeries(metric.plausible, loaded.get(mk) ?? [], {
+      fixedByLaw: metric.statistic?.fixedByLaw === true,
+    });
     withheld.push(...screened.findings);
     measures.push({ metric, layer, series: screened.series });
   }

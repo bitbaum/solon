@@ -1178,7 +1178,9 @@
       "levelLink": "{level} ({count})",
       "coverageLink": "What Places covers, and how fresh each source is →",
       "worldLink": "Every country and territory →",
-      "taxLink": "What tax would cost you, place by place →"
+      "taxLink": "What tax would cost you, place by place →",
+      "exploreLink": "Every Swiss commune in numbers: a table and a plot of any two figures →",
+      "votesLink": "How every commune voted in every federal popular vote since 2015 →"
     },
     "compareLink": "Compare with other places →",
     "compare": {
@@ -1347,13 +1349,13 @@
       "calendarSource": "Where the date is stated"
     },
     "ask": {
-      "title": "Ask about tax in {place}",
+      "title": "Ask {place}",
       "starters": {
-        "one": "How is income taxed here?",
-        "two": "When is the tax return due here, and can I get more time?",
-        "three": "Is there a tax on wealth here?"
+        "one": "Do I need a permit to keep a fox here?",
+        "two": "How much notice must a tenant give here?",
+        "three": "How is income taxed here?"
       },
-      "placeholder": "Can I deduct the cost of getting to work?"
+      "placeholder": "Ask anything about the law here: renting, work, tax, animals, building, a business"
     },
     "summaryIn": "{level} in {place}",
     "share": {
@@ -1502,6 +1504,80 @@
       "intro": "{count, plural, one {# law} other {# laws}} of {place} and the places above it took effect in the past twelve months. The newest:",
       "new": "New, in force since {date}",
       "amended": "Amended, in force since {date}"
+    },
+    "explore": {
+      "title": "Swiss communes in numbers",
+      "intro": "Every commune of Switzerland, each with the figures the Federal Statistical Office publishes for it: who lives there, how many jobs there are, how much is being built, how it votes. Sort the table by any column, or plot any two figures against each other to see how the communes spread.",
+      "xLabel": "Across",
+      "yLabel": "Up",
+      "show": "Show",
+      "empty": "No commune has both figures yet.",
+      "logScale": "log scale",
+      "plotLabel": "{count} communes: {y} against {x}",
+      "caption": "One dot per commune that has both figures ({count}). Hover a dot for its name; choose a commune in the table to mark it.",
+      "correlation": "Correlation across them: r = {r}. A correlation says the figures move together, not that one causes the other.",
+      "tableCaption": "{shown} of {count} communes",
+      "commune": "Commune",
+      "onPlot": "On the plot",
+      "showAll": "Show all {count} communes",
+      "source": "Source: {publisher}, read {date}.",
+      "sourceLink": "The publisher's table",
+      "back": "All places",
+      "columns": {
+        "population": "Residents",
+        "growth": "Change since 2020",
+        "foreign": "Foreign nationals",
+        "aged65": "Aged 65 or over",
+        "jobs": "Jobs per 100 residents",
+        "housing": "Dwellings built a year per 1,000 residents",
+        "party-svp": "SVP",
+        "party-sp": "SP",
+        "party-mitte": "The Centre",
+        "party-fdp": "FDP",
+        "party-gruene": "Greens",
+        "party-glp": "Green Liberals",
+        "tax": "Income tax on {amount} of taxable income"
+      },
+      "voteColumn": "{date}: {title}",
+      "figures": "Figures",
+      "votes": "Federal popular votes",
+      "voteAccepted": "Voted on {date}: accepted, with {yes} % yes across the country.",
+      "voteRejected": "Voted on {date}: rejected, with {yes} % yes across the country.",
+      "allVotes": "All federal votes →",
+      "voteAxis": "Yes, vote of {date}",
+      "parties": "National Council election 2023: party strength",
+      "partyColumn": "{party}, National Council election",
+      "taxNote": "The tax column is Solon's own estimate of federal, cantonal and communal income tax for a single person without church tax, from each canton's and commune's published rates. Enter your own income on the tax map.",
+      "taxMap": "Tax map →"
+    },
+    "votes": {
+      "title": "Federal popular votes",
+      "intro": "Every federal popular vote since 2015, with the people's yes, the cantons where both were needed, and how each commune voted. Open a proposal to see every commune's result beside its figures.",
+      "summary": "{count} proposals on {days} vote days; {accepted} accepted.",
+      "accepted": "Accepted",
+      "rejected": "Rejected",
+      "yes": "{yes} yes",
+      "cantons": "cantons {yes} to {no}",
+      "turnout": "turnout {turnout}",
+      "provisional": "provisional result",
+      "next": "Next vote day: {date}",
+      "source": "Results: Federal Statistical Office (FSO), federal popular votes, by commune as communes stand today. Votes cast abroad are counted by canton and not shown by commune.",
+      "explore": "Every commune in numbers",
+      "deciding": "Deciding question: {share} preferred the initiative",
+      "event": "Who stood where, and the numbers around it"
+    },
+    "communeData": {
+      "title": "{place} in numbers",
+      "rank": "rank {rank} of {of}, highest first ({year})",
+      "votesTitle": "How {place} voted",
+      "along": "In {along} of {count} federal votes, a majority in {place} voted the same way as the people as a whole.",
+      "date": "Date",
+      "proposal": "Proposal",
+      "here": "Yes here",
+      "country": "Yes nationally",
+      "moreVotes": "{count} earlier votes",
+      "explore": "Compare with every commune",
+      "allVotes": "All federal votes"
     }
   },
   "AuthError": {
@@ -1612,7 +1688,7 @@
     "ask": {
       "metaTitle": "Ask the law",
       "title": "Ask the law",
-      "description": "Ask in plain words, in any language. The answer comes from the published text of the law of Switzerland, its cantons and Liechtenstein, and names the provisions it rests on.",
+      "description": "Ask in plain words, in any language, typed or spoken. The answer comes from the published text of the law Solon holds (Switzerland and its cantons, Liechtenstein, Austria, Germany, the United Kingdom, the EU, Luxembourg, Estonia and more; see coverage) and names the provisions it rests on. Ask where something is allowed and the answer is a map.",
       "placeholder": "Is it legal to keep a fox in Graubünden?",
       "new": "New conversation",
       "footnote": "Legal information from the published text, not advice for your case. Check the sources.",
@@ -1637,6 +1713,20 @@
         "read": "Read {detail}",
         "law": "Read {detail}",
         "search": "Searched the law again: {detail}"
+      },
+      "survey": {
+        "title": "Where the law allows it",
+        "caption": "What each place's law provides, from the provisions Solon read",
+        "open": "Read the provision",
+        "from": "By {place} law: no rule of its own found",
+        "none": "Nothing found in the law Solon holds for: {places}. That is not an answer for those places.",
+        "verdict": {
+          "allowed": "Allowed",
+          "permit": "Allowed with a permit",
+          "unclear": "Not settled by the text found",
+          "forbidden": "Forbidden",
+          "none": "Nothing found"
+        }
       }
     },
     "place": {
@@ -1646,7 +1736,14 @@
       "alsoApplies": "The law of these places applies here too:",
       "filterLabel": "Look for a word in the title",
       "filterPlaceholder": "For example: dogs, building, tax",
-      "empty": "No act matches."
+      "empty": "No act matches.",
+      "askTitle": "Ask {place}",
+      "askPlaceholder": "Ask anything about the law here: renting, work, tax, animals, building, a business",
+      "askStarters": {
+        "one": "Do I need a permit to keep a fox here?",
+        "two": "How much notice must a tenant give here?",
+        "three": "How is income taxed here?"
+      }
     },
     "globe": {
       "label": "The globe: every place whose law Solon holds, shaded by how much",
@@ -1912,7 +2009,20 @@
       "revisionRow": "Revision {revision} · {date} · {support}",
       "chain": "Every proposal and every support is an entry in one hash chain that anyone can check.",
       "chainLink": "Read the chain",
-      "routeShare": "Signatures from {who} equal to {percent}% of {of}"
+      "routeShare": "Signatures from {who} equal to {percent}% of {of}",
+      "realHere": "What it takes to make this real here",
+      "caseRoutes": "If you were fined yourself",
+      "caseRoutesIntro": "These do not change the law. They are how one person contests a fine given under it.",
+      "openTo": {
+        "everyone": "Open to everyone: no citizenship or right to vote needed",
+        "voters": "Only for those entitled to vote here",
+        "members": "Filed by a member of the legislature",
+        "person_concerned": "For the person the fine is addressed to"
+      },
+      "writeLetter": {
+        "petition": "Write the petition",
+        "single_initiative": "Write the Einzelinitiative"
+      }
     },
     "list": {
       "metaTitle": "Proposed changes to the law",
@@ -1938,6 +2048,34 @@
         "three": "How could the wording be clearer?"
       },
       "startersTitle": "Questions to start with"
+    },
+    "letter": {
+      "title": "Write the letter",
+      "back": "Back to the proposal",
+      "none": "Solon cannot draft a letter for this place's routes yet. The routes on the proposal's page say where to turn.",
+      "which": "Which letter",
+      "voterQuestion": "Are you a Swiss citizen entitled to vote, living in {place}?",
+      "yes": "Yes",
+      "no": "No",
+      "notOpen": "Then the {route} is not open to you. The {other} is open to everyone, with or without a Swiss passport, and carries the same proposal.",
+      "switchTo": "Write the {route} instead",
+      "to": "To",
+      "you": "Your details",
+      "private": "What you type here stays on this device. The letter and its PDF are made in your browser; nothing you type is sent to Solon or stored, and it is gone when you close the page.",
+      "field": {
+        "name": "First and last name",
+        "street": "Street and number",
+        "town": "Postcode and town",
+        "email": "Email (optional)"
+      },
+      "preview": "The letter",
+      "addressSource": "Address as the authority publishes it:",
+      "download": "Download the PDF",
+      "answerFirst": "Answer the question above first, or write the petition.",
+      "fillFirst": "Fill in your name and address to download it.",
+      "failed": "The PDF could not be made in this browser. The text above can be copied into a letter of your own.",
+      "send": "Print it, sign it by hand and post it to the address at the top, or hand it in there. You send it yourself; Solon sends nothing on your behalf.",
+      "neutral": "Solon takes no side on the proposal. The support it counts is evidence that people want the change, not signatures under the law."
     }
   },
   "Atlas": {
@@ -2056,7 +2194,6 @@
         "related": "Publishes a nearby figure instead:"
       },
       "timelineCaption": "The law and events over the same years. A mark is the day a version of a linked act took effect, or a recorded event.",
-      "timelineEmpty": "No version of a linked act took effect in these years, and no event is recorded.",
       "versionInForce": "{act}: a new version in force",
       "caveat": "A line that moves after a law changed does not show that the law moved it. Compare the places, read the events and the definitions before reading a cause into it.",
       "lawTitle": "The law it is about",
@@ -2099,12 +2236,54 @@
       "mapLow": "Lowest",
       "mapHigh": "Highest",
       "mapNone": "No figures in Solon",
-      "mapCaption": "{metric}, {unit}: the latest value for every place Solon holds, shaded from the lowest to the highest of them. Grey places have no figures here yet. Tap a place for its value and year.",
+      "mapCaption": "{metric}: the latest value for every place Solon holds, shaded from the lowest to the highest of them. Grey places have no figures here yet. Tap a place for its value and year.",
       "mapOpen": "Open this place's series",
-      "mapColPlace": "Place",
-      "mapColValue": "Value",
       "mapColYear": "Year",
-      "preliminary": "provisional, estimated or forecast"
+      "preliminary": "provisional, estimated or forecast",
+      "pickLabel": "Place",
+      "pickAll": "All places",
+      "headlineWhere": "{place} · {year}",
+      "rank": "Rank {rank} of {of} places, highest first",
+      "change": "{direction, select, up {Up from {value} in {year}.} down {Down from {value} in {year}.} other {The same as in {year}.}}",
+      "figureSource": "Source: {publisher}, read on {date}.",
+      "checkFigure": "Check this figure at the source",
+      "quality": {
+        "estimated": "An estimate, in the publisher's own words.",
+        "provisional": "Provisional: the publisher may still revise it.",
+        "forecast": "A forecast, not yet measured."
+      },
+      "spreadIntro": "{count} places have a figure. Their latest:",
+      "spread": {
+        "highest": "Highest",
+        "middle": "In the middle",
+        "lowest": "Lowest"
+      },
+      "spreadPick": "Choose a place above to see its figure, where it stands and how it moved.",
+      "compareTitle": "How {place} compares",
+      "compareTitleAll": "How the places compare",
+      "rankHow": "The latest figure of each place, highest first. A name opens that place; a figure opens the publisher's page it was read from.",
+      "rankAll": "All {count} places",
+      "overTimeTitle": "Year by year",
+      "compareMore": "Compare several places or other years",
+      "compareMoreHint": "Tick the places, set the years",
+      "sourcesEach": "Every other place's figure opens its publisher's page from the ranking above.",
+      "moreTitle": "More about these figures",
+      "moreHint": "What the series covers, checks on the data, the law, an explanation",
+      "dataCsv": "Download the figures (CSV)",
+      "dataJson": "The same as JSON",
+      "dataIntro": "Every figure on this page, with its publisher and source page:",
+      "exploreSeries": "Places",
+      "exploreFrom": "From",
+      "exploreTo": "To",
+      "exploreMode": "Show",
+      "exploreValue": "Figures",
+      "exploreChange": "Change since {period}",
+      "exploreReset": "Show everything again",
+      "exploreLast": "At least one place stays on the chart",
+      "numbers": "Show the numbers, each with its source",
+      "plainTitle": "What this means",
+      "carefulTitle": "Careful with",
+      "eventsAllCount": "All {count} events for this measure"
     },
     "view": {
       "metaTitle": "Saved view · {metric}",
@@ -2132,7 +2311,8 @@
         "place": "Applies to",
         "decided": "Decided",
         "effective": "Takes effect",
-        "noneEffective": "Nothing changed"
+        "noneEffective": "Nothing changed",
+        "effectiveUnknown": "Day not recorded"
       },
       "englishOnly": "The record of this event is written in English; names and quoted laws keep their own words.",
       "summaryTitle": "What happened",
@@ -2200,7 +2380,9 @@
       "suggest": "Suggest a correction or another source",
       "suggestTitle": "Correction to “{title}”",
       "suggestBody": "Event: {url}\nWhat to correct or add: \nWhere it was read (a page you opened): \n",
-      "peersCaption": "{metric}, {unit}, {from} to {to}, for the other places Solon holds, on a scale of their own."
+      "peersCaption": "{metric}, {unit}, {from} to {to}, for the other places Solon holds, on a scale of their own.",
+      "communeResults": "How each commune voted",
+      "noNumbersPlain": "Solon holds no series that measures this. You can suggest one below."
     },
     "events": {
       "metaTitle": "Law events",
@@ -2214,7 +2396,16 @@
       "empty": "No event matches.",
       "decided": "decided {date}",
       "effective": "takes effect {date}",
-      "counts": "{steps, plural, one {# step} other {# steps}}, {votes, plural, one {# vote} other {# votes}}, {actors, plural, one {# person or body} other {# people and bodies}}"
+      "counts": "{steps, plural, one {# step} other {# steps}}, {votes, plural, one {# vote} other {# votes}}, {actors, plural, one {# person or body} other {# people and bodies}}",
+      "filterDecade": "Years",
+      "decade": "{from}–{to}",
+      "total": "{count, plural, one {# event} other {# events}}",
+      "totalSeries": "{count, plural, one {# event charts} other {# events chart}} “{series}”.",
+      "clearSeries": "Show every event",
+      "pagesLabel": "Pages of events",
+      "newer": "Newer",
+      "older": "Older",
+      "pageOf": "Page {page} of {pages}"
     },
     "compare": {
       "metaTitle": "Compare two measures",
@@ -2292,7 +2483,8 @@
       "how": "Worked out by program from the figures on this page. A figure that cannot be real is left out and listed; anything else only carries a warning.",
       "withheld": {
         "non_finite": "Left out because it is not a number ({places}, {years}).",
-        "implausible": "Left out because it lies outside what this measure can be, {min} to {max}: {places}, {years}. Likely an error in the source or in how it was read."
+        "implausible": "Left out because it lies outside what this measure can be, {min} to {max}: {places}, {years}. Likely an error in the source or in how it was read.",
+        "likely_error": "Held back as a likely error at the source ({likelihood} % by our checks): {places}, {years}. The figure is far from every other year of its own series, most often an empty cell published as a number. The last figure that passed stands."
       },
       "warn": {
         "year_spread": "The places are not read at the same date: their latest figures are {from} to {to}, {spread} years apart. Compare them with care; the oldest are {places}.",
@@ -2300,7 +2492,8 @@
         "constant_series": "{places}: the same value for {run} years in a row, {from} to {to}. That can be a rule that did not change, or a figure filled in rather than measured; check the source.",
         "few_places": "Only {places} place(s) to compare. A ranking or a map of so few says little.",
         "thin_scatter": "Only {points} points. Too few to read any pattern from.",
-        "scatter_years": "The points are from different years, {from} to {to} ({spread} years apart); the oldest are {places}."
+        "scatter_years": "The points are from different years, {from} to {to} ({spread} years apart); the oldest are {places}.",
+        "doubted": "Unusual beside its own series, shown as published: {places}, {years}. Worth checking at the source."
       }
     },
     "explain": {
@@ -2613,6 +2806,115 @@
         "cta": "Propose something",
         "secondary": "Open the statistics"
       }
+    },
+    "checks": {
+      "title": "How the figures are checked",
+      "intro": "A figure from a statistics office or an international database is a claim by its publisher, and publishers make mistakes. Every figure on these pages is checked before it is shown. This page says how, lists what the checks hold back or mark today, and shows how well the checks do when mistakes are planted on purpose.",
+      "count": {
+        "figures": "Figures checked",
+        "series": "Series",
+        "held": "Held back",
+        "marked": "Marked"
+      },
+      "workedOut": "Worked out on {on} from the {metrics} statistics on this site, by program. Nothing here is edited by hand.",
+      "how": {
+        "title": "The checks",
+        "intro": "Each check gives a figure a likelihood of being a mistake. At {hold} or more the figure is held back: it is not shown anywhere on the site, and the last figure that passed stands. From {mark} it is shown as published and marked for checking at the source. The likelihoods are judgements written into the code beside each rule, not measured frequencies.",
+        "band": {
+          "name": "Can it be at all?",
+          "text": "A share cannot be below 0 or above 100 %; a tax rate of nothing is no rate. A figure outside what its measure can be is held."
+        },
+        "zero": {
+          "name": "A zero where nothing is near zero.",
+          "text": "An exact 0 in a series that otherwise stays well away from it is usually an empty cell published as a number. Zeros that come and go, a series that crosses zero, and a share so small it rounds to nothing are left alone."
+        },
+        "sign": {
+          "name": "A lone figure of the opposite sign.",
+          "text": "One negative figure among positives of the same size is a sign lost on the way."
+        },
+        "spike": {
+          "name": "A spike that returns.",
+          "text": "A figure far from the years on both sides of it, while those years agree with each other. It is marked, not held: most such spikes found so far were real events."
+        },
+        "newest": {
+          "name": "A newest figure far from everything before.",
+          "text": "With no later year to confirm it, it is marked until the publisher's next release."
+        },
+        "sum": {
+          "name": "Do the parts add up?",
+          "text": "Where a publisher's table has a total and its parts, the parts must add up to the total within rounding."
+        },
+        "second": {
+          "name": "Does a second publisher agree?",
+          "text": "Where two publishers state the same thing, their figures are compared year by year."
+        },
+        "limits": "What the checks cannot see: a figure that is wrong but still plausible beside its neighbours, such as two digits swapped, unless a total or a second publisher contradicts it. The score below says how often that happens."
+      },
+      "held": {
+        "title": "Held back today: {count}",
+        "intro": "Not shown on any page or in any download. The value is the publisher's, as published.",
+        "none": "No figure is held back today."
+      },
+      "marked": {
+        "title": "Marked for checking: {count}",
+        "intro": "Shown as published, with a note on the statistic's page.",
+        "none": "No figure is marked today."
+      },
+      "entry": {
+        "published": "Published as {value}.",
+        "likelihood": "Likelihood of a mistake by our checks: {likelihood} %.",
+        "source": "The series at {publisher}"
+      },
+      "kind": {
+        "implausible": "Outside what this measure can be.",
+        "non_finite": "Not a number.",
+        "likely_error": "Far from every other year of its own series.",
+        "doubted": "Unusual beside its own series."
+      },
+      "sum": {
+        "title": "Tables that must add up",
+        "intro": "Each row is a publisher's own table, checked for every country and year where the total and all its parts are published.",
+        "expenditure": "Government spending: the ten functions against total spending.",
+        "revenue": "Government revenue: the eight kinds against total revenue.",
+        "result": "{compared} tables of {places} countries compared; {gaps, plural, =0 {all add up} one {# does not add up} other {# do not add up}}."
+      },
+      "pairs": {
+        "title": "Two publishers, one figure",
+        "intro": "Agreement between publishers is evidence only as far as they gather the figure separately.",
+        "government_expenditure": "Total government spending as a share of GDP: OECD against Eurostat.",
+        "result": "{compared} country-years of {places} countries compared; {agreed} agree within {within}.",
+        "independent": "The two gather the figure separately.",
+        "related": "The two are not independent: for EU members both rest on the same national accounts, so agreement shows only that neither copied the figure wrongly."
+      },
+      "known": {
+        "title": "Publishers' mistakes found so far",
+        "intro": "Each one is kept as a test: a change to the checks that lets it through again cannot be released.",
+        "row": "Published as {published}; found on {found}",
+        "byReader": "by a reader.",
+        "byCheck": "by the checks.",
+        "caught": "Held back today.",
+        "notCaught": "Not held back today."
+      },
+      "score": {
+        "title": "How good are the checks?",
+        "intro": "The series on this site are taken as true, and seven kinds of mistake are planted into them one at a time, half of them at the newest figure. The table counts how many the checks catch.",
+        "mistake": "Planted mistake",
+        "planted": "Planted",
+        "held": "Held back",
+        "caught": "Held or marked",
+        "kinds": {
+          "zero": "An empty cell as 0",
+          "times10": "Ten times too large",
+          "tenth": "A tenth of its size",
+          "times100": "A hundred times too large",
+          "times1000": "A thousand times too large",
+          "signFlip": "Sign lost or added",
+          "digitSwap": "Two leading digits swapped"
+        },
+        "clean": "Of {figures} true figures, the checks hold back {held} and mark {marked}.",
+        "weak": "The weakest rows are the mistakes that stay plausible beside their neighbours. Only a total that no longer adds up or a second publisher can catch them, and only some figures have either yet."
+      },
+      "report": "Seen a figure that looks wrong? Tell us with the Feedback button. A confirmed mistake is added to the list above and becomes a test."
     }
   },
   "Find": {

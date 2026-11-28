@@ -8,7 +8,7 @@ import { regionName, worldRegion } from "@/lib/config/world";
 import { kindOf } from "@/lib/config/world/kinds";
 import { db } from "@/lib/db/client";
 import { placePhoto } from "@/lib/places/place-photo";
-import { placePhotoKeep } from "@/lib/places/photo-keep-r2";
+import { bucketOnlyKeep } from "@/lib/places/photo-keep-r2";
 import { photoBytes } from "@/lib/places/photo-store";
 import { loadPlacePage } from "@/lib/places/place-page";
 import { countryOfPlace } from "@/lib/places/place-country";
@@ -61,7 +61,7 @@ export async function GET(request: Request) {
     : (view?.levelName ?? t("world.kicker"));
   const photo = placePhoto([...(region ? [`world:${region.slug}`] : []), ...(view?.refs ?? [])]);
   // From Solon's store, at the width the card needs: the card never waits on Wikimedia twice.
-  const bytes = photo ? await photoBytes(placePhotoKeep(), photo, 1280).catch(() => null) : null;
+  const bytes = photo ? await photoBytes(bucketOnlyKeep(), photo, 1280).catch(() => null) : null;
   const line = (text: string) => ogText(text, FACES);
   const title = name.length > 22 ? 72 : 96;
 

@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { setRequestLocale } from "next-intl/server";
-import { ArticleBody, ShareRow } from "@bitbaum/bip-kit/react";
+import { ShareRow } from "@bitbaum/bip-kit/react";
+import ArticleContent from "@/components/blog/article-content";
 import "@bitbaum/bip-kit/styles.css";
 import { Link } from "@/i18n/navigation";
 import PageLayout from "@/components/ui/page-layout";
@@ -52,7 +53,7 @@ export default async function BlogPostPage({ params }: Params) {
       description={post.summary}
     >
       <div className="bp-theme max-w-3xl">
-        <ArticleBody blocks={post.blocks} />
+        <ArticleContent blocks={post.blocks} locale={locale} />
         <div className="mt-12 border-t border-default pt-6">
           <ShareRow
             url={postUrl(post.slug)}

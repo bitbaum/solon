@@ -22,7 +22,7 @@ import {
   type Axis,
 } from "@/lib/statistics/axes";
 import { metricPath, statisticMetrics } from "@/lib/statistics/present";
-import { loadSeriesFor } from "@/lib/statistics/read";
+import { loadLatestChecked } from "@/lib/statistics/quality-log";
 import { customAxisFromQuery } from "@/lib/statistics/compare";
 import { viewSpecSchema } from "@/lib/statistics/views";
 
@@ -71,14 +71,13 @@ export default async function StatisticsPage({
   setRequestLocale(locale);
   const q = await searchParams;
   const metrics = statisticMetrics(placesConfig);
-  // Every statistic's latest plausible value per place, in one query: what the index and the
-  // axes read, however many statistics there are.
-  const byMetric = await loadSeriesFor(
+  // Every statistic's latest value per place that passed the checks its own page applies
+  // (src/lib/statistics/quality-log.ts): what the index and the axes read.
+  const byMetric = await loadLatestChecked(
     db,
     placesConfig,
     metrics.map((m) => m.key),
     locale,
-    { latestOnly: true },
   );
   const statistics = metrics.map((metric) => ({
     metric,
@@ -120,7 +119,7 @@ export default async function StatisticsPage({
         .map(({ metric, series }) => ({
           key: metric.key,
           label: localized(metric.label, locale),
-          href: metricPath(metric.key),
+          href: `${metricPath(metric.key)}?p=${encodeURIComponent(place.code)}`,
           unit: unitLabel(metric, t),
           standing: standingOf(metric, series, place.code),
         })),

@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import MediaImage from "@/lib/media/media-image";
 import { useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
@@ -296,7 +296,7 @@ function MegaPanel({ section, onNavigate }: { section: MenuSection; onNavigate: 
         {feature && (
           <Link href={feature.href} onClick={onNavigate} className="group block">
             <div className="relative aspect-[4/3] overflow-hidden bg-surface-public">
-              <Image
+              <MediaImage
                 src={PHOTOS[feature.photo].image}
                 alt={alt(feature.photo)}
                 fill

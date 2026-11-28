@@ -1,0 +1,123 @@
+{
+  "photos": {
+    "assembly-seated": {
+      "hash": "9223aa4f3d8c",
+      "width": 2000,
+      "height": 1500,
+      "widths": [
+        640,
+        960,
+        1280,
+        1920,
+        2000
+      ]
+    },
+    "city-at-night": {
+      "hash": "728004dbb655",
+      "width": 2048,
+      "height": 828,
+      "widths": [
+        640,
+        960,
+        1280,
+        1920,
+        2048
+      ]
+    },
+    "earth-at-night": {
+      "hash": "463a9bac0222",
+      "width": 2560,
+      "height": 1297,
+      "widths": [
+        640,
+        960,
+        1280,
+        1920,
+        2560
+      ]
+    },
+    "earth-by-day": {
+      "hash": "5e91ef0588bc",
+      "width": 2400,
+      "height": 1350,
+      "widths": [
+        640,
+        960,
+        1280,
+        1920,
+        2400
+      ]
+    },
+    "europe-from-orbit": {
+      "hash": "9a654a39ce0f",
+      "width": 2400,
+      "height": 1598,
+      "widths": [
+        640,
+        960,
+        1280,
+        1920,
+        2400
+      ]
+    },
+    "landsgemeinde-glarus": {
+      "hash": "00fea541384d",
+      "width": 2880,
+      "height": 1080,
+      "widths": [
+        640,
+        960,
+        1280,
+        1920,
+        2560
+      ]
+    },
+    "landsgemeinde-painting": {
+      "hash": "57a92fedb1bf",
+      "width": 1701,
+      "height": 1189,
+      "widths": [
+        640,
+        960,
+        1280,
+        1701
+      ]
+    },
+    "mountain-valley": {
+      "hash": "4314065e4d4c",
+      "width": 2400,
+      "height": 1592,
+      "widths": [
+        640,
+        960,
+        1280,
+        1920,
+        2400
+      ]
+    },
+    "starlink-town-hall": {
+      "hash": "b583daf081b1",
+      "width": 2400,
+      "height": 1817,
+      "widths": [
+        640,
+        960,
+        1280,
+        1920,
+        2400
+      ]
+    },
+    "village-kyburg": {
+      "hash": "35e2d1738851",
+      "width": 2000,
+      "height": 1319,
+      "widths": [
+        640,
+        960,
+        1280,
+        1920,
+        2000
+      ]
+    }
+  }
+}

@@ -976,18 +976,19 @@ async function applyBatch(
   const factMetrics = [...new Set(placedFacts.map((f) => f.metricKey))];
   const currentFacts: (typeof facts.$inferSelect)[] = [];
   for (const ids of batches(factIds)) {
-    currentFacts.push(
-      ...(await tx
-        .select()
-        .from(facts)
-        .where(
-          and(
-            inArray(facts.jurisdictionId, ids),
-            inArray(facts.metricKey, factMetrics),
-            isNull(facts.supersededAt),
-          ),
-        )),
-    );
+    const held = await tx
+      .select()
+      .from(facts)
+      .where(
+        and(
+          inArray(facts.jurisdictionId, ids),
+          inArray(facts.metricKey, factMetrics),
+          isNull(facts.supersededAt),
+        ),
+      );
+    // One at a time: a batch of places can hold more figures than a call takes arguments
+    // (every commune's result of every vote), and spreading them overflows the stack.
+    for (const fact of held) currentFacts.push(fact);
   }
   const factKey = (r: {
     jurisdictionId: string;

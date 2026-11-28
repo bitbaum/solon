@@ -119,7 +119,8 @@ export interface LawAuthority {
 const UKLEG_ATTRIBUTION =
   "Contains public sector information licensed under the Open Government Licence v3.0. Source: legislation.gov.uk, The National Archives.";
 
-const LISTED_AUTHORITIES: readonly LawAuthority[] = [
+/** The authorities whose law Solon reads from a publisher (the rest of LAW_AUTHORITIES are every other country, named so a page can say it holds none yet). */
+export const LISTED_AUTHORITIES: readonly LawAuthority[] = [
   { key: "ch", label: "Confederation", place: { scheme: "iso_3166_1", value: "CH" } },
   { key: "intercantonal", label: "Intercantonal", place: null },
   { key: "zh", label: "Zürich", place: { scheme: "bfs_canton", value: "1" } },

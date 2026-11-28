@@ -23,6 +23,10 @@ const QUALITY_NOTES: Record<string, string> = {
 const CAUTIONS: Record<string, string> = {
   non_finite: "a figure that was not a number was left out of the chart",
   implausible: "a figure outside what this measure can be was left out of the chart",
+  likely_error:
+    "a figure so unlike the rest of its series that it is almost surely the publisher's slip was left out of the chart",
+  doubted:
+    "a figure unusual beside the rest of its series is shown, and should be checked at the source",
   year_spread: "the places' latest figures are from years more than two apart",
   short_series: "too few figures to call a trend",
   constant_series: "the same value for many years in a row, which may be a filled-in figure",

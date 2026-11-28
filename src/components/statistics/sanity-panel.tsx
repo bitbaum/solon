@@ -1,3 +1,4 @@
+import { Link } from "@/i18n/navigation";
 import type { SanityFinding } from "@/lib/statistics/sanity";
 import type { StatisticsTranslator } from "./shared";
 
@@ -9,8 +10,11 @@ function line(f: SanityFinding, t: StatisticsTranslator): string {
   const base = { places, years: years(f.years), from: f.years[0] ?? "", to: f.years.at(-1) ?? "" };
   const detail = f.detail as Record<string, string | number>;
   return f.severity === "withheld"
-    ? t(`sanity.withheld.${f.kind as "non_finite" | "implausible"}`, { ...base, ...detail })
-    : t(`sanity.warn.${f.kind as "year_spread"}`, { ...base, ...detail });
+    ? t(`sanity.withheld.${f.kind as "non_finite" | "implausible" | "likely_error"}`, {
+        ...base,
+        ...detail,
+      })
+    : t(`sanity.warn.${f.kind as "year_spread" | "doubted"}`, { ...base, ...detail });
 }
 
 /**
@@ -41,7 +45,12 @@ export default function SanityPanel({
           <li key={`${f.kind}-${i}`}>{line(f, t)}</li>
         ))}
       </ul>
-      <p className="mb-0 text-xs text-fg-tertiary">{t("sanity.how")}</p>
+      <p className="mb-0 text-xs text-fg-tertiary">
+        {t("sanity.how")}{" "}
+        <Link href="/statistics/quality" className="underline">
+          {t("checks.title")}
+        </Link>
+      </p>
     </section>
   );
 }

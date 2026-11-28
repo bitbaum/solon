@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { setRequestLocale } from "next-intl/server";
-import { ArticleBody, Toc } from "@bitbaum/bip-kit/react";
+import { Toc } from "@bitbaum/bip-kit/react";
+import ArticleContent from "@/components/blog/article-content";
 import "@bitbaum/bip-kit/styles.css";
 import PageLayout from "@/components/ui/page-layout";
 import { toLocale } from "@/i18n/routing";
@@ -17,7 +18,8 @@ export function generateMetadata() {
 
 /** The technical account of Solon, from content/whitepaper.md. */
 export default async function WhitepaperPage({ params }: Params) {
-  setRequestLocale(toLocale((await params).locale));
+  const locale = toLocale((await params).locale);
+  setRequestLocale(locale);
   const paper = whitepaper();
   if (!paper) notFound();
   const version = typeof paper.meta.version === "string" ? paper.meta.version : null;
@@ -29,7 +31,7 @@ export default async function WhitepaperPage({ params }: Params) {
       description={paper.summary}
     >
       <div className="bp-theme grid gap-12 lg:grid-cols-[minmax(0,1fr)_16rem]">
-        <ArticleBody blocks={paper.blocks} />
+        <ArticleContent blocks={paper.blocks} locale={locale} />
         <aside className="hidden lg:block">
           <Toc items={paper.toc} />
         </aside>

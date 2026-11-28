@@ -12,6 +12,7 @@ import {
   latestPoint,
   metricPath,
   pickPlaces,
+  eventsForSeries,
   pickYears,
 } from "./present";
 import { currentRecords, linkedActs, loadEvents, loadSeries, placeLabels } from "./read";
@@ -49,7 +50,11 @@ export async function loadMetricPage(
   const metric = findStatistic(config, metricKey);
   if (!metric) return null;
   // A figure that cannot be real never reaches a chart; the page says what was left out.
-  const screened = screenSeries(metric.plausible, await loadSeries(db, config, metric.key, locale));
+  const screened = screenSeries(
+    metric.plausible,
+    await loadSeries(db, config, metric.key, locale),
+    { fixedByLaw: metric.statistic?.fixedByLaw === true },
+  );
   const all = screened.series;
   const shown = pickPlaces(all, query.places.join(","));
   const years = pickYears(shown, query.from, query.to);
@@ -62,9 +67,11 @@ export async function loadMetricPage(
   const labels = ids.length > 0 ? await placeLabels(db, config, ids, locale) : new Map();
   const placeNames = new Map<string, string>([...labels].map(([id, l]) => [id, l.name]));
   // An event is charted by every statistic it names, wherever its record is filed.
-  const events = (await loadEvents(db, config, locale)).filter(
-    (e) => e.body.series.includes(metric.key) && shownIds.has(e.jurisdictionId),
+  const everyEvent = (await loadEvents(db, config, locale, { series: metric.key })).filter((e) =>
+    shownIds.has(e.jurisdictionId),
   );
+  // Every federal vote on a policy area charts its measures: the page shows a few and links the rest.
+  const events = eventsForSeries(everyEvent, years);
   const enforcement = records
     .filter((r) => r.kind === "enforcement")
     .map((r) => ({
@@ -98,7 +105,10 @@ export async function loadMetricPage(
   });
   const sanity: SanityFinding[] = [
     ...screened.findings.filter((f) => f.places.some((n) => shown.some((s) => s.name === n))),
-    ...checkSeries(shown, { fixedByLaw: metric.statistic?.fixedByLaw === true }),
+    ...checkSeries(shown, {
+      fixedByLaw: metric.statistic?.fixedByLaw === true,
+      ranked: all.filter((s) => s.points.length > 0).length,
+    }),
   ];
   // A place asked for with no figures: where Solon looked for one (config/statistics/searches.ts).
   const searches = searchesFor(metric.key, query.places).filter(
@@ -106,12 +116,16 @@ export async function loadMetricPage(
   );
   return {
     metric,
+    /** The place codes the query asked for, found or not. */
+    asked: query.places,
     all,
     shown,
     searches,
     years,
     acts,
     events,
+    /** How many events chart this series for the places shown, listed here or not. */
+    eventsTotal: everyEvent.length,
     enforcement,
     placeNames,
     spec,
