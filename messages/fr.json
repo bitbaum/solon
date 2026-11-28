@@ -2217,6 +2217,115 @@
         "cta": "Proposer quelque chose",
         "secondary": "Voir les statistiques"
       }
+    },
+    "checks": {
+      "title": "Comment les chiffres sont vérifiés",
+      "intro": "Un chiffre d’un office de statistique ou d’une base de données internationale est une affirmation de son éditeur, et les éditeurs font des erreurs. Chaque chiffre de ces pages est vérifié avant d’être affiché. Cette page dit comment, liste ce que les contrôles retiennent ou signalent aujourd’hui, et montre ce que valent les contrôles quand on y glisse des erreurs exprès.",
+      "count": {
+        "figures": "Chiffres vérifiés",
+        "series": "Séries",
+        "held": "Retenus",
+        "marked": "Signalés"
+      },
+      "workedOut": "Calculé le {on} à partir des {metrics} statistiques de ce site, par programme. Rien ici n’est modifié à la main.",
+      "how": {
+        "title": "Les contrôles",
+        "intro": "Chaque contrôle donne à un chiffre une probabilité d’être une erreur. À partir de {hold}, le chiffre est retenu : il n’apparaît nulle part sur le site, et le dernier chiffre vérifié reste affiché. À partir de {mark}, il est affiché tel que publié et signalé pour vérification à la source. Les probabilités sont des jugements motivés dans le code à côté de chaque règle, non des fréquences mesurées.",
+        "band": {
+          "name": "Est-ce seulement possible ?",
+          "text": "Une part ne peut être inférieure à 0 ni supérieure à 100 % ; un taux d’impôt nul n’est pas un taux. Un chiffre hors de ce que sa mesure peut être est retenu."
+        },
+        "zero": {
+          "name": "Un zéro là où rien n’approche zéro.",
+          "text": "Un 0 exact dans une série qui en reste par ailleurs bien éloignée est le plus souvent une cellule vide publiée comme un nombre. Les zéros qui vont et viennent, une série qui traverse zéro et une part si petite qu’elle s’arrondit à rien ne sont pas touchés."
+        },
+        "sign": {
+          "name": "Un seul chiffre de signe opposé.",
+          "text": "Un chiffre négatif parmi des positifs de même grandeur est un signe perdu en route."
+        },
+        "spike": {
+          "name": "Un pic qui retombe.",
+          "text": "Un chiffre éloigné des années qui l’entourent, alors que ces années concordent entre elles. Il est signalé, non retenu : la plupart des pics trouvés jusqu’ici étaient des événements réels."
+        },
+        "newest": {
+          "name": "Un dernier chiffre loin de tout ce qui précède.",
+          "text": "Sans année ultérieure pour le confirmer, il est signalé jusqu’à la prochaine publication de l’éditeur."
+        },
+        "sum": {
+          "name": "Les parties font-elles le total ?",
+          "text": "Quand le tableau d’un éditeur comporte un total et ses parties, les parties doivent faire le total, à l’arrondi près."
+        },
+        "second": {
+          "name": "Un second éditeur est-il d’accord ?",
+          "text": "Quand deux éditeurs indiquent la même chose, leurs chiffres sont comparés année par année."
+        },
+        "limits": "Ce que les contrôles ne voient pas : un chiffre faux mais encore plausible à côté de ses voisins, par exemple deux chiffres intervertis, sauf si un total ou un second éditeur le contredit. Le score ci-dessous dit à quelle fréquence cela arrive."
+      },
+      "held": {
+        "title": "Retenus aujourd’hui : {count}",
+        "intro": "Affichés sur aucune page ni dans aucun téléchargement. La valeur est celle de l’éditeur, telle que publiée.",
+        "none": "Aucun chiffre n’est retenu aujourd’hui."
+      },
+      "marked": {
+        "title": "Signalés pour vérification : {count}",
+        "intro": "Affichés tels que publiés, avec une note sur la page de la statistique.",
+        "none": "Aucun chiffre n’est signalé aujourd’hui."
+      },
+      "entry": {
+        "published": "Publié comme {value}.",
+        "likelihood": "Probabilité d’erreur selon nos contrôles : {likelihood} %.",
+        "source": "La série chez {publisher}"
+      },
+      "kind": {
+        "implausible": "Hors de ce que cette mesure peut être.",
+        "non_finite": "Pas un nombre.",
+        "likely_error": "Loin de toutes les autres années de sa propre série.",
+        "doubted": "Inhabituel par rapport à sa propre série."
+      },
+      "sum": {
+        "title": "Des tableaux qui doivent tomber juste",
+        "intro": "Chaque ligne est le tableau d’un éditeur, vérifié pour chaque pays et chaque année où le total et toutes ses parties sont publiés.",
+        "expenditure": "Dépenses publiques : les dix fonctions face au total des dépenses.",
+        "revenue": "Recettes publiques : les huit catégories face au total des recettes.",
+        "result": "{compared} tableaux de {places} pays comparés ; {gaps, plural, =0 {tous tombent juste} one {# ne tombe pas juste} other {# ne tombent pas juste}}."
+      },
+      "pairs": {
+        "title": "Deux éditeurs, un chiffre",
+        "intro": "L’accord entre éditeurs ne vaut preuve que dans la mesure où ils recueillent le chiffre séparément.",
+        "government_expenditure": "Dépenses publiques totales en part du PIB : OCDE face à Eurostat.",
+        "result": "{compared} pays-années de {places} pays comparés ; {agreed} concordent à {within} près.",
+        "independent": "Les deux recueillent le chiffre séparément.",
+        "related": "Les deux ne sont pas indépendants : pour les membres de l’UE, tous deux reposent sur les mêmes comptes nationaux ; l’accord montre seulement qu’aucun n’a mal recopié le chiffre."
+      },
+      "known": {
+        "title": "Erreurs d’éditeurs trouvées à ce jour",
+        "intro": "Chacune est conservée comme test : une modification des contrôles qui la laisserait repasser ne peut pas être publiée.",
+        "row": "Publié comme {published} ; trouvé le {found}",
+        "byReader": "par un lecteur.",
+        "byCheck": "par les contrôles.",
+        "caught": "Retenu aujourd’hui.",
+        "notCaught": "Non retenu aujourd’hui."
+      },
+      "score": {
+        "title": "Que valent les contrôles ?",
+        "intro": "Les séries de ce site sont tenues pour vraies, et sept sortes d’erreurs y sont glissées une à une, la moitié sur le dernier chiffre. Le tableau compte combien les contrôles en attrapent.",
+        "mistake": "Erreur glissée",
+        "planted": "Glissées",
+        "held": "Retenues",
+        "caught": "Retenues ou signalées",
+        "kinds": {
+          "zero": "Cellule vide publiée comme 0",
+          "times10": "Dix fois trop grand",
+          "tenth": "Un dixième de sa taille",
+          "times100": "Cent fois trop grand",
+          "times1000": "Mille fois trop grand",
+          "signFlip": "Signe perdu ou ajouté",
+          "digitSwap": "Deux premiers chiffres intervertis"
+        },
+        "clean": "Sur {figures} chiffres vrais, les contrôles en retiennent {held} et en signalent {marked}.",
+        "weak": "Les lignes les plus faibles sont les erreurs qui restent plausibles à côté de leurs voisins. Seul un total qui ne tombe plus juste ou un second éditeur peut les attraper, et seuls certains chiffres ont l’un ou l’autre pour l’instant."
+      },
+      "report": "Vous avez vu un chiffre qui semble faux ? Dites-le-nous avec le bouton « Feedback ». Une erreur confirmée est ajoutée à la liste ci-dessus et devient un test."
     }
   },
   "Find": {

@@ -2217,6 +2217,115 @@
         "cta": "Proponi qualcosa",
         "secondary": "Apri le statistiche"
       }
+    },
+    "checks": {
+      "title": "Come vengono controllate le cifre",
+      "intro": "Una cifra di un ufficio di statistica o di una banca dati internazionale è un’affermazione del suo editore, e gli editori sbagliano. Ogni cifra di queste pagine è controllata prima di essere mostrata. Questa pagina dice come, elenca ciò che i controlli trattengono o segnalano oggi e mostra quanto valgono i controlli quando vi si inseriscono errori di proposito.",
+      "count": {
+        "figures": "Cifre controllate",
+        "series": "Serie",
+        "held": "Trattenute",
+        "marked": "Segnalate"
+      },
+      "workedOut": "Calcolato il {on} dalle {metrics} statistiche di questo sito, da un programma. Nulla qui è modificato a mano.",
+      "how": {
+        "title": "I controlli",
+        "intro": "Ogni controllo assegna a una cifra una probabilità di essere un errore. Da {hold} in su la cifra è trattenuta: non compare in nessuna parte del sito e resta l’ultima cifra verificata. Da {mark} è mostrata come pubblicata e segnalata per la verifica alla fonte. Le probabilità sono giudizi motivati nel codice accanto a ogni regola, non frequenze misurate.",
+        "band": {
+          "name": "Può essere?",
+          "text": "Una quota non può essere sotto 0 né sopra il 100 %; un’aliquota nulla non è un’aliquota. Una cifra fuori da ciò che la sua misura può essere è trattenuta."
+        },
+        "zero": {
+          "name": "Uno zero dove nulla è vicino a zero.",
+          "text": "Uno 0 esatto in una serie che per il resto ne sta ben lontana è di solito una cella vuota pubblicata come numero. Gli zeri che vanno e vengono, una serie che attraversa lo zero e una quota così piccola da arrotondarsi a nulla non vengono toccati."
+        },
+        "sign": {
+          "name": "Una sola cifra di segno opposto.",
+          "text": "Una cifra negativa tra positive della stessa grandezza è un segno perso per strada."
+        },
+        "spike": {
+          "name": "Un picco che rientra.",
+          "text": "Una cifra lontana dagli anni ai due lati, mentre quegli anni concordano tra loro. È segnalata, non trattenuta: la maggior parte dei picchi trovati finora erano eventi reali."
+        },
+        "newest": {
+          "name": "Un’ultima cifra lontana da tutto ciò che precede.",
+          "text": "Senza un anno successivo che la confermi, è segnalata fino alla prossima pubblicazione dell’editore."
+        },
+        "sum": {
+          "name": "Le parti danno il totale?",
+          "text": "Dove la tabella di un editore ha un totale e le sue parti, le parti devono dare il totale, salvo arrotondamento."
+        },
+        "second": {
+          "name": "Un secondo editore concorda?",
+          "text": "Dove due editori indicano la stessa cosa, le loro cifre sono confrontate anno per anno."
+        },
+        "limits": "Ciò che i controlli non vedono: una cifra sbagliata ma ancora plausibile accanto alle vicine, come due cifre scambiate, a meno che un totale o un secondo editore la contraddica. Il punteggio qui sotto dice quanto spesso accade."
+      },
+      "held": {
+        "title": "Trattenute oggi: {count}",
+        "intro": "Non mostrate in nessuna pagina né in nessun download. Il valore è quello dell’editore, come pubblicato.",
+        "none": "Oggi nessuna cifra è trattenuta."
+      },
+      "marked": {
+        "title": "Segnalate per la verifica: {count}",
+        "intro": "Mostrate come pubblicate, con una nota nella pagina della statistica.",
+        "none": "Oggi nessuna cifra è segnalata."
+      },
+      "entry": {
+        "published": "Pubblicata come {value}.",
+        "likelihood": "Probabilità di errore secondo i nostri controlli: {likelihood} %.",
+        "source": "La serie presso {publisher}"
+      },
+      "kind": {
+        "implausible": "Fuori da ciò che questa misura può essere.",
+        "non_finite": "Non è un numero.",
+        "likely_error": "Lontana da ogni altro anno della propria serie.",
+        "doubted": "Insolita rispetto alla propria serie."
+      },
+      "sum": {
+        "title": "Tabelle che devono tornare",
+        "intro": "Ogni riga è la tabella di un editore, controllata per ogni paese e anno in cui il totale e tutte le sue parti sono pubblicati.",
+        "expenditure": "Spesa pubblica: le dieci funzioni rispetto alla spesa totale.",
+        "revenue": "Entrate pubbliche: le otto categorie rispetto alle entrate totali.",
+        "result": "{compared} tabelle di {places} paesi confrontate; {gaps, plural, =0 {tornano tutte} one {# non torna} other {# non tornano}}."
+      },
+      "pairs": {
+        "title": "Due editori, una cifra",
+        "intro": "L’accordo tra editori è una prova solo nella misura in cui raccolgono la cifra separatamente.",
+        "government_expenditure": "Spesa pubblica totale in quota del PIL: OCSE rispetto a Eurostat.",
+        "result": "{compared} paesi-anno di {places} paesi confrontati; {agreed} concordano entro il {within}.",
+        "independent": "I due raccolgono la cifra separatamente.",
+        "related": "I due non sono indipendenti: per i membri dell’UE entrambi poggiano sugli stessi conti nazionali; l’accordo mostra solo che nessuno ha copiato male la cifra."
+      },
+      "known": {
+        "title": "Errori degli editori trovati finora",
+        "intro": "Ognuno resta come test: una modifica ai controlli che lo lasci passare di nuovo non può essere pubblicata.",
+        "row": "Pubblicata come {published}; trovata il {found}",
+        "byReader": "da un lettore.",
+        "byCheck": "dai controlli.",
+        "caught": "Trattenuta oggi.",
+        "notCaught": "Non trattenuta oggi."
+      },
+      "score": {
+        "title": "Quanto valgono i controlli?",
+        "intro": "Le serie di questo sito sono prese per vere e vi si inseriscono sette tipi di errore, uno alla volta, metà sull’ultima cifra. La tabella conta quanti i controlli ne colgono.",
+        "mistake": "Errore inserito",
+        "planted": "Inseriti",
+        "held": "Trattenuti",
+        "caught": "Trattenuti o segnalati",
+        "kinds": {
+          "zero": "Cella vuota come 0",
+          "times10": "Dieci volte troppo grande",
+          "tenth": "Un decimo della sua grandezza",
+          "times100": "Cento volte troppo grande",
+          "times1000": "Mille volte troppo grande",
+          "signFlip": "Segno perso o aggiunto",
+          "digitSwap": "Prime due cifre scambiate"
+        },
+        "clean": "Su {figures} cifre vere, i controlli ne trattengono {held} e ne segnalano {marked}.",
+        "weak": "Le righe più deboli sono gli errori che restano plausibili accanto alle cifre vicine. Solo un totale che non torna più o un secondo editore può coglierli, e per ora solo alcune cifre hanno l’uno o l’altro."
+      },
+      "report": "Avete visto una cifra che sembra sbagliata? Segnalatela con il pulsante «Feedback». Un errore confermato viene aggiunto all’elenco qui sopra e diventa un test."
     }
   },
   "Find": {

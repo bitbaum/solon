@@ -1,3 +1,4 @@
+import { Link } from "@/i18n/navigation";
 import type { SanityFinding } from "@/lib/statistics/sanity";
 import type { StatisticsTranslator } from "./shared";
 
@@ -44,7 +45,12 @@ export default function SanityPanel({
           <li key={`${f.kind}-${i}`}>{line(f, t)}</li>
         ))}
       </ul>
-      <p className="mb-0 text-xs text-fg-tertiary">{t("sanity.how")}</p>
+      <p className="mb-0 text-xs text-fg-tertiary">
+        {t("sanity.how")}{" "}
+        <Link href="/statistics/quality" className="underline">
+          {t("checks.title")}
+        </Link>
+      </p>
     </section>
   );
 }

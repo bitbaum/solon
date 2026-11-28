@@ -2798,6 +2798,115 @@
         "cta": "Propose something",
         "secondary": "Open the statistics"
       }
+    },
+    "checks": {
+      "title": "How the figures are checked",
+      "intro": "A figure from a statistics office or an international database is a claim by its publisher, and publishers make mistakes. Every figure on these pages is checked before it is shown. This page says how, lists what the checks hold back or mark today, and shows how well the checks do when mistakes are planted on purpose.",
+      "count": {
+        "figures": "Figures checked",
+        "series": "Series",
+        "held": "Held back",
+        "marked": "Marked"
+      },
+      "workedOut": "Worked out on {on} from the {metrics} statistics on this site, by program. Nothing here is edited by hand.",
+      "how": {
+        "title": "The checks",
+        "intro": "Each check gives a figure a likelihood of being a mistake. At {hold} or more the figure is held back: it is not shown anywhere on the site, and the last figure that passed stands. From {mark} it is shown as published and marked for checking at the source. The likelihoods are judgements written into the code beside each rule, not measured frequencies.",
+        "band": {
+          "name": "Can it be at all?",
+          "text": "A share cannot be below 0 or above 100 %; a tax rate of nothing is no rate. A figure outside what its measure can be is held."
+        },
+        "zero": {
+          "name": "A zero where nothing is near zero.",
+          "text": "An exact 0 in a series that otherwise stays well away from it is usually an empty cell published as a number. Zeros that come and go, a series that crosses zero, and a share so small it rounds to nothing are left alone."
+        },
+        "sign": {
+          "name": "A lone figure of the opposite sign.",
+          "text": "One negative figure among positives of the same size is a sign lost on the way."
+        },
+        "spike": {
+          "name": "A spike that returns.",
+          "text": "A figure far from the years on both sides of it, while those years agree with each other. It is marked, not held: most such spikes found so far were real events."
+        },
+        "newest": {
+          "name": "A newest figure far from everything before.",
+          "text": "With no later year to confirm it, it is marked until the publisher's next release."
+        },
+        "sum": {
+          "name": "Do the parts add up?",
+          "text": "Where a publisher's table has a total and its parts, the parts must add up to the total within rounding."
+        },
+        "second": {
+          "name": "Does a second publisher agree?",
+          "text": "Where two publishers state the same thing, their figures are compared year by year."
+        },
+        "limits": "What the checks cannot see: a figure that is wrong but still plausible beside its neighbours, such as two digits swapped, unless a total or a second publisher contradicts it. The score below says how often that happens."
+      },
+      "held": {
+        "title": "Held back today: {count}",
+        "intro": "Not shown on any page or in any download. The value is the publisher's, as published.",
+        "none": "No figure is held back today."
+      },
+      "marked": {
+        "title": "Marked for checking: {count}",
+        "intro": "Shown as published, with a note on the statistic's page.",
+        "none": "No figure is marked today."
+      },
+      "entry": {
+        "published": "Published as {value}.",
+        "likelihood": "Likelihood of a mistake by our checks: {likelihood} %.",
+        "source": "The series at {publisher}"
+      },
+      "kind": {
+        "implausible": "Outside what this measure can be.",
+        "non_finite": "Not a number.",
+        "likely_error": "Far from every other year of its own series.",
+        "doubted": "Unusual beside its own series."
+      },
+      "sum": {
+        "title": "Tables that must add up",
+        "intro": "Each row is a publisher's own table, checked for every country and year where the total and all its parts are published.",
+        "expenditure": "Government spending: the ten functions against total spending.",
+        "revenue": "Government revenue: the eight kinds against total revenue.",
+        "result": "{compared} tables of {places} countries compared; {gaps, plural, =0 {all add up} one {# does not add up} other {# do not add up}}."
+      },
+      "pairs": {
+        "title": "Two publishers, one figure",
+        "intro": "Agreement between publishers is evidence only as far as they gather the figure separately.",
+        "government_expenditure": "Total government spending as a share of GDP: OECD against Eurostat.",
+        "result": "{compared} country-years of {places} countries compared; {agreed} agree within {within}.",
+        "independent": "The two gather the figure separately.",
+        "related": "The two are not independent: for EU members both rest on the same national accounts, so agreement shows only that neither copied the figure wrongly."
+      },
+      "known": {
+        "title": "Publishers' mistakes found so far",
+        "intro": "Each one is kept as a test: a change to the checks that lets it through again cannot be released.",
+        "row": "Published as {published}; found on {found}",
+        "byReader": "by a reader.",
+        "byCheck": "by the checks.",
+        "caught": "Held back today.",
+        "notCaught": "Not held back today."
+      },
+      "score": {
+        "title": "How good are the checks?",
+        "intro": "The series on this site are taken as true, and seven kinds of mistake are planted into them one at a time, half of them at the newest figure. The table counts how many the checks catch.",
+        "mistake": "Planted mistake",
+        "planted": "Planted",
+        "held": "Held back",
+        "caught": "Held or marked",
+        "kinds": {
+          "zero": "An empty cell as 0",
+          "times10": "Ten times too large",
+          "tenth": "A tenth of its size",
+          "times100": "A hundred times too large",
+          "times1000": "A thousand times too large",
+          "signFlip": "Sign lost or added",
+          "digitSwap": "Two leading digits swapped"
+        },
+        "clean": "Of {figures} true figures, the checks hold back {held} and mark {marked}.",
+        "weak": "The weakest rows are the mistakes that stay plausible beside their neighbours. Only a total that no longer adds up or a second publisher can catch them, and only some figures have either yet."
+      },
+      "report": "Seen a figure that looks wrong? Tell us with the Feedback button. A confirmed mistake is added to the list above and becomes a test."
     }
   },
   "Find": {

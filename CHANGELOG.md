@@ -8,6 +8,21 @@ one to read for the detail. Fixes get the same weight as features.
 
 ### Added
 
+- **A public page on how the figures are checked.** `/statistics/quality` states each check in
+  plain words, lists every figure held back or marked today with the publisher's value and a
+  link to its series at the source, and shows the score of the checks on planted mistakes,
+  worked out live from the site's own figures.
+- **Tables that must add up, and two publishers compared.** For every country and year, the ten
+  functions of government spending are checked against total spending and the eight kinds of
+  revenue against total revenue (1,653 tables, all add up), and the OECD's total spending is
+  compared with Eurostat's (446 country-years, all within 5 %; the page says the two are not
+  independent).
+- **A lone figure of the opposite sign is held.** Planted sign slips caught rise from 78 % to
+  92 %, with no true figure newly doubted.
+- **The statistics index and saved views read the same checked figures** as each statistic's
+  own page, so a figure held on one is held on all.
+- **Publishers' mistakes found so far are listed and kept as tests** (Latvia's top income tax
+  rate 2025, Venezuela's government consumption 1991 to 2011).
 - **The checks on figures are scored.** `pnpm run datakit:benchmark` plants the mistakes
   publishers make (an empty cell as 0, a decimal point one place off, a unit mix-up, a lost
   sign, two digits swapped) into the site's own 2,437 national series and counts what the
