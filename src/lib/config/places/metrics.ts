@@ -539,7 +539,9 @@ export const METRICS: readonly MetricInput[] = [
     },
     valueType: "number",
     unit: "ratio",
-    plausible: { min: 0, max: 1 },
+    // No state spends nothing: the World Bank's zeros (Venezuela 1991 to 2011) are a series
+    // broken by a change of currency, not a measurement.
+    plausible: { min: 0.005, max: 1 },
     statistic: {
       definition: {
         en: "General government final consumption expenditure, as a share of GDP: what all levels of government spend on goods and services, including the pay of their employees.",
@@ -661,7 +663,9 @@ export const METRICS: readonly MetricInput[] = [
     },
     valueType: "number",
     unit: "ratio",
-    plausible: { min: 0, max: 1 },
+    // Every country the OECD's table covers taxes income: a rate of nothing is a cell the
+    // publisher left empty, not a rate (Latvia 2025, read 2026-11-13 as 0 beside 31.2 for 2024).
+    plausible: { min: 0.01, max: 1 },
     statistic: {
       definition: {
         en: "The top statutory personal income tax rate, in per cent of gross wage earnings, as the OECD Tax Database states it for general government, all levels together.",
