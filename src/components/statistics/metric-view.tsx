@@ -6,8 +6,10 @@ import PageLayout from "@/components/ui/page-layout";
 import type { Metric } from "@/lib/config/places/schema";
 import type { StatisticSearch } from "@/lib/config/statistics/searches";
 import { DEFAULT_CATEGORY, proposeHref } from "@/lib/domain/proposal-draft";
+import { PLAIN } from "@/lib/config/statistics/plain";
 import { cite } from "@/lib/i18n/config-catalog";
 import { localized } from "@/lib/places/place-view";
+import { eventsHref } from "@/lib/statistics/event-page";
 import { chartValue, eventPath, latestPoint, metricSlug } from "@/lib/statistics/present";
 import type { EventRow, LinkedAct, PlaceSeries } from "@/lib/statistics/read";
 import type { EnforcementBody } from "@/lib/statistics/records";
@@ -49,6 +51,7 @@ export default function MetricView(props: MetricViewProps) {
   const { metric, locale, all, shown, years, acts, events, spec, selfUrl, mapValues, t } = props;
   const label = localized(metric.label, locale);
   const statistic = metric.statistic!;
+  const plain = PLAIN[metric.key];
   const unit = unitLabel(metric, t);
   const series = shown.map((s) => ({
     id: s.code,
@@ -173,6 +176,26 @@ export default function MetricView(props: MetricViewProps) {
             locale={locale}
             t={t}
           />
+
+          {plain && (
+            <section
+              aria-label={t("metric.plainTitle")}
+              className="grid gap-4 rounded-surface border border-default bg-surface-base p-5 sm:grid-cols-2"
+            >
+              <div>
+                <h2 className="mb-1 text-sm font-semibold text-fg-primary">
+                  {t("metric.plainTitle")}
+                </h2>
+                <p className="mb-0 text-fg-secondary">{localized(plain.plain, locale)}</p>
+              </div>
+              <div>
+                <h2 className="mb-1 text-sm font-semibold text-fg-primary">
+                  {t("metric.carefulTitle")}
+                </h2>
+                <p className="mb-0 text-fg-secondary">{localized(plain.careful, locale)}</p>
+              </div>
+            </section>
+          )}
 
           {(searches.length > 0 || (focus.length === 0 && (props.asked ?? []).length > 0)) && (
             <div className="space-y-4">
@@ -341,10 +364,21 @@ export default function MetricView(props: MetricViewProps) {
               ))}
             </ul>
             <Link
-              href="/statistics/events"
+              href={eventsHref(
+                {
+                  place: shown.length === 1 ? shown[0]!.code.toUpperCase() : "",
+                  kind: "",
+                  series: metric.key,
+                  decade: "",
+                  page: 1,
+                },
+                1,
+              )}
               className="inline-flex min-h-11 items-center text-sm text-fg-secondary underline"
             >
-              {t("metric.eventsAll")}
+              {props.eventsTotal > events.length
+                ? t("metric.eventsAllCount", { count: props.eventsTotal })
+                : t("metric.eventsAll")}
             </Link>
           </section>
         )}

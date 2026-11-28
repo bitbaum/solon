@@ -8,7 +8,20 @@ export const dynamic = "force-dynamic";
 export default async function robots(): Promise<MetadataRoute.Robots> {
   const sitemaps = await generateSitemaps();
   return {
-    rules: [{ userAgent: "*", allow: "/", disallow: ["/dashboard", "/api/auth", "/api/chat"] }],
+    rules: [
+      {
+        userAgent: "*",
+        allow: "/",
+        // The explorer's columns, sort and marked commune make over 200,000 addresses of one page.
+        disallow: [
+          "/dashboard",
+          "/api/auth",
+          "/api/chat",
+          "/places/explore?",
+          "/*/places/explore?",
+        ],
+      },
+    ],
     sitemap: sitemaps.map(({ id }) => `${SITE}/sitemap/${id}.xml`),
     host: SITE,
   };

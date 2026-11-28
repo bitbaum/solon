@@ -43,6 +43,8 @@ interface PlaceProfileProps {
   figures?: readonly ProfileFigureView[];
   /** What changed in its law over the past year. */
   recent?: { total: number; changes: readonly RecentChange[] } | null;
+  /** Its own figures among its peers and how it voted, where it has any. */
+  local?: React.ReactNode;
   locale?: Locale;
   t: PlacesTranslator;
 }
@@ -76,6 +78,7 @@ export default function PlaceProfile({
   hero,
   figures = [],
   recent = null,
+  local = null,
   locale = "en",
   t,
 }: PlaceProfileProps) {
@@ -112,6 +115,8 @@ export default function PlaceProfile({
         )}
 
         <PlaceFigures figures={figures} place={view.name} locale={locale} t={t} />
+
+        {local}
 
         {/* The reference parts, a row each until asked for. */}
         {(routesAlong(law).length > 0 || view.parts.length > 0) && (

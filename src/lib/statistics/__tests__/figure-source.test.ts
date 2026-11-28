@@ -24,10 +24,17 @@ const series = (publisher: string): PlaceSeries => ({
 
 describe("who a place's figures are credited to", () => {
   it("credits the metric's series, and links its page, where its reader read them", () => {
-    expect(figureSource(placesConfig, revenue, OECD_KEY, "CH")).toEqual({
-      publisher: "OECD, Revenue Statistics",
-      page: revenue.statistic!.series.url,
-    });
+    const credited = figureSource(placesConfig, revenue, OECD_KEY, "CH");
+    expect(credited.publisher).toBe("OECD, Revenue Statistics");
+    // The OECD's table opens on exactly the series read: the country and the measure.
+    const page = new URL(credited.page);
+    expect(page.searchParams.get("dq")).toBe(
+      revenue.statistic!.series.key!.replace("{iso3}", "CHE"),
+    );
+    expect(page.searchParams.get("df[id]")).toBe(
+      new URL(revenue.statistic!.series.url).searchParams.get("df[id]"),
+    );
+    expect(page.searchParams.get("vw")).toBe("tb");
     // A figure recorded before the OECD was one source keeps the same credit.
     expect(figureSource(placesConfig, revenue, "oecd-tax-ch", "CH").publisher).toBe(
       "OECD, Revenue Statistics",

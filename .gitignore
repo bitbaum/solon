@@ -59,3 +59,6 @@ next-env.d.ts
 
 # Synthetic account browser evidence is uploaded by CI.
 auth-journey-artifacts/
+
+# rendered photograph variants (pnpm run media:render); the bucket holds them
+/.media/

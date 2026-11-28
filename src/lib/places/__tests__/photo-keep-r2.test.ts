@@ -2,8 +2,35 @@ import { describe, expect, it, vi } from "vitest";
 
 vi.mock("@/lib/db/client", () => ({ db: {} }));
 
-import { layeredKeep, objectKeyFor, photoBucketConfig } from "../photo-keep-r2";
-import type { PhotoBytes, PhotoKeep } from "../photo-store";
+import { bucketHas, resetBucketIndex } from "../photo-bucket-index";
+import {
+  layeredKeep,
+  objectKeep,
+  objectKeyFor,
+  photoBucketConfig,
+  type PhotoBucket,
+} from "../photo-keep-r2";
+import { legacyObjectKeyFor, readOnly, type PhotoBytes, type PhotoKeep } from "../photo-store";
+
+/** A bucket in memory, by object key. */
+function memoryBucket(seed: Record<string, PhotoBytes> = {}) {
+  const objects = new Map(Object.entries(seed));
+  const bucket: PhotoBucket = {
+    get: async (k) => objects.get(k) ?? null,
+    put: async (k, read) => void objects.set(k, read),
+    head: async (k) => {
+      const o = objects.get(k);
+      return o ? { length: o.bytes.length, contentType: o.contentType, etag: null } : null;
+    },
+    copy: async (from, to) => {
+      const o = objects.get(from);
+      if (!o) throw new Error("NoSuchKey");
+      objects.set(to, o);
+    },
+    list: async (prefix) => [...objects.keys()].filter((k) => k.startsWith(prefix)),
+  };
+  return { bucket, objects };
+}
 
 function memoryKeep(seed: Record<string, PhotoBytes> = {}) {
   const rows = new Map(Object.entries(seed));
@@ -72,6 +99,33 @@ describe("photo bucket settings", () => {
   });
 
   it("keeps photographs under one prefix", () => {
-    expect(objectKeyFor("Cervino cloud.jpg@960")).toBe("place-photos/Cervino cloud.jpg@960");
+    expect(objectKeyFor("Cervino cloud.jpg@960")).toMatch(/^place-photos\/v2\//);
+  });
+});
+
+describe("the bucket keep", () => {
+  it("writes under the current key and remembers the object is there", async () => {
+    resetBucketIndex();
+    const { bucket, objects } = memoryBucket();
+    await objectKeep(bucket).put("A.jpg@960", "https://x", jpeg);
+    expect(objects.get(objectKeyFor("A.jpg@960"))).toEqual(jpeg);
+    expect(bucketHas(objectKeyFor("A.jpg@960"))).toBe(true);
+  });
+
+  it("copies an object stored under the old raw key to the current one, inside the bucket", async () => {
+    resetBucketIndex();
+    const { bucket, objects } = memoryBucket({ [legacyObjectKeyFor("A b.jpg@960")]: jpeg });
+    expect(await objectKeep(bucket).get("A b.jpg@960")).toEqual(jpeg);
+    expect(objects.get(objectKeyFor("A b.jpg@960"))).toEqual(jpeg);
+    expect(bucketHas(objectKeyFor("A b.jpg@960"))).toBe(true);
+  });
+
+  it("never writes the database once a bucket is configured", async () => {
+    const { bucket } = memoryBucket();
+    const database = memoryKeep({ "A.jpg@960": jpeg });
+    const keep = layeredKeep(objectKeep(bucket), readOnly(database.keep));
+    await keep.put("B.jpg@500", "https://x", jpeg);
+    expect(await keep.get("A.jpg@960")).toEqual(jpeg);
+    expect([...database.rows.keys()]).toEqual(["A.jpg@960"]);
   });
 });

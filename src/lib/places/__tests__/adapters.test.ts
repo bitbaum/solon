@@ -1533,6 +1533,48 @@ describe("csv_facts: a figure that stays in force until the source states the ne
   });
 });
 
+describe("csv_facts: results of one day, each row its own variant (a vote)", () => {
+  const map = (table: Record<string, string>[]) =>
+    csvFactsAdapter.map(table, {
+      source: {} as never,
+      pack: { key: "p", fiscalYear: { startMonthDay: "01-01" } } as never,
+      options: csvFactsAdapter.options!.parse({
+        place: { scheme: "s", column: "place" },
+        dateColumn: "date",
+        facts: [{ metric: "m", column: "yes", variantColumn: "vote", divideBy: 100 }],
+      }),
+      retrieval: { url: null, validFrom: null },
+      skip: () => undefined,
+    }).facts as {
+      variant: string | null;
+      validFrom: string;
+      validTo: string | null;
+      value: number;
+    }[];
+
+  it("holds each figure for its day, under the row's variant", () => {
+    const facts = map([
+      { place: "A", date: "2024-12-31", vote: "6670", yes: "44.5" },
+      { place: "A", date: "2024-12-31", vote: "6680", yes: "60" },
+    ]);
+    expect(facts.map((f) => [f.variant, f.validFrom, f.validTo, f.value])).toEqual([
+      ["6670", "2024-12-31", "2025-01-01", 0.445],
+      ["6680", "2024-12-31", "2025-01-01", 0.6],
+    ]);
+  });
+
+  it("refuses a row without a day or a variant, and options naming no period", () => {
+    expect(() => map([{ place: "A", date: "2024", vote: "1", yes: "1" }])).toThrow(/no day/);
+    expect(() => map([{ place: "A", date: "2024-01-01", vote: "", yes: "1" }])).toThrow(/variant/);
+    expect(() =>
+      csvFactsAdapter.options!.parse({
+        place: { scheme: "s", column: "place" },
+        facts: [{ metric: "m", column: "yes" }],
+      }),
+    ).toThrow(/exactly one/);
+  });
+});
+
 describe("Liechtenstein's public finances, kept by hand from the Amt für Statistik's tables", () => {
   const dir = join(__dirname, "../../../../data/places/liechtenstein");
   const read = (source: string, file: string) =>

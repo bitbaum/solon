@@ -1177,6 +1177,193 @@ export const SOURCES: readonly SourceInput[] = [
     packs: ["liechtenstein"],
   },
   {
+    // Each commune's permanent resident population on 31 December 2020 and 2025, with
+    // the share of foreign nationals and of residents aged 65 or over, read from the
+    // FSO's STATPOP table px-x-0102010000_101 through its PxWeb API on 2026-11-26
+    // (communes as they stand in the register, so a merged commune's 2020 figure is
+    // the sum of its former parts). The shares are computed from the table's counts
+    // and kept to two decimals of a per cent. Opendata.swiss terms: free use, source named.
+    key: "ch-bfs-communes-population",
+    publisher: "Federal Statistical Office (FSO)",
+    dataset:
+      "STATPOP: permanent resident population by commune, nationality and age (px-x-0102010000_101)",
+    homepage: "https://www.pxweb.bfs.admin.ch/pxweb/de/px-x-0102010000_101/px-x-0102010000_101.px/",
+    licence: "LicenseRef-opendata-swiss-open",
+    attribution: {
+      en: "Federal Statistical Office (FSO), Population and Households Statistics (STATPOP)",
+      de: "Bundesamt für Statistik (BFS), Statistik der Bevölkerung und der Haushalte (STATPOP)",
+      fr: "Office fédéral de la statistique (OFS), Statistique de la population et des ménages (STATPOP)",
+      it: "Ufficio federale di statistica (UST), Statistica della popolazione e delle economie domestiche (STATPOP)",
+      ru: "Федеральное статистическое управление Швейцарии (FSO), статистика населения и домохозяйств (STATPOP)",
+    },
+    // Nothing to fetch: the file is handed in (`places:import`) after each edit.
+    cadence: "0 6 5 9 *",
+    adapter: "csv_facts",
+    options: {
+      place: { scheme: "bfs_municipality", column: "commune" },
+      yearColumn: "year",
+      // The latest year's figures stand until the office publishes the next.
+      inForceUntilNext: true,
+      facts: [
+        { metric: "population.residents", column: "population" },
+        { metric: "population.foreign_share", column: "foreign_percent", divideBy: 100 },
+        {
+          metric: "population.aged_65_plus_share",
+          column: "aged_65_plus_percent",
+          divideBy: 100,
+        },
+      ],
+    },
+    packs: ["switzerland"],
+  },
+  {
+    // Every federal popular vote since 2015, as each commune voted. Read from the FSO's
+    // open data for vote days (one file a day), the communes as they stand today: the
+    // office maps older results onto today's communes itself. Votes abroad, counted by
+    // canton, are left out. The proposals' titles and national results are in
+    // src/lib/config/places/federal-votes.json, written by the same script.
+    key: "ch-bfs-federal-votes",
+    publisher: "Federal Statistical Office (FSO)",
+    dataset: "Federal popular votes: results by commune (sd-t-17-02)",
+    homepage:
+      "https://opendata.swiss/de/dataset/echtzeitdaten-am-abstimmungstag-zu-eidgenoessischen-abstimmungsvorlagen",
+    licence: "LicenseRef-opendata-swiss-open",
+    attribution: {
+      en: "Federal Statistical Office (FSO), results of federal popular votes",
+      de: "Bundesamt für Statistik (BFS), Ergebnisse der eidgenössischen Volksabstimmungen",
+      fr: "Office fédéral de la statistique (OFS), résultats des votations populaires fédérales",
+      it: "Ufficio federale di statistica (UST), risultati delle votazioni popolari federali",
+      ru: "Федеральное статистическое управление Швейцарии (FSO), результаты федеральных референдумов",
+    },
+    // Nothing to fetch: the file is handed in after each vote day.
+    cadence: "0 6 * 3,6,9,11 1",
+    adapter: "csv_facts",
+    options: {
+      place: { scheme: "bfs_municipality", column: "commune" },
+      dateColumn: "date",
+      facts: [
+        {
+          metric: "vote.federal.yes_share",
+          column: "yes_percent",
+          variantColumn: "vote",
+          divideBy: 100,
+        },
+        {
+          metric: "vote.federal.turnout",
+          column: "turnout_percent",
+          variantColumn: "vote",
+          divideBy: 100,
+        },
+      ],
+    },
+    packs: ["switzerland"],
+  },
+
+  {
+    // Each party's strength in every commune at the National Council elections of 2015, 2019
+    // and 2023: its share of the party votes cast there. Read from the FSO's PxWeb table by
+    // scripts/fetch-commune-figures.mjs for the six parties with a group of their own in the
+    // council elected in 2023. A commune where a party put up no list has no figure for it
+    // (the cantons with one seat elect a person, not a list). The Centre, formed in 2021,
+    // has figures from 2023 only.
+    key: "ch-bfs-communes-elections",
+    publisher: "Federal Statistical Office (FSO)",
+    dataset: "National Council elections: party strength by commune (px-x-1702020000_105)",
+    homepage: "https://www.pxweb.bfs.admin.ch/pxweb/de/px-x-1702020000_105/px-x-1702020000_105.px/",
+    licence: "LicenseRef-opendata-swiss-open",
+    attribution: {
+      en: "Federal Statistical Office (FSO), National Council elections",
+      de: "Bundesamt für Statistik (BFS), Nationalratswahlen",
+      fr: "Office fédéral de la statistique (OFS), Élections au Conseil national",
+      it: "Ufficio federale di statistica (UST), Elezioni del Consiglio nazionale",
+      ru: "Федеральное статистическое управление Швейцарии (FSO), выборы в Национальный совет",
+    },
+    // Nothing to fetch: scripts/fetch-commune-figures.mjs writes the file, handed in after it.
+    cadence: "0 6 1 12 *",
+    adapter: "csv_facts",
+    options: {
+      place: { scheme: "bfs_municipality", column: "commune" },
+      yearColumn: "year",
+      inForceUntilNext: true,
+      facts: [
+        {
+          metric: "election.national.party_strength",
+          column: "strength_percent",
+          variantColumn: "party",
+          divideBy: 100,
+        },
+      ],
+    },
+    packs: ["switzerland"],
+  },
+  {
+    // Jobs counted in every commune since 2019 (STATENT: every job subject to old-age
+    // insurance, full-time or part-time), and the same for every 100 permanent residents on
+    // 31 December of that year (the FSO's demographic balance, px-x-0102020000_201). The rates
+    // are computed by scripts/fetch-commune-figures.mjs from the two tables' counts.
+    key: "ch-bfs-communes-jobs",
+    publisher: "Federal Statistical Office (FSO)",
+    dataset: "STATENT: jobs by commune (px-x-0602010000_102)",
+    homepage: "https://www.pxweb.bfs.admin.ch/pxweb/de/px-x-0602010000_102/px-x-0602010000_102.px/",
+    licence: "LicenseRef-opendata-swiss-open",
+    attribution: {
+      en: "Federal Statistical Office (FSO), Statistics on the Structure of the Economy (STATENT)",
+      de: "Bundesamt für Statistik (BFS), Statistik der Unternehmensstruktur (STATENT)",
+      fr: "Office fédéral de la statistique (OFS), Statistique structurelle des entreprises (STATENT)",
+      it: "Ufficio federale di statistica (UST), Statistica strutturale delle imprese (STATENT)",
+      ru: "Федеральное статистическое управление Швейцарии (FSO), статистика структуры предприятий (STATENT)",
+    },
+    // Nothing to fetch: scripts/fetch-commune-figures.mjs writes the file, handed in after it.
+    cadence: "0 6 1 9 *",
+    adapter: "csv_facts",
+    options: {
+      place: { scheme: "bfs_municipality", column: "commune" },
+      yearColumn: "year",
+      inForceUntilNext: true,
+      facts: [
+        { metric: "economy.jobs", column: "jobs" },
+        { metric: "economy.jobs.per_100_residents", column: "jobs_per_100_residents" },
+        { metric: "economy.jobs.fte_per_100_residents", column: "fte_per_100_residents" },
+      ],
+    },
+    packs: ["switzerland"],
+  },
+  {
+    // Dwellings completed in every commune each year since 2019, and the yearly average of the
+    // year and the four before it for every 1,000 permanent residents on 31 December (the
+    // FSO's demographic balance, px-x-0102020000_201), computed by
+    // scripts/fetch-commune-figures.mjs.
+    key: "ch-bfs-communes-housing",
+    publisher: "Federal Statistical Office (FSO)",
+    dataset: "Construction statistics: dwellings built by commune (px-x-0904030000_105)",
+    homepage: "https://www.pxweb.bfs.admin.ch/pxweb/de/px-x-0904030000_105/px-x-0904030000_105.px/",
+    licence: "LicenseRef-opendata-swiss-open",
+    attribution: {
+      en: "Federal Statistical Office (FSO), Construction and Housing Statistics",
+      de: "Bundesamt für Statistik (BFS), Bau- und Wohnbaustatistik",
+      fr: "Office fédéral de la statistique (OFS), Statistique de la construction et des logements",
+      it: "Ufficio federale di statistica (UST), Statistica delle costruzioni e delle abitazioni",
+      ru: "Федеральное статистическое управление Швейцарии (FSO), статистика строительства и жилья",
+    },
+    // Nothing to fetch: scripts/fetch-commune-figures.mjs writes the file, handed in after it.
+    cadence: "0 6 1 9 *",
+    adapter: "csv_facts",
+    options: {
+      place: { scheme: "bfs_municipality", column: "commune" },
+      yearColumn: "year",
+      inForceUntilNext: true,
+      facts: [
+        { metric: "housing.dwellings.built", column: "dwellings_built" },
+        {
+          metric: "housing.dwellings.built_per_1000_residents",
+          column: "dwellings_built_per_1000_residents_5y",
+        },
+      ],
+    },
+    packs: ["switzerland"],
+  },
+
+  {
     // Kept by hand: each canton's own page to file a tax return, to pay and to
     // ask for more time, and the usual filing deadline with the page that
     // states it. Every row was opened on the canton's site before it was

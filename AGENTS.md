@@ -153,6 +153,62 @@ publisher has one, else a cached machine translation labelled as such
 `pnpm run law:translate --authority <key>` translates an authority's titles ahead of readers;
 texts are translated when a page is first read.
 
+## Photos
+
+The app box sends no photograph bytes and resizes nothing once the build has
+switched the bucket on. **All an operator does:** give the R2 bucket a public
+domain, and put `PHOTOS_S3_ENDPOINT`, `PHOTOS_S3_BUCKET`,
+`PHOTOS_S3_ACCESS_KEY_ID`, `PHOTOS_S3_SECRET_ACCESS_KEY` and
+`MEDIA_PUBLIC_BASE` (that domain) in `/opt/fleet/env`. The next deploy does
+the rest.
+
+- `pnpm run build` starts with `scripts/media-ensure.ts`. On the box's build
+  (`SELF_HOST=1`; `pnpm run media:ensure` elsewhere) with those five set, it
+  HEADs every variant the manifest names, renders (sharp, one image at a time)
+  and uploads only the missing ones, reads one back through the public base,
+  and only if that answers with the image writes `NEXT_PUBLIC_MEDIA_BASE` into
+  `.env.production.local` (gitignored) for `next build`. Anything missing or
+  failing is one log line and photographs stay on the app; it never fails the
+  build. Keys carry the original's content hash, so a deploy with no new
+  photograph only looks. An explicit `NEXT_PUBLIC_MEDIA_BASE` overrides it.
+- The site's own photographs (`src/assets/images`, registered in
+  `src/lib/content/photos.ts`) are listed in `src/lib/media/manifest.json`,
+  written by `pnpm run media:render` (also renders into `.media/` for
+  `pnpm run media:upload`, the manual path). A new or changed photograph needs
+  `media:render` before it ships; `src/lib/media/__tests__/variants.test.ts`
+  fails while the manifest lags. Draw one with `MediaImage`
+  (`src/lib/media/media-image.tsx`), never bare `next/image`: it serves AVIF
+  with a WebP fallback and keeps the blur.
+- Place photographs live in the bucket only, as
+  `place-photos/v2/<sha256 of the Commons file name, 24 hex>/<width>`: only
+  `[0-9a-z/]`, so the public address is the key and needs no decoding. An
+  object under the old raw key (`place-photos/<file>@<width>`) is copied to
+  its current key inside the bucket the first time it is read. With a bucket
+  configured nothing writes `place_photo_bytes` any more; it is only read, and
+  the app drains it by itself (`src/lib/places/photo-drain.ts`, started from
+  `src/instrumentation.ts`, under a Postgres advisory lock): batches of 8 at
+  about 512 kB/s, each row deleted only after a HEAD shows the bucket holds
+  the same length, type and MD5; errors back off up to 15 minutes; the empty
+  table is TRUNCATEd (or, if the app's role may not, left to autovacuum).
+  `/api/health` shows `placePhotos` (rows and bytes left, how it ended).
+  `PHOTO_DRAIN=0` stops it; `PHOTO_DRAIN_KBPS` sets the pace.
+- A page draws a place photograph straight from the bucket only when a public
+  base is set AND the bucket is known to hold that photograph at that width
+  (`photo-bucket-index.ts`: a listing every 15 minutes, plus every write);
+  otherwise `/api/place-photo`, which puts it in the bucket for next time.
+  `PLACE_PHOTOS_DIRECT=0` is the kill switch. The share card reads the
+  bucket only. `pnpm run places:photos:to-r2` (dry run by default) reads
+  photographs the bucket lacks from Commons ahead of readers; optional.
+- **One manual item left:** dropping the then-empty `place_photo_bytes`.
+  `apply-schema.sh` (Loki) refuses any pending migration with `DROP TABLE`
+  and aborts the deploy, so the drop is applied by hand on the box and its tag
+  recorded in `_deploy_schema_history`, then removed from
+  `src/lib/db/places-schema.ts` in the same change. Until then the table stays,
+  empty and truncated.
+- `src/lib/media/` and its scripts import nothing from the app: Heidi has
+  the same pipeline, and both are to move into `@bitbaum/sitekit`. That
+  extraction is pending; until it lands, change the two copies together.
+
 ## Chat and text boxes
 
 - Every chat is chatkit's `ChatApp` or `Composer`, with the microphone and the

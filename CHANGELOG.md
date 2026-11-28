@@ -4,7 +4,97 @@ What changed for the people who use Solon, newest first. Every entry comes
 from a merged pull request in this repository; the number in brackets is the
 one to read for the detail. Fixes get the same weight as features.
 
-## 2026-11-21
+## 2026-11-28
+
+### Added
+
+- **The checks are a shared package.** `@bitbaum/datakit` 0.1.0 is published on npm from the
+  bitbaum kits, and Solon now uses it rather than its own copy, so every app that shows
+  numbers judges them with the same checks. Solon keeps its own release gate on the score.
+- **A rule that makes the checks worse cannot be released.** Six real series of each national
+  statistic are kept as a sample, and the checks must keep their score on mistakes planted
+  into it: no true figure held, and floors just under today's catch rates.
+- **The checks can be told that nothing is an ordinary value.** Run over the commune figures
+  added today, the zero rule would have held 20 true figures: in a commune of 86 people the
+  five-year average of dwellings built really does fall to nothing. A measure can now be
+  declared able to be zero, and that case is a test. The commune explorer and each commune's
+  page now run the same checks: of the 57,972 jobs, building and election figures none is
+  held.
+- **A public page on how the figures are checked.** `/statistics/quality` states each check in
+  plain words, lists every figure held back or marked today with the publisher's value and a
+  link to its series at the source, and shows the score of the checks on planted mistakes,
+  worked out live from the site's own figures.
+- **Tables that must add up, and two publishers compared.** For every country and year, the ten
+  functions of government spending are checked against total spending and the eight kinds of
+  revenue against total revenue (1,653 tables, all add up), and the OECD's total spending is
+  compared with Eurostat's (446 country-years, all within 5 %; the page says the two are not
+  independent).
+- **A lone figure of the opposite sign is held.** Planted sign slips caught rise from 78 % to
+  92 %, with no true figure newly doubted.
+- **The statistics index and saved views read the same checked figures** as each statistic's
+  own page, so a figure held on one is held on all.
+- **Publishers' mistakes found so far are listed and kept as tests** (Latvia's top income tax
+  rate 2025, Venezuela's government consumption 1991 to 2011).
+- **The checks on figures are scored.** `pnpm run datakit:benchmark` plants the mistakes
+  publishers make (an empty cell as 0, a decimal point one place off, a unit mix-up, a lost
+  sign, two digits swapped) into the site's own 2,437 national series and counts what the
+  checks catch. First score, 2026-11-28: no true figure wrongly held and 5 of 65,918 marked;
+  of planted mistakes, 99.6 % of thousand-fold slips, 92 % of hundred-fold, 83 % of zeros, 78 %
+  of sign flips and 74 % of ten-fold are held, but a figure a tenth of its size is only marked
+  (78 %) and swapped digits mostly pass (14 % marked). Those two are the next rules to write.
+- **Every figure is checked against its own series before it is shown.** A new module
+  (`src/lib/datakit`, written to move into the shared kits so every app judges numbers the same
+  way) estimates how likely a published figure is a publisher's mistake: an exact zero in a
+  series that never comes near zero, a spike that returns the next year, a newest figure far
+  from everything before it. A figure that is almost surely a slip is held back and listed with
+  the reason and the likelihood; one that is only unusual is shown and listed. Run over all
+  65,918 national figures on the site, it holds none beyond the two errors already found
+  (Latvia's tax rate, Venezuela's government consumption) and marks seven for checking, among
+  them Iceland's 2016 capital transfers and Myanmar's 2021 homicide rate, which are real. The
+  statistics index and saved views still read the latest value without this check.
+- **Jobs, building and party strengths for every commune.** `/places/explore` now offers, beside
+  the population figures and the votes: jobs per 100 residents, dwellings built a year per 1,000
+  residents (a five-year average), and the strength of the six largest parties at the 2023
+  National Council election. Any two can be plotted against each other, and each commune's page
+  shows its own figures with its rank among the communes. The data is the Federal Statistical
+  Office's, for 2,112 of the 2,115 communes (2,106 for the elections); the office publishes no
+  current rents by commune, so there are none.
+- **Tax beside every other figure.** The explorer has a column for the income tax of all three
+  levels on CHF 100,000 of taxable income, for a single person without church tax: Solon's own
+  estimate from each canton's and commune's published rates, the same the tax map shows. Plot it
+  against how a commune votes, how fast it grows or how much it builds.
+
+### Fixed
+
+- **Crawlers no longer walk the commune explorer's 200,000 addresses.** Every vote on every
+  commune page linked to the explorer with its own columns, sort and marked commune, each address
+  drawing all 2,115 communes. Crawlers now get the explorer's plain address, robots.txt asks them
+  to leave the variants alone, and those links are marked nofollow. People keep every address.
+- **The site stopped answering on the morning of 28 November.** Every commune page worked out
+  where the commune ranks among all 2,115 by reading every commune's figures and checking them
+  afresh, about 100,000 rows a page view; a crawler walking the communes kept the server too busy
+  to answer anyone, and three releases were rolled back because the server did not answer in
+  time. The rankings are now worked out once every ten minutes and shared (a commune page's
+  figures take 0.02 ms instead of 250 ms), and the explorer keeps the series it reads for ten
+  minutes too.
+
+- **A figure is no longer compared with neighbours years away.** Run over Substrata's 574
+  figures, the checks marked one: the 2018 low of the uranium enrichment price, read between
+  figures for 2009 and 2024. It is real, and the case is now a test.
+- **Latvia's top income tax rate showed as 0 %.** The OECD's table holds 0 for Latvia in 2025,
+  an empty cell on its side, and Solon showed it as a rate. A rate of nothing is now refused for
+  this figure, so Latvia shows its last published rate, 31.2 % for 2024. The same check removes
+  the World Bank's zeros for Venezuela's government consumption, 1991 to 2011.
+- **A figure's source link opens the exact series.** A link to the OECD used to open the whole
+  dataset with the OECD's default selection. It now opens the table of that country and that
+  measure, so the number on the OECD's page is the one Solon shows.
+- **Law events arrive with the release that carries them.** The 710 federal votes merged on
+  27 November were still missing from `/statistics/events` more than an hour after their
+  release, because they waited for an hourly job on the server. The site now writes its
+  curated records when it starts.
+- **A vote results file could not be loaded a second time.** Loading the file of commune results
+  again, as after each vote day, stopped with "Maximum call stack size exceeded" once the results
+  were already held. It now loads.
 
 ### Changed
 
@@ -30,6 +120,74 @@ one to read for the detail. Fixes get the same weight as features.
   on a phone.
 - **/budgets is one chart.** Every government's newest spending as a bar in the reader's currency,
   largest first, with where most of it went and the balance under it.
+
+## 2026-11-27
+
+### Added
+
+- **Every federal vote since 1848 is a law event.** `/statistics/events` now holds all 710 decided
+  federal popular votes, from the constitution of 1848 on, beside the events written up by hand.
+  Each has its own page: the result with the cantonal votes, how the National Council and the
+  Council of States voted, who started it and with how many signatures, and which parties and
+  associations recommended a yes or a no. Votes since 1995 also chart the statistics of their
+  policy area (social protection spending beside a pension vote), with a note that the measures
+  are chosen by area and show no cause. The data is the Swissvotes dataset of Année Politique
+  Suisse, University of Bern. The list filters by decade and comes a page at a time; a
+  statistic's page lists ten of its events and links the rest.
+- **From a vote to its communes and back.** Each proposal on `/places/votes` links to its law
+  event, and the event links to every commune's result in the explorer.
+
+### Fixed
+
+- **The deciding question of 8 March 2026 was shown on the wrong proposal.** `/places/votes` read
+  the counter-proposal to the Cash Initiative as the deciding question and the deciding question
+  as a rejected proposal. The counter-proposal now shows as accepted with 73.4 % yes, and the
+  deciding question as a preference. Commune pages no longer count it as a vote with or against
+  the country.
+- **An accepted vote with no recorded start date no longer says "Nothing changed".**
+
+## 2026-11-26
+
+### Added
+
+- **Swiss communes in numbers.** `/places/explore` lists all 2,115 communes of Switzerland with
+  their residents, their change since 2020, the share of foreign nationals and the share aged 65 or
+  over, from the Federal Statistical Office's STATPOP (end of 2025). Sort by any column, or plot any
+  two figures against each other: one dot per commune, a log scale for population, the correlation
+  across them stated with what it does not mean, and any commune marked on the plot from the table.
+  Each name leads to the commune's own page. Linked from Places.
+- **How every commune voted.** `/places/votes` lists all 102 federal popular votes since 2015 with
+  the people's yes, the cantons where both majorities were needed and the turnout, and shows the
+  proposals of the next vote day. Each proposal opens the explorer with every commune's yes share,
+  to plot against any of their figures. Results from the Federal Statistical Office, by commune as
+  communes stand today.
+- **A commune's own page now shows it in numbers.** Its residents, change since 2020, foreign
+  nationals and residents aged 65 or over, each with its rank among all communes, and how it voted
+  on each federal proposal beside the country, with how often its majority went the country's way.
+
+## 2026-11-24
+
+### Added
+
+- **What it takes to make this real here.** A proposed change to the City of Zürich's law now shows,
+  under that heading, every way the city's law is changed, each with whom it is open to and the
+  provision that says so: a petition to the Gemeinderat or the Stadtrat (open to everyone, no Swiss
+  passport needed), an Einzelinitiative and a Volksinitiative (Swiss voters living in the city; 3,000
+  signatures in six months), a motion or postulate (filed by a member of the Gemeinderat), and, apart,
+  how to contest your own fine (an objection to the Stadtpolizei, then an Einsprache at the
+  Stadtrichteramt within 10 days). {#law-route}
+
+- **Write the letter.** From a proposal, Solon writes the petition or the Einzelinitiative in German,
+  addressed as the city publishes it, with the change, the reasons, the support counted on Solon and
+  the link to the public record with its hash, and makes the PDF to print, sign and post. Your name
+  and address are typed and turned into the PDF on your own device; nothing you type is sent to
+  Solon or kept. Anyone who is not a Swiss voter in the city is shown the petition, which is open to
+  everyone. Solon takes no side, and the letter says the support is evidence, not signatures under
+  the law. {#law-handoff}
+
+- **Filing a change with your own key.** The act API now gives the id of the version in force, so a
+  signer can compute the hash of what they file and sign it without an account
+  (`scripts/amendment-file.ts`).
 
 ## 2026-11-20
 

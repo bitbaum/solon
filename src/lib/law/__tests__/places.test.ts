@@ -87,6 +87,7 @@ describe("an act as Markdown", () => {
         systematicNumber: "1.1-1",
         officialUrl: null,
         version: {
+          id: "00000000-0000-4000-8000-000000000001",
           lang: "de",
           inForceFrom: "2024-01-01",
           dateBasis: "publisher",

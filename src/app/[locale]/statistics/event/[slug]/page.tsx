@@ -4,6 +4,7 @@ import { getPathname } from "@/i18n/navigation";
 import { toLocale } from "@/i18n/routing";
 import EventView from "@/components/statistics/event-view";
 import { placesConfig } from "@/lib/config/places";
+import { federalVoteOfEvent } from "@/lib/config/statistics/events-swissvotes";
 import { db } from "@/lib/db/client";
 import { SITE } from "@/lib/law/site";
 import { localized } from "@/lib/places/place-view";
@@ -36,5 +37,15 @@ export default async function EventPage({ params }: { params: Params }) {
   if (!page) notFound();
   const t = await getTranslations({ locale, namespace: "Statistics" });
   const selfUrl = `${SITE}${getPathname({ href: eventPath(slug), locale })}`;
-  return <EventView {...page} locale={locale} selfUrl={selfUrl} t={t} />;
+  // A federal vote Solon holds commune by commune opens the explorer on its result.
+  const vote = federalVoteOfEvent(slug);
+  const more = vote
+    ? [
+        {
+          href: `/places/explore?x=population&y=vote-${vote}&sort=vote-${vote}#plot`,
+          label: t("event.communeResults"),
+        },
+      ]
+    : [];
+  return <EventView {...page} more={more} locale={locale} selfUrl={selfUrl} t={t} />;
 }

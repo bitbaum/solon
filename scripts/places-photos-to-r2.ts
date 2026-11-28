@@ -1,71 +1,61 @@
 /**
- * Copies every photograph held in `place_photo_bytes` (Postgres) into the R2
- * bucket, once: `pnpm run places:photos:to-r2` with DATABASE_URL and the
- * PHOTOS_S3_* settings of the deployment. A photograph already in the bucket
- * is skipped, so a rerun only finishes what an interrupted run left.
+ * Fills the R2 bucket with every place photograph the pages draw that it does
+ * not hold yet, reading each from Wikimedia Commons once, politely:
  *
- * After this has run and the site is verified serving from R2, a later change
- * drops `place_photo_bytes` (expand first, contract later: a drop in the same
- * deploy would block every deploy after it).
+ *   pnpm run places:photos:to-r2           dry run: counts what is missing, changes nothing
+ *   pnpm run places:photos:to-r2 --apply   reads the missing ones into the bucket
+ *
+ * With the deployment's PHOTOS_S3_* settings (and DATABASE_URL, which is only
+ * read). Optional: the running app moves what `place_photo_bytes` holds by
+ * itself (src/lib/places/photo-drain.ts), and the route reads any other
+ * photograph from Commons the first time it is asked for. This only does that
+ * ahead of readers, for example after `pnpm run places:photos` adds some.
  */
-import { HeadObjectCommand, S3Client } from "@aws-sdk/client-s3";
-import { asc, gt } from "drizzle-orm";
-import { db } from "@/lib/db/client";
-import { placePhotoBytes } from "@/lib/db/places-schema";
-import { objectKeep, objectKeyFor, photoBucketConfig } from "@/lib/places/photo-keep-r2";
-
-const BATCH = 50;
+import { photoBucket, placePhotoKeep } from "@/lib/places/photo-keep-r2";
+import {
+  OBJECT_PREFIX,
+  objectKeyFor,
+  photoBytes,
+  photoKey,
+  shownWidths,
+} from "@/lib/places/photo-store";
+import { allPlacePhotos, type PlacePhoto } from "@/lib/places/place-photo";
 
 async function main() {
-  const cfg = photoBucketConfig();
-  if (!cfg)
+  const apply = process.argv.includes("--apply");
+  const bucket = photoBucket();
+  if (!bucket)
     throw new Error(
       "PHOTOS_S3_ENDPOINT, _BUCKET, _ACCESS_KEY_ID and _SECRET_ACCESS_KEY are required",
     );
-  const client = new S3Client({
-    region: "auto",
-    endpoint: cfg.endpoint,
-    credentials: { accessKeyId: cfg.accessKeyId, secretAccessKey: cfg.secretAccessKey },
-  });
-  const bucket = objectKeep(client, cfg.bucket);
-  const inBucket = async (key: string) =>
-    client
-      .send(new HeadObjectCommand({ Bucket: cfg.bucket, Key: objectKeyFor(key) }))
-      .then(() => true)
-      .catch(() => false);
-
-  let after = "";
-  let copied = 0;
-  let skipped = 0;
-  let bytes = 0;
-  for (;;) {
-    const rows = await db
-      .select({
-        key: placePhotoBytes.key,
-        url: placePhotoBytes.url,
-        bytes: placePhotoBytes.bytes,
-        contentType: placePhotoBytes.contentType,
-      })
-      .from(placePhotoBytes)
-      .where(gt(placePhotoBytes.key, after))
-      .orderBy(asc(placePhotoBytes.key))
-      .limit(BATCH);
-    if (rows.length === 0) break;
-    for (const row of rows) {
-      if (await inBucket(row.key)) {
-        skipped++;
-        continue;
-      }
-      await bucket.put(row.key, row.url, { bytes: row.bytes, contentType: row.contentType });
-      copied++;
-      bytes += row.bytes.length;
+  const held = new Set(await bucket.list(OBJECT_PREFIX));
+  const missing: { photo: PlacePhoto; width: number; key: string }[] = [];
+  let wanted = 0;
+  for (const photo of allPlacePhotos())
+    for (const width of shownWidths(photo)) {
+      wanted++;
+      const key = photoKey(photo.file, width);
+      if (!held.has(objectKeyFor(key))) missing.push({ photo, width, key });
     }
-    after = rows[rows.length - 1].key;
-    console.log(
-      `copied ${copied}, already there ${skipped}, ${(bytes / 1e6).toFixed(0)} MB so far`,
-    );
+  console.log(
+    `bucket holds ${held.size}; pages draw ${wanted}, ${missing.length} not in the bucket`,
+  );
+  if (!apply) {
+    console.log("dry run: nothing changed (--apply to read them)");
+    process.exit(0);
   }
-  console.log(`done: copied ${copied}, already there ${skipped}`);
+  const keep = placePhotoKeep();
+  const unread: string[] = [];
+  let read = 0;
+  for (const m of missing) {
+    const got = await photoBytes(keep, m.photo, m.width).catch(() => null);
+    if (got) read++;
+    else unread.push(m.key);
+    if ((read + unread.length) % 100 === 0)
+      console.log(`read ${read} of ${missing.length}, ${unread.length} failed`);
+  }
+  console.log(`done: read ${read}; ${unread.length} not read`);
+  for (const key of unread) console.log(`not read: ${key}`);
   process.exit(0);
 }
 

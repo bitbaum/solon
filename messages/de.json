@@ -597,7 +597,9 @@
       "levelLink": "{level} ({count})",
       "coverageLink": "Was Orte abdeckt und wie aktuell jede Quelle ist →",
       "worldLink": "Jedes Land und jedes Gebiet →",
-      "taxLink": "Was die Steuer Sie kosten würde, Ort für Ort →"
+      "taxLink": "Was die Steuer Sie kosten würde, Ort für Ort →",
+      "exploreLink": "Jede Schweizer Gemeinde in Zahlen: eine Tabelle und je zwei Werte gegeneinander →",
+      "votesLink": "Wie jede Gemeinde seit 2015 bei jeder eidgenössischen Volksabstimmung gestimmt hat →"
     },
     "compareLink": "Mit anderen Orten vergleichen →",
     "compare": {
@@ -924,6 +926,80 @@
       "amended": "Geändert, in Kraft seit {date}",
       "more": "{count, plural, one {# weiterer} other {# weitere}}"
     },
+    "explore": {
+      "title": "Die Schweizer Gemeinden in Zahlen",
+      "intro": "Jede Gemeinde der Schweiz mit den Zahlen, die das Bundesamt für Statistik für sie veröffentlicht: wer dort wohnt, wie viele Arbeitsplätze es gibt, wie viel gebaut wird, wie sie abstimmt. Sortieren Sie die Tabelle nach einer Spalte oder tragen Sie zwei Zahlen gegeneinander auf, um zu sehen, wie sich die Gemeinden verteilen.",
+      "xLabel": "Waagrecht",
+      "yLabel": "Senkrecht",
+      "show": "Anzeigen",
+      "empty": "Noch keine Gemeinde hat beide Werte.",
+      "logScale": "logarithmisch",
+      "plotLabel": "{count} Gemeinden: {y} gegen {x}",
+      "caption": "Ein Punkt je Gemeinde mit beiden Werten ({count}). Fahren Sie über einen Punkt für den Namen; wählen Sie eine Gemeinde in der Tabelle, um sie zu markieren.",
+      "correlation": "Korrelation über alle: r = {r}. Eine Korrelation sagt, dass sich die Werte gemeinsam bewegen, nicht dass der eine den anderen bewirkt.",
+      "tableCaption": "{shown} von {count} Gemeinden",
+      "commune": "Gemeinde",
+      "onPlot": "Im Diagramm",
+      "showAll": "Alle {count} Gemeinden zeigen",
+      "source": "Quelle: {publisher}, gelesen am {date}.",
+      "sourceLink": "Die Tabelle des Herausgebers",
+      "back": "Alle Orte",
+      "columns": {
+        "population": "Einwohner",
+        "growth": "Veränderung seit 2020",
+        "foreign": "Ausländische Staatsangehörige",
+        "aged65": "65 Jahre und älter",
+        "jobs": "Beschäftigte je 100 Einwohner",
+        "housing": "Neue Wohnungen pro Jahr je 1000 Einwohner",
+        "party-svp": "SVP",
+        "party-sp": "SP",
+        "party-mitte": "Die Mitte",
+        "party-fdp": "FDP",
+        "party-gruene": "Grüne",
+        "party-glp": "Grünliberale",
+        "tax": "Einkommenssteuer auf {amount} steuerbares Einkommen"
+      },
+      "voteColumn": "{date}: {title}",
+      "figures": "Kennzahlen",
+      "votes": "Eidgenössische Volksabstimmungen",
+      "voteAccepted": "Abgestimmt am {date}: angenommen, mit {yes} % Ja schweizweit.",
+      "voteRejected": "Abgestimmt am {date}: abgelehnt, mit {yes} % Ja schweizweit.",
+      "allVotes": "Alle eidgenössischen Abstimmungen →",
+      "voteAxis": "Ja, Abstimmung vom {date}",
+      "parties": "Nationalratswahl 2023: Parteistärke",
+      "partyColumn": "{party}, Nationalratswahl",
+      "taxNote": "Die Steuerspalte ist Solons eigene Schätzung der Einkommenssteuer von Bund, Kanton und Gemeinde für eine alleinstehende Person ohne Kirchensteuer, aus den veröffentlichten Sätzen jedes Kantons und jeder Gemeinde. Ihr eigenes Einkommen geben Sie auf der Steuerkarte ein.",
+      "taxMap": "Steuerkarte →"
+    },
+    "votes": {
+      "title": "Eidgenössische Volksabstimmungen",
+      "intro": "Jede eidgenössische Volksabstimmung seit 2015, mit dem Ja des Volkes, den Ständen, wo beide nötig waren, und dem Ergebnis jeder Gemeinde. Öffnen Sie eine Vorlage, um das Ergebnis jeder Gemeinde neben ihren Kennzahlen zu sehen.",
+      "summary": "{count} Vorlagen an {days} Abstimmungstagen; {accepted} angenommen.",
+      "accepted": "Angenommen",
+      "rejected": "Abgelehnt",
+      "yes": "{yes} Ja",
+      "cantons": "Stände {yes} zu {no}",
+      "turnout": "Stimmbeteiligung {turnout}",
+      "provisional": "provisorisches Ergebnis",
+      "next": "Nächster Abstimmungstag: {date}",
+      "source": "Ergebnisse: Bundesamt für Statistik (BFS), eidgenössische Volksabstimmungen, nach Gemeinden im heutigen Stand. Stimmen aus dem Ausland werden nach Kanton gezählt und nicht nach Gemeinde gezeigt.",
+      "explore": "Jede Gemeinde in Zahlen",
+      "deciding": "Stichfrage: {share} bevorzugten die Initiative",
+      "event": "Wer wo stand, und die Zahlen darum herum"
+    },
+    "communeData": {
+      "title": "{place} in Zahlen",
+      "rank": "Rang {rank} von {of}, höchster Wert zuerst ({year})",
+      "votesTitle": "Wie {place} gestimmt hat",
+      "along": "Bei {along} von {count} eidgenössischen Abstimmungen stimmte eine Mehrheit in {place} gleich wie das Volk insgesamt.",
+      "date": "Datum",
+      "proposal": "Vorlage",
+      "here": "Ja hier",
+      "country": "Ja schweizweit",
+      "moreVotes": "{count} frühere Abstimmungen",
+      "explore": "Mit jeder Gemeinde vergleichen",
+      "allVotes": "Alle eidgenössischen Abstimmungen"
+    },
     "glance": {
       "label": "Dieser Ort in Zahlen",
       "laws": "{count, plural, one {Erlass hier in Kraft} other {Erlasse hier in Kraft}}",
@@ -1196,7 +1272,20 @@
       "revisionRow": "Fassung {revision} · {date} · {support}",
       "chain": "Jeder Vorschlag und jede Unterstützung ist ein Eintrag in einer einzigen Hashkette, die jede Person überprüfen kann.",
       "chainLink": "Die Kette lesen",
-      "routeShare": "Unterschriften von {who} im Umfang von {percent} % von {of}"
+      "routeShare": "Unterschriften von {who} im Umfang von {percent} % von {of}",
+      "realHere": "Was es hier braucht, damit es Wirklichkeit wird",
+      "caseRoutes": "Wenn Sie selbst gebüsst wurden",
+      "caseRoutesIntro": "Diese Wege ändern das Gesetz nicht. Mit ihnen wehrt sich eine Person gegen eine Busse, die nach ihm ausgesprochen wurde.",
+      "openTo": {
+        "everyone": "Offen für alle: weder Bürgerrecht noch Stimmrecht nötig",
+        "voters": "Nur für Stimmberechtigte hier",
+        "members": "Eingereicht von einem Mitglied des Parlaments",
+        "person_concerned": "Für die Person, an die sich die Busse richtet"
+      },
+      "writeLetter": {
+        "petition": "Petition schreiben",
+        "single_initiative": "Einzelinitiative schreiben"
+      }
     },
     "list": {
       "metaTitle": "Vorgeschlagene Änderungen des Rechts",
@@ -1222,6 +1311,34 @@
         "three": "Wie könnte der Wortlaut klarer gefasst werden?"
       },
       "startersTitle": "Fragen für den Anfang"
+    },
+    "letter": {
+      "title": "Den Brief schreiben",
+      "back": "Zurück zum Vorschlag",
+      "none": "Für die Wege dieses Orts kann Solon noch keinen Brief entwerfen. Die Wege auf der Seite des Vorschlags sagen, an wen Sie sich wenden.",
+      "which": "Welcher Brief",
+      "voterQuestion": "Sind Sie Schweizerin oder Schweizer, stimmberechtigt und wohnen in {place}?",
+      "yes": "Ja",
+      "no": "Nein",
+      "notOpen": "Dann steht Ihnen die {route} nicht offen. Die {other} steht allen offen, mit oder ohne Schweizer Pass, und trägt denselben Vorschlag.",
+      "switchTo": "Stattdessen die {route} schreiben",
+      "to": "An",
+      "you": "Ihre Angaben",
+      "private": "Was Sie hier eingeben, bleibt auf diesem Gerät. Brief und PDF entstehen in Ihrem Browser; nichts davon wird an Solon gesendet oder gespeichert, und es ist weg, sobald Sie die Seite schliessen.",
+      "field": {
+        "name": "Vor- und Nachname",
+        "street": "Strasse und Nummer",
+        "town": "PLZ und Ort",
+        "email": "E-Mail (freiwillig)"
+      },
+      "preview": "Der Brief",
+      "addressSource": "Adresse, wie die Behörde sie veröffentlicht:",
+      "download": "PDF herunterladen",
+      "answerFirst": "Beantworten Sie zuerst die Frage oben, oder schreiben Sie die Petition.",
+      "fillFirst": "Geben Sie Name und Adresse ein, um es herunterzuladen.",
+      "failed": "Das PDF konnte in diesem Browser nicht erstellt werden. Den Text oben können Sie in einen eigenen Brief kopieren.",
+      "send": "Drucken, von Hand unterschreiben und an die Adresse oben senden oder dort abgeben. Sie senden ihn selbst; Solon sendet nichts in Ihrem Namen.",
+      "neutral": "Solon nimmt zum Vorschlag nicht Stellung. Die gezählte Unterstützung zeigt, dass Menschen die Änderung wollen; sie ist keine Unterschriftensammlung im Sinne des Gesetzes."
     }
   },
   "LostPassword": {
@@ -1595,7 +1712,10 @@
       "exploreChange": "Veränderung seit {period}",
       "exploreReset": "Wieder alles zeigen",
       "exploreLast": "Mindestens ein Ort bleibt in der Grafik",
-      "numbers": "Die Zahlen zeigen, jede mit ihrer Quelle"
+      "numbers": "Die Zahlen zeigen, jede mit ihrer Quelle",
+      "plainTitle": "Was das heisst",
+      "carefulTitle": "Vorsicht bei",
+      "eventsAllCount": "Alle {count} Ereignisse zu dieser Kennzahl"
     },
     "view": {
       "metaTitle": "Gespeicherte Ansicht · {metric}",
@@ -1623,7 +1743,8 @@
         "place": "Gilt für",
         "decided": "Beschlossen",
         "effective": "Tritt in Kraft",
-        "noneEffective": "Nichts änderte sich"
+        "noneEffective": "Nichts änderte sich",
+        "effectiveUnknown": "Tag nicht verzeichnet"
       },
       "englishOnly": "Der Eintrag zu diesem Ereignis ist auf Englisch geschrieben; Namen und zitierte Gesetze behalten ihren Wortlaut.",
       "summaryTitle": "Was geschah",
@@ -1691,7 +1812,9 @@
       "suggest": "Eine Korrektur oder weitere Quelle vorschlagen",
       "suggestTitle": "Korrektur zu «{title}»",
       "suggestBody": "Ereignis: {url}\nWas zu korrigieren oder zu ergänzen ist: \nWo es gelesen wurde (eine Seite, die Sie geöffnet haben): \n",
-      "peersCaption": "{metric}, {unit}, {from} bis {to}, für die anderen Orte, die Solon hält, auf eigener Skala."
+      "peersCaption": "{metric}, {unit}, {from} bis {to}, für die anderen Orte, die Solon hält, auf eigener Skala.",
+      "communeResults": "Wie jede Gemeinde stimmte",
+      "noNumbersPlain": "Solon führt keine Reihe, die das misst. Unten können Sie eine vorschlagen."
     },
     "events": {
       "metaTitle": "Rechtsereignisse",
@@ -1705,7 +1828,16 @@
       "empty": "Kein Ereignis passt.",
       "decided": "beschlossen {date}",
       "effective": "tritt in Kraft {date}",
-      "counts": "{steps, plural, one {# Schritt} other {# Schritte}}, {votes, plural, one {# Abstimmung} other {# Abstimmungen}}, {actors, plural, one {# Person oder Stelle} other {# Personen und Stellen}}"
+      "counts": "{steps, plural, one {# Schritt} other {# Schritte}}, {votes, plural, one {# Abstimmung} other {# Abstimmungen}}, {actors, plural, one {# Person oder Stelle} other {# Personen und Stellen}}",
+      "filterDecade": "Jahre",
+      "decade": "{from}–{to}",
+      "total": "{count, plural, one {# Ereignis} other {# Ereignisse}}",
+      "totalSeries": "{count, plural, one {# Ereignis zeigt} other {# Ereignisse zeigen}} «{series}».",
+      "clearSeries": "Alle Ereignisse zeigen",
+      "pagesLabel": "Seiten der Ereignisse",
+      "newer": "Neuere",
+      "older": "Ältere",
+      "pageOf": "Seite {page} von {pages}"
     },
     "compare": {
       "metaTitle": "Zwei Messgrössen vergleichen",
@@ -1783,7 +1915,8 @@
       "how": "Maschinell aus den Zahlen dieser Seite berechnet. Eine Zahl, die nicht stimmen kann, wird weggelassen und aufgeführt; alles andere trägt nur eine Warnung.",
       "withheld": {
         "non_finite": "Weggelassen, weil es keine Zahl ist ({places}, {years}).",
-        "implausible": "Weggelassen, weil es ausserhalb dessen liegt, was dieses Mass sein kann, {min} bis {max}: {places}, {years}. Wahrscheinlich ein Fehler in der Quelle oder beim Einlesen."
+        "implausible": "Weggelassen, weil es ausserhalb dessen liegt, was dieses Mass sein kann, {min} bis {max}: {places}, {years}. Wahrscheinlich ein Fehler in der Quelle oder beim Einlesen.",
+        "likely_error": "Als wahrscheinlicher Fehler der Quelle zurückgehalten ({likelihood} % nach unseren Prüfungen): {places}, {years}. Der Wert liegt weit von allen anderen Jahren der eigenen Reihe entfernt, meist eine leere Zelle, die als Zahl veröffentlicht wurde. Der letzte geprüfte Wert bleibt stehen."
       },
       "warn": {
         "year_spread": "Die Orte sind nicht zum selben Zeitpunkt gelesen: ihre neuesten Zahlen liegen zwischen {from} und {to}, {spread} Jahre auseinander. Mit Vorsicht vergleichen; am ältesten sind {places}.",
@@ -1791,7 +1924,8 @@
         "constant_series": "{places}: derselbe Wert {run} Jahre in Folge, {from} bis {to}. Das kann eine unveränderte Regel sein oder ein eingesetzter statt gemessener Wert; Quelle prüfen.",
         "few_places": "Nur {places} Ort(e) zum Vergleichen. Eine Rangliste oder Karte mit so wenigen sagt wenig.",
         "thin_scatter": "Nur {points} Punkte. Zu wenig, um ein Muster zu erkennen.",
-        "scatter_years": "Die Punkte stammen aus verschiedenen Jahren, {from} bis {to} ({spread} Jahre auseinander); am ältesten sind {places}."
+        "scatter_years": "Die Punkte stammen aus verschiedenen Jahren, {from} bis {to} ({spread} Jahre auseinander); am ältesten sind {places}.",
+        "doubted": "Ungewöhnlich neben der eigenen Reihe, wie veröffentlicht gezeigt: {places}, {years}. An der Quelle nachprüfen."
       }
     },
     "explain": {
@@ -2104,6 +2238,115 @@
         "cta": "Etwas vorschlagen",
         "secondary": "Zur Statistik"
       }
+    },
+    "checks": {
+      "title": "Wie die Zahlen geprüft werden",
+      "intro": "Eine Zahl eines Statistikamts oder einer internationalen Datenbank ist eine Aussage ihres Herausgebers, und Herausgeber machen Fehler. Jede Zahl auf diesen Seiten wird geprüft, bevor sie gezeigt wird. Diese Seite sagt wie, listet auf, was die Prüfungen heute zurückhalten oder markieren, und zeigt, wie gut die Prüfungen sind, wenn absichtlich Fehler eingebaut werden.",
+      "count": {
+        "figures": "Geprüfte Zahlen",
+        "series": "Reihen",
+        "held": "Zurückgehalten",
+        "marked": "Markiert"
+      },
+      "workedOut": "Berechnet am {on} aus den {metrics} Statistiken dieser Seite, durch ein Programm. Nichts hier wird von Hand bearbeitet.",
+      "how": {
+        "title": "Die Prüfungen",
+        "intro": "Jede Prüfung gibt einer Zahl eine Wahrscheinlichkeit, ein Fehler zu sein. Ab {hold} wird die Zahl zurückgehalten: Sie erscheint nirgends auf der Seite, und die letzte geprüfte Zahl bleibt stehen. Ab {mark} wird sie wie veröffentlicht gezeigt und zur Prüfung an der Quelle markiert. Die Wahrscheinlichkeiten sind Einschätzungen, die im Code neben jeder Regel begründet sind, keine gemessenen Häufigkeiten.",
+        "band": {
+          "name": "Kann das überhaupt sein?",
+          "text": "Ein Anteil kann nicht unter 0 oder über 100 % liegen; ein Steuersatz von nichts ist kein Satz. Eine Zahl ausserhalb dessen, was ihr Mass sein kann, wird zurückgehalten."
+        },
+        "zero": {
+          "name": "Eine Null, wo nichts nahe null liegt.",
+          "text": "Eine exakte 0 in einer Reihe, die sonst weit davon entfernt bleibt, ist meist eine leere Zelle, die als Zahl veröffentlicht wurde. Nullen, die kommen und gehen, eine Reihe, die null kreuzt, und ein Anteil, der auf nichts rundet, bleiben unberührt."
+        },
+        "sign": {
+          "name": "Eine einzelne Zahl mit umgekehrtem Vorzeichen.",
+          "text": "Eine negative Zahl unter gleich grossen positiven ist ein unterwegs verlorenes Vorzeichen."
+        },
+        "spike": {
+          "name": "Ein Ausschlag, der zurückkehrt.",
+          "text": "Eine Zahl weit entfernt von den Jahren auf beiden Seiten, während diese Jahre miteinander übereinstimmen. Sie wird markiert, nicht zurückgehalten: Die meisten bisher gefundenen Ausschläge waren echte Ereignisse."
+        },
+        "newest": {
+          "name": "Eine neueste Zahl weit von allem davor.",
+          "text": "Ohne späteres Jahr zur Bestätigung wird sie bis zur nächsten Veröffentlichung des Herausgebers markiert."
+        },
+        "sum": {
+          "name": "Ergeben die Teile die Summe?",
+          "text": "Wo die Tabelle eines Herausgebers ein Total und seine Teile hat, müssen die Teile innerhalb der Rundung das Total ergeben."
+        },
+        "second": {
+          "name": "Stimmt ein zweiter Herausgeber überein?",
+          "text": "Wo zwei Herausgeber dasselbe angeben, werden ihre Zahlen Jahr für Jahr verglichen."
+        },
+        "limits": "Was die Prüfungen nicht sehen: eine Zahl, die falsch, aber neben ihren Nachbarn noch plausibel ist, etwa zwei vertauschte Ziffern, sofern nicht ein Total oder ein zweiter Herausgeber widerspricht. Die Bewertung unten sagt, wie oft das vorkommt."
+      },
+      "held": {
+        "title": "Heute zurückgehalten: {count}",
+        "intro": "Auf keiner Seite und in keinem Download gezeigt. Der Wert ist der des Herausgebers, wie veröffentlicht.",
+        "none": "Heute wird keine Zahl zurückgehalten."
+      },
+      "marked": {
+        "title": "Zur Prüfung markiert: {count}",
+        "intro": "Wie veröffentlicht gezeigt, mit einem Hinweis auf der Seite der Statistik.",
+        "none": "Heute ist keine Zahl markiert."
+      },
+      "entry": {
+        "published": "Veröffentlicht als {value}.",
+        "likelihood": "Fehlerwahrscheinlichkeit nach unseren Prüfungen: {likelihood} %.",
+        "source": "Die Reihe bei {publisher}"
+      },
+      "kind": {
+        "implausible": "Ausserhalb dessen, was dieses Mass sein kann.",
+        "non_finite": "Keine Zahl.",
+        "likely_error": "Weit entfernt von jedem anderen Jahr der eigenen Reihe.",
+        "doubted": "Ungewöhnlich neben der eigenen Reihe."
+      },
+      "sum": {
+        "title": "Tabellen, die aufgehen müssen",
+        "intro": "Jede Zeile ist die eigene Tabelle eines Herausgebers, geprüft für jedes Land und Jahr, in dem das Total und alle Teile veröffentlicht sind.",
+        "expenditure": "Staatsausgaben: die zehn Aufgabenbereiche gegen die Gesamtausgaben.",
+        "revenue": "Staatseinnahmen: die acht Arten gegen die Gesamteinnahmen.",
+        "result": "{compared} Tabellen aus {places} Ländern verglichen; {gaps, plural, =0 {alle gehen auf} one {# geht nicht auf} other {# gehen nicht auf}}."
+      },
+      "pairs": {
+        "title": "Zwei Herausgeber, eine Zahl",
+        "intro": "Übereinstimmung zwischen Herausgebern ist nur so weit ein Beleg, wie sie die Zahl getrennt erheben.",
+        "government_expenditure": "Gesamte Staatsausgaben als Anteil am BIP: OECD gegen Eurostat.",
+        "result": "{compared} Länderjahre aus {places} Ländern verglichen; {agreed} stimmen innerhalb von {within} überein.",
+        "independent": "Die beiden erheben die Zahl getrennt.",
+        "related": "Die beiden sind nicht unabhängig: Für EU-Mitglieder beruhen beide auf denselben volkswirtschaftlichen Gesamtrechnungen; die Übereinstimmung zeigt nur, dass keiner die Zahl falsch übernommen hat."
+      },
+      "known": {
+        "title": "Bisher gefundene Fehler von Herausgebern",
+        "intro": "Jeder bleibt als Test erhalten: Eine Änderung der Prüfungen, die ihn wieder durchlässt, kann nicht veröffentlicht werden.",
+        "row": "Veröffentlicht als {published}; gefunden am {found}",
+        "byReader": "von einer Leserin oder einem Leser.",
+        "byCheck": "von den Prüfungen.",
+        "caught": "Heute zurückgehalten.",
+        "notCaught": "Heute nicht zurückgehalten."
+      },
+      "score": {
+        "title": "Wie gut sind die Prüfungen?",
+        "intro": "Die Reihen dieser Seite gelten als richtig, und sieben Arten von Fehlern werden einzeln eingebaut, die Hälfte bei der neuesten Zahl. Die Tabelle zählt, wie viele die Prüfungen finden.",
+        "mistake": "Eingebauter Fehler",
+        "planted": "Eingebaut",
+        "held": "Zurückgehalten",
+        "caught": "Zurückgehalten oder markiert",
+        "kinds": {
+          "zero": "Leere Zelle als 0",
+          "times10": "Zehnmal zu gross",
+          "tenth": "Ein Zehntel der Grösse",
+          "times100": "Hundertmal zu gross",
+          "times1000": "Tausendmal zu gross",
+          "signFlip": "Vorzeichen verloren oder hinzugefügt",
+          "digitSwap": "Zwei führende Ziffern vertauscht"
+        },
+        "clean": "Von {figures} richtigen Zahlen halten die Prüfungen {held} zurück und markieren {marked}.",
+        "weak": "Die schwächsten Zeilen sind Fehler, die neben ihren Nachbarn plausibel bleiben. Nur ein Total, das nicht mehr aufgeht, oder ein zweiter Herausgeber kann sie finden, und erst einige Zahlen haben eines von beiden."
+      },
+      "report": "Eine Zahl gesehen, die falsch aussieht? Melden Sie sie über die Schaltfläche «Feedback». Ein bestätigter Fehler kommt in die Liste oben und wird zum Test."
     }
   },
   "Find": {
