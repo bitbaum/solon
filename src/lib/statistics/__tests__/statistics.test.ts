@@ -35,6 +35,7 @@ import {
   windowAround,
 } from "../present";
 import type { PlaceSeries } from "../read";
+import { screenSeries } from "../sanity";
 import { seriesPageFor } from "../source";
 import { defineCuratedRecords } from "../records";
 import { citedViewHashes, normalizeSpec, viewHash, type ViewSpec } from "../views";
@@ -601,5 +602,33 @@ describe("dimensions: what the law says, what happens in practice, what results"
       { metric: "b", layer: "de_jure" },
       { metric: "c", layer: "outcome" },
     ]);
+  });
+});
+
+describe("a figure checked beside its own series", () => {
+  const place = (name: string, values: number[]): PlaceSeries =>
+    ({
+      jurisdictionId: name,
+      code: name,
+      name,
+      slugPath: null,
+      points: values.map((value, i) => ({ year: 2018 + i, value, quality: "normal" })),
+      source: { key: "s", url: null, retrievedAt: "2026-11-28", publisher: "p", page: "" },
+    }) as unknown as PlaceSeries;
+
+  it("holds a publisher's zero and keeps the last real figure", () => {
+    const latvia = place("Latvia", [0.314, 0.314, 0.314, 0.31, 0.3116, 0.3116, 0.3116, 0]);
+    const { series, findings } = screenSeries({ min: 0, max: 1 }, [latvia], { fixedByLaw: true });
+    expect(series[0]!.points.at(-1)).toMatchObject({ year: 2024, value: 0.3116 });
+    expect(findings).toEqual([
+      expect.objectContaining({ kind: "likely_error", severity: "withheld", years: [2025] }),
+    ]);
+  });
+
+  it("shows a real spike, and says it is unusual", () => {
+    const iceland = place("Iceland", [0.004, 0.005, 0.004, 0.005, 0.003, 0.155, 0.006, 0.004]);
+    const { series, findings } = screenSeries(undefined, [iceland]);
+    expect(series[0]!.points).toHaveLength(8);
+    expect(findings).toEqual([expect.objectContaining({ kind: "doubted", severity: "warn" })]);
   });
 });

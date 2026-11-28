@@ -8,6 +8,16 @@ one to read for the detail. Fixes get the same weight as features.
 
 ### Added
 
+- **Every figure is checked against its own series before it is shown.** A new module
+  (`src/lib/datakit`, written to move into the shared kits so every app judges numbers the same
+  way) estimates how likely a published figure is a publisher's mistake: an exact zero in a
+  series that never comes near zero, a spike that returns the next year, a newest figure far
+  from everything before it. A figure that is almost surely a slip is held back and listed with
+  the reason and the likelihood; one that is only unusual is shown and listed. Run over all
+  65,918 national figures on the site, it holds none beyond the two errors already found
+  (Latvia's tax rate, Venezuela's government consumption) and marks seven for checking, among
+  them Iceland's 2016 capital transfers and Myanmar's 2021 homicide rate, which are real. The
+  statistics index and saved views still read the latest value without this check.
 - **Jobs, building and party strengths for every commune.** `/places/explore` now offers, beside
   the population figures and the votes: jobs per 100 residents, dwellings built a year per 1,000
   residents (a five-year average), and the strength of the six largest parties at the 2023

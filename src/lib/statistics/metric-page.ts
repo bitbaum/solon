@@ -50,7 +50,11 @@ export async function loadMetricPage(
   const metric = findStatistic(config, metricKey);
   if (!metric) return null;
   // A figure that cannot be real never reaches a chart; the page says what was left out.
-  const screened = screenSeries(metric.plausible, await loadSeries(db, config, metric.key, locale));
+  const screened = screenSeries(
+    metric.plausible,
+    await loadSeries(db, config, metric.key, locale),
+    { fixedByLaw: metric.statistic?.fixedByLaw === true },
+  );
   const all = screened.series;
   const shown = pickPlaces(all, query.places.join(","));
   const years = pickYears(shown, query.from, query.to);

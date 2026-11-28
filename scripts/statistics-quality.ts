@@ -21,6 +21,7 @@ async function main(): Promise<number> {
     const screened = screenSeries(
       metric.plausible,
       await loadSeries(db, placesConfig, metric.key, "en"),
+      { fixedByLaw: metric.statistic?.fixedByLaw === true },
     );
     const all = screened.series;
     console.log(`\n${metric.key} (${all.length} place${all.length === 1 ? "" : "s"})`);

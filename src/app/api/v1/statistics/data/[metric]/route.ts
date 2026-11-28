@@ -45,6 +45,7 @@ export async function GET(request: Request, ctx: { params: Promise<{ metric: str
   const screened = screenSeries(
     metric.plausible,
     await loadSeries(db, placesConfig, metric.key, locale),
+    { fixedByLaw: metric.statistic?.fixedByLaw === true },
   );
   const shown = pickPlaces(screened.series, places.join(","));
   const years = pickYears(shown, year("from"), year("to"));

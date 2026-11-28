@@ -1894,7 +1894,8 @@
       "how": "Calcolato da un programma sulle cifre di questa pagina. Una cifra che non può essere reale è esclusa ed elencata; tutto il resto porta solo un avviso.",
       "withheld": {
         "non_finite": "Escluso perché non è un numero ({places}, {years}).",
-        "implausible": "Escluso perché fuori da ciò che questa misura può essere, da {min} a {max}: {places}, {years}. Probabilmente un errore nella fonte o nella lettura."
+        "implausible": "Escluso perché fuori da ciò che questa misura può essere, da {min} a {max}: {places}, {years}. Probabilmente un errore nella fonte o nella lettura.",
+        "likely_error": "Trattenuto come probabile errore della fonte ({likelihood} % secondo i nostri controlli): {places}, {years}. Il valore è lontano da tutti gli altri anni della propria serie, per lo più una cella vuota pubblicata come numero. Resta l’ultimo valore verificato."
       },
       "warn": {
         "year_spread": "I luoghi non sono letti alla stessa data: le ultime cifre vanno dal {from} al {to}, {spread} anni di distanza. Confrontare con cautela; i più vecchi sono {places}.",
@@ -1902,7 +1903,8 @@
         "constant_series": "{places}: lo stesso valore per {run} anni di fila, dal {from} al {to}. Può essere una regola invariata o una cifra riportata invece che misurata; controllare la fonte.",
         "few_places": "Solo {places} luogo/luoghi da confrontare. Una classifica o una mappa di così pochi dice poco.",
         "thin_scatter": "Solo {points} punti. Troppo pochi per leggervi uno schema.",
-        "scatter_years": "I punti sono di anni diversi, dal {from} al {to} ({spread} anni di distanza); i più vecchi sono {places}."
+        "scatter_years": "I punti sono di anni diversi, dal {from} al {to} ({spread} anni di distanza); i più vecchi sono {places}.",
+        "doubted": "Insolito rispetto alla propria serie, mostrato come pubblicato: {places}, {years}. Da verificare alla fonte."
       }
     },
     "explain": {
