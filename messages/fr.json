@@ -1894,7 +1894,8 @@
       "how": "Calculé par programme à partir des chiffres de cette page. Un chiffre qui ne peut pas être réel est écarté et listé ; tout le reste ne porte qu'un avertissement.",
       "withheld": {
         "non_finite": "Écarté parce que ce n'est pas un nombre ({places}, {years}).",
-        "implausible": "Écarté parce qu'il sort de ce que cette mesure peut être, {min} à {max} : {places}, {years}. Probablement une erreur dans la source ou dans la lecture."
+        "implausible": "Écarté parce qu'il sort de ce que cette mesure peut être, {min} à {max} : {places}, {years}. Probablement une erreur dans la source ou dans la lecture.",
+        "likely_error": "Retenu comme erreur probable de la source ({likelihood} % selon nos contrôles) : {places}, {years}. La valeur est très éloignée de toutes les autres années de sa propre série, le plus souvent une cellule vide publiée comme un nombre. La dernière valeur vérifiée reste affichée."
       },
       "warn": {
         "year_spread": "Les lieux ne sont pas lus à la même date : leurs derniers chiffres vont de {from} à {to}, {spread} ans d'écart. Comparez avec prudence ; les plus anciens sont {places}.",
@@ -1902,7 +1903,8 @@
         "constant_series": "{places} : la même valeur {run} années de suite, de {from} à {to}. Cela peut être une règle inchangée ou un chiffre reporté plutôt que mesuré ; vérifiez la source.",
         "few_places": "Seulement {places} lieu(x) à comparer. Un classement ou une carte de si peu en dit peu.",
         "thin_scatter": "Seulement {points} points. Trop peu pour y lire une tendance.",
-        "scatter_years": "Les points viennent d'années différentes, de {from} à {to} ({spread} ans d'écart) ; les plus anciens sont {places}."
+        "scatter_years": "Les points viennent d'années différentes, de {from} à {to} ({spread} ans d'écart) ; les plus anciens sont {places}.",
+        "doubted": "Inhabituel par rapport à sa propre série, affiché tel que publié : {places}, {years}. À vérifier à la source."
       }
     },
     "explain": {

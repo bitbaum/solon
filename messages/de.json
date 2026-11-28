@@ -1894,7 +1894,8 @@
       "how": "Maschinell aus den Zahlen dieser Seite berechnet. Eine Zahl, die nicht stimmen kann, wird weggelassen und aufgeführt; alles andere trägt nur eine Warnung.",
       "withheld": {
         "non_finite": "Weggelassen, weil es keine Zahl ist ({places}, {years}).",
-        "implausible": "Weggelassen, weil es ausserhalb dessen liegt, was dieses Mass sein kann, {min} bis {max}: {places}, {years}. Wahrscheinlich ein Fehler in der Quelle oder beim Einlesen."
+        "implausible": "Weggelassen, weil es ausserhalb dessen liegt, was dieses Mass sein kann, {min} bis {max}: {places}, {years}. Wahrscheinlich ein Fehler in der Quelle oder beim Einlesen.",
+        "likely_error": "Als wahrscheinlicher Fehler der Quelle zurückgehalten ({likelihood} % nach unseren Prüfungen): {places}, {years}. Der Wert liegt weit von allen anderen Jahren der eigenen Reihe entfernt, meist eine leere Zelle, die als Zahl veröffentlicht wurde. Der letzte geprüfte Wert bleibt stehen."
       },
       "warn": {
         "year_spread": "Die Orte sind nicht zum selben Zeitpunkt gelesen: ihre neuesten Zahlen liegen zwischen {from} und {to}, {spread} Jahre auseinander. Mit Vorsicht vergleichen; am ältesten sind {places}.",
@@ -1902,7 +1903,8 @@
         "constant_series": "{places}: derselbe Wert {run} Jahre in Folge, {from} bis {to}. Das kann eine unveränderte Regel sein oder ein eingesetzter statt gemessener Wert; Quelle prüfen.",
         "few_places": "Nur {places} Ort(e) zum Vergleichen. Eine Rangliste oder Karte mit so wenigen sagt wenig.",
         "thin_scatter": "Nur {points} Punkte. Zu wenig, um ein Muster zu erkennen.",
-        "scatter_years": "Die Punkte stammen aus verschiedenen Jahren, {from} bis {to} ({spread} Jahre auseinander); am ältesten sind {places}."
+        "scatter_years": "Die Punkte stammen aus verschiedenen Jahren, {from} bis {to} ({spread} Jahre auseinander); am ältesten sind {places}.",
+        "doubted": "Ungewöhnlich neben der eigenen Reihe, wie veröffentlicht gezeigt: {places}, {years}. An der Quelle nachprüfen."
       }
     },
     "explain": {

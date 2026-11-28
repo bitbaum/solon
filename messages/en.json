@@ -2475,7 +2475,8 @@
       "how": "Worked out by program from the figures on this page. A figure that cannot be real is left out and listed; anything else only carries a warning.",
       "withheld": {
         "non_finite": "Left out because it is not a number ({places}, {years}).",
-        "implausible": "Left out because it lies outside what this measure can be, {min} to {max}: {places}, {years}. Likely an error in the source or in how it was read."
+        "implausible": "Left out because it lies outside what this measure can be, {min} to {max}: {places}, {years}. Likely an error in the source or in how it was read.",
+        "likely_error": "Held back as a likely error at the source ({likelihood} % by our checks): {places}, {years}. The figure is far from every other year of its own series, most often an empty cell published as a number. The last figure that passed stands."
       },
       "warn": {
         "year_spread": "The places are not read at the same date: their latest figures are {from} to {to}, {spread} years apart. Compare them with care; the oldest are {places}.",
@@ -2483,7 +2484,8 @@
         "constant_series": "{places}: the same value for {run} years in a row, {from} to {to}. That can be a rule that did not change, or a figure filled in rather than measured; check the source.",
         "few_places": "Only {places} place(s) to compare. A ranking or a map of so few says little.",
         "thin_scatter": "Only {points} points. Too few to read any pattern from.",
-        "scatter_years": "The points are from different years, {from} to {to} ({spread} years apart); the oldest are {places}."
+        "scatter_years": "The points are from different years, {from} to {to} ({spread} years apart); the oldest are {places}.",
+        "doubted": "Unusual beside its own series, shown as published: {places}, {years}. Worth checking at the source."
       }
     },
     "explain": {

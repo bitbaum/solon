@@ -9,8 +9,11 @@ function line(f: SanityFinding, t: StatisticsTranslator): string {
   const base = { places, years: years(f.years), from: f.years[0] ?? "", to: f.years.at(-1) ?? "" };
   const detail = f.detail as Record<string, string | number>;
   return f.severity === "withheld"
-    ? t(`sanity.withheld.${f.kind as "non_finite" | "implausible"}`, { ...base, ...detail })
-    : t(`sanity.warn.${f.kind as "year_spread"}`, { ...base, ...detail });
+    ? t(`sanity.withheld.${f.kind as "non_finite" | "implausible" | "likely_error"}`, {
+        ...base,
+        ...detail,
+      })
+    : t(`sanity.warn.${f.kind as "year_spread" | "doubted"}`, { ...base, ...detail });
 }
 
 /**

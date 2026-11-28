@@ -7,12 +7,17 @@
  * can bear the weight a reader would put on it. Pure, so pages, scripts and
  * tests read one answer.
  */
+import { assessSeries, stateOf, type SeriesContext } from "@/lib/datakit";
 import type { ScatterPoint } from "./compare";
 import type { PlaceSeries } from "./read";
 
 export type SanityKind =
   | "non_finite"
   | "implausible"
+  /** Possible, but so unlike the rest of its series that it is almost surely a publisher's slip. */
+  | "likely_error"
+  /** Unusual enough beside its series to check at the source; shown all the same. */
+  | "doubted"
   | "year_spread"
   | "short_series"
   | "constant_series"
@@ -59,9 +64,45 @@ export interface Band {
 export function screenSeries(
   plausible: Band | undefined,
   series: readonly PlaceSeries[],
+  context: Pick<SeriesContext, "fixedByLaw"> = {},
 ): { series: PlaceSeries[]; findings: SanityFinding[] } {
   const findings: SanityFinding[] = [];
-  const kept = series.map((s) => {
+  const inBand = screenBand(plausible, series, findings);
+  // Then each figure beside the rest of its own series (src/lib/datakit): one that is almost
+  // surely a slip is held back and listed, one that is only unusual is shown and listed.
+  const kept = inBand.map((s) => {
+    const doubts = assessSeries(
+      s.points.map((p) => ({ period: p.year, value: p.value })),
+      context,
+    );
+    if (doubts.length === 0) return s;
+    const held = new Set<number>();
+    for (const d of doubts) {
+      const state = stateOf(d.likelihood);
+      if (state === "published") continue;
+      if (state === "held") held.add(d.period);
+      findings.push({
+        kind: state === "held" ? "likely_error" : "doubted",
+        severity: state === "held" ? "withheld" : "warn",
+        places: [s.name],
+        years: [d.period],
+        detail: {
+          check: d.check,
+          likelihood: Math.round(d.likelihood * 100),
+        },
+      });
+    }
+    return held.size === 0 ? s : { ...s, points: s.points.filter((p) => !held.has(p.year)) };
+  });
+  return { series: kept, findings };
+}
+
+function screenBand(
+  plausible: Band | undefined,
+  series: readonly PlaceSeries[],
+  findings: SanityFinding[],
+): PlaceSeries[] {
+  return series.map((s) => {
     const bad = { non_finite: [] as number[], implausible: [] as number[] };
     const points = s.points.filter((p) => {
       if (!Number.isFinite(p.value)) {
@@ -88,7 +129,6 @@ export function screenSeries(
     }
     return points.length === s.points.length ? s : { ...s, points };
   });
-  return { series: kept, findings };
 }
 
 /** The checks that need the places side by side: what is drawn, and what a ranking compares. */
