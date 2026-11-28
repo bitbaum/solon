@@ -5,6 +5,7 @@
  */
 import {
   EXPLORE_COLUMNS,
+  EXPLORE_PACK,
   type ExploreColumn,
   type ExploreColumnKey,
 } from "@/lib/config/places/explore-columns";
@@ -14,6 +15,7 @@ import type { PlaceSeries } from "@/lib/statistics/read";
 
 export {
   EXPLORE_COLUMNS,
+  EXPLORE_PACK,
   FEDERAL_VOTES,
   type ExploreColumn,
   type ExploreColumnKey,
@@ -27,7 +29,9 @@ export const FIGURE_COLUMNS = EXPLORE_COLUMNS.filter((c) => c.variant === undefi
 /** A party's strength at the latest National Council election, one column a party. */
 export const PARTY_COLUMNS = EXPLORE_COLUMNS.filter((c) => c.variant !== undefined);
 
-export const EXPLORE_METRICS = [...new Set(TABLE_COLUMNS.map((c) => c.metric))];
+export const EXPLORE_METRICS = [
+  ...new Set(TABLE_COLUMNS.filter((c) => !c.computed).map((c) => c.metric)),
+];
 
 /** A counted federal vote's yes share, as a column. */
 export const voteColumn = (vote: FederalVote): ExploreColumn => ({
@@ -108,6 +112,18 @@ export function exploreRows(
     }
   }
   return [...rows.values()];
+}
+
+/** A column worked out for the rows, by each row's code: set on the rows that have a value. */
+export function withComputed(
+  rows: readonly ExploreRow[],
+  key: string,
+  byCode: ReadonlyMap<string, number>,
+): void {
+  for (const row of rows) {
+    const value = byCode.get(row.code);
+    if (value !== undefined && Number.isFinite(value)) row.values[key] = value;
+  }
 }
 
 /** Rows ordered by one column (rows without it last), ties by name. */

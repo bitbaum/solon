@@ -32,6 +32,8 @@ interface ExploreViewProps {
   /** A commune's FSO number, marked on the plot. */
   highlight: string | null;
   source: PlaceSeries["source"] | null;
+  /** The income the tax column is worked out for, as money; null when there is no tax model. */
+  taxExample: string | null;
   locale: Locale;
   t: PlacesTranslator;
 }
@@ -54,6 +56,7 @@ export default function ExploreView({
   all,
   highlight,
   source,
+  taxExample,
   locale,
   t,
 }: ExploreViewProps) {
@@ -65,7 +68,9 @@ export default function ExploreView({
           minimumFractionDigits: c.decimals ?? 0,
         });
   const fixedLabel = (key: string) =>
-    t(`explore.columns.${key as (typeof EXPLORE_COLUMNS)[number]["key"]}`);
+    t(`explore.columns.${key as (typeof EXPLORE_COLUMNS)[number]["key"]}`, {
+      amount: taxExample ?? "",
+    });
   /** A column's name; a vote's is its day and title, shortened where a table head has no room. */
   const label = (c: ExploreColumn, short = false) => {
     const vote = voteOf(c);
@@ -127,7 +132,7 @@ export default function ExploreView({
               {t(`explore.${axis}Label`)}
               <select name={axis} defaultValue={(axis === "x" ? x : y).key} className="field">
                 <optgroup label={t("explore.figures")}>
-                  {FIGURE_COLUMNS.map((c) => (
+                  {FIGURE_COLUMNS.filter((c) => !c.computed || taxExample).map((c) => (
                     <option key={c.key} value={c.key}>
                       {label(c)}
                     </option>
@@ -176,6 +181,15 @@ export default function ExploreView({
               </Link>
             </p>
           ) : null,
+        )}
+
+        {columns.some((c) => c.computed === "tax") && (
+          <p className="text-sm text-fg-secondary">
+            {t("explore.taxNote")}{" "}
+            <Link href="/places/tax" className="text-fg-primary hover:underline">
+              {t("explore.taxMap")}
+            </Link>
+          </p>
         )}
 
         {plotted.length === 0 ? (
