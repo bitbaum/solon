@@ -10,6 +10,7 @@ import {
   type ExploreColumnKey,
 } from "@/lib/config/places/explore-columns";
 import { FEDERAL_VOTES, VOTE_METRICS, type FederalVote } from "@/lib/config/places/federal-votes";
+import { HOLD_AT, assessSeries } from "@/lib/datakit";
 
 import type { PlaceSeries } from "@/lib/statistics/read";
 
@@ -74,9 +75,27 @@ export interface ExploreRow {
   year: number;
 }
 
+/**
+ * A series without the figures the checks hold back as almost surely a publisher's slip
+ * (src/lib/datakit): the explorer then shows the last figure that passed, as the statistics do.
+ */
+export function checkedPoints(column: ExploreColumn, series: PlaceSeries): PlaceSeries["points"] {
+  const points = [...series.points].sort((a, b) => a.year - b.year);
+  if (points.length < 2) return points;
+  const held = new Set(
+    assessSeries(
+      points.map((p) => ({ period: p.year, value: p.value })),
+      { canBeZero: column.canBeZero },
+    )
+      .filter((d) => d.likelihood >= HOLD_AT)
+      .map((d) => d.period),
+  );
+  return held.size === 0 ? points : points.filter((p) => !held.has(p.year));
+}
+
 /** A column's value for one place's series, as shown: a ratio in per cent, a change in per cent. */
 export function columnValue(column: ExploreColumn, series: PlaceSeries): number | undefined {
-  const points = [...series.points].sort((a, b) => a.year - b.year);
+  const points = checkedPoints(column, series);
   const last = points.at(-1);
   if (!last) return undefined;
   if (column.kind === "latest") return column.percent ? last.value * 100 : last.value;
