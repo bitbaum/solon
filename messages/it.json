@@ -607,7 +607,7 @@
       "kicker": "Luoghi a confronto",
       "metaTitle": "Confrontare luoghi · Luoghi",
       "metaDescription": "Fino a quattro luoghi a confronto: quanto ti costerebbero le imposte in ciascuno, e le cifre ufficiali che le fissano.",
-      "intro": "Fino a {limit} luoghi a confronto. Ogni tema mostra dove la legge colloca ciascun luogo su una scala; aprilo per gli articoli e, a parte, per come la legge viene applicata.",
+      "intro": "Metti fino a {limit} luoghi uno accanto all'altro: che cosa dice la legge su ogni tema e, separatamente, come viene applicata, poi quanto ti costerebbe l'imposta. Ogni riga cita la sua fonte.",
       "empty": "Ancora niente da confrontare. Parti da dove sei, o aggiungi un luogo qui sopra.",
       "notFound": "{count, plural, one {Un luogo di questo link non è registrato ed è stato omesso.} other {# luoghi di questo link non sono registrati e sono stati omessi.}}",
       "yourSituation": "La tua situazione",
@@ -667,23 +667,27 @@
         "full": "{limit} luoghi sono il massimo di un confronto. Togline uno per aggiungerne un altro."
       },
       "law": {
-        "title": "Cosa dice la legge",
-        "intro": "Una domanda per tema, con risposta su una scala scritta. Più a sinistra, più la scelta resta a te. Non è un punteggio né un giudizio su meglio o peggio.",
+        "title": "Che cosa dice la legge, e come viene applicata",
+        "intro": "Ogni tema è una domanda posta alla legge e risposta su una scala scritta, con gli articoli e il loro testo. L'applicazione della legge è mostrata a parte: i dati sono scarsi e incerti, quindi ognuno dice chi lo afferma, per quali anni e quanto ci si può fidare, e nessuno sposta un luogo sulla scala.",
+        "says": "Che cosa dice la legge",
         "enforced": "Come viene applicata",
         "enforcedIntro": "Ciò che la polizia e altri dichiarano di fare, separato dalla legge.",
         "freerEnd": "Ti lascia di più",
         "lessFreeEnd": "Ti lascia di meno",
-        "freest": "Ti lascia più scelta: {place}.",
+        "freest": "Ti lascia di più: {place}. La regola che lo decide è sotto ogni luogo.",
         "same": "I luoghi confrontati stanno sullo stesso punto di questa scala.",
         "freerNote": "Più libero qui significa che la legge lascia alla persona più della scelta. È l'ordine della scala scritta qui sopra, non un punteggio: ogni luogo sta dove lo mette il suo testo, e un'altra scala potrebbe ordinarli diversamente.",
         "via": "diritto di {place}",
         "about": "su {place}",
         "words": "Il testo della legge",
+        "translation": "In inglese:",
         "open": "Lasciato aperto:",
         "atPublisher": "(presso l'editore)",
         "settled": "Codificato da {by} e verificato da una seconda persona.",
         "awaiting": "Codificato da {by}; nessuna seconda persona l'ha ancora verificato.",
+        "notCoded": "Non ancora codificato: {places}.",
         "noEnforcement": "Nessuna dichiarazione sull'applicazione trovata finora.",
+        "statedBy": "Dichiarato da {by}, {period}",
         "period": "dal {from} al {to}",
         "since": "dal {from}",
         "read": "letto il {on}",
@@ -695,20 +699,8 @@
         },
         "noEnforcementAny": "Per questi luoghi non è ancora stata trovata alcuna dichiarazione sull'applicazione.",
         "fewTitle": "Finora codificato per uno solo di questi luoghi",
-        "notCodedShort": "non ancora codificato",
-        "whyTitle": "Perché: gli articoli e il loro testo",
-        "whyHint": "{count, plural, one {La legge dietro # luogo, e la scala} other {La legge dietro ciascuno dei # luoghi, e la scala}}",
-        "scaleTitle": "La scala",
-        "enforcedHint": "{count, plural, one {# rapporto, separato dalla legge} other {# rapporti, separati dalla legge}}",
-        "whySure": "{count, plural, one {Quanto è sicuro, e la fonte} other {Quanto è sicuro, e le # fonti}}",
-        "trust": {
-          "high": "Affidabilità alta",
-          "medium": "Affidabilità media",
-          "low": "Affidabilità bassa"
-        }
-      },
-      "taxHint": "Inserisci il tuo reddito per una stima in ogni luogo",
-      "sourcesHint": "{count, plural, one {# fonte, con data e licenza} other {# fonti, ognuna con data e licenza}}"
+        "codedFor": "codificato per {places}"
+      }
     },
     "map": {
       "searchLabel": "Cerca un indirizzo, un luogo o un numero postale",
@@ -817,8 +809,7 @@
       "level": "{level} ({count})"
     },
     "record": {
-      "title": "Nomi, identificativi e fonti",
-      "hint": "{count, plural, one {# fonte} other {# fonti}}, altri nomi, identificativi ufficiali"
+      "title": "Nomi, identificativi e fonti"
     },
     "taxMap": {
       "title": "L'imposta per luogo",
@@ -923,8 +914,7 @@
       "title": "Cosa è cambiato di recente",
       "intro": "{count, plural, one {# atto} other {# atti}} di {place} e dei luoghi di cui fa parte sono entrati in vigore negli ultimi dodici mesi. I più recenti:",
       "new": "Nuovo, in vigore dal {date}",
-      "amended": "Modificato, in vigore dal {date}",
-      "more": "{count, plural, one {altre #} other {altre #}}"
+      "amended": "Modificato, in vigore dal {date}"
     },
     "explore": {
       "title": "I comuni svizzeri in cifre",
@@ -999,13 +989,6 @@
       "moreVotes": "{count} votazioni precedenti",
       "explore": "Confronta con ogni comune",
       "allVotes": "Tutte le votazioni federali"
-    },
-    "glance": {
-      "label": "Questo luogo in cifre",
-      "laws": "{count, plural, one {legge in vigore qui} other {leggi in vigore qui}}",
-      "changed": "{count, plural, one {entrata in vigore negli ultimi 12 mesi} other {entrate in vigore negli ultimi 12 mesi}}",
-      "routes": "{count, plural, one {via ufficiale per cambiarle} other {vie ufficiali per cambiarle}}",
-      "places": "{count, plural, one {luogo al suo interno} other {luoghi al suo interno}}"
     }
   },
   "AuthError": {
@@ -1066,11 +1049,7 @@
       "browseHint": "Cominci dal luogo in cui abita. Vi si applicano anche il diritto del suo cantone e quello della Confederazione.",
       "placeActs": "{count, plural, one {# atto} other {# atti}}",
       "communes": "{count, plural, one {# comune} other {# comuni}}",
-      "didYouMean": "Intendeva:",
-      "held": "{acts} atti da {places} luoghi, ciascuno consultabile a parole semplici.",
-      "allPlaces": "{count, plural, one {# altro luogo} other {altri # luoghi}}",
-      "regionsTitle": "Cantoni, stati e comuni",
-      "regionsHint": "{count, plural, one {# luogo sotto un paese} other {# luoghi sotto un paese}}"
+      "didYouMean": "Intendeva:"
     },
     "act": {
       "kicker": "Diritto",
@@ -2454,8 +2433,7 @@
       "label": "Mostrare il denaro in",
       "converted": "Importi in {to}, convertiti da {from} al cambio medio del {year} ({sources}).",
       "notConverted": "Importi in {from}: Solon non detiene alcun cambio del {year} per convertirli in {to}."
-    },
-    "chartTitle": "Quanto ha speso ogni governo nell’ultimo anno, in {currency}"
+    }
   },
   "MethodLab": {
     "tablist": "Come contare le stesse preferenze",

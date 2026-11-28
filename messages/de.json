@@ -607,7 +607,7 @@
       "kicker": "Orte nebeneinander",
       "metaTitle": "Orte vergleichen · Orte",
       "metaDescription": "Bis zu vier Orte nebeneinander: was Sie die Steuern an jedem kosten würden, und die amtlichen Zahlen dahinter.",
-      "intro": "Bis zu {limit} Orte nebeneinander. Jedes Thema zeigt, wo das Gesetz jeden Ort auf einer Skala einordnet; aufklappen für die Artikel und, getrennt davon, wie das Gesetz durchgesetzt wird.",
+      "intro": "Stellen Sie bis zu {limit} Orte nebeneinander: was das Gesetz zu jedem Thema sagt und, davon getrennt, wie es durchgesetzt wird, dann was Sie die Steuer kosten würde. Jede Zeile nennt ihre Quelle.",
       "empty": "Noch nichts zu vergleichen. Beginnen Sie dort, wo Sie sind, oder fügen Sie oben einen Ort hinzu.",
       "notFound": "{count, plural, one {Ein Ort in diesem Link ist nicht erfasst und wurde weggelassen.} other {# Orte in diesem Link sind nicht erfasst und wurden weggelassen.}}",
       "yourSituation": "Ihre Situation",
@@ -667,23 +667,27 @@
         "full": "{limit} Orte sind das Maximum eines Vergleichs. Entfernen Sie einen, um einen weiteren hinzuzufügen."
       },
       "law": {
-        "title": "Was das Gesetz sagt",
-        "intro": "Eine Frage pro Thema, beantwortet auf einer geschriebenen Skala. Weiter links lässt Ihnen mehr Wahl. Das ist keine Note und kein Urteil über besser oder schlechter.",
+        "title": "Was das Gesetz sagt und wie es durchgesetzt wird",
+        "intro": "Jedes Thema ist eine Frage an das Gesetz, beantwortet auf einer schriftlichen Skala, mit den Artikeln und ihrem Wortlaut. Wie das Gesetz durchgesetzt wird, steht getrennt: Die Angaben sind spärlich und weich, deshalb trägt jede, wer sie gemacht hat, für welche Jahre und wie weit man ihr trauen kann, und keine verschiebt einen Ort auf der Skala.",
+        "says": "Was das Gesetz sagt",
         "enforced": "Wie es durchgesetzt wird",
         "enforcedIntro": "Was Polizei und andere nach eigenen Angaben tun, getrennt vom Gesetz.",
         "freerEnd": "Lässt Ihnen am meisten",
         "lessFreeEnd": "Lässt Ihnen am wenigsten",
-        "freest": "Lässt Ihnen am meisten: {place}.",
+        "freest": "Lässt Ihnen am meisten: {place}. Die entscheidende Regel steht bei jedem Ort.",
         "same": "Die verglichenen Orte stehen auf demselben Punkt dieser Skala.",
         "freerNote": "Freier heisst hier: Das Gesetz überlässt der Person mehr von der Entscheidung. Das ist die Reihenfolge der schriftlichen Skala oben, keine Punktzahl: Jeder Ort steht dort, wo ihn sein eigener Wortlaut hinstellt, und eine andere Skala könnte anders ordnen.",
         "via": "Recht von {place}",
         "about": "zu {place}",
         "words": "Der Wortlaut des Gesetzes",
+        "translation": "Auf Englisch:",
         "open": "Offen gelassen:",
         "atPublisher": "(beim Herausgeber)",
         "settled": "Kodiert von {by} und von einer zweiten Person geprüft.",
         "awaiting": "Kodiert von {by}; noch von keiner zweiten Person geprüft.",
+        "notCoded": "Noch nicht kodiert: {places}.",
         "noEnforcement": "Noch keine Angabe zur Durchsetzung gefunden.",
+        "statedBy": "Angabe von {by}, {period}",
         "period": "{from} bis {to}",
         "since": "seit {from}",
         "read": "gelesen am {on}",
@@ -695,20 +699,8 @@
         },
         "noEnforcementAny": "Für diese Orte wurde noch keine Angabe zur Durchsetzung gefunden.",
         "fewTitle": "Bisher nur für einen dieser Orte kodiert",
-        "notCodedShort": "noch nicht eingeordnet",
-        "whyTitle": "Warum: die Artikel und ihr Wortlaut",
-        "whyHint": "{count, plural, one {Das Gesetz hinter # Ort und die Skala} other {Das Gesetz hinter jedem der # Orte und die Skala}}",
-        "scaleTitle": "Die Skala",
-        "enforcedHint": "{count, plural, one {# Bericht, getrennt vom Gesetz} other {# Berichte, getrennt vom Gesetz}}",
-        "whySure": "{count, plural, one {Wie sicher, und die Quelle} other {Wie sicher, und die # Quellen}}",
-        "trust": {
-          "high": "Hohe Sicherheit",
-          "medium": "Mittlere Sicherheit",
-          "low": "Geringe Sicherheit"
-        }
-      },
-      "taxHint": "Einkommen eingeben für eine Schätzung an jedem Ort",
-      "sourcesHint": "{count, plural, one {# Quelle, mit Datum und Lizenz} other {# Quellen, jede mit Datum und Lizenz}}"
+        "codedFor": "kodiert für {places}"
+      }
     },
     "map": {
       "searchLabel": "Adresse, Ort oder Postleitzahl suchen",
@@ -817,8 +809,7 @@
       "level": "{level} ({count})"
     },
     "record": {
-      "title": "Namen, Kennungen und Quellen",
-      "hint": "{count, plural, one {# Quelle} other {# Quellen}}, andere Namen, amtliche Kennungen"
+      "title": "Namen, Kennungen und Quellen"
     },
     "taxMap": {
       "title": "Steuer nach Ort",
@@ -923,8 +914,7 @@
       "title": "Was sich zuletzt geändert hat",
       "intro": "{count, plural, one {# Erlass} other {# Erlasse}} von {place} und der übergeordneten Orte traten in den letzten zwölf Monaten in Kraft. Die neuesten:",
       "new": "Neu, in Kraft seit {date}",
-      "amended": "Geändert, in Kraft seit {date}",
-      "more": "{count, plural, one {# weiterer} other {# weitere}}"
+      "amended": "Geändert, in Kraft seit {date}"
     },
     "explore": {
       "title": "Die Schweizer Gemeinden in Zahlen",
@@ -999,13 +989,6 @@
       "moreVotes": "{count} frühere Abstimmungen",
       "explore": "Mit jeder Gemeinde vergleichen",
       "allVotes": "Alle eidgenössischen Abstimmungen"
-    },
-    "glance": {
-      "label": "Dieser Ort in Zahlen",
-      "laws": "{count, plural, one {Erlass hier in Kraft} other {Erlasse hier in Kraft}}",
-      "changed": "{count, plural, one {in den letzten 12 Monaten in Kraft getreten} other {in den letzten 12 Monaten in Kraft getreten}}",
-      "routes": "{count, plural, one {offizieller Weg, sie zu ändern} other {offizielle Wege, sie zu ändern}}",
-      "places": "{count, plural, one {Ort darin} other {Orte darin}}"
     }
   },
   "AuthError": {
@@ -1066,11 +1049,7 @@
       "browseHint": "Beginnen Sie bei Ihrem Wohnort. Dort gilt auch das Recht Ihres Kantons und des Bundes.",
       "placeActs": "{count, plural, one {# Erlass} other {# Erlasse}}",
       "communes": "{count, plural, one {# Gemeinde} other {# Gemeinden}}",
-      "didYouMean": "Meinten Sie:",
-      "held": "{acts} Erlasse aus {places} Orten, jeder in einfachen Worten durchsuchbar.",
-      "allPlaces": "{count, plural, one {# weiterer Ort} other {# weitere Orte}}",
-      "regionsTitle": "Kantone, Bundesstaaten und Gemeinden",
-      "regionsHint": "{count, plural, one {# Ort unterhalb eines Landes} other {# Orte unterhalb eines Landes}}"
+      "didYouMean": "Meinten Sie:"
     },
     "act": {
       "kicker": "Recht",
@@ -2454,8 +2433,7 @@
       "label": "Geld zeigen in",
       "converted": "Beträge in {to}, umgerechnet aus {from} zum Durchschnittskurs von {year} ({sources}).",
       "notConverted": "Beträge in {from}: Solon hält keinen Kurs für {year}, um sie in {to} umzurechnen."
-    },
-    "chartTitle": "Was jede Regierung im neuesten Jahr ausgab, in {currency}"
+    }
   },
   "MethodLab": {
     "tablist": "Wie dieselben Vorlieben gezählt werden",
