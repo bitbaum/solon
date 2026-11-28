@@ -60,6 +60,9 @@ one to read for the detail. Fixes get the same weight as features.
 
 ### Fixed
 
+- **A figure is no longer compared with neighbours years away.** Run over Substrata's 574
+  figures, the checks marked one: the 2018 low of the uranium enrichment price, read between
+  figures for 2009 and 2024. It is real, and the case is now a test.
 - **Latvia's top income tax rate showed as 0 %.** The OECD's table holds 0 for Latvia in 2025,
   an empty cell on its side, and Solon showed it as a rate. A rate of nothing is now refused for
   this figure, so Latvia shows its last published rate, 31.2 % for 2024. The same check removes

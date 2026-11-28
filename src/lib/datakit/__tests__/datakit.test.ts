@@ -56,6 +56,24 @@ describe("how likely a published figure is a mistake", () => {
     expect(stateOf(found[0]!.likelihood)).toBe("flagged");
   });
 
+  it("does not compare a figure with neighbours years away", () => {
+    // Spot price of uranium enrichment, USD per SWU (Substrata, from Centrus's filings): read
+    // for 2009, for the 2018 low, then every quarter from 2024. The low is real.
+    const swu: Observation[] = [
+      { period: 2009.25, value: 163 },
+      { period: 2018.58, value: 34 },
+      { period: 2024.17, value: 166 },
+      { period: 2024.42, value: 176 },
+      { period: 2024.67, value: 180 },
+      { period: 2024.92, value: 195 },
+      { period: 2025.17, value: 190 },
+      { period: 2025.42, value: 190 },
+      { period: 2025.67, value: 220 },
+      { period: 2025.92, value: 200 },
+    ];
+    expect(assessSeries(swu)).toEqual([]);
+  });
+
   it("does not doubt a rate set by law for moving in a step", () => {
     expect(
       assessSeries(series(2015, [20, 20, 20, 20, 20, 20, 20, 22, 22]), { fixedByLaw: true }),
