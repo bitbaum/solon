@@ -8,6 +8,13 @@ one to read for the detail. Fixes get the same weight as features.
 
 ### Added
 
+- **The checks on figures are scored.** `pnpm run datakit:benchmark` plants the mistakes
+  publishers make (an empty cell as 0, a decimal point one place off, a unit mix-up, a lost
+  sign, two digits swapped) into the site's own 2,437 national series and counts what the
+  checks catch. First score, 2026-11-28: no true figure wrongly held and 5 of 65,918 marked;
+  of planted mistakes, 99.6 % of thousand-fold slips, 92 % of hundred-fold, 83 % of zeros, 78 %
+  of sign flips and 74 % of ten-fold are held, but a figure a tenth of its size is only marked
+  (78 %) and swapped digits mostly pass (14 % marked). Those two are the next rules to write.
 - **Every figure is checked against its own series before it is shown.** A new module
   (`src/lib/datakit`, written to move into the shared kits so every app judges numbers the same
   way) estimates how likely a published figure is a publisher's mistake: an exact zero in a
