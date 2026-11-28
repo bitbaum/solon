@@ -8,6 +8,9 @@ one to read for the detail. Fixes get the same weight as features.
 
 ### Added
 
+- **A rule that makes the checks worse cannot be released.** Six real series of each national
+  statistic are kept as a sample, and the checks must keep their score on mistakes planted
+  into it: no true figure held, and floors just under today's catch rates.
 - **The checks can be told that nothing is an ordinary value.** Run over the commune figures
   added today, the zero rule would have held 20 true figures: in a commune of 86 people the
   five-year average of dwellings built really does fall to nothing. A measure can now be
