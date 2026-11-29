@@ -35,8 +35,11 @@ function numberFrom(raw: string | undefined, fallback: number): number {
 }
 
 /** Pages a second for every crawler together (SOLON_CRAWLER_RPS), and the burst it may save. */
-export const CRAWLER_PAGES_PER_SECOND = numberFrom(process.env.SOLON_CRAWLER_RPS, 3);
-export const CRAWLER_BURST = numberFrom(process.env.SOLON_CRAWLER_BURST, 20);
+// One a second, not three: measured on the box on 2026-11-29, 317 pages six at
+// a time took 121 s, about 2.6 pages a second for everyone. Three a second for
+// crawlers was the whole server; one leaves most of it to readers.
+export const CRAWLER_PAGES_PER_SECOND = numberFrom(process.env.SOLON_CRAWLER_RPS, 1);
+export const CRAWLER_BURST = numberFrom(process.env.SOLON_CRAWLER_BURST, 10);
 /** Seconds a refused crawler is asked to wait. */
 export const CRAWLER_RETRY_AFTER_S = 30;
 
