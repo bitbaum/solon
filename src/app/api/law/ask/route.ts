@@ -165,7 +165,7 @@ export async function POST(req: Request) {
         await write(messages);
         return;
       }
-      const found = await retrieve(db, plan);
+      const found = await retrieve(db, plan, turns.at(-1)?.content);
       emit({ type: "step", step: "check" });
       const pointed = await readRefs(db, plan.refs ?? []);
       const refinedAll = await refine(db, ask, plan, found);
