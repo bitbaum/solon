@@ -1355,6 +1355,8 @@
       "queued": "Parte quando questa risposta è finita",
       "unqueue": "Non inviare «{text}»",
       "dismiss": "Nascondi",
+      "expand": "Schermo intero",
+      "collapse": "Torna alla pagina",
       "problems": {
         "load": "Le conversazioni non si sono caricate.",
         "save": "Non è stato salvato. Controlla la connessione e riprova.",

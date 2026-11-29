@@ -109,6 +109,8 @@ export function buildChatLabels(t: Translate): ChatLabels {
       queued: t("app.queued"),
       unqueue: (text) => t("app.unqueue", { text }),
       dismiss: t("app.dismiss"),
+      expand: t("app.expand"),
+      collapse: t("app.collapse"),
       problems: {
         load: t("app.problems.load"),
         save: t("app.problems.save"),

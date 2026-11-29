@@ -1503,6 +1503,8 @@
       "queued": "Wird gesendet, sobald die Antwort da ist",
       "unqueue": "«{text}» nicht senden",
       "dismiss": "Ausblenden",
+      "expand": "Vollbild",
+      "collapse": "Zurück zur Seite",
       "problems": {
         "load": "Die Gespräche konnten nicht geladen werden.",
         "save": "Das wurde nicht gespeichert. Prüfe die Verbindung und versuche es nochmals.",

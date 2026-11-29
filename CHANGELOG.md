@@ -6,6 +6,14 @@ one to read for the detail. Fixes get the same weight as features.
 
 ## 2026-11-29
 
+### Added
+
+- **A chat in a page opens over the whole screen.** The law chat on a place's page, on
+  /law/ask and while drafting a change, and the governance chat, have a Full screen button in
+  their header. The same chat opens over the screen and goes back with the button or Escape;
+  the conversation and the words being typed stay. It is chatkit 0.47's `expandable`, so every
+  app with such a chat gets the same behaviour.
+
 ### Fixed
 
 - **A question about the law is also searched by its own words.** Asked from Lugano's page,
