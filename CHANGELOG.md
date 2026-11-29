@@ -4,6 +4,20 @@ What changed for the people who use Solon, newest first. Every entry comes
 from a merged pull request in this repository; the number in brackets is the
 one to read for the detail. Fixes get the same weight as features.
 
+## 2026-11-29
+
+### Fixed
+
+- **A question about the law is also searched by its own words.** Asked from Lugano's page,
+  "Welche Kündigungsfrist gilt hier für Mieter?" was answered with "the law names no notice
+  period": the search words a model chose that day were useless, and the articles that state
+  the period (Code of Obligations, Art. 266a to 266f) hold neither "Kündigungsfrist" nor
+  "Mieter". The stems of the question itself (kündig, frist, miet) are now searched beside the
+  model's words, so those articles reach the answer whatever the model plans.
+- **A link no longer loads the page it leads to before you tap.** One visit made up to 778
+  extra requests to the server, and a few readers were enough to stop the site answering
+  (2026-11-28 and 2026-11-29). A page read is now one page drawn.
+
 ## 2026-11-28
 
 ### Added

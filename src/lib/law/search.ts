@@ -75,6 +75,11 @@ export interface SearchInput {
   authorities?: readonly string[];
   lang?: string;
   limit?: number;
+  /**
+   * A finished prefix query, built from letters only (ask/stems.ts `ideasQuery`);
+   * takes the place of `groups` and `terms`. Never a string a person typed.
+   */
+  tsquery?: string;
   /** Only acts whose title contains this word (Tierschutzverordnung, Obligationenrecht). */
   title?: string;
   /** How hard ranking prefers fundamental acts; see `RANKING`. */
@@ -93,11 +98,13 @@ export const RANKING = { depth: 0.3, ordinance: 0.8 };
 export async function searchProvisions(db: Database, input: SearchInput): Promise<ProvisionHit[]> {
   const limit = Math.min(Math.max(input.limit ?? 10, 1), SEARCH_LIMIT_MAX);
   const q = (input.q ?? "").trim().slice(0, 200);
-  const tiers = input.groups?.length
-    ? groupsQueries(input.groups)
-    : input.terms
-      ? [termsQuery(input.terms)].filter(Boolean)
-      : [];
+  const tiers = input.tsquery
+    ? [input.tsquery]
+    : input.groups?.length
+      ? groupsQueries(input.groups)
+      : input.terms
+        ? [termsQuery(input.terms)].filter(Boolean)
+        : [];
   if (tiers.length === 0) return q ? run(db, input, { q }, limit, []) : [];
   const found: ProvisionHit[] = [];
   for (const prefix of tiers) {
