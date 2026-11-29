@@ -30,8 +30,8 @@ importers:
         specifier: ^0.8.0
         version: 0.8.0(react@19.3.1)
       '@bitbaum/chatkit':
-        specifier: ^0.45.0
-        version: 0.45.0(react@19.3.1)
+        specifier: ^0.47.0
+        version: 0.47.0(react@19.3.1)
       '@bitbaum/datakit':
         specifier: ^0.1.0
         version: 0.1.0
@@ -524,8 +524,8 @@ packages:
     peerDependencies:
       react: '>=18'
 
-  '@bitbaum/chatkit@0.45.0':
-    resolution: {integrity: sha512-OZc3XcFDT+0S2x2kQ53ruauNaOCBQ2jJ03BkYIPyk8jSO0cV8OihSc1d1M3cqjjL0WHdG2pIqUZcV6tsACkyEQ==}
+  '@bitbaum/chatkit@0.47.0':
+    resolution: {integrity: sha512-E+E+01wG+LbY9d1dN4HskhEJ18gtejbNsnvmNLNP5z5zccPnZiABmpd994MJILoOOwZAEdmTtuJ47k0MTAS0cg==}
     engines: {node: '>=20'}
     hasBin: true
     peerDependencies:
@@ -573,8 +573,8 @@ packages:
       react:
         optional: true
 
-  '@bitbaum/threadkit@0.1.2':
-    resolution: {integrity: sha512-DzM0A/xlOfJStLpoiqleJUEbLSatxAUpUXihvgz5U+ZABLnQ7nCdMT32dz0C6nyKXEXfrnnEakbsChluTFXwSA==}
+  '@bitbaum/threadkit@0.1.3':
+    resolution: {integrity: sha512-jkQLAEey2OQiCrC6IEi1w71ADVBjutYIfRtXCm2JZiqKd/jUyRkd0+8aY42gHRWm1GfYTLUHEzx3d7ChuNz9aQ==}
     engines: {node: '>=20'}
 
   '@braintree/sanitize-url@7.1.2':
@@ -5819,9 +5819,9 @@ snapshots:
     dependencies:
       react: 19.3.1
 
-  '@bitbaum/chatkit@0.45.0(react@19.3.1)':
+  '@bitbaum/chatkit@0.47.0(react@19.3.1)':
     dependencies:
-      '@bitbaum/threadkit': 0.1.2
+      '@bitbaum/threadkit': 0.1.3
       pdfjs-dist: 6.4.299
       react: 19.3.1
 
@@ -5842,7 +5842,7 @@ snapshots:
     optionalDependencies:
       react: 19.3.1
 
-  '@bitbaum/threadkit@0.1.2': {}
+  '@bitbaum/threadkit@0.1.3': {}
 
   '@braintree/sanitize-url@7.1.2': {}
 

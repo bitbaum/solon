@@ -1936,6 +1936,8 @@
       "queued": "Sends when this answer is done",
       "unqueue": "Do not send “{text}”",
       "dismiss": "Dismiss",
+      "expand": "Full screen",
+      "collapse": "Back to the page",
       "problems": {
         "load": "Your chats did not load.",
         "save": "That was not saved. Check the connection and try again.",

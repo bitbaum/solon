@@ -267,3 +267,8 @@ body {
   height: min(75dvh, 56rem);
   min-height: 26rem;
 }
+/* Opened over the whole screen (chatkit `expandable`): the screen fills it. */
+.solon-chat .ck-app-expanded .ck-screen {
+  height: 100%;
+  min-height: 0;
+}

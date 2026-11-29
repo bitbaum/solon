@@ -1355,6 +1355,8 @@
       "queued": "Part quand cette réponse est terminée",
       "unqueue": "Ne pas envoyer « {text} »",
       "dismiss": "Masquer",
+      "expand": "Plein écran",
+      "collapse": "Revenir à la page",
       "problems": {
         "load": "Vos conversations n’ont pas pu être chargées.",
         "save": "Ce n’est pas enregistré. Vérifiez la connexion et réessayez.",

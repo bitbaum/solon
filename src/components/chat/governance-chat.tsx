@@ -83,6 +83,7 @@ export function GovernanceChat({ signedIn }: { signedIn: boolean }) {
         store={store}
         rememberKey="solon-ask:open"
         fill="parent"
+        expandable
         locale={locale}
         railQuery="not all"
         starters={[t("starters.one"), t("starters.two"), t("starters.three")]}

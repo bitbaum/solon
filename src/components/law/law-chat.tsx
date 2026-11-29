@@ -75,6 +75,7 @@ export function LawChat({
         store={store}
         rememberKey={`${storeKey}:open`}
         fill="parent"
+        expandable
         locale={locale}
         railQuery="not all"
         temporaryChats={false}
