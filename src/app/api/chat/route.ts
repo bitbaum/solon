@@ -1,4 +1,4 @@
-import { completeStream, freeChain, usableChain } from "@bitbaum/ai-kit";
+import { completeStream } from "@bitbaum/ai-kit";
 import { sseResponse } from "@bitbaum/ai-kit/sse";
 import { z } from "zod";
 import { auth } from "@/lib/auth";
@@ -6,6 +6,7 @@ import { selfOriginOf } from "@/lib/auth/actor";
 import type { ChatEvent } from "@/lib/chat/events";
 import { ATTACHMENT_BODY_BYTES, attachmentsSchema, withAttachments } from "@/lib/chat/attachments";
 import { readJsonBounded } from "@/lib/chat/body";
+import { chainFor, modelChoiceFields } from "@/lib/chat/model-choice";
 import { checkAssistantRequest, toHeaders } from "@/lib/chat/rate-limit";
 import { governancePrompt } from "@/lib/chat/prompt";
 
@@ -17,6 +18,7 @@ const Body = z.object({
     .max(20),
   /** Text files attached to the last question; read as context. */
   attachments: attachmentsSchema,
+  ...modelChoiceFields,
 });
 export const maxDuration = 45;
 
@@ -41,7 +43,8 @@ export async function POST(req: Request) {
   const parsed = Body.safeParse(body);
   if (!parsed.success || parsed.data.messages.at(-1)?.role !== "user")
     return Response.json({ error: "Send a question of up to 12000 characters." }, { status: 400 });
-  const chain = usableChain(freeChain("SOLON"), process.env);
+  // The reader's own key if they sent one, else the free models with their pick first.
+  const { chain, env, by, extraHeaders } = chainFor(parsed.data);
   if (!chain.length)
     return Response.json(
       {
@@ -61,7 +64,8 @@ export async function POST(req: Request) {
       let finished = false;
       for await (const delta of completeStream({
         chain,
-        env: process.env,
+        env,
+        extraHeaders,
         feature: "governance-chat",
         messages: [
           { role: "system", content: governancePrompt(parsed.data.locale) },
@@ -78,7 +82,7 @@ export async function POST(req: Request) {
         if (delta.type === "text") emit({ type: "text", text: delta.text });
         if (delta.type === "end") {
           if (!delta.text.trim()) throw new Error("Empty answer");
-          emit({ type: "done", text: delta.text, model: delta.id });
+          emit({ type: "done", text: delta.text, model: delta.id, by });
           finished = true;
         }
       }

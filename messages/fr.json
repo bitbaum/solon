@@ -1362,6 +1362,37 @@
         "save": "Ce n’est pas enregistré. Vérifiez la connexion et réessayez.",
         "open": "Cette conversation ne s’est pas ouverte. Réessayez."
       }
+    },
+    "model": {
+      "chip": "Modèle",
+      "title": "Quel modèle répond",
+      "lead": "Sans clé, des modèles gratuits répondent. Avec votre propre clé, un modèle plus puissant de votre choix répond à leur place.",
+      "close": "Fermer",
+      "pickTitle": "Modèles gratuits",
+      "pickHint": "Votre choix est interrogé en premier. S'il est injoignable, le suivant répond.",
+      "auto": "Automatique",
+      "autoHint": "Le meilleur modèle gratuit disponible ; si l'un échoue, le suivant répond.",
+      "freeNote": "Les modèles gratuits sont moins bons que les plus puissants. Pour une question importante, lisez les dispositions citées ou utilisez un modèle plus puissant.",
+      "answeredBy": "Dernière réponse de :",
+      "ownTitle": "Votre propre clé",
+      "vendor": "Fournisseur",
+      "getKey": "Obtenir une clé",
+      "key": "Clé API",
+      "pasteHint": "Collez une clé. Elle est vérifiée aussitôt, et les modèles qu'elle permet sont affichés.",
+      "checking": "Vérification …",
+      "model": "Modèle",
+      "strongest": "le plus puissant",
+      "use": "Utiliser ce modèle",
+      "connected": "Connecté",
+      "connectedWith": "Connecté avec",
+      "failed": "Cela n'a pas fonctionné",
+      "unreachable": "Le fournisseur n'a pas pu être joint. Votre clé est peut-être correcte ; réessayez dans un instant.",
+      "vendorSaid": "Le fournisseur indique :",
+      "remove": "Retirer la clé",
+      "safetyTitle": "Où va votre clé",
+      "safetyBody": "Elle reste dans ce navigateur uniquement. Elle accompagne vos propres questions vers Solon, qui la transmet à votre fournisseur pour ces appels et ne la conserve pas. Une question entraîne plusieurs appels ; votre fournisseur les facture.",
+      "nudge": "Un modèle gratuit a écrit cette réponse. Pour une question importante, un modèle plus puissant en vaut la peine.",
+      "nudgeAction": "Choisir un modèle"
     }
   },
   "Amend": {

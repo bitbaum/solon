@@ -6,6 +6,7 @@ import { localConversationStore } from "@bitbaum/chatkit";
 import { ChatApp } from "@bitbaum/chatkit/react";
 import { chatComposer } from "@/components/chat/composer-config";
 import { useChatLabels } from "@/components/chat/use-chat-labels";
+import { useSolonModel, type AnsweredBy } from "@/components/chat/use-solon-model";
 import { Link } from "@/i18n/navigation";
 import type { Proposal } from "@/lib/law/ask/consult";
 import type { AskScope } from "@/lib/law/ask/scope";
@@ -44,6 +45,8 @@ export function LawChat({
   const locale = useLocale();
   const labels = useChatLabels();
   const store = useMemo(() => localConversationStore({ key: storeKey }), [storeKey]);
+  const model = useSolonModel();
+  const { fields, answered } = model;
   // The scope is a fresh object each render; the chat follows what it names.
   const place = scope?.place;
   const authorities = scope?.authorities.join(",");
@@ -63,8 +66,9 @@ export function LawChat({
         },
         draft === undefined ? undefined : () => JSON.parse(draft) as Proposal | null,
         locale,
+        { fields, answered },
       ),
-    [place, authorities, topic, t, draft, locale],
+    [place, authorities, topic, t, draft, locale, fields, answered],
   );
   const name = title ?? t("title");
   return (
@@ -83,17 +87,25 @@ export function LawChat({
         startersTitle={startersTitle ?? t("startersTitle")}
         placeholder={placeholder ?? t("placeholder")}
         composer={chatComposer(labels)}
+        headerEnd={model.chip}
         thread={{
           labels: labels.thread,
           share: { title: name },
-          // A question about WHERE: the places' verdicts on the globe, under the answer.
           renderFooter: (m) => {
+            // Under a long answer a free model wrote: the way to a stronger one.
+            const nudge = model.footer(m as AnsweredBy & { content?: string });
+            // A question about WHERE: the places' verdicts on the globe, under the answer.
             const survey = (m as SurveyAnswer).survey;
-            if (!survey?.length) return null;
+            if (!survey?.length) return nudge;
             const links = Object.fromEntries(
               Object.entries(m.citations ?? {}).map(([id, c]) => [id, c.href ?? ""]),
             );
-            return <SurveyMap places={survey} links={links} />;
+            return (
+              <>
+                <SurveyMap places={survey} links={links} />
+                {nudge}
+              </>
+            );
           },
           renderLink: ({ href, internal, className, children }) =>
             internal ? (
@@ -120,6 +132,7 @@ export function LawChat({
           </>
         }
       />
+      {model.sheet}
     </section>
   );
 }

@@ -55,7 +55,7 @@ describe("Ask Solon", () => {
     await readEventStream<ChatEvent>(response.body!, (event) => events.push(event));
     expect(events).toEqual([
       { type: "text", text: "Members decide." },
-      { type: "done", text: "Members decide.", model: "test/model" },
+      { type: "done", text: "Members decide.", model: "test/model", by: "free" },
     ]);
     const call = mocks.completeStream.mock.calls.at(-1)![0];
     expect(call.messages[0].content).toContain(governancePrompt("en"));

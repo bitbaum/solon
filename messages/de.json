@@ -1510,6 +1510,37 @@
         "save": "Das wurde nicht gespeichert. Prüfe die Verbindung und versuche es nochmals.",
         "open": "Dieses Gespräch liess sich nicht öffnen. Versuche es nochmals."
       }
+    },
+    "model": {
+      "chip": "Modell",
+      "title": "Welches Modell antwortet",
+      "lead": "Ohne Schlüssel antworten Gratis-Modelle. Mit Ihrem eigenen Schlüssel antwortet stattdessen ein stärkeres Modell Ihrer Wahl.",
+      "close": "Schliessen",
+      "pickTitle": "Gratis-Modelle",
+      "pickHint": "Ihr gewähltes Modell wird zuerst gefragt. Ist es nicht erreichbar, antwortet das nächste.",
+      "auto": "Automatisch",
+      "autoHint": "Das beste erreichbare Gratis-Modell; fällt eines aus, antwortet das nächste.",
+      "freeNote": "Gratis-Modelle sind schwächer als die stärksten. Lesen Sie bei wichtigen Fragen die zitierten Bestimmungen oder verwenden Sie ein stärkeres Modell.",
+      "answeredBy": "Zuletzt geantwortet:",
+      "ownTitle": "Ihr eigener Schlüssel",
+      "vendor": "Anbieter",
+      "getKey": "Schlüssel holen",
+      "key": "API-Schlüssel",
+      "pasteHint": "Schlüssel einfügen. Er wird sofort geprüft, und die Modelle, die er nutzen kann, werden angezeigt.",
+      "checking": "Wird geprüft …",
+      "model": "Modell",
+      "strongest": "stärkstes",
+      "use": "Dieses Modell verwenden",
+      "connected": "Verbunden",
+      "connectedWith": "Verbunden mit",
+      "failed": "Das hat nicht geklappt",
+      "unreachable": "Der Anbieter war gerade nicht erreichbar. Ihr Schlüssel kann trotzdem stimmen; versuchen Sie es gleich nochmals.",
+      "vendorSaid": "Der Anbieter meldet:",
+      "remove": "Schlüssel entfernen",
+      "safetyTitle": "Wohin Ihr Schlüssel geht",
+      "safetyBody": "Er bleibt nur in diesem Browser. Er geht mit Ihren eigenen Fragen an Solon, das ihn für diese Aufrufe an Ihren Anbieter weitergibt und nicht speichert. Eine Frage löst mehrere Aufrufe aus; Ihr Anbieter verrechnet sie.",
+      "nudge": "Diese Antwort hat ein Gratis-Modell geschrieben. Bei wichtigen Fragen lohnt sich ein stärkeres Modell.",
+      "nudgeAction": "Modell wählen"
     }
   },
   "Atlas": {

@@ -1362,6 +1362,37 @@
         "save": "Non è stato salvato. Controlla la connessione e riprova.",
         "open": "Questa conversazione non si è aperta. Riprova."
       }
+    },
+    "model": {
+      "chip": "Modello",
+      "title": "Quale modello risponde",
+      "lead": "Senza chiave rispondono modelli gratuiti. Con la propria chiave risponde invece un modello più potente a scelta.",
+      "close": "Chiudi",
+      "pickTitle": "Modelli gratuiti",
+      "pickHint": "Il modello scelto viene interpellato per primo. Se non è raggiungibile, risponde il successivo.",
+      "auto": "Automatico",
+      "autoHint": "Il miglior modello gratuito raggiungibile; se uno non risponde, risponde il successivo.",
+      "freeNote": "I modelli gratuiti sono meno capaci dei più potenti. Per una domanda importante, leggere le disposizioni citate o usare un modello più potente.",
+      "answeredBy": "Ultima risposta da:",
+      "ownTitle": "La propria chiave",
+      "vendor": "Fornitore",
+      "getKey": "Ottenere una chiave",
+      "key": "Chiave API",
+      "pasteHint": "Incollare una chiave. Viene verificata subito e vengono mostrati i modelli che permette.",
+      "checking": "Verifica in corso …",
+      "model": "Modello",
+      "strongest": "il più potente",
+      "use": "Usare questo modello",
+      "connected": "Collegato",
+      "connectedWith": "Collegato con",
+      "failed": "Non ha funzionato",
+      "unreachable": "Il fornitore non era raggiungibile. La chiave può essere corretta; riprovare tra un momento.",
+      "vendorSaid": "Il fornitore segnala:",
+      "remove": "Rimuovere la chiave",
+      "safetyTitle": "Dove va la chiave",
+      "safetyBody": "Resta solo in questo browser. Accompagna le proprie domande a Solon, che la passa al fornitore per quelle chiamate e non la conserva. Una domanda genera più chiamate; le fattura il fornitore.",
+      "nudge": "Questa risposta è stata scritta da un modello gratuito. Per una domanda importante vale la pena usare un modello più potente.",
+      "nudgeAction": "Scegliere un modello"
     }
   },
   "Amend": {

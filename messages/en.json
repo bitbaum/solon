@@ -1943,6 +1943,37 @@
         "save": "That was not saved. Check the connection and try again.",
         "open": "That chat did not open. Try again."
       }
+    },
+    "model": {
+      "chip": "Model",
+      "title": "Which model answers",
+      "lead": "Free models answer by default. With your own key, a stronger model of your choice answers instead.",
+      "close": "Close",
+      "pickTitle": "Free models",
+      "pickHint": "Your pick is asked first. If it cannot be reached, the next one answers.",
+      "auto": "Automatic",
+      "autoHint": "The best free model in reach; if one fails, the next answers.",
+      "freeNote": "Free models are weaker than the strongest ones. On a question that matters, read the cited provisions or use a stronger model.",
+      "answeredBy": "Last answer from:",
+      "ownTitle": "Your own key",
+      "vendor": "Provider",
+      "getKey": "Get a key",
+      "key": "API key",
+      "pasteHint": "Paste a key. It is checked at once, and the models it can use are listed.",
+      "checking": "Checking …",
+      "model": "Model",
+      "strongest": "strongest",
+      "use": "Use this model",
+      "connected": "Connected",
+      "connectedWith": "Connected with",
+      "failed": "That did not work",
+      "unreachable": "The provider could not be reached just now. Your key may well be fine; try again in a moment.",
+      "vendorSaid": "The provider says:",
+      "remove": "Remove key",
+      "safetyTitle": "Where your key goes",
+      "safetyBody": "It is kept in this browser only. It travels with your own questions to Solon, which hands it to your provider for those calls and does not store it. One question makes several calls; your provider bills them.",
+      "nudge": "A free model wrote this answer. For a question that matters, a stronger model is worth it.",
+      "nudgeAction": "Choose a model"
     }
   },
   "Amend": {

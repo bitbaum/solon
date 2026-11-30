@@ -53,6 +53,11 @@ export function lawTransport(
   /** While drafting a change: the draft as it stands when the turn is sent. */
   proposal?: () => Proposal | null,
   locale = "en",
+  /** Which model the reader chose (use-solon-model.tsx): what to send, and who answered. */
+  model?: {
+    fields: () => Record<string, unknown>;
+    answered: (model: string) => void;
+  },
 ): ChatTransport {
   return async (turn) => {
     const messages = [
@@ -70,6 +75,7 @@ export function lawTransport(
         proposal: proposal?.() ?? undefined,
         attachments: textAttachmentsOf(turn.attachments),
         locale,
+        ...model?.fields(),
       }),
       signal: turn.signal,
     });
@@ -85,6 +91,7 @@ export function lawTransport(
     let answer = "";
     let citations: Citations = {};
     let survey: SurveyPlace[] | undefined;
+    let served: { model?: string; by?: "own" | "plan" | "free" } = {};
     await readEventStream<LawChatEvent>(response.body, (event) => {
       if (event.type === "error") throw new ChatTurnError(event.error || words.failed);
       if (event.type === "step") {
@@ -109,13 +116,19 @@ export function lawTransport(
         turn.update({ text: plainHandles(text), steps: [...steps] });
       }
       if (event.type === "survey") survey = event.places;
-      if (event.type === "done") answer = plainHandles(event.text ?? "");
+      if (event.type === "done") {
+        answer = plainHandles(event.text ?? "");
+        served = { model: event.model, by: event.by };
+        if (event.model) model?.answered(event.model);
+      }
     });
     if (!answer.trim()) throw new ChatTurnError(words.failed);
     const result = {
       content: answer,
       citations,
       thinking: { durationMs: Date.now() - started, steps },
+      // Who wrote it, kept with the message: the thread says so under a free model's answer.
+      ...served,
     };
     // chatkit keeps every field of an answer with the message, so the map survives a reload.
     return survey ? Object.assign(result, { survey }) : result;

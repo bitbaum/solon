@@ -56,6 +56,14 @@
         {
           "file": "src/app/api/law/ask/route.ts",
           "symbols": ["complete", "completeStream"]
+        },
+        {
+          "file": "src/lib/chat/model-choice.ts",
+          "symbols": ["chooseChain", "pickableModels"]
+        },
+        {
+          "file": "src/app/api/model/check/route.ts",
+          "symbols": ["checkOwnKey"]
         }
       ]
     },
@@ -69,6 +77,10 @@
         {
           "file": "src/components/law/law-chat.tsx",
           "symbols": ["ChatScreen", "Composer", "ChatThread"]
+        },
+        {
+          "file": "src/components/chat/use-solon-model.tsx",
+          "symbols": ["useModelOptions"]
         }
       ]
     },
