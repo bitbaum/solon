@@ -14,6 +14,13 @@ one to read for the detail. Fixes get the same weight as features.
   its time it spends working. Mostly working, crawlers are asked to come back later; with no
   free moment for eight seconds, a new reader gets a short page in their language that loads the
   real page by itself a few seconds later, in place of a page that never arrives.
+- **A scraper posing as a browser no longer takes the site down.** The web server's log showed
+  what kept the site busy: in forty minutes 4,608 requests from hundreds of addresses, each
+  calling itself an ordinary browser, walking every act in every language. While the site is
+  busy, a request without a reader's pass now gets a very small page whose script earns the pass
+  and loads the page again. A browser is through after one reload it does not notice; a program
+  that only downloads pages gets the small page every time. While the site has time to spare,
+  nobody is asked for anything.
 
 ## 2026-11-29
 

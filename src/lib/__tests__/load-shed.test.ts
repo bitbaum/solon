@@ -68,7 +68,7 @@ describe("the share of its time the process is working", () => {
 });
 
 describe("who waits when it is busy", () => {
-  const through = { proxied: true };
+  const through = { proxied: true, pass: true };
   it("serves everybody while there is time to spare", () => {
     expect(shedFor({ busy: 0.2, busyLong: 0.2, crawler: true, ...through })).toBe("serve");
     expect(shedFor({ busy: 0.2, busyLong: 0.2, crawler: false, ...through })).toBe("serve");
@@ -93,9 +93,22 @@ describe("who waits when it is busy", () => {
     );
   });
 
+  it("asks a request without a pass to earn one as soon as it is busy, and nobody while it is not", () => {
+    const none = { proxied: true, pass: false, crawler: false };
+    expect(shedFor({ busy: 0.2, busyLong: 0.2, ...none })).toBe("serve");
+    expect(shedFor({ busy: CRAWLER_BUSY, busyLong: 0, ...none })).toBe("prove");
+    expect(shedFor({ busy: 1, busyLong: 1, ...none })).toBe("prove");
+    // The same moment, with a pass: served.
+    expect(shedFor({ busy: CRAWLER_BUSY, busyLong: 0, ...none, pass: true })).toBe("serve");
+  });
+
   it("never refuses the box's own check, however busy (a deploy's health check)", () => {
-    expect(shedFor({ busy: 1, busyLong: 1, crawler: false, proxied: false })).toBe("serve");
-    expect(shedFor({ busy: 1, busyLong: 1, crawler: true, proxied: false })).toBe("serve");
+    expect(shedFor({ busy: 1, busyLong: 1, crawler: false, proxied: false, pass: false })).toBe(
+      "serve",
+    );
+    expect(shedFor({ busy: 1, busyLong: 1, crawler: true, proxied: false, pass: false })).toBe(
+      "serve",
+    );
   });
 });
 
@@ -115,5 +128,9 @@ describe("the page a reader gets meanwhile", () => {
     const page = busyPage("/");
     expect(page).not.toMatch(/<script|<link|src=|href=/);
     expect(page).toContain("noindex");
+    // With a pass to earn, the script is in the page itself: still nothing to fetch.
+    const proving = busyPage("/", "void 0");
+    expect(proving).toContain("<script>void 0</script>");
+    expect(proving).not.toMatch(/<link|src=|href=/);
   });
 });

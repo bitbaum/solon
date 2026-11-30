@@ -6,6 +6,7 @@ import { redirectWorldSlug, worldSlugRedirects } from "@/lib/places/world-slug-r
 import { routing } from "./i18n/routing";
 import { CRAWLER_RETRY_AFTER_S, crawlerMayRender } from "@/lib/crawler-budget";
 import { READER_RETRY_AFTER_S, busyPage, currentBusy, shedFor } from "@/lib/load-shed";
+import { PASS_COOKIE, issue, passScript, validPass } from "@/lib/reader-pass";
 
 const intl = createMiddleware(routing);
 
@@ -50,6 +51,7 @@ export default function proxy(request: NextRequest) {
     ...currentBusy(),
     crawler,
     proxied: request.headers.has("x-forwarded-for"),
+    pass: validPass(request.cookies.get(PASS_COOKIE)?.value),
   });
   if (shed === "crawler-later" || (crawler && !crawlerMayRender())) {
     return new NextResponse("Too many requests from crawlers; please retry later.", {
@@ -57,8 +59,10 @@ export default function proxy(request: NextRequest) {
       headers: { "Retry-After": String(CRAWLER_RETRY_AFTER_S), "Cache-Control": "no-store" },
     });
   }
-  if (shed === "reader-later") {
-    return new NextResponse(busyPage(request.nextUrl.pathname), {
+  if (shed === "reader-later" || shed === "prove") {
+    // Without a pass the page carries the script that earns one (reader-pass.ts).
+    const script = shed === "prove" ? passScript(issue()) : "";
+    return new NextResponse(busyPage(request.nextUrl.pathname, script), {
       status: 503,
       headers: {
         "Content-Type": "text/html; charset=utf-8",
