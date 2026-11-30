@@ -3,6 +3,8 @@ import { foundingGaps, founderRule } from "@/lib/domain/founder";
 import { unfoundedOrganizations } from "@/lib/domain/membership";
 import { bucketIndexSize } from "@/lib/places/photo-bucket-index";
 import { drainStatus } from "@/lib/places/photo-drain";
+import { requestCounts } from "@/lib/load-count";
+import { currentBusy } from "@/lib/load-shed";
 
 export const dynamic = "force-dynamic";
 
@@ -12,21 +14,32 @@ export const dynamic = "force-dynamic";
  * as `warnings`, so it is seen before a visitor hits it. `placePhotos` is the
  * move of place photographs out of Postgres into the bucket (rows and bytes
  * left, how the table's space was given back) and how many objects pages may
- * draw straight from the bucket: read from memory, no query.
+ * draw straight from the bucket: read from memory, no query. `load` is the
+ * share of its time the process is working and what it was asked for in the
+ * last minute and the last five: served (with a reader's pass, by a named
+ * crawler), asked to earn a pass, told to try again.
  */
 export async function GET() {
   const placePhotos = { drain: drainStatus(), inBucket: bucketIndexSize() };
+  // How busy the process is and what it was asked for (load-shed.ts, load-count.ts): from memory.
+  const busy = currentBusy();
+  const load = {
+    busy: Math.round(busy.busy * 100) / 100,
+    busyLong: Math.round(busy.busyLong * 100) / 100,
+    ...requestCounts(),
+  };
   try {
     const warnings = foundingGaps(await unfoundedOrganizations(), founderRule()).map(
       (gap) => gap.problem,
     );
-    return NextResponse.json({ status: "ok", warnings, placePhotos });
+    return NextResponse.json({ status: "ok", warnings, placePhotos, load });
   } catch (error) {
     console.error("health: founding check failed", error);
     return NextResponse.json({
       status: "ok",
       warnings: ["founding check failed; see logs"],
       placePhotos,
+      load,
     });
   }
 }

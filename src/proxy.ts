@@ -6,6 +6,7 @@ import { redirectWorldSlug, worldSlugRedirects } from "@/lib/places/world-slug-r
 import { routing } from "./i18n/routing";
 import { CRAWLER_RETRY_AFTER_S, crawlerMayRender } from "@/lib/crawler-budget";
 import { READER_RETRY_AFTER_S, busyPage, currentBusy, shedFor } from "@/lib/load-shed";
+import { countRequest } from "@/lib/load-count";
 import { PASS_COOKIE, issue, passScript, validPass } from "@/lib/reader-pass";
 
 const intl = createMiddleware(routing);
@@ -47,13 +48,17 @@ export default function proxy(request: NextRequest) {
   const crawler = CRAWLER.test(userAgent);
   // And when the process itself is behind, it says so rather than queueing:
   // crawlers first, then readers, never the box's own checks (load-shed.ts).
-  const shed = shedFor({
-    ...currentBusy(),
-    crawler,
-    proxied: request.headers.has("x-forwarded-for"),
-    pass: validPass(request.cookies.get(PASS_COOKIE)?.value),
-  });
-  if (shed === "crawler-later" || (crawler && !crawlerMayRender())) {
+  const pass = validPass(request.cookies.get(PASS_COOKIE)?.value);
+  const proxied = request.headers.has("x-forwarded-for");
+  const shed = shedFor({ ...currentBusy(), crawler, proxied, pass });
+  const refusedCrawler = shed === "crawler-later" || (crawler && !crawlerMayRender());
+  // Counted for the health check (load-count.ts); the box's own checks are not traffic.
+  if (proxied)
+    countRequest(refusedCrawler ? "crawler-later" : shed === "serve" ? "served" : shed, {
+      pass,
+      crawler,
+    });
+  if (refusedCrawler) {
     return new NextResponse("Too many requests from crawlers; please retry later.", {
       status: 429,
       headers: { "Retry-After": String(CRAWLER_RETRY_AFTER_S), "Cache-Control": "no-store" },
