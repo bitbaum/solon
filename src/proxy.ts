@@ -12,6 +12,7 @@ import {
   onGuard,
   READER_RETRY_AFTER_S,
   shedFor,
+  statusOf,
 } from "@/lib/load-shed";
 import { countRequest, requestCounts } from "@/lib/load-count";
 import { PASS_COOKIE, issue, passScript, validPass } from "@/lib/reader-pass";
@@ -83,12 +84,15 @@ export default function proxy(request: NextRequest) {
   if (shed === "reader-later" || shed === "prove") {
     // Without a pass the page carries the script that earns one (reader-pass.ts).
     const script = shed === "prove" ? passScript(issue()) : "";
+    const status = statusOf(shed);
     return new NextResponse(busyPage(request.nextUrl.pathname, script), {
-      status: 503,
+      status,
       headers: {
         "Content-Type": "text/html; charset=utf-8",
-        "Retry-After": String(READER_RETRY_AFTER_S),
         "Cache-Control": "no-store",
+        // The small page must never be kept or listed as the page it stands in for.
+        "X-Robots-Tag": "noindex",
+        ...(status === 503 ? { "Retry-After": String(READER_RETRY_AFTER_S) } : {}),
       },
     });
   }

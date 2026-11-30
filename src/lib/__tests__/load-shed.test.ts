@@ -13,6 +13,7 @@ import {
   guardUntil,
   localeOfPath,
   shedFor,
+  statusOf,
 } from "../load-shed";
 
 const at = (ms: number, active: number): { at: number; active: number; idle: number } => ({
@@ -176,6 +177,11 @@ describe("the page a reader gets meanwhile", () => {
     expect(de).toContain("ausgelastet");
     expect(de).toContain('http-equiv="refresh" content="5"');
     expect(busyPage("/ru/places")).toContain("перегружен");
+  });
+
+  it("is not an error while a pass is being earned, and is one when the process is never free", () => {
+    expect(statusOf("prove")).toBe(200);
+    expect(statusOf("reader-later")).toBe(503);
   });
 
   it("fetches nothing more from the busy process", () => {
