@@ -13,7 +13,7 @@
  * Never free, a new reader's page is answered at once with "busy, try again
  * in a few seconds" (and the browser does, by itself) rather than queued behind
  * work that will not finish in time. Requests that do not come through the web
- * server (the box's own health check after a deploy) are never refused, so a
+ * server (the box's own health check after a deploy: `cameThroughWebServer`) are never refused, so a
  * release is judged on whether it works, not on who is visiting.
  */
 import { performance } from "node:perf_hooks";
@@ -84,6 +84,22 @@ export const READER_BUSY = shareFrom(process.env.SOLON_READER_BUSY, 0.95);
 export const READER_RETRY_AFTER_S = 5;
 
 /**
+ * Whether a request came through the web server, from the address it carries
+ * in X-Forwarded-For. The web server (Caddy) writes the visitor's address
+ * there. Next writes one too when there is none: the socket's own, which for
+ * the box's health check (curl on the same machine) is loopback. So the header
+ * being there says nothing, and what it holds says everything: solon#650's
+ * deploy was rolled back on 2026-11-30 because the box's check, taken for a
+ * visitor, got the busy page (RESULT http=503).
+ */
+export function cameThroughWebServer(forwardedFor: string | null | undefined): boolean {
+  const first = (forwardedFor ?? "").split(",")[0]!.trim().toLowerCase();
+  if (!first) return false;
+  const address = first.replace(/^\[|\]$/g, "").replace(/^::ffff:/, "");
+  return !(address === "::1" || address === "localhost" || /^127\./.test(address));
+}
+
+/**
  * "prove": the process is busy and this request carries no reader's pass
  * (reader-pass.ts); it gets the small page whose script earns one.
  */
@@ -96,7 +112,7 @@ export function shedFor(input: {
   /** Over the last READER_WINDOW_MS. */
   busyLong: number;
   crawler: boolean;
-  /** Came through the web server (it adds X-Forwarded-For); the box's own checks did not. */
+  /** Came through the web server (`cameThroughWebServer`); the box's own checks did not. */
   proxied: boolean;
   /** Carries a valid reader's pass: a browser that ran the small page once. */
   pass: boolean;
