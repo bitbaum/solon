@@ -4,7 +4,7 @@ import { unfoundedOrganizations } from "@/lib/domain/membership";
 import { bucketIndexSize } from "@/lib/places/photo-bucket-index";
 import { drainStatus } from "@/lib/places/photo-drain";
 import { requestCounts } from "@/lib/load-count";
-import { currentBusy } from "@/lib/load-shed";
+import { currentBusy, guardIsUp } from "@/lib/load-shed";
 
 export const dynamic = "force-dynamic";
 
@@ -26,6 +26,8 @@ export async function GET() {
   const load = {
     busy: Math.round(busy.busy * 100) / 100,
     busyLong: Math.round(busy.busyLong * 100) / 100,
+    // Requests without a reader's pass are being asked to earn one (load-shed.ts `guardUntil`).
+    onGuard: guardIsUp(),
     ...requestCounts(),
   };
   try {

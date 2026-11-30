@@ -100,18 +100,59 @@ export function shedFor(input: {
   proxied: boolean;
   /** Carries a valid reader's pass: a browser that ran the small page once. */
   pass: boolean;
+  /** On guard (see `guardUntil`): requests without a pass earn one whatever the load is this second. */
+  guard?: boolean;
 }): Shed {
   if (!input.proxied) return "serve";
   if (input.crawler) return input.busy >= CRAWLER_BUSY ? "crawler-later" : "serve";
-  // Busy, and no pass: a downloader that names itself a browser is turned away
-  // where a named crawler is; a browser earns the pass in one reload.
-  if (!input.pass && input.busy >= CRAWLER_BUSY) return "prove";
+  // Busy or on guard, and no pass: a downloader that names itself a browser is
+  // turned away where a named crawler is; a browser earns the pass in one reload.
+  if (!input.pass && (input.guard || input.busy >= CRAWLER_BUSY)) return "prove";
   // Both: saturated for the whole long window, and still saturated now.
   return input.busyLong >= READER_BUSY && input.busy >= READER_BUSY ? "reader-later" : "serve";
 }
 
+/**
+ * Once under pressure, the guard stays up this long after the pressure was last seen.
+ *
+ * Measured live on 2026-11-30 with the pass asked for only while busy: 1,900 to
+ * 2,400 requests a minute without a pass and none with one (the scraper runs no
+ * script), yet the process stayed 70 % busy. Each time the load dipped under
+ * the mark, the next requests without a pass were served, about 50 heavy pages
+ * a minute, and that was the load. A threshold alone hands the scraper
+ * whatever capacity is free.
+ */
+export const GUARD_MS = 10 * 60_000;
+/** This many requests a minute without a pass is pressure by itself (SOLON_GUARD_PER_MINUTE): two a second. */
+export const GUARD_PER_MINUTE = shareFrom(process.env.SOLON_GUARD_PER_MINUTE, 120);
+
+/** Until when the guard is up, given until when it was and what is seen now. Pure. */
+export function guardUntil(
+  previous: number,
+  nowMs: number,
+  seen: { busy: number; withoutPassLastMinute: number },
+): number {
+  const pressure = seen.busy >= CRAWLER_BUSY || seen.withoutPassLastMinute >= GUARD_PER_MINUTE;
+  return pressure ? nowMs + GUARD_MS : previous;
+}
+
 const TICK_MS = 250;
-const state = globalThis as unknown as { solonBusy?: ReturnType<typeof busyMeter> };
+const state = globalThis as unknown as {
+  solonBusy?: ReturnType<typeof busyMeter>;
+  solonGuardUntil?: number;
+};
+
+/** Whether the guard is up now, after taking in what is seen now. */
+export function onGuard(seen: { busy: number; withoutPassLastMinute: number }): boolean {
+  const now = Date.now();
+  state.solonGuardUntil = guardUntil(state.solonGuardUntil ?? 0, now, seen);
+  return now < state.solonGuardUntil;
+}
+
+/** Whether the guard is up, without changing it (the health check). */
+export function guardIsUp(): boolean {
+  return Date.now() < (state.solonGuardUntil ?? 0);
+}
 
 const reading = (): Reading => {
   const elu = performance.eventLoopUtilization();

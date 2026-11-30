@@ -5,8 +5,8 @@ import { WORLD } from "@/lib/config/world";
 import { redirectWorldSlug, worldSlugRedirects } from "@/lib/places/world-slug-redirects";
 import { routing } from "./i18n/routing";
 import { CRAWLER_RETRY_AFTER_S, crawlerMayRender } from "@/lib/crawler-budget";
-import { READER_RETRY_AFTER_S, busyPage, currentBusy, shedFor } from "@/lib/load-shed";
-import { countRequest } from "@/lib/load-count";
+import { READER_RETRY_AFTER_S, busyPage, currentBusy, onGuard, shedFor } from "@/lib/load-shed";
+import { countRequest, requestCounts } from "@/lib/load-count";
 import { PASS_COOKIE, issue, passScript, validPass } from "@/lib/reader-pass";
 
 const intl = createMiddleware(routing);
@@ -50,7 +50,16 @@ export default function proxy(request: NextRequest) {
   // crawlers first, then readers, never the box's own checks (load-shed.ts).
   const pass = validPass(request.cookies.get(PASS_COOKIE)?.value);
   const proxied = request.headers.has("x-forwarded-for");
-  const shed = shedFor({ ...currentBusy(), crawler, proxied, pass });
+  const load = currentBusy();
+  // Under pressure the guard stays up for a while: a request without a pass
+  // earns one even in a second when the process happens to be free.
+  const lastMinute = requestCounts().lastMinute;
+  const guard = onGuard({
+    busy: load.busy,
+    withoutPassLastMinute:
+      lastMinute.prove + lastMinute.served - lastMinute.servedWithPass - lastMinute.servedCrawler,
+  });
+  const shed = shedFor({ ...load, crawler, proxied, pass, guard });
   const refusedCrawler = shed === "crawler-later" || (crawler && !crawlerMayRender());
   // Counted for the health check (load-count.ts); the box's own checks are not traffic.
   if (proxied)

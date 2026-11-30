@@ -3,10 +3,13 @@ import {
   BUSY_WINDOW_MS,
   READER_WINDOW_MS,
   CRAWLER_BUSY,
+  GUARD_MS,
+  GUARD_PER_MINUTE,
   READER_BUSY,
   busyMeter,
   busyPage,
   busyShare,
+  guardUntil,
   localeOfPath,
   shedFor,
 } from "../load-shed";
@@ -109,6 +112,37 @@ describe("who waits when it is busy", () => {
     expect(shedFor({ busy: 1, busyLong: 1, crawler: true, proxied: false, pass: false })).toBe(
       "serve",
     );
+  });
+});
+
+describe("staying on guard", () => {
+  const calm = { busy: 0.1, withoutPassLastMinute: 3 };
+  it("goes up when the process is busy, or when requests without a pass come two a second", () => {
+    expect(guardUntil(0, 1000, { ...calm, busy: CRAWLER_BUSY })).toBe(1000 + GUARD_MS);
+    expect(guardUntil(0, 1000, { ...calm, withoutPassLastMinute: GUARD_PER_MINUTE })).toBe(
+      1000 + GUARD_MS,
+    );
+    expect(guardUntil(0, 1000, calm)).toBe(0);
+  });
+
+  it("stays up through a quiet second and comes down ten minutes after the pressure ends", () => {
+    const until = guardUntil(0, 1000, { ...calm, busy: 0.9 });
+    // A second later the process is free: the guard is still up.
+    expect(guardUntil(until, 2000, calm)).toBe(until);
+    expect(2000 < until).toBe(true);
+    // Pressure seen again pushes it out.
+    expect(guardUntil(until, 60_000, { ...calm, busy: 0.9 })).toBe(60_000 + GUARD_MS);
+  });
+
+  it("on guard, a request without a pass earns one even while the process is free", () => {
+    const none = { proxied: true, pass: false, crawler: false, busy: 0.05, busyLong: 0.05 };
+    expect(shedFor({ ...none, guard: true })).toBe("prove");
+    expect(shedFor({ ...none, guard: false })).toBe("serve");
+    // A reader with a pass and a named crawler are not touched by the guard.
+    expect(shedFor({ ...none, pass: true, guard: true })).toBe("serve");
+    expect(shedFor({ ...none, crawler: true, guard: true })).toBe("serve");
+    // Nor the box's own check.
+    expect(shedFor({ ...none, proxied: false, guard: true })).toBe("serve");
   });
 });
 
