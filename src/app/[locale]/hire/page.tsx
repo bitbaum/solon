@@ -5,6 +5,7 @@ import { toLocale } from "@/i18n/routing";
 import { Link } from "@/i18n/navigation";
 import FullBleed from "@/components/site/full-bleed";
 import { PHOTOS } from "@/lib/content/photos";
+import { PRICING_HREF } from "@/lib/config/plans";
 import { CONTACT_EMAIL } from "@/lib/site-config";
 
 type Params = { params: Promise<{ locale: string }> };
@@ -102,6 +103,12 @@ export default function HirePage({ params }: Params) {
               className="text-sm text-fg-secondary underline underline-offset-4 hover:text-fg-primary"
             >
               {t("cost.own")}
+            </Link>
+            <Link
+              href={PRICING_HREF}
+              className="text-sm text-fg-secondary underline underline-offset-4 hover:text-fg-primary"
+            >
+              {t("cost.plans")}
             </Link>
           </div>
         </div>

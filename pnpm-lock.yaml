@@ -21,8 +21,8 @@ importers:
         specifier: ^0.32.1
         version: 0.32.1(6183ca91c12338f9a48a7fe91e75d8aa)
       '@bitbaum/ai-kit':
-        specifier: ^1.31.0
-        version: 1.31.0(react@19.3.1)
+        specifier: ^1.33.0
+        version: 1.33.0(react@19.3.1)
       '@bitbaum/bip-kit':
         specifier: ^0.10.0
         version: 0.10.0(katex@0.16.47)(mermaid@11.17.2)(react@19.3.1)
@@ -30,8 +30,8 @@ importers:
         specifier: ^0.8.0
         version: 0.8.0(react@19.3.1)
       '@bitbaum/chatkit':
-        specifier: ^0.47.0
-        version: 0.47.0(react@19.3.1)
+        specifier: ^0.48.0
+        version: 0.48.0(react@19.3.1)
       '@bitbaum/datakit':
         specifier: ^0.1.0
         version: 0.1.0
@@ -44,9 +44,15 @@ importers:
       '@bitbaum/mail-kit':
         specifier: 0.4.0
         version: 0.4.0
+      '@bitbaum/paykit':
+        specifier: ^0.5.0
+        version: 0.5.0
       '@bitbaum/searchkit':
         specifier: ^0.2.3
         version: 0.2.3(react@19.3.1)
+      '@bitbaum/sitekit':
+        specifier: ^0.9.0
+        version: 0.9.0(react@19.3.1)
       '@fleet/design-tokens':
         specifier: npm:@bitbaum/design-tokens@^1.7.1
         version: '@bitbaum/design-tokens@1.7.1'
@@ -493,8 +499,8 @@ packages:
       next:
         optional: true
 
-  '@bitbaum/ai-kit@1.31.0':
-    resolution: {integrity: sha512-iBCrO2Qply/1VDlQ4xAZTvx/uKOo7/U9pIAV3bh2MLbXTqCfibxoTee3Une8nRqGaEjDNUeXy8kMmIkkWd/fmA==}
+  '@bitbaum/ai-kit@1.33.0':
+    resolution: {integrity: sha512-Cz4xG/bUJCbJHsCD2PZ9+NaeluvgOVvCjY3cLJqBjd8TMekTHIW5wq4Yvc79AW8bd2ictJX/JwBfh2X1d/Iv/g==}
     engines: {node: '>=20'}
     peerDependencies:
       react: '>=18'
@@ -524,8 +530,8 @@ packages:
     peerDependencies:
       react: '>=18'
 
-  '@bitbaum/chatkit@0.47.0':
-    resolution: {integrity: sha512-E+E+01wG+LbY9d1dN4HskhEJ18gtejbNsnvmNLNP5z5zccPnZiABmpd994MJILoOOwZAEdmTtuJ47k0MTAS0cg==}
+  '@bitbaum/chatkit@0.48.0':
+    resolution: {integrity: sha512-leqWYo7d/ANbuJXz6wwuxjFmFVb+hnBR7pCqsj3Okipg6wQLxtaYXldriPDp3jRzWZUoA2mD5QGHgjHNGo1gvA==}
     engines: {node: '>=20'}
     hasBin: true
     peerDependencies:
@@ -565,6 +571,10 @@ packages:
       nodemailer:
         optional: true
 
+  '@bitbaum/paykit@0.5.0':
+    resolution: {integrity: sha512-27O9TMwC0yu0exdPldwDc7UBuhLYNww6RVfSHBEm5t7URbzpYUKBMYyr5nkqE8v7Z1aluNizpZDcVVzUSzQC/w==}
+    engines: {node: '>=20'}
+
   '@bitbaum/searchkit@0.2.3':
     resolution: {integrity: sha512-eUN4f2kxn53Z0gz2f94NVcc+mt+taKnpmUr49tCLULKfx+Z/BYfc/tljOD+MUQIC4n/HMxEicey5GjhGOl5fvw==}
     peerDependencies:
@@ -572,6 +582,12 @@ packages:
     peerDependenciesMeta:
       react:
         optional: true
+
+  '@bitbaum/sitekit@0.9.0':
+    resolution: {integrity: sha512-UCcmFF+Ml31EsNBoVZ5cQ/yktLqTcvFmgBsFskptoPsGW3MkzjQIHvG9Sj1RL1vXps0nLPKUnEKrDO9abEBK2w==}
+    engines: {node: '>=20'}
+    peerDependencies:
+      react: '>=18'
 
   '@bitbaum/threadkit@0.1.3':
     resolution: {integrity: sha512-jkQLAEey2OQiCrC6IEi1w71ADVBjutYIfRtXCm2JZiqKd/jUyRkd0+8aY42gHRWm1GfYTLUHEzx3d7ChuNz9aQ==}
@@ -5798,7 +5814,7 @@ snapshots:
       drizzle-orm: 0.45.4(@electric-sql/pglite@0.5.13)(@types/pg@8.23.1)(kysely@0.29.6)(pg@8.23.1)
       next: 16.4.6(@babel/core@7.29.7(supports-color@7.2.0))(@playwright/test@1.64.1)(@types/node@26.6.6)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
 
-  '@bitbaum/ai-kit@1.31.0(react@19.3.1)':
+  '@bitbaum/ai-kit@1.33.0(react@19.3.1)':
     dependencies:
       '@mozilla/readability': 0.6.0
       ai-forms: 0.1.3(react@19.3.1)
@@ -5819,7 +5835,7 @@ snapshots:
     dependencies:
       react: 19.3.1
 
-  '@bitbaum/chatkit@0.47.0(react@19.3.1)':
+  '@bitbaum/chatkit@0.48.0(react@19.3.1)':
     dependencies:
       '@bitbaum/threadkit': 0.1.3
       pdfjs-dist: 6.4.299
@@ -5838,9 +5854,16 @@ snapshots:
 
   '@bitbaum/mail-kit@0.4.0': {}
 
+  '@bitbaum/paykit@0.5.0': {}
+
   '@bitbaum/searchkit@0.2.3(react@19.3.1)':
     optionalDependencies:
       react: 19.3.1
+
+  '@bitbaum/sitekit@0.9.0(react@19.3.1)':
+    dependencies:
+      react: 19.3.1
+      zod: 4.6.7
 
   '@bitbaum/threadkit@0.1.3': {}
 

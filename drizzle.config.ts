@@ -24,6 +24,7 @@ export default defineConfig({
     "./src/lib/db/amendments-schema.ts",
     "./src/lib/db/statistics-schema.ts",
     "./src/lib/db/rate-limit-schema.ts",
+    "./src/lib/db/waitlist-schema.ts",
   ],
   out: "./drizzle",
   dialect: "postgresql",

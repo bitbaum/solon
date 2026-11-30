@@ -74,7 +74,8 @@
       "statisticsMethods": "How rankings are made",
       "statisticsGaps": "What is measured, and where not",
       "statisticsResearch": "Research with AI",
-      "budgets": "Budgets"
+      "budgets": "Budgets",
+      "pricing": "Pricing"
     },
     "desc": {
       "whatYouCanDo": "Everything here, in plain words, with a start",
@@ -127,7 +128,8 @@
       "statisticsMethods": "Who makes each index, how, and what to ask of it.",
       "statisticsGaps": "What each office collects, and where the same question has no answer.",
       "statisticsResearch": "Ask a question; get a report whose figures are checked against its sources.",
-      "budgets": "What governments raise and what they spend it on, comparable across places"
+      "budgets": "What governments raise and what they spend it on, comparable across places",
+      "pricing": "What is free and what the paid plans will cost"
     },
     "accountIntro": "A Solon account is how you join an organisation, propose and vote. An email address and a password, or a passkey, is enough; if you have OrangeCat, one click signs you in."
   },
@@ -448,7 +450,8 @@
       "title": "What it costs",
       "body": "Nothing, for pilot groups, while Solon is in beta. You get the full service; we learn what your group needs and build it. When pricing exists, it will be on this page before anyone is asked to pay it.",
       "write": "Write to {email}",
-      "own": "Or start an organization on your own — it takes a minute"
+      "own": "Or start an organization on your own — it takes a minute",
+      "plans": "See the planned plans and prices"
     }
   },
   "Security": {
@@ -1943,6 +1946,40 @@
         "save": "That was not saved. Check the connection and try again.",
         "open": "That chat did not open. Try again."
       }
+    },
+    "model": {
+      "chip": "Model",
+      "title": "Which model answers",
+      "lead": "Free models answer by default. With your own key, a stronger model of your choice answers instead.",
+      "close": "Close",
+      "pickTitle": "Free models",
+      "pickHint": "Your pick is asked first. If it cannot be reached, the next one answers.",
+      "auto": "Automatic",
+      "autoHint": "The best free model in reach; if one fails, the next answers.",
+      "freeNote": "Free models are weaker than the strongest ones. On a question that matters, read the cited provisions or use a stronger model.",
+      "answeredBy": "Last answer from:",
+      "ownTitle": "Your own key",
+      "vendor": "Provider",
+      "getKey": "Get a key",
+      "key": "API key",
+      "pasteHint": "Paste a key. It is checked at once, and the models it can use are listed.",
+      "checking": "Checking …",
+      "model": "Model",
+      "strongest": "strongest",
+      "use": "Use this model",
+      "connected": "Connected",
+      "connectedWith": "Connected with",
+      "failed": "That did not work",
+      "unreachable": "The provider could not be reached just now. Your key may well be fine; try again in a moment.",
+      "vendorSaid": "The provider says:",
+      "remove": "Remove key",
+      "safetyTitle": "Where your key goes",
+      "safetyBody": "It is kept in this browser only. It travels with your own questions to Solon, which hands it to your provider for those calls and does not store it. One question makes several calls; your provider bills them.",
+      "nudge": "A free model wrote this answer. For a question that matters, a stronger model is worth it.",
+      "nudgeAction": "Choose a model",
+      "planTitle": "A stronger model, without a key",
+      "planBody": "Planned as a subscription. See what it will cost and ask to be told when it opens.",
+      "planAction": "See the plans"
     }
   },
   "Amend": {
@@ -3092,6 +3129,88 @@
       "daily": "Three members who use the building daily",
       "train": "Two members who train newcomers",
       "work": "Two members who do the work itself"
+    }
+  },
+  "Pricing": {
+    "metaTitle": "Pricing — Solon",
+    "metaDescription": "What Solon offers free, what the paid plans will add and cost, and a waitlist until they open.",
+    "kicker": "Pricing",
+    "title": "What is free, and what will cost.",
+    "lede": "Reading the law, asking about it and running your group's decisions are free. The paid plans add a stronger model and what saves a group's officers time. They are not on sale yet: the prices are what we plan to charge, and you can ask to be told when they open.",
+    "perMonth": "per month",
+    "perOrganization": "per organization, per month",
+    "planned": "Planned",
+    "notOnSale": "Not on sale yet. This is the price we plan to charge.",
+    "joinWaitlist": "Join the waitlist",
+    "byAgreement": "By agreement",
+    "tiers": {
+      "free": {
+        "name": "Free",
+        "tagline": "For everyone.",
+        "features": {
+          "1": "Every act Solon holds, to read and search",
+          "2": "Ask the law with free models, or with your own key",
+          "3": "Statistics and places beside the law",
+          "4": "Found a group, propose, vote and keep the public record"
+        },
+        "action": "Ask the law"
+      },
+      "plus": {
+        "name": "Plus",
+        "tagline": "For someone who asks often.",
+        "features": {
+          "1": "Everything in Free",
+          "2": "A stronger model answers, with no key to set up",
+          "3": "{answers} questions a month with it; after that the free models answer"
+        }
+      },
+      "pro": {
+        "name": "Professional",
+        "tagline": "For people whose work is the law.",
+        "features": {
+          "1": "Everything in Plus",
+          "2": "{answers} questions a month with the stronger model",
+          "3": "The law in your own tools through the API and MCP, at higher limits",
+          "4": "An invoice for your practice or office"
+        }
+      },
+      "organization": {
+        "name": "Organization",
+        "tagline": "For a group that decides on Solon.",
+        "features": {
+          "1": "Proposals, votes and the record stay free",
+          "2": "The governance agent (in development): drafts proposals, keeps members informed, checks spending against decisions",
+          "3": "The stronger model for your members' questions about your rules",
+          "4": "Help with setting up your rules"
+        }
+      }
+    },
+    "form": {
+      "email": "Email",
+      "emailPlaceholder": "you@example.com",
+      "join": "Tell me when it opens",
+      "joining": "Sending …",
+      "joined": "You are on the list. We will write to you when this opens.",
+      "already": "You are already on the list.",
+      "failed": "That did not work. Please try again.",
+      "invalid": "Please enter an email address.",
+      "privacy": "Used only to tell you when this opens.",
+      "cancel": "Cancel"
+    },
+    "notes": {
+      "free": {
+        "title": "What stays free",
+        "body": "Reading and searching the law, asking with free models or your own key, and a group's proposals, votes and public record. That does not change when the paid plans open."
+      },
+      "waitlist": {
+        "title": "Why a waitlist",
+        "body": "Solon cannot take payments yet. Leave an address and we write to you once, when the plan opens. Joining commits you to nothing."
+      },
+      "larger": {
+        "title": "Towns and large organizations",
+        "body": "A commune, a federation or a company with many members is set up together with us and priced by agreement. Pilot groups pay nothing while Solon is in beta.",
+        "link": "Hire Solon"
+      }
     }
   }
 }

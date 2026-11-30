@@ -2,7 +2,8 @@ import type { SurveyPlace } from "@/lib/law/ask/survey";
 
 export type ChatEvent =
   | { type: "text"; text: string }
-  | { type: "done"; text: string; model: string }
+  /** `by`: whose model wrote it, the reader's own key or Solon's free ones (model-choice.ts). */
+  | { type: "done"; text: string; model: string; by?: "own" | "plan" | "free" }
   | { type: "error"; error: string };
 
 /** What the law chat sends while it works: a step, the sources found, then the answer. */

@@ -3,7 +3,12 @@
     "shell": {
       "package": "@bitbaum/sitekit",
       "status": "pending",
-      "bindings": [],
+      "bindings": [
+        {
+          "file": "src/components/pricing/pricing-plans.tsx",
+          "symbols": ["PlanTable"]
+        }
+      ],
       "gap": {
         "owner": "fleet-remediation",
         "reason": "Existing product header/footer still render locally. Migrate through shared slots in a separate UI wave; do not couple account recovery with a shell replacement.",
@@ -56,6 +61,14 @@
         {
           "file": "src/app/api/law/ask/route.ts",
           "symbols": ["complete", "completeStream"]
+        },
+        {
+          "file": "src/lib/chat/model-choice.ts",
+          "symbols": ["chooseChain", "pickableModels"]
+        },
+        {
+          "file": "src/app/api/model/check/route.ts",
+          "symbols": ["checkOwnKey"]
         }
       ]
     },
@@ -69,6 +82,10 @@
         {
           "file": "src/components/law/law-chat.tsx",
           "symbols": ["ChatScreen", "Composer", "ChatThread"]
+        },
+        {
+          "file": "src/components/chat/use-solon-model.tsx",
+          "symbols": ["useModelOptions"]
         }
       ]
     },
@@ -78,6 +95,23 @@
         {
           "file": "src/lib/chat/rate-limit.ts",
           "symbols": ["slidingWindow", "MemoryStore", "clientIp", "toHeaders"]
+        }
+      ]
+    },
+    "payments": {
+      "package": "@bitbaum/paykit",
+      "bindings": [
+        {
+          "file": "src/lib/config/plans.ts",
+          "symbols": ["Tier"]
+        },
+        {
+          "file": "src/app/api/plans/waitlist/route.ts",
+          "symbols": ["joinWaitlist", "waitlistTiers"]
+        },
+        {
+          "file": "src/app/[locale]/pricing/page.tsx",
+          "symbols": ["formatMoney"]
         }
       ]
     }

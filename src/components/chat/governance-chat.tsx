@@ -10,6 +10,7 @@ import type { ChatEvent } from "@/lib/chat/events";
 import { Link, useRouter } from "@/i18n/navigation";
 import { chatComposer } from "./composer-config";
 import { useChatLabels } from "./use-chat-labels";
+import { useSolonModel, type AnsweredBy } from "./use-solon-model";
 
 /**
  * Ask Solon about the rules, the ways to decide, or a proposal to draft. The
@@ -22,6 +23,8 @@ export function GovernanceChat({ signedIn }: { signedIn: boolean }) {
   const labels = useChatLabels();
   const t = useTranslations("AskSolon");
   const store = useMemo(() => localConversationStore({ key: "solon-ask" }), []);
+  const model = useSolonModel();
+  const { fields, answered } = model;
   const transport = useMemo<ChatTransport>(
     () => async (turn) => {
       if (!signedIn) {
@@ -41,6 +44,7 @@ export function GovernanceChat({ signedIn }: { signedIn: boolean }) {
           locale,
           messages,
           attachments: textAttachmentsOf(turn.attachments),
+          ...fields(),
         }),
         signal: turn.signal,
       });
@@ -62,18 +66,24 @@ export function GovernanceChat({ signedIn }: { signedIn: boolean }) {
       turn.update({ status: t("status") });
       let text = "";
       let answer = "";
+      let served: AnsweredBy = {};
       await readEventStream<ChatEvent>(response.body, (event) => {
         if (event.type === "error") throw new ChatTurnError(t("errors.failed"));
         if (event.type === "text") {
           text += event.text ?? "";
           turn.update({ text });
         }
-        if (event.type === "done") answer = event.text ?? "";
+        if (event.type === "done") {
+          answer = event.text ?? "";
+          served = { model: event.model, by: event.by };
+          if (event.model) answered(event.model);
+        }
       });
       if (!answer.trim()) throw new ChatTurnError(t("errors.interrupted"));
-      return answer;
+      // Who wrote it, kept with the message: the thread says so under a free model's answer.
+      return { content: answer, ...served };
     },
-    [signedIn, locale, router, t],
+    [signedIn, locale, router, t, fields, answered],
   );
   return (
     <section className="solon-chat" aria-label={t("title")}>
@@ -90,9 +100,11 @@ export function GovernanceChat({ signedIn }: { signedIn: boolean }) {
         startersTitle={t("startersTitle")}
         placeholder={t("placeholder")}
         composer={chatComposer(labels)}
+        headerEnd={model.chip}
         thread={{
           labels: labels.thread,
           share: { title: t("title") },
+          renderFooter: (m) => model.footer(m as AnsweredBy & { content?: string }),
           renderLink: ({ href, internal, className, children }) =>
             internal ? (
               <Link href={href} className={className}>
@@ -125,6 +137,7 @@ export function GovernanceChat({ signedIn }: { signedIn: boolean }) {
           </>
         }
       />
+      {model.sheet}
     </section>
   );
 }

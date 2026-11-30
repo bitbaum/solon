@@ -1,16 +1,11 @@
-import {
-  complete,
-  completeStream,
-  freeChain,
-  usableChain,
-  type ChatMessage,
-} from "@bitbaum/ai-kit";
+import { complete, completeStream, type ChatMessage } from "@bitbaum/ai-kit";
 import { sseResponse } from "@bitbaum/ai-kit/sse";
 import { z } from "zod";
 import { selfOriginOf } from "@/lib/auth/actor";
 import { ATTACHMENT_BODY_BYTES, attachmentsSchema, withAttachments } from "@/lib/chat/attachments";
 import { readJsonBounded } from "@/lib/chat/body";
 import type { LawChatEvent } from "@/lib/chat/events";
+import { chainFor, modelChoiceFields } from "@/lib/chat/model-choice";
 import { checkAssistantRequest, clientIp, toHeaders } from "@/lib/chat/rate-limit";
 import { db } from "@/lib/db/client";
 import { answerMessages, sourcesOf } from "@/lib/law/ask/answer";
@@ -60,6 +55,7 @@ const Body = z.object({
   attachments: attachmentsSchema,
   /** The reader's language, for the places' names on a survey's map. */
   locale: z.enum(["en", "de", "fr", "it", "ru"]).default("en"),
+  ...modelChoiceFields,
 });
 
 /** Public: the law is public. Bounded by origin, size and a per-address rate. */
@@ -72,7 +68,8 @@ export async function POST(req: Request) {
   const parsed = Body.safeParse(read.body);
   if (!parsed.success || parsed.data.messages.at(-1)?.role !== "user")
     return Response.json({ error: "Send a question." }, { status: 400 });
-  const chain = usableChain(freeChain("SOLON"), process.env);
+  // The reader's own key if they sent one, else the free models with their pick first.
+  const { chain, env, by, extraHeaders } = chainFor(parsed.data);
   if (!chain.length)
     return Response.json({ error: "The assistant is not available just now." }, { status: 503 });
   const limit = await checkAssistantRequest(clientIp(req.headers), "law");
@@ -106,7 +103,8 @@ export async function POST(req: Request) {
         let finished = false;
         for await (const delta of completeStream({
           chain,
-          env: process.env,
+          env,
+          extraHeaders,
           feature: "law-ask",
           messages,
           maxTokens: 2400,
@@ -116,7 +114,7 @@ export async function POST(req: Request) {
           if (delta.type === "text") emit({ type: "text", text: delta.text });
           if (delta.type === "end") {
             if (!delta.text.trim()) throw new Error("Empty answer");
-            emit({ type: "done", text: delta.text, model: delta.id });
+            emit({ type: "done", text: delta.text, model: delta.id, by });
             finished = true;
           }
         }
@@ -126,7 +124,8 @@ export async function POST(req: Request) {
         complete({
           ...options,
           chain,
-          env: process.env,
+          env,
+          extraHeaders,
           feature: "law-ask",
           timeoutMs: 20000,
           signal,
@@ -136,7 +135,8 @@ export async function POST(req: Request) {
         complete({
           ...options,
           chain: [...chain.slice(1), ...chain.slice(0, 1)],
-          env: process.env,
+          env,
+          extraHeaders,
           feature: "law-ask",
           timeoutMs: 20000,
           signal,
@@ -181,7 +181,8 @@ export async function POST(req: Request) {
         complete({
           ...options,
           chain,
-          env: process.env,
+          env,
+          extraHeaders,
           feature: "law-ask",
           timeoutMs: 20000,
           signal,
