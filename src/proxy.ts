@@ -5,6 +5,7 @@ import { WORLD } from "@/lib/config/world";
 import { redirectWorldSlug, worldSlugRedirects } from "@/lib/places/world-slug-redirects";
 import { routing } from "./i18n/routing";
 import { CRAWLER_RETRY_AFTER_S, crawlerMayRender } from "@/lib/crawler-budget";
+import { READER_RETRY_AFTER_S, busyPage, currentBusy, shedFor } from "@/lib/load-shed";
 
 const intl = createMiddleware(routing);
 
@@ -42,10 +43,28 @@ export default function proxy(request: NextRequest) {
   // Crawlers share one budget of pages a second; people are never limited
   // (src/lib/crawler-budget.ts). robots.txt, sitemaps and assets are outside
   // this matcher, so a refused crawler can still read where to come back.
-  if (CRAWLER.test(userAgent) && !crawlerMayRender()) {
+  const crawler = CRAWLER.test(userAgent);
+  // And when the process itself is behind, it says so rather than queueing:
+  // crawlers first, then readers, never the box's own checks (load-shed.ts).
+  const shed = shedFor({
+    ...currentBusy(),
+    crawler,
+    proxied: request.headers.has("x-forwarded-for"),
+  });
+  if (shed === "crawler-later" || (crawler && !crawlerMayRender())) {
     return new NextResponse("Too many requests from crawlers; please retry later.", {
       status: 429,
       headers: { "Retry-After": String(CRAWLER_RETRY_AFTER_S), "Cache-Control": "no-store" },
+    });
+  }
+  if (shed === "reader-later") {
+    return new NextResponse(busyPage(request.nextUrl.pathname), {
+      status: 503,
+      headers: {
+        "Content-Type": "text/html; charset=utf-8",
+        "Retry-After": String(READER_RETRY_AFTER_S),
+        "Cache-Control": "no-store",
+      },
     });
   }
   const plain = crawlerRedirect(request.nextUrl.pathname, request.nextUrl.search, userAgent);
