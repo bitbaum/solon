@@ -83,7 +83,11 @@ export const READER_BUSY = shareFrom(process.env.SOLON_READER_BUSY, 0.95);
 /** Seconds a refused reader's browser waits before it asks again. */
 export const READER_RETRY_AFTER_S = 5;
 
-export type Shed = "serve" | "crawler-later" | "reader-later";
+/**
+ * "prove": the process is busy and this request carries no reader's pass
+ * (reader-pass.ts); it gets the small page whose script earns one.
+ */
+export type Shed = "serve" | "crawler-later" | "reader-later" | "prove";
 
 /** What to do with a page request, from the share of its time the process is working. Pure. */
 export function shedFor(input: {
@@ -94,9 +98,14 @@ export function shedFor(input: {
   crawler: boolean;
   /** Came through the web server (it adds X-Forwarded-For); the box's own checks did not. */
   proxied: boolean;
+  /** Carries a valid reader's pass: a browser that ran the small page once. */
+  pass: boolean;
 }): Shed {
   if (!input.proxied) return "serve";
   if (input.crawler) return input.busy >= CRAWLER_BUSY ? "crawler-later" : "serve";
+  // Busy, and no pass: a downloader that names itself a browser is turned away
+  // where a named crawler is; a browser earns the pass in one reload.
+  if (!input.pass && input.busy >= CRAWLER_BUSY) return "prove";
   // Both: saturated for the whole long window, and still saturated now.
   return input.busyLong >= READER_BUSY && input.busy >= READER_BUSY ? "reader-later" : "serve";
 }
@@ -158,11 +167,17 @@ export function localeOfPath(pathname: string): string {
 
 /**
  * The page a reader gets while the process is behind: short, in their
- * language, and it asks again by itself. Plain HTML with no script and no
- * stylesheet to fetch: it must cost the busy process nothing more.
+ * language, and it asks again by itself. Nothing to fetch, no stylesheet: it
+ * must cost the busy process nothing more.
  */
-export function busyPage(pathname: string, retryAfterS = READER_RETRY_AFTER_S): string {
+export function busyPage(
+  pathname: string,
+  /** The script that earns a reader's pass (reader-pass.ts `passScript`), for a request without one. */
+  script = "",
+  retryAfterS = READER_RETRY_AFTER_S,
+): string {
   const locale = localeOfPath(pathname);
   const words = BUSY_WORDS[locale]!;
-  return `<!doctype html><html lang="${locale}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="refresh" content="${retryAfterS}"><meta name="robots" content="noindex"><title>${words.title}</title></head><body><main><h1>${words.title}</h1><p>${words.text}</p></main></body></html>`;
+  const run = script ? `<script>${script}</script>` : "";
+  return `<!doctype html><html lang="${locale}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="refresh" content="${retryAfterS}"><meta name="robots" content="noindex"><title>${words.title}</title></head><body><main><h1>${words.title}</h1><p>${words.text}</p></main>${run}</body></html>`;
 }
