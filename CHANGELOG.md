@@ -4,6 +4,17 @@ What changed for the people who use Solon, newest first. Every entry comes
 from a merged pull request in this repository; the number in brackets is the
 one to read for the detail. Fixes get the same weight as features.
 
+## 2026-11-30
+
+### Fixed
+
+- **When the site is busy it says so, and answers again in seconds.** The site stopped answering
+  for hours on 2026-11-28, 2026-11-29 and again this morning: its one process was working flat
+  out and every page waited behind it, the health check included. It now measures how much of
+  its time it spends working. Mostly working, crawlers are asked to come back later; with no
+  free moment for eight seconds, a new reader gets a short page in their language that loads the
+  real page by itself a few seconds later, in place of a page that never arrives.
+
 ## 2026-11-29
 
 ### Added
