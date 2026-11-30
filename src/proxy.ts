@@ -5,7 +5,14 @@ import { WORLD } from "@/lib/config/world";
 import { redirectWorldSlug, worldSlugRedirects } from "@/lib/places/world-slug-redirects";
 import { routing } from "./i18n/routing";
 import { CRAWLER_RETRY_AFTER_S, crawlerMayRender } from "@/lib/crawler-budget";
-import { READER_RETRY_AFTER_S, busyPage, currentBusy, onGuard, shedFor } from "@/lib/load-shed";
+import {
+  busyPage,
+  cameThroughWebServer,
+  currentBusy,
+  onGuard,
+  READER_RETRY_AFTER_S,
+  shedFor,
+} from "@/lib/load-shed";
 import { countRequest, requestCounts } from "@/lib/load-count";
 import { PASS_COOKIE, issue, passScript, validPass } from "@/lib/reader-pass";
 
@@ -49,7 +56,7 @@ export default function proxy(request: NextRequest) {
   // And when the process itself is behind, it says so rather than queueing:
   // crawlers first, then readers, never the box's own checks (load-shed.ts).
   const pass = validPass(request.cookies.get(PASS_COOKIE)?.value);
-  const proxied = request.headers.has("x-forwarded-for");
+  const proxied = cameThroughWebServer(request.headers.get("x-forwarded-for"));
   const load = currentBusy();
   // Under pressure the guard stays up for a while: a request without a pass
   // earns one even in a second when the process happens to be free.

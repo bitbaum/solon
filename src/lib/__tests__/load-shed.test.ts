@@ -9,6 +9,7 @@ import {
   busyMeter,
   busyPage,
   busyShare,
+  cameThroughWebServer,
   guardUntil,
   localeOfPath,
   shedFor,
@@ -112,6 +113,25 @@ describe("who waits when it is busy", () => {
     expect(shedFor({ busy: 1, busyLong: 1, crawler: true, proxied: false, pass: false })).toBe(
       "serve",
     );
+  });
+});
+
+describe("which requests are the box's own", () => {
+  it("a visitor's address means the web server passed it on", () => {
+    expect(cameThroughWebServer("203.0.113.9")).toBe(true);
+    expect(cameThroughWebServer("2001:db8::1")).toBe(true);
+    expect(cameThroughWebServer("203.0.113.9, 127.0.0.1")).toBe(true);
+  });
+
+  it("loopback is the box asking itself, in every spelling Next writes", () => {
+    for (const own of ["127.0.0.1", "::1", "::ffff:127.0.0.1", "[::1]", "127.0.0.53", "localhost"])
+      expect(cameThroughWebServer(own)).toBe(false);
+  });
+
+  it("no address at all is not a visitor either", () => {
+    expect(cameThroughWebServer(null)).toBe(false);
+    expect(cameThroughWebServer("")).toBe(false);
+    expect(cameThroughWebServer(undefined)).toBe(false);
   });
 });
 
