@@ -267,6 +267,13 @@
       "when": 1794499625314,
       "tag": "0037_rate_limit_windows",
       "breakpoints": true
+    },
+    {
+      "idx": 38,
+      "version": "7",
+      "when": 1796064804931,
+      "tag": "0038_plan_waitlist",
+      "breakpoints": true
     }
   ]
 }

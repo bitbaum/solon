@@ -178,6 +178,7 @@ export const SITE_SECTIONS: { key: SectionKey; children: NavLink[] }[] = [
       { key: "whatYouCanDo", href: "/what-you-can-do" },
       { key: "useCases", href: "/for" },
       { key: "hire", href: "/hire" },
+      { key: "pricing", href: "/pricing" },
       { key: "blog", href: "/blog" },
       { key: "roadmap", href: "/roadmap" },
       { key: "changelog", href: "/changelog" },
@@ -212,6 +213,7 @@ export const SITE_URL = process.env.NEXT_PUBLIC_APP_URL || "https://solon.orange
 export const TRANSLATED_ROUTES = new Set<string>([
   "/",
   "/hire",
+  "/pricing",
   "/security",
   "/credits",
   "/auth/error",

@@ -3,7 +3,8 @@
 import { useCallback, useMemo, useState, type ReactNode } from "react";
 import { BYOK_VENDORS } from "@bitbaum/ai-kit/byok";
 import { useModelOptions, type ModelVendor } from "@bitbaum/chatkit/react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
+import { PRICING_HREF } from "@/lib/config/plans";
 
 /**
  * Which model answers in Solon's chats: the button in the header, the sheet it
@@ -14,8 +15,10 @@ import { useTranslations } from "next-intl";
  * (lib/chat/model-choice.ts). Solon's own part is the words and this one
  * storage key, shared by every chat on the site so a key is connected once.
  *
- * Solon sells no plan yet, so the sheet offers two ways: the free models and
- * the reader's own key. The third (`plan`) is one prop here once there is one.
+ * The sheet offers all three ways: the free models, the reader's own key, and
+ * Solon's own paid plan. That plan is not on sale yet (lib/config/plans.ts),
+ * so its button leads to /pricing, where the price is shown and an address
+ * can be left. Once it is sold, `active` says whether this reader holds it.
  */
 const VENDORS: readonly ModelVendor[] = BYOK_VENDORS.map((v) => ({
   id: v.id,
@@ -36,6 +39,7 @@ export type AnsweredBy = { model?: string; by?: "own" | "plan" | "free" };
 
 export function useSolonModel() {
   const t = useTranslations("Chat.model");
+  const locale = useLocale();
   const [served, setServed] = useState<string | null>(null);
   const labels = useMemo(
     () => ({
@@ -65,6 +69,9 @@ export function useSolonModel() {
       remove: t("remove"),
       safetyTitle: t("safetyTitle"),
       safetyBody: t("safetyBody"),
+      planTitle: t("planTitle"),
+      planBody: t("planBody"),
+      planAction: t("planAction"),
     }),
     [t],
   );
@@ -74,6 +81,7 @@ export function useSolonModel() {
     chipLabel: t("chip"),
     served,
     format: shortModel,
+    plan: { href: `/${locale}${PRICING_HREF}` },
     labels,
   });
   const { nudge } = model;

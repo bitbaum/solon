@@ -74,7 +74,8 @@
       "statisticsMethods": "Come sono fatte le classifiche",
       "statisticsGaps": "Cosa viene misurato, e cosa no",
       "statisticsResearch": "Ricerca con l'IA",
-      "budgets": "Bilanci"
+      "budgets": "Bilanci",
+      "pricing": "Prezzi"
     },
     "desc": {
       "whatYouCanDo": "Tutto ciò che c'è qui, in parole semplici, con un punto di partenza",
@@ -127,7 +128,8 @@
       "statisticsMethods": "Chi fa ogni indice, come, e cosa chiedergli.",
       "statisticsGaps": "Cosa raccoglie ogni ufficio, e dove la stessa domanda non ha risposta.",
       "statisticsResearch": "Ponete una domanda; ottenete un rapporto le cui cifre sono verificate rispetto alle fonti.",
-      "budgets": "Cosa incassano gli Stati e per cosa lo spendono, confrontabile tra luoghi"
+      "budgets": "Cosa incassano gli Stati e per cosa lo spendono, confrontabile tra luoghi",
+      "pricing": "Che cosa è gratis e che cosa costeranno le offerte a pagamento"
     },
     "accountIntro": "Con un account Solon si entra in un’organizzazione, si propone e si vota. Bastano un indirizzo e-mail e una password, o una passkey; con OrangeCat basta un clic."
   },
@@ -448,7 +450,8 @@
       "title": "Quanto costa",
       "body": "Niente, per i gruppi pilota, finché Solon è in beta. Ricevete il servizio completo; noi impariamo di cosa ha bisogno il vostro gruppo e lo costruiamo. Quando esisteranno dei prezzi, saranno su questa pagina prima che a qualcuno venga chiesto di pagare.",
       "write": "Scrivere a {email}",
-      "own": "Oppure fondate da soli un'organizzazione — basta un minuto"
+      "own": "Oppure fondate da soli un'organizzazione — basta un minuto",
+      "plans": "Vedere le offerte e i prezzi previsti"
     }
   },
   "Security": {
@@ -1392,7 +1395,10 @@
       "safetyTitle": "Dove va la chiave",
       "safetyBody": "Resta solo in questo browser. Accompagna le proprie domande a Solon, che la passa al fornitore per quelle chiamate e non la conserva. Una domanda genera più chiamate; le fattura il fornitore.",
       "nudge": "Questa risposta è stata scritta da un modello gratuito. Per una domanda importante vale la pena usare un modello più potente.",
-      "nudgeAction": "Scegliere un modello"
+      "nudgeAction": "Scegliere un modello",
+      "planTitle": "Un modello più potente, senza chiave",
+      "planBody": "Previsto come abbonamento. Vedere quanto costerà e chiedere di essere avvisati all'apertura.",
+      "planAction": "Vedere le offerte"
     }
   },
   "Amend": {
@@ -2542,6 +2548,88 @@
       "daily": "Tre membri che usano l'edificio ogni giorno",
       "train": "Due membri che formano i nuovi",
       "work": "Due membri che fanno il lavoro stesso"
+    }
+  },
+  "Pricing": {
+    "metaTitle": "Prezzi — Solon",
+    "metaDescription": "Che cosa Solon offre gratis, che cosa aggiungeranno e costeranno le offerte a pagamento, e una lista d'attesa fino alla loro apertura.",
+    "kicker": "Prezzi",
+    "title": "Che cosa è gratis e che cosa costerà.",
+    "lede": "Leggere il diritto, interrogarlo e condurre le decisioni del vostro gruppo è gratis. Le offerte a pagamento aggiungono un modello più potente e ciò che fa risparmiare tempo ai responsabili di un gruppo. Non sono ancora in vendita: i prezzi sono quelli che intendiamo chiedere, e potete chiedere di essere avvisati quando aprono.",
+    "perMonth": "al mese",
+    "perOrganization": "per organizzazione, al mese",
+    "planned": "Previsto",
+    "notOnSale": "Non ancora in vendita. È il prezzo che intendiamo chiedere.",
+    "joinWaitlist": "Iscriversi alla lista d'attesa",
+    "byAgreement": "Su accordo",
+    "tiers": {
+      "free": {
+        "name": "Gratis",
+        "tagline": "Per tutti.",
+        "features": {
+          "1": "Ogni atto che Solon tiene, da leggere e cercare",
+          "2": "Interrogare il diritto con modelli gratuiti o con la propria chiave",
+          "3": "Statistiche e luoghi accanto al diritto",
+          "4": "Fondare un gruppo, proporre, votare e tenere il registro pubblico"
+        },
+        "action": "Interrogare il diritto"
+      },
+      "plus": {
+        "name": "Plus",
+        "tagline": "Per chi chiede spesso.",
+        "features": {
+          "1": "Tutto ciò che è in Gratis",
+          "2": "Risponde un modello più potente, senza chiave da configurare",
+          "3": "{answers} domande al mese con esso; poi rispondono i modelli gratuiti"
+        }
+      },
+      "pro": {
+        "name": "Professionale",
+        "tagline": "Per chi lavora con il diritto.",
+        "features": {
+          "1": "Tutto ciò che è in Plus",
+          "2": "{answers} domande al mese con il modello più potente",
+          "3": "Il diritto nei propri strumenti tramite API e MCP, con limiti più alti",
+          "4": "Una fattura per lo studio o l'ufficio"
+        }
+      },
+      "organization": {
+        "name": "Organizzazione",
+        "tagline": "Per un gruppo che decide su Solon.",
+        "features": {
+          "1": "Proposte, voti e registro restano gratis",
+          "2": "L'agente di governance (in sviluppo): redige le proposte, informa i membri, verifica le spese rispetto alle decisioni",
+          "3": "Il modello più potente per le domande dei membri sulle vostre regole",
+          "4": "Aiuto nella stesura delle vostre regole"
+        }
+      }
+    },
+    "form": {
+      "email": "E-mail",
+      "emailPlaceholder": "nome@esempio.ch",
+      "join": "Avvisatemi all'apertura",
+      "joining": "Invio …",
+      "joined": "Siete nella lista. Vi scriveremo all'apertura.",
+      "already": "Siete già nella lista.",
+      "failed": "Non ha funzionato. Riprovare.",
+      "invalid": "Inserire un indirizzo e-mail.",
+      "privacy": "Usato solo per avvisarvi dell'apertura.",
+      "cancel": "Annulla"
+    },
+    "notes": {
+      "free": {
+        "title": "Che cosa resta gratis",
+        "body": "Leggere e cercare il diritto, interrogarlo con modelli gratuiti o con la propria chiave, e le proposte, i voti e il registro pubblico di un gruppo. Questo non cambia quando aprono le offerte a pagamento."
+      },
+      "waitlist": {
+        "title": "Perché una lista d'attesa",
+        "body": "Solon non può ancora ricevere pagamenti. Lasciate un indirizzo e vi scriveremo una volta, quando l'offerta apre. L'iscrizione non vi impegna a nulla."
+      },
+      "larger": {
+        "title": "Comuni e grandi organizzazioni",
+        "body": "Un comune, una federazione o un'azienda con molti membri viene avviata insieme a noi, a un prezzo concordato. I gruppi pilota non pagano nulla finché Solon è in beta.",
+        "link": "Incaricare Solon"
+      }
     }
   }
 }

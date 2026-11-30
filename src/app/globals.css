@@ -1,6 +1,7 @@
 @import "tailwindcss";
 @import "@bitbaum/chatkit/styles.css";
 @import "@bitbaum/chartkit/styles.css";
+@import "@bitbaum/sitekit/styles.css";
 @config "../../tailwind.config.js";
 
 /**
@@ -280,4 +281,13 @@ body {
   .solon-chat .ck-app-title {
     visibility: hidden;
   }
+}
+/* The plan cards (/pricing) are sitekit's PlanTable; its --sk-* read Solon's tokens, so it follows the theme. */
+.solon-plans {
+  --sk-fg: hsl(var(--text-primary));
+  --sk-muted: hsl(var(--text-secondary));
+  --sk-line: hsl(var(--border-default));
+  --sk-surface: hsl(var(--surface-base));
+  --sk-radius: var(--radius-surface);
+  --sk-font: inherit;
 }
