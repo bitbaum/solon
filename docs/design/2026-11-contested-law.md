@@ -172,6 +172,61 @@ units; Georgia's names the former Autonomous Region of South Ossetia as part of
 the state and defers its territorial arrangement until "the complete
 restoration of the jurisdiction of Georgia over the entire territory".
 
+## 5.2 Shape C as built, 2026-12-01: the Israeli-Palestinian conflict and the Golan Heights
+
+The owner's request of 2026-12-01: Israel, the State of Palestine, the West Bank with Areas A, B
+and C, East Jerusalem, the Gaza Strip, the Golan Heights and the settlements, each with who
+governs and who claims it, the law each side holds there, and what a reader can do.
+
+**What the model gained (no place names in code).** A contest's sides are no longer only the
+world list's two (the place, its claimant):
+
+- a side may name its own place in the world list (`place`), or carry names of its own when the
+  world list does not hold it (`names`: the Board of Peace);
+- a side may `administer` the place (a role between `governs` and `claims`, for an
+  administration a source names), and several sides may govern, each for the `zones` a source
+  draws (`zones` on the contest: a name and the defining words, quoted);
+- every side not stated by the world list quotes the words its role rests on (`basis`); a side
+  without them fails the config check;
+- `described` holds how a body other than the sides describes the place (UN Security Council
+  resolutions), each attributed, never in Solon's words;
+- `lists` points a side at the unit of its own hierarchy that holds its places there (Israel's
+  CBS district 7), so the page opens them.
+
+`world.ts` gained four entries (`west-bank`, `east-jerusalem`, `gaza-strip`, `golan-heights`), each
+by its Wikidata item, with `claimedBy` the state that regards it as its territory (the State of
+Palestine, a UN observer state, for the first three; Syria for the Golan). The world list's word
+for that state is CLDR's ("Palestinian Territories"), as the world list holds it.
+
+**Sources read on 2026-12-01.** The Interim Agreement (1995) as the UN circulated it (Art. XI:
+the single territorial unit and Areas A, B, C; Art. XVII: the Council's territorial jurisdiction
+and its jurisdiction over all persons except Israelis, Israel's military government over the rest
+and its legislation over Israelis in personam); the Knesset's unofficial English translations of
+the Basic Laws (Jerusalem, Human Dignity and Liberty, The Military, The State Economy); a published
+English translation of the Golan Heights Law (1981); the Constitute Project's translation of the
+Amended Basic Law of Palestine; the State of Palestine's UN membership application (A/66/371);
+Syria's Constitutional Declaration of 13 March 2025 (ConstitutionNet's unofficial, automated
+translation); Security Council resolutions 478 (1980), 497 (1981), 2334 (2016) and 2803 (2025);
+PwC's tax summaries for Israel and the Palestinian territories, cited as summaries. The weekly
+check now reads PDFs by their text layer (`pageText`, `unpdf`), so the resolutions and the Basic
+Laws are checked like any page.
+
+**What a reader sees.** The West Bank: the State of Palestine for Areas A and B and Israel for
+Area C, each with the Agreement's words; the areas defined; resolution 2334 quoted; three of six
+questions with words from both. East Jerusalem: Israel governs (Basic Law: Jerusalem, Art. 1 and
+5), Palestine claims (Basic Law, Art. 3; A/66/371); resolutions 478 and 2334. The Gaza Strip: the
+Board of Peace administers, as resolution 2803 names it; Palestine claims; the IDF's perimeter
+presence in the resolution's words; nothing compared yet, because no law of the Board's was read.
+The Golan Heights: Israel governs (the Golan Heights Law), Syria claims (Declaration, Art. 1 and
+7); resolution 497. Israel's localities are places of a pack of its own (`israel`), from its
+Central Bureau of Statistics' file: 127 in the district the file calls the Judea and Samaria Area.
+
+**Not done, and why.** The PCBS's localities (its site refused a secure connection); the CBS's
+subdistricts (no source for their names in other languages); which law applies to whom inside
+each zone beyond the Agreement's words (military orders, Israeli statutes in personam); who holds
+power in Gaza on any later day. Design step 5 asked for two readers before shape C is shown; it
+shipped with one, at the owner's request (ROADMAP `contested-layers-review`).
+
 ## 6. Build order
 
 1. **P1 [built]**: shape A, the topics, South Ossetia against Georgia from the
@@ -192,8 +247,8 @@ restoration of the jurisdiction of Georgia over the entire territory".
    imports; Ukraine's and Russia's registers; a contest whose sides are two
    packs' authorities over one area. The map draws the area hatched, with the
    legend in relation language (places design §7.2).
-5. **P5: shape C.** A side's scope (zone, and to whom it applies); the area
-   classes as areas; each layer's texts. Built only from sources read, and
+5. **P5: shape C [built for the West Bank, East Jerusalem, Gaza and the Golan, §5.2].** A side's
+   scope (zone, and to whom it applies); the area classes as areas; each layer's texts. Built only from sources read, and
    reviewed by two people before it is shown, because the stakes are highest.
 6. **P6: results and proposals.** Outcome series per side (each side's
    statistics office, international series that report the place separately)

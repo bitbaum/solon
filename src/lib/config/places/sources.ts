@@ -1612,6 +1612,29 @@ export const SOURCES: readonly SourceInput[] = [
     adapter: "fixture",
     packs: ["south_ossetia"],
   },
+  {
+    // Written by `scripts/places-il-cbs-localities.ts` from the locality file of Israel's Central
+    // Bureau of Statistics as data.gov.il serves it (resource d47a54ff…, "קובץ היישובים 2023"):
+    // each locality's code, Hebrew and English names and district. The districts' names in other
+    // languages are Wikidata's labels of their items. Nothing to fetch: handed in by
+    // `places:import`.
+    key: "il-cbs-localities",
+    publisher: "Israel Central Bureau of Statistics (data.gov.il); Wikidata",
+    dataset:
+      "Localities in Israel, locality file 2023 (קובץ היישובים 2023); district names from Wikidata",
+    homepage: "https://data.gov.il/dataset/localities-in-israel",
+    licence: "LicenseRef-il-datagov-other-open",
+    attribution: {
+      en: "Israel Central Bureau of Statistics, locality file 2023 (data.gov.il); Wikidata (CC0)",
+      de: "Zentralbüro für Statistik Israels, Ortschaftsdatei 2023 (data.gov.il); Wikidata (CC0)",
+      fr: "Bureau central des statistiques d'Israël, fichier des localités 2023 (data.gov.il) ; Wikidata (CC0)",
+      it: "Ufficio centrale di statistica di Israele, file delle località 2023 (data.gov.il); Wikidata (CC0)",
+      ru: "Центральное статистическое бюро Израиля, файл населённых пунктов 2023 (data.gov.il); Wikidata (CC0)",
+    },
+    cadence: "0 6 8 1 *",
+    adapter: "fixture",
+    packs: ["israel"],
+  },
   // National statistics, each publisher one source for every country it covers, wherever that
   // country's places live: a new country is a line in the country registry, a new series a line
   // on its metric.

@@ -127,6 +127,22 @@ export const IDENTIFIER_SCHEMES: readonly IdentifierSchemeInput[] = [
     reserved: true,
   },
   {
+    // A district (מחוז) in the locality file of Israel's Central Bureau of Statistics, by its
+    // one-digit code there (1 Jerusalem … 6 Southern, 7 Judea and Samaria Area).
+    key: "il_cbs_district",
+    label: { en: "District code (Israel CBS)", de: "Bezirkscode (Israel, CBS)" },
+    pattern: "[1-9]",
+    reserved: true,
+  },
+  {
+    // A locality (יישוב) by its code in the Central Bureau of Statistics' locality file
+    // ("סמל יישוב"), the code its statistics and the population registry use.
+    key: "il_cbs_locality",
+    label: { en: "Locality code (Israel CBS)", de: "Ortschaftscode (Israel, CBS)" },
+    pattern: "[1-9][0-9]{0,3}",
+    reserved: true,
+  },
+  {
     // The root of the world pack: the Earth, the one place every country is part of.
     key: "world_root",
     label: { en: "The Earth", de: "Die Erde" },

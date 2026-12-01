@@ -11,7 +11,15 @@ import { placesConfig } from "@/lib/config/places";
 import { WORLD, regionName, worldEntryOfPack, type WorldRegion } from "@/lib/config/world";
 import { holderOfRegion } from "@/lib/budgets/holders";
 import type { PlaceRef } from "@/lib/budgets/model";
-import type { Contest, ContestProvision, ContestRole, ContestTopic } from "./contested";
+import type {
+  Contest,
+  ContestDescription,
+  ContestProvision,
+  ContestQuote,
+  ContestRole,
+  ContestSide,
+  ContestTopic,
+} from "./contested";
 import { localized } from "./place-view";
 import { regionHref } from "./place-href";
 
@@ -19,14 +27,26 @@ export interface ContestSideView {
   key: string;
   role: ContestRole;
   name: string;
-  /** The side's own page in Places. */
-  href: string;
+  /** The side's own page in Places; null for a side the world list does not hold. */
+  href: string | null;
   /** The law register's key, when Solon holds that side's law. */
   lawAuthority: string | null;
-  /** The world list's slug of the side's own place. */
-  slug: string;
+  /** The world list's slug of the side's own place; null for a side the world list does not hold. */
+  slug: string | null;
   /** How Places identifies the side's place, so its records (a budget) can be found. */
   holder: PlaceRef | null;
+  /** The zones the side's role is stated for, by name; empty for the whole place. */
+  zones: { key: string; name: string }[];
+  /** The words the side's role rests on. */
+  basis: ContestQuote[];
+  /** The page listing the places the side's own hierarchy holds here, when it has one. */
+  listsHref: string | null;
+}
+
+export interface ContestZoneView {
+  key: string;
+  name: string;
+  definition: ContestQuote;
 }
 
 export interface ContestCell {
@@ -45,7 +65,15 @@ export interface ContestRow {
 export interface ContestView {
   slug: string;
   name: string;
+  /** The state the world list says regards the place as part of its territory. */
+  claimant: { name: string; href: string };
+  /** Whether the sources split who governs it: the page then quotes each side's basis. */
+  layered: boolean;
   sides: ContestSideView[];
+  /** The parts of the place a source draws, each with the words that define it. */
+  zones: ContestZoneView[];
+  /** How others describe the place, each in its own words. */
+  described: ContestDescription[];
   rows: ContestRow[];
   open: string | null;
   /** Questions with words from every side. */
@@ -92,21 +120,39 @@ export function contestView(
   const claimant = data.world.find((r) => r.code === place.claimedBy);
   if (!claimant) return null;
   const contest = data.contests.find((c) => c.place === slug);
-  const regionOf = (role: ContestRole) => (role === "governs" ? place : claimant);
-  const sides: ContestSideView[] = (
-    contest?.sides ?? [
-      { key: "governs", role: "governs" as const, lawAuthority: null },
-      { key: "claims", role: "claims" as const, lawAuthority: null },
-    ]
-  ).map((s) => ({
-    key: s.key,
-    role: s.role,
-    name: regionName(regionOf(s.role), locale),
-    href: sideHref(regionOf(s.role)),
-    lawAuthority: s.lawAuthority,
-    slug: regionOf(s.role).slug,
-    holder: holderOfRegion(regionOf(s.role)),
-  }));
+  const zoneName = new Map(
+    (contest?.zones ?? []).map((z) => [z.key, localized(z.name, locale)] as const),
+  );
+  // A side names its own place, or has names of its own, or is what the world list says.
+  const regionOf = (side: ContestSide): WorldRegion | null =>
+    side.place
+      ? (data.world.find((r) => r.slug === side.place) ?? null)
+      : side.names
+        ? null
+        : side.role === "claims"
+          ? claimant
+          : place;
+  const defaults: ContestSide[] = [
+    { key: "governs", role: "governs", lawAuthority: null, zones: [], basis: [] },
+    { key: "claims", role: "claims", lawAuthority: null, zones: [], basis: [] },
+  ];
+  const sides: ContestSideView[] = (contest?.sides ?? defaults).map((s) => {
+    const region = regionOf(s);
+    return {
+      key: s.key,
+      role: s.role,
+      name: region ? regionName(region, locale) : s.names ? localized(s.names, locale) : s.key,
+      href: region ? sideHref(region) : null,
+      lawAuthority: s.lawAuthority,
+      slug: region?.slug ?? null,
+      holder: region ? holderOfRegion(region) : null,
+      zones: s.zones.map((key) => ({ key, name: zoneName.get(key) ?? key })),
+      basis: s.basis,
+      listsHref: s.lists
+        ? `/places/by/${encodeURIComponent(s.lists.scheme)}/${encodeURIComponent(s.lists.value)}`
+        : null,
+    };
+  });
   const rows = data.topics.map((topic) => ({
     key: topic.key,
     label: localized(topic.label, locale),
@@ -121,7 +167,15 @@ export function contestView(
   return {
     slug,
     name: regionName(place, locale),
+    claimant: { name: regionName(claimant, locale), href: sideHref(claimant) },
+    layered: sides.some((s) => s.basis.length > 0),
     sides,
+    zones: (contest?.zones ?? []).map((z) => ({
+      key: z.key,
+      name: localized(z.name, locale),
+      definition: z.definition,
+    })),
+    described: contest?.described ?? [],
     rows,
     open: contest?.open ? localized(contest.open, locale) : null,
     compared: rows.filter((r) => r.cells.every((c) => c.provisions.length > 0)).length,
@@ -141,13 +195,12 @@ export interface ContestSummary {
 export function contestSummaries(locale: string, data: ContestData = DATA): ContestSummary[] {
   return claimedRegions(data.world).flatMap((region) => {
     const view = contestView(region.slug, locale, data);
-    const claimant = view?.sides.find((s) => s.role === "claims");
-    return view && claimant
+    return view
       ? [
           {
             slug: view.slug,
             name: view.name,
-            claimant: claimant.name,
+            claimant: view.claimant.name,
             compared: view.compared,
             topics: view.topics,
           },
@@ -161,13 +214,9 @@ export function contestNote(
   slug: string | null,
   locale: string,
   data: ContestData = DATA,
-): { claimant: { name: string; href: string }; href: string } | null {
+): { claimant: { name: string; href: string }; href: string; layered: boolean } | null {
   const view = slug ? contestView(slug, locale, data) : null;
-  const claimant = view?.sides.find((s) => s.role === "claims");
-  return view && claimant
-    ? {
-        claimant: { name: claimant.name, href: claimant.href },
-        href: `/places/contested/${view.slug}`,
-      }
+  return view
+    ? { claimant: view.claimant, href: `/places/contested/${view.slug}`, layered: view.layered }
     : null;
 }

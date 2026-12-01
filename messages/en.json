@@ -1421,7 +1421,8 @@
       "progressShort": "{compared} of {topics} compared",
       "role": {
         "governs": "Governs the place",
-        "claims": "Regards it as part of its territory"
+        "claims": "Regards it as part of its territory",
+        "administers": "Administers it, as the source below says"
       },
       "readLaw": "Read the law of {side} in Solon",
       "lawNotHeld": "Solon does not hold the law of {side} yet; the words below are quoted from the page named under each.",
@@ -1440,7 +1441,16 @@
         "notRead": "No budget has been read for {side} yet.",
         "open": "The whole budget of {side}"
       },
-      "proposeLaw": "Propose a change to the law of {side}"
+      "proposeLaw": "Propose a change to the law of {side}",
+      "introLayered": "Who governs {place}, who administers it and who regards it as part of its territory, each with the words that role rests on; then what each side's own text says on the same questions, quoted and sourced. Solon does not say which is right.",
+      "forZones": "For: {zones}",
+      "basisTitle": "What this rests on",
+      "zonesTitle": "The parts the sources draw",
+      "zonesIntro": "Each side's role above is stated for these parts, as the agreement quoted defines them.",
+      "describedTitle": "How others describe it",
+      "describedIntro": "In the words of the body named above each quotation: these are its words, not Solon's.",
+      "compareLayered": "Who governs it, who claims it, and their law side by side",
+      "listsPlaces": "The localities {side} lists here"
     },
     "profile": {
       "title": "At a glance",

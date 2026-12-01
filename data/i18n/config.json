@@ -1,4 +1,28 @@
 {
+  "\"Area A\" means the populated areas delineated by a red line and shaded in brown on attached map No. 1": {
+    "de": "«Gebiet A» bezeichnet die bewohnten Gebiete, die auf der beigefügten Karte Nr. 1 mit einer roten Linie umgrenzt und braun schraffiert sind",
+    "fr": "« Zone A » désigne les zones peuplées délimitées par une ligne rouge et ombrées en brun sur la carte n° 1 ci-jointe",
+    "it": "«Area A» indica le aree popolate delimitate da una linea rossa e ombreggiate in marrone sulla carta n. 1 allegata",
+    "ru": "«Зона A» означает населённые районы, обведённые красной линией и заштрихованные коричневым на прилагаемой карте № 1"
+  },
+  "\"Area B\" means the populated areas delineated by a red line and shaded in yellow on attached map No. 1, and the built-up area of the hamlets listed in Appendix 6 to Annex I": {
+    "de": "«Gebiet B» bezeichnet die bewohnten Gebiete, die auf der beigefügten Karte Nr. 1 mit einer roten Linie umgrenzt und gelb schraffiert sind, sowie das bebaute Gebiet der in Anhang 6 zu Annex I aufgeführten Weiler",
+    "fr": "« Zone B » désigne les zones peuplées délimitées par une ligne rouge et ombrées en jaune sur la carte n° 1 ci-jointe, ainsi que la zone bâtie des hameaux énumérés à l'appendice 6 de l'annexe I",
+    "it": "«Area B» indica le aree popolate delimitate da una linea rossa e ombreggiate in giallo sulla carta n. 1 allegata, e l'area edificata dei villaggi elencati nell'appendice 6 dell'allegato I",
+    "ru": "«Зона B» означает населённые районы, обведённые красной линией и заштрихованные жёлтым на прилагаемой карте № 1, а также застроенную территорию деревень, перечисленных в добавлении 6 к приложению I"
+  },
+  "\"Area C\" means areas of the West Bank outside Areas A and B, which, except for the issues that will be negotiated in the permanent status negotiations, will be gradually transferred to Palestinian jurisdiction in accordance with this Agreement.": {
+    "de": "«Gebiet C» bezeichnet die Gebiete des Westjordanlands ausserhalb der Gebiete A und B, die, mit Ausnahme der Fragen, die in den Verhandlungen über den endgültigen Status verhandelt werden, gemäss diesem Abkommen schrittweise in palästinensische Gerichtsbarkeit übergehen.",
+    "fr": "« Zone C » désigne les zones de la Cisjordanie situées hors des zones A et B, qui, à l'exception des questions qui seront négociées lors des négociations sur le statut permanent, seront progressivement transférées à la juridiction palestinienne conformément au présent Accord.",
+    "it": "«Area C» indica le aree della Cisgiordania al di fuori delle aree A e B che, eccetto le questioni che saranno negoziate nei negoziati sullo status permanente, saranno gradualmente trasferite alla giurisdizione palestinese conformemente al presente Accordo.",
+    "ru": "«Зона C» означает районы Западного берега за пределами зон A и B, которые, за исключением вопросов, подлежащих обсуждению на переговорах о постоянном статусе, будут постепенно переданы под палестинскую юрисдикцию в соответствии с настоящим Соглашением."
+  },
+  "(a) Every person is free to exit Israel.\n(b) Every Israeli citizen who is abroad is entitled to enter Israel.": {
+    "de": "(a) Jede Person ist frei, Israel zu verlassen.\n(b) Jede israelische Staatsbürgerin und jeder israelische Staatsbürger im Ausland hat das Recht, nach Israel einzureisen.",
+    "fr": "(a) Toute personne est libre de quitter Israël.\n(b) Tout citoyen israélien qui se trouve à l'étranger a le droit d'entrer en Israël.",
+    "it": "(a) Ogni persona è libera di uscire da Israele.\n(b) Ogni cittadino israeliano che si trova all'estero ha il diritto di entrare in Israele.",
+    "ru": "(a) Каждый человек свободен покинуть Израиль.\n(b) Каждый гражданин Израиля, находящийся за границей, имеет право въехать в Израиль."
+  },
   "1. Defending the Fatherland is the sacred duty of every citizen of the Republic of South Ossetia. […]\n2. A citizen of the Republic of South Ossetia is obliged to defend the interests of the state and to help strengthen its defence capability.": {
     "de": "1. Die Verteidigung des Vaterlandes ist heilige Pflicht jedes Bürgers der Republik Südossetien. […]\n2. Ein Bürger der Republik Südossetien ist verpflichtet, die Interessen des Staates zu verteidigen und zur Stärkung seiner Verteidigungsfähigkeit beizutragen.",
     "fr": "1. La défense de la Patrie est le devoir sacré de tout citoyen de la République d'Ossétie du Sud. […]\n2. Un citoyen de la République d'Ossétie du Sud est tenu de défendre les intérêts de l'État et de contribuer au renforcement de sa capacité de défense.",
@@ -11,11 +35,29 @@
     "it": "1. Chiunque si trovi legalmente nel territorio della Repubblica dell'Ossezia del Sud ha il diritto di circolarvi liberamente e di scegliere liberamente dove vivere, salvo nei casi previsti dalla legge.\n2. Ognuno ha il diritto di lasciare la Repubblica dell'Ossezia del Sud.\n3. I cittadini della Repubblica dell'Ossezia del Sud hanno il diritto di tornarvi senza ostacoli.",
     "ru": "1. Каждому, кто законно находится на территории Республики Южная Осетия, принадлежит право свободного передвижения по ее территории и свободного выбора места жительства, кроме случаев, оговоренных законом.\n2. Каждый имеет право выезжать за пределы Республики Южная Осетия.\n3. Граждане Республики Южная Осетия имеют право беспрепятственного возвращения в Республику Южная Осетия."
   },
+  "1. The Israel Defense Forces are the army of the State. […]\n4. The duty to serve in the army, and to enlist to the army shall be as prescribed by law, or by its force.": {
+    "de": "1. Die Israelischen Verteidigungsstreitkräfte sind die Armee des Staates. […]\n4. Die Pflicht, in der Armee zu dienen und sich zur Armee zu melden, ist durch Gesetz oder kraft Gesetzes bestimmt.",
+    "fr": "1. Les Forces de défense d'Israël sont l'armée de l'État. […]\n4. L'obligation de servir dans l'armée et de s'enrôler dans l'armée est fixée par la loi ou en vertu de celle-ci.",
+    "it": "1. Le Forze di difesa israeliane sono l'esercito dello Stato. […]\n4. L'obbligo di prestare servizio nell'esercito e di arruolarsi è stabilito dalla legge o in forza di essa.",
+    "ru": "1. Армия обороны Израиля является армией государства. […]\n4. Обязанность служить в армии и поступать в армию устанавливается законом или на его основании."
+  },
   "1. The Republic of South Ossetia has its own citizenship.\n2. A citizen of the Republic of South Ossetia cannot be deprived of citizenship or of the right to change it. The grounds and procedure for acquiring citizenship are set by a constitutional law.\n3. Dual citizenship is permitted in the Republic of South Ossetia.": {
     "de": "1. Die Republik Südossetien hat ihre eigene Staatsbürgerschaft.\n2. Einem Bürger der Republik Südossetien kann die Staatsbürgerschaft oder das Recht, sie zu wechseln, nicht entzogen werden. Gründe und Verfahren des Erwerbs der Staatsbürgerschaft bestimmt ein Verfassungsgesetz.\n3. In der Republik Südossetien ist die doppelte Staatsbürgerschaft zulässig.",
     "fr": "1. La République d'Ossétie du Sud a sa propre citoyenneté.\n2. Un citoyen de la République d'Ossétie du Sud ne peut être privé de sa citoyenneté ni du droit d'en changer. Les motifs et la procédure d'acquisition de la citoyenneté sont fixés par une loi constitutionnelle.\n3. La double citoyenneté est admise en République d'Ossétie du Sud.",
     "it": "1. La Repubblica dell'Ossezia del Sud ha una propria cittadinanza.\n2. Un cittadino della Repubblica dell'Ossezia del Sud non può essere privato della cittadinanza né del diritto di cambiarla. I motivi e la procedura di acquisto della cittadinanza sono stabiliti da una legge costituzionale.\n3. Nella Repubblica dell'Ossezia del Sud è ammessa la doppia cittadinanza.",
     "ru": "1. Республика Южная Осетия имеет свое гражданство.\n2. Гражданин Республики Южная Осетия не может быть лишен гражданства или права на его изменение. Основания и порядок приобретения гражданства определяются конституционным законом.\n3. В Республике Южная Осетия допускается двойное гражданство."
+  },
+  "1. The Syrian Arab Republic is an independent, fully sovereign state. It is an indivisible geographical and political unit, and no part of it may be relinquished. […]\n7. 1 - The State is committed to preserving the unity of Syrian territory, and criminalizes calls for division and secession, and requests for foreign intervention or external support.": {
+    "de": "1. Die Arabische Republik Syrien ist ein unabhängiger, voll souveräner Staat. Sie ist eine unteilbare geografische und politische Einheit, und kein Teil von ihr darf aufgegeben werden. […]\n7. 1 - Der Staat verpflichtet sich, die Einheit des syrischen Gebiets zu wahren, und stellt Aufrufe zu Teilung und Sezession sowie Ersuchen um ausländische Intervention oder Unterstützung von aussen unter Strafe.",
+    "fr": "1. La République arabe syrienne est un État indépendant et pleinement souverain. Elle constitue une unité géographique et politique indivisible, et aucune partie ne peut en être cédée. […]\n7. 1 - L'État s'engage à préserver l'unité du territoire syrien et incrimine les appels à la division et à la sécession ainsi que les demandes d'intervention étrangère ou de soutien extérieur.",
+    "it": "1. La Repubblica araba siriana è uno Stato indipendente e pienamente sovrano. È un'unità geografica e politica indivisibile, e nessuna sua parte può essere ceduta. […]\n7. 1 - Lo Stato si impegna a preservare l'unità del territorio siriano e punisce come reato gli appelli alla divisione e alla secessione e le richieste di intervento straniero o di sostegno esterno.",
+    "ru": "1. Сирийская Арабская Республика является независимым, полностью суверенным государством. Она представляет собой неделимое географическое и политическое единство, и ни одна её часть не может быть отчуждена. […]\n7. 1 - Государство обязуется сохранять единство сирийской территории и признаёт преступлением призывы к разделу и отделению, а также просьбы об иностранном вмешательстве или внешней поддержке."
+  },
+  "1. The complete and united Jerusalem is the capital of Israel. […]\n5. Inter alia, the limits of Jerusalem include, for the purpose of this Basic Law, the whole area described in the addendum to the declaration of the expansion of the limits of the Jerusalem municipality of 20 Sivan 5727 (June 28, 1967), that was issued under the Municipalities Ordinance.": {
+    "de": "1. Das vollständige und vereinte Jerusalem ist die Hauptstadt Israels. […]\n5. Unter anderem umfassen die Grenzen Jerusalems für die Zwecke dieses Grundgesetzes das gesamte Gebiet, das im Nachtrag zur Erklärung über die Erweiterung der Grenzen der Stadtgemeinde Jerusalem vom 20. Siwan 5727 (28. Juni 1967) beschrieben ist, die gestützt auf die Gemeindeverordnung erlassen wurde.",
+    "fr": "1. Jérusalem, entière et unifiée, est la capitale d'Israël. […]\n5. Entre autres, les limites de Jérusalem comprennent, aux fins de la présente Loi fondamentale, toute la zone décrite dans l'addendum à la déclaration d'extension des limites de la municipalité de Jérusalem du 20 Sivan 5727 (28 juin 1967), émise en vertu de l'Ordonnance sur les municipalités.",
+    "it": "1. Gerusalemme, completa e unita, è la capitale di Israele. […]\n5. Tra l'altro, i confini di Gerusalemme comprendono, ai fini della presente Legge fondamentale, l'intera area descritta nell'addendum alla dichiarazione di ampliamento dei confini del comune di Gerusalemme del 20 Sivan 5727 (28 giugno 1967), emanata in base all'Ordinanza sui comuni.",
+    "ru": "1. Полный и единый Иерусалим является столицей Израиля. […]\n5. В частности, границы Иерусалима для целей настоящего Основного закона включают всю территорию, описанную в приложении к декларации о расширении границ муниципалитета Иерусалима от 20 сивана 5727 года (28 июня 1967 года), изданной на основании Ордонанса о муниципалитетах."
   },
   "1. The tax rate is set at 12 percent, unless this article provides otherwise.": {
     "de": "1. Der Steuersatz beträgt 12 Prozent, sofern dieser Artikel nichts anderes vorsieht.",
@@ -40,6 +82,12 @@
     "fr": "3. L'imposition s'effectue au taux de 10 pour cent dans les cas non mentionnés aux paragraphes 1, 2 et 4 du présent article.",
     "it": "3. L'imposizione avviene all'aliquota del 10 per cento nei casi non indicati nei paragrafi 1, 2 e 4 del presente articolo.",
     "ru": "3. Налогообложение производится по налоговой ставке 10 процентов в случаях, не указанных в пунктах 1, 2 и 4 настоящей статьи."
+  },
+  "30. The People's Assembly shall undertake the following responsibilities: a. Proposing and approving laws. […]\n39. 1. The President of the Republic has the right to propose laws.": {
+    "de": "30. Die Volksversammlung nimmt folgende Aufgaben wahr: a. Gesetze vorschlagen und beschliessen. […]\n39. 1. Der Präsident der Republik hat das Recht, Gesetze vorzuschlagen.",
+    "fr": "30. L'Assemblée du peuple exerce les attributions suivantes : a. Proposer et adopter les lois. […]\n39. 1. Le Président de la République a le droit de proposer des lois.",
+    "it": "30. L'Assemblea del popolo svolge i seguenti compiti: a. Proporre e approvare leggi. […]\n39. 1. Il Presidente della Repubblica ha il diritto di proporre leggi.",
+    "ru": "30. Народное собрание выполняет следующие функции: a. Предложение и принятие законов. […]\n39. 1. Президент Республики имеет право предлагать законы."
   },
   "A citizen may give it up only on further conditions the law states (living abroad, making the declaration abroad, a fee), and once they are met the law does not leave the outcome to an authority's discretion.": {
     "de": "Man kann sie nur unter weiteren Bedingungen aufgeben, die das Gesetz nennt (Wohnsitz im Ausland, Erklärung im Ausland, eine Gebühr), und sind sie erfüllt, überlässt das Gesetz das Ergebnis nicht dem Ermessen einer Behörde.",
@@ -88,6 +136,12 @@
     "fr": "Un lieu n'est codé qu'à partir d'une lecture des dispositions qui imposent l'obligation ; un lieu non lu reste non codé, pas 0.",
     "it": "Un luogo è codificato solo da una lettura delle disposizioni che impongono l'obbligo; uno non letto resta non codificato, non 0.",
     "ru": "Место кодируется только по прочтении положений, устанавливающих обязанность; непрочитанное остаётся без кода, а не 0."
+  },
+  "A rate of 15% is levied on the taxable income of any legal entity.": {
+    "de": "Auf das steuerbare Einkommen jeder juristischen Person wird ein Satz von 15 % erhoben.",
+    "fr": "Un taux de 15 % est appliqué au revenu imposable de toute personne morale.",
+    "it": "Sul reddito imponibile di qualsiasi persona giuridica si applica un'aliquota del 15%.",
+    "ru": "С налогооблагаемого дохода любого юридического лица взимается налог по ставке 15 %."
   },
   "A refusal that only prevents statelessness does not count as discretion: international law expects it, and every point allows it.": {
     "de": "Eine Verweigerung, die nur die Staatenlosigkeit verhindert, gilt nicht als Ermessen: Das Völkerrecht erwartet sie, und jeder Punkt erlaubt sie.",
@@ -146,6 +200,54 @@
     "it": "Tutti i beni di una persona sono considerati venduti quando rinuncia alla cittadinanza o a una residenza di lunga durata, e la plusvalenza oltre una franchigia è tassata.",
     "ru": "Всё имущество человека считается проданным при отказе от гражданства или долгосрочного места жительства, и прирост сверх необлагаемой суммы облагается налогом."
   },
+  "Amended Basic Law, Art. 20": {
+    "de": "Geändertes Grundgesetz, Art. 20",
+    "fr": "Loi fondamentale amendée, art. 20",
+    "it": "Legge fondamentale emendata, art. 20",
+    "ru": "Изменённый основной закон, ст. 20"
+  },
+  "Amended Basic Law, Art. 28": {
+    "de": "Geändertes Grundgesetz, Art. 28",
+    "fr": "Loi fondamentale amendée, art. 28",
+    "it": "Legge fondamentale emendata, art. 28",
+    "ru": "Изменённый основной закон, ст. 28"
+  },
+  "Amended Basic Law, Art. 3": {
+    "de": "Geändertes Grundgesetz, Art. 3",
+    "fr": "Loi fondamentale amendée, art. 3",
+    "it": "Legge fondamentale emendata, art. 3",
+    "ru": "Изменённый основной закон, ст. 3"
+  },
+  "Amended Basic Law, Art. 56 para. 2": {
+    "de": "Geändertes Grundgesetz, Art. 56 Ziff. 2",
+    "fr": "Loi fondamentale amendée, art. 56, par. 2",
+    "it": "Legge fondamentale emendata, art. 56, par. 2",
+    "ru": "Изменённый основной закон, ст. 56, п. 2"
+  },
+  "Amended Basic Law, Art. 7": {
+    "de": "Geändertes Grundgesetz, Art. 7",
+    "fr": "Loi fondamentale amendée, art. 7",
+    "it": "Legge fondamentale emendata, art. 7",
+    "ru": "Изменённый основной закон, ст. 7"
+  },
+  "Amended Basic Law, Art. 70": {
+    "de": "Geändertes Grundgesetz, Art. 70",
+    "fr": "Loi fondamentale amendée, art. 70",
+    "it": "Legge fondamentale emendata, art. 70",
+    "ru": "Изменённый основной закон, ст. 70"
+  },
+  "Amended Basic Law, Art. 84": {
+    "de": "Geändertes Grundgesetz, Art. 84",
+    "fr": "Loi fondamentale amendée, art. 84",
+    "it": "Legge fondamentale emendata, art. 84",
+    "ru": "Изменённый основной закон, ст. 84"
+  },
+  "Amended Basic Law, Art. 88": {
+    "de": "Geändertes Grundgesetz, Art. 88",
+    "fr": "Loi fondamentale amendée, art. 88",
+    "it": "Legge fondamentale emendata, art. 88",
+    "ru": "Изменённый основной закон, ст. 88"
+  },
   "An example in Solon's configuration (version 1, 2026-11-09), built from OECD series. Not an index.": {
     "de": "Ein Beispiel in Solons Konfiguration (Version 1, 2026-11-09), aus OECD-Reihen gebildet. Kein Index.",
     "fr": "Un exemple dans la configuration de Solon (version 1, 2026-11-09), construit à partir de séries de l'OCDE. Pas un indice.",
@@ -182,10 +284,22 @@
     "it": "Allegato 3 alla legge sul bilancio dello Stato della Repubblica dell'Ossezia del Sud per il 2023: stanziamenti per sezione, come modificati",
     "ru": "Приложение 3 к Закону о государственном бюджете Республики Южная Осетия на 2023 год: ассигнования по разделам, с изменениями"
   },
+  "Application of Palestine for admission to membership in the United Nations (2011)": {
+    "de": "Antrag Palästinas auf Aufnahme als Mitglied der Vereinten Nationen (2011)",
+    "fr": "Demande d'admission de la Palestine à l'Organisation des Nations Unies (2011)",
+    "it": "Domanda di ammissione della Palestina alle Nazioni Unite (2011)",
+    "ru": "Заявление Палестины о приёме в члены Организации Объединённых Наций (2011)"
+  },
   "Arrears and recalculations on abolished taxes": {
     "de": "Rückstände und Neuberechnungen aufgehobener Steuern",
     "fr": "Arriérés et recalculs d'impôts abolis",
     "it": "Arretrati e ricalcoli di imposte abolite"
+  },
+  "As the ISF establishes control and stability, the Israel Defense Forces (IDF) will withdraw from the Gaza Strip based on standards, milestones, and timeframes linked to demilitarization that will be agreed between the IDF, ISF, the guarantors, and the United States, save for a security perimeter presence that will remain until Gaza is properly secure from any resurgent terror threat.": {
+    "de": "In dem Masse, wie die ISF Kontrolle und Stabilität herstellt, ziehen sich die Israelischen Verteidigungsstreitkräfte (IDF) aus dem Gazastreifen zurück, gestützt auf Standards, Etappenziele und Zeitrahmen in Verbindung mit der Entmilitarisierung, die zwischen den IDF, der ISF, den Garanten und den Vereinigten Staaten vereinbart werden, mit Ausnahme einer Präsenz an einem Sicherheitsperimeter, die bleibt, bis Gaza vor jeder wiederauflebenden Terrorbedrohung angemessen geschützt ist.",
+    "fr": "À mesure que l'ISF établit le contrôle et la stabilité, les Forces de défense israéliennes (FDI) se retireront de la bande de Gaza selon des normes, des étapes et des calendriers liés à la démilitarisation, qui seront convenus entre les FDI, l'ISF, les garants et les États-Unis, à l'exception d'une présence sur un périmètre de sécurité qui restera jusqu'à ce que Gaza soit correctement protégée contre toute résurgence de la menace terroriste.",
+    "it": "Man mano che l'ISF stabilisce controllo e stabilità, le Forze di difesa israeliane (IDF) si ritireranno dalla Striscia di Gaza in base a standard, tappe e tempi legati alla smilitarizzazione che saranno concordati tra le IDF, l'ISF, i garanti e gli Stati Uniti, salvo una presenza lungo un perimetro di sicurezza che resterà finché Gaza non sarà adeguatamente protetta da qualsiasi ripresa della minaccia terroristica.",
+    "ru": "По мере того как МСС устанавливают контроль и стабильность, Армия обороны Израиля (ЦАХАЛ) будет выводиться из сектора Газа на основе стандартов, этапов и сроков, связанных с демилитаризацией, которые будут согласованы между ЦАХАЛ, МСС, гарантами и Соединёнными Штатами, за исключением присутствия по периметру безопасности, которое сохранится до тех пор, пока Газа не будет должным образом защищена от любой возобновившейся террористической угрозы."
   },
   "Assumed yield on wealth": {
     "ru": "Предполагаемая доходность имущества"
@@ -212,6 +326,30 @@
   },
   "Basic wealth tax tariff": {
     "ru": "Базовый тариф налога на имущество"
+  },
+  "Basic-Law: Human Dignity and Liberty, Art. 6": {
+    "de": "Grundgesetz: Menschenwürde und Freiheit, Art. 6",
+    "fr": "Loi fondamentale : Dignité humaine et liberté, art. 6",
+    "it": "Legge fondamentale: Dignità umana e libertà, art. 6",
+    "ru": "Основной закон: Достоинство и свобода человека, ст. 6"
+  },
+  "Basic-Law: Jerusalem the Capital of Israel, Art. 1 and 5": {
+    "de": "Grundgesetz: Jerusalem, die Hauptstadt Israels, Art. 1 und 5",
+    "fr": "Loi fondamentale : Jérusalem, capitale d'Israël, art. 1 et 5",
+    "it": "Legge fondamentale: Gerusalemme capitale di Israele, art. 1 e 5",
+    "ru": "Основной закон: Иерусалим — столица Израиля, ст. 1 и 5"
+  },
+  "Basic-Law: The Military, Art. 1 and 4": {
+    "de": "Grundgesetz: Die Armee, Art. 1 und 4",
+    "fr": "Loi fondamentale : L'armée, art. 1 et 4",
+    "it": "Legge fondamentale: L'esercito, art. 1 e 4",
+    "ru": "Основной закон: Армия, ст. 1 и 4"
+  },
+  "Basic-Law: The State Economy, Art. 1 (a)": {
+    "de": "Grundgesetz: Die Staatswirtschaft, Art. 1 Abs. a",
+    "fr": "Loi fondamentale : L'économie de l'État, art. 1 (a)",
+    "it": "Legge fondamentale: L'economia dello Stato, art. 1 (a)",
+    "ru": "Основной закон: Государственное хозяйство, ст. 1 (a)"
   },
   "Broadcasting and publishing services": {
     "it": "Servizi di radiotelevisione ed editoria",
@@ -386,6 +524,12 @@
   "Confederation": {
     "ru": "Конфедерация"
   },
+  "Constitute Project (English translation; the authentic text is in Arabic)": {
+    "de": "Constitute Project (englische Übersetzung; der verbindliche Text ist arabisch)",
+    "fr": "Constitute Project (traduction anglaise ; le texte authentique est en arabe)",
+    "it": "Constitute Project (traduzione inglese; il testo autentico è in arabo)",
+    "ru": "Constitute Project (английский перевод; аутентичный текст — на арабском языке)"
+  },
   "Constitute Project (English translation; the authentic text is in Georgian)": {
     "de": "Constitute Project (englische Übersetzung; der verbindliche Text ist georgisch)",
     "fr": "Constitute Project (traduction anglaise ; le texte faisant foi est en géorgien)",
@@ -397,6 +541,12 @@
     "fr": "Constitute Project : Constitution de la Géorgie de 1995 avec amendements jusqu'en 2018, traduction anglaise",
     "it": "Constitute Project: Costituzione della Georgia del 1995 con emendamenti fino al 2018, traduzione inglese",
     "ru": "Constitute Project: Конституция Грузии 1995 года с поправками до 2018 года, английский перевод"
+  },
+  "Constitute Project: Palestine's Constitution of 2003 with Amendments through 2005 (the Amended Basic Law), English translation, as read": {
+    "de": "Constitute Project: Palästinas Verfassung von 2003 mit Änderungen bis 2005 (das geänderte Grundgesetz), englische Übersetzung, gelesen",
+    "fr": "Constitute Project : Constitution de la Palestine de 2003 avec amendements jusqu'en 2005 (la Loi fondamentale amendée), traduction anglaise, lu",
+    "it": "Constitute Project: Costituzione della Palestina del 2003 con emendamenti fino al 2005 (la Legge fondamentale emendata), traduzione inglese, letto",
+    "ru": "Constitute Project: Конституция Палестины 2003 года с поправками по 2005 год (Изменённый основной закон), английский перевод, прочитано"
   },
   "Constitution of the Principality of Liechtenstein, Art. 1; Federal Office of Topography swisstopo, official directory of localities": {
     "fr": "Constitution de la Principauté de Liechtenstein, art. 1 ; Office fédéral de topographie swisstopo, répertoire officiel des localités",
@@ -474,6 +624,48 @@
     "it": "Costituzione, art. 70",
     "ru": "Конституция, ст. 70"
   },
+  "ConstitutionNet (unofficial translation, marked as automated; the authentic text is in Arabic)": {
+    "de": "ConstitutionNet (inoffizielle Übersetzung, als automatisch bezeichnet; der verbindliche Text ist arabisch)",
+    "fr": "ConstitutionNet (traduction non officielle, signalée comme automatique ; le texte authentique est en arabe)",
+    "it": "ConstitutionNet (traduzione non ufficiale, indicata come automatica; il testo autentico è in arabo)",
+    "ru": "ConstitutionNet (неофициальный перевод, отмеченный как автоматический; аутентичный текст — на арабском языке)"
+  },
+  "ConstitutionNet: the Constitutional Declaration of the Syrian Arab Republic (13 March 2025), an unofficial English translation marked by its publisher as automated, as read": {
+    "de": "ConstitutionNet: die Verfassungserklärung der Arabischen Republik Syrien (13. März 2025), eine inoffizielle englische Übersetzung, von ihrem Herausgeber als automatisch bezeichnet, gelesen",
+    "fr": "ConstitutionNet : la Déclaration constitutionnelle de la République arabe syrienne (13 mars 2025), une traduction anglaise non officielle signalée par son éditeur comme automatique, lu",
+    "it": "ConstitutionNet: la Dichiarazione costituzionale della Repubblica araba siriana (13 marzo 2025), una traduzione inglese non ufficiale indicata dal suo editore come automatica, letto",
+    "ru": "ConstitutionNet: Конституционная декларация Сирийской Арабской Республики (13 марта 2025 года), неофициальный английский перевод, отмеченный издателем как автоматический, прочитано"
+  },
+  "Constitutional Declaration (2025), Art. 1": {
+    "de": "Verfassungserklärung (2025), Art. 1",
+    "fr": "Déclaration constitutionnelle (2025), art. 1",
+    "it": "Dichiarazione costituzionale (2025), art. 1",
+    "ru": "Конституционная декларация (2025), ст. 1"
+  },
+  "Constitutional Declaration (2025), Art. 1 and 7": {
+    "de": "Verfassungserklärung (2025), Art. 1 und 7",
+    "fr": "Déclaration constitutionnelle (2025), art. 1 et 7",
+    "it": "Dichiarazione costituzionale (2025), art. 1 e 7",
+    "ru": "Конституционная декларация (2025), ст. 1 и 7"
+  },
+  "Constitutional Declaration (2025), Art. 13 para. 3": {
+    "de": "Verfassungserklärung (2025), Art. 13 Abs. 3",
+    "fr": "Déclaration constitutionnelle (2025), art. 13, par. 3",
+    "it": "Dichiarazione costituzionale (2025), art. 13, par. 3",
+    "ru": "Конституционная декларация (2025), ст. 13, п. 3"
+  },
+  "Constitutional Declaration (2025), Art. 30 and 39": {
+    "de": "Verfassungserklärung (2025), Art. 30 und 39",
+    "fr": "Déclaration constitutionnelle (2025), art. 30 et 39",
+    "it": "Dichiarazione costituzionale (2025), art. 30 e 39",
+    "ru": "Конституционная декларация (2025), ст. 30 и 39"
+  },
+  "Constitutional Declaration (2025), Art. 9 para. 1": {
+    "de": "Verfassungserklärung (2025), Art. 9 Abs. 1",
+    "fr": "Déclaration constitutionnelle (2025), art. 9, par. 1",
+    "it": "Dichiarazione costituzionale (2025), art. 9, par. 1",
+    "ru": "Конституционная декларация (2025), ст. 9, п. 1"
+  },
   "Country": {
     "ru": "Страна"
   },
@@ -510,9 +702,21 @@
     "fr": "Droits et frais de douane",
     "it": "Dazi e diritti doganali"
   },
+  "Decides that the Israeli decision to impose its laws, jurisdiction and administration in the occupied Syrian Golan Heights is null and void and without international legal effect;": {
+    "de": "beschliesst, dass der israelische Beschluss, seine Gesetze, seine Gerichtsbarkeit und seine Verwaltung auf die besetzten syrischen Golanhöhen auszudehnen, null und nichtig und ohne völkerrechtliche Wirkung ist;",
+    "fr": "Décide que la décision israélienne d'imposer ses lois, sa juridiction et son administration dans le territoire occupé des hauteurs du Golan syrien est nulle et non avenue et sans effet juridique sur le plan international ;",
+    "it": "Decide che la decisione israeliana di imporre le proprie leggi, la propria giurisdizione e la propria amministrazione sulle alture del Golan siriano occupate è nulla e priva di effetto giuridico internazionale;",
+    "ru": "постановляет, что решение Израиля распространить свои законы, юрисдикцию и управление на оккупированные сирийские Голанские высоты является недействительным и не имеет международно-правовой силы;"
+  },
   "Defence n.e.c.": {
     "it": "Difesa n.a.c.",
     "ru": "Оборона, не отнесённая к другим категориям"
+  },
+  "Determines that all legislative and administrative measures and actions taken by Israel, the occupying Power, which have altered or purport to alter the character and status of the Holy City of Jerusalem, and in particular the recent \"basic law\" on Jerusalem, are null and void and must be rescinded forthwith;": {
+    "de": "stellt fest, dass alle gesetzgeberischen und administrativen Massnahmen und Handlungen Israels, der Besatzungsmacht, die den Charakter und den Status der Heiligen Stadt Jerusalem geändert haben oder ändern sollen, und insbesondere das jüngste «Grundgesetz» über Jerusalem, null und nichtig sind und unverzüglich rückgängig gemacht werden müssen;",
+    "fr": "Constate que toutes les mesures et dispositions législatives et administratives prises par Israël, la puissance occupante, qui ont modifié ou visent à modifier le caractère et le statut de la Ville sainte de Jérusalem, et en particulier la récente « loi fondamentale » sur Jérusalem, sont nulles et non avenues et doivent être rapportées immédiatement ;",
+    "it": "Stabilisce che tutte le misure e le azioni legislative e amministrative adottate da Israele, la potenza occupante, che hanno alterato o intendono alterare il carattere e lo status della Città santa di Gerusalemme, e in particolare la recente «legge fondamentale» su Gerusalemme, sono nulle e prive di effetto e devono essere revocate immediatamente;",
+    "ru": "определяет, что все законодательные и административные меры и действия, предпринятые Израилем, оккупирующей державой, которые изменили или имеют целью изменить характер и статус Святого города Иерусалима, и в частности недавний «основной закон» об Иерусалиме, являются недействительными и должны быть немедленно отменены;"
   },
   "District": {
     "ru": "Округ"
@@ -577,6 +781,12 @@
     "it": "Obbligo, con scelta del fornitore",
     "ru": "Обязанность с выбором поставщика"
   },
+  "Each Member of the Council shall have the following rights: […] To propose laws. Rejected proposals may not be resubmitted within the same term.": {
+    "de": "Jedes Mitglied des Rates hat folgende Rechte: […] Gesetze vorzuschlagen. Abgelehnte Vorschläge dürfen in derselben Amtszeit nicht erneut eingebracht werden.",
+    "fr": "Chaque membre du Conseil a les droits suivants : […] Proposer des lois. Les propositions rejetées ne peuvent être présentées à nouveau au cours de la même législature.",
+    "it": "Ogni membro del Consiglio ha i seguenti diritti: […] Proporre leggi. Le proposte respinte non possono essere ripresentate nella stessa legislatura.",
+    "ru": "Каждый член Совета имеет следующие права: […] Предлагать законы. Отклонённые предложения не могут быть внесены повторно в течение того же срока полномочий."
+  },
   "Economic affairs n.e.c.": {
     "it": "Affari economici n.a.c.",
     "ru": "Экономические вопросы, не отнесённые к другим категориям"
@@ -593,6 +803,12 @@
   "Education not definable by level": {
     "it": "Istruzione non definibile per livello",
     "ru": "Образование, не подразделяемое по уровням"
+  },
+  "Employees who are working in Palestine are subject to tax on their wages, salaries, and benefits according to the following yearly brackets and rates: From 1 to 75,000 Israeli shekels (ILS): 5% From ILS 75,001 to ILS 150,000: 10% From ILS 150,001 and above: 15%": {
+    "de": "Angestellte, die in Palästina arbeiten, werden auf ihre Löhne, Gehälter und Leistungen nach folgenden Jahresstufen und Sätzen besteuert: von 1 bis 75 000 israelischen Schekel (ILS): 5 %; von ILS 75 001 bis ILS 150 000: 10 %; ab ILS 150 001: 15 %",
+    "fr": "Les salariés qui travaillent en Palestine sont imposés sur leurs salaires, traitements et avantages selon les tranches et taux annuels suivants : de 1 à 75 000 shekels israéliens (ILS) : 5 % ; de 75 001 à 150 000 ILS : 10 % ; à partir de 150 001 ILS : 15 %",
+    "it": "I dipendenti che lavorano in Palestina sono tassati su salari, stipendi e benefici secondo i seguenti scaglioni e aliquote annuali: da 1 a 75.000 shekel israeliani (ILS): 5%; da 75.001 a 150.000 ILS: 10%; da 150.001 ILS in su: 15%",
+    "ru": "Работники, работающие в Палестине, облагаются налогом на заработную плату, оклады и льготы по следующим годовым ступеням и ставкам: от 1 до 75 000 израильских шекелей (ILS): 5 %; от 75 001 до 150 000 ILS: 10 %; от 150 001 ILS: 15 %"
   },
   "Environmental protection": {
     "de": "Umweltschutz",
@@ -697,12 +913,24 @@
     "it": "Aiuti militari all'estero",
     "ru": "Военная помощь зарубежным странам"
   },
+  "Freedom of residence and movement shall be guaranteed within the limits of the law.": {
+    "de": "Die Freiheit des Aufenthalts und der Bewegung wird in den Grenzen des Gesetzes gewährleistet.",
+    "fr": "La liberté de résidence et de circulation est garantie dans les limites de la loi.",
+    "it": "La libertà di residenza e di movimento è garantita nei limiti della legge.",
+    "ru": "Свобода выбора места жительства и передвижения гарантируется в пределах закона."
+  },
   "Fuel and energy": {
     "it": "Combustibili ed energia",
     "ru": "Топливо и энергетика"
   },
   "Further cantonal multiplier": {
     "ru": "Дополнительный кантональный коэффициент"
+  },
+  "Furthermore, the vast majority of the international community has stood in support of our inalienable rights as a people, including to statehood, by according bilateral recognition to the State of Palestine on the basis of the 4 June 1967 borders, with East Jerusalem as its capital […]": {
+    "de": "Darüber hinaus hat die grosse Mehrheit der internationalen Gemeinschaft unsere unveräusserlichen Rechte als Volk, einschliesslich des Rechts auf Staatlichkeit, unterstützt, indem sie den Staat Palästina auf der Grundlage der Grenzen vom 4. Juni 1967 mit Ostjerusalem als Hauptstadt bilateral anerkannt hat […]",
+    "fr": "En outre, la grande majorité de la communauté internationale a soutenu nos droits inaliénables en tant que peuple, y compris le droit à un État, en accordant une reconnaissance bilatérale à l'État de Palestine sur la base des frontières du 4 juin 1967, avec Jérusalem-Est pour capitale […]",
+    "it": "Inoltre, la grande maggioranza della comunità internazionale ha sostenuto i nostri diritti inalienabili come popolo, compreso il diritto a uno Stato, accordando il riconoscimento bilaterale allo Stato di Palestina sulla base dei confini del 4 giugno 1967, con Gerusalemme Est come capitale […]",
+    "ru": "Кроме того, подавляющее большинство международного сообщества поддержало наши неотъемлемые права как народа, включая право на государственность, признав в двустороннем порядке Государство Палестина на основе границ 4 июня 1967 года со столицей в Восточном Иерусалиме […]"
   },
   "General economic, commercial and labour affairs": {
     "it": "Affari economici, commerciali e del lavoro in generale",
@@ -732,6 +960,12 @@
     "fr": "Renoncer à la citoyenneté",
     "it": "Rinunciare alla cittadinanza",
     "ru": "Отказ от гражданства"
+  },
+  "Golan Heights Law (1981), Art. 1": {
+    "de": "Golanhöhen-Gesetz (1981), Art. 1",
+    "fr": "Loi sur le plateau du Golan (1981), art. 1",
+    "it": "Legge sulle alture del Golan (1981), art. 1",
+    "ru": "Закон о Голанских высотах (1981), ст. 1"
   },
   "Grants from non-state organisations": {
     "de": "Zuwendungen nichtstaatlicher Organisationen",
@@ -801,11 +1035,65 @@
     "it": "Tariffa dell'imposta sul reddito",
     "ru": "Тариф подоходного налога"
   },
+  "Interim Agreement on the West Bank and the Gaza Strip (1995), Art. XI para. 1": {
+    "de": "Interimsabkommen über das Westjordanland und den Gazastreifen (1995), Art. XI Abs. 1",
+    "fr": "Accord intérimaire sur la Cisjordanie et la bande de Gaza (1995), art. XI, par. 1",
+    "it": "Accordo interinale sulla Cisgiordania e la Striscia di Gaza (1995), art. XI, par. 1",
+    "ru": "Временное соглашение о Западном береге и секторе Газа (1995), ст. XI, п. 1"
+  },
+  "Interim Agreement on the West Bank and the Gaza Strip (1995), Art. XI para. 3 (a)": {
+    "de": "Interimsabkommen über das Westjordanland und den Gazastreifen (1995), Art. XI Abs. 3 Bst. a",
+    "fr": "Accord intérimaire sur la Cisjordanie et la bande de Gaza (1995), art. XI, par. 3 (a)",
+    "it": "Accordo interinale sulla Cisgiordania e la Striscia di Gaza (1995), art. XI, par. 3 (a)",
+    "ru": "Временное соглашение о Западном береге и секторе Газа (1995), ст. XI, п. 3 (a)"
+  },
+  "Interim Agreement on the West Bank and the Gaza Strip (1995), Art. XI para. 3 (b)": {
+    "de": "Interimsabkommen über das Westjordanland und den Gazastreifen (1995), Art. XI Abs. 3 Bst. b",
+    "fr": "Accord intérimaire sur la Cisjordanie et la bande de Gaza (1995), art. XI, par. 3 (b)",
+    "it": "Accordo interinale sulla Cisgiordania e la Striscia di Gaza (1995), art. XI, par. 3 (b)",
+    "ru": "Временное соглашение о Западном береге и секторе Газа (1995), ст. XI, п. 3 (b)"
+  },
+  "Interim Agreement on the West Bank and the Gaza Strip (1995), Art. XI para. 3 (c)": {
+    "de": "Interimsabkommen über das Westjordanland und den Gazastreifen (1995), Art. XI Abs. 3 Bst. c",
+    "fr": "Accord intérimaire sur la Cisjordanie et la bande de Gaza (1995), art. XI, par. 3 (c)",
+    "it": "Accordo interinale sulla Cisgiordania e la Striscia di Gaza (1995), art. XI, par. 3 (c)",
+    "ru": "Временное соглашение о Западном береге и секторе Газа (1995), ст. XI, п. 3 (c)"
+  },
+  "Interim Agreement on the West Bank and the Gaza Strip (1995), Art. XVII para. 2": {
+    "de": "Interimsabkommen über das Westjordanland und den Gazastreifen (1995), Art. XVII Abs. 2",
+    "fr": "Accord intérimaire sur la Cisjordanie et la bande de Gaza (1995), art. XVII, par. 2",
+    "it": "Accordo interinale sulla Cisgiordania e la Striscia di Gaza (1995), art. XVII, par. 2",
+    "ru": "Временное соглашение о Западном береге и секторе Газа (1995), ст. XVII, п. 2"
+  },
+  "Interim Agreement on the West Bank and the Gaza Strip (1995), Art. XVII para. 4": {
+    "de": "Interimsabkommen über das Westjordanland und den Gazastreifen (1995), Art. XVII Abs. 4",
+    "fr": "Accord intérimaire sur la Cisjordanie et la bande de Gaza (1995), art. XVII, par. 4",
+    "it": "Accordo interinale sulla Cisgiordania e la Striscia di Gaza (1995), art. XVII, par. 4",
+    "ru": "Временное соглашение о Западном береге и секторе Газа (1995), ст. XVII, п. 4"
+  },
   "Internal Revenue Service, Rev. Proc. 2025-32, sections 4.01 and 4.14": {
     "de": "Internal Revenue Service, Rev. Proc. 2025-32, Abschnitte 4.01 und 4.14",
     "fr": "Internal Revenue Service, Rev. Proc. 2025-32, sections 4.01 et 4.14",
     "it": "Internal Revenue Service, Rev. Proc. 2025-32, sezioni 4.01 e 4.14",
     "ru": "Налоговое управление США (IRS), Rev. Proc. 2025-32, разделы 4.01 и 4.14"
+  },
+  "Jerusalem is the capital of Palestine.": {
+    "de": "Jerusalem ist die Hauptstadt Palästinas.",
+    "fr": "Jérusalem est la capitale de la Palestine.",
+    "it": "Gerusalemme è la capitale della Palestina.",
+    "ru": "Иерусалим является столицей Палестины."
+  },
+  "Jewish Virtual Library (English translation; the authentic text is in Hebrew)": {
+    "de": "Jewish Virtual Library (englische Übersetzung; der verbindliche Text ist hebräisch)",
+    "fr": "Jewish Virtual Library (traduction anglaise ; le texte authentique est en hébreu)",
+    "it": "Jewish Virtual Library (traduzione inglese; il testo autentico è in ebraico)",
+    "ru": "Jewish Virtual Library (английский перевод; аутентичный текст — на иврите)"
+  },
+  "Jewish Virtual Library: the Golan Heights Law (14 December 1981), English translation, as read": {
+    "de": "Jewish Virtual Library: das Golanhöhen-Gesetz (14. Dezember 1981), englische Übersetzung, gelesen",
+    "fr": "Jewish Virtual Library : la loi sur le plateau du Golan (14 décembre 1981), traduction anglaise, lu",
+    "it": "Jewish Virtual Library: la legge sulle alture del Golan (14 dicembre 1981), traduzione inglese, letto",
+    "ru": "Jewish Virtual Library: Закон о Голанских высотах (14 декабря 1981 года), английский перевод, прочитано"
   },
   "Law courts": {
     "it": "Tribunali",
@@ -893,6 +1181,12 @@
   "Net social contributions, revenue": {
     "it": "Contributi sociali netti, entrate",
     "ru": "Чистые социальные взносы, доходы"
+  },
+  "No Palestinian may be deported from the homeland, prevented or prohibited from returning to or leaving it, deprived of his citizenship, or handed over to any foreign entity.": {
+    "de": "Kein Palästinenser darf aus der Heimat ausgewiesen, an der Rückkehr in sie oder am Verlassen gehindert oder davon abgehalten, seiner Staatsbürgerschaft beraubt oder einer ausländischen Stelle ausgeliefert werden.",
+    "fr": "Aucun Palestinien ne peut être expulsé de la patrie, empêché ou interdit d'y revenir ou de la quitter, privé de sa citoyenneté, ou livré à une entité étrangère.",
+    "it": "Nessun palestinese può essere espulso dalla patria, impedito o vietato di farvi ritorno o di lasciarla, privato della cittadinanza o consegnato a un'entità straniera.",
+    "ru": "Ни один палестинец не может быть выслан с родины, лишён возможности или права вернуться на неё или покинуть её, лишён гражданства или выдан какому-либо иностранному образованию."
   },
   "No duty": {
     "de": "Keine Pflicht",
@@ -999,6 +1293,12 @@
     "de": "Kostenpflichtige Leistungen und Erstattung staatlicher Kosten",
     "fr": "Services payants et remboursement des frais de l'État",
     "it": "Servizi a pagamento e rimborso dei costi dello Stato"
+  },
+  "Palestinian citizenship shall be regulated by law.": {
+    "de": "Die palästinensische Staatsbürgerschaft wird durch Gesetz geregelt.",
+    "fr": "La citoyenneté palestinienne est régie par la loi.",
+    "it": "La cittadinanza palestinese è regolata dalla legge.",
+    "ru": "Палестинское гражданство регулируется законом."
   },
   "Parish per-head tax": {
     "ru": "Подушный налог прихода"
@@ -1129,11 +1429,29 @@
     "it": "Ordine pubblico e sicurezza n.a.c.",
     "ru": "Общественный порядок и безопасность, не отнесённые к другим категориям"
   },
+  "Public taxes and duties shall be imposed, amended and repealed only by law. No one may be totally or partially exempted, except in circumstances prescribed by law.": {
+    "de": "Öffentliche Steuern und Abgaben werden nur durch Gesetz eingeführt, geändert und aufgehoben. Niemand darf ganz oder teilweise davon befreit werden, ausser in den vom Gesetz vorgesehenen Fällen.",
+    "fr": "Les impôts et taxes publics ne sont institués, modifiés et abrogés que par la loi. Nul ne peut en être exempté, totalement ou partiellement, sauf dans les cas prévus par la loi.",
+    "it": "Le imposte e i tributi pubblici sono istituiti, modificati e abrogati solo per legge. Nessuno può esserne esentato, in tutto o in parte, se non nei casi previsti dalla legge.",
+    "ru": "Государственные налоги и сборы устанавливаются, изменяются и отменяются только законом. Никто не может быть полностью или частично освобождён от них, кроме случаев, предусмотренных законом."
+  },
   "PwC Worldwide Tax Summaries: Georgia (reviewed 2 September 2026), a summary of the law and not the law, as read": {
     "de": "PwC Worldwide Tax Summaries: Georgien (geprüft am 2. September 2026), eine Zusammenfassung des Rechts und nicht das Recht",
     "fr": "PwC Worldwide Tax Summaries : Géorgie (revu le 2 septembre 2026), un résumé de la loi et non la loi",
     "it": "PwC Worldwide Tax Summaries: Georgia (rivisto il 2 settembre 2026), una sintesi della legge e non la legge",
     "ru": "PwC Worldwide Tax Summaries: Грузия (проверено 2 сентября 2026), изложение закона, а не сам закон"
+  },
+  "PwC Worldwide Tax Summaries: Israel (reviewed 29 June 2026), a summary of the law and not the law, as read": {
+    "de": "PwC Worldwide Tax Summaries: Israel (geprüft am 29. Juni 2026), eine Zusammenfassung des Rechts und nicht das Recht, gelesen",
+    "fr": "PwC Worldwide Tax Summaries : Israël (revu le 29 juin 2026), un résumé du droit et non le droit, lu",
+    "it": "PwC Worldwide Tax Summaries: Israele (rivisto il 29 giugno 2026), una sintesi del diritto e non il diritto, letto",
+    "ru": "PwC Worldwide Tax Summaries: Израиль (проверено 29 июня 2026 года), обзор права, а не само право, прочитано"
+  },
+  "PwC Worldwide Tax Summaries: Palestinian territories (reviewed 12 August 2026), a summary of the law and not the law, as read": {
+    "de": "PwC Worldwide Tax Summaries: Palästinensische Gebiete (geprüft am 12. August 2026), eine Zusammenfassung des Rechts und nicht das Recht, gelesen",
+    "fr": "PwC Worldwide Tax Summaries : Territoires palestiniens (revu le 12 août 2026), un résumé du droit et non le droit, lu",
+    "it": "PwC Worldwide Tax Summaries: Territori palestinesi (rivisto il 12 agosto 2026), una sintesi del diritto e non il diritto, letto",
+    "ru": "PwC Worldwide Tax Summaries: Палестинские территории (проверено 12 августа 2026 года), обзор права, а не само право, прочитано"
   },
   "R&D Defence": {
     "it": "R&S Difesa",
@@ -1174,6 +1492,12 @@
   "R&D Social protection": {
     "it": "R&S Protezione sociale",
     "ru": "НИОКР в области социальной защиты"
+  },
+  "Reaffirms that the establishment by Israel of settlements in the Palestinian territory occupied since 1967, including East Jerusalem, has no legal validity and constitutes a flagrant violation under international law and a major obstacle to the achievement of the two-State solution and a just, lasting and comprehensive peace;": {
+    "de": "bekräftigt, dass die Errichtung von Siedlungen durch Israel in dem seit 1967 besetzten palästinensischen Gebiet einschliesslich Ostjerusalems keine Rechtsgültigkeit besitzt und einen flagranten Verstoss gegen das Völkerrecht und ein grosses Hindernis für die Verwirklichung der Zwei-Staaten-Lösung und eines gerechten, dauerhaften und umfassenden Friedens darstellt;",
+    "fr": "Réaffirme que la création par Israël de colonies de peuplement dans le Territoire palestinien occupé depuis 1967, y compris Jérusalem-Est, n'a aucun fondement en droit et constitue une violation flagrante du droit international et un obstacle majeur à la réalisation de la solution des deux États et à l'instauration d'une paix globale, juste et durable ;",
+    "it": "Riafferma che la creazione da parte di Israele di insediamenti nel territorio palestinese occupato dal 1967, compresa Gerusalemme Est, non ha validità giuridica e costituisce una flagrante violazione del diritto internazionale e un grave ostacolo alla realizzazione della soluzione a due Stati e di una pace giusta, duratura e globale;",
+    "ru": "вновь подтверждает, что создание Израилем поселений на палестинской территории, оккупированной с 1967 года, включая Восточный Иерусалим, не имеет юридической силы и является вопиющим нарушением международного права и главным препятствием на пути к достижению решения на основе принципа сосуществования двух государств и справедливого, прочного и всеобъемлющего мира;"
   },
   "Rebate on the income tax": {
     "ru": "Скидка с подоходного налога"
@@ -1399,6 +1723,12 @@
   "Taxable wealth (optional)": {
     "ru": "Налогооблагаемое имущество (необязательно)"
   },
+  "Taxation of individuals is imposed in graduated rates ranging up to 47%. Additionally, a 3% surtax applies on annual taxable income exceeding ILS 721,560, resulting in a 50% maximum income tax rate.": {
+    "de": "Natürliche Personen werden zu progressiven Sätzen von bis zu 47 % besteuert. Zusätzlich gilt auf das jährliche steuerbare Einkommen über ILS 721 560 ein Zuschlag von 3 %, was einen Höchstsatz der Einkommenssteuer von 50 % ergibt.",
+    "fr": "Les personnes physiques sont imposées à des taux progressifs allant jusqu'à 47 %. En outre, une surtaxe de 3 % s'applique au revenu imposable annuel dépassant 721 560 ILS, ce qui donne un taux maximal d'impôt sur le revenu de 50 %.",
+    "it": "Le persone fisiche sono tassate con aliquote progressive fino al 47%. Inoltre, una sovrattassa del 3% si applica al reddito imponibile annuo superiore a 721.560 ILS, per un'aliquota massima dell'imposta sul reddito del 50%.",
+    "ru": "Физические лица облагаются налогом по прогрессивным ставкам до 47 %. Кроме того, на годовой налогооблагаемый доход свыше 721 560 ILS взимается надбавка в 3 %, что даёт максимальную ставку подоходного налога 50 %."
+  },
   "Taxes and payments for the use of natural resources": {
     "de": "Steuern und Abgaben für die Nutzung natürlicher Ressourcen",
     "fr": "Impôts et redevances pour l'utilisation des ressources naturelles",
@@ -1422,9 +1752,21 @@
     "fr": "Impôts sur le revenu global (régimes spéciaux pour les petites entreprises)",
     "it": "Imposte sul reddito complessivo (regimi speciali per le piccole imprese)"
   },
+  "Taxes, mandatory loans and other mandatory payments, shall not be introduced, and their rates shall not be changed, save by law, or on its basis. The same applies to fees.": {
+    "de": "Steuern, Zwangsanleihen und andere Pflichtzahlungen dürfen nur durch Gesetz oder auf seiner Grundlage eingeführt und in ihren Sätzen geändert werden. Dasselbe gilt für Gebühren.",
+    "fr": "Les impôts, emprunts obligatoires et autres paiements obligatoires ne peuvent être institués, ni leurs taux modifiés, que par la loi ou sur son fondement. Il en va de même des redevances.",
+    "it": "Imposte, prestiti obbligatori e altri pagamenti obbligatori non possono essere istituiti, né le loro aliquote modificate, se non per legge o sulla sua base. Lo stesso vale per le tasse.",
+    "ru": "Налоги, обязательные займы и другие обязательные платежи не вводятся, и их ставки не изменяются иначе как законом или на его основании. То же относится к сборам."
+  },
   "Tertiary education": {
     "it": "Istruzione terziaria",
     "ru": "Высшее образование"
+  },
+  "The 2025 current rate of VAT is 18%.": {
+    "de": "Der geltende Mehrwertsteuersatz 2025 beträgt 18 %.",
+    "fr": "Le taux de TVA en vigueur en 2025 est de 18 %.",
+    "it": "L'aliquota IVA vigente nel 2025 è del 18%.",
+    "ru": "Действующая в 2025 году ставка НДС составляет 18 %."
   },
   "The CIT rate is a flat 15%. […] From 1 January 2017, Georgia adopted the Estonian model of CIT, under which retained profits are no longer taxable until they are distributed.": {
     "de": "Der Körperschaftsteuersatz beträgt einheitlich 15 %. […] Seit dem 1. Januar 2017 wendet Georgien das estnische Modell der Körperschaftsteuer an, nach dem einbehaltene Gewinne erst bei ihrer Ausschüttung besteuert werden.",
@@ -1432,14 +1774,86 @@
     "it": "L'aliquota dell'imposta sulle società è unica al 15%. […] Dal 1º gennaio 2017 la Georgia ha adottato il modello estone, in base al quale gli utili non distribuiti non sono tassati finché non vengono distribuiti.",
     "ru": "Ставка налога на прибыль — единая, 15%. […] С 1 января 2017 года Грузия применяет эстонскую модель налога на прибыль, при которой нераспределённая прибыль не облагается налогом, пока она не распределена."
   },
+  "The Council of Ministers shall have the right to transmit draft laws to the Legislative Council, to issue regulations and to take necessary actions to implement laws.": {
+    "de": "Der Ministerrat hat das Recht, dem Legislativrat Gesetzesentwürfe zu übermitteln, Verordnungen zu erlassen und die zur Ausführung der Gesetze notwendigen Massnahmen zu treffen.",
+    "fr": "Le Conseil des ministres a le droit de transmettre des projets de loi au Conseil législatif, d'édicter des règlements et de prendre les mesures nécessaires à l'application des lois.",
+    "it": "Il Consiglio dei ministri ha il diritto di trasmettere progetti di legge al Consiglio legislativo, di emanare regolamenti e di adottare le misure necessarie per dare attuazione alle leggi.",
+    "ru": "Совет министров имеет право направлять законопроекты в Законодательный совет, издавать постановления и принимать необходимые меры для исполнения законов."
+  },
   "The Government, a Member of Parliament, a parliamentary faction, a parliamentary committee, the supreme representative bodies of the Autonomous Republics of Abkhazia and Ajara, and not less than 25 000 voters shall have the right of legislative initiative.": {
     "de": "Das Recht der Gesetzesinitiative haben die Regierung, ein Mitglied des Parlaments, eine Parlamentsfraktion, ein Parlamentsausschuss, die obersten Vertretungsorgane der Autonomen Republiken Abchasien und Adscharien sowie nicht weniger als 25 000 Wählerinnen und Wähler.",
     "fr": "Le Gouvernement, un membre du Parlement, une faction parlementaire, une commission parlementaire, les organes représentatifs suprêmes des Républiques autonomes d'Abkhazie et d'Adjarie, et au moins 25 000 électeurs ont le droit d'initiative législative.",
     "it": "Il Governo, un membro del Parlamento, una fazione parlamentare, una commissione parlamentare, gli organi rappresentativi supremi delle Repubbliche autonome di Abcasia e Agiaria e non meno di 25 000 elettori hanno il diritto di iniziativa legislativa.",
     "ru": "Правом законодательной инициативы обладают Правительство, член Парламента, парламентская фракция, комитет Парламента, высшие представительные органы Автономных Республик Абхазия и Аджария, а также не менее 25 000 избирателей."
   },
+  "The Knesset (unofficial English translation by Dr. Sheila Hattis Rolef; the authentic text is in Hebrew)": {
+    "de": "Die Knesset (inoffizielle englische Übersetzung von Dr. Sheila Hattis Rolef; der verbindliche Text ist hebräisch)",
+    "fr": "La Knesset (traduction anglaise non officielle de Dr Sheila Hattis Rolef ; le texte authentique est en hébreu)",
+    "it": "La Knesset (traduzione inglese non ufficiale della dott.ssa Sheila Hattis Rolef; il testo autentico è in ebraico)",
+    "ru": "Кнессет (неофициальный английский перевод д-ра Шейлы Хаттис Ролеф; аутентичный текст — на иврите)"
+  },
+  "The Knesset: Basic-Law: Human Dignity and Liberty, unofficial English translation including the amendments adopted through 1 May 2022, as read": {
+    "de": "Die Knesset: Grundgesetz: Menschenwürde und Freiheit, inoffizielle englische Übersetzung einschliesslich der bis zum 1. Mai 2022 beschlossenen Änderungen, gelesen",
+    "fr": "La Knesset : Loi fondamentale : Dignité humaine et liberté, traduction anglaise non officielle incluant les amendements adoptés jusqu'au 1er mai 2022, lu",
+    "it": "La Knesset: Legge fondamentale: Dignità umana e libertà, traduzione inglese non ufficiale comprensiva degli emendamenti adottati fino al 1° maggio 2022, letto",
+    "ru": "Кнессет: Основной закон: Достоинство и свобода человека, неофициальный английский перевод с поправками, принятыми по 1 мая 2022 года, прочитано"
+  },
+  "The Knesset: Basic-Law: Jerusalem the Capital of Israel, unofficial English translation including the amendments adopted through 1 May 2022, as read": {
+    "de": "Die Knesset: Grundgesetz: Jerusalem, die Hauptstadt Israels, inoffizielle englische Übersetzung einschliesslich der bis zum 1. Mai 2022 beschlossenen Änderungen, gelesen",
+    "fr": "La Knesset : Loi fondamentale : Jérusalem, capitale d'Israël, traduction anglaise non officielle incluant les amendements adoptés jusqu'au 1er mai 2022, lu",
+    "it": "La Knesset: Legge fondamentale: Gerusalemme capitale di Israele, traduzione inglese non ufficiale comprensiva degli emendamenti adottati fino al 1° maggio 2022, letto",
+    "ru": "Кнессет: Основной закон: Иерусалим — столица Израиля, неофициальный английский перевод с поправками, принятыми по 1 мая 2022 года, прочитано"
+  },
+  "The Knesset: Basic-Law: The Military, unofficial English translation including the amendments adopted through 1 May 2022, as read": {
+    "de": "Die Knesset: Grundgesetz: Die Armee, inoffizielle englische Übersetzung einschliesslich der bis zum 1. Mai 2022 beschlossenen Änderungen, gelesen",
+    "fr": "La Knesset : Loi fondamentale : L'armée, traduction anglaise non officielle incluant les amendements adoptés jusqu'au 1er mai 2022, lu",
+    "it": "La Knesset: Legge fondamentale: L'esercito, traduzione inglese non ufficiale comprensiva degli emendamenti adottati fino al 1° maggio 2022, letto",
+    "ru": "Кнессет: Основной закон: Армия, неофициальный английский перевод с поправками, принятыми по 1 мая 2022 года, прочитано"
+  },
+  "The Knesset: Basic-Law: The State Economy, unofficial English translation including the amendments adopted through 1 May 2022, as read": {
+    "de": "Die Knesset: Grundgesetz: Die Staatswirtschaft, inoffizielle englische Übersetzung einschliesslich der bis zum 1. Mai 2022 beschlossenen Änderungen, gelesen",
+    "fr": "La Knesset : Loi fondamentale : L'économie de l'État, traduction anglaise non officielle incluant les amendements adoptés jusqu'au 1er mai 2022, lu",
+    "it": "La Knesset: Legge fondamentale: L'economia dello Stato, traduzione inglese non ufficiale comprensiva degli emendamenti adottati fino al 1° maggio 2022, letto",
+    "ru": "Кнессет: Основной закон: Государственное хозяйство, неофициальный английский перевод с поправками, принятыми по 1 мая 2022 года, прочитано"
+  },
+  "The Law, jurisdiction and administration of the state shall apply to the Golan Heights, as described in the Appendix.": {
+    "de": "Das Recht, die Gerichtsbarkeit und die Verwaltung des Staates gelten für die Golanhöhen, wie sie im Anhang beschrieben sind.",
+    "fr": "La loi, la juridiction et l'administration de l'État s'appliquent au plateau du Golan, tel que décrit en annexe.",
+    "it": "La legge, la giurisdizione e l'amministrazione dello Stato si applicano alle alture del Golan, come descritte nell'allegato.",
+    "ru": "Право, юрисдикция и управление государства распространяются на Голанские высоты, как они описаны в приложении."
+  },
+  "The Security Forces and the Police are regular forces. They are the armed forces in the country. Their functions are limited to defending the country, serving the people, protecting society and maintaining public order, security and public morals. They shall perform their duties within the limits prescribed by law, with complete respect for rights and freedoms.": {
+    "de": "Die Sicherheitskräfte und die Polizei sind reguläre Kräfte. Sie sind die Streitkräfte des Landes. Ihre Aufgaben beschränken sich darauf, das Land zu verteidigen, dem Volk zu dienen, die Gesellschaft zu schützen und die öffentliche Ordnung, Sicherheit und Sittlichkeit zu wahren. Sie erfüllen ihre Pflichten in den vom Gesetz vorgeschriebenen Grenzen und unter voller Achtung der Rechte und Freiheiten.",
+    "fr": "Les forces de sécurité et la police sont des forces régulières. Elles sont les forces armées du pays. Leurs fonctions se limitent à défendre le pays, servir le peuple, protéger la société et maintenir l'ordre public, la sécurité et la moralité publique. Elles accomplissent leurs devoirs dans les limites prescrites par la loi, dans le plein respect des droits et libertés.",
+    "it": "Le forze di sicurezza e la polizia sono forze regolari. Sono le forze armate del paese. Le loro funzioni si limitano a difendere il paese, servire il popolo, proteggere la società e mantenere l'ordine pubblico, la sicurezza e la morale pubblica. Svolgono i loro compiti nei limiti stabiliti dalla legge, nel pieno rispetto dei diritti e delle libertà.",
+    "ru": "Силы безопасности и полиция являются регулярными силами. Они являются вооружёнными силами страны. Их функции ограничиваются защитой страны, служением народу, защитой общества и поддержанием общественного порядка, безопасности и общественной нравственности. Они выполняют свои обязанности в пределах, установленных законом, при полном уважении прав и свобод."
+  },
+  "The Syrian Arab Republic is an independent, fully sovereign state. It is an indivisible geographical and political unit, and no part of it may be relinquished.": {
+    "de": "Die Arabische Republik Syrien ist ein unabhängiger, voll souveräner Staat. Sie ist eine unteilbare geografische und politische Einheit, und kein Teil von ihr darf aufgegeben werden.",
+    "fr": "La République arabe syrienne est un État indépendant et pleinement souverain. Elle constitue une unité géographique et politique indivisible, et aucune partie ne peut en être cédée.",
+    "it": "La Repubblica araba siriana è uno Stato indipendente e pienamente sovrano. È un'unità geografica e politica indivisibile, e nessuna sua parte può essere ceduta.",
+    "ru": "Сирийская Арабская Республика является независимым, полностью суверенным государством. Она представляет собой неделимое географическое и политическое единство, и ни одна её часть не может быть отчуждена."
+  },
+  "The VAT rate in Palestine is 16% on the deals that are subject to VAT.": {
+    "de": "Der Mehrwertsteuersatz in Palästina beträgt 16 % auf den mehrwertsteuerpflichtigen Geschäften.",
+    "fr": "Le taux de TVA en Palestine est de 16 % sur les opérations soumises à la TVA.",
+    "it": "L'aliquota IVA in Palestina è del 16% sulle operazioni soggette a IVA.",
+    "ru": "Ставка НДС в Палестине составляет 16 % по операциям, облагаемым НДС."
+  },
+  "The army is a professional national institution whose mission is to protect the country and preserve its security, safety, and territorial integrity, in accordance with the rule of law and the protection of human rights.": {
+    "de": "Die Armee ist eine professionelle nationale Institution, deren Auftrag es ist, das Land zu schützen und seine Sicherheit, Unversehrtheit und territoriale Integrität im Einklang mit dem Rechtsstaat und dem Schutz der Menschenrechte zu wahren.",
+    "fr": "L'armée est une institution nationale professionnelle dont la mission est de protéger le pays et de préserver sa sécurité, sa sûreté et son intégrité territoriale, dans le respect de l'État de droit et de la protection des droits de l'homme.",
+    "it": "L'esercito è un'istituzione nazionale professionale la cui missione è proteggere il paese e preservarne la sicurezza, l'incolumità e l'integrità territoriale, nel rispetto dello Stato di diritto e della tutela dei diritti umani.",
+    "ru": "Армия является профессиональным национальным институтом, миссия которого — защищать страну и сохранять её безопасность, спокойствие и территориальную целостность в соответствии с принципом верховенства права и защиты прав человека."
+  },
   "The cantons' tax administrations, each on its own website": {
     "ru": "Налоговые администрации кантонов, каждая на своём сайте"
+  },
+  "The citizen has the freedom of movement, and the citizen may not be deported from his homeland or prevented from returning.": {
+    "de": "Die Bürgerin und der Bürger haben Bewegungsfreiheit; sie dürfen nicht aus ihrer Heimat ausgewiesen oder an der Rückkehr gehindert werden.",
+    "fr": "Le citoyen jouit de la liberté de circulation, et il ne peut être expulsé de sa patrie ni empêché d'y revenir.",
+    "it": "Il cittadino gode della libertà di movimento, e non può essere espulso dalla sua patria né impedito di farvi ritorno.",
+    "ru": "Гражданин пользуется свободой передвижения; гражданин не может быть выслан с родины или лишён возможности вернуться."
   },
   "The communes of Liechtenstein, council decisions on the communal surcharge": {
     "fr": "Les communes du Liechtenstein, décisions des conseils sur la surtaxe communale",
@@ -1450,6 +1864,12 @@
     "fr": "Les communes du Liechtenstein, chacune sur son propre site",
     "it": "I Comuni del Liechtenstein, ciascuno sul proprio sito",
     "ru": "Коммуны Лихтенштейна, каждая на своём сайте"
+  },
+  "The corporate tax rate is 23% in 2026 (same rate as in 2025).": {
+    "de": "Der Körperschaftssteuersatz beträgt 2026 23 % (derselbe Satz wie 2025).",
+    "fr": "Le taux de l'impôt sur les sociétés est de 23 % en 2026 (même taux qu'en 2025).",
+    "it": "L'aliquota dell'imposta sulle società è del 23% nel 2026 (la stessa del 2025).",
+    "ru": "Ставка налога на прибыль организаций в 2026 году составляет 23 % (та же, что и в 2025 году)."
   },
   "The defence of Georgia shall be every citizen's duty. The procedure for performing military service shall be determined by law.": {
     "de": "Die Verteidigung Georgiens ist Pflicht jedes Bürgers. Das Verfahren für die Ableistung des Militärdienstes bestimmt das Gesetz.",
@@ -1572,6 +1992,12 @@
     "it": "La legge tributaria non prevede alcuna imposta innescata dalla rinuncia alla cittadinanza o alla residenza.",
     "ru": "Налоговый закон не устанавливает налога, возникающего при отказе от гражданства или места жительства."
   },
+  "The two sides view the West Bank and the Gaza Strip as a single territorial unit, the integrity and status of which will be preserved during the interim period.": {
+    "de": "Die beiden Seiten betrachten das Westjordanland und den Gazastreifen als eine einzige territoriale Einheit, deren Unversehrtheit und Status während der Übergangszeit gewahrt werden.",
+    "fr": "Les deux parties considèrent la Cisjordanie et la bande de Gaza comme une unité territoriale unique, dont l'intégrité et le statut seront préservés pendant la période intérimaire.",
+    "it": "Le due parti considerano la Cisgiordania e la Striscia di Gaza come un'unica unità territoriale, la cui integrità e il cui status saranno preservati durante il periodo interinale.",
+    "ru": "Обе стороны рассматривают Западный берег и сектор Газа как единую территориальную единицу, целостность и статус которой будут сохранены в течение переходного периода."
+  },
   "The world": {
     "ru": "Мир"
   },
@@ -1610,9 +2036,75 @@
     "it": "U.S. Census Bureau, elenchi dei codici FIPS di Stati e contee (2020)",
     "ru": "Бюро переписи населения США, списки кодов FIPS штатов и округов (2020)"
   },
+  "UN Peacemaker: Israeli-Palestinian Interim Agreement on the West Bank and the Gaza Strip, Washington, 28 September 1995, as circulated by the UN (A/51/889–S/1997/357), as read": {
+    "de": "UN Peacemaker: Israelisch-palästinensisches Interimsabkommen über das Westjordanland und den Gazastreifen, Washington, 28. September 1995, wie von der UNO verbreitet (A/51/889–S/1997/357), gelesen",
+    "fr": "UN Peacemaker : Accord intérimaire israélo-palestinien sur la Cisjordanie et la bande de Gaza, Washington, 28 septembre 1995, tel que diffusé par l'ONU (A/51/889–S/1997/357), lu",
+    "it": "UN Peacemaker: Accordo interinale israelo-palestinese sulla Cisgiordania e la Striscia di Gaza, Washington, 28 settembre 1995, come diffuso dall'ONU (A/51/889–S/1997/357), letto",
+    "ru": "UN Peacemaker: Временное израильско-палестинское соглашение о Западном береге и секторе Газа, Вашингтон, 28 сентября 1995 года, в виде, распространённом ООН (A/51/889–S/1997/357), прочитано"
+  },
+  "UN Security Council, resolution 2334 (2016), para. 1": {
+    "de": "UN-Sicherheitsrat, Resolution 2334 (2016), Ziff. 1",
+    "fr": "Conseil de sécurité de l'ONU, résolution 2334 (2016), par. 1",
+    "it": "Consiglio di sicurezza dell'ONU, risoluzione 2334 (2016), par. 1",
+    "ru": "Совет Безопасности ООН, резолюция 2334 (2016), п. 1"
+  },
+  "UN Security Council, resolution 2803 (2025), para. 2": {
+    "de": "UN-Sicherheitsrat, Resolution 2803 (2025), Ziff. 2",
+    "fr": "Conseil de sécurité de l'ONU, résolution 2803 (2025), par. 2",
+    "it": "Consiglio di sicurezza dell'ONU, risoluzione 2803 (2025), par. 2",
+    "ru": "Совет Безопасности ООН, резолюция 2803 (2025), п. 2"
+  },
+  "UN Security Council, resolution 2803 (2025), para. 7": {
+    "de": "UN-Sicherheitsrat, Resolution 2803 (2025), Ziff. 7",
+    "fr": "Conseil de sécurité de l'ONU, résolution 2803 (2025), par. 7",
+    "it": "Consiglio di sicurezza dell'ONU, risoluzione 2803 (2025), par. 7",
+    "ru": "Совет Безопасности ООН, резолюция 2803 (2025), п. 7"
+  },
+  "UN Security Council, resolution 478 (1980), para. 3": {
+    "de": "UN-Sicherheitsrat, Resolution 478 (1980), Ziff. 3",
+    "fr": "Conseil de sécurité de l'ONU, résolution 478 (1980), par. 3",
+    "it": "Consiglio di sicurezza dell'ONU, risoluzione 478 (1980), par. 3",
+    "ru": "Совет Безопасности ООН, резолюция 478 (1980), п. 3"
+  },
+  "UN Security Council, resolution 497 (1981), para. 1": {
+    "de": "UN-Sicherheitsrat, Resolution 497 (1981), Ziff. 1",
+    "fr": "Conseil de sécurité de l'ONU, résolution 497 (1981), par. 1",
+    "it": "Consiglio di sicurezza dell'ONU, risoluzione 497 (1981), par. 1",
+    "ru": "Совет Безопасности ООН, резолюция 497 (1981), п. 1"
+  },
   "Unemployment": {
     "it": "Disoccupazione",
     "ru": "Безработица"
+  },
+  "United Nations Security Council: resolution 2334 (2016), as read": {
+    "de": "UN-Sicherheitsrat: Resolution 2334 (2016), gelesen",
+    "fr": "Conseil de sécurité des Nations Unies : résolution 2334 (2016), lu",
+    "it": "Consiglio di sicurezza delle Nazioni Unite: risoluzione 2334 (2016), letto",
+    "ru": "Совет Безопасности ООН: резолюция 2334 (2016), прочитано"
+  },
+  "United Nations Security Council: resolution 2803 (2025), as read": {
+    "de": "UN-Sicherheitsrat: Resolution 2803 (2025), gelesen",
+    "fr": "Conseil de sécurité des Nations Unies : résolution 2803 (2025), lu",
+    "it": "Consiglio di sicurezza delle Nazioni Unite: risoluzione 2803 (2025), letto",
+    "ru": "Совет Безопасности ООН: резолюция 2803 (2025), прочитано"
+  },
+  "United Nations Security Council: resolution 478 (1980), as read": {
+    "de": "UN-Sicherheitsrat: Resolution 478 (1980), gelesen",
+    "fr": "Conseil de sécurité des Nations Unies : résolution 478 (1980), lu",
+    "it": "Consiglio di sicurezza delle Nazioni Unite: risoluzione 478 (1980), letto",
+    "ru": "Совет Безопасности ООН: резолюция 478 (1980), прочитано"
+  },
+  "United Nations Security Council: resolution 497 (1981), as read": {
+    "de": "UN-Sicherheitsrat: Resolution 497 (1981), gelesen",
+    "fr": "Conseil de sécurité des Nations Unies : résolution 497 (1981), lu",
+    "it": "Consiglio di sicurezza delle Nazioni Unite: risoluzione 497 (1981), letto",
+    "ru": "Совет Безопасности ООН: резолюция 497 (1981), прочитано"
+  },
+  "United Nations: A/66/371–S/2011/592, Application of Palestine for admission to membership in the United Nations (23 September 2011), as read": {
+    "de": "Vereinte Nationen: A/66/371–S/2011/592, Antrag Palästinas auf Aufnahme als Mitglied der Vereinten Nationen (23. September 2011), gelesen",
+    "fr": "Nations Unies : A/66/371–S/2011/592, Demande d'admission de la Palestine à l'Organisation des Nations Unies (23 septembre 2011), lu",
+    "it": "Nazioni Unite: A/66/371–S/2011/592, Domanda di ammissione della Palestina alle Nazioni Unite (23 settembre 2011), letto",
+    "ru": "Организация Объединённых Наций: A/66/371–S/2011/592, Заявление Палестины о приёме в члены ООН (23 сентября 2011 года), прочитано"
   },
   "United States": {
     "ru": "Соединённые Штаты"
@@ -1651,6 +2143,12 @@
   },
   "Wealth divisor (splitting)": {
     "ru": "Делитель имущества (сплиттинг)"
+  },
+  "Welcomes the establishment of the Board of Peace (BoP) as a transitional administration with international legal personality that will set the framework, and coordinate funding for, the redevelopment of Gaza pursuant to the Comprehensive Plan, and in a manner consistent with relevant international legal principles, until such time as the Palestinian Authority (PA) has satisfactorily completed its reform program […] and can securely and effectively take back control of Gaza.": {
+    "de": "begrüsst die Einrichtung des Friedensrats (Board of Peace, BoP) als Übergangsverwaltung mit internationaler Rechtspersönlichkeit, die den Rahmen für den Wiederaufbau Gazas gemäss dem umfassenden Plan setzen und dessen Finanzierung koordinieren wird, in einer Weise, die mit den einschlägigen völkerrechtlichen Grundsätzen vereinbar ist, bis die Palästinensische Autonomiebehörde (PA) ihr Reformprogramm zufriedenstellend abgeschlossen hat […] und die Kontrolle über Gaza sicher und wirksam zurücknehmen kann.",
+    "fr": "Se félicite de la création du Conseil de la paix (Board of Peace, BoP) en tant qu'administration transitoire dotée de la personnalité juridique internationale, qui établira le cadre du réaménagement de Gaza et en coordonnera le financement conformément au Plan global, d'une manière compatible avec les principes juridiques internationaux pertinents, jusqu'à ce que l'Autorité palestinienne (AP) ait mené à bien de manière satisfaisante son programme de réforme […] et puisse reprendre le contrôle de Gaza de manière sûre et effective.",
+    "it": "Accoglie con favore l'istituzione del Consiglio per la pace (Board of Peace, BoP) come amministrazione transitoria dotata di personalità giuridica internazionale che stabilirà il quadro e coordinerà i finanziamenti per la ricostruzione di Gaza in base al Piano globale, in modo coerente con i pertinenti principi giuridici internazionali, finché l'Autorità palestinese (AP) non avrà completato in modo soddisfacente il suo programma di riforme […] e potrà riprendere il controllo di Gaza in modo sicuro ed effettivo.",
+    "ru": "приветствует создание Совета мира (Board of Peace, BoP) в качестве переходной администрации, обладающей международной правосубъектностью, которая определит рамки восстановления Газы в соответствии со Всеобъемлющим планом и будет координировать его финансирование таким образом, который согласуется с соответствующими международно-правовыми принципами, до тех пор пока Палестинская администрация (ПА) удовлетворительно не завершит свою программу реформ […] и не сможет надёжно и эффективно вернуть себе контроль над Газой."
   },
   "What follows that can be counted rather than perceived: contract enforcement times, court backlogs and clearance rates, from statistical offices and the World Bank's own enterprise surveys.": {
     "de": "Was folgt und sich zählen statt wahrnehmen lässt: Dauer der Vertragsdurchsetzung, Rückstände und Erledigungsquoten der Gerichte, nach Angaben der Statistikämter und der eigenen Unternehmensbefragungen der Weltbank.",
@@ -1738,6 +2236,18 @@
     "fr": "Wyoming Statutes § 39-12-101 ; Wyoming Legislative Service Office, Wyoming Statutory Tax Structure : Title 39 (3 juin 2025)",
     "it": "Wyoming Statutes § 39-12-101; Wyoming Legislative Service Office, Wyoming Statutory Tax Structure: Title 39 (3 giugno 2025)",
     "ru": "Wyoming Statutes § 39-12-101; Wyoming Legislative Service Office, Wyoming Statutory Tax Structure: Title 39 (3 июня 2025)"
+  },
+  "a. Israel, through its military government, has the authority over areas that are not under the territorial jurisdiction of the Council, powers and responsibilities not transferred to the Council and Israelis.\nb. To this end, the Israeli military government shall retain the necessary legislative, judicial and executive powers and responsibilities, in accordance with international law. This provision shall not derogate from Israel's applicable legislation over Israelis in personam.": {
+    "de": "a. Israel hat durch seine Militärregierung die Befugnis über die Gebiete, die nicht unter der territorialen Gerichtsbarkeit des Rates stehen, über die Befugnisse und Zuständigkeiten, die dem Rat nicht übertragen wurden, und über Israelis.\nb. Zu diesem Zweck behält die israelische Militärregierung die notwendigen gesetzgebenden, richterlichen und ausführenden Befugnisse und Zuständigkeiten im Einklang mit dem Völkerrecht. Diese Bestimmung lässt die auf Israelis in personam anwendbare israelische Gesetzgebung unberührt.",
+    "fr": "a. Israël, par l'intermédiaire de son gouvernement militaire, a autorité sur les zones qui ne relèvent pas de la juridiction territoriale du Conseil, sur les pouvoirs et responsabilités non transférés au Conseil et sur les Israéliens.\nb. À cette fin, le gouvernement militaire israélien conserve les pouvoirs et responsabilités législatifs, judiciaires et exécutifs nécessaires, conformément au droit international. La présente disposition ne déroge pas à la législation israélienne applicable aux Israéliens in personam.",
+    "it": "a. Israele, attraverso il suo governo militare, ha autorità sulle aree che non rientrano nella giurisdizione territoriale del Consiglio, sui poteri e le responsabilità non trasferiti al Consiglio e sugli israeliani.\nb. A tal fine, il governo militare israeliano conserva i necessari poteri e responsabilità legislativi, giudiziari ed esecutivi, conformemente al diritto internazionale. La presente disposizione non deroga alla legislazione israeliana applicabile agli israeliani in personam.",
+    "ru": "a. Израиль через своё военное правительство обладает властью над районами, не находящимися под территориальной юрисдикцией Совета, над полномочиями и обязанностями, не переданными Совету, и над израильтянами.\nb. С этой целью израильское военное правительство сохраняет необходимые законодательные, судебные и исполнительные полномочия и обязанности в соответствии с международным правом. Это положение не умаляет применимого израильского законодательства в отношении израильтян in personam."
+  },
+  "a. The territorial jurisdiction of the Council shall encompass Gaza Strip territory, except for the Settlements and the Military Installation Area shown on map No. 2, and West Bank territory, except for Area C which, except for the issues that will be negotiated in the permanent status negotiations, will be gradually transferred to Palestinian jurisdiction […]\nc. the territorial and functional jurisdiction of the Council will apply to all persons, except for Israelis, unless otherwise provided in this Agreement.": {
+    "de": "a. Die territoriale Gerichtsbarkeit des Rates umfasst das Gebiet des Gazastreifens, ausgenommen die Siedlungen und das auf Karte Nr. 2 gezeigte Gebiet der militärischen Einrichtungen, und das Gebiet des Westjordanlands, ausgenommen Gebiet C, das, mit Ausnahme der Fragen, die in den Verhandlungen über den endgültigen Status verhandelt werden, schrittweise in palästinensische Gerichtsbarkeit übergeht […]\nc. die territoriale und funktionale Gerichtsbarkeit des Rates gilt für alle Personen, ausgenommen Israelis, sofern dieses Abkommen nichts anderes vorsieht.",
+    "fr": "a. La juridiction territoriale du Conseil s'étend au territoire de la bande de Gaza, à l'exception des colonies et de la zone des installations militaires indiquées sur la carte n° 2, et au territoire de la Cisjordanie, à l'exception de la zone C qui, à l'exception des questions qui seront négociées lors des négociations sur le statut permanent, sera progressivement transférée à la juridiction palestinienne […]\nc. la juridiction territoriale et fonctionnelle du Conseil s'applique à toutes les personnes, à l'exception des Israéliens, sauf disposition contraire du présent Accord.",
+    "it": "a. La giurisdizione territoriale del Consiglio comprende il territorio della Striscia di Gaza, eccetto gli insediamenti e l'area delle installazioni militari indicati sulla carta n. 2, e il territorio della Cisgiordania, eccetto l'Area C che, eccetto le questioni che saranno negoziate nei negoziati sullo status permanente, sarà gradualmente trasferita alla giurisdizione palestinese […]\nc. la giurisdizione territoriale e funzionale del Consiglio si applica a tutte le persone, eccetto gli israeliani, salvo diversa disposizione del presente Accordo.",
+    "ru": "a. Территориальная юрисдикция Совета распространяется на территорию сектора Газа, за исключением поселений и района военных объектов, показанных на карте № 2, и на территорию Западного берега, за исключением зоны C, которая, за исключением вопросов, подлежащих обсуждению на переговорах о постоянном статусе, будет постепенно передана под палестинскую юрисдикцию […]\nc. территориальная и функциональная юрисдикция Совета распространяется на всех лиц, кроме израильтян, если настоящим Соглашением не предусмотрено иное."
   },
   "{rate} of an example adjusted gross income of {amount}": {
     "ru": "{rate} от примерного скорректированного валового дохода {amount}"

@@ -133,6 +133,8 @@ export const wordingSchema = z.object({
   translation: localizedTextSchema.optional(),
   evidence: z.array(evidenceSchema).min(1),
 });
+/** Words quoted from a page, in their language, with a translation and the page. */
+export type Wording = z.infer<typeof wordingSchema>;
 
 export const EVENT_CATEGORIES = ["statute", "referendum", "ordinance"] as const;
 export type EventCategory = (typeof EVENT_CATEGORIES)[number];

@@ -23,6 +23,7 @@ export const PLACES_REPO_FILES: readonly { source: string; file: string }[] = [
   { source: "li-fiscal-ratio", file: "data/places/liechtenstein/fiscal-ratio.csv" },
   { source: "ee-ehak-units", file: "data/places/estonia/administrative-units.json" },
   { source: "so-constitution-units", file: "data/places/south-ossetia/administrative-units.json" },
+  { source: "il-cbs-localities", file: "data/places/israel/localities.json" },
   { source: "ee-income-tax", file: "data/places/estonia/income-tax.json" },
   { source: "us-census-units", file: "data/places/united-states/administrative-units.json" },
   {

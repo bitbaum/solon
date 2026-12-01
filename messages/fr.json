@@ -840,7 +840,8 @@
       "progressShort": "{compared} sur {topics} comparées",
       "role": {
         "governs": "Gouverne le lieu",
-        "claims": "Le considère comme une partie de son territoire"
+        "claims": "Le considère comme une partie de son territoire",
+        "administers": "L'administre, selon la source ci-dessous"
       },
       "readLaw": "Lire le droit de {side} dans Solon",
       "lawNotHeld": "Solon ne détient pas encore le droit de {side} ; les mots ci-dessous sont cités de la page indiquée sous chacun.",
@@ -859,7 +860,16 @@
         "notRead": "Aucun budget n'a encore été lu pour {side}.",
         "open": "Tout le budget de {side}"
       },
-      "proposeLaw": "Proposer une modification du droit de {side}"
+      "proposeLaw": "Proposer une modification du droit de {side}",
+      "introLayered": "Qui gouverne {place}, qui l'administre et qui le considère comme faisant partie de son territoire, chacun avec les mots sur lesquels ce rôle repose ; puis ce que dit le texte propre à chaque partie sur les mêmes questions, cité et sourcé. Solon ne dit pas qui a raison.",
+      "forZones": "Pour : {zones}",
+      "basisTitle": "Sur quoi cela repose",
+      "zonesTitle": "Les parties que tracent les sources",
+      "zonesIntro": "Le rôle de chaque partie ci-dessus vaut pour ces zones, telles que l'accord cité les définit.",
+      "describedTitle": "Comment d'autres le décrivent",
+      "describedIntro": "Dans les mots de l'organe nommé au-dessus de chaque citation : ce sont ses mots, pas ceux de Solon.",
+      "compareLayered": "Qui le gouverne, qui le revendique, et leur droit côte à côte",
+      "listsPlaces": "Les localités que {side} recense ici"
     },
     "profile": {
       "title": "En bref",

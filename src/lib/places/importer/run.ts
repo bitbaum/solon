@@ -409,6 +409,12 @@ function describeDbError(error: Error): string {
 /** The name a place's path segment is built from: its own name, in the pack's languages first. */
 function slugName(place: BatchJurisdiction, pack: CountryPack): string {
   const own = place.names.filter((n) => n.nameType === "self" && n.validTo === null);
+  const pathLocale = pack.slug.locale;
+  if (pathLocale) {
+    const current = place.names.filter((n) => n.locale === pathLocale && n.validTo === null);
+    const name = current.find((n) => n.nameType === "self") ?? current[0];
+    if (name) return name.name;
+  }
   for (const locale of pack.defaultLocales) {
     const name = own.find((n) => n.locale === locale);
     if (name) {

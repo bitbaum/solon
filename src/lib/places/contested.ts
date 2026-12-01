@@ -9,8 +9,12 @@ import { z } from "zod";
 import { localizedTextSchema } from "@/lib/config/places/schema";
 import { actRefSchema, wordingSchema } from "@/lib/statistics/records";
 
-/** How a side stands to the place: it governs it, or it claims it (`world.ts`, `claimedBy`). */
-export const CONTEST_ROLES = ["governs", "claims"] as const;
+/**
+ * How a side stands to the place, in the order the page shows them: it governs it, it
+ * administers it under an arrangement the quoted source names (a transitional
+ * administration), or it regards it as part of its territory (`world.ts`, `claimedBy`).
+ */
+export const CONTEST_ROLES = ["governs", "administers", "claims"] as const;
 export type ContestRole = (typeof CONTEST_ROLES)[number];
 
 const keySchema = z.string().regex(/^[a-z][a-z0-9_]*$/, "lower snake case");
@@ -39,20 +43,68 @@ export const contestProvisionSchema = z.object({
 });
 export type ContestProvision = z.infer<typeof contestProvisionSchema>;
 
+/** Words a role, a zone or a description rests on: where they stand, the words, who translated them. */
+export const contestQuoteSchema = z.object({
+  /** Where the words stand: "Interim Agreement (1995), Art. XVII para. 2". */
+  label: z.string().min(1),
+  quote: wordingSchema,
+  /** Who translated the words quoted, when the quoted text is itself a translation. */
+  translator: z.string().min(1).optional(),
+});
+export type ContestQuote = z.infer<typeof contestQuoteSchema>;
+
+/**
+ * A part of the place that a source draws and that sides' roles are stated for (an area
+ * class of an agreement): its name, and the words that define it, quoted with the page.
+ */
+export const contestZoneSchema = z.object({
+  key: keySchema,
+  name: localizedTextSchema,
+  definition: contestQuoteSchema,
+});
+export type ContestZone = z.infer<typeof contestZoneSchema>;
+
+export const contestSideSchema = z.object({
+  key: keySchema,
+  role: z.enum(CONTEST_ROLES),
+  /** The law register's authority key, when Solon holds that side's law. */
+  lawAuthority: z.string().min(1).nullable(),
+  /**
+   * The world list's slug of the side's own place. Left out, the side is what the world list
+   * says: the place itself for the side that governs, the state that claims it otherwise.
+   */
+  place: z.string().min(1).optional(),
+  /** The side's names, for a side the world list does not hold (a transitional administration). */
+  names: localizedTextSchema.optional(),
+  /**
+   * The unit of the side's own hierarchy its places here sit in (a district of its statistics
+   * office), so the page can open the list of them; left out where the side has no such unit.
+   */
+  lists: z.object({ scheme: keySchema, value: z.string().min(1) }).optional(),
+  /** The zones the side's role is stated for; left out, the whole place. */
+  zones: z.array(keySchema).default([]),
+  /**
+   * The words the side's role rests on, quoted with the page: where a source says who
+   * governs which part and over whom, or what a side regards as its territory. Required for
+   * any side the world list does not state by itself.
+   */
+  basis: z.array(contestQuoteSchema).default([]),
+});
+export type ContestSide = z.infer<typeof contestSideSchema>;
+
+/** How a body other than the sides describes the place, quoted and attributed (a UN resolution). */
+export const contestDescriptionSchema = contestQuoteSchema;
+export type ContestDescription = ContestQuote;
+
 export const contestSchema = z.object({
   /** The place's slug in the world list (`src/lib/config/world.ts`). */
   place: z.string().min(1),
-  /** Who governs it and who claims it; the order is the order on the page, by role. */
-  sides: z
-    .array(
-      z.object({
-        key: keySchema,
-        role: z.enum(CONTEST_ROLES),
-        /** The law register's authority key, when Solon holds that side's law. */
-        lawAuthority: z.string().min(1).nullable(),
-      }),
-    )
-    .min(2),
+  /** The parts of the place that sides' roles are stated for, when a source draws any. */
+  zones: z.array(contestZoneSchema).default([]),
+  /** Who governs, administers and claims it; the order is the order on the page, by role. */
+  sides: z.array(contestSideSchema).min(2),
+  /** How others describe it (the label says who: "UN Security Council, resolution 497 (1981)"), each in its own words; Solon's copy never uses them. */
+  described: z.array(contestDescriptionSchema).default([]),
   provisions: z.array(contestProvisionSchema).default([]),
   /** What the comparison leaves open, and what would fill it. */
   open: localizedTextSchema.optional(),
@@ -85,14 +137,50 @@ export function contestProblems(
     if (new Set(sideKeys).size !== sideKeys.length) {
       problems.push(`contest "${c.place}": a side is declared twice`);
     }
-    if (c.sides.filter((s) => s.role === "governs").length !== 1) {
-      problems.push(`contest "${c.place}": exactly one side governs the place`);
+    const ruling = c.sides.filter((s) => s.role !== "claims");
+    if (ruling.length === 0) {
+      problems.push(`contest "${c.place}": a side governs or administers the place`);
     }
-    // Fixed order by role, never by preference: the side that governs first, then each claimant.
-    const firstClaim = c.sides.findIndex((s) => s.role === "claims");
-    const governs = c.sides.findIndex((s) => s.role === "governs");
-    if (firstClaim >= 0 && governs > firstClaim) {
-      problems.push(`contest "${c.place}": the side that governs comes first`);
+    // Where more than one side governs, each says where or over whom, in a source's words.
+    if (ruling.length > 1) {
+      for (const s of ruling) {
+        if (s.zones.length === 0 && s.basis.length === 0) {
+          problems.push(
+            `contest "${c.place}": side "${s.key}" shares the place and says neither where nor on what basis`,
+          );
+        }
+      }
+    }
+    // Fixed order by role, never by preference: who governs, who administers, then each claimant.
+    const ranks = c.sides.map((s) => CONTEST_ROLES.indexOf(s.role));
+    if (ranks.some((r, i) => i > 0 && r < ranks[i - 1]!)) {
+      problems.push(
+        `contest "${c.place}": the sides are in the order governs, administers, claims`,
+      );
+    }
+    const zoneKeys = new Set(c.zones.map((z) => z.key));
+    if (zoneKeys.size !== c.zones.length)
+      problems.push(`contest "${c.place}": a zone is declared twice`);
+    for (const s of c.sides) {
+      if (s.place && s.names) {
+        problems.push(`contest "${c.place}": side "${s.key}" names a place and names of its own`);
+      }
+      if ((s.place || s.names) && s.basis.length === 0) {
+        problems.push(
+          `contest "${c.place}": side "${s.key}" is not stated by the world list and quotes no basis`,
+        );
+      }
+      for (const z of s.zones) {
+        if (!zoneKeys.has(z)) problems.push(`contest "${c.place}": zone "${z}" does not exist`);
+      }
+    }
+    const untranslated = [
+      ...c.zones.map((z) => z.definition),
+      ...c.sides.flatMap((s) => s.basis),
+      ...c.described,
+    ].filter(({ quote }) => quote.lang !== "en" && !quote.translation?.en);
+    for (const u of untranslated) {
+      problems.push(`contest "${c.place}": ${u.label} is quoted without an English translation`);
     }
     for (const p of c.provisions) {
       if (!topicKeys.has(p.topic)) {

@@ -4,6 +4,23 @@ What changed for the people who use Solon, newest first. Every entry comes
 from a merged pull request in this repository; the number in brackets is the
 one to read for the detail. Fixes get the same weight as features.
 
+## 2026-12-01
+
+### Added
+
+- **The West Bank, East Jerusalem, the Gaza Strip and the Golan Heights, side by side.** Each has
+  a page and a comparison: who governs which part and over whom, in the words of the Interim
+  Agreement of 1995 (Areas A, B and C), who regards it as part of its territory in that side's own
+  text, how the UN Security Council describes it in its resolutions' words, and what the State of
+  Palestine's Basic Law, Israel's Basic Laws and Syria's Constitutional Declaration say on the same
+  questions as everywhere else, every quote with its page and the day it was read. A question
+  nobody has read yet says so. {#contested-layers}
+- **Israel's localities have pages.** Every locality Israel's Central Bureau of Statistics lists,
+  1,267 of them, under its seven districts, including the 127 its file places in the Judea and
+  Samaria Area; the West Bank comparison opens them. {#contested-il-localities}
+- **Sources published as PDFs are checked every week too.** The weekly check reads a PDF's text,
+  so a resolution or a law that changes or disappears is found like any page.
+
 ## 2026-11-30
 
 ### Fixed

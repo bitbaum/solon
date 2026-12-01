@@ -1,7 +1,14 @@
 import { describe, expect, it } from "vitest";
 import { STATISTIC_RECORDS } from "@/lib/config/statistics/records";
 import { curatedRecordSchema, type CuratedRecord } from "../records";
-import { collectEvidence, comparable, missingWords, verifyEvidence } from "../verify-sources";
+import {
+  collectEvidence,
+  comparable,
+  isPdf,
+  missingWords,
+  pageText,
+  verifyEvidence,
+} from "../verify-sources";
 
 const evidence = (url: string, expectWords: string[], extra: object = {}) => ({
   publisher: "P",
@@ -144,5 +151,30 @@ describe("every line of the curated records can be checked", () => {
     }
     const reads = JSON.stringify(STATISTIC_RECORDS).match(/"read":"(\d{4}-\d{2}-\d{2})"/g) ?? [];
     for (const r of reads) expect(r.slice(8, 18) <= today).toBe(true);
+  });
+});
+
+describe("pageText", () => {
+  it("reads a PDF by its text layer, so a resolution or a law published as a PDF is checked", async () => {
+    const { PDFDocument, StandardFonts } = await import("pdf-lib");
+    const doc = await PDFDocument.create();
+    const page = doc.addPage();
+    page.drawText("Decides that the decision is null and void", {
+      x: 40,
+      y: 700,
+      size: 12,
+      font: await doc.embedFont(StandardFonts.Helvetica),
+    });
+    const bytes = await doc.save();
+    expect(isPdf(bytes)).toBe(true);
+    const text = await pageText(bytes, "application/octet-stream");
+    expect(missingWords(text, ["null and void", "Decides that"])).toEqual([]);
+    expect(missingWords(text, ["not in the file"])).toEqual(["not in the file"]);
+  });
+
+  it("reads any other page as text", async () => {
+    const bytes = new TextEncoder().encode("<p>plain words</p>");
+    expect(isPdf(bytes, "text/html")).toBe(false);
+    expect(await pageText(bytes, "text/html")).toBe("<p>plain words</p>");
   });
 });

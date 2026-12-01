@@ -2,6 +2,7 @@ import { Link } from "@/i18n/navigation";
 import PageLayout from "@/components/ui/page-layout";
 import { cite } from "@/lib/i18n/config-catalog";
 import type { ContestSideView, ContestView } from "@/lib/places/contest-view";
+import type { ContestQuote } from "@/lib/places/contested";
 import QuotedWords, { actKey } from "@/components/law/quoted-words";
 import type { BudgetsTranslator } from "@/components/budgets/translator";
 import type { MoneyDisplay } from "@/lib/budgets/format";
@@ -24,15 +25,78 @@ interface ContestPageProps {
   tb: BudgetsTranslator;
 }
 
-function SideCard({ side, t }: { side: ContestSideView; t: PlacesTranslator }) {
+type QuoteLabels = Parameters<typeof QuotedWords>[0]["labels"];
+
+/** Words a role, a zone or a description rests on, in the shape of every quotation. */
+function Quoted({
+  quote,
+  locale,
+  labels,
+}: {
+  quote: ContestQuote;
+  locale: string;
+  labels: QuoteLabels;
+}) {
+  return (
+    <QuotedWords
+      label={cite(quote.label, locale)}
+      quote={quote.quote}
+      translator={quote.translator}
+      actId={null}
+      locale={locale}
+      labels={labels}
+    />
+  );
+}
+
+function SideCard({
+  side,
+  locale,
+  labels,
+  t,
+}: {
+  side: ContestSideView;
+  locale: string;
+  labels: QuoteLabels;
+  t: PlacesTranslator;
+}) {
   return (
     <li className="min-w-0 space-y-2 rounded-surface border border-default bg-surface-base p-5">
       <p className="mb-0 text-sm text-fg-tertiary">{t(`contested.role.${side.role}`)}</p>
       <p className="mb-0 text-lg font-semibold text-fg-primary">
-        <Link href={side.href} className="hover:underline">
-          {side.name}
-        </Link>
+        {side.href ? (
+          <Link href={side.href} className="hover:underline">
+            {side.name}
+          </Link>
+        ) : (
+          side.name
+        )}
       </p>
+      {side.zones.length > 0 && (
+        <p className="mb-0 text-sm text-fg-secondary">
+          {t("contested.forZones", { zones: side.zones.map((z) => z.name).join(", ") })}
+        </p>
+      )}
+      {side.listsHref && (
+        <Link
+          href={side.listsHref}
+          className="inline-block text-sm font-semibold text-fg-primary hover:underline"
+        >
+          {t("contested.listsPlaces", { side: side.name })} →
+        </Link>
+      )}
+      {side.basis.length > 0 && (
+        <details className="text-sm">
+          <summary className="cursor-pointer font-semibold text-fg-primary">
+            {t("contested.basisTitle")}
+          </summary>
+          <div className="mt-3 space-y-4">
+            {side.basis.map((q) => (
+              <Quoted key={q.label} quote={q} locale={locale} labels={labels} />
+            ))}
+          </div>
+        </details>
+      )}
       {side.lawAuthority ? (
         <Link
           href={`/law/place/${side.lawAuthority}`}
@@ -70,15 +134,16 @@ export default function ContestPage({
     translatedBy: (translator: string) => t("contested.translatedBy", { translator }),
     proposeChange: t("contested.proposeChange"),
   };
-  const claimant = view.sides.find((s) => s.role === "claims");
   return (
     <PageLayout
       title={t("contested.title", { place: view.name })}
       kicker={t("contested.kicker")}
-      description={t("contested.intro", {
-        place: view.name,
-        claimant: claimant?.name ?? "",
-      })}
+      description={
+        // Where the sources say who governs which part, the page says so instead of the plain claim.
+        view.layered
+          ? t("contested.introLayered", { place: view.name })
+          : t("contested.intro", { place: view.name, claimant: view.claimant.name })
+      }
     >
       <div className="max-w-5xl space-y-10">
         <div className="flex flex-wrap items-center justify-between gap-3">
@@ -88,9 +153,46 @@ export default function ContestPage({
 
         <ul className="grid grid-cols-[minmax(0,1fr)] gap-4 md:grid-cols-2">
           {view.sides.map((side) => (
-            <SideCard key={side.key} side={side} t={t} />
+            <SideCard key={side.key} side={side} locale={locale} labels={quoteLabels} t={t} />
           ))}
         </ul>
+
+        {view.zones.length > 0 && (
+          <section
+            aria-labelledby="contest-zones"
+            className="rounded-surface border border-default bg-surface-base p-5 sm:p-6"
+          >
+            <h2 id="contest-zones" className="mb-1 font-semibold text-fg-primary">
+              {t("contested.zonesTitle")}
+            </h2>
+            <p className="mb-4 text-sm text-fg-secondary">{t("contested.zonesIntro")}</p>
+            <div className="space-y-5">
+              {view.zones.map((zone) => (
+                <div key={zone.key} className="min-w-0 space-y-2">
+                  <h3 className="text-sm font-semibold text-fg-primary">{zone.name}</h3>
+                  <Quoted quote={zone.definition} locale={locale} labels={quoteLabels} />
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
+
+        {view.described.length > 0 && (
+          <section
+            aria-labelledby="contest-described"
+            className="rounded-surface border border-default bg-surface-base p-5 sm:p-6"
+          >
+            <h2 id="contest-described" className="mb-1 font-semibold text-fg-primary">
+              {t("contested.describedTitle")}
+            </h2>
+            <p className="mb-4 text-sm text-fg-secondary">{t("contested.describedIntro")}</p>
+            <div className="space-y-5">
+              {view.described.map((d) => (
+                <Quoted key={d.label} quote={d} locale={locale} labels={quoteLabels} />
+              ))}
+            </div>
+          </section>
+        )}
 
         <p className="mb-0 text-sm text-fg-secondary">
           {t("contested.progress", { compared: view.compared, topics: view.topics })}

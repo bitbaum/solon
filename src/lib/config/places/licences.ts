@@ -73,6 +73,12 @@ export const LICENCES = [
   // structure, names, identifiers, official figures with their publisher). Admitting the full
   // text of acts is a Register decision still to be taken; no law-text source names this class yet.
   { spdx: "LicenseRef-so-official-facts", requiresAttribution: true, shareAlike: false },
+  // Israel's government data portal (data.gov.il), where the Central Bureau of Statistics publishes
+  // its locality file: the dataset's licence is "other-open", which the portal's own licence list
+  // (api/3/action/license_list, read 2026-12-01) titles "אחר (פתוח)" (Other, open) and marks
+  // `od_conformance: approved`. No further terms could be read: the portal's terms page answers
+  // 404 and gov.il refuses automated readers. Attribution is kept, as for every official source.
+  { spdx: "LicenseRef-il-datagov-other-open", requiresAttribution: true, shareAlike: false },
   // The President of South Ossetia's site: "Все материалы Официального сайта Президента Республики
   // Южная Осетия могут быть воспроизведены в любых средствах массовой информации, на серверах сети
   // Интернет или на любых иных носителях без каких-либо ограничений по объему и срокам публикации

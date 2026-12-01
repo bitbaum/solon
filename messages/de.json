@@ -840,7 +840,8 @@
       "progressShort": "{compared} von {topics} verglichen",
       "role": {
         "governs": "Regiert den Ort",
-        "claims": "Betrachtet ihn als Teil seines Gebiets"
+        "claims": "Betrachtet ihn als Teil seines Gebiets",
+        "administers": "Verwaltet es, wie die Quelle unten sagt"
       },
       "readLaw": "Das Recht von {side} in Solon lesen",
       "lawNotHeld": "Solon hält das Recht von {side} noch nicht; die Worte unten sind von der jeweils genannten Seite zitiert.",
@@ -859,7 +860,16 @@
         "notRead": "Für {side} wurde noch kein Haushalt gelesen.",
         "open": "Der ganze Haushalt von {side}"
       },
-      "proposeLaw": "Eine Änderung am Recht von {side} vorschlagen"
+      "proposeLaw": "Eine Änderung am Recht von {side} vorschlagen",
+      "introLayered": "Wer {place} regiert, wer es verwaltet und wer es als Teil seines Gebiets betrachtet, jeweils mit den Worten, auf denen diese Rolle beruht; dann, was der eigene Text jeder Seite zu denselben Fragen sagt, zitiert und belegt. Solon sagt nicht, wer recht hat.",
+      "forZones": "Für: {zones}",
+      "basisTitle": "Worauf das beruht",
+      "zonesTitle": "Die Teile, die die Quellen ziehen",
+      "zonesIntro": "Die Rolle jeder Seite oben gilt für diese Teile, wie das zitierte Abkommen sie bestimmt.",
+      "describedTitle": "Wie andere es beschreiben",
+      "describedIntro": "In den Worten der Stelle, die über jedem Zitat genannt ist: Es sind ihre Worte, nicht die von Solon.",
+      "compareLayered": "Wer es regiert, wer es beansprucht, und ihr Recht nebeneinander",
+      "listsPlaces": "Die Ortschaften, die {side} hier führt"
     },
     "profile": {
       "title": "Auf einen Blick",
