@@ -9,6 +9,7 @@
  * run offline in tests.
  */
 import { createHash } from "node:crypto";
+import { extractText } from "unpdf";
 import type { CuratedRecord } from "./records";
 
 export interface EvidenceItem {
@@ -197,6 +198,23 @@ export function comparable(raw: string, contentType = ""): string {
   return text.replace(/[\s ​]+/g, "").toLowerCase();
 }
 
+/** Whether the bytes are a PDF, by its type or its first bytes ("%PDF"). */
+export const isPdf = (bytes: Uint8Array, contentType = "") =>
+  /pdf/i.test(contentType) ||
+  (bytes[0] === 0x25 && bytes[1] === 0x50 && bytes[2] === 0x44 && bytes[3] === 0x46);
+
+/**
+ * The words of a page: its text layer when it is a PDF (a resolution, a law as
+ * its parliament publishes it), else the bytes as text. A PDF without a text
+ * layer reads as empty, so its expected words are reported missing, not passed.
+ */
+export async function pageText(bytes: Uint8Array, contentType = ""): Promise<string> {
+  if (!isPdf(bytes, contentType)) return new TextDecoder().decode(bytes);
+  // unpdf takes the buffer over; it gets a copy so the hash is still taken of what was read.
+  const { text } = await extractText(new Uint8Array(bytes), { mergePages: true });
+  return String(text);
+}
+
 /** The expected words that the page text does not contain. */
 export function missingWords(raw: string, expect: readonly string[], contentType = ""): string[] {
   const haystack = comparable(raw, contentType);
@@ -265,7 +283,7 @@ export async function verifyEvidence(
         });
       }
       const bytes = new Uint8Array(await response.arrayBuffer());
-      const text = new TextDecoder().decode(bytes);
+      const text = await pageText(bytes, response.headers.get("content-type") ?? "");
       const missing = response.ok
         ? missingWords(text, item.expect, response.headers.get("content-type") ?? "")
         : [...item.expect];

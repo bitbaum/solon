@@ -1163,17 +1163,6 @@
       ]
     },
     {
-      "ref": { "scheme": "iso_3166_1", "value": "IL" },
-      "levelKey": "nation",
-      "names": [
-        { "locale": "en", "name": "Israel", "nameType": "common" },
-        { "locale": "de", "name": "Israel", "nameType": "common" },
-        { "locale": "fr", "name": "Israël", "nameType": "common" },
-        { "locale": "it", "name": "Israele", "nameType": "common" },
-        { "locale": "ru", "name": "Израиль", "nameType": "common" }
-      ]
-    },
-    {
       "ref": { "scheme": "iso_3166_1", "value": "IM" },
       "levelKey": "nation",
       "names": [
@@ -3410,11 +3399,6 @@
     },
     {
       "from": { "scheme": "iso_3166_1", "value": "IE" },
-      "to": { "scheme": "world_root", "value": "earth" },
-      "relation": "part_of"
-    },
-    {
-      "from": { "scheme": "iso_3166_1", "value": "IL" },
       "to": { "scheme": "world_root", "value": "earth" },
       "relation": "part_of"
     },

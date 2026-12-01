@@ -6,6 +6,8 @@ export interface ContestNoteProps {
   claimant: { name: string; href: string };
   /** The place's comparison, question by question. */
   href: string;
+  /** Its sources say who governs which part: the page states only the claim, the comparison the rest. */
+  layered?: boolean;
 }
 
 /**
@@ -16,6 +18,7 @@ export interface ContestNoteProps {
 export default function ContestNote({
   claimant,
   href,
+  layered = false,
   statusShown = false,
   t,
 }: ContestNoteProps & {
@@ -26,7 +29,7 @@ export default function ContestNote({
   return (
     <div className="space-y-2 rounded-surface border border-default bg-surface-base p-5 sm:p-6">
       <p className="mb-0 text-sm text-fg-secondary">
-        {t.rich(statusShown ? "world.claimedBy" : "world.claimed", {
+        {t.rich(statusShown || layered ? "world.claimedBy" : "world.claimed", {
           claimant: claimant.name,
           link: (chunks) => (
             <Link href={claimant.href} className="text-fg-primary hover:underline">
@@ -39,7 +42,10 @@ export default function ContestNote({
         href={href}
         className="inline-block text-sm font-semibold text-fg-primary hover:underline"
       >
-        {t("contested.compare", { claimant: claimant.name })} →
+        {layered
+          ? t("contested.compareLayered")
+          : t("contested.compare", { claimant: claimant.name })}{" "}
+        →
       </Link>
     </div>
   );

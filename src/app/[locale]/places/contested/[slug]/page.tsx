@@ -21,10 +21,11 @@ export async function generateMetadata({ params }: { params: Params }) {
   const view = contestView(decodeURIComponent(slug), locale);
   if (!view) return {};
   const t = await getTranslations({ locale, namespace: "Places" });
-  const claimant = view.sides.find((s) => s.role === "claims")?.name ?? "";
   return {
     title: t("contested.title", { place: view.name }),
-    description: t("contested.intro", { place: view.name, claimant }),
+    description: view.layered
+      ? t("contested.introLayered", { place: view.name })
+      : t("contested.intro", { place: view.name, claimant: view.claimant.name }),
   };
 }
 

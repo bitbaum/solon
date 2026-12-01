@@ -30,7 +30,7 @@ export default function ContestMoney({
         </h2>
       </div>
       {sides.map(({ side, summary }) =>
-        summary ? (
+        summary && side.slug ? (
           <div key={side.key} className="space-y-2">
             {summary.reliance && summary.revenue !== null && (
               <BudgetSelfReliance

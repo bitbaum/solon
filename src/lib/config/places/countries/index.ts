@@ -1,5 +1,6 @@
 import type { CountryPackInput } from "../schema";
 import { estonia } from "./estonia";
+import { israel } from "./israel";
 import { liechtenstein } from "./liechtenstein";
 import { southOssetia } from "./south_ossetia";
 import { switzerland } from "./switzerland";
@@ -17,6 +18,7 @@ const DEPTH: readonly CountryPackInput[] = [
   estonia,
   unitedStates,
   southOssetia,
+  israel,
 ];
 
 export const COUNTRY_PACKS: readonly CountryPackInput[] = [

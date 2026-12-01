@@ -146,6 +146,12 @@ export const countryPackSchema = z.object({
   slug: z.object({
     strategy: z.enum(["official-name"]),
     transliterate: z.boolean(),
+    /**
+     * The language a path is read from when the place's own names are in a script paths are not
+     * written in (Hebrew): its own name in that language, else the name used there. Left out,
+     * the own name in the pack's default languages.
+     */
+    locale: z.string().min(2).optional(),
   }),
   levels: z.array(levelSchema).min(1),
   identifierSchemes: z.array(registryKey),

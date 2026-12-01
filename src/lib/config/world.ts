@@ -8,8 +8,11 @@
  * here: this list says who a place is, the registry where it is. `mapName` is
  * the outline's name where Natural Earth draws it without a code.
  *
- * `claimedBy` states one fact, neutrally: the UN member that regards the place
- * as part of its territory. Nothing here ranks or judges a claim.
+ * `claimedBy` states one fact, neutrally: the state (a UN member, or the UN
+ * observer state) that regards the place as part of its territory. Who governs
+ * a place that the sources split into parts, and on what basis, is not said
+ * here: its contest quotes it (`src/lib/config/places/contested.ts`). Nothing
+ * here ranks or judges a claim.
  */
 import type { LocalizedText } from "./places/schema";
 import { countryOf } from "./world/countries";
@@ -22,6 +25,7 @@ export interface WorldRegion {
   names?: LocalizedText;
   slug: string;
   mapName?: string;
+  /** The ISO code of the state that regards the place as part of its territory. */
   claimedBy?: string;
   /**
    * The identifier Places knows a place by when it has no ISO code (South
@@ -335,6 +339,57 @@ const LISTED: readonly WorldRegion[] = [
     },
     mapName: "Somaliland",
     claimedBy: "SO",
+  },
+  // Places of the Israeli-Palestinian conflict and the Golan Heights, each by its Wikidata
+  // item (names in the site's languages as Wikidata labels them, read 2026-12-01). Who governs
+  // which part, administers it or claims it, and on what basis, is quoted in their contests.
+  {
+    slug: "west-bank",
+    ref: { scheme: "wikidata", value: "Q36678" },
+    names: {
+      en: "West Bank",
+      de: "Westjordanland",
+      fr: "Cisjordanie",
+      it: "Cisgiordania",
+      ru: "Западный берег реки Иордан",
+    },
+    claimedBy: "PS",
+  },
+  {
+    slug: "east-jerusalem",
+    ref: { scheme: "wikidata", value: "Q212938" },
+    names: {
+      en: "East Jerusalem",
+      de: "Ostjerusalem",
+      fr: "Jérusalem-Est",
+      it: "Gerusalemme Est",
+      ru: "Восточный Иерусалим",
+    },
+    claimedBy: "PS",
+  },
+  {
+    slug: "gaza-strip",
+    ref: { scheme: "wikidata", value: "Q39760" },
+    names: {
+      en: "Gaza Strip",
+      de: "Gazastreifen",
+      fr: "Bande de Gaza",
+      it: "Striscia di Gaza",
+      ru: "Сектор Газа",
+    },
+    claimedBy: "PS",
+  },
+  {
+    slug: "golan-heights",
+    ref: { scheme: "wikidata", value: "Q83210" },
+    names: {
+      en: "Golan Heights",
+      de: "Golanhöhen",
+      fr: "Plateau du Golan",
+      it: "Alture del Golan",
+      ru: "Голанские высоты",
+    },
+    claimedBy: "SY",
   },
 ];
 
