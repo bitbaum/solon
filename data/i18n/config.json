@@ -2266,5 +2266,371 @@
   },
   "{rate} of your taxable income": {
     "ru": "{rate} вашего налогооблагаемого дохода"
+  },
+  "Ukraine is composed of: the Autonomous Republic of Crimea; Vinnytsia, Volyn, Dnipropetrovsk, Donetsk, Zhytomyr, Zakarpattia, Zaporizhzhia, Ivano-Frankivsk, Kyiv, Kirovohrad, Luhansk, Lviv, Mykolaiv, Odesa, Poltava, Rivne, Sumy, Ternopil, Kharkiv, Kherson, Khmelnytskyi, Cherkasy, Chernivtsi and Chernihiv oblasts; and the cities of Kyiv and Sevastopol.": {
+    "de": "Zur Ukraine gehören: die Autonome Republik Krim; die Oblaste Winnyzja, Wolhynien, Dnipropetrowsk, Donezk, Schytomyr, Transkarpatien, Saporischschja, Iwano-Frankiwsk, Kyjiw, Kirowohrad, Luhansk, Lwiw, Mykolajiw, Odesa, Poltawa, Riwne, Sumy, Ternopil, Charkiw, Cherson, Chmelnyzkyj, Tscherkassy, Czernowitz und Tschernihiw; sowie die Städte Kyjiw und Sewastopol.",
+    "fr": "L'Ukraine se compose de : la République autonome de Crimée ; les oblasts de Vinnytsia, de Volhynie, de Dnipropetrovsk, de Donetsk, de Jytomyr, de Transcarpatie, de Zaporijjia, d'Ivano-Frankivsk, de Kyiv, de Kirovohrad, de Louhansk, de Lviv, de Mykolaïv, d'Odesa, de Poltava, de Rivne, de Soumy, de Ternopil, de Kharkiv, de Kherson, de Khmelnytskyï, de Tcherkassy, de Tchernivtsi et de Tchernihiv ; et les villes de Kyiv et de Sébastopol.",
+    "it": "L'Ucraina è composta da: la Repubblica autonoma di Crimea; gli oblast' di Vinnycja, Volinia, Dnipropetrovs'k, Donec'k, Žytomyr, Transcarpazia, Zaporižžja, Ivano-Frankivs'k, Kyiv, Kirovohrad, Luhans'k, Leopoli, Mykolaïv, Odesa, Poltava, Rivne, Sumy, Ternopil', Charkiv, Cherson, Chmel'nyc'kyj, Čerkasy, Černivci e Černihiv; e le città di Kyiv e Sebastopoli.",
+    "ru": "В состав Украины входят: Автономная Республика Крым, Винницкая, Волынская, Днепропетровская, Донецкая, Житомирская, Закарпатская, Запорожская, Ивано-Франковская, Киевская, Кировоградская, Луганская, Львовская, Николаевская, Одесская, Полтавская, Ровенская, Сумская, Тернопольская, Харьковская, Херсонская, Хмельницкая, Черкасская, Черновицкая, Черниговская области, города Киев и Севастополь."
+  },
+  "The Autonomous Republic of Crimea is an inseparable constituent part of Ukraine and, within the powers determined by the Constitution of Ukraine, decides the issues within its competence.": {
+    "de": "Die Autonome Republik Krim ist ein untrennbarer Bestandteil der Ukraine und entscheidet im Rahmen der durch die Verfassung der Ukraine bestimmten Befugnisse die Fragen, die in ihre Zuständigkeit fallen.",
+    "fr": "La République autonome de Crimée est une partie constitutive inséparable de l'Ukraine et, dans les limites des pouvoirs définis par la Constitution de l'Ukraine, tranche les questions relevant de sa compétence.",
+    "it": "La Repubblica autonoma di Crimea è parte costitutiva inseparabile dell'Ucraina e, nei limiti dei poteri stabiliti dalla Costituzione dell'Ucraina, decide le questioni di sua competenza.",
+    "ru": "Автономная Республика Крым является неотъемлемой составной частью Украины и в пределах полномочий, определённых Конституцией Украины, решает вопросы, отнесённые к её ведению."
+  },
+  "1. The Russian Federation includes the subjects of the Russian Federation: […] the Republic of Crimea […]": {
+    "de": "1. Die Russische Föderation umfasst die Subjekte der Russischen Föderation: […] die Republik Krim […]",
+    "fr": "1. La Fédération de Russie comprend les sujets de la Fédération de Russie : […] la République de Crimée […]",
+    "it": "1. La Federazione Russa comprende i soggetti della Federazione Russa: […] la Repubblica di Crimea […]",
+    "ru": "1. В составе Российской Федерации находятся субъекты Российской Федерации: […] Республика Крым […]"
+  },
+  "Article 3. The limits of the territory of the Republic of Crimea and of the territory of the city of federal significance Sevastopol\n1. The limits of the territory of the Republic of Crimea and of the territory of the city of federal significance Sevastopol are determined by the boundaries of the territory of the Republic of Crimea and of the territory of the city of federal significance Sevastopol that existed on the day of the admission of the Republic of Crimea to the Russian Federation and the formation of the new subjects within the Russian Federation.": {
+    "de": "Artikel 3. Die Grenzen des Gebiets der Republik Krim und des Gebiets der Stadt föderaler Bedeutung Sewastopol\n1. Die Grenzen des Gebiets der Republik Krim und des Gebiets der Stadt föderaler Bedeutung Sewastopol werden durch die Grenzen des Gebiets der Republik Krim und des Gebiets der Stadt föderaler Bedeutung Sewastopol bestimmt, die am Tag der Aufnahme der Republik Krim in die Russische Föderation und der Bildung der neuen Subjekte innerhalb der Russischen Föderation bestanden.",
+    "fr": "Article 3. Les limites du territoire de la République de Crimée et du territoire de la ville d'importance fédérale de Sébastopol\n1. Les limites du territoire de la République de Crimée et du territoire de la ville d'importance fédérale de Sébastopol sont déterminées par les frontières du territoire de la République de Crimée et du territoire de la ville d'importance fédérale de Sébastopol existant au jour de l'admission de la République de Crimée dans la Fédération de Russie et de la formation des nouveaux sujets au sein de la Fédération de Russie.",
+    "it": "Articolo 3. I limiti del territorio della Repubblica di Crimea e del territorio della città di importanza federale di Sebastopoli\n1. I limiti del territorio della Repubblica di Crimea e del territorio della città di importanza federale di Sebastopoli sono determinati dai confini del territorio della Repubblica di Crimea e del territorio della città di importanza federale di Sebastopoli esistenti il giorno dell'ammissione della Repubblica di Crimea nella Federazione Russa e della formazione dei nuovi soggetti all'interno della Federazione Russa.",
+    "ru": "Статья 3. Пределы территории Республики Крым и территории города федерального значения Севастополя\n1. Пределы территории Республики Крым и территории города федерального значения Севастополя определяются границами территории Республики Крым и территории города федерального значения Севастополя, существовавшими на день принятия в Российскую Федерацию Республики Крым и образования в составе Российской Федерации новых субъектов."
+  },
+  "The sovereignty of Ukraine extends throughout its entire territory. Ukraine is a unitary state.\nThe territory of Ukraine within its present border is indivisible and inviolable.": {
+    "de": "Die Souveränität der Ukraine erstreckt sich auf ihr gesamtes Gebiet. Die Ukraine ist ein Einheitsstaat.\nDas Gebiet der Ukraine innerhalb der bestehenden Grenze ist unteilbar und unverletzlich.",
+    "fr": "La souveraineté de l'Ukraine s'étend à l'ensemble de son territoire. L'Ukraine est un État unitaire.\nLe territoire de l'Ukraine dans ses frontières existantes est indivisible et inviolable.",
+    "it": "La sovranità dell'Ucraina si estende a tutto il suo territorio. L'Ucraina è uno Stato unitario.\nIl territorio dell'Ucraina entro il confine esistente è indivisibile e inviolabile.",
+    "ru": "Суверенитет Украины распространяется на всю её территорию. Украина является унитарным государством.\nТерритория Украины в пределах существующей границы является целостной и неприкосновенной."
+  },
+  "Issues of altering the territory of Ukraine are resolved exclusively by an all-Ukrainian referendum.": {
+    "de": "Fragen der Änderung des Gebiets der Ukraine werden ausschliesslich durch ein gesamtukrainisches Referendum entschieden.",
+    "fr": "Les questions relatives à la modification du territoire de l'Ukraine sont tranchées exclusivement par un référendum panukrainien.",
+    "it": "Le questioni relative alla modifica del territorio dell'Ucraina sono decise esclusivamente da un referendum panucraino.",
+    "ru": "Исключительно всеукраинским референдумом решаются вопросы об изменении территории Украины."
+  },
+  "2.1. The Russian Federation ensures the protection of its sovereignty and territorial integrity. Actions (except the delimitation, demarcation and redemarcation of the state border of the Russian Federation with neighbouring states) aimed at alienating part of the territory of the Russian Federation, and calls for such actions, are not permitted.": {
+    "de": "2.1. Die Russische Föderation gewährleistet den Schutz ihrer Souveränität und territorialen Integrität. Handlungen (ausser der Delimitation, Demarkation und Redemarkation der Staatsgrenze der Russischen Föderation mit den Nachbarstaaten), die auf die Abtretung eines Teils des Gebiets der Russischen Föderation gerichtet sind, sowie Aufrufe zu solchen Handlungen sind nicht zulässig.",
+    "fr": "2.1. La Fédération de Russie assure la protection de sa souveraineté et de son intégrité territoriale. Les actes (à l'exception de la délimitation, de la démarcation et de la redémarcation de la frontière d'État de la Fédération de Russie avec les États voisins) visant à aliéner une partie du territoire de la Fédération de Russie, ainsi que les appels à de tels actes, ne sont pas admis.",
+    "it": "2.1. La Federazione Russa garantisce la protezione della propria sovranità e integrità territoriale. Gli atti (eccetto la delimitazione, la demarcazione e la ridemarcazione del confine di Stato della Federazione Russa con gli Stati confinanti) volti ad alienare una parte del territorio della Federazione Russa, nonché gli appelli a tali atti, non sono ammessi.",
+    "ru": "2.1. Российская Федерация обеспечивает защиту своего суверенитета и территориальной целостности. Действия (за исключением делимитации, демаркации, редемаркации государственной границы Российской Федерации с сопредельными государствами), направленные на отчуждение части территории Российской Федерации, а также призывы к таким действиям не допускаются."
+  },
+  "The right of legislative initiative in the Verkhovna Rada of Ukraine belongs to the President of Ukraine, the People's Deputies of Ukraine and the Cabinet of Ministers of Ukraine.": {
+    "de": "Das Recht der Gesetzesinitiative in der Werchowna Rada der Ukraine steht dem Präsidenten der Ukraine, den Volksdeputierten der Ukraine und dem Ministerkabinett der Ukraine zu.",
+    "fr": "Le droit d'initiative législative à la Verkhovna Rada d'Ukraine appartient au président de l'Ukraine, aux députés du peuple d'Ukraine et au Cabinet des ministres d'Ukraine.",
+    "it": "Il diritto di iniziativa legislativa nella Verchovna Rada dell'Ucraina spetta al Presidente dell'Ucraina, ai deputati del popolo dell'Ucraina e al Gabinetto dei ministri dell'Ucraina.",
+    "ru": "Право законодательной инициативы в Верховной Раде Украины принадлежит Президенту Украины, народным депутатам Украины и Кабинету Министров Украины."
+  },
+  "1. The right of legislative initiative belongs to the President of the Russian Federation, the Federation Council, the senators of the Russian Federation, the deputies of the State Duma, the Government of the Russian Federation and the legislative (representative) bodies of the subjects of the Russian Federation. It also belongs to the Constitutional Court and the Supreme Court of the Russian Federation on matters within their competence.": {
+    "de": "1. Das Recht der Gesetzesinitiative steht dem Präsidenten der Russischen Föderation, dem Föderationsrat, den Senatoren der Russischen Föderation, den Abgeordneten der Staatsduma, der Regierung der Russischen Föderation und den gesetzgebenden (Vertretungs-)Organen der Subjekte der Russischen Föderation zu. Es steht auch dem Verfassungsgericht und dem Obersten Gericht der Russischen Föderation in Fragen ihrer Zuständigkeit zu.",
+    "fr": "1. Le droit d'initiative législative appartient au président de la Fédération de Russie, au Conseil de la Fédération, aux sénateurs de la Fédération de Russie, aux députés de la Douma d'État, au gouvernement de la Fédération de Russie et aux organes législatifs (représentatifs) des sujets de la Fédération de Russie. Il appartient aussi à la Cour constitutionnelle et à la Cour suprême de la Fédération de Russie pour les questions de leur compétence.",
+    "it": "1. Il diritto di iniziativa legislativa spetta al Presidente della Federazione Russa, al Consiglio della Federazione, ai senatori della Federazione Russa, ai deputati della Duma di Stato, al Governo della Federazione Russa e agli organi legislativi (rappresentativi) dei soggetti della Federazione Russa. Spetta anche alla Corte costituzionale e alla Corte suprema della Federazione Russa sulle questioni di loro competenza.",
+    "ru": "1. Право законодательной инициативы принадлежит Президенту Российской Федерации, Совету Федерации, сенаторам Российской Федерации, депутатам Государственной Думы, Правительству Российской Федерации, законодательным (представительным) органам субъектов Российской Федерации. Право законодательной инициативы принадлежит также Конституционному Суду Российской Федерации и Верховному Суду Российской Федерации по вопросам их ведения."
+  },
+  "There is a single citizenship in Ukraine. The grounds for acquiring and terminating Ukrainian citizenship are determined by law. […]\nA citizen of Ukraine may not be deprived of citizenship or of the right to change citizenship.": {
+    "de": "In der Ukraine gibt es eine einheitliche Staatsbürgerschaft. Die Gründe für den Erwerb und den Verlust der Staatsbürgerschaft der Ukraine werden durch Gesetz bestimmt. […]\nEinem Bürger der Ukraine kann die Staatsbürgerschaft und das Recht, sie zu wechseln, nicht entzogen werden.",
+    "fr": "Il existe en Ukraine une citoyenneté unique. Les motifs d'acquisition et de perte de la citoyenneté ukrainienne sont déterminés par la loi. […]\nUn citoyen de l'Ukraine ne peut être privé de sa citoyenneté ni du droit d'en changer.",
+    "it": "In Ucraina esiste un'unica cittadinanza. I motivi di acquisto e di cessazione della cittadinanza ucraina sono stabiliti dalla legge. […]\nUn cittadino dell'Ucraina non può essere privato della cittadinanza né del diritto di cambiarla.",
+    "ru": "В Украине существует единое гражданство. Основания приобретения и прекращения гражданства Украины определяются законом. […]\nГражданин Украины не может быть лишён гражданства и права изменить гражданство."
+  },
+  "1. Citizenship of the Russian Federation is acquired and terminated in accordance with federal law, and is single and equal whatever the grounds on which it was acquired. […]\n3. A citizen of the Russian Federation may not be deprived of their citizenship or of the right to change it.": {
+    "de": "1. Die Staatsbürgerschaft der Russischen Föderation wird gemäss föderalem Gesetz erworben und beendet; sie ist einheitlich und gleich, unabhängig von den Gründen ihres Erwerbs. […]\n3. Einem Bürger der Russischen Föderation kann seine Staatsbürgerschaft oder das Recht, sie zu wechseln, nicht entzogen werden.",
+    "fr": "1. La citoyenneté de la Fédération de Russie s'acquiert et se perd conformément à la loi fédérale ; elle est unique et égale quels que soient les motifs de son acquisition. […]\n3. Un citoyen de la Fédération de Russie ne peut être privé de sa citoyenneté ni du droit d'en changer.",
+    "it": "1. La cittadinanza della Federazione Russa si acquista e cessa in conformità alla legge federale ed è unica e uguale indipendentemente dai motivi del suo acquisto. […]\n3. Un cittadino della Federazione Russa non può essere privato della propria cittadinanza né del diritto di cambiarla.",
+    "ru": "1. Гражданство Российской Федерации приобретается и прекращается в соответствии с федеральным законом, является единым и равным независимо от оснований приобретения. […]\n3. Гражданин Российской Федерации не может быть лишен своего гражданства или права изменить его."
+  },
+  "Everyone lawfully present on the territory of Ukraine is guaranteed freedom of movement, free choice of place of residence and the right to leave the territory of Ukraine freely, except for restrictions established by law.\nA citizen of Ukraine may not be deprived of the right to return to Ukraine at any time.": {
+    "de": "Jedem, der sich rechtmässig auf dem Gebiet der Ukraine aufhält, werden die Freizügigkeit, die freie Wahl des Wohnorts und das Recht, das Gebiet der Ukraine frei zu verlassen, garantiert, ausser bei Beschränkungen, die durch Gesetz festgelegt werden.\nEinem Bürger der Ukraine kann das Recht, jederzeit in die Ukraine zurückzukehren, nicht entzogen werden.",
+    "fr": "Toute personne se trouvant légalement sur le territoire de l'Ukraine se voit garantir la liberté de circulation, le libre choix de son lieu de résidence et le droit de quitter librement le territoire de l'Ukraine, sauf restrictions établies par la loi.\nUn citoyen de l'Ukraine ne peut être privé du droit de revenir en Ukraine à tout moment.",
+    "it": "A chiunque si trovi legalmente sul territorio dell'Ucraina sono garantiti la libertà di circolazione, la libera scelta del luogo di residenza e il diritto di lasciare liberamente il territorio dell'Ucraina, salvo le restrizioni stabilite dalla legge.\nUn cittadino dell'Ucraina non può essere privato del diritto di tornare in Ucraina in qualsiasi momento.",
+    "ru": "Каждому, кто на законных основаниях находится на территории Украины, гарантируется свобода передвижения, свободный выбор места жительства, право свободно покидать территорию Украины, за исключением ограничений, устанавливаемых законом.\nГражданин Украины не может быть лишён права в любое время вернуться в Украину."
+  },
+  "1. Everyone lawfully present on the territory of the Russian Federation has the right to move freely and to choose a place to stay and to live.\n2. Everyone may freely leave the Russian Federation. A citizen of the Russian Federation has the right to return to the Russian Federation without hindrance.": {
+    "de": "1. Jeder, der sich rechtmässig auf dem Gebiet der Russischen Föderation aufhält, hat das Recht, sich frei zu bewegen und seinen Aufenthalts- und Wohnort zu wählen.\n2. Jeder kann die Russische Föderation frei verlassen. Ein Bürger der Russischen Föderation hat das Recht, ungehindert in die Russische Föderation zurückzukehren.",
+    "fr": "1. Toute personne se trouvant légalement sur le territoire de la Fédération de Russie a le droit de circuler librement et de choisir son lieu de séjour et de résidence.\n2. Chacun peut librement quitter la Fédération de Russie. Un citoyen de la Fédération de Russie a le droit d'y revenir sans entrave.",
+    "it": "1. Chiunque si trovi legalmente sul territorio della Federazione Russa ha il diritto di circolare liberamente e di scegliere il luogo di soggiorno e di residenza.\n2. Chiunque può lasciare liberamente la Federazione Russa. Un cittadino della Federazione Russa ha il diritto di farvi ritorno senza impedimenti.",
+    "ru": "1. Каждый, кто законно находится на территории Российской Федерации, имеет право свободно передвигаться, выбирать место пребывания и жительства.\n2. Каждый может свободно выезжать за пределы Российской Федерации. Гражданин Российской Федерации имеет право беспрепятственно возвращаться в Российскую Федерацию."
+  },
+  "Defence of the Motherland, of the independence and territorial integrity of Ukraine, and respect for its state symbols are the duty of the citizens of Ukraine.\nCitizens perform military service in accordance with the law.": {
+    "de": "Die Verteidigung des Vaterlandes, der Unabhängigkeit und der territorialen Integrität der Ukraine sowie die Achtung ihrer staatlichen Symbole sind Pflicht der Bürger der Ukraine.\nDie Bürger leisten den Militärdienst gemäss dem Gesetz.",
+    "fr": "La défense de la Patrie, de l'indépendance et de l'intégrité territoriale de l'Ukraine, ainsi que le respect de ses symboles d'État, sont le devoir des citoyens de l'Ukraine.\nLes citoyens accomplissent le service militaire conformément à la loi.",
+    "it": "La difesa della Patria, dell'indipendenza e dell'integrità territoriale dell'Ucraina e il rispetto dei suoi simboli di Stato sono un dovere dei cittadini dell'Ucraina.\nI cittadini prestano il servizio militare secondo la legge.",
+    "ru": "Защита Отечества, независимости и территориальной целостности Украины, уважение её государственных символов являются обязанностью граждан Украины.\nГраждане проходят воинскую службу в соответствии с законом."
+  },
+  "1. Defence of the Fatherland is the duty and obligation of a citizen of the Russian Federation.\n2. A citizen of the Russian Federation performs military service in accordance with federal law.\n3. A citizen of the Russian Federation whose convictions or religion are contrary to military service, and in other cases federal law sets, has the right to replace it with alternative civilian service.": {
+    "de": "1. Die Verteidigung des Vaterlandes ist Schuld und Pflicht eines Bürgers der Russischen Föderation.\n2. Ein Bürger der Russischen Föderation leistet den Militärdienst gemäss föderalem Gesetz.\n3. Ein Bürger der Russischen Föderation, dessen Überzeugungen oder Glauben dem Militärdienst entgegenstehen, sowie in anderen durch föderales Gesetz bestimmten Fällen, hat das Recht, ihn durch einen alternativen Zivildienst zu ersetzen.",
+    "fr": "1. La défense de la Patrie est le devoir et l'obligation du citoyen de la Fédération de Russie.\n2. Le citoyen de la Fédération de Russie accomplit le service militaire conformément à la loi fédérale.\n3. Le citoyen de la Fédération de Russie dont les convictions ou la religion s'opposent au service militaire, ainsi que dans d'autres cas fixés par la loi fédérale, a le droit de le remplacer par un service civil alternatif.",
+    "it": "1. La difesa della Patria è dovere e obbligo del cittadino della Federazione Russa.\n2. Il cittadino della Federazione Russa presta il servizio militare secondo la legge federale.\n3. Il cittadino della Federazione Russa le cui convinzioni o la cui religione sono contrarie al servizio militare, e negli altri casi stabiliti dalla legge federale, ha il diritto di sostituirlo con un servizio civile alternativo.",
+    "ru": "1. Защита Отечества является долгом и обязанностью гражданина Российской Федерации.\n2. Гражданин Российской Федерации несет военную службу в соответствии с федеральным законом.\n3. Гражданин Российской Федерации в случае, если его убеждениям или вероисповеданию противоречит несение военной службы, а также в иных установленных федеральным законом случаях имеет право на замену ее альтернативной гражданской службой."
+  },
+  "1. The Russian Federation includes the subjects of the Russian Federation: […] Moscow, Saint Petersburg, Sevastopol: cities of federal significance […]": {
+    "de": "1. Die Russische Föderation umfasst die Subjekte der Russischen Föderation: […] Moskau, Sankt Petersburg, Sewastopol: Städte föderaler Bedeutung […]",
+    "fr": "1. La Fédération de Russie comprend les sujets de la Fédération de Russie : […] Moscou, Saint-Pétersbourg, Sébastopol : villes d'importance fédérale […]",
+    "it": "1. La Federazione Russa comprende i soggetti della Federazione Russa: […] Mosca, San Pietroburgo, Sebastopoli: città di importanza federale […]",
+    "ru": "1. В составе Российской Федерации находятся субъекты Российской Федерации: […] Москва, Санкт-Петербург, Севастополь - города федерального значения […]"
+  },
+  "1. The Russian Federation includes the subjects of the Russian Federation: […] the Donetsk People's Republic […]": {
+    "de": "1. Die Russische Föderation umfasst die Subjekte der Russischen Föderation: […] die Donezker Volksrepublik […]",
+    "fr": "1. La Fédération de Russie comprend les sujets de la Fédération de Russie : […] la République populaire de Donetsk […]",
+    "it": "1. La Federazione Russa comprende i soggetti della Federazione Russa: […] la Repubblica Popolare di Doneck […]",
+    "ru": "1. В составе Российской Федерации находятся субъекты Российской Федерации: […] Донецкая Народная Республика […]"
+  },
+  "Article 3. The limits of the territory of the Donetsk People's Republic\n1. The limits of the territory of the Donetsk People's Republic are determined by the boundaries of the territory of the Donetsk People's Republic established by the Constitution of the Donetsk People's Republic on the day of its formation and on the day of the admission of the Donetsk People's Republic to the Russian Federation and the formation of a new subject within the Russian Federation.": {
+    "de": "Artikel 3. Die Grenzen des Gebiets der Donezker Volksrepublik\n1. Die Grenzen des Gebiets der Donezker Volksrepublik werden durch die Grenzen des Gebiets der Donezker Volksrepublik bestimmt, die die Verfassung der Donezker Volksrepublik am Tag ihrer Bildung und am Tag der Aufnahme der Donezker Volksrepublik in die Russische Föderation und der Bildung eines neuen Subjekts innerhalb der Russischen Föderation festlegt.",
+    "fr": "Article 3. Les limites du territoire de la République populaire de Donetsk\n1. Les limites du territoire de la République populaire de Donetsk sont déterminées par les frontières du territoire de la République populaire de Donetsk établies par la Constitution de la République populaire de Donetsk au jour de sa formation et au jour de l'admission de la République populaire de Donetsk dans la Fédération de Russie et de la formation d'un nouveau sujet au sein de la Fédération de Russie.",
+    "it": "Articolo 3. I limiti del territorio della Repubblica Popolare di Doneck\n1. I limiti del territorio della Repubblica Popolare di Doneck sono determinati dai confini del territorio della Repubblica Popolare di Doneck stabiliti dalla Costituzione della Repubblica Popolare di Doneck il giorno della sua formazione e il giorno dell'ammissione della Repubblica Popolare di Doneck nella Federazione Russa e della formazione di un nuovo soggetto all'interno della Federazione Russa.",
+    "ru": "Статья 3. Пределы территории Донецкой Народной Республики\n1. Пределы территории Донецкой Народной Республики определяются границами территории Донецкой Народной Республики, установленными Конституцией Донецкой Народной Республики на день ее образования и на день принятия в Российскую Федерацию Донецкой Народной Республики и образования в составе Российской Федерации нового субъекта."
+  },
+  "1. The Russian Federation includes the subjects of the Russian Federation: […] the Luhansk People's Republic […]": {
+    "de": "1. Die Russische Föderation umfasst die Subjekte der Russischen Föderation: […] die Luhansker Volksrepublik […]",
+    "fr": "1. La Fédération de Russie comprend les sujets de la Fédération de Russie : […] la République populaire de Louhansk […]",
+    "it": "1. La Federazione Russa comprende i soggetti della Federazione Russa: […] la Repubblica Popolare di Luhansk […]",
+    "ru": "1. В составе Российской Федерации находятся субъекты Российской Федерации: […] Луганская Народная Республика […]"
+  },
+  "Article 3. The limits of the territory of the Luhansk People's Republic\n1. The limits of the territory of the Luhansk People's Republic are determined by the boundaries of the territory of the Luhansk People's Republic established by the Constitution of the Luhansk People's Republic on the day of its formation and on the day of the admission of the Luhansk People's Republic to the Russian Federation and the formation of a new subject within the Russian Federation.": {
+    "de": "Artikel 3. Die Grenzen des Gebiets der Luhansker Volksrepublik\n1. Die Grenzen des Gebiets der Luhansker Volksrepublik werden durch die Grenzen des Gebiets der Luhansker Volksrepublik bestimmt, die die Verfassung der Luhansker Volksrepublik am Tag ihrer Bildung und am Tag der Aufnahme der Luhansker Volksrepublik in die Russische Föderation und der Bildung eines neuen Subjekts innerhalb der Russischen Föderation festlegt.",
+    "fr": "Article 3. Les limites du territoire de la République populaire de Louhansk\n1. Les limites du territoire de la République populaire de Louhansk sont déterminées par les frontières du territoire de la République populaire de Louhansk établies par la Constitution de la République populaire de Louhansk au jour de sa formation et au jour de l'admission de la République populaire de Louhansk dans la Fédération de Russie et de la formation d'un nouveau sujet au sein de la Fédération de Russie.",
+    "it": "Articolo 3. I limiti del territorio della Repubblica Popolare di Luhansk\n1. I limiti del territorio della Repubblica Popolare di Luhansk sono determinati dai confini del territorio della Repubblica Popolare di Luhansk stabiliti dalla Costituzione della Repubblica Popolare di Luhansk il giorno della sua formazione e il giorno dell'ammissione della Repubblica Popolare di Luhansk nella Federazione Russa e della formazione di un nuovo soggetto all'interno della Federazione Russa.",
+    "ru": "Статья 3. Пределы территории Луганской Народной Республики\n1. Пределы территории Луганской Народной Республики определяются границами территории Луганской Народной Республики, установленными Конституцией Луганской Народной Республики на день ее образования и на день принятия в Российскую Федерацию Луганской Народной Республики и образования в составе Российской Федерации нового субъекта."
+  },
+  "1. The Russian Federation includes the subjects of the Russian Federation: […] Zaporozhye oblast […]": {
+    "de": "1. Die Russische Föderation umfasst die Subjekte der Russischen Föderation: […] die Oblast Saporoschje […]",
+    "fr": "1. La Fédération de Russie comprend les sujets de la Fédération de Russie : […] l'oblast de Zaporojie […]",
+    "it": "1. La Federazione Russa comprende i soggetti della Federazione Russa: […] l'oblast' di Zaporož'e […]",
+    "ru": "1. В составе Российской Федерации находятся субъекты Российской Федерации: […] Запорожская область […]"
+  },
+  "Article 3. The limits of the territory of Zaporozhye oblast\n1. The limits of the territory of Zaporozhye oblast are determined by the boundaries of the territory of Zaporozhye oblast that existed on the day of its admission to the Russian Federation and the formation of a new subject within the Russian Federation.": {
+    "de": "Artikel 3. Die Grenzen des Gebiets der Oblast Saporoschje\n1. Die Grenzen des Gebiets der Oblast Saporoschje werden durch die Grenzen des Gebiets der Oblast Saporoschje bestimmt, die am Tag ihrer Aufnahme in die Russische Föderation und der Bildung eines neuen Subjekts innerhalb der Russischen Föderation bestanden.",
+    "fr": "Article 3. Les limites du territoire de l'oblast de Zaporojie\n1. Les limites du territoire de l'oblast de Zaporojie sont déterminées par les frontières du territoire de l'oblast de Zaporojie existant au jour de son admission dans la Fédération de Russie et de la formation d'un nouveau sujet au sein de la Fédération de Russie.",
+    "it": "Articolo 3. I limiti del territorio dell'oblast' di Zaporož'e\n1. I limiti del territorio dell'oblast' di Zaporož'e sono determinati dai confini del territorio dell'oblast' di Zaporož'e esistenti il giorno della sua ammissione nella Federazione Russa e della formazione di un nuovo soggetto all'interno della Federazione Russa.",
+    "ru": "Статья 3. Пределы территории Запорожской области\n1. Пределы территории Запорожской области определяются границами территории Запорожской области, существовавшими на день ее принятия в Российскую Федерацию и образования в составе Российской Федерации нового субъекта."
+  },
+  "1. The Russian Federation includes the subjects of the Russian Federation: […] Kherson oblast […]": {
+    "de": "1. Die Russische Föderation umfasst die Subjekte der Russischen Föderation: […] die Oblast Cherson […]",
+    "fr": "1. La Fédération de Russie comprend les sujets de la Fédération de Russie : […] l'oblast de Kherson […]",
+    "it": "1. La Federazione Russa comprende i soggetti della Federazione Russa: […] l'oblast' di Cherson […]",
+    "ru": "1. В составе Российской Федерации находятся субъекты Российской Федерации: […] Херсонская область […]"
+  },
+  "Article 3. The limits of the territory of Kherson oblast\n1. The limits of the territory of Kherson oblast are determined by the boundaries of the territory of Kherson oblast that existed on the day of its admission to the Russian Federation and the formation of a new subject within the Russian Federation.": {
+    "de": "Artikel 3. Die Grenzen des Gebiets der Oblast Cherson\n1. Die Grenzen des Gebiets der Oblast Cherson werden durch die Grenzen des Gebiets der Oblast Cherson bestimmt, die am Tag ihrer Aufnahme in die Russische Föderation und der Bildung eines neuen Subjekts innerhalb der Russischen Föderation bestanden.",
+    "fr": "Article 3. Les limites du territoire de l'oblast de Kherson\n1. Les limites du territoire de l'oblast de Kherson sont déterminées par les frontières du territoire de l'oblast de Kherson existant au jour de son admission dans la Fédération de Russie et de la formation d'un nouveau sujet au sein de la Fédération de Russie.",
+    "it": "Articolo 3. I limiti del territorio dell'oblast' di Cherson\n1. I limiti del territorio dell'oblast' di Cherson sono determinati dai confini del territorio dell'oblast' di Cherson esistenti il giorno della sua ammissione nella Federazione Russa e della formazione di un nuovo soggetto all'interno della Federazione Russa.",
+    "ru": "Статья 3. Пределы территории Херсонской области\n1. Пределы территории Херсонской области определяются границами территории Херсонской области, существовавшими на день ее принятия в Российскую Федерацию и образования в составе Российской Федерации нового субъекта."
+  },
+  "Constitution, Art. 133": {
+    "de": "Verfassung, Art. 133",
+    "fr": "Constitution, art. 133",
+    "it": "Costituzione, art. 133",
+    "ru": "Конституция, ст. 133"
+  },
+  "Constitution, Art. 134": {
+    "de": "Verfassung, Art. 134",
+    "fr": "Constitution, art. 134",
+    "it": "Costituzione, art. 134",
+    "ru": "Конституция, ст. 134"
+  },
+  "Constitution, Art. 2": {
+    "de": "Verfassung, Art. 2",
+    "fr": "Constitution, art. 2",
+    "it": "Costituzione, art. 2",
+    "ru": "Конституция, ст. 2"
+  },
+  "Constitution, Art. 73": {
+    "de": "Verfassung, Art. 73",
+    "fr": "Constitution, art. 73",
+    "it": "Costituzione, art. 73",
+    "ru": "Конституция, ст. 73"
+  },
+  "Constitution, Art. 93": {
+    "de": "Verfassung, Art. 93",
+    "fr": "Constitution, art. 93",
+    "it": "Costituzione, art. 93",
+    "ru": "Конституция, ст. 93"
+  },
+  "Constitution, Art. 6": {
+    "de": "Verfassung, Art. 6",
+    "fr": "Constitution, art. 6",
+    "it": "Costituzione, art. 6",
+    "ru": "Конституция, ст. 6"
+  },
+  "Constitution, Art. 33": {
+    "de": "Verfassung, Art. 33",
+    "fr": "Constitution, art. 33",
+    "it": "Costituzione, art. 33",
+    "ru": "Конституция, ст. 33"
+  },
+  "Constitution, Art. 27": {
+    "de": "Verfassung, Art. 27",
+    "fr": "Constitution, art. 27",
+    "it": "Costituzione, art. 27",
+    "ru": "Конституция, ст. 27"
+  },
+  "Constitution, Art. 65": {
+    "de": "Verfassung, Art. 65",
+    "fr": "Constitution, art. 65",
+    "it": "Costituzione, art. 65",
+    "ru": "Конституция, ст. 65"
+  },
+  "Constitution, Art. 59": {
+    "de": "Verfassung, Art. 59",
+    "fr": "Constitution, art. 59",
+    "it": "Costituzione, art. 59",
+    "ru": "Конституция, ст. 59"
+  },
+  "Constitution, Art. 65 part 1": {
+    "de": "Verfassung, Art. 65 Abs. 1",
+    "fr": "Constitution, art. 65, al. 1",
+    "it": "Costituzione, art. 65, comma 1",
+    "ru": "Конституция, ст. 65, ч. 1"
+  },
+  "Constitution, Art. 67 part 2.1": {
+    "de": "Verfassung, Art. 67 Abs. 2.1",
+    "fr": "Constitution, art. 67, al. 2.1",
+    "it": "Costituzione, art. 67, comma 2.1",
+    "ru": "Конституция, ст. 67, ч. 2.1"
+  },
+  "Constitution, Art. 104 part 1": {
+    "de": "Verfassung, Art. 104 Abs. 1",
+    "fr": "Constitution, art. 104, al. 1",
+    "it": "Costituzione, art. 104, comma 1",
+    "ru": "Конституция, ст. 104, ч. 1"
+  },
+  "Constitution, Art. 4 and 25": {
+    "de": "Verfassung, Art. 4 und 25",
+    "fr": "Constitution, art. 4 et 25",
+    "it": "Costituzione, art. 4 e 25",
+    "ru": "Конституция, ст. 4 и 25"
+  },
+  "Verkhovna Rada of Ukraine: the Constitution of Ukraine, edition of 1 January 2020, in force, as read": {
+    "de": "Werchowna Rada der Ukraine: die Verfassung der Ukraine, Fassung vom 1. Januar 2020, in Kraft",
+    "fr": "Verkhovna Rada d'Ukraine : la Constitution de l'Ukraine, version du 1er janvier 2020, en vigueur",
+    "it": "Verchovna Rada dell'Ucraina: la Costituzione dell'Ucraina, versione del 1º gennaio 2020, in vigore",
+    "ru": "Верховная Рада Украины: Конституция Украины, редакция от 1 января 2020 года, действующая"
+  },
+  "Garant: the Constitution of the Russian Federation, Art. 65, consolidated copy (not the official publication), as read": {
+    "de": "Garant: die Verfassung der Russischen Föderation, Art. 65, konsolidierte Kopie (nicht die amtliche Veröffentlichung)",
+    "fr": "Garant : la Constitution de la Fédération de Russie, art. 65, copie consolidée (pas la publication officielle)",
+    "it": "Garant: la Costituzione della Federazione Russa, art. 65, copia consolidata (non la pubblicazione ufficiale)",
+    "ru": "«Гарант»: Конституция Российской Федерации, ст. 65, консолидированная копия (не официальная публикация)"
+  },
+  "Garant: the Constitution of the Russian Federation, Art. 67, consolidated copy (not the official publication), as read": {
+    "de": "Garant: die Verfassung der Russischen Föderation, Art. 67, konsolidierte Kopie (nicht die amtliche Veröffentlichung)",
+    "fr": "Garant : la Constitution de la Fédération de Russie, art. 67, copie consolidée (pas la publication officielle)",
+    "it": "Garant: la Costituzione della Federazione Russa, art. 67, copia consolidata (non la pubblicazione ufficiale)",
+    "ru": "«Гарант»: Конституция Российской Федерации, ст. 67, консолидированная копия (не официальная публикация)"
+  },
+  "Garant: the Constitution of the Russian Federation, Art. 104, consolidated copy (not the official publication), as read": {
+    "de": "Garant: die Verfassung der Russischen Föderation, Art. 104, konsolidierte Kopie (nicht die amtliche Veröffentlichung)",
+    "fr": "Garant : la Constitution de la Fédération de Russie, art. 104, copie consolidée (pas la publication officielle)",
+    "it": "Garant: la Costituzione della Federazione Russa, art. 104, copia consolidata (non la pubblicazione ufficiale)",
+    "ru": "«Гарант»: Конституция Российской Федерации, ст. 104, консолидированная копия (не официальная публикация)"
+  },
+  "Garant: the Constitution of the Russian Federation, Art. 6, consolidated copy (not the official publication), as read": {
+    "de": "Garant: die Verfassung der Russischen Föderation, Art. 6, konsolidierte Kopie (nicht die amtliche Veröffentlichung)",
+    "fr": "Garant : la Constitution de la Fédération de Russie, art. 6, copie consolidée (pas la publication officielle)",
+    "it": "Garant: la Costituzione della Federazione Russa, art. 6, copia consolidata (non la pubblicazione ufficiale)",
+    "ru": "«Гарант»: Конституция Российской Федерации, ст. 6, консолидированная копия (не официальная публикация)"
+  },
+  "Garant: the Constitution of the Russian Federation, Art. 27, consolidated copy (not the official publication), as read": {
+    "de": "Garant: die Verfassung der Russischen Föderation, Art. 27, konsolidierte Kopie (nicht die amtliche Veröffentlichung)",
+    "fr": "Garant : la Constitution de la Fédération de Russie, art. 27, copie consolidée (pas la publication officielle)",
+    "it": "Garant: la Costituzione della Federazione Russa, art. 27, copia consolidata (non la pubblicazione ufficiale)",
+    "ru": "«Гарант»: Конституция Российской Федерации, ст. 27, консолидированная копия (не официальная публикация)"
+  },
+  "Garant: the Constitution of the Russian Federation, Art. 59, consolidated copy (not the official publication), as read": {
+    "de": "Garant: die Verfassung der Russischen Föderation, Art. 59, konsolidierte Kopie (nicht die amtliche Veröffentlichung)",
+    "fr": "Garant : la Constitution de la Fédération de Russie, art. 59, copie consolidée (pas la publication officielle)",
+    "it": "Garant: la Costituzione della Federazione Russa, art. 59, copia consolidata (non la pubblicazione ufficiale)",
+    "ru": "«Гарант»: Конституция Российской Федерации, ст. 59, консолидированная копия (не официальная публикация)"
+  },
+  "Federal Constitutional Law No. 6-FKZ of 21 March 2014, Art. 3": {
+    "de": "Föderales Verfassungsgesetz Nr. 6-FKZ vom 21. März 2014, Art. 3",
+    "fr": "Loi constitutionnelle fédérale n° 6-FKZ du 21 mars 2014, art. 3",
+    "it": "Legge costituzionale federale n. 6-FKZ del 21 marzo 2014, art. 3",
+    "ru": "Федеральный конституционный закон от 21.03.2014 № 6-ФКЗ, ст. 3"
+  },
+  "Federal Constitutional Law No. 5-FKZ of 4 October 2022, Art. 3": {
+    "de": "Föderales Verfassungsgesetz Nr. 5-FKZ vom 4. Oktober 2022, Art. 3",
+    "fr": "Loi constitutionnelle fédérale n° 5-FKZ du 4 octobre 2022, art. 3",
+    "it": "Legge costituzionale federale n. 5-FKZ del 4 ottobre 2022, art. 3",
+    "ru": "Федеральный конституционный закон от 04.10.2022 № 5-ФКЗ, ст. 3"
+  },
+  "Federal Constitutional Law No. 6-FKZ of 4 October 2022, Art. 3": {
+    "de": "Föderales Verfassungsgesetz Nr. 6-FKZ vom 4. Oktober 2022, Art. 3",
+    "fr": "Loi constitutionnelle fédérale n° 6-FKZ du 4 octobre 2022, art. 3",
+    "it": "Legge costituzionale federale n. 6-FKZ del 4 ottobre 2022, art. 3",
+    "ru": "Федеральный конституционный закон от 04.10.2022 № 6-ФКЗ, ст. 3"
+  },
+  "Federal Constitutional Law No. 7-FKZ of 4 October 2022, Art. 3": {
+    "de": "Föderales Verfassungsgesetz Nr. 7-FKZ vom 4. Oktober 2022, Art. 3",
+    "fr": "Loi constitutionnelle fédérale n° 7-FKZ du 4 octobre 2022, art. 3",
+    "it": "Legge costituzionale federale n. 7-FKZ del 4 ottobre 2022, art. 3",
+    "ru": "Федеральный конституционный закон от 04.10.2022 № 7-ФКЗ, ст. 3"
+  },
+  "Federal Constitutional Law No. 8-FKZ of 4 October 2022, Art. 3": {
+    "de": "Föderales Verfassungsgesetz Nr. 8-FKZ vom 4. Oktober 2022, Art. 3",
+    "fr": "Loi constitutionnelle fédérale n° 8-FKZ du 4 octobre 2022, art. 3",
+    "it": "Legge costituzionale federale n. 8-FKZ del 4 ottobre 2022, art. 3",
+    "ru": "Федеральный конституционный закон от 04.10.2022 № 8-ФКЗ, ст. 3"
+  },
+  "Garant: Federal Constitutional Law No. 6-FKZ of 21 March 2014 on admitting the Republic of Crimea to the Russian Federation and forming the new subjects the Republic of Crimea and the city of federal significance Sevastopol, Art. 3, consolidated copy (not the official publication), as read": {
+    "de": "Garant: Föderales Verfassungsgesetz Nr. 6-FKZ vom 21. März 2014 über die Aufnahme der Republik Krim in die Russische Föderation und die Bildung der neuen Subjekte Republik Krim und Stadt föderaler Bedeutung Sewastopol, Art. 3, konsolidierte Kopie (nicht die amtliche Veröffentlichung)",
+    "fr": "Garant : loi constitutionnelle fédérale n° 6-FKZ du 21 mars 2014 sur l'admission de la République de Crimée dans la Fédération de Russie et la formation des nouveaux sujets République de Crimée et ville d'importance fédérale de Sébastopol, art. 3, copie consolidée (pas la publication officielle)",
+    "it": "Garant: legge costituzionale federale n. 6-FKZ del 21 marzo 2014 sull'ammissione della Repubblica di Crimea nella Federazione Russa e sulla formazione dei nuovi soggetti Repubblica di Crimea e città di importanza federale di Sebastopoli, art. 3, copia consolidata (non la pubblicazione ufficiale)",
+    "ru": "«Гарант»: Федеральный конституционный закон от 21.03.2014 № 6-ФКЗ о принятии в Российскую Федерацию Республики Крым и образовании в составе Российской Федерации новых субъектов — Республики Крым и города федерального значения Севастополя, ст. 3, консолидированная копия (не официальная публикация)"
+  },
+  "Garant: Federal Constitutional Law No. 5-FKZ of 4 October 2022 on admitting the Donetsk People's Republic to the Russian Federation, Art. 3, consolidated copy (not the official publication), as read": {
+    "de": "Garant: Föderales Verfassungsgesetz Nr. 5-FKZ vom 4. Oktober 2022 über die Aufnahme der Donezker Volksrepublik in die Russische Föderation, Art. 3, konsolidierte Kopie (nicht die amtliche Veröffentlichung)",
+    "fr": "Garant : loi constitutionnelle fédérale n° 5-FKZ du 4 octobre 2022 sur l'admission de la République populaire de Donetsk dans la Fédération de Russie, art. 3, copie consolidée (pas la publication officielle)",
+    "it": "Garant: legge costituzionale federale n. 5-FKZ del 4 ottobre 2022 sull'ammissione della Repubblica Popolare di Doneck nella Federazione Russa, art. 3, copia consolidata (non la pubblicazione ufficiale)",
+    "ru": "«Гарант»: Федеральный конституционный закон от 04.10.2022 № 5-ФКЗ о принятии в Российскую Федерацию Донецкой Народной Республики, ст. 3, консолидированная копия (не официальная публикация)"
+  },
+  "Garant: Federal Constitutional Law No. 6-FKZ of 4 October 2022 on admitting the Luhansk People's Republic to the Russian Federation, Art. 3, consolidated copy (not the official publication), as read": {
+    "de": "Garant: Föderales Verfassungsgesetz Nr. 6-FKZ vom 4. Oktober 2022 über die Aufnahme der Luhansker Volksrepublik in die Russische Föderation, Art. 3, konsolidierte Kopie (nicht die amtliche Veröffentlichung)",
+    "fr": "Garant : loi constitutionnelle fédérale n° 6-FKZ du 4 octobre 2022 sur l'admission de la République populaire de Louhansk dans la Fédération de Russie, art. 3, copie consolidée (pas la publication officielle)",
+    "it": "Garant: legge costituzionale federale n. 6-FKZ del 4 ottobre 2022 sull'ammissione della Repubblica Popolare di Luhansk nella Federazione Russa, art. 3, copia consolidata (non la pubblicazione ufficiale)",
+    "ru": "«Гарант»: Федеральный конституционный закон от 04.10.2022 № 6-ФКЗ о принятии в Российскую Федерацию Луганской Народной Республики, ст. 3, консолидированная копия (не официальная публикация)"
+  },
+  "Garant: Federal Constitutional Law No. 7-FKZ of 4 October 2022 on admitting Zaporozhye oblast to the Russian Federation, Art. 3, consolidated copy (not the official publication), as read": {
+    "de": "Garant: Föderales Verfassungsgesetz Nr. 7-FKZ vom 4. Oktober 2022 über die Aufnahme der Oblast Saporoschje in die Russische Föderation, Art. 3, konsolidierte Kopie (nicht die amtliche Veröffentlichung)",
+    "fr": "Garant : loi constitutionnelle fédérale n° 7-FKZ du 4 octobre 2022 sur l'admission de l'oblast de Zaporojie dans la Fédération de Russie, art. 3, copie consolidée (pas la publication officielle)",
+    "it": "Garant: legge costituzionale federale n. 7-FKZ del 4 ottobre 2022 sull'ammissione dell'oblast' di Zaporož'e nella Federazione Russa, art. 3, copia consolidata (non la pubblicazione ufficiale)",
+    "ru": "«Гарант»: Федеральный конституционный закон от 04.10.2022 № 7-ФКЗ о принятии в Российскую Федерацию Запорожской области, ст. 3, консолидированная копия (не официальная публикация)"
+  },
+  "Garant: Federal Constitutional Law No. 8-FKZ of 4 October 2022 on admitting Kherson oblast to the Russian Federation, Art. 3, consolidated copy (not the official publication), as read": {
+    "de": "Garant: Föderales Verfassungsgesetz Nr. 8-FKZ vom 4. Oktober 2022 über die Aufnahme der Oblast Cherson in die Russische Föderation, Art. 3, konsolidierte Kopie (nicht die amtliche Veröffentlichung)",
+    "fr": "Garant : loi constitutionnelle fédérale n° 8-FKZ du 4 octobre 2022 sur l'admission de l'oblast de Kherson dans la Fédération de Russie, art. 3, copie consolidée (pas la publication officielle)",
+    "it": "Garant: legge costituzionale federale n. 8-FKZ del 4 ottobre 2022 sull'ammissione dell'oblast' di Cherson nella Federazione Russa, art. 3, copia consolidata (non la pubblicazione ufficiale)",
+    "ru": "«Гарант»: Федеральный конституционный закон от 04.10.2022 № 8-ФКЗ о принятии в Российскую Федерацию Херсонской области, ст. 3, консолидированная копия (не официальная публикация)"
+  },
+  "Codifier of administrative-territorial units and territories of territorial communities (KATOTTH), as changed by order No. 1321 of 7 July 2026: Ministry for Communities and Territories Development of Ukraine. Names in other languages: Wikidata (CC0)": {
+    "de": "Kodifikator der administrativ-territorialen Einheiten und der Gebiete der territorialen Gemeinden (KATOTTH), geändert durch die Verfügung Nr. 1321 vom 7. Juli 2026: Ministerium für die Entwicklung der Gemeinden und Territorien der Ukraine. Namen in anderen Sprachen: Wikidata (CC0)",
+    "fr": "Codificateur des unités administratives et territoriales et des territoires des communautés territoriales (KATOTTH), modifié par l'arrêté n° 1321 du 7 juillet 2026 : ministère du Développement des communautés et des territoires de l'Ukraine. Noms dans d'autres langues : Wikidata (CC0)",
+    "it": "Codificatore delle unità amministrativo-territoriali e dei territori delle comunità territoriali (KATOTTH), modificato dal decreto n. 1321 del 7 luglio 2026: Ministero dello sviluppo delle comunità e dei territori dell'Ucraina. Nomi in altre lingue: Wikidata (CC0)",
+    "ru": "Кодификатор административно-территориальных единиц и территорий территориальных громад (КАТОТТГ), с изменениями по приказу № 1321 от 7 июля 2026 года: Министерство развития громад и территорий Украины. Названия на других языках: Wikidata (CC0)"
+  },
+  "Constitution of the Russian Federation, Art. 65 (Garant's consolidated copy); subject codes: Federal Tax Service of Russia, www.nalog.gov.ru; names in other languages: Wikidata (CC0)": {
+    "de": "Verfassung der Russischen Föderation, Art. 65 (konsolidierte Kopie von Garant); Codes der Subjekte: Föderaler Steuerdienst Russlands, www.nalog.gov.ru; Namen in anderen Sprachen: Wikidata (CC0)",
+    "fr": "Constitution de la Fédération de Russie, art. 65 (copie consolidée de Garant) ; codes des sujets : Service fédéral des impôts de Russie, www.nalog.gov.ru ; noms dans d'autres langues : Wikidata (CC0)",
+    "it": "Costituzione della Federazione Russa, art. 65 (copia consolidata di Garant); codici dei soggetti: Servizio fiscale federale della Russia, www.nalog.gov.ru; nomi in altre lingue: Wikidata (CC0)",
+    "ru": "Конституция Российской Федерации, ст. 65 (консолидированная копия «Гарант»); коды субъектов: ФНС России, www.nalog.gov.ru; названия на других языках: Wikidata (CC0)"
+  },
+  "Classification of Administrative Territories and Territorial Units (ATVK): Central Statistical Bureau of Latvia, data.gov.lv (CC0); names in other languages: Wikidata (CC0)": {
+    "de": "Klassifikation der Verwaltungsgebiete und Gebietseinheiten (ATVK): Zentrales Statistikamt Lettlands, data.gov.lv (CC0); Namen in anderen Sprachen: Wikidata (CC0)",
+    "fr": "Classification des territoires administratifs et des unités territoriales (ATVK) : Bureau central de la statistique de Lettonie, data.gov.lv (CC0) ; noms dans d'autres langues : Wikidata (CC0)",
+    "it": "Classificazione dei territori amministrativi e delle unità territoriali (ATVK): Ufficio centrale di statistica della Lettonia, data.gov.lv (CC0); nomi in altre lingue: Wikidata (CC0)",
+    "ru": "Классификатор административных территорий и территориальных единиц (ATVK): Центральное статистическое управление Латвии, data.gov.lv (CC0); названия на других языках: Wikidata (CC0)"
+  },
+  "Administrative territories: State Data Agency (Statistics Lithuania); names in other languages: Wikidata (CC0)": {
+    "de": "Verwaltungsgebiete: Staatliche Datenagentur (Statistik Litauen); Namen in anderen Sprachen: Wikidata (CC0)",
+    "fr": "Territoires administratifs : Agence nationale des données (Statistique Lituanie) ; noms dans d'autres langues : Wikidata (CC0)",
+    "it": "Territori amministrativi: Agenzia statale dei dati (Statistica Lituania); nomi in altre lingue: Wikidata (CC0)",
+    "ru": "Административные территории: Государственное агентство данных (Статистика Литвы); названия на других языках: Wikidata (CC0)"
+  },
+  "Wikidata (CC0)": {
+    "de": "Wikidata (CC0)",
+    "fr": "Wikidata (CC0)",
+    "it": "Wikidata (CC0)",
+    "ru": "Wikidata (CC0)"
+  },
+  "Legal-dong codes: Ministry of the Interior and Safety, code.go.kr; names in other languages: Wikidata (CC0)": {
+    "de": "Legal-dong-Codes: Ministerium für Inneres und Sicherheit, code.go.kr; Namen in anderen Sprachen: Wikidata (CC0)",
+    "fr": "Codes legal-dong : ministère de l'Intérieur et de la Sécurité, code.go.kr ; noms dans d'autres langues : Wikidata (CC0)",
+    "it": "Codici legal-dong: Ministero dell'interno e della sicurezza, code.go.kr; nomi in altre lingue: Wikidata (CC0)",
+    "ru": "Коды legal-dong: Министерство внутренних дел и безопасности, code.go.kr; названия на других языках: Wikidata (CC0)"
   }
 }

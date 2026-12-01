@@ -9,6 +9,7 @@ import { contestProblems, contestSchema, type ContestInput } from "../contested"
 import {
   claimedRegions,
   contestNote,
+  contestNoteForUnit,
   contestSlugForPack,
   contestSummaries,
   contestView,
@@ -25,7 +26,7 @@ const quote = (lang = "en") => ({
 
 describe("the contested places as configured", () => {
   it("name only places the world list says another state claims, and sides it holds", () => {
-    for (const c of CONTESTS) {
+    for (const c of CONTESTS.filter((c) => !c.area)) {
       const region = WORLD.find((w) => w.slug === c.place);
       expect(region?.claimedBy, c.place).toBeTruthy();
       for (const side of c.sides.filter((s) => s.place)) {
@@ -59,10 +60,32 @@ describe("the contested places as configured", () => {
     }
   });
 
+  it("give land two packs claim a slug of its own, its sides countries that have packs", () => {
+    for (const c of CONTESTS.filter((c) => c.area)) {
+      expect(
+        WORLD.some((w) => w.slug === c.place),
+        c.place,
+      ).toBe(false);
+      for (const side of c.sides) {
+        expect(
+          placesConfig.packs.some((p) => p.region === side.country),
+          `${c.place} ${side.key}`,
+        ).toBe(true);
+        expect(
+          placesConfig.identifierSchemes.some((s) => s.key === side.unit?.scheme),
+          `${c.place} ${side.key}`,
+        ).toBe(true);
+      }
+      for (const locale of locales)
+        expect(c.area?.names[locale], `${c.place} ${locale}`).toBeTruthy();
+    }
+  });
+
   it("take no side in Solon's own words (quotations are the sources' words)", () => {
     const own = [
       ...CONTEST_TOPICS.flatMap((t) => [t.label, t.question]),
       ...CONTESTS.flatMap((c) => (c.open ? [c.open] : [])),
+      ...CONTESTS.flatMap((c) => (c.area ? [c.area.names] : [])),
     ];
     const hits = own.flatMap((text) =>
       Object.entries(text).flatMap(([locale, words]) =>
@@ -228,7 +251,10 @@ describe("contestView", () => {
 
   it("lists every claimed place once", () => {
     const listed = contestSummaries("en").map((s) => s.slug);
-    expect(listed).toEqual(claimedRegions().map((r) => r.slug));
+    expect(listed).toEqual([
+      ...claimedRegions().map((r) => r.slug),
+      ...CONTESTS.filter((c) => c.area).map((c) => c.place),
+    ]);
     expect(listed).toContain("south-ossetia");
   });
 });
@@ -290,5 +316,64 @@ describe("a side's records", () => {
       ["south-ossetia", { scheme: "wikidata", value: "Q23427" }],
       ["georgia", { scheme: "iso_3166_1", value: "GE" }],
     ]);
+  });
+});
+
+describe("land two packs' units each claim", () => {
+  const territory = (side: string) => ({
+    topic: "territory",
+    side,
+    label: "Constitution, Art. 1",
+    act: null,
+    provision: null,
+    quote: quote(),
+  });
+  const side = (key: string, role: "claims" | "governs", country: string, unit: string) => ({
+    key,
+    role,
+    lawAuthority: null,
+    country,
+    unit: { scheme: unit.startsWith("Q") ? "wikidata" : "iso_3166_2", value: unit },
+  });
+  const area = (over: Partial<ContestInput> = {}) =>
+    contest({
+      place: "test-land",
+      area: { names: { en: "Test land" } },
+      sides: [side("b", "claims", "UA", "UA-43"), side("a", "claims", "RU", "Q1")],
+      provisions: [territory("a"), territory("b")],
+      ...over,
+    });
+  const data = (c = area()) => ({ contests: [c], topics: CONTEST_TOPICS, world: WORLD });
+
+  it("passes when every side names its unit, its country and its claim, and none governs", () => {
+    expect(contestProblems(CONTEST_TOPICS, [area()])).toEqual([]);
+  });
+
+  it("refuses a side that governs, or one that states no claim in its own text", () => {
+    const governs = area({
+      sides: [side("b", "governs", "UA", "UA-43"), side("a", "claims", "RU", "Q1")],
+    });
+    expect(contestProblems(CONTEST_TOPICS, [governs]).join()).toMatch(/none is said to govern/);
+    const silent = area({ provisions: [territory("a")] });
+    expect(contestProblems(CONTEST_TOPICS, [silent]).join()).toMatch(/"b" states no claim/);
+  });
+
+  it("lists the claimants alphabetically in the reader's language and opens each unit", () => {
+    const view = contestView("test-land", "en", data())!;
+    expect(view.area).toBe(true);
+    expect(view.name).toBe("Test land");
+    const names = view.sides.map((s) => s.name);
+    expect(names).toEqual([...names].sort((x, y) => x.localeCompare(y, "en")));
+    expect(view.sides.find((s) => s.key === "b")?.href).toBe("/places/by/iso_3166_2/UA-43");
+    expect(view.compared).toBe(1);
+  });
+
+  it("is on the index, and a unit's page names the other claimant and the comparison", () => {
+    expect(contestSummaries("en", data()).map((s) => s.slug)).toContain("test-land");
+    const note = contestNoteForUnit(["iso_3166_2:UA-43"], "en", data());
+    expect(note?.href).toBe("/places/contested/test-land");
+    expect(note?.claimant.href).toBe("/places/by/wikidata/Q1");
+    expect(note?.unit).toBe(true);
+    expect(contestNoteForUnit(["iso_3166_2:UA-05"], "en", data())).toBeNull();
   });
 });

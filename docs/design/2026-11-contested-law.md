@@ -172,6 +172,33 @@ units; Georgia's names the former Autonomous Region of South Ossetia as part of
 the state and defers its territorial arrangement until "the complete
 restoration of the jurisdiction of Georgia over the entire territory".
 
+## 5.1 P4 as built, 2026-12-01: land Ukraine and the Russian Federation each count as theirs
+
+Both countries are packs from their own registers (Ukraine's KATOTTH codifier; the subjects of
+the Russian Federation as its Constitution, Art. 65, lists them), so each holds its own unit for
+the land: Ukraine's Autonomous Republic of Crimea, city of Sevastopol and Donetsk, Luhansk,
+Zaporizhzhia and Kherson oblasts; the Russian Federation's Republic of Crimea, city of federal
+significance Sevastopol, Donetsk and Luhansk People's Republics and Zaporozhye and Kherson
+oblasts. Two hierarchies, two rows, one parent each (places design §7.1).
+
+A contest may now be an **area**: its slug and its name in Solon's words (`area.names`), and
+sides that each name their unit (by an identifier) and their country, every side in the role
+`claims`. The config check refuses an area where a side governs or administers, or states no claim in a
+quoted text of its own (the `territory` question). With no side that governs, no role orders
+the sides: they are listed alphabetically in the reader's language. The index lists the areas
+after the places of the world list; each side's unit page says that the other country also
+counts the land as its territory, in its own text, and links the comparison. No file names a
+country; the six areas are rows in `src/lib/config/places/contested.ts`.
+
+Each side's claim is its own words: Ukraine's Constitution, Art. 2, 73, 133 (and 134 for
+Crimea), from the Verkhovna Rada's site; the Russian Federation's Constitution, Art. 65 and 67,
+and the federal constitutional law that admitted each subject (Art. 3 of 6-FKZ of 2014, and of
+5-, 6-, 7- and 8-FKZ of 2022), from Garant's consolidated copy, named as a copy, because the
+official portals did not answer Solon's reader. Each text describes the extent of what it
+claims in its own terms; Solon draws no line and states no administration: `administers`
+rows wait for a source that reports who administers which part (ROADMAP
+`contested-areas-administers`). Taxes are the open question on both sides.
+
 ## 5.2 Shape C as built, 2026-12-01: the Israeli-Palestinian conflict and the Golan Heights
 
 The owner's request of 2026-12-01: Israel, the State of Palestine, the West Bank with Areas A, B
@@ -246,6 +273,10 @@ shipped with one, at the owner's request (ROADMAP `contested-layers-review`).
 4. **P4: shape B.** Disputed `claims` and `administers` rows from sourced
    imports; Ukraine's and Russia's registers; a contest whose sides are two
    packs' authorities over one area. The map draws the area hatched, with the
+   legend in relation language (places design §7.2). **[built: the claims, §5.1]**
+5. **P5: shape C.** A side's scope (zone, and to whom it applies); the area
+   classes as areas; each layer's texts. Built only from sources read, and
+
    legend in relation language (places design §7.2).
 5. **P5: shape C [built for the West Bank, East Jerusalem, Gaza and the Golan, §5.2].** A side's
    scope (zone, and to whom it applies); the area classes as areas; each layer's texts. Built only from sources read, and

@@ -1,0 +1,6416 @@
+{
+  "pack": "belarus",
+  "jurisdictions": [
+    {
+      "ref": {
+        "scheme": "iso_3166_1",
+        "value": "BY"
+      },
+      "levelKey": "nation",
+      "names": [
+        {
+          "locale": "be",
+          "name": "Беларусь",
+          "nameType": "self"
+        },
+        {
+          "locale": "ru",
+          "name": "Беларусь",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Belarus",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Belarus",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Biélorussie",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "Bielorussia",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "iso_3166_2",
+        "value": "BY-BR"
+      },
+      "levelKey": "voblast",
+      "identifiers": [
+        {
+          "scheme": "wikidata",
+          "value": "Q173822"
+        }
+      ],
+      "names": [
+        {
+          "locale": "be",
+          "name": "Брэсцкая вобласць",
+          "nameType": "self"
+        },
+        {
+          "locale": "ru",
+          "name": "Брестская область",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Brest region",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Breszkaja Woblasz",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "voblast de Brest",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "Regione di Brėst",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "wikidata",
+        "value": "Q1885613"
+      },
+      "levelKey": "raion",
+      "identifiers": [],
+      "names": [
+        {
+          "locale": "be",
+          "name": "Баранавіцкі раён",
+          "nameType": "self"
+        },
+        {
+          "locale": "ru",
+          "name": "Барановичский район",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Baranavichy District",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Rajon Baranawitschy",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Baranavitchy",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "Raën di Baranavičy",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "wikidata",
+        "value": "Q545069"
+      },
+      "levelKey": "raion",
+      "identifiers": [],
+      "names": [
+        {
+          "locale": "be",
+          "name": "Бярозаўскі раён",
+          "nameType": "self"
+        },
+        {
+          "locale": "ru",
+          "name": "Берёзовский район",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Biaroza District",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Rajon Bjarosa",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Biaroza",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "Raën di Bjaroza",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "wikidata",
+        "value": "Q1888816"
+      },
+      "levelKey": "raion",
+      "identifiers": [],
+      "names": [
+        {
+          "locale": "be",
+          "name": "Брэсцкі раён",
+          "nameType": "self"
+        },
+        {
+          "locale": "ru",
+          "name": "Брестский район",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Brest district",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Rajon Brest",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Brest",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "Raën di Brėst",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "wikidata",
+        "value": "Q1566438"
+      },
+      "levelKey": "raion",
+      "identifiers": [],
+      "names": [
+        {
+          "locale": "be",
+          "name": "Ганцавіцкі раён",
+          "nameType": "self"
+        },
+        {
+          "locale": "ru",
+          "name": "Ганцевичский район",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Hantsavichy district",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Rajon Hanzawitschy",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Hantsavitchy",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "Raën di Hancavičy",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "wikidata",
+        "value": "Q1888829"
+      },
+      "levelKey": "raion",
+      "identifiers": [],
+      "names": [
+        {
+          "locale": "be",
+          "name": "Драгічынскі раён",
+          "nameType": "self"
+        },
+        {
+          "locale": "ru",
+          "name": "Дрогичинский район",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Drahičyn District",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Rajon Drahitschyn",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Drahitchyn",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "Raën di Drahičyn",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "wikidata",
+        "value": "Q1630126"
+      },
+      "levelKey": "raion",
+      "identifiers": [],
+      "names": [
+        {
+          "locale": "be",
+          "name": "Жабінкаўскі раён",
+          "nameType": "self"
+        },
+        {
+          "locale": "ru",
+          "name": "Жабинковский район",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Žabinka District",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Rajon Schabinka",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Jabinka",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "Raën di Žabinka",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "wikidata",
+        "value": "Q1885588"
+      },
+      "levelKey": "raion",
+      "identifiers": [],
+      "names": [
+        {
+          "locale": "be",
+          "name": "Іванаўскі раён",
+          "nameType": "self"
+        },
+        {
+          "locale": "ru",
+          "name": "Ивановский район",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Ivanava district",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Rajon Iwanawa",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Ivanava",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "Raën di Ivanava",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "wikidata",
+        "value": "Q1885601"
+      },
+      "levelKey": "raion",
+      "identifiers": [],
+      "names": [
+        {
+          "locale": "be",
+          "name": "Івацэвіцкі раён",
+          "nameType": "self"
+        },
+        {
+          "locale": "ru",
+          "name": "Ивацевичский район",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Ivacevičy District",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Rajon Iwazewitschy",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Ivatsevitchy",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "Raën di Ivacėvičy",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "wikidata",
+        "value": "Q1103893"
+      },
+      "levelKey": "raion",
+      "identifiers": [],
+      "names": [
+        {
+          "locale": "be",
+          "name": "Камянецкі раён",
+          "nameType": "self"
+        },
+        {
+          "locale": "ru",
+          "name": "Каменецкий район",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Kamieniec District",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Rajon Kamjanez",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Kamianets",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "Raën di Kamjanec",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "wikidata",
+        "value": "Q944303"
+      },
+      "levelKey": "raion",
+      "identifiers": [],
+      "names": [
+        {
+          "locale": "be",
+          "name": "Кобрынскі раён",
+          "nameType": "self"
+        },
+        {
+          "locale": "ru",
+          "name": "Кобринский район",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Kobryn district",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Rajon Kobryn",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Kobryn",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "Raën di Kobryn",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "wikidata",
+        "value": "Q1885628"
+      },
+      "levelKey": "raion",
+      "identifiers": [],
+      "names": [
+        {
+          "locale": "be",
+          "name": "Лунінецкі раён",
+          "nameType": "self"
+        },
+        {
+          "locale": "ru",
+          "name": "Лунинецкий район",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Luniniec District",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Rajon Luninez",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Louninets",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "Raën di Luninec",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "wikidata",
+        "value": "Q1415052"
+      },
+      "levelKey": "raion",
+      "identifiers": [],
+      "names": [
+        {
+          "locale": "be",
+          "name": "Ляхавіцкі раён",
+          "nameType": "self"
+        },
+        {
+          "locale": "ru",
+          "name": "Ляховичский район",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Liachavičy District",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Rajon Ljachawitschy",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Liakhavitchy",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "Raën di Ljachavičy",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "wikidata",
+        "value": "Q656512"
+      },
+      "levelKey": "raion",
+      "identifiers": [],
+      "names": [
+        {
+          "locale": "be",
+          "name": "Маларыцкі раён",
+          "nameType": "self"
+        },
+        {
+          "locale": "ru",
+          "name": "Малоритский район",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Malaryta district",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Rajon Malaryta",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Malaryta",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "Raën di Malaryta",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "wikidata",
+        "value": "Q1885558"
+      },
+      "levelKey": "raion",
+      "identifiers": [],
+      "names": [
+        {
+          "locale": "be",
+          "name": "Пінскі раён",
+          "nameType": "self"
+        },
+        {
+          "locale": "ru",
+          "name": "Пинский район",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Pinsk district",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Rajon Pinsk",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Pinsk",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "Raën di Pinsk",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "wikidata",
+        "value": "Q1885543"
+      },
+      "levelKey": "raion",
+      "identifiers": [],
+      "names": [
+        {
+          "locale": "be",
+          "name": "Пружанскі раён",
+          "nameType": "self"
+        },
+        {
+          "locale": "ru",
+          "name": "Пружанский район",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Pružany District",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Rajon Pruschany",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Proujany",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "Raën di Pružany",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "wikidata",
+        "value": "Q1885570"
+      },
+      "levelKey": "raion",
+      "identifiers": [],
+      "names": [
+        {
+          "locale": "be",
+          "name": "Столінскі раён",
+          "nameType": "self"
+        },
+        {
+          "locale": "ru",
+          "name": "Столинский район",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Stolin district",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Rajon Stolin",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Stoline",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "Raën di Stolin",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "iso_3166_2",
+        "value": "BY-VI"
+      },
+      "levelKey": "voblast",
+      "identifiers": [
+        {
+          "scheme": "wikidata",
+          "value": "Q185700"
+        }
+      ],
+      "names": [
+        {
+          "locale": "be",
+          "name": "Віцебская вобласць",
+          "nameType": "self"
+        },
+        {
+          "locale": "ru",
+          "name": "Витебская область",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Vitebsk Region",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Wizebskaja Woblasz",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "voblast de Vitebsk",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "Regione di Vicebsk",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "wikidata",
+        "value": "Q1378251"
+      },
+      "levelKey": "raion",
+      "identifiers": [],
+      "names": [
+        {
+          "locale": "be",
+          "name": "Бешанковіцкі раён",
+          "nameType": "self"
+        },
+        {
+          "locale": "ru",
+          "name": "Бешенковичский район",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Biešankovičy District",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Rajon Beschankowitschy",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Bechankovitchy",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "Raën di Bešankovičy",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "wikidata",
+        "value": "Q1517382"
+      },
+      "levelKey": "raion",
+      "identifiers": [],
+      "names": [
+        {
+          "locale": "be",
+          "name": "Браслаўскі раён",
+          "nameType": "self"
+        },
+        {
+          "locale": "ru",
+          "name": "Браславский район",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Braslaŭ District",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Rajon Braslau",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Braslaw",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "Raën di Braslaŭ",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "wikidata",
+        "value": "Q474626"
+      },
+      "levelKey": "raion",
+      "identifiers": [],
+      "names": [
+        {
+          "locale": "be",
+          "name": "Верхнядзвінскі раён",
+          "nameType": "self"
+        },
+        {
+          "locale": "ru",
+          "name": "Верхнедвинский район",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Vierchniadzvinsk District",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Rajon Werchnjadswinsk",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Verkhniadzvinsk",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "Raën di Verchnjadzvinsk",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "wikidata",
+        "value": "Q1587133"
+      },
+      "levelKey": "raion",
+      "identifiers": [],
+      "names": [
+        {
+          "locale": "be",
+          "name": "Віцебскі раён",
+          "nameType": "self"
+        },
+        {
+          "locale": "ru",
+          "name": "Витебский район",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Vitebsk District",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Rajon Wizebsk",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Vitebsk",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "Distretto di Vicebsk",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "wikidata",
+        "value": "Q2092119"
+      },
+      "levelKey": "raion",
+      "identifiers": [],
+      "names": [
+        {
+          "locale": "be",
+          "name": "Глыбоцкі раён",
+          "nameType": "self"
+        },
+        {
+          "locale": "ru",
+          "name": "Глубокский район",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Hlybokaje District",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Rajon Hlybokaje",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Hlybokaïe",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "Raën di Hlybokae",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "wikidata",
+        "value": "Q2005718"
+      },
+      "levelKey": "raion",
+      "identifiers": [],
+      "names": [
+        {
+          "locale": "be",
+          "name": "Гарадоцкі раён",
+          "nameType": "self"
+        },
+        {
+          "locale": "ru",
+          "name": "Городокский район",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Haradok District",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Rajon Haradok",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Haradok",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "Raën di Haradok",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "wikidata",
+        "value": "Q2023929"
+      },
+      "levelKey": "raion",
+      "identifiers": [],
+      "names": [
+        {
+          "locale": "be",
+          "name": "Докшыцкі раён",
+          "nameType": "self"
+        },
+        {
+          "locale": "ru",
+          "name": "Докшицкий район",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Dokšycy District",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Rajon Dokschyzy",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "raïon de Dokchytsy",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "Raën di Dokšycy",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "wikidata",
+        "value": "Q2024268"
+      },
+      "levelKey": "raion",
+      "identifiers": [],
+      "names": [
+        {
+          "locale": "be",
+          "name": "Дубровенскі раён",
+          "nameType": "self"
+        },
+        {
+          "locale": "ru",
+          "name": "Дубровенский район",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Dubroŭna District",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Rajon Dubrowna",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Doubrowna",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "Raën di Dubroŭna",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "wikidata",
+        "value": "Q268331"
+      },
+      "levelKey": "raion",
+      "identifiers": [],
+      "names": [
+        {
+          "locale": "be",
+          "name": "Лепельскі раён",
+          "nameType": "self"
+        },
+        {
+          "locale": "ru",
+          "name": "Лепельский район",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Liepieĺ District",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Rajon Lepel",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Lepiel",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "Raën di Lepel'",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "wikidata",
+        "value": "Q1388657"
+      },
+      "levelKey": "raion",
+      "identifiers": [],
+      "names": [
+        {
+          "locale": "be",
+          "name": "Лёзненскі раён",
+          "nameType": "self"
+        },
+        {
+          "locale": "ru",
+          "name": "Лиозненский район",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Liozna District",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Rajon Ljosna",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Liozna",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "Raën di Lëzna",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "wikidata",
+        "value": "Q2024225"
+      },
+      "levelKey": "raion",
+      "identifiers": [],
+      "names": [
+        {
+          "locale": "be",
+          "name": "Мёрскі раён",
+          "nameType": "self"
+        },
+        {
+          "locale": "ru",
+          "name": "Миорский район",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Miory District",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Rajon Miory",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Miory",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "Raën di Miëry",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "wikidata",
+        "value": "Q1245303"
+      },
+      "levelKey": "raion",
+      "identifiers": [],
+      "names": [
+        {
+          "locale": "be",
+          "name": "Аршанскі раён",
+          "nameType": "self"
+        },
+        {
+          "locale": "ru",
+          "name": "Оршанский район",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Orsha District",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Rajon Orscha",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Orcha",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "Raën di Orša",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "wikidata",
+        "value": "Q1423032"
+      },
+      "levelKey": "raion",
+      "identifiers": [],
+      "names": [
+        {
+          "locale": "be",
+          "name": "Полацкі раён",
+          "nameType": "self"
+        },
+        {
+          "locale": "ru",
+          "name": "Полоцкий район",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Polack District",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Rajon Polazk",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Polatsk",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "Raën di Polack",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "wikidata",
+        "value": "Q2023948"
+      },
+      "levelKey": "raion",
+      "identifiers": [],
+      "names": [
+        {
+          "locale": "be",
+          "name": "Пастаўскі раён",
+          "nameType": "self"
+        },
+        {
+          "locale": "ru",
+          "name": "Поставский район",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Pastavy District",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Rajon Pastawy",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Pastavy",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "Raën di Pastavy",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "wikidata",
+        "value": "Q2024283"
+      },
+      "levelKey": "raion",
+      "identifiers": [],
+      "names": [
+        {
+          "locale": "be",
+          "name": "Расонскі раён",
+          "nameType": "self"
+        },
+        {
+          "locale": "ru",
+          "name": "Россонский район",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Rasony District",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Rajon Rasony",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Rassony",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "Raën di Rasony",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "wikidata",
+        "value": "Q1353622"
+      },
+      "levelKey": "raion",
+      "identifiers": [],
+      "names": [
+        {
+          "locale": "be",
+          "name": "Сенненскі раён",
+          "nameType": "self"
+        },
+        {
+          "locale": "ru",
+          "name": "Сенненский район",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Syanno District",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Rajon Sjanno",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Sianno",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "Raën di Sjanno",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "wikidata",
+        "value": "Q1235840"
+      },
+      "levelKey": "raion",
+      "identifiers": [],
+      "names": [
+        {
+          "locale": "be",
+          "name": "Талачынскі раён",
+          "nameType": "self"
+        },
+        {
+          "locale": "ru",
+          "name": "Толочинский район",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Talačyn District",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Rajon Talatschyn",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Talatchyn",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "Raën di Talačyn",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "wikidata",
+        "value": "Q2025099"
+      },
+      "levelKey": "raion",
+      "identifiers": [],
+      "names": [
+        {
+          "locale": "be",
+          "name": "Ушацкі раён",
+          "nameType": "self"
+        },
+        {
+          "locale": "ru",
+          "name": "Ушачский район",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Ušačy District",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Rajon Uschatschy",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Ouchatchy",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "Raën di Ušačy",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "wikidata",
+        "value": "Q2023954"
+      },
+      "levelKey": "raion",
+      "identifiers": [],
+      "names": [
+        {
+          "locale": "be",
+          "name": "Чашніцкі раён",
+          "nameType": "self"
+        },
+        {
+          "locale": "ru",
+          "name": "Чашникский район",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Čašniki District",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Rajon Tschaschniki",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Tchachniki",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "Raën di Čašniki",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "wikidata",
+        "value": "Q1997084"
+      },
+      "levelKey": "raion",
+      "identifiers": [],
+      "names": [
+        {
+          "locale": "be",
+          "name": "Шаркаўшчынскі раён",
+          "nameType": "self"
+        },
+        {
+          "locale": "ru",
+          "name": "Шарковщинский район",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Šarkaŭščyna District",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Rajon Scharkouschtschyna",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Charkowchtchyna",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "Raën di Šarkaŭščyna",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "wikidata",
+        "value": "Q2025054"
+      },
+      "levelKey": "raion",
+      "identifiers": [],
+      "names": [
+        {
+          "locale": "be",
+          "name": "Шумілінскі раён",
+          "nameType": "self"
+        },
+        {
+          "locale": "ru",
+          "name": "Шумилинский район",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Šumilina District",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Rajon Schumilina",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Choumilina",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "Raën di Šumilina",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "iso_3166_2",
+        "value": "BY-HO"
+      },
+      "levelKey": "voblast",
+      "identifiers": [
+        {
+          "scheme": "wikidata",
+          "value": "Q188732"
+        }
+      ],
+      "names": [
+        {
+          "locale": "be",
+          "name": "Гомельская вобласць",
+          "nameType": "self"
+        },
+        {
+          "locale": "ru",
+          "name": "Гомельская область",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Gomel Region",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Homelskaja Woblasz",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "voblast de Homiel",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "Regione di Homel'",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "wikidata",
+        "value": "Q1808720"
+      },
+      "levelKey": "raion",
+      "identifiers": [],
+      "names": [
+        {
+          "locale": "be",
+          "name": "Брагінскі раён",
+          "nameType": "self"
+        },
+        {
+          "locale": "ru",
+          "name": "Брагинский район",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Brahin district",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Rajon Brahin",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Brahine",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "Raën di Brahin",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "wikidata",
+        "value": "Q1638285"
+      },
+      "levelKey": "raion",
+      "identifiers": [],
+      "names": [
+        {
+          "locale": "be",
+          "name": "Буда-Кашалёўскі раён",
+          "nameType": "self"
+        },
+        {
+          "locale": "ru",
+          "name": "Буда-Кошелёвский район",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Buda-Kašaliova District",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Rajon Buda-Kaschaljowa",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Bouda-Kachaliova",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "Raën di Buda-Kašalëva",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "wikidata",
+        "value": "Q385458"
+      },
+      "levelKey": "raion",
+      "identifiers": [],
+      "names": [
+        {
+          "locale": "be",
+          "name": "Веткаўскі раён",
+          "nameType": "self"
+        },
+        {
+          "locale": "ru",
+          "name": "Ветковский район",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Vietka District",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Rajon Wetka",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "raïon de Vetka",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "Raën di Vetka",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "wikidata",
+        "value": "Q966473"
+      },
+      "levelKey": "raion",
+      "identifiers": [],
+      "names": [
+        {
+          "locale": "be",
+          "name": "Гомельскі раён",
+          "nameType": "self"
+        },
+        {
+          "locale": "ru",
+          "name": "Гомельский район",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Homiel District",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Rajon Homel",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "raïon de Homiel",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "Raën di Homel'",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "wikidata",
+        "value": "Q1702264"
+      },
+      "levelKey": "raion",
+      "identifiers": [],
+      "names": [
+        {
+          "locale": "be",
+          "name": "Добрушскі раён",
+          "nameType": "self"
+        },
+        {
+          "locale": "ru",
+          "name": "Добрушский район",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Dobruš District",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Rajon Dobrusch",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Dobrouch",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "Raën di Dobruš",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "wikidata",
+        "value": "Q1808741"
+      },
+      "levelKey": "raion",
+      "identifiers": [],
+      "names": [
+        {
+          "locale": "be",
+          "name": "Ельскі раён",
+          "nameType": "self"
+        },
+        {
+          "locale": "ru",
+          "name": "Ельский район",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Jeĺsk District",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Rajon Jelsk",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "raïon de Yelsk",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "Raën di El'sk",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "wikidata",
+        "value": "Q367015"
+      },
+      "levelKey": "raion",
+      "identifiers": [],
+      "names": [
+        {
+          "locale": "be",
+          "name": "Жыткавіцкі раён",
+          "nameType": "self"
+        },
+        {
+          "locale": "ru",
+          "name": "Житковичский район",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Žytkavičy District",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Rajon Žytkavičy",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "raïon de Jytkavitchy",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "Raën di Žytkavičy",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "wikidata",
+        "value": "Q1808712"
+      },
+      "levelKey": "raion",
+      "identifiers": [],
+      "names": [
+        {
+          "locale": "be",
+          "name": "Жлобінскі раён",
+          "nameType": "self"
+        },
+        {
+          "locale": "ru",
+          "name": "Жлобинский район",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Žlobin District",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Rajon Schlobin",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "raïon de Jlobine",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "Raën di Žlobin",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "wikidata",
+        "value": "Q1786486"
+      },
+      "levelKey": "raion",
+      "identifiers": [],
+      "names": [
+        {
+          "locale": "be",
+          "name": "Калінкавіцкі раён",
+          "nameType": "self"
+        },
+        {
+          "locale": "ru",
+          "name": "Калинковичский район",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Kalinkavichy District",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Rajon Kalinkawitschy",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Kalinkavitchy",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "Raën di Kalinkavičy",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "wikidata",
+        "value": "Q1952857"
+      },
+      "levelKey": "raion",
+      "identifiers": [],
+      "names": [
+        {
+          "locale": "be",
+          "name": "Кармянскі раён",
+          "nameType": "self"
+        },
+        {
+          "locale": "ru",
+          "name": "Кормянский район",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Karma district",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Rajon Karma",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Karma",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "Raën di Karma",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "wikidata",
+        "value": "Q944464"
+      },
+      "levelKey": "raion",
+      "identifiers": [],
+      "names": [
+        {
+          "locale": "be",
+          "name": "Лельчыцкі раён",
+          "nameType": "self"
+        },
+        {
+          "locale": "ru",
+          "name": "Лельчицкий район",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Lelchytsy District",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Rajon Leltschyzy",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "raïon de Leltchytsy",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "Raën di Lel'čycy",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "wikidata",
+        "value": "Q1952845"
+      },
+      "levelKey": "raion",
+      "identifiers": [],
+      "names": [
+        {
+          "locale": "be",
+          "name": "Лоеўскі раён",
+          "nameType": "self"
+        },
+        {
+          "locale": "ru",
+          "name": "Лоевский район",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Lojeŭ District",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Rajon Lojeu",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "raïon de Loïew",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "Raën di Loeŭ",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "wikidata",
+        "value": "Q1952838"
+      },
+      "levelKey": "raion",
+      "identifiers": [],
+      "names": [
+        {
+          "locale": "be",
+          "name": "Мазырскі раён",
+          "nameType": "self"
+        },
+        {
+          "locale": "ru",
+          "name": "Мозырский район",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Mazyr district",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Rajon Masyr",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "raïon de Mazyr",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "Raën di Mazyr",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "wikidata",
+        "value": "Q787181"
+      },
+      "levelKey": "raion",
+      "identifiers": [],
+      "names": [
+        {
+          "locale": "be",
+          "name": "Нараўлянскі раён",
+          "nameType": "self"
+        },
+        {
+          "locale": "ru",
+          "name": "Наровлянский район",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Naroŭlia District",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Rajon Naroulja",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Narowlia",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "Raën di Naroŭlja",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "wikidata",
+        "value": "Q1649029"
+      },
+      "levelKey": "raion",
+      "identifiers": [],
+      "names": [
+        {
+          "locale": "be",
+          "name": "Акцябрскі раён",
+          "nameType": "self"
+        },
+        {
+          "locale": "ru",
+          "name": "Октябрьский район",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Akciabrski District",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Rajon Akzjabrski",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Aktsiabarski",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "Raën di Akcjabrski",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "wikidata",
+        "value": "Q571994"
+      },
+      "levelKey": "raion",
+      "identifiers": [],
+      "names": [
+        {
+          "locale": "be",
+          "name": "Петрыкаўскі раён",
+          "nameType": "self"
+        },
+        {
+          "locale": "ru",
+          "name": "Петриковский район",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Pietrykaŭ District",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Rajon Petrykau",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "raïon de Petrykaw",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "Raën di Petrykaŭ",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "wikidata",
+        "value": "Q1586359"
+      },
+      "levelKey": "raion",
+      "identifiers": [],
+      "names": [
+        {
+          "locale": "be",
+          "name": "Рэчыцкі раён",
+          "nameType": "self"
+        },
+        {
+          "locale": "ru",
+          "name": "Речицкий район",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Rečyca District",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Rajon Retschyza",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Retchytsa",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "Raën di Rėčica",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "wikidata",
+        "value": "Q1953403"
+      },
+      "levelKey": "raion",
+      "identifiers": [],
+      "names": [
+        {
+          "locale": "be",
+          "name": "Рагачоўскі раён",
+          "nameType": "self"
+        },
+        {
+          "locale": "ru",
+          "name": "Рогачёвский район",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Rahachow district",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Rajon Rahatschou",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "raïon de Rahatchow",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "Raën di Rahačoŭ",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "wikidata",
+        "value": "Q1952866"
+      },
+      "levelKey": "raion",
+      "identifiers": [],
+      "names": [
+        {
+          "locale": "be",
+          "name": "Светлагорскі раён",
+          "nameType": "self"
+        },
+        {
+          "locale": "ru",
+          "name": "Светлогорский район",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Svietlahorsk District",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Rajon Swetlahorsk",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Svetlahorsk",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "distretto di Svetlahorsk",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "wikidata",
+        "value": "Q1808704"
+      },
+      "levelKey": "raion",
+      "identifiers": [],
+      "names": [
+        {
+          "locale": "be",
+          "name": "Хойніцкі раён",
+          "nameType": "self"
+        },
+        {
+          "locale": "ru",
+          "name": "Хойникский район",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Chojniki District",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Rajon Choiniki",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Khoïniki",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "Raën di Chojniki",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "wikidata",
+        "value": "Q671126"
+      },
+      "levelKey": "raion",
+      "identifiers": [],
+      "names": [
+        {
+          "locale": "be",
+          "name": "Чачэрскі раён",
+          "nameType": "self"
+        },
+        {
+          "locale": "ru",
+          "name": "Чечерский район",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Čačersk District",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Rajon Tschatschersk",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Tchatchersk",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "Raën di Čačėrsk",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "iso_3166_2",
+        "value": "BY-HR"
+      },
+      "levelKey": "voblast",
+      "identifiers": [
+        {
+          "scheme": "wikidata",
+          "value": "Q191061"
+        }
+      ],
+      "names": [
+        {
+          "locale": "be",
+          "name": "Гродзенская вобласць",
+          "nameType": "self"
+        },
+        {
+          "locale": "ru",
+          "name": "Гродненская область",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Grodno Region",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Woblast Hrodna",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "voblast de Hrodna",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "Regione di Hrodna",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "wikidata",
+        "value": "Q1952942"
+      },
+      "levelKey": "raion",
+      "identifiers": [],
+      "names": [
+        {
+          "locale": "be",
+          "name": "Бераставіцкі раён",
+          "nameType": "self"
+        },
+        {
+          "locale": "ru",
+          "name": "Берестовицкий район",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Bierastavica District",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Rajon Berastawiza",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Berastavitsa",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "Raën di Vjalikaja Berastavica",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "wikidata",
+        "value": "Q1953376"
+      },
+      "levelKey": "raion",
+      "identifiers": [],
+      "names": [
+        {
+          "locale": "be",
+          "name": "Ваўкавыскі раён",
+          "nameType": "self"
+        },
+        {
+          "locale": "ru",
+          "name": "Волковысский район",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Vaŭkavysk District",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Rajon Vaŭkavysk",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Vawkavysk",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "Raën di Vaŭkavysk",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "wikidata",
+        "value": "Q385156"
+      },
+      "levelKey": "raion",
+      "identifiers": [],
+      "names": [
+        {
+          "locale": "be",
+          "name": "Воранаўскі раён",
+          "nameType": "self"
+        },
+        {
+          "locale": "ru",
+          "name": "Вороновский район",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Voranava district",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Rajon Woranawa",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Voranava",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "Raën di Voranava",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "wikidata",
+        "value": "Q1965697"
+      },
+      "levelKey": "raion",
+      "identifiers": [],
+      "names": [
+        {
+          "locale": "be",
+          "name": "Гродзенскі раён",
+          "nameType": "self"
+        },
+        {
+          "locale": "ru",
+          "name": "Гродненский район",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Grodno District",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Rajon Hrodna",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Hrodna",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "Raën di Hrodna",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "wikidata",
+        "value": "Q1754468"
+      },
+      "levelKey": "raion",
+      "identifiers": [],
+      "names": [
+        {
+          "locale": "be",
+          "name": "Дзятлаўскі раён",
+          "nameType": "self"
+        },
+        {
+          "locale": "ru",
+          "name": "Дятловский район",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Dziatlava District",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Rajon Dsjatlawa",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Dziatlava",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "Raën di Dėjatlava",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "wikidata",
+        "value": "Q934137"
+      },
+      "levelKey": "raion",
+      "identifiers": [],
+      "names": [
+        {
+          "locale": "be",
+          "name": "Зэльвенскі раён",
+          "nameType": "self"
+        },
+        {
+          "locale": "ru",
+          "name": "Зельвенский район",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Zeĺva District",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Rajon Selwa",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Zelva",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "Raën di Zėl'va",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "wikidata",
+        "value": "Q508510"
+      },
+      "levelKey": "raion",
+      "identifiers": [],
+      "names": [
+        {
+          "locale": "be",
+          "name": "Іўеўскі раён",
+          "nameType": "self"
+        },
+        {
+          "locale": "ru",
+          "name": "Ивьевский район",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Iŭje District",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Rajon Iŭje",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Iwie",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "Raën di Iŭe",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "wikidata",
+        "value": "Q1953342"
+      },
+      "levelKey": "raion",
+      "identifiers": [],
+      "names": [
+        {
+          "locale": "be",
+          "name": "Карэліцкі раён",
+          "nameType": "self"
+        },
+        {
+          "locale": "ru",
+          "name": "Кореличский район",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Kareličy District",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Rajon Karelitschy",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Karelitchy",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "Raën di Karėličy",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "wikidata",
+        "value": "Q1953388"
+      },
+      "levelKey": "raion",
+      "identifiers": [],
+      "names": [
+        {
+          "locale": "be",
+          "name": "Лідскі раён",
+          "nameType": "self"
+        },
+        {
+          "locale": "ru",
+          "name": "Лидский район",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Lida district",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Rajon Lida",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Lida",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "Raën di Lida",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "wikidata",
+        "value": "Q959364"
+      },
+      "levelKey": "raion",
+      "identifiers": [],
+      "names": [
+        {
+          "locale": "be",
+          "name": "Мастоўскі раён",
+          "nameType": "self"
+        },
+        {
+          "locale": "ru",
+          "name": "Мостовский район",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Masty district",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Rajon Masty",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Masty",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "Raën di Masty",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "wikidata",
+        "value": "Q1952755"
+      },
+      "levelKey": "raion",
+      "identifiers": [],
+      "names": [
+        {
+          "locale": "be",
+          "name": "Навагрудскі раён",
+          "nameType": "self"
+        },
+        {
+          "locale": "ru",
+          "name": "Новогрудский район",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Navahrudak District",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Rajon Nawahrudak",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Navahroudak",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "Raën di Navahrudak",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "wikidata",
+        "value": "Q1953368"
+      },
+      "levelKey": "raion",
+      "identifiers": [],
+      "names": [
+        {
+          "locale": "be",
+          "name": "Астравецкі раён",
+          "nameType": "self"
+        },
+        {
+          "locale": "ru",
+          "name": "Островецкий район",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Astraviec District",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Rajon Astrawez",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Astravets",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "Raën di Astravec",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "wikidata",
+        "value": "Q1817340"
+      },
+      "levelKey": "raion",
+      "identifiers": [],
+      "names": [
+        {
+          "locale": "be",
+          "name": "Ашмянскі раён",
+          "nameType": "self"
+        },
+        {
+          "locale": "ru",
+          "name": "Ошмянский район",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Ašmiany District",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Rajon Aschmjany",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Achmiany",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "Raën di Ašmjany",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "wikidata",
+        "value": "Q1953413"
+      },
+      "levelKey": "raion",
+      "identifiers": [],
+      "names": [
+        {
+          "locale": "be",
+          "name": "Свіслацкі раён",
+          "nameType": "self"
+        },
+        {
+          "locale": "ru",
+          "name": "Свислочский район",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Svislač District",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Rajon Swislatsch",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Svislatch",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "Raën di Svislač",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "wikidata",
+        "value": "Q1953359"
+      },
+      "levelKey": "raion",
+      "identifiers": [],
+      "names": [
+        {
+          "locale": "be",
+          "name": "Слонімскі раён",
+          "nameType": "self"
+        },
+        {
+          "locale": "ru",
+          "name": "Слонимский район",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Slonim district",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Rajon Slonim",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Slonim",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "Raën di Slonim",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "wikidata",
+        "value": "Q954534"
+      },
+      "levelKey": "raion",
+      "identifiers": [],
+      "names": [
+        {
+          "locale": "be",
+          "name": "Смаргонскі раён",
+          "nameType": "self"
+        },
+        {
+          "locale": "ru",
+          "name": "Сморгонский район",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Smarhoń District",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Rajon Smarhoń",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Smarhon",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "Raën di Smarhon'",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "wikidata",
+        "value": "Q1953351"
+      },
+      "levelKey": "raion",
+      "identifiers": [],
+      "names": [
+        {
+          "locale": "be",
+          "name": "Шчучынскі раён",
+          "nameType": "self"
+        },
+        {
+          "locale": "ru",
+          "name": "Щучинский район",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Shchuchyn district",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Rajon Ščučyn",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Chtchoutchyn",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "Raën di Ščučyn",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "iso_3166_2",
+        "value": "BY-HM"
+      },
+      "levelKey": "voblast",
+      "identifiers": [
+        {
+          "scheme": "wikidata",
+          "value": "Q2280"
+        }
+      ],
+      "names": [
+        {
+          "locale": "be",
+          "name": "Мінск",
+          "nameType": "self"
+        },
+        {
+          "locale": "ru",
+          "name": "Минск",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Minsk",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Minsk",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Minsk",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "Minsk",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "iso_3166_2",
+        "value": "BY-MI"
+      },
+      "levelKey": "voblast",
+      "identifiers": [
+        {
+          "scheme": "wikidata",
+          "value": "Q192959"
+        }
+      ],
+      "names": [
+        {
+          "locale": "be",
+          "name": "Мінская вобласць",
+          "nameType": "self"
+        },
+        {
+          "locale": "ru",
+          "name": "Минская область",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Minsk region",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Woblast Minsk",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "voblast de Minsk",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "Regione di Minsk",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "wikidata",
+        "value": "Q2091552"
+      },
+      "levelKey": "raion",
+      "identifiers": [],
+      "names": [
+        {
+          "locale": "be",
+          "name": "Бярэзінскі раён",
+          "nameType": "self"
+        },
+        {
+          "locale": "ru",
+          "name": "Березинский район",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Bierazino District",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Berazino",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "Raën di Berazino",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "wikidata",
+        "value": "Q2092836"
+      },
+      "levelKey": "raion",
+      "identifiers": [],
+      "names": [
+        {
+          "locale": "be",
+          "name": "Барысаўскі раён",
+          "nameType": "self"
+        },
+        {
+          "locale": "ru",
+          "name": "Борисовский район",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Barysaŭ District",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Rajon Barysaŭ",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Baryssaw",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "Raën di Barysaŭ",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "wikidata",
+        "value": "Q2061377"
+      },
+      "levelKey": "raion",
+      "identifiers": [],
+      "names": [
+        {
+          "locale": "be",
+          "name": "Вілейскі раён",
+          "nameType": "self"
+        },
+        {
+          "locale": "ru",
+          "name": "Вилейский район",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Vileyka District",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Rajon Wilejka",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Vileïka",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "Raën di Vilejka",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "wikidata",
+        "value": "Q1817324"
+      },
+      "levelKey": "raion",
+      "identifiers": [],
+      "names": [
+        {
+          "locale": "be",
+          "name": "Валожынскі раён",
+          "nameType": "self"
+        },
+        {
+          "locale": "ru",
+          "name": "Воложинский район",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Valožyn District",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Rajon Waloschyn",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Valojyn",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "Raën di Valožyn",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "wikidata",
+        "value": "Q595480"
+      },
+      "levelKey": "raion",
+      "identifiers": [],
+      "names": [
+        {
+          "locale": "be",
+          "name": "Дзяржынскі раён",
+          "nameType": "self"
+        },
+        {
+          "locale": "ru",
+          "name": "Дзержинский район",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Dziaržynsk District",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Rajon Dsjarschynsk",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Dziarjynsk",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "Raën di Dzjaržynsk",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "wikidata",
+        "value": "Q2091557"
+      },
+      "levelKey": "raion",
+      "identifiers": [],
+      "names": [
+        {
+          "locale": "be",
+          "name": "Клецкі раён",
+          "nameType": "self"
+        },
+        {
+          "locale": "ru",
+          "name": "Клецкий район",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Klieck District",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Kletsk",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "Raën di Kleck",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "wikidata",
+        "value": "Q518815"
+      },
+      "levelKey": "raion",
+      "identifiers": [],
+      "names": [
+        {
+          "locale": "be",
+          "name": "Капыльскі раён",
+          "nameType": "self"
+        },
+        {
+          "locale": "ru",
+          "name": "Копыльский район",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Kapyĺ District",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Rajon Kapyĺ",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Kapyl",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "Distretto di Kapyl'",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "wikidata",
+        "value": "Q2092848"
+      },
+      "levelKey": "raion",
+      "identifiers": [],
+      "names": [
+        {
+          "locale": "be",
+          "name": "Крупскі раён",
+          "nameType": "self"
+        },
+        {
+          "locale": "ru",
+          "name": "Крупский район",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Krupki district",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Rajon Krupki",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Kroupki",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "Raën di Krupki",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "wikidata",
+        "value": "Q950923"
+      },
+      "levelKey": "raion",
+      "identifiers": [],
+      "names": [
+        {
+          "locale": "be",
+          "name": "Лагойскі раён",
+          "nameType": "self"
+        },
+        {
+          "locale": "ru",
+          "name": "Логойский район",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Lahojsk District",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Rajon Lahojsk",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Lahoïsk",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "Raën di Lahojsk",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "wikidata",
+        "value": "Q2091734"
+      },
+      "levelKey": "raion",
+      "identifiers": [],
+      "names": [
+        {
+          "locale": "be",
+          "name": "Любанскі раён",
+          "nameType": "self"
+        },
+        {
+          "locale": "ru",
+          "name": "Любанский район",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Lyuban district",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Rajon Liubań",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Liouban",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "Raën di Ljuban'",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "wikidata",
+        "value": "Q1636191"
+      },
+      "levelKey": "raion",
+      "identifiers": [],
+      "names": [
+        {
+          "locale": "be",
+          "name": "Мінскі раён",
+          "nameType": "self"
+        },
+        {
+          "locale": "ru",
+          "name": "Минский район",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Minsk District",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Rajon Minsk",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Minsk",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "distretto di Minsk",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "wikidata",
+        "value": "Q2061340"
+      },
+      "levelKey": "raion",
+      "identifiers": [],
+      "names": [
+        {
+          "locale": "be",
+          "name": "Маладзечанскі раён",
+          "nameType": "self"
+        },
+        {
+          "locale": "ru",
+          "name": "Молодечненский район",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Maladziečna District",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Rajon Maladsetschna",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Maladetchna",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "Raën di Maladzečna",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "wikidata",
+        "value": "Q1637855"
+      },
+      "levelKey": "raion",
+      "identifiers": [],
+      "names": [
+        {
+          "locale": "be",
+          "name": "Мядзельскі раён",
+          "nameType": "self"
+        },
+        {
+          "locale": "ru",
+          "name": "Мядельский район",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Miadziel District",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Rajon Mjadsel",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Miadzel",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "Raën di Mjadzel",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "wikidata",
+        "value": "Q2091651"
+      },
+      "levelKey": "raion",
+      "identifiers": [],
+      "names": [
+        {
+          "locale": "be",
+          "name": "Нясвіжскі раён",
+          "nameType": "self"
+        },
+        {
+          "locale": "ru",
+          "name": "Несвижский район",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Niasviž District",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Rajon Niasviž",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Niasvij",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "Raën di Njasviž",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "wikidata",
+        "value": "Q2091726"
+      },
+      "levelKey": "raion",
+      "identifiers": [],
+      "names": [
+        {
+          "locale": "be",
+          "name": "Пухавіцкі раён",
+          "nameType": "self"
+        },
+        {
+          "locale": "ru",
+          "name": "Пуховичский район",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Puchavičy District",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Rajon Puchawizki",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Poukhavitchy",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "Raën di Puchavičy",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "wikidata",
+        "value": "Q2091666"
+      },
+      "levelKey": "raion",
+      "identifiers": [],
+      "names": [
+        {
+          "locale": "be",
+          "name": "Слуцкі раён",
+          "nameType": "self"
+        },
+        {
+          "locale": "ru",
+          "name": "Слуцкий район",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Sluck District",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Sloutsk",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "Raën di Sluck",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "wikidata",
+        "value": "Q675294"
+      },
+      "levelKey": "raion",
+      "identifiers": [],
+      "names": [
+        {
+          "locale": "be",
+          "name": "Смалявіцкі раён",
+          "nameType": "self"
+        },
+        {
+          "locale": "ru",
+          "name": "Смолевичский район",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Smalavičy District",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Rajon Smaliavičy",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Smaliavitchy",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "Raën di Smaljavičy",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "wikidata",
+        "value": "Q2091658"
+      },
+      "levelKey": "raion",
+      "identifiers": [],
+      "names": [
+        {
+          "locale": "be",
+          "name": "Салігорскі раён",
+          "nameType": "self"
+        },
+        {
+          "locale": "ru",
+          "name": "Солигорский район",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Salihorsk district",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Salihorsk",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "Raën di Salihorsk",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "wikidata",
+        "value": "Q977019"
+      },
+      "levelKey": "raion",
+      "identifiers": [],
+      "names": [
+        {
+          "locale": "be",
+          "name": "Старадарожскі раён",
+          "nameType": "self"
+        },
+        {
+          "locale": "ru",
+          "name": "Стародорожский район",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Staryja Darohi District",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Rajon Staryja Darohi",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "raïon de Staryïa Darohi",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "Raën di Staryja Darohi",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "wikidata",
+        "value": "Q2061349"
+      },
+      "levelKey": "raion",
+      "identifiers": [],
+      "names": [
+        {
+          "locale": "be",
+          "name": "Стаўбцоўскі раён",
+          "nameType": "self"
+        },
+        {
+          "locale": "ru",
+          "name": "Столбцовский район",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Stoŭbcy District",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Rajon Stoubzy",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Stowbtsy",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "Raën di Stoŭbcy",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "wikidata",
+        "value": "Q2092398"
+      },
+      "levelKey": "raion",
+      "identifiers": [],
+      "names": [
+        {
+          "locale": "be",
+          "name": "Уздзенскі раён",
+          "nameType": "self"
+        },
+        {
+          "locale": "ru",
+          "name": "Узденский район",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Uzda district",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Ouzda",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "Raën di Uzda",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "wikidata",
+        "value": "Q2091744"
+      },
+      "levelKey": "raion",
+      "identifiers": [],
+      "names": [
+        {
+          "locale": "be",
+          "name": "Чэрвеньскі раён",
+          "nameType": "self"
+        },
+        {
+          "locale": "ru",
+          "name": "Червенский район",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Červień District",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Tcherven",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "Raën di Čėrven'",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "iso_3166_2",
+        "value": "BY-MA"
+      },
+      "levelKey": "voblast",
+      "identifiers": [
+        {
+          "scheme": "wikidata",
+          "value": "Q189822"
+        }
+      ],
+      "names": [
+        {
+          "locale": "be",
+          "name": "Магілёўская вобласць",
+          "nameType": "self"
+        },
+        {
+          "locale": "ru",
+          "name": "Могилёвская область",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Mogilev Region",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Woblast Mahiljou",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "voblast de Mahiliow",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "Regione di Mahilëŭ",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "wikidata",
+        "value": "Q1997119"
+      },
+      "levelKey": "raion",
+      "identifiers": [],
+      "names": [
+        {
+          "locale": "be",
+          "name": "Бялыніцкі раён",
+          "nameType": "self"
+        },
+        {
+          "locale": "ru",
+          "name": "Белыничский район",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Bialyničy District",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Rajon Bjalynitschy",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Bialynitchy",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "Raën di Bjalyničy",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "wikidata",
+        "value": "Q2025091"
+      },
+      "levelKey": "raion",
+      "identifiers": [],
+      "names": [
+        {
+          "locale": "be",
+          "name": "Бабруйскі раён",
+          "nameType": "self"
+        },
+        {
+          "locale": "ru",
+          "name": "Бобруйский район",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Babrujsk District",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Rajon Babrujsk",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Babrouïsk",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "Raën di Babrujsk",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "wikidata",
+        "value": "Q537700"
+      },
+      "levelKey": "raion",
+      "identifiers": [],
+      "names": [
+        {
+          "locale": "be",
+          "name": "Быхаўскі раён",
+          "nameType": "self"
+        },
+        {
+          "locale": "ru",
+          "name": "Быховский район",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Bychaŭ District",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Rajon Bychau",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Bykhaw",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "Raën di Bychaŭ",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "wikidata",
+        "value": "Q2024375"
+      },
+      "levelKey": "raion",
+      "identifiers": [],
+      "names": [
+        {
+          "locale": "be",
+          "name": "Глускі раён",
+          "nameType": "self"
+        },
+        {
+          "locale": "ru",
+          "name": "Глусский район",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Hlusk district",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Hlousk",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "Raën di Hlusk",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "wikidata",
+        "value": "Q2024126"
+      },
+      "levelKey": "raion",
+      "identifiers": [],
+      "names": [
+        {
+          "locale": "be",
+          "name": "Горацкі раён",
+          "nameType": "self"
+        },
+        {
+          "locale": "ru",
+          "name": "Горецкий район",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Horki district",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Rajon Horki",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Horki",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "Raën di Horki",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "wikidata",
+        "value": "Q675279"
+      },
+      "levelKey": "raion",
+      "identifiers": [],
+      "names": [
+        {
+          "locale": "be",
+          "name": "Дрыбінскі раён",
+          "nameType": "self"
+        },
+        {
+          "locale": "ru",
+          "name": "Дрибинский район",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Drybin district",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Rajon Drybin",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Drybine",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "Raën di Drybin",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "wikidata",
+        "value": "Q2024239"
+      },
+      "levelKey": "raion",
+      "identifiers": [],
+      "names": [
+        {
+          "locale": "be",
+          "name": "Кіраўскі раён",
+          "nameType": "self"
+        },
+        {
+          "locale": "ru",
+          "name": "Кировский район",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Kiraŭsk District",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Rajon Kiraŭsk",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Kirawsk",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "Raën di Kiraŭsk",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "wikidata",
+        "value": "Q1997073"
+      },
+      "levelKey": "raion",
+      "identifiers": [],
+      "names": [
+        {
+          "locale": "be",
+          "name": "Клімавіцкі раён",
+          "nameType": "self"
+        },
+        {
+          "locale": "ru",
+          "name": "Климовичский район",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Klimavichy district",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Rajon Klimawitschy",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Klimavitchy",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "Raën di Klimavičy",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "wikidata",
+        "value": "Q586238"
+      },
+      "levelKey": "raion",
+      "identifiers": [],
+      "names": [
+        {
+          "locale": "be",
+          "name": "Клічаўскі раён",
+          "nameType": "self"
+        },
+        {
+          "locale": "ru",
+          "name": "Кличевский район",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Kličaŭ District",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Rajon Kličaŭ",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Klitchaw",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "Raën di Kličaŭ",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "wikidata",
+        "value": "Q1318696"
+      },
+      "levelKey": "raion",
+      "identifiers": [],
+      "names": [
+        {
+          "locale": "be",
+          "name": "Касцюковіцкі раён",
+          "nameType": "self"
+        },
+        {
+          "locale": "ru",
+          "name": "Костюковичский район",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Kasciukovičy District",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Rajon Kastjukowitschy",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Kastsioukovitchy",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "Raën di Kascjukovičy",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "wikidata",
+        "value": "Q745264"
+      },
+      "levelKey": "raion",
+      "identifiers": [],
+      "names": [
+        {
+          "locale": "be",
+          "name": "Краснапольскі раён",
+          "nameType": "self"
+        },
+        {
+          "locale": "ru",
+          "name": "Краснопольский район",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Krasnapollie District",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Rajon Krasnapollie",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Krasnapolle",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "Raën di Krasnapolle",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "wikidata",
+        "value": "Q1997107"
+      },
+      "levelKey": "raion",
+      "identifiers": [],
+      "names": [
+        {
+          "locale": "be",
+          "name": "Крычаўскі раён",
+          "nameType": "self"
+        },
+        {
+          "locale": "ru",
+          "name": "Кричевский район",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Kryčaŭ District",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Rajon Krytschau",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Krytchaw",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "Raën di Kryčaŭ",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "wikidata",
+        "value": "Q1997096"
+      },
+      "levelKey": "raion",
+      "identifiers": [],
+      "names": [
+        {
+          "locale": "be",
+          "name": "Круглянскі раён",
+          "nameType": "self"
+        },
+        {
+          "locale": "ru",
+          "name": "Круглянский район",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Kruhlaje District",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Rajon Kruhlaje",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Krouhlaïe",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "Raën di Kruhlae",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "wikidata",
+        "value": "Q2024261"
+      },
+      "levelKey": "raion",
+      "identifiers": [],
+      "names": [
+        {
+          "locale": "be",
+          "name": "Магілёўскі раён",
+          "nameType": "self"
+        },
+        {
+          "locale": "ru",
+          "name": "Могилёвский район",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Mahilioŭ District",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Rajon Mahilioŭ",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Moguilev",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "Raën di Mahilëŭ",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "wikidata",
+        "value": "Q1644438"
+      },
+      "levelKey": "raion",
+      "identifiers": [],
+      "names": [
+        {
+          "locale": "be",
+          "name": "Мсціслаўскі раён",
+          "nameType": "self"
+        },
+        {
+          "locale": "ru",
+          "name": "Мстиславский район",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Mstsislaw District",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Rajon Mszislau",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Mstsislaw",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "Raën di Mscislaŭ",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "wikidata",
+        "value": "Q2025083"
+      },
+      "levelKey": "raion",
+      "identifiers": [],
+      "names": [
+        {
+          "locale": "be",
+          "name": "Асіповіцкі раён",
+          "nameType": "self"
+        },
+        {
+          "locale": "ru",
+          "name": "Осиповичский район",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Asipovičy District",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Rajon Asipovičy",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Assipovitchy",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "Raën di Asipovičy",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "wikidata",
+        "value": "Q2024248"
+      },
+      "levelKey": "raion",
+      "identifiers": [],
+      "names": [
+        {
+          "locale": "be",
+          "name": "Слаўгарадскі раён",
+          "nameType": "self"
+        },
+        {
+          "locale": "ru",
+          "name": "Славгородский район",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Slaŭharad District",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Slawharad",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "Raën di Slaŭharad",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "wikidata",
+        "value": "Q1574966"
+      },
+      "levelKey": "raion",
+      "identifiers": [],
+      "names": [
+        {
+          "locale": "be",
+          "name": "Хоцімскі раён",
+          "nameType": "self"
+        },
+        {
+          "locale": "ru",
+          "name": "Хотимский район",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Chocimsk District",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Rajon Chozimsk",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Khotsimsk",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "Raën di Chocimsk",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "wikidata",
+        "value": "Q2024276"
+      },
+      "levelKey": "raion",
+      "identifiers": [],
+      "names": [
+        {
+          "locale": "be",
+          "name": "Чавускі раён",
+          "nameType": "self"
+        },
+        {
+          "locale": "ru",
+          "name": "Чаусский район",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Chavusy District",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Rajon Čavusy",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Tchavoussy",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "Raën di Čavusy",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "wikidata",
+        "value": "Q2024293"
+      },
+      "levelKey": "raion",
+      "identifiers": [],
+      "names": [
+        {
+          "locale": "be",
+          "name": "Чэрыкаўскі раён",
+          "nameType": "self"
+        },
+        {
+          "locale": "ru",
+          "name": "Чериковский район",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Čerykaŭ District",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Rajon Čerykaŭ",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Tcherykaw",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "Raën di Čėrykaŭ",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "wikidata",
+        "value": "Q1253060"
+      },
+      "levelKey": "raion",
+      "identifiers": [],
+      "names": [
+        {
+          "locale": "be",
+          "name": "Шклоўскі раён",
+          "nameType": "self"
+        },
+        {
+          "locale": "ru",
+          "name": "Шкловский район",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Škloŭ District",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Rajon Schklou",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Chklow",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "Raën di Škloŭ",
+          "nameType": "common"
+        }
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "from": {
+        "scheme": "iso_3166_2",
+        "value": "BY-BR"
+      },
+      "to": {
+        "scheme": "iso_3166_1",
+        "value": "BY"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "wikidata",
+        "value": "Q1885613"
+      },
+      "to": {
+        "scheme": "iso_3166_2",
+        "value": "BY-BR"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "wikidata",
+        "value": "Q545069"
+      },
+      "to": {
+        "scheme": "iso_3166_2",
+        "value": "BY-BR"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "wikidata",
+        "value": "Q1888816"
+      },
+      "to": {
+        "scheme": "iso_3166_2",
+        "value": "BY-BR"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "wikidata",
+        "value": "Q1566438"
+      },
+      "to": {
+        "scheme": "iso_3166_2",
+        "value": "BY-BR"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "wikidata",
+        "value": "Q1888829"
+      },
+      "to": {
+        "scheme": "iso_3166_2",
+        "value": "BY-BR"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "wikidata",
+        "value": "Q1630126"
+      },
+      "to": {
+        "scheme": "iso_3166_2",
+        "value": "BY-BR"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "wikidata",
+        "value": "Q1885588"
+      },
+      "to": {
+        "scheme": "iso_3166_2",
+        "value": "BY-BR"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "wikidata",
+        "value": "Q1885601"
+      },
+      "to": {
+        "scheme": "iso_3166_2",
+        "value": "BY-BR"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "wikidata",
+        "value": "Q1103893"
+      },
+      "to": {
+        "scheme": "iso_3166_2",
+        "value": "BY-BR"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "wikidata",
+        "value": "Q944303"
+      },
+      "to": {
+        "scheme": "iso_3166_2",
+        "value": "BY-BR"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "wikidata",
+        "value": "Q1885628"
+      },
+      "to": {
+        "scheme": "iso_3166_2",
+        "value": "BY-BR"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "wikidata",
+        "value": "Q1415052"
+      },
+      "to": {
+        "scheme": "iso_3166_2",
+        "value": "BY-BR"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "wikidata",
+        "value": "Q656512"
+      },
+      "to": {
+        "scheme": "iso_3166_2",
+        "value": "BY-BR"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "wikidata",
+        "value": "Q1885558"
+      },
+      "to": {
+        "scheme": "iso_3166_2",
+        "value": "BY-BR"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "wikidata",
+        "value": "Q1885543"
+      },
+      "to": {
+        "scheme": "iso_3166_2",
+        "value": "BY-BR"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "wikidata",
+        "value": "Q1885570"
+      },
+      "to": {
+        "scheme": "iso_3166_2",
+        "value": "BY-BR"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "iso_3166_2",
+        "value": "BY-VI"
+      },
+      "to": {
+        "scheme": "iso_3166_1",
+        "value": "BY"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "wikidata",
+        "value": "Q1378251"
+      },
+      "to": {
+        "scheme": "iso_3166_2",
+        "value": "BY-VI"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "wikidata",
+        "value": "Q1517382"
+      },
+      "to": {
+        "scheme": "iso_3166_2",
+        "value": "BY-VI"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "wikidata",
+        "value": "Q474626"
+      },
+      "to": {
+        "scheme": "iso_3166_2",
+        "value": "BY-VI"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "wikidata",
+        "value": "Q1587133"
+      },
+      "to": {
+        "scheme": "iso_3166_2",
+        "value": "BY-VI"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "wikidata",
+        "value": "Q2092119"
+      },
+      "to": {
+        "scheme": "iso_3166_2",
+        "value": "BY-VI"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "wikidata",
+        "value": "Q2005718"
+      },
+      "to": {
+        "scheme": "iso_3166_2",
+        "value": "BY-VI"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "wikidata",
+        "value": "Q2023929"
+      },
+      "to": {
+        "scheme": "iso_3166_2",
+        "value": "BY-VI"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "wikidata",
+        "value": "Q2024268"
+      },
+      "to": {
+        "scheme": "iso_3166_2",
+        "value": "BY-VI"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "wikidata",
+        "value": "Q268331"
+      },
+      "to": {
+        "scheme": "iso_3166_2",
+        "value": "BY-VI"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "wikidata",
+        "value": "Q1388657"
+      },
+      "to": {
+        "scheme": "iso_3166_2",
+        "value": "BY-VI"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "wikidata",
+        "value": "Q2024225"
+      },
+      "to": {
+        "scheme": "iso_3166_2",
+        "value": "BY-VI"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "wikidata",
+        "value": "Q1245303"
+      },
+      "to": {
+        "scheme": "iso_3166_2",
+        "value": "BY-VI"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "wikidata",
+        "value": "Q1423032"
+      },
+      "to": {
+        "scheme": "iso_3166_2",
+        "value": "BY-VI"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "wikidata",
+        "value": "Q2023948"
+      },
+      "to": {
+        "scheme": "iso_3166_2",
+        "value": "BY-VI"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "wikidata",
+        "value": "Q2024283"
+      },
+      "to": {
+        "scheme": "iso_3166_2",
+        "value": "BY-VI"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "wikidata",
+        "value": "Q1353622"
+      },
+      "to": {
+        "scheme": "iso_3166_2",
+        "value": "BY-VI"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "wikidata",
+        "value": "Q1235840"
+      },
+      "to": {
+        "scheme": "iso_3166_2",
+        "value": "BY-VI"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "wikidata",
+        "value": "Q2025099"
+      },
+      "to": {
+        "scheme": "iso_3166_2",
+        "value": "BY-VI"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "wikidata",
+        "value": "Q2023954"
+      },
+      "to": {
+        "scheme": "iso_3166_2",
+        "value": "BY-VI"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "wikidata",
+        "value": "Q1997084"
+      },
+      "to": {
+        "scheme": "iso_3166_2",
+        "value": "BY-VI"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "wikidata",
+        "value": "Q2025054"
+      },
+      "to": {
+        "scheme": "iso_3166_2",
+        "value": "BY-VI"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "iso_3166_2",
+        "value": "BY-HO"
+      },
+      "to": {
+        "scheme": "iso_3166_1",
+        "value": "BY"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "wikidata",
+        "value": "Q1808720"
+      },
+      "to": {
+        "scheme": "iso_3166_2",
+        "value": "BY-HO"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "wikidata",
+        "value": "Q1638285"
+      },
+      "to": {
+        "scheme": "iso_3166_2",
+        "value": "BY-HO"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "wikidata",
+        "value": "Q385458"
+      },
+      "to": {
+        "scheme": "iso_3166_2",
+        "value": "BY-HO"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "wikidata",
+        "value": "Q966473"
+      },
+      "to": {
+        "scheme": "iso_3166_2",
+        "value": "BY-HO"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "wikidata",
+        "value": "Q1702264"
+      },
+      "to": {
+        "scheme": "iso_3166_2",
+        "value": "BY-HO"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "wikidata",
+        "value": "Q1808741"
+      },
+      "to": {
+        "scheme": "iso_3166_2",
+        "value": "BY-HO"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "wikidata",
+        "value": "Q367015"
+      },
+      "to": {
+        "scheme": "iso_3166_2",
+        "value": "BY-HO"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "wikidata",
+        "value": "Q1808712"
+      },
+      "to": {
+        "scheme": "iso_3166_2",
+        "value": "BY-HO"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "wikidata",
+        "value": "Q1786486"
+      },
+      "to": {
+        "scheme": "iso_3166_2",
+        "value": "BY-HO"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "wikidata",
+        "value": "Q1952857"
+      },
+      "to": {
+        "scheme": "iso_3166_2",
+        "value": "BY-HO"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "wikidata",
+        "value": "Q944464"
+      },
+      "to": {
+        "scheme": "iso_3166_2",
+        "value": "BY-HO"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "wikidata",
+        "value": "Q1952845"
+      },
+      "to": {
+        "scheme": "iso_3166_2",
+        "value": "BY-HO"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "wikidata",
+        "value": "Q1952838"
+      },
+      "to": {
+        "scheme": "iso_3166_2",
+        "value": "BY-HO"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "wikidata",
+        "value": "Q787181"
+      },
+      "to": {
+        "scheme": "iso_3166_2",
+        "value": "BY-HO"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "wikidata",
+        "value": "Q1649029"
+      },
+      "to": {
+        "scheme": "iso_3166_2",
+        "value": "BY-HO"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "wikidata",
+        "value": "Q571994"
+      },
+      "to": {
+        "scheme": "iso_3166_2",
+        "value": "BY-HO"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "wikidata",
+        "value": "Q1586359"
+      },
+      "to": {
+        "scheme": "iso_3166_2",
+        "value": "BY-HO"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "wikidata",
+        "value": "Q1953403"
+      },
+      "to": {
+        "scheme": "iso_3166_2",
+        "value": "BY-HO"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "wikidata",
+        "value": "Q1952866"
+      },
+      "to": {
+        "scheme": "iso_3166_2",
+        "value": "BY-HO"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "wikidata",
+        "value": "Q1808704"
+      },
+      "to": {
+        "scheme": "iso_3166_2",
+        "value": "BY-HO"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "wikidata",
+        "value": "Q671126"
+      },
+      "to": {
+        "scheme": "iso_3166_2",
+        "value": "BY-HO"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "iso_3166_2",
+        "value": "BY-HR"
+      },
+      "to": {
+        "scheme": "iso_3166_1",
+        "value": "BY"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "wikidata",
+        "value": "Q1952942"
+      },
+      "to": {
+        "scheme": "iso_3166_2",
+        "value": "BY-HR"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "wikidata",
+        "value": "Q1953376"
+      },
+      "to": {
+        "scheme": "iso_3166_2",
+        "value": "BY-HR"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "wikidata",
+        "value": "Q385156"
+      },
+      "to": {
+        "scheme": "iso_3166_2",
+        "value": "BY-HR"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "wikidata",
+        "value": "Q1965697"
+      },
+      "to": {
+        "scheme": "iso_3166_2",
+        "value": "BY-HR"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "wikidata",
+        "value": "Q1754468"
+      },
+      "to": {
+        "scheme": "iso_3166_2",
+        "value": "BY-HR"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "wikidata",
+        "value": "Q934137"
+      },
+      "to": {
+        "scheme": "iso_3166_2",
+        "value": "BY-HR"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "wikidata",
+        "value": "Q508510"
+      },
+      "to": {
+        "scheme": "iso_3166_2",
+        "value": "BY-HR"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "wikidata",
+        "value": "Q1953342"
+      },
+      "to": {
+        "scheme": "iso_3166_2",
+        "value": "BY-HR"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "wikidata",
+        "value": "Q1953388"
+      },
+      "to": {
+        "scheme": "iso_3166_2",
+        "value": "BY-HR"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "wikidata",
+        "value": "Q959364"
+      },
+      "to": {
+        "scheme": "iso_3166_2",
+        "value": "BY-HR"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "wikidata",
+        "value": "Q1952755"
+      },
+      "to": {
+        "scheme": "iso_3166_2",
+        "value": "BY-HR"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "wikidata",
+        "value": "Q1953368"
+      },
+      "to": {
+        "scheme": "iso_3166_2",
+        "value": "BY-HR"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "wikidata",
+        "value": "Q1817340"
+      },
+      "to": {
+        "scheme": "iso_3166_2",
+        "value": "BY-HR"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "wikidata",
+        "value": "Q1953413"
+      },
+      "to": {
+        "scheme": "iso_3166_2",
+        "value": "BY-HR"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "wikidata",
+        "value": "Q1953359"
+      },
+      "to": {
+        "scheme": "iso_3166_2",
+        "value": "BY-HR"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "wikidata",
+        "value": "Q954534"
+      },
+      "to": {
+        "scheme": "iso_3166_2",
+        "value": "BY-HR"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "wikidata",
+        "value": "Q1953351"
+      },
+      "to": {
+        "scheme": "iso_3166_2",
+        "value": "BY-HR"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "iso_3166_2",
+        "value": "BY-HM"
+      },
+      "to": {
+        "scheme": "iso_3166_1",
+        "value": "BY"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "iso_3166_2",
+        "value": "BY-MI"
+      },
+      "to": {
+        "scheme": "iso_3166_1",
+        "value": "BY"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "wikidata",
+        "value": "Q2091552"
+      },
+      "to": {
+        "scheme": "iso_3166_2",
+        "value": "BY-MI"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "wikidata",
+        "value": "Q2092836"
+      },
+      "to": {
+        "scheme": "iso_3166_2",
+        "value": "BY-MI"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "wikidata",
+        "value": "Q2061377"
+      },
+      "to": {
+        "scheme": "iso_3166_2",
+        "value": "BY-MI"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "wikidata",
+        "value": "Q1817324"
+      },
+      "to": {
+        "scheme": "iso_3166_2",
+        "value": "BY-MI"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "wikidata",
+        "value": "Q595480"
+      },
+      "to": {
+        "scheme": "iso_3166_2",
+        "value": "BY-MI"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "wikidata",
+        "value": "Q2091557"
+      },
+      "to": {
+        "scheme": "iso_3166_2",
+        "value": "BY-MI"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "wikidata",
+        "value": "Q518815"
+      },
+      "to": {
+        "scheme": "iso_3166_2",
+        "value": "BY-MI"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "wikidata",
+        "value": "Q2092848"
+      },
+      "to": {
+        "scheme": "iso_3166_2",
+        "value": "BY-MI"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "wikidata",
+        "value": "Q950923"
+      },
+      "to": {
+        "scheme": "iso_3166_2",
+        "value": "BY-MI"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "wikidata",
+        "value": "Q2091734"
+      },
+      "to": {
+        "scheme": "iso_3166_2",
+        "value": "BY-MI"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "wikidata",
+        "value": "Q1636191"
+      },
+      "to": {
+        "scheme": "iso_3166_2",
+        "value": "BY-MI"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "wikidata",
+        "value": "Q2061340"
+      },
+      "to": {
+        "scheme": "iso_3166_2",
+        "value": "BY-MI"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "wikidata",
+        "value": "Q1637855"
+      },
+      "to": {
+        "scheme": "iso_3166_2",
+        "value": "BY-MI"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "wikidata",
+        "value": "Q2091651"
+      },
+      "to": {
+        "scheme": "iso_3166_2",
+        "value": "BY-MI"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "wikidata",
+        "value": "Q2091726"
+      },
+      "to": {
+        "scheme": "iso_3166_2",
+        "value": "BY-MI"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "wikidata",
+        "value": "Q2091666"
+      },
+      "to": {
+        "scheme": "iso_3166_2",
+        "value": "BY-MI"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "wikidata",
+        "value": "Q675294"
+      },
+      "to": {
+        "scheme": "iso_3166_2",
+        "value": "BY-MI"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "wikidata",
+        "value": "Q2091658"
+      },
+      "to": {
+        "scheme": "iso_3166_2",
+        "value": "BY-MI"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "wikidata",
+        "value": "Q977019"
+      },
+      "to": {
+        "scheme": "iso_3166_2",
+        "value": "BY-MI"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "wikidata",
+        "value": "Q2061349"
+      },
+      "to": {
+        "scheme": "iso_3166_2",
+        "value": "BY-MI"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "wikidata",
+        "value": "Q2092398"
+      },
+      "to": {
+        "scheme": "iso_3166_2",
+        "value": "BY-MI"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "wikidata",
+        "value": "Q2091744"
+      },
+      "to": {
+        "scheme": "iso_3166_2",
+        "value": "BY-MI"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "iso_3166_2",
+        "value": "BY-MA"
+      },
+      "to": {
+        "scheme": "iso_3166_1",
+        "value": "BY"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "wikidata",
+        "value": "Q1997119"
+      },
+      "to": {
+        "scheme": "iso_3166_2",
+        "value": "BY-MA"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "wikidata",
+        "value": "Q2025091"
+      },
+      "to": {
+        "scheme": "iso_3166_2",
+        "value": "BY-MA"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "wikidata",
+        "value": "Q537700"
+      },
+      "to": {
+        "scheme": "iso_3166_2",
+        "value": "BY-MA"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "wikidata",
+        "value": "Q2024375"
+      },
+      "to": {
+        "scheme": "iso_3166_2",
+        "value": "BY-MA"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "wikidata",
+        "value": "Q2024126"
+      },
+      "to": {
+        "scheme": "iso_3166_2",
+        "value": "BY-MA"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "wikidata",
+        "value": "Q675279"
+      },
+      "to": {
+        "scheme": "iso_3166_2",
+        "value": "BY-MA"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "wikidata",
+        "value": "Q2024239"
+      },
+      "to": {
+        "scheme": "iso_3166_2",
+        "value": "BY-MA"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "wikidata",
+        "value": "Q1997073"
+      },
+      "to": {
+        "scheme": "iso_3166_2",
+        "value": "BY-MA"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "wikidata",
+        "value": "Q586238"
+      },
+      "to": {
+        "scheme": "iso_3166_2",
+        "value": "BY-MA"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "wikidata",
+        "value": "Q1318696"
+      },
+      "to": {
+        "scheme": "iso_3166_2",
+        "value": "BY-MA"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "wikidata",
+        "value": "Q745264"
+      },
+      "to": {
+        "scheme": "iso_3166_2",
+        "value": "BY-MA"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "wikidata",
+        "value": "Q1997107"
+      },
+      "to": {
+        "scheme": "iso_3166_2",
+        "value": "BY-MA"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "wikidata",
+        "value": "Q1997096"
+      },
+      "to": {
+        "scheme": "iso_3166_2",
+        "value": "BY-MA"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "wikidata",
+        "value": "Q2024261"
+      },
+      "to": {
+        "scheme": "iso_3166_2",
+        "value": "BY-MA"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "wikidata",
+        "value": "Q1644438"
+      },
+      "to": {
+        "scheme": "iso_3166_2",
+        "value": "BY-MA"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "wikidata",
+        "value": "Q2025083"
+      },
+      "to": {
+        "scheme": "iso_3166_2",
+        "value": "BY-MA"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "wikidata",
+        "value": "Q2024248"
+      },
+      "to": {
+        "scheme": "iso_3166_2",
+        "value": "BY-MA"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "wikidata",
+        "value": "Q1574966"
+      },
+      "to": {
+        "scheme": "iso_3166_2",
+        "value": "BY-MA"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "wikidata",
+        "value": "Q2024276"
+      },
+      "to": {
+        "scheme": "iso_3166_2",
+        "value": "BY-MA"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "wikidata",
+        "value": "Q2024293"
+      },
+      "to": {
+        "scheme": "iso_3166_2",
+        "value": "BY-MA"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "wikidata",
+        "value": "Q1253060"
+      },
+      "to": {
+        "scheme": "iso_3166_2",
+        "value": "BY-MA"
+      },
+      "relation": "part_of"
+    }
+  ]
+}

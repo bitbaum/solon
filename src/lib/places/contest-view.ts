@@ -65,6 +65,8 @@ export interface ContestRow {
 export interface ContestView {
   slug: string;
   name: string;
+  /** Land two packs' units each claim (no side governs), not a place of the world list. */
+  area: boolean;
   /** The state the world list says regards the place as part of its territory. */
   claimant: { name: string; href: string };
   /** Whether the sources split who governs it: the page then quotes each side's basis. */
@@ -109,12 +111,86 @@ export function contestSlugForPack(
   return entry?.claimedBy ? entry.slug : null;
 }
 
-/** The comparison for a claimed place, by its world slug; null when the world list says no one claims it. */
+function rowsOf(
+  contest: Contest | undefined,
+  sides: readonly ContestSideView[],
+  locale: string,
+  topics: readonly ContestTopic[],
+): ContestRow[] {
+  return topics.map((topic) => ({
+    key: topic.key,
+    label: localized(topic.label, locale),
+    question: localized(topic.question, locale),
+    cells: sides.map((side) => ({
+      side: side.key,
+      provisions: (contest?.provisions ?? []).filter(
+        (p) => p.topic === topic.key && p.side === side.key,
+      ),
+    })),
+  }));
+}
+
+/** Every claimant of a view, named as a list in the reader's language ("Russia and Ukraine"). */
+export const claimantsOf = (view: ContestView, locale: string): string =>
+  new Intl.ListFormat(locale, { type: "conjunction" }).format(
+    view.sides.filter((s) => s.role === "claims").map((s) => s.name),
+  );
+
+/**
+ * The comparison for land two packs' units each claim. Each side is named by its country and
+ * opens its own unit's page; no side governs, so no role orders them: they are listed
+ * alphabetically in the reader's language (places design §7.2).
+ */
+function areaContestView(contest: Contest, locale: string, data: ContestData): ContestView | null {
+  if (!contest.area) return null;
+  const sides: ContestSideView[] = [];
+  for (const s of contest.sides) {
+    const region = data.world.find((r) => r.code === s.country);
+    if (!region || !s.unit) return null;
+    sides.push({
+      key: s.key,
+      role: s.role,
+      name: regionName(region, locale),
+      href: `/places/by/${encodeURIComponent(s.unit.scheme)}/${encodeURIComponent(s.unit.value)}`,
+      lawAuthority: s.lawAuthority,
+      slug: region.slug,
+      holder: holderOfRegion(region),
+      zones: [],
+      basis: s.basis,
+      listsHref: null,
+    });
+  }
+  sides.sort((a, b) => a.name.localeCompare(b.name, locale));
+  const rows = rowsOf(contest, sides, locale, data.topics);
+  const first = sides[0]!;
+  const view: ContestView = {
+    slug: contest.place,
+    name: localized(contest.area.names, locale),
+    area: true,
+    claimant: { name: first.name, href: first.href! },
+    layered: false,
+    sides,
+    zones: [],
+    described: contest.described,
+    rows,
+    open: contest.open ? localized(contest.open, locale) : null,
+    compared: rows.filter((r) => r.cells.every((c) => c.provisions.length > 0)).length,
+    topics: data.topics.length,
+  };
+  return { ...view, claimant: { name: claimantsOf(view, locale), href: first.href! } };
+}
+
+/**
+ * The comparison for a claimed place, by its slug: a place the world list says another state
+ * claims, or land two packs' units each claim; null for any other slug.
+ */
 export function contestView(
   slug: string,
   locale: string,
   data: ContestData = DATA,
 ): ContestView | null {
+  const area = data.contests.find((c) => c.place === slug && c.area);
+  if (area) return areaContestView(area, locale, data);
   const place = data.world.find((r) => r.slug === slug);
   if (!place?.claimedBy) return null;
   const claimant = data.world.find((r) => r.code === place.claimedBy);
@@ -153,20 +229,11 @@ export function contestView(
         : null,
     };
   });
-  const rows = data.topics.map((topic) => ({
-    key: topic.key,
-    label: localized(topic.label, locale),
-    question: localized(topic.question, locale),
-    cells: sides.map((side) => ({
-      side: side.key,
-      provisions: (contest?.provisions ?? []).filter(
-        (p) => p.topic === topic.key && p.side === side.key,
-      ),
-    })),
-  }));
+  const rows = rowsOf(contest, sides, locale, data.topics);
   return {
     slug,
     name: regionName(place, locale),
+    area: false,
     claimant: { name: regionName(claimant, locale), href: sideHref(claimant) },
     layered: sides.some((s) => s.basis.length > 0),
     sides,
@@ -191,10 +258,17 @@ export interface ContestSummary {
   topics: number;
 }
 
-/** Every claimed place, with how far its comparison has got, for the index. */
+/**
+ * Every claimed place, with how far its comparison has got, for the index: the places the world
+ * list marks as claimed, then the land two packs' units each claim, in config order.
+ */
 export function contestSummaries(locale: string, data: ContestData = DATA): ContestSummary[] {
-  return claimedRegions(data.world).flatMap((region) => {
-    const view = contestView(region.slug, locale, data);
+  const slugs = [
+    ...claimedRegions(data.world).map((r) => r.slug),
+    ...data.contests.filter((c) => c.area).map((c) => c.place),
+  ];
+  return slugs.flatMap((slug) => {
+    const view = contestView(slug, locale, data);
     return view
       ? [
           {
@@ -218,5 +292,43 @@ export function contestNote(
   const view = slug ? contestView(slug, locale, data) : null;
   return view
     ? { claimant: view.claimant, href: `/places/contested/${view.slug}`, layered: view.layered }
+    : null;
+}
+
+/**
+ * What the page of a pack's unit says when that unit is one side of an area another pack's unit
+ * also claims: who else claims the land, and where the comparison is. Found by the unit's own
+ * identifiers (`scheme:value`).
+ */
+export function contestNoteForUnit(
+  refs: readonly string[],
+  locale: string,
+  data: ContestData = DATA,
+): {
+  claimant: { name: string; href: string };
+  href: string;
+  layered: boolean;
+  unit: true;
+} | null {
+  const held = new Set(refs);
+  const own = (c: Contest) =>
+    c.sides.find((s) => s.unit && held.has(`${s.unit.scheme}:${s.unit.value}`));
+  const contest = data.contests.find((c) => c.area && own(c));
+  const view = contest ? contestView(contest.place, locale, data) : null;
+  if (!contest || !view) return null;
+  const others = view.sides.filter((s) => s.key !== own(contest)?.key);
+  const first = others[0];
+  return first?.href
+    ? {
+        claimant: {
+          name: new Intl.ListFormat(locale, { type: "conjunction" }).format(
+            others.map((s) => s.name),
+          ),
+          href: first.href,
+        },
+        href: `/places/contested/${view.slug}`,
+        layered: false,
+        unit: true,
+      }
     : null;
 }

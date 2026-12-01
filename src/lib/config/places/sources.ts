@@ -1492,6 +1492,177 @@ export const SOURCES: readonly SourceInput[] = [
     packs: ["estonia"],
   },
   {
+    // Ukraine's places, from its own register: the Codifier of administrative-territorial
+    // units and territories of territorial communities (KATOTTH), approved by order No. 290 of
+    // 26 November 2020 (as restated by order No. 48 of 19 January 2024), in the edition with
+    // the changes of order No. 1321 of 7 July 2026, the newest the Ministry for Communities and
+    // Territories Development lists on its page on 2026-12-01. Read from its xlsx file
+    // (https://mindev.gov.ua/storage/app/sites/1/uploaded-files/kodifikator-07-07.xlsx, sha256
+    // 5c531775…ecbea), with the list of abbreviations it links (spisok-skorocen072026.docx):
+    // "O" the Autonomous Republic of Crimea or an oblast, "K" a city with special status, "P" a
+    // raion, "H" the adjective part of a territorial community's name. The first three levels
+    // are held: 27 regions, 136 raions, 1,772 territorial communities. Names in other languages
+    // are Wikidata's (CC0) for the item that carries the code (KATOTTH ID, P9435), where exactly
+    // one does; a region's are the world file's for its ISO 3166-2 code. The codifier is part
+    // of a ministry's order, an act of a state body, which is not protected by copyright (Law of
+    // Ukraine No. 2811-IX, Art. 8(1)(3), as `data/law/plan.json` cites it).
+    key: "ua-katotth-units",
+    publisher: "Ministry for Communities and Territories Development of Ukraine; Wikidata",
+    dataset:
+      "Codifier of administrative-territorial units and territories of territorial communities (KATOTTH), changes of 7 July 2026 (order No. 1321), levels 1 to 3",
+    homepage:
+      "https://mindev.gov.ua/diialnist/rozvytok-mistsevoho-samovriaduvannia/kodyfikator-administratyvno-terytorialnykh-odynyts-ta-terytorii-terytorialnykh-hromad",
+    licence: "LicenseRef-ua-official-act",
+    attribution: {
+      en: "Codifier of administrative-territorial units and territories of territorial communities (KATOTTH), as changed by order No. 1321 of 7 July 2026: Ministry for Communities and Territories Development of Ukraine. Names in other languages: Wikidata (CC0)",
+      uk: "Кодифікатор адміністративно-територіальних одиниць та територій територіальних громад, зі змінами за наказом № 1321 від 7 липня 2026 року: Міністерство розвитку громад та територій України. Назви іншими мовами: Wikidata (CC0)",
+    },
+    // Nothing to fetch: the file is handed in (`places:import`) after each edit.
+    cadence: "0 6 8 1 *",
+    adapter: "fixture",
+    packs: ["ukraine"],
+  },
+  {
+    // The Russian Federation's 89 subjects as the Constitution lists them (Art. 65 part 1), read
+    // from Garant's consolidated copy (https://base.garant.ru/10103000/), which states that its
+    // text follows the official publication on pravo.gov.ru of 6 October 2022, No.
+    // 0001202210060013, and checked name by name against ru.wikisource.org's copy; the official
+    // portals did not answer Solon's reader on 2026-12-01. Each subject's two-digit code from the
+    // Federal Tax Service's list of its regional offices (www.nalog.gov.ru, sha256 23c494e9…98f5);
+    // ISO 3166-2 codes, Wikidata items and names in other languages from Wikidata (CC0). A Wikidata
+    // item that a place of another pack already carries is left off (Sevastopol's, Q7525, which is
+    // also the item of Ukraine's unit UA-40). A bracketed form in Art. 65 ("Республика Адыгея
+    // (Адыгея)") is the subject's other official name.
+    key: "ru-constitution-subjects",
+    publisher:
+      "Russian Federation (Constitution, Art. 65); Federal Tax Service of Russia; Wikidata",
+    dataset:
+      "Subjects of the Russian Federation (Constitution, Art. 65 part 1, as amended to 6 October 2022) and their Federal Tax Service codes",
+    homepage: "https://base.garant.ru/10103000/",
+    licence: "LicenseRef-ru-fns-reuse",
+    attribution: {
+      en: "Constitution of the Russian Federation, Art. 65 (Garant's consolidated copy); subject codes: Federal Tax Service of Russia, www.nalog.gov.ru; names in other languages: Wikidata (CC0)",
+      ru: "Конституция Российской Федерации, ст. 65 (консолидированная копия «Гарант»); коды субъектов: ФНС России, www.nalog.gov.ru; названия на других языках: Wikidata (CC0)",
+    },
+    // Nothing to fetch: the file is handed in (`places:import`) after each edit.
+    cadence: "0 6 8 1 *",
+    adapter: "fixture",
+    packs: ["russia"],
+  },
+  {
+    // Latvia's administrative territories and territorial units, from the Central Statistical
+    // Bureau's ATVK on data.gov.lv (atvk2021_22082026.csv, sha256 ad2980c8…2c32), in force since
+    // 1 July 2021 with the changes of 1 July 2022, 30 June 2024 and 22 August 2026; CC0 1.0 as
+    // the portal states. Only the current rows (no end date): 628 units. The seven state cities
+    // and 35 municipalities are those the annex to the Law on Administrative Territories and
+    // Populated Areas lists (likumi.lv/ta/id/315654, as amended by the law of 23 July 2026).
+    // Wikidata items (by ATVK ID, P1115) and names in other languages from Wikidata (CC0).
+    key: "lv-atvk-units",
+    publisher: "Central Statistical Bureau of Latvia; Wikidata",
+    dataset:
+      "Classification of Administrative Territories and Territorial Units (ATVK), changes to 22 August 2026",
+    homepage: "https://data.gov.lv/dati/lv/dataset/atvk",
+    licence: "CC0-1.0",
+    attribution: {
+      en: "Classification of Administrative Territories and Territorial Units (ATVK): Central Statistical Bureau of Latvia, data.gov.lv (CC0); names in other languages: Wikidata (CC0)",
+      lv: "Administratīvo teritoriju un teritoriālo vienību klasifikators (ATVK): Centrālā statistikas pārvalde, data.gov.lv (CC0); nosaukumi citās valodās: Wikidata (CC0)",
+    },
+    cadence: "0 6 8 1 *",
+    adapter: "fixture",
+    packs: ["latvia"],
+  },
+  {
+    // Lithuania's counties and municipalities by Statistics Lithuania's codes, from its SDMX
+    // service (osp-rs.stat.gov.lt): the code list of administrative territories of its 2024–2026
+    // series (admin_vnt_M3010320, sha256 b8668964…b4c4) for which municipalities are current (60)
+    // and the names in full of the list savivaldybesRegdb (sha256 9954d24b…0d7a), whose
+    // abbreviations ("r. sav.", "m. sav.") are written out. Neither list states a municipality's
+    // county. Wikidata items, matched by name, and names in other languages from Wikidata (CC0).
+    key: "lt-stat-units",
+    publisher: "State Data Agency (Statistics Lithuania); Wikidata",
+    dataset:
+      "Administrative territories: counties and municipalities, by Statistics Lithuania's codes",
+    homepage:
+      "https://osp-rs.stat.gov.lt/ords/ipospp/ospp/rest_xml/datastructure/LSD/M3010320?references=children",
+    licence: "LicenseRef-lt-official-facts",
+    attribution: {
+      en: "Administrative territories: State Data Agency (Statistics Lithuania); names in other languages: Wikidata (CC0)",
+      lt: "Administracinės teritorijos: Valstybės duomenų agentūra; pavadinimai kitomis kalbomis: Wikidata (CC0)",
+    },
+    cadence: "0 6 8 1 *",
+    adapter: "fixture",
+    packs: ["lithuania"],
+  },
+  {
+    // Belarus's six regions, the city of Minsk and 118 districts with the region each lies in,
+    // from Wikidata (CC0), queried 2026-12-01: none of Belarus's registers answered Solon's reader
+    // that day (Belstat, the National Cadastral Agency, the state register's portal). Names in
+    // Belarusian and Russian are Wikidata's labels. Replaced by a register when one is read.
+    key: "by-wikidata-units",
+    publisher: "Wikidata",
+    dataset: "Regions and districts of Belarus, their names and items",
+    homepage: "https://www.wikidata.org/wiki/Q184",
+    licence: "CC0-1.0",
+    attribution: { en: "Wikidata (CC0)", be: "Wikidata (CC0)", ru: "Wikidata (CC0)" },
+    cadence: "0 6 8 1 *",
+    adapter: "fixture",
+    packs: ["belarus"],
+  },
+  {
+    // The Republic of Korea's units from the Ministry of the Interior and Safety's register of
+    // legal-dong codes (code.go.kr, the full file "법정동코드 전체자료" of 25 November 2026, sha256
+    // cfa86808…2d85): every row it marks as existing (존재) at the levels of the province or
+    // metropolitan city (16, after the register ended Gwangju and South Jeolla and began
+    // 전남광주통합특별시 on 1 July 2026), the city, county or district (229), and the district of a
+    // city (39). ISO 3166-2 codes, Wikidata items and names in other languages from Wikidata
+    // (CC0); the register's and ISO's numbers differ for Sejong, Jeju, Gangwon and North Jeolla,
+    // and a unit keeps the ISO code Wikidata gives its item. The public data portal states no
+    // restriction on use for the same list (data.go.kr, dataset 15077871).
+    key: "kr-legal-dong-units",
+    publisher: "Ministry of the Interior and Safety (Republic of Korea); Wikidata",
+    dataset:
+      "Legal-dong codes (법정동코드), full file of 25 November 2026: provinces, cities, counties and districts",
+    homepage: "https://www.code.go.kr/stdcode/regCodeL.do",
+    licence: "LicenseRef-kr-public-data-unrestricted",
+    attribution: {
+      en: "Legal-dong codes: Ministry of the Interior and Safety, code.go.kr; names in other languages: Wikidata (CC0)",
+      ko: "법정동코드: 행정안전부, code.go.kr; 다른 언어의 이름: Wikidata (CC0)",
+    },
+    cadence: "0 6 8 1 *",
+    adapter: "fixture",
+    packs: ["south_korea"],
+  },
+  {
+    // North Korea's thirteen places with an ISO 3166-2 code, from Wikidata (CC0), queried
+    // 2026-12-01: no register of the Republic's own answered Solon's reader (naenara.com.kp,
+    // kcna.kp), nor the Ministry of Unification's portal (nkinfo.unikorea.go.kr). Korean names are
+    // Wikidata's labels.
+    key: "kp-wikidata-units",
+    publisher: "Wikidata",
+    dataset: "Provinces and cities of North Korea with an ISO 3166-2 code, their names and items",
+    homepage: "https://www.wikidata.org/wiki/Q423",
+    licence: "CC0-1.0",
+    attribution: { en: "Wikidata (CC0)", ko: "Wikidata (CC0)" },
+    cadence: "0 6 8 1 *",
+    adapter: "fixture",
+    packs: ["north_korea"],
+  },
+  {
+    // Singapore's five Community Development Council districts with their ISO 3166-2 codes, from
+    // Wikidata (CC0), queried 2026-12-01; the English names are those the People's Association
+    // (pa.gov.sg, Community Development Councils, last updated 15 January 2026) and cdc.gov.sg
+    // ("The Five Districts", last updated 3 August 2026) give.
+    key: "sg-wikidata-units",
+    publisher: "Wikidata",
+    dataset: "Community Development Council districts of Singapore, their names and items",
+    homepage: "https://www.cdc.gov.sg/about-us/five-districts/",
+    licence: "CC0-1.0",
+    attribution: { en: "Wikidata (CC0)" },
+    cadence: "0 6 8 1 *",
+    adapter: "fixture",
+    packs: ["singapore"],
+  },
+  {
     // The United States' fifty states and the District of Columbia, by state
     // FIPS code, with each one's ISO 3166-2 code (`US-` and the postal code
     // the list gives), from the Census Bureau's state code list

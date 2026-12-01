@@ -30,7 +30,7 @@ import { holdsBudget } from "@/lib/budgets/read";
 import { db } from "@/lib/db/client";
 import { countryLawKey, loadCountryLaw, loadPlaceLaw } from "@/lib/law/place-law";
 import { LAW_AUTHORITIES } from "@/lib/config/law";
-import { contestNote, contestSlugForPack } from "@/lib/places/contest-view";
+import { contestNote, contestNoteForUnit, contestSlugForPack } from "@/lib/places/contest-view";
 import { loadPlacePage } from "@/lib/places/place-page";
 import { findPlace } from "@/lib/places/paths";
 import { countryOfPlace } from "@/lib/places/place-country";
@@ -151,7 +151,10 @@ export default async function PlacePage({ params }: { params: Params }) {
     const key = countryLawKey(view.region);
     const taxHref = key ? `/places/tax?in=${key}` : "/places/tax";
     const pack = placesConfig.packs.find((p) => p.key === view.packKey);
-    const contest = contestNote(pack ? contestSlugForPack(pack) : null, locale);
+    // A claimed place's pack, or a unit that is one side of land another pack's unit also claims.
+    const contest =
+      contestNote(pack ? contestSlugForPack(pack) : null, locale) ??
+      contestNoteForUnit(view.refs, locale);
     // A country's budget, profile and photograph are shown on the country's own page only.
     const country = countryOfPlace(view, pack);
     const budget = await budgetLink(country, locale);

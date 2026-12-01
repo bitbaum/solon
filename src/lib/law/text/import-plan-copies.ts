@@ -20,6 +20,7 @@ import type { SnapshotStore } from "@/lib/places/importer/snapshots";
 import type { LawPlan } from "../plan/schema";
 import { importRegister } from "../register/import";
 import { cleanPdfText, documentText } from "./cantonal";
+import { decodePage } from "@/lib/decode-page";
 import { blockText } from "./html-text";
 import {
   cutArticles,
@@ -154,7 +155,7 @@ export async function importPlanCopies(
         if (!response.ok) throw new Error(`${address}: HTTP ${response.status}`);
         bytes = new Uint8Array(await response.arrayBuffer());
         isPdf = new TextDecoder().decode(bytes.slice(0, 5)) === "%PDF-";
-        const html = new TextDecoder().decode(bytes);
+        const html = decodePage(bytes, response.headers.get("content-type"));
         text = isPdf
           ? cleanPdfText(await documentText(bytes, "pdf"))
           : chosen.kind === "wikisource"

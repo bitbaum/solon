@@ -20,6 +20,28 @@ one to read for the detail. Fixes get the same weight as features.
   Samaria Area; the West Bank comparison opens them. {#contested-il-localities}
 - **Sources published as PDFs are checked every week too.** The weekly check reads a PDF's text,
   so a resolution or a law that changes or disappears is found like any page.
+- **Ukraine, Russia, Belarus, Latvia and Lithuania have places of their own.** Each country's
+  pages now come from its own register where one could be read: Ukraine's 27 regions, 136 raions
+  and 1,772 territorial communities from its KATOTTH codifier; the Russian Federation's 89
+  subjects as its Constitution lists them, with the Federal Tax Service's codes; Latvia's state
+  cities, municipalities, towns and parishes from its ATVK; Lithuania's municipalities and
+  counties by Statistics Lithuania's codes; Belarus's regions and districts, from Wikidata until
+  one of its registers answers. Every place the world list held keeps its page, its figures and
+  its photograph, and its old address leads to the new one. A place named in Cyrillic or Hangul
+  gets a readable address.
+  {#places-ua} {#places-ru} {#places-lv} {#places-lt} {#places-by} {#law-ua-ru-held}
+- **South Korea, North Korea and Singapore too.** South Korea's provinces, metropolitan cities,
+  cities, counties and districts come from its Ministry of the Interior's code register, which
+  since 1 July 2026 lists Gwangju and South Jeolla as one unit; North Korea's provinces and
+  cities and Singapore's five Community Development Council districts come from Wikidata, since
+  neither country's own register answered. {#places-kr} {#places-kp} {#places-sg}
+- **Crimea, Sevastopol and the Donetsk, Luhansk, Zaporizhzhia and Kherson regions: both claims,
+  side by side.** Ukraine and the Russian Federation each count this land as their own, each in
+  its own text. Each now has a comparison page with both sides quoted on the same questions
+  (the territory, who may propose a law, citizenship, moving and leaving, defence), each quote
+  with the page it was read on, listed in alphabetical order; Solon says which text says what,
+  never which is right. Each side's own page of the place says that the other also claims it and
+  links the comparison. {#contested-areas}
 
 ## 2026-11-30
 
