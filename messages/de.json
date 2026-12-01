@@ -1053,6 +1053,19 @@
       },
       "start": "Selbständig werden oder eine Firma gründen",
       "startHint": "Die Schritte der Reihe nach, mit Kosten, Dauer und Recht"
+    },
+    "fund": {
+      "title": "Wählen Sie, wem Sie zahlen",
+      "lead": "Geben Sie freiwillig in den Fonds der Menschen von {place} oder eines Ortes, in dem es liegt. Die Mitglieder jedes Fonds entscheiden in einem öffentlichen Protokoll, wofür er verwendet wird. Zusätzlich zu dem, was das Gesetz erhebt, nie an dessen Stelle.",
+      "noFund": "Noch kein Fonds",
+      "start": "Einen Fonds für {place} gründen",
+      "give": "An {fund} geben",
+      "noWallet": "{fund}: noch keine Wallet",
+      "splitTitle": "Was die Menschen in {place} wählen würden",
+      "split": "Ort {locality} %, Region {region} %, Land {nation} % · {count, plural, one {# Person} other {# Personen}}",
+      "noSplit": "In {place} haben sich noch nicht genug Menschen geäussert.",
+      "declare": "Sagen Sie, wie Sie Ihren Teil aufteilen würden",
+      "caveat": "Eine Aufteilung und eine Spende ändern nie, was das Gesetz erhebt oder wohin es geht."
     }
   },
   "AuthError": {

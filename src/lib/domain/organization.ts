@@ -167,6 +167,7 @@ export async function createOrganization(
   // failing grant does: nobody should walk away believing two records are one
   // body when they are not.
   let orangecatGroupId: string | null = null;
+  let orangecatGroupSlug: string | null = null;
   let kind: CollectiveKindId = input.kind ?? DEFAULT_COLLECTIVE_KIND;
   let place: Partial<Place> | null = input.place ?? null;
   if (input.orangecatGroup) {
@@ -183,6 +184,7 @@ export async function createOrganization(
       };
     }
     orangecatGroupId = bound.group.id;
+    orangecatGroupSlug = bound.group.slug;
     if (input.kind == null) kind = bound.group.kind;
     if (!place?.locality && bound.group.place) place = bound.group.place;
   }
@@ -274,6 +276,7 @@ export async function createOrganization(
           registerId: input.legal?.register_id?.trim() || null,
           recognisedOn: input.legal?.recognised_on || null,
           orangecatGroupId,
+          orangecatGroupSlug,
         })
         .returning();
 

@@ -1053,6 +1053,19 @@
       },
       "start": "Mettersi in proprio o fondare una società",
       "startHint": "I passi in ordine, con costi, tempi e diritto"
+    },
+    "fund": {
+      "title": "Scegliete a chi pagate",
+      "lead": "Date liberamente al fondo degli abitanti di {place} o di un luogo di cui fa parte. I membri di ogni fondo decidono in un registro pubblico come usarlo. In aggiunta a ciò che preleva la legge, mai al suo posto.",
+      "noFund": "Ancora nessun fondo",
+      "start": "Fondare un fondo per {place}",
+      "give": "Dare a {fund}",
+      "noWallet": "{fund}: ancora nessun portafoglio",
+      "splitTitle": "Che cosa sceglierebbero gli abitanti di {place}",
+      "split": "Località {locality} %, regione {region} %, paese {nation} % · {count, plural, one {# persona} other {# persone}}",
+      "noSplit": "Non abbastanza persone di {place} si sono ancora espresse.",
+      "declare": "Dire come suddividereste la vostra parte",
+      "caveat": "Una suddivisione o un dono non cambiano mai ciò che preleva la legge né dove va."
     }
   },
   "AuthError": {
