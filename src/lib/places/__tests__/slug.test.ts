@@ -9,6 +9,9 @@ describe("slugSegment", () => {
     ["Großbärenweiler", "grossbarenweiler"],
     ["Łódź", "lodz"],
     ["Côte d’Ivoire", "cote-d-ivoire"],
+    ["’s-Hertogenbosch", "s-hertogenbosch"],
+    ["Braine-l’Alleud", "braine-l-alleud"],
+    ["Fryslân", "fryslan"],
     ["Færøerne", "faeroerne"],
     ["  Oak   Hollow  ", "oak-hollow"],
   ])("transliterates %s to %s", (name, segment) => {

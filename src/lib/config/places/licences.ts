@@ -120,6 +120,12 @@ export const LICENCES = [
   // list states its permitted use as "이용허락범위 제한 없음" (no restriction). Read 2026-12-01.
   // https://www.data.go.kr/data/15077871/openapi.do
   { spdx: "LicenseRef-kr-public-data-unrestricted", requiresAttribution: false, shareAlike: false },
+  // Belgium's municipalities, arrondissements, provinces and regions as Statistics Belgium (Statbel)
+  // nests them on be.STAT. Statbel's own terms of use could not be read (statbel.fgov.be answered
+  // Solon's reader with a CAPTCHA on 2026-12-01), so, like Lithuania's entry above, this admits
+  // only what is stated as fact (the units, their names, codes and nesting), attributed; a Register
+  // decision on Statbel's licence replaces it.
+  { spdx: "LicenseRef-be-official-facts", requiresAttribution: true, shareAlike: false },
   // The words of a country's law, wherever its own provision is not recorded yet. Laws are
   // published for everyone to be bound by them; the Berne Convention (Art. 2(4)) leaves official
   // texts to each country, and countries put them outside copyright. Decided by the owner on

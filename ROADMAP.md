@@ -209,6 +209,18 @@ Read on 2026-12-01; every source is named on the source in `src/lib/config/place
 - [ ] Their official routes read from those constitutions with the provision cited, as for Ukraine and Russia {#law-lv-lt-by-routes}
 - [ ] Each of the eight countries' national registers, in the plan's order (`law-national-registers`)
 
+### The Netherlands and Belgium {#places-benelux}
+
+Each country as a pack of its own, taking its country and the ISO 3166-2 places over from the
+world pack. Read on 2026-12-01; every source is named on the source in
+`src/lib/config/places/sources.ts`.
+
+- [x] The Netherlands: its 12 provinces and 342 municipalities of 2026 from Statistics Netherlands' "Gebieden in Nederland 2026" (CC BY 4.0), and Bonaire, Sint Eustatius and Saba as public bodies {#places-nl}
+- [ ] The Netherlands' municipalities of 1 January 2027 from "Gebieden in Nederland 2027" (86438NED), on that day {#places-nl-2027}
+- [ ] Amsterdam's stadsdelen as places within it: the city's register of areas (api.data.amsterdam.nl, `gebieden/stadsdelen`) answers and lists nine, but states no licence there, so they wait for the city's terms of use {#places-nl-stadsdelen}
+- [x] Belgium: its 3 regions, 10 provinces, 43 administrative arrondissements and 565 municipalities (after the mergers of 1 January 2025) as Statbel's be.STAT nests them, with the NIS codes of Eurostat's LAU 2026 list; the Flemish, French and German-speaking Communities overlapping the municipalities of their language areas {#places-be}
+- [ ] Belgium from Statbel's own REFNIS file and terms of use, in place of be.STAT, Eurostat and the facts-only licence entry: statbel.fgov.be answered Solon's reader with a CAPTCHA {#places-be-refnis}
+
 ### Scope and order: what we load, where, and why {#law-scope}
 
 The goal is every law and regulation of every place. The way to get there is to

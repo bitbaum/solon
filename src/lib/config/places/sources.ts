@@ -1694,6 +1694,66 @@ export const SOURCES: readonly SourceInput[] = [
     packs: ["singapore"],
   },
   {
+    // The Netherlands' places, from Statistics Netherlands (CBS) open data, read 2026-12-01: the
+    // table "Gebieden in Nederland 2026" (86247NED, modified 17 November 2026; OData TypedDataSet,
+    // sha256 5cf76e1b…de75), whose 342 rows are the municipalities of 2026 with their codes and
+    // their province (PV20 to PV31); and the region list of table 83698NED (Caribisch Nederland),
+    // which names Bonaire, Sint Eustatius and Saba GM9001 to GM9003 and describes each as a public
+    // body (openbaar lichaam) of the Netherlands since 10 October 2010. A municipality's start date
+    // is CBS's where its description gives one ("Ontstaan per 01-01-1998"). CBS's content is CC BY
+    // 4.0 unless stated otherwise (cbs.nl, copyright page, read 2026-12-01). Wikidata items, matched
+    // by CBS municipality code (P382) or, for a province or public body, by the item of its ISO
+    // 3166-2 code in Solon's world file; names in other languages are their Wikidata labels (CC0).
+    // CBS has published "Gebieden in Nederland 2027" (86438NED) for the municipalities of
+    // 1 January 2027; rerun scripts/places/netherlands-units.py with it on that day.
+    key: "nl-cbs-units",
+    publisher: "Statistics Netherlands (CBS); Wikidata",
+    dataset:
+      "Gebieden in Nederland 2026 (86247NED): municipalities and provinces; Caribbean Netherlands' public bodies (83698NED)",
+    homepage: "https://opendata.cbs.nl/ODataApi/OData/86247NED",
+    licence: "CC-BY-4.0",
+    attribution: {
+      en: "Gebieden in Nederland 2026: Statistics Netherlands (CBS), CC BY 4.0; names in other languages: Wikidata (CC0)",
+      nl: "Gebieden in Nederland 2026: Centraal Bureau voor de Statistiek (CBS), CC BY 4.0; namen in andere talen: Wikidata (CC0)",
+    },
+    cadence: "0 6 8 1 *",
+    adapter: "fixture",
+    packs: ["netherlands"],
+  },
+  {
+    // Belgium's places, read 2026-12-01. The hierarchy is Statistics Belgium's (Statbel): its
+    // dissemination platform be.STAT, the views "Number of local units per quarter, per
+    // municipality" in English, Dutch and French (JSON, sha256 9a90ad24…d8f8, d8cce9f2…3806,
+    // 1e787382…2c48), one row per municipality with its region, province (none in Brussels) and
+    // administrative arrondissement, after the mergers of 1 January 2025. The municipalities and
+    // their NIS codes are Eurostat's list of local administrative units "EU-27-LAU-2026-NUTS-2024"
+    // (sheet BE, version of 22 September 2026, sha256 667bb208…2fd8), which Statbel delivers: 565,
+    // matched to be.STAT by name. The be.STAT view does not list Herstappe (73028); it takes the
+    // arrondissement of the other municipalities of its NUTS 3 region (BE223, Tongeren).
+    // The codes of the regions, provinces and arrondissements are Wikidata's (NIS code, P1567), each
+    // checked against the leading digits of its municipalities' codes. Which communities overlap
+    // which municipalities: the Constitution (Art. 2, 127, 128, 130; the Chamber's editions of
+    // March 2021), vlaanderen.be ("Taalgebieden in België"), federation-wallonie-bruxelles.be
+    // ("Périmètre territorial") and Eurostat's NUTS 2024 names (BE336, "Bezirk Verviers —
+    // Deutschsprachige Gemeinschaft"). Names: Statbel's Dutch and French, Eurostat's for the
+    // German-language municipalities, Wikidata's labels (CC0) for the other languages.
+    // statbel.fgov.be, where its REFNIS file is, answered Solon's reader with a CAPTCHA.
+    key: "be-statbel-units",
+    publisher: "Statistics Belgium (Statbel); Eurostat; Wikidata",
+    dataset:
+      "Regions, provinces, administrative arrondissements and municipalities (be.STAT, 1 January 2025 map) with their NIS codes (Eurostat LAU 2026)",
+    homepage: "https://bestat.statbel.fgov.be/bestat/",
+    licence: "LicenseRef-be-official-facts",
+    attribution: {
+      en: "Administrative units: Statistics Belgium (Statbel), be.STAT; NIS codes: Eurostat, local administrative units (LAU) 2026; names in other languages: Wikidata (CC0)",
+      nl: "Administratieve eenheden: Statbel (Algemene Directie Statistiek), be.STAT; NIS-codes: Eurostat, lokale administratieve eenheden (LAU) 2026; namen in andere talen: Wikidata (CC0)",
+      fr: "Unités administratives : Statbel (Direction générale Statistique), be.STAT ; codes INS : Eurostat, unités administratives locales (LAU) 2026 ; noms dans d’autres langues : Wikidata (CC0)",
+    },
+    cadence: "0 6 8 1 *",
+    adapter: "fixture",
+    packs: ["belgium"],
+  },
+  {
     // The United States' fifty states and the District of Columbia, by state
     // FIPS code, with each one's ISO 3166-2 code (`US-` and the postal code
     // the list gives), from the Census Bureau's state code list
