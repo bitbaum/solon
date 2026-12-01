@@ -859,6 +859,37 @@ export const SOURCES: readonly SourceInput[] = [
     packs: ["switzerland"],
   },
   {
+    // Computed 2026-12-01 by scripts/places/zurich-postcode-quarters.py: every
+    // address of the City of Zürich in swisstopo's official register of building
+    // addresses, placed in the city's statistical quarters (geo_statistische_
+    // quartiere, CC0), counted per postcode. The commune-level directory above
+    // led 8053 to "Zürich"; 98.6 % of its addresses are in Witikon. Rerun the
+    // script when either source changes; the file is imported when it does.
+    key: "zurich-postcode-quarters",
+    publisher: "Solon, from swisstopo and the City of Zürich",
+    dataset: "The City of Zürich's postcodes by statistical quarter, by share of addresses",
+    homepage:
+      "https://github.com/bitbaum/solon/blob/main/data/places/switzerland/zurich-postcode-quarters.csv",
+    licence: "LicenseRef-opendata-swiss-by",
+    attribution: {
+      en: "Federal Office of Topography swisstopo, official directory of building addresses; City of Zürich, statistical quarters",
+      de: "Bundesamt für Landestopografie swisstopo, amtliches Gebäudeadressverzeichnis; Stadt Zürich, statistische Quartiere",
+      fr: "Office fédéral de topographie swisstopo, répertoire officiel des adresses de bâtiments; Ville de Zurich, quartiers statistiques",
+      it: "Ufficio federale di topografia swisstopo, elenco ufficiale degli indirizzi degli edifici; Città di Zurigo, quartieri statistici",
+      ru: "Федеральное управление топографии swisstopo, официальный реестр адресов зданий; город Цюрих, статистические кварталы",
+    },
+    // Nothing to fetch: the file is handed in (`places:import`) after each run of the script.
+    cadence: "0 5 4 1 *",
+    adapter: "csv_postcodes",
+    options: {
+      postcode: "postcode",
+      locality: "locality",
+      place: { scheme: "zurich_statistical_quarter", column: "quarter" },
+      share: { column: "share", divideBy: 100 },
+    },
+    packs: ["switzerland"],
+  },
+  {
     // Confirmed 2026-09-30: a zipped, semicolon-separated CSV from the federal
     // geodata STAC catalogue, no key; its licence link is swisstopo's OGD
     // conditions (free use, the source must be named). Every postcode locality

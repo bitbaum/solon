@@ -205,6 +205,29 @@ async function placeHits(
   return new Map(ids.flatMap((id) => (hits.has(id) ? [[id, hits.get(id)!] as const] : [])));
 }
 
+/**
+ * A place inside another one the postcode also leads to, holding most of its
+ * addresses, comes before that place: 8053 is Witikon (98.6 % of its
+ * addresses) before it is the City of Zürich. Otherwise the order stands. Pure.
+ */
+export function specificFirst<
+  T extends { slugPath: string; localities?: readonly { share: number | null }[] },
+>(hits: readonly T[]): T[] {
+  const most = (h: T) => Math.max(-1, ...(h.localities ?? []).map((l) => l.share ?? -1));
+  const out = [...hits];
+  // Most specific first: a deeper place is moved before every place it lies in.
+  for (const hit of [...hits].sort((a, b) => b.slugPath.length - a.slugPath.length)) {
+    if (most(hit) < 0.5) continue;
+    const at = out.indexOf(hit);
+    const ancestor = out.findIndex((o) => hit.slugPath.startsWith(`${o.slugPath}/`));
+    if (ancestor >= 0 && ancestor < at) {
+      out.splice(at, 1);
+      out.splice(ancestor, 0, hit);
+    }
+  }
+  return out;
+}
+
 /** A postcode of any pack that has postcodes, else a name. Empty for a blank query. */
 export async function searchPlaces(
   db: Database,
@@ -230,10 +253,12 @@ export async function searchPlaces(
     );
     return {
       kind: "postcode",
-      hits: matches.flatMap((m) => {
-        const hit = hits.get(m.jurisdictionId);
-        return hit ? [{ ...hit, localities: m.localities }] : [];
-      }),
+      hits: specificFirst(
+        matches.flatMap((m) => {
+          const hit = hits.get(m.jurisdictionId);
+          return hit ? [{ ...hit, localities: m.localities }] : [];
+        }),
+      ),
     };
   }
   if (q.length < 2) {
