@@ -59,20 +59,28 @@ describe("the national statistics sources", () => {
       1,
     );
     expect(placesConfig.sources.filter((s) => s.adapter === "oecd_sdmx")).toHaveLength(1);
-    expect(placesConfig.sources.filter((s) => s.adapter === "eurostat_json")).toHaveLength(1);
+    // Eurostat's national figures are one source; a pack's regions, by their NUTS codes, are read
+    // by a source of that pack's own (eurostat-regions-be), never by the national one.
+    const national = (s: (typeof placesConfig.sources)[number]) =>
+      s.adapter === "eurostat_json" &&
+      ((s.options as { geos?: { code: string }[] }).geos ?? []).every((g) => g.code.length === 2);
+    expect(placesConfig.sources.filter(national).map((s) => s.key)).toEqual([EUROSTAT_KEY]);
   });
 
   it("read every live statistic that names their reader, and none other", () => {
-    const read = (source: string) =>
-      JSON.stringify(placesConfig.sources.find((s) => s.key === source)!.options);
-    const sourceOf = {
-      worldbank_indicators: WORLD_BANK_KEY,
-      oecd_sdmx: OECD_KEY,
-      eurostat_json: EUROSTAT_KEY,
-    };
+    // Each live statistic is read by exactly one source of the adapter it names: the publisher's
+    // national source, or (Eurostat's regional figures) the regional one.
+    const readers = (adapter: string, metric: string) =>
+      placesConfig.sources.filter(
+        (s) => s.adapter === adapter && JSON.stringify(s.options).includes(`"metric":"${metric}"`),
+      );
     for (const metric of placesConfig.metrics.filter((m) => m.statistic)) {
-      const source = sourceOf[metric.statistic!.series.read];
-      expect(read(source).includes(`"metric":"${metric.key}"`), metric.key).toBe(!metric.retired);
+      expect(readers(metric.statistic!.series.read, metric.key), metric.key).toHaveLength(
+        metric.retired ? 0 : 1,
+      );
+    }
+    for (const key of [WORLD_BANK_KEY, OECD_KEY, EUROSTAT_KEY]) {
+      expect(placesConfig.sources.some((s) => s.key === key)).toBe(true);
     }
   });
 

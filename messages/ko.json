@@ -919,10 +919,12 @@
     "figures": {
       "title": "측정치",
       "intro": "거의 모든 나라에 대해 공표되는 수치에서 {place}의 위치. 각각을 열면 시계열과 출처를 볼 수 있습니다.",
+      "introPart": "공식 통계로 본 {place}. 각 수치를 열면 그 수치가 있는 다른 곳들과 나란히 놓인 시계열과 출처를 볼 수 있습니다.",
       "groups": {
         "state": "국가가 걷고 쓰는 것",
         "governance": "측정된 통치 방식",
-        "safety": "안전"
+        "safety": "안전",
+        "size": "인구, 면적, 경제 규모"
       },
       "position": "{year}년 다른 {count}개국 중 {percent}%보다 높음",
       "trend": "{from} 이후 {label}",

@@ -19,6 +19,7 @@ import {
   WORLD_SUBDIVISIONS_KEY,
 } from "./world";
 import { METRICS } from "./metrics";
+import { EUROSTAT_REGIONAL_PUBLISHER, REGIONAL_REQUESTS } from "./regional-metrics";
 import { UNITS } from "./units";
 import type { SourceInput } from "./schema";
 
@@ -1751,6 +1752,45 @@ export const SOURCES: readonly SourceInput[] = [
     },
     cadence: "0 6 8 1 *",
     adapter: "fixture",
+    packs: ["belgium"],
+  },
+  {
+    // Belgium and each of its parts in Eurostat's figures: population on 1 January, area, GDP
+    // and GDP per inhabitant (src/lib/config/places/regional-metrics.ts), by NUTS 2024 code.
+    // BE1, BE2 and BE3 are the Brussels-Capital, Flemish and Walloon Regions (Eurostat's own
+    // labels for them, read 2026-12-01); BE336, "Bezirk Verviers — Deutschsprachige
+    // Gemeinschaft", is the German language area, the nine municipalities the German-speaking
+    // Community overlaps (be-statbel-units). The Walloon Region's figures include BE336's. The
+    // Flemish and French Communities have no territory of their own in Brussels, so no region
+    // of Eurostat's is theirs and they have no figures here.
+    key: "eurostat-regions-be",
+    publisher: EUROSTAT_REGIONAL_PUBLISHER,
+    dataset:
+      "Population on 1 January (demo_r_pjanaggr3), area (reg_area3) and GDP (nama_10r_3gdp) by NUTS region",
+    homepage: "https://ec.europa.eu/eurostat/web/regions/database",
+    licence: "LicenseRef-eurostat-reuse",
+    attribution: {
+      en: "Eurostat, regional statistics by NUTS region (demo_r_pjanaggr3, reg_area3, nama_10r_3gdp)",
+      de: "Eurostat, Regionalstatistik nach NUTS-Regionen (demo_r_pjanaggr3, reg_area3, nama_10r_3gdp)",
+      fr: "Eurostat, statistiques régionales par région NUTS (demo_r_pjanaggr3, reg_area3, nama_10r_3gdp)",
+      it: "Eurostat, statistiche regionali per regione NUTS (demo_r_pjanaggr3, reg_area3, nama_10r_3gdp)",
+      ru: "Евростат, региональная статистика по регионам NUTS (demo_r_pjanaggr3, reg_area3, nama_10r_3gdp)",
+    },
+    // Monthly: Eurostat updates these tables a few times a year (last on 19 November 2026 for
+    // population, 22 January for area, 10 February for GDP).
+    cadence: "0 5 21 * *",
+    adapter: "eurostat_json",
+    options: {
+      geos: [
+        { code: "BE", place: { scheme: COUNTRY_SCHEME, value: "BE" } },
+        { code: "BE1", place: { scheme: "iso_3166_2", value: "BE-BRU" } },
+        { code: "BE2", place: { scheme: "iso_3166_2", value: "BE-VLG" } },
+        { code: "BE3", place: { scheme: "iso_3166_2", value: "BE-WAL" } },
+        { code: "BE336", place: { scheme: "wikidata", value: "Q90027" } },
+      ],
+      fromYear: 2010,
+      requests: REGIONAL_REQUESTS,
+    },
     packs: ["belgium"],
   },
   {

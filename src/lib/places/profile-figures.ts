@@ -3,7 +3,8 @@
  * first of its metrics the place holds, the latest value, where that value
  * stands among the countries reporting the same year, its recent trend and
  * where it comes from. A figure the place has no value for is left out; a
- * place with none shows no figures at all.
+ * place with none shows no figures at all. Only a country is placed among the
+ * countries: a region beside them would be measured against the wrong peers.
  */
 import { sql } from "drizzle-orm";
 import {
@@ -83,7 +84,8 @@ export async function loadProfileFigures(
   });
   if (chosen.length === 0) return [];
 
-  // Where every latest value stands among the countries reporting that year: one query for all.
+  // Where every latest value stands among the countries reporting that year: one query for all,
+  // which finds none for a place that is not a country itself.
   const peers = new Map(
     rowsOf<{ metric_key: string; below: string; others: string }>(
       await db.execute(sql`
@@ -103,6 +105,10 @@ export async function loadProfileFigures(
           SELECT 1 FROM jurisdiction_identifiers i
           WHERE i.jurisdiction_id = f.jurisdiction_id AND i.scheme = ${PROFILE_PEERS_SCHEME}
             AND i.superseded_at IS NULL
+        ) AND EXISTS (
+          SELECT 1 FROM jurisdiction_identifiers o
+          WHERE o.jurisdiction_id = ${jurisdictionId} AND o.scheme = ${PROFILE_PEERS_SCHEME}
+            AND o.superseded_at IS NULL
         )
         GROUP BY w.metric_key`),
     ).map((r) => [r.metric_key, { below: Number(r.below), others: Number(r.others) }]),
@@ -119,7 +125,10 @@ export async function loadProfileFigures(
       value: latest.value,
       year: latest.year,
       position: position && position.others + 1 >= PROFILE_MIN_PEERS ? position : null,
-      trend: points.filter((p) => p.year > latest.year - PROFILE_TREND_YEARS),
+      trend:
+        figure.trend === false
+          ? []
+          : points.filter((p) => p.year > latest.year - PROFILE_TREND_YEARS),
       publisher: figureSource(config, metric, latest.sourceKey, null).publisher,
       href: metricPath(metricKey),
     };

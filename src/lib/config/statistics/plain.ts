@@ -591,4 +591,68 @@ export const PLAIN: Readonly<Record<string, PlainWords>> = {
       ru: "Сальдо одного года - это не государственный долг, который накапливается за много лет. Спад в экономике или разовые расходы, например помощь в кризис, могут дать дефицит без устойчивого изменения политики.",
     },
   },
+  "population.on_1_january": {
+    plain: {
+      en: "How many people live in the place on 1 January: everyone who usually lives there, whatever their nationality. A region's count is part of its country's.",
+      de: "Wie viele Menschen am 1. Januar im Ort leben: alle, die üblicherweise dort wohnen, gleich welcher Staatsangehörigkeit. Die Zahl einer Region ist Teil der Zahl ihres Landes.",
+      fr: "Combien de personnes vivent dans le lieu au 1er janvier : toutes celles qui y résident habituellement, quelle que soit leur nationalité. Le chiffre d'une région fait partie de celui de son pays.",
+      it: "Quante persone vivono nel luogo al 1° gennaio: tutte quelle che vi abitano abitualmente, qualunque sia la loro cittadinanza. Il dato di una regione fa parte di quello del suo paese.",
+      ru: "Сколько людей живёт в этом месте на 1 января: все, кто обычно там проживает, независимо от гражданства. Число жителей региона входит в число жителей его страны.",
+    },
+    careful: {
+      en: "Another office's count for the same place and day can differ from this one. Compare figures from one publisher.",
+      de: "Die Zahl eines anderen Amts für denselben Ort und Tag kann von dieser abweichen. Vergleichen Sie Zahlen desselben Herausgebers.",
+      fr: "Le chiffre d'un autre office pour le même lieu et le même jour peut différer de celui-ci. Comparez des chiffres d'un même éditeur.",
+      it: "Il dato di un altro ufficio per lo stesso luogo e lo stesso giorno può differire da questo. Confrontate dati di uno stesso editore.",
+      ru: "Данные другой службы для того же места и дня могут отличаться от этих. Сравнивайте цифры одного издателя.",
+    },
+  },
+  "geography.area": {
+    plain: {
+      en: "How large the place is, in square kilometres, lakes and rivers included. Its population divided by it is how many people live on each square kilometre.",
+      de: "Wie gross der Ort ist, in Quadratkilometern, Seen und Flüsse eingeschlossen. Die Bevölkerung geteilt durch die Fläche ergibt, wie viele Menschen auf einem Quadratkilometer leben.",
+      fr: "La taille du lieu, en kilomètres carrés, lacs et rivières compris. Sa population divisée par sa superficie donne le nombre d'habitants par kilomètre carré.",
+      it: "Quanto è grande il luogo, in chilometri quadrati, laghi e fiumi compresi. La popolazione divisa per la superficie dà quante persone vivono su ogni chilometro quadrato.",
+      ru: "Размер места в квадратных километрах, включая озёра и реки. Население, делённое на площадь, показывает, сколько людей живёт на одном квадратном километре.",
+    },
+    careful: {
+      en: "Some publishers count land only, without lakes and rivers, and give a smaller figure for the same place.",
+      de: "Manche Herausgeber zählen nur das Land, ohne Seen und Flüsse, und geben für denselben Ort eine kleinere Zahl an.",
+      fr: "Certains éditeurs ne comptent que les terres, sans lacs ni rivières, et donnent un chiffre plus petit pour le même lieu.",
+      it: "Alcuni editori contano solo le terre, senza laghi e fiumi, e danno un dato più piccolo per lo stesso luogo.",
+      ru: "Некоторые издатели учитывают только сушу, без озёр и рек, и дают для того же места меньшую цифру.",
+    },
+  },
+  "economy.gdp": {
+    plain: {
+      en: "The value of what the businesses, public bodies and other producers located in the place produce in a year, in million euro at that year's prices.",
+      de: "Der Wert dessen, was die Unternehmen, öffentlichen Stellen und übrigen Produzenten im Ort in einem Jahr herstellen, in Millionen Euro zu den Preisen dieses Jahres.",
+      fr: "La valeur de ce que les entreprises, organismes publics et autres producteurs situés dans le lieu produisent en une année, en millions d'euros aux prix de cette année.",
+      it: "Il valore di ciò che le imprese, gli enti pubblici e gli altri produttori situati nel luogo producono in un anno, in milioni di euro ai prezzi di quell'anno.",
+      ru: "Стоимость того, что предприятия, государственные организации и другие производители, расположенные в этом месте, производят за год, в млн евро в ценах этого года.",
+    },
+    careful: {
+      en: "It is counted where the work is done, not where the workers live. At each year's prices, its growth includes the rise in prices.",
+      de: "Gezählt wird, wo gearbeitet wird, nicht wo die Arbeitenden wohnen. Zu den Preisen jedes Jahres enthält sein Wachstum auch die Teuerung.",
+      fr: "Il est compté là où le travail est fait, pas là où vivent ceux qui le font. Aux prix de chaque année, sa croissance comprend la hausse des prix.",
+      it: "È contato dove si lavora, non dove vivono i lavoratori. Ai prezzi di ogni anno, la sua crescita comprende l'aumento dei prezzi.",
+      ru: "Он учитывается там, где выполняется работа, а не там, где живут работники. В ценах каждого года его рост включает и рост цен.",
+    },
+  },
+  "economy.gdp_per_head": {
+    plain: {
+      en: "GDP divided by the people who live in the place, in euro: how much is produced there for each inhabitant, not what each one earns.",
+      de: "Das BIP geteilt durch die Menschen, die im Ort wohnen, in Euro: wie viel dort je Einwohner hergestellt wird, nicht was jeder verdient.",
+      fr: "Le PIB divisé par les personnes qui vivent dans le lieu, en euros : ce qui y est produit par habitant, pas ce que chacun gagne.",
+      it: "Il PIL diviso per le persone che vivono nel luogo, in euro: quanto vi si produce per abitante, non quanto guadagna ciascuno.",
+      ru: "ВВП, делённый на число людей, живущих в этом месте, в евро: сколько там производится на одного жителя, а не сколько каждый зарабатывает.",
+    },
+    careful: {
+      en: "Where many people work in a place but live elsewhere, the figure is high: their output is counted there, but they are not among the inhabitants it is divided by. It is not the income of the people who live there.",
+      de: "Wo viele Menschen arbeiten, aber anderswo wohnen, ist der Wert hoch: Ihre Produktion wird dort gezählt, sie gehören aber nicht zu den Einwohnern, durch die geteilt wird. Er ist nicht das Einkommen der Menschen, die dort wohnen.",
+      fr: "Là où beaucoup de personnes travaillent mais vivent ailleurs, le chiffre est élevé : leur production y est comptée, mais elles ne font pas partie des habitants par lesquels on divise. Ce n'est pas le revenu de ceux qui y vivent.",
+      it: "Dove molte persone lavorano ma vivono altrove, il dato è alto: la loro produzione vi è contata, ma esse non sono tra gli abitanti per cui si divide. Non è il reddito di chi vi abita.",
+      ru: "Там, где многие работают, но живут в другом месте, показатель высок: их продукция учитывается там, но они не входят в число жителей, на которое делят. Это не доход людей, которые там живут.",
+    },
+  },
 };

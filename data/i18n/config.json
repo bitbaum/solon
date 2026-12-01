@@ -6022,5 +6022,105 @@
     "zh": "语言共同体",
     "ja": "共同体",
     "ko": "공동체"
+  },
+  "Eurostat, regional statistics by NUTS region (demo_r_pjanaggr3, reg_area3, nama_10r_3gdp)": {
+    "zh": "欧盟统计局，按 NUTS 地区划分的地区统计（demo_r_pjanaggr3、reg_area3、nama_10r_3gdp）",
+    "ja": "ユーロスタット、NUTS地域別の地域統計（demo_r_pjanaggr3、reg_area3、nama_10r_3gdp）",
+    "ko": "유럽연합 통계청(Eurostat), NUTS 지역별 지역 통계(demo_r_pjanaggr3, reg_area3, nama_10r_3gdp)"
+  },
+  "Population on 1 January": {
+    "zh": "1月1日人口",
+    "ja": "1月1日時点の人口",
+    "ko": "1월 1일 기준 인구"
+  },
+  "The usually resident population on 1 January: everyone whose usual residence is in the place, as Eurostat publishes it from each country's statistical office.": {
+    "zh": "1月1日的常住人口：惯常居住地在该地的所有人，由欧盟统计局根据各国统计机构的数据公布。",
+    "ja": "1月1日時点の常住人口：通常の居住地がその場所にあるすべての人。各国の統計機関のデータに基づきユーロスタットが公表するもの。",
+    "ko": "1월 1일 기준 상주인구: 그곳에 평소 거주지를 둔 모든 사람으로, 유럽연합 통계청이 각국 통계기관의 자료를 바탕으로 공표한 수치입니다."
+  },
+  "The territory of each place, as Eurostat's regions (NUTS) draw it. A place's figure includes every place inside it: a country's includes its regions', so the two are not added together.": {
+    "zh": "各地按欧盟统计局地区划分（NUTS）界定的领土。一个地方的数字包括其内部的所有地方：一个国家的数字包括其各地区的数字，因此两者不能相加。",
+    "ja": "ユーロスタットの地域区分（NUTS）が定める各場所の領域。ある場所の数値はその内側のすべての場所を含む。国の数値はその地域の数値を含むため、両者は合算しない。",
+    "ko": "유럽연합 통계청의 지역 구분(NUTS)이 정한 각 장소의 영역입니다. 한 장소의 수치는 그 안의 모든 장소를 포함합니다. 국가의 수치는 그 지역들의 수치를 포함하므로 둘을 더하지 않습니다."
+  },
+  "Area (km²)": {
+    "zh": "面积（平方公里）",
+    "ja": "面積（km²）",
+    "ko": "면적(km²)"
+  },
+  "Total surface area in square kilometres: the land and the inland waters (lakes, rivers) within the place's boundaries, as Eurostat publishes it for every region.": {
+    "zh": "总面积（平方公里）：该地边界内的陆地和内陆水域（湖泊、河流），由欧盟统计局按每个地区公布。",
+    "ja": "総面積（平方キロメートル）：その場所の境界内の陸地と内水面（湖、川）。ユーロスタットが各地域について公表するもの。",
+    "ko": "총면적(제곱킬로미터): 그 장소의 경계 안에 있는 육지와 내수면(호수, 강)으로, 유럽연합 통계청이 지역마다 공표한 수치입니다."
+  },
+  "Gross domestic product (million euro)": {
+    "zh": "国内生产总值（百万欧元）",
+    "ja": "国内総生産（百万ユーロ）",
+    "ko": "국내총생산(백만 유로)"
+  },
+  "Gross domestic product at current market prices, in million euro: the final result of the production of the producer units resident in the place, as Eurostat's regional accounts (ESA 2010) count it.": {
+    "zh": "按当期市场价格计算的国内生产总值（百万欧元）：常驻该地的生产单位的生产最终成果，按欧盟统计局地区账户（ESA 2010）计算。",
+    "ja": "時価による国内総生産（百万ユーロ）：その場所に所在する生産単位による生産の最終成果。ユーロスタットの地域勘定（ESA 2010）による。",
+    "ko": "경상 시장가격 기준 국내총생산(백만 유로): 그 장소에 소재한 생산 단위가 생산한 최종 결과로, 유럽연합 통계청의 지역 계정(ESA 2010)에 따른 수치입니다."
+  },
+  "The territory of each place, as Eurostat's regions (NUTS) draw it. A place's figure includes every place inside it: a country's includes its regions', so the two are not added together. GDP is counted where it is produced; per inhabitant, it is divided by the people who live there.": {
+    "zh": "各地按欧盟统计局地区划分（NUTS）界定的领土。一个地方的数字包括其内部的所有地方：一个国家的数字包括其各地区的数字，因此两者不能相加。国内生产总值按生产地计算；人均值则除以居住在该地的人数。",
+    "ja": "ユーロスタットの地域区分（NUTS）が定める各場所の領域。ある場所の数値はその内側のすべての場所を含む。国の数値はその地域の数値を含むため、両者は合算しない。GDPは生産された場所で計上され、1人当たりの値はそこに住む人の数で割ったもの。",
+    "ko": "유럽연합 통계청의 지역 구분(NUTS)이 정한 각 장소의 영역입니다. 한 장소의 수치는 그 안의 모든 장소를 포함합니다. 국가의 수치는 그 지역들의 수치를 포함하므로 둘을 더하지 않습니다. GDP는 생산된 곳에서 집계되며, 1인당 값은 그곳에 사는 사람 수로 나눈 것입니다."
+  },
+  "GDP per inhabitant (euro)": {
+    "zh": "人均国内生产总值（欧元）",
+    "ja": "住民1人当たりGDP（ユーロ）",
+    "ko": "주민 1인당 GDP(유로)"
+  },
+  "Gross domestic product at current market prices per inhabitant, in euro, as Eurostat's regional accounts (ESA 2010) publish it.": {
+    "zh": "按当期市场价格计算的人均国内生产总值（欧元），由欧盟统计局地区账户（ESA 2010）公布。",
+    "ja": "時価による住民1人当たり国内総生産（ユーロ）。ユーロスタットの地域勘定（ESA 2010）が公表するもの。",
+    "ko": "경상 시장가격 기준 주민 1인당 국내총생산(유로)으로, 유럽연합 통계청의 지역 계정(ESA 2010)이 공표한 수치입니다."
+  },
+  "Population, area and output": {
+    "zh": "人口、面积和经济产出",
+    "ja": "人口・面積・経済規模",
+    "ko": "인구, 면적, 경제 규모"
+  },
+  "How many people live in the place on 1 January: everyone who usually lives there, whatever their nationality. A region's count is part of its country's.": {
+    "zh": "1月1日居住在该地的人数：所有通常居住在那里的人，不论国籍。一个地区的人数是其所在国家人数的一部分。",
+    "ja": "1月1日時点でその場所に住む人の数：国籍を問わず、ふだんそこに住むすべての人。地域の数はその国の数の一部。",
+    "ko": "1월 1일에 그곳에 사는 사람의 수: 국적과 관계없이 평소 그곳에 사는 모든 사람입니다. 한 지역의 수는 그 나라 수의 일부입니다."
+  },
+  "Another office's count for the same place and day can differ from this one. Compare figures from one publisher.": {
+    "zh": "其他机构对同一地点、同一日期的统计可能与此不同。请比较同一发布者的数据。",
+    "ja": "同じ場所・同じ日について、別の機関の数がこれと異なることがある。同じ発行者の数値どうしを比べること。",
+    "ko": "같은 장소, 같은 날에 대한 다른 기관의 수치는 이것과 다를 수 있습니다. 같은 발행처의 수치끼리 비교하세요."
+  },
+  "How large the place is, in square kilometres, lakes and rivers included. Its population divided by it is how many people live on each square kilometre.": {
+    "zh": "该地的大小，以平方公里计，包括湖泊和河流。人口除以面积，即每平方公里居住的人数。",
+    "ja": "その場所の広さ（平方キロメートル、湖や川を含む）。人口をこれで割ると、1平方キロメートルあたりに住む人の数になる。",
+    "ko": "그 장소의 크기로, 호수와 강을 포함한 제곱킬로미터 단위입니다. 인구를 이것으로 나누면 1제곱킬로미터에 사는 사람 수가 됩니다."
+  },
+  "Some publishers count land only, without lakes and rivers, and give a smaller figure for the same place.": {
+    "zh": "有些发布者只计算陆地，不含湖泊和河流，因此同一地点的数字较小。",
+    "ja": "陸地だけを数え、湖や川を含めない発行者もあり、同じ場所でもより小さい数値になる。",
+    "ko": "일부 발행처는 호수와 강을 빼고 육지만 세므로 같은 장소에 대해 더 작은 수치를 냅니다."
+  },
+  "The value of what the businesses, public bodies and other producers located in the place produce in a year, in million euro at that year's prices.": {
+    "zh": "位于该地的企业、公共机构和其他生产者一年所生产的价值，以当年价格计，单位为百万欧元。",
+    "ja": "その場所にある企業、公的機関その他の生産者が1年間に生産するものの価値（その年の価格による百万ユーロ）。",
+    "ko": "그 장소에 있는 기업, 공공기관, 그 밖의 생산자가 1년 동안 생산한 것의 가치로, 그해 가격 기준 백만 유로 단위입니다."
+  },
+  "It is counted where the work is done, not where the workers live. At each year's prices, its growth includes the rise in prices.": {
+    "zh": "它按工作所在地计算，而不是按劳动者居住地计算。按各年价格计算时，其增长也包含物价上涨。",
+    "ja": "働き手が住む場所ではなく、仕事が行われる場所で計上される。各年の価格によるため、その伸びには物価の上昇も含まれる。",
+    "ko": "일하는 사람이 사는 곳이 아니라 일이 이루어지는 곳에서 집계됩니다. 해마다 그해 가격으로 계산하므로 그 증가에는 물가 상승도 포함됩니다."
+  },
+  "GDP divided by the people who live in the place, in euro: how much is produced there for each inhabitant, not what each one earns.": {
+    "zh": "国内生产总值除以居住在该地的人数（欧元）：该地每位居民对应的产出，而不是每个人的收入。",
+    "ja": "GDPをその場所に住む人の数で割ったもの（ユーロ）：住民1人当たりそこで生産される額であり、各人の稼ぎではない。",
+    "ko": "GDP를 그곳에 사는 사람 수로 나눈 값(유로)으로, 주민 1인당 그곳에서 생산되는 양이지 각자가 버는 돈이 아닙니다."
+  },
+  "Where many people work in a place but live elsewhere, the figure is high: their output is counted there, but they are not among the inhabitants it is divided by. It is not the income of the people who live there.": {
+    "zh": "在许多人在此工作却住在别处的地方，这一数字偏高：他们的产出计入该地，但他们不在作为除数的居民之中。它不是当地居民的收入。",
+    "ja": "多くの人がそこで働きながら別の場所に住んでいる場合、この数値は高くなる。その人たちの生産はそこで計上されるが、割る側の住民には含まれないためである。そこに住む人の所得ではない。",
+    "ko": "많은 사람이 그곳에서 일하지만 다른 곳에 사는 경우 이 수치는 높습니다. 그들의 생산은 그곳에서 집계되지만 나누는 주민 수에는 포함되지 않기 때문입니다. 그곳에 사는 사람들의 소득이 아닙니다."
   }
 }

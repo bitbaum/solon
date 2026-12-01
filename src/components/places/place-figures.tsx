@@ -19,7 +19,8 @@ function formatFigure(figure: ProfileFigureView, locale: string): string {
  * A place's figures, the same card for each: what it measures, the latest
  * value and its year, where it stands among the countries reporting that
  * year, its trend, and the series and source one tap away. Grouped by what a
- * reader asks: what the state takes, how it is governed, how safe it is.
+ * reader asks: what the state takes, how it is governed, how safe it is, how
+ * many live there and what they produce.
  */
 export default function PlaceFigures({
   figures,
@@ -33,6 +34,9 @@ export default function PlaceFigures({
   t: PlacesTranslator;
 }) {
   if (figures.length === 0) return null;
+  // Placed among the countries (a country with figures most countries report), or read beside
+  // the other places that hold the same series (a region, or figures few countries have).
+  const ranked = figures.some((f) => f.position !== null);
   const card = (f: ProfileFigureView) => {
     const percent = f.position
       ? Math.round((f.position.below / Math.max(1, f.position.others)) * 100)
@@ -60,13 +64,15 @@ export default function PlaceFigures({
           <span className="text-2xl font-semibold tabular-nums text-fg-primary">
             {formatFigure(f, locale)}
           </span>
-          <Sparkline
-            points={f.trend.map((p) => ({ x: p.year, y: p.value }))}
-            label={t("figures.trend", {
-              label: f.label,
-              from: f.trend[0]?.year ?? f.year,
-            })}
-          />
+          {f.trend.length > 0 && (
+            <Sparkline
+              points={f.trend.map((p) => ({ x: p.year, y: p.value }))}
+              label={t("figures.trend", {
+                label: f.label,
+                from: f.trend[0]?.year ?? f.year,
+              })}
+            />
+          )}
         </div>
         {position && percent !== null && (
           <div className="flex items-center gap-3">
@@ -97,7 +103,9 @@ export default function PlaceFigures({
         <h2 id="place-figures" className="headline text-2xl text-fg-primary">
           {t("figures.title")}
         </h2>
-        <p className="mb-0 mt-2 text-sm text-fg-secondary">{t("figures.intro", { place })}</p>
+        <p className="mb-0 mt-2 text-sm text-fg-secondary">
+          {t(ranked ? "figures.intro" : "figures.introPart", { place })}
+        </p>
       </div>
       {/* The first group answers; the others are a row each until asked for. */}
       {first && (

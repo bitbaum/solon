@@ -252,3 +252,53 @@ describe("the Eurostat sources as configured", () => {
     }
   });
 });
+
+describe("regions by their NUTS codes", () => {
+  const regions = placesConfig.sources.find((s) => s.key === "eurostat-regions-be")!;
+  const options = regions.options as Options;
+
+  it("reads Belgium and each of its parts onto its own place, the provisional year as such", () => {
+    const { batch, skipped } = run("nama_10r_3gdp-be.json", options);
+    const value = (scheme: string, place: string, metric: string, year: number) =>
+      batch.facts!.find(
+        (f) =>
+          f.jurisdiction.scheme === scheme &&
+          f.jurisdiction.value === place &&
+          f.metricKey === metric &&
+          f.validFrom === `${year}-01-01`,
+      );
+    // Eurostat's own table, read 2026-12-01: 2024 is provisional for every place.
+    expect(value("iso_3166_1", "BE", "economy.gdp", 2024)).toMatchObject({
+      value: 620271.8,
+      quality: "provisional",
+      publisherFlag: "p",
+    });
+    expect(value("iso_3166_2", "BE-VLG", "economy.gdp", 2024)!.value).toBe(367495.49);
+    expect(value("iso_3166_2", "BE-WAL", "economy.gdp_per_head", 2024)!.value).toBe(38800);
+    expect(value("iso_3166_2", "BE-BRU", "economy.gdp_per_head", 2023)).toMatchObject({
+      value: 82300,
+      quality: "normal",
+    });
+    expect(value("wikidata", "Q90027", "economy.gdp", 2022)!.value).toBe(2678.37);
+    // Five places, two series, three years: every cell, nothing missing.
+    expect(batch.facts).toHaveLength(30);
+    expect(skipped).toEqual([]);
+  });
+
+  it("asks for a country and its regions as one request a dataset", () => {
+    const geos = options.geos!.map((g) => g.code);
+    expect(geos).toEqual(["BE", "BE1", "BE2", "BE3", "BE336"]);
+    const datasets = options.requests.map((r) => r.dataset);
+    expect(new Set(datasets).size).toBe(datasets.length);
+    for (const metric of options.requests.flatMap((r) => r.series.map((s) => s.metric))) {
+      expect(placesConfig.metrics.find((m) => m.key === metric)?.statistic?.series.read).toBe(
+        "eurostat_json",
+      );
+    }
+  });
+
+  it("refuses a code that is neither a country nor a NUTS region", () => {
+    const bad = { ...options, geos: [{ code: "BE-VLG", place: options.geos![0]!.place }] };
+    expect(eurostatJsonAdapter.options!.safeParse(bad).success).toBe(false);
+  });
+});

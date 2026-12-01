@@ -919,10 +919,12 @@
     "figures": {
       "title": "Gemessen",
       "intro": "Wo {place} bei Zahlen steht, die für fast jedes Land veröffentlicht werden. Jede führt zu ihrer Reihe und ihrer Quelle.",
+      "introPart": "{place} in amtlichen Statistiken. Jede Zahl führt zu ihrer Reihe, neben den anderen Orten, für die es sie gibt, und zu ihrer Quelle.",
       "groups": {
         "state": "Was der Staat einnimmt und ausgibt",
         "governance": "Wie regiert wird, gemessen",
-        "safety": "Sicherheit"
+        "safety": "Sicherheit",
+        "size": "Bevölkerung, Fläche und Wirtschaftsleistung"
       },
       "position": "Höher als in {percent} % von {count} anderen Ländern im Jahr {year}",
       "trend": "{label} seit {from}",
