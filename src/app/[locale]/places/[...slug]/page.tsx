@@ -5,9 +5,12 @@ import { getPathname, redirect } from "@/i18n/navigation";
 import { toLocale, type Locale } from "@/i18n/routing";
 import PlaceProfile from "@/components/places/place-profile";
 import PlacePeople from "@/components/places/place-people";
-import { loadPlaceGroups } from "@/lib/places/groups";
+
 import PlaceNeeds from "@/components/places/place-needs";
 import { causiusPlace } from "@/lib/places/needs";
+import PlaceFunds from "@/components/places/place-funds";
+import { loadChainFunds, loadPlaceSplit } from "@/lib/places/place-fund";
+import { loadPlaceGroups, placeForGroup } from "@/lib/places/groups";
 import WorldRegionPage from "@/components/places/world-region-page";
 import { placesConfig } from "@/lib/config/places";
 import { regionName, worldRegion, worldRegionByCode, type WorldRegion } from "@/lib/config/world";
@@ -154,7 +157,7 @@ export default async function PlacePage({ params }: { params: Params }) {
     const budget = await budgetLink(country, locale);
     const profile = await profileOf(country, locale);
     const hero = placeViewHero({ view, country: country?.slug ?? null, profile, law, t });
-    const [numbers, votes, people, causiusCode] = await Promise.all([
+    const [numbers, votes, people, causiusCode, chainFunds, forGroup] = await Promise.all([
       loadPlaceNumbers(db, view.id),
       loadPlaceVotes(db, view.id),
       loadPlaceGroups(
@@ -164,7 +167,11 @@ export default async function PlacePage({ params }: { params: Params }) {
         pack?.defaultLocales ?? [],
       ),
       causiusPlace(db, view.id),
+      loadChainFunds(db, view.id, locale, pack),
+      placeForGroup(db, placesConfig, view.canonicalPath, locale),
     ]);
+    // What the people here would choose: OrangeCat names places by country, region and locality.
+    const split = forGroup ? await loadPlaceSplit(forGroup) : null;
     const code =
       numbers.length > 0 || votes.length > 0
         ? ((await placeLabels(db, placesConfig, [view.id], locale)).get(view.id)?.code ?? null)
@@ -204,6 +211,7 @@ export default async function PlacePage({ params }: { params: Params }) {
             t={t}
           />
         }
+        funds={<PlaceFunds place={view.name} chain={chainFunds} split={split} t={t} />}
         people={
           <PlacePeople
             place={view.name}

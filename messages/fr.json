@@ -1053,6 +1053,19 @@
       },
       "start": "Se mettre à son compte ou fonder une société",
       "startHint": "Les étapes dans l'ordre, avec coûts, délais et droit"
+    },
+    "fund": {
+      "title": "Choisissez à qui vous payez",
+      "lead": "Donnez librement au fonds des habitants de {place} ou d'un lieu dont il fait partie. Les membres de chaque fonds décident, dans un registre public, de son usage. En plus de ce que la loi prélève, jamais à sa place.",
+      "noFund": "Pas encore de fonds",
+      "start": "Fonder un fonds pour {place}",
+      "give": "Donner à {fund}",
+      "noWallet": "{fund} : pas encore de portefeuille",
+      "splitTitle": "Ce que choisiraient les habitants de {place}",
+      "split": "Localité {locality} %, région {region} %, pays {nation} % · {count, plural, one {# personne} other {# personnes}}",
+      "noSplit": "Pas encore assez de personnes de {place} se sont prononcées.",
+      "declare": "Dire comment vous répartiriez la vôtre",
+      "caveat": "Une répartition ou un don ne change jamais ce que la loi prélève ni où cela va."
     }
   },
   "AuthError": {

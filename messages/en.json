@@ -1634,6 +1634,19 @@
       },
       "start": "Start working for yourself, or a company",
       "startHint": "The steps in order, with costs, times and the law"
+    },
+    "fund": {
+      "title": "Choose who you pay",
+      "lead": "Give voluntarily to the people's fund of {place} or of a place it lies in. Each fund's members decide on a public record how it is used. On top of what the law takes, never instead of it.",
+      "noFund": "No fund yet",
+      "start": "Start a fund for {place}",
+      "give": "Give to {fund}",
+      "noWallet": "{fund}: no wallet yet",
+      "splitTitle": "What people in {place} would choose",
+      "split": "Locality {locality} %, region {region} %, nation {nation} % · {count, plural, one {# person} other {# people}}",
+      "noSplit": "Not enough people in {place} have said yet.",
+      "declare": "Say how you would divide yours",
+      "caveat": "A split and a gift never change what the law takes or where it goes."
     }
   },
   "AuthError": {

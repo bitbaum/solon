@@ -159,6 +159,8 @@ export const organizations = pgTable(
      * by proof, not by name. At most one organization per group.
      */
     orangecatGroupId: text("orangecat_group_id"),
+    /** That group's address on OrangeCat (`/groups/<slug>`), where money is given to it. */
+    orangecatGroupSlug: text("orangecat_group_slug"),
     createdAt: timestamp("created_at", { precision: 3, mode: "date" }).notNull().defaultNow(),
   },
   (t) => [

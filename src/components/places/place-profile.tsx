@@ -49,6 +49,8 @@ interface PlaceProfileProps {
   people?: React.ReactNode;
   /** What a person can get done here: a case in Causius, the law chat, organising. */
   needs?: React.ReactNode;
+  /** Who a person can pay here: the funds of this place and the places it lies in. */
+  funds?: React.ReactNode;
   locale?: Locale;
   t: PlacesTranslator;
 }
@@ -85,6 +87,7 @@ export default function PlaceProfile({
   local = null,
   people = null,
   needs = null,
+  funds = null,
   locale = "en",
   t,
 }: PlaceProfileProps) {
@@ -117,6 +120,8 @@ export default function PlaceProfile({
         {needs}
 
         {people}
+
+        {funds}
 
         <PlaceLawCard law={law} name={view.name} t={t} />
 
