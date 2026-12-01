@@ -932,7 +932,11 @@
     },
     "change": {
       "title": "Comment son droit est modifié",
-      "intro": "Les voies officielles par lesquelles les personnes auxquelles il s'applique, et pas seulement le législateur, peuvent modifier le droit ici, d'après les dispositions qui les fixent."
+      "intro": "Les voies officielles par lesquelles les personnes auxquelles il s'applique, et pas seulement le législateur, peuvent modifier le droit ici, d'après les dispositions qui les fixent.",
+      "localTitle": "Comment une partie de {place} obtient davantage de voix",
+      "localIntro": "Les voies par lesquelles un État fédéré, une région, une île ou une commune obtient davantage de compétences propres, un statut ou un vote qui lui est propre, selon le droit du pays lui-même.",
+      "examplesTitle": "Lieux qui en ont pris une",
+      "exampleSource": "le texte"
     },
     "recent": {
       "title": "Ce qui a changé récemment",

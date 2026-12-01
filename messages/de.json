@@ -932,7 +932,11 @@
     },
     "change": {
       "title": "Wie sein Recht geändert wird",
-      "intro": "Die amtlichen Wege, auf denen die Menschen, für die es gilt, und nicht nur das Parlament, das Recht hier ändern können, aus den Bestimmungen, die sie festlegen."
+      "intro": "Die amtlichen Wege, auf denen die Menschen, für die es gilt, und nicht nur das Parlament, das Recht hier ändern können, aus den Bestimmungen, die sie festlegen.",
+      "localTitle": "Wie ein Teil von {place} mehr Mitsprache erhält",
+      "localIntro": "Die Wege, auf denen ein Gliedstaat, eine Region, eine Insel oder eine Gemeinde nach dem eigenen Recht des Landes mehr eigene Befugnisse, ein eigenes Statut oder eine eigene Abstimmung erhält.",
+      "examplesTitle": "Orte, die einen davon gegangen sind",
+      "exampleSource": "der Text"
     },
     "recent": {
       "title": "Was sich zuletzt geändert hat",

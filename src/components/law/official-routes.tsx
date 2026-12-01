@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { getFormatter, getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { localizeRoute, type OfficialRoute } from "@/lib/config/law/routes";
@@ -26,6 +27,7 @@ export default async function OfficialRoutes({
   heading = true,
   title,
   letterHref,
+  local,
 }: {
   routes: readonly OfficialRoute[];
   locale: Locale;
@@ -36,10 +38,17 @@ export default async function OfficialRoutes({
   title?: string;
   /** Where the letter for a route is written; given only where there is a proposal to carry. */
   letterHref?: (routeKey: string) => string;
+  /**
+   * Where a part of the country gets more say: its heading, intro and the
+   * places that took such a route. Without it, local routes stand with the rest.
+   */
+  local?: { title: string; intro: string; examples?: ReactNode };
 }) {
   const t = await getTranslations({ locale, namespace: "Amend.amendment" });
   const format = await getFormatter({ locale });
-  const lawRoutes = routes.filter((r) => r.purpose !== "case");
+  const apart = (r: OfficialRoute) => !!local && !!r.local;
+  const lawRoutes = routes.filter((r) => r.purpose !== "case" && !apart(r));
+  const localRoutes = routes.filter(apart);
   const caseRoutes = routes.filter((r) => r.purpose === "case");
 
   const routeCard = (raw: OfficialRoute) => {
@@ -47,6 +56,7 @@ export default async function OfficialRoutes({
     return (
       <li key={route.key} className={`${card} space-y-2`}>
         <h3 className="font-medium text-fg-primary">{route.name}</h3>
+        {route.concerns && <p className="text-sm text-fg-tertiary">{route.concerns}</p>}
         {route.openTo && (
           <p className="text-sm font-medium text-fg-primary">{t(`openTo.${route.openTo}`)}</p>
         )}
@@ -71,7 +81,7 @@ export default async function OfficialRoutes({
             }`}
         </p>
         {route.alsoRequired && route.alsoRequired.length > 0 && (
-          <ul className="list-disc space-y-1 pl-5 text-sm text-fg-secondary">
+          <ul className="list-disc space-y-1 pl-5 text-sm text-fg-secondary [overflow-wrap:anywhere]">
             {route.alsoRequired.map((requirement) => (
               <li key={requirement}>{requirement}</li>
             ))}
@@ -79,7 +89,15 @@ export default async function OfficialRoutes({
         )}
         <p className="text-sm text-fg-secondary">{route.outcome}</p>
         {route.cannotChange && <p className="text-sm text-fg-tertiary">{route.cannotChange}</p>}
-        <p className="text-xs text-fg-tertiary">
+        {route.quote && (
+          <blockquote className="border-l-2 border-default pl-3 text-sm text-fg-secondary [overflow-wrap:anywhere]">
+            <p>{route.quote.text}</p>
+            {route.quote.original && (
+              <p className="mt-1 text-fg-tertiary">{route.quote.original}</p>
+            )}
+          </blockquote>
+        )}
+        <p className="text-xs text-fg-tertiary [overflow-wrap:anywhere]">
           <a href={route.source.url} className="underline" rel="noopener">
             {t("routeSource", {
               provision: route.source.provision,
@@ -110,6 +128,14 @@ export default async function OfficialRoutes({
         <p className="text-fg-secondary">{t("noRoute")}</p>
       ) : (
         <ul className="space-y-4">{lawRoutes.map(routeCard)}</ul>
+      )}
+      {local && localRoutes.length > 0 && (
+        <>
+          <h3 className="headline pt-2 text-xl text-fg-primary">{local.title}</h3>
+          <p className="text-sm text-fg-secondary">{local.intro}</p>
+          <ul className="space-y-4">{localRoutes.map(routeCard)}</ul>
+          {local.examples}
+        </>
       )}
       {caseRoutes.length > 0 && (
         <>

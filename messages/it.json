@@ -932,7 +932,11 @@
     },
     "change": {
       "title": "Come si cambia il suo diritto",
-      "intro": "Le vie ufficiali con cui le persone a cui si applica, non solo il legislatore, possono cambiare il diritto qui, secondo le disposizioni che le stabiliscono."
+      "intro": "Le vie ufficiali con cui le persone a cui si applica, non solo il legislatore, possono cambiare il diritto qui, secondo le disposizioni che le stabiliscono.",
+      "localTitle": "Come una parte di {place} ottiene più voce in capitolo",
+      "localIntro": "Le vie per cui uno Stato federato, una regione, un'isola o un comune ottiene più competenze proprie, uno statuto o un voto proprio, secondo il diritto del Paese stesso.",
+      "examplesTitle": "Luoghi che ne hanno percorsa una",
+      "exampleSource": "il testo"
     },
     "recent": {
       "title": "Cosa è cambiato di recente",
