@@ -394,7 +394,16 @@ export const LEVANT_CONTESTS: ContestInput[] = [
     zones: [
       {
         key: "area_a",
-        name: { en: "Area A", de: "Gebiet A", fr: "Zone A", it: "Area A", ru: "Зона A" },
+        name: {
+          en: "Area A",
+          de: "Gebiet A",
+          fr: "Zone A",
+          it: "Area A",
+          ru: "Зона A",
+          zh: "A区",
+          ja: "A地区",
+          ko: "A 지구",
+        },
         definition: {
           label: `${OSLO}, Art. XI para. 3 (a)`,
           quote: en(
@@ -405,7 +414,16 @@ export const LEVANT_CONTESTS: ContestInput[] = [
       },
       {
         key: "area_b",
-        name: { en: "Area B", de: "Gebiet B", fr: "Zone B", it: "Area B", ru: "Зона B" },
+        name: {
+          en: "Area B",
+          de: "Gebiet B",
+          fr: "Zone B",
+          it: "Area B",
+          ru: "Зона B",
+          zh: "B区",
+          ja: "B地区",
+          ko: "B 지구",
+        },
         definition: {
           label: `${OSLO}, Art. XI para. 3 (b)`,
           quote: en(
@@ -416,7 +434,16 @@ export const LEVANT_CONTESTS: ContestInput[] = [
       },
       {
         key: "area_c",
-        name: { en: "Area C", de: "Gebiet C", fr: "Zone C", it: "Area C", ru: "Зона C" },
+        name: {
+          en: "Area C",
+          de: "Gebiet C",
+          fr: "Zone C",
+          it: "Area C",
+          ru: "Зона C",
+          zh: "C区",
+          ja: "C地区",
+          ko: "C 지구",
+        },
         definition: {
           label: `${OSLO}, Art. XI para. 3 (c)`,
           quote: en(

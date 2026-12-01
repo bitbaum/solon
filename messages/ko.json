@@ -1,0 +1,2556 @@
+{
+  "Meta": {
+    "title": "Solon — 어떤 모임이든 운영할 수 있는 거버넌스"
+  },
+  "Site": {
+    "sections": {
+      "useCases": "활용 사례",
+      "governance": "거버넌스",
+      "platform": "플랫폼",
+      "decisions": "결정",
+      "more": "더 보기",
+      "places": "지역",
+      "law": "법률",
+      "data": "데이터"
+    },
+    "sectionDesc": {
+      "useCases": "모든 종류의 모임이 결정을 내립니다. 여러분의 모임을 찾아보세요.",
+      "governance": "함께 결정하는 기술과 과학입니다.",
+      "platform": "Solon이 결정하고, OrangeCat이 지불하고, Loki가 실행합니다.",
+      "decisions": "공개 기록, 그리고 그 안에서 여러분이 맡는 역할입니다.",
+      "more": "그 밖의 모든 것입니다.",
+      "places": "모든 관할 지역을, 모든 사실의 출처와 함께 제공합니다.",
+      "law": "Solon이 보유한 모든 법률을 출처와 함께 제공합니다.",
+      "data": "시계열, 순위, 방법론을 모든 수치의 출처와 함께 제공합니다."
+    },
+    "links": {
+      "whatYouCanDo": "할 수 있는 일",
+      "hire": "Solon에 맡기기",
+      "security": "보안",
+      "features": "기능",
+      "about": "소개",
+      "api": "API",
+      "governance": "기술과 과학",
+      "methods": "투표 방식",
+      "thresholds": "정족수와 의결 기준",
+      "whoDecides": "누가 무엇을 결정하나요",
+      "profiles": "누가, 어떻게 결정하나요",
+      "voting": "투표하는 방법",
+      "dashboard": "대시보드",
+      "decisions": "결정",
+      "propose": "제안하기",
+      "join": "회원 가입",
+      "newOrg": "조직 만들기",
+      "record": "기록",
+      "treasury": "재정",
+      "liveState": "현재 상태",
+      "credits": "사진 출처",
+      "useCases": "모든 활용 사례",
+      "platform": "전체 구성",
+      "ideas": "Solon의 바탕이 된 생각",
+      "newEra": "새로운 시대",
+      "forCompanies": "기업",
+      "forTowns": "마을과 도시",
+      "forAssociations": "협회와 협동조합",
+      "forCommunities": "커뮤니티",
+      "forNetworkStates": "네트워크 국가",
+      "roadmap": "로드맵",
+      "changelog": "변경 내역",
+      "whitepaper": "백서",
+      "faq": "자주 묻는 질문",
+      "blog": "블로그",
+      "places": "지역",
+      "placesCompare": "비교",
+      "placesCoverage": "수록 범위",
+      "askSolon": "Solon에 묻기",
+      "structures": "법인 형태",
+      "law": "법률 찾기",
+      "lawAsk": "법률에 묻기",
+      "lawCoverage": "Solon이 보유한 법률",
+      "lawAmendments": "개정 제안",
+      "statistics": "통계",
+      "statisticsWhy": "왜 법률과 숫자인가요",
+      "statisticsEvents": "법률 사건",
+      "statisticsMethods": "순위를 만드는 방법",
+      "statisticsGaps": "측정되는 것과 측정되지 않는 곳",
+      "statisticsResearch": "AI로 조사하기",
+      "budgets": "예산",
+      "pricing": "요금"
+    },
+    "desc": {
+      "whatYouCanDo": "여기서 할 수 있는 모든 일을 쉬운 말로, 시작하는 방법과 함께",
+      "hire": "모임의 거버넌스 운영을 Solon에 맡기세요",
+      "security": "Solon이 보관하지 않는 것, 그리고 누구나 확인할 수 있는 것",
+      "features": "Solon이 현재 하는 모든 일",
+      "about": "Solon을 만든 사람들과 그 이유",
+      "api": "기록을 읽고 그 위에 만들어 보세요",
+      "governance": "모임이 결정하는 방식과, 방식이 중요한 이유",
+      "methods": "여섯 가지 집계 방식과 각각을 쓰는 경우",
+      "thresholds": "몇 명이 참여해야 하고, 몇 명이 찬성해야 하는지",
+      "whoDecides": "어떤 결정이 누구의 몫인지",
+      "profiles": "한 사람, 모든 사람, 또는 선출된 대표",
+      "voting": "클릭 한 번, 또는 누구나 다시 집계할 수 있는 서명",
+      "dashboard": "모임 현황을 한눈에",
+      "decisions": "결정을 앞둔 모든 안건과 다음 단계",
+      "propose": "회원들에게 결정을 요청하세요",
+      "join": "조직의 한 자리를 맡으세요",
+      "newOrg": "1분 만에 설립하세요",
+      "record": "모든 단계를 한 번만 기록합니다",
+      "treasury": "체인에서 읽어 오는 공개 장부",
+      "liveState": "Solon이 지금 운영하는 조직들",
+      "credits": "사진을 찍은 사람들",
+      "useCases": "모든 종류의 모임을 비교합니다",
+      "platform": "하나의 시스템으로 작동하는 Solon, OrangeCat, Loki",
+      "ideas": "아테네의 솔론에서 네트워크 국가까지",
+      "newEra": "스스로 다스리는 일이 새롭게 가능해진 이유",
+      "forCompanies": "이사회와 주주",
+      "forTowns": "주민총회, 예산, 지역 규칙",
+      "forAssociations": "제대로 운영하는 총회",
+      "forCommunities": "온라인 모임과 공동체",
+      "forNetworkStates": "스타트업 사회에서 승인까지",
+      "roadmap": "Solon이 나아갈 방향을 순서대로",
+      "changelog": "바뀐 내용을 최신순으로",
+      "whitepaper": "Solon의 작동 방식을 기술적으로 자세히",
+      "faq": "시작하는 법부터 투표 검증 방식까지 짧은 답변",
+      "blog": "우리가 무엇을, 왜 만드는지 만드는 과정에서 전합니다",
+      "places": "이름이나 우편번호로 지역을 찾으세요",
+      "placesCompare": "지역을 나란히 비교: 각 지역에서 내는 세금",
+      "placesCoverage": "데이터에서 집계한 지역 수록 범위",
+      "askSolon": "규칙을 이해하고 제안서를 작성하세요.",
+      "structures": "법인 형태를 법률의 문구로 나란히 비교",
+      "law": "단어, 번호, 적용 지역으로 모든 법령을 검색하세요",
+      "lawAsk": "쉬운 말로 한 질문에 법률로 답하고, 모든 조항을 인용합니다",
+      "lawCoverage": "데이터에서 집계한, Solon이 보유한 법률",
+      "lawAmendments": "누구나 제안한 법률 개정안을, 수정 대조표와 지지 현황과 함께",
+      "statistics": "법률 옆의 숫자: 시간에 따른 시계열을 각각의 출처와 법률에 연결해 보여 줍니다",
+      "statisticsWhy": "Solon이 각 지역의 법률을 통계 옆에 두는 이유와 현재 제공되는 내용",
+      "statisticsEvents": "한 지역의 법률에 일어난 일: 무엇이, 어떻게 바뀌었고 누가 어떤 입장이었는지",
+      "statisticsMethods": "각 지수를 누가, 어떻게 만드는지, 그리고 무엇을 따져 봐야 하는지.",
+      "statisticsGaps": "각 기관이 수집하는 것, 그리고 같은 질문에 답이 없는 곳.",
+      "statisticsResearch": "질문하면 수치를 출처와 대조해 확인한 보고서를 받습니다.",
+      "budgets": "정부가 걷는 돈과 쓰는 곳을 지역별로 비교할 수 있게",
+      "pricing": "무료인 것과 유료 요금제의 예정 가격"
+    },
+    "accountIntro": "Solon 계정이 있으면 조직에 가입하고, 제안하고, 투표할 수 있습니다. 이메일 주소와 비밀번호, 또는 패스키만 있으면 됩니다. OrangeCat 계정이 있다면 클릭 한 번으로 로그인합니다."
+  },
+  "Nav": {
+    "home": "Solon — 홈",
+    "main": "메인",
+    "openMenu": "메뉴 열기",
+    "closeMenu": "메뉴 닫기",
+    "hire": "Solon에 맡기기",
+    "signIn": "로그인",
+    "account": "계정",
+    "language": "언어",
+    "theme": "색상 테마",
+    "themeLight": "라이트",
+    "themeDark": "다크",
+    "themeSystem": "기기 설정",
+    "overview": "개요",
+    "featured": "추천",
+    "find": "찾기"
+  },
+  "Footer": {
+    "tagline": "어떤 모임이든 쓸 수 있는 거버넌스. 베타 — 운영 중이며 아직 정식 출시 전입니다.",
+    "sourceCode": "소스 코드"
+  },
+  "Notice": {
+    "untranslated": "이 페이지는 아직 번역되지 않아 영어로 표시됩니다."
+  },
+  "Photos": {
+    "earthAtNight": "궤도에서 본 밤의 유럽. 지평선의 빛 아래로 도시와 마을의 불빛이 빛납니다.",
+    "earthByDay": "궤도에서 본 낮의 지구: 흘러가는 구름 아래의 아라비아해, 인도, 벵골만.",
+    "landsgemeinde": "글라루스의 란츠게마인데: 알프스 아래 마을 광장에 수천 명의 시민이 모여 야외에서 법률을 결정합니다.",
+    "assemblySeated": "야외 주민총회에서 서류를 손에 들고 나란히 앉아 있는 회원들.",
+    "village": "공중에서 본, 눈 덮인 언덕 위의 작은 마을과 성.",
+    "city": "밤의 도시 업무 지구. 물가를 따라 고층 건물에 불이 켜져 있습니다.",
+    "europeFromOrbit": "궤도에서 본 밤의 남유럽 — 대륙을 가로질러 이탈리아까지 이어지는 도시와 마을들.",
+    "mountainValley": "새벽빛 속 알프스 계곡 바닥에 펼쳐진 마을. 사방으로 산이 솟아 있습니다.",
+    "starlinkTownHall": "오래된 시청과 광장 위 밤하늘을 가로지르는 위성 행렬.",
+    "landsgemeindePainting": "18세기 후반 란츠게마인데를 그린 그림: 공동체 전체가 광장에 모이고, 관리들은 그 위 단상에 서 있습니다."
+  },
+  "Home": {
+    "hero": {
+      "kicker": "Solon · 베타",
+      "line1": "함께 결정합니다.",
+      "line2": "공개적으로.",
+      "lede": "지금 있는 곳에 적용되는 법률을 읽고 질문해 보세요. 모임이 정한 규칙에 따라 모임을 운영하세요 — 제안, 투표, 장부를 공개적으로, 어디서든.",
+      "hire": "Solon에 맡기기",
+      "law": "법률 찾기"
+    },
+    "how": {
+      "kicker": "작동 방식",
+      "title": "세 단계. 숨기는 것은 없습니다.",
+      "propose": {
+        "title": "제안",
+        "body": "자리가 있는 사람은 누구나 질문을 쉬운 말로, 무엇이 바뀌는지 정확히 밝혀 기록에 올립니다."
+      },
+      "decide": {
+        "title": "결정",
+        "body": "회원들은 모임이 정한 규칙에 따라 클릭 한 번으로 투표합니다: 누가 투표하는지, 표를 어떻게 세는지, 몇 명이 찬성해야 하는지."
+      },
+      "carryOut": {
+        "title": "실행",
+        "body": "결과는 그 뒤의 모든 표와 함께 공개됩니다 — 그래서 모두가 무엇이 결정됐는지 알고, 실행하는 사람에게 그 결정을 지키도록 요구할 수 있습니다."
+      }
+    },
+    "problems": {
+      "kicker": "해결하는 문제",
+      "title": "실제 문제들. Solon이 하는 일.",
+      "lede": "어떤 문제는 이번 주 한 사람의 문제이고, 어떤 문제는 마을 전체의 문제입니다. 각 카드는 Solon에서 무슨 일이 일어나는지 설명하고, 그 일이 이루어지는 페이지로 연결됩니다.",
+      "note": "현재 이 사이트의 제안과 투표는 Solon의 첫 조직인 OrangeCat을 위해 운영됩니다. 여기서 만든 모임은 설립 자리와 공개 기록을 바로 받지만, 자체 투표는 아직 열리지 않았습니다.",
+      "answer": "Solon에서는",
+      "you": {
+        "title": "여러분을 위해",
+        "lede": "한 사람이나 작은 모임이 마주치는 상황."
+      },
+      "everyone": {
+        "title": "모두를 위해",
+        "lede": "마을, 협회, 사회 전체가 겪지만 누구의 책임도 아닌 문제."
+      },
+      "items": {
+        "groupChat": {
+          "problem": "“단체 대화방에서 합의했어요. 2주 뒤, 무엇에 합의했는지 아무도 의견이 맞지 않아요.”",
+          "solution": "질문을 제안으로 모임에 올리세요. 쉬운 말로, 무엇이 바뀌는지 정확히 밝혀서요. 회원들은 클릭 한 번으로 투표하고, 결과는 모든 표와 함께 기록에 남습니다."
+        },
+        "nightShift": {
+          "problem": "“투표는 화요일 7시인데, 저는 야간 근무를 해요.”",
+          "solution": "투표는 저녁 한때가 아니라 최대 일주일 동안 진행됩니다. 시간이 날 때 휴대폰으로 투표하고, 마감 전까지 표를 바꿀 수 있습니다."
+        },
+        "loudestWins": {
+          "problem": "“예산 하나에 아이디어가 다섯 개예요. 찬반 투표는 사람들을 갈라놓고, 목소리 큰 아이디어가 이겨요.”",
+          "solution": "그 결정에 맞는 집계 방식을 고르세요: 찬반만이 아니라 순위, 승인, 점수, 스티커 투표로도 셀 수 있습니다."
+        },
+        "noWallet": {
+          "problem": "“써 보는 투표 도구마다 먼저 앱을 설치하거나 지갑을 만들래요.”",
+          "solution": "OrangeCat 계정으로 로그인하고 클릭 한 번으로 투표하세요. 지갑도, 키도 필요 없습니다. 누구나 확인할 수 있는 증명을 원한다면 대신 자신의 키로 표에 서명하세요."
+        },
+        "startGroup": {
+          "problem": "“동아리를 만드는데, 어떻게 결정해야 할지 아무도 몰라요.”",
+          "solution": "1분 만에 조직을 만들고 첫 자리를 맡으세요. 누가 결정할지 고르세요: 나 혼자, 모든 회원, 또는 선출된 대표. 협회, 협동조합, 이사회를 위한 기본 규칙으로 시작할 수도 있습니다."
+        },
+        "moving": {
+          "problem": "“이사할지도 몰라서, 마을마다 세금을 얼마나 내는지 알고 싶어요.”",
+          "solution": "스위스 지역을 최대 네 곳까지 나란히 놓고 과세 소득을 입력하세요. 각 지역의 소득세 추정액을, 모든 수치의 공식 출처와 함께 보여 줍니다. 입력한 내용은 브라우저에만 남습니다."
+        },
+        "closedDoors": {
+          "problem": "닫힌 문 뒤에서 내려지는 결정, 아무도 확인할 수 없는 회의록.",
+          "solution": "모든 제안, 모든 표, 모든 결과가 누구나 읽을 수 있는 공개 기록에 남습니다. 기록은 늘어나기만 합니다: 우리조차 수정하거나 삭제할 수 없습니다."
+        },
+        "trustTheCount": {
+          "problem": "사람들은 스스로 확인할 수 없는 결과를 더 이상 받아들이지 않습니다.",
+          "solution": "각 결정은 다시 집계하는 데 필요한 모든 것과 함께 공개됩니다. 회원이 자신의 키로 서명한 표는 Solon을 믿지 않고도 누구나 확인할 수 있습니다."
+        },
+        "algorithmDecides": {
+          "problem": "소프트웨어가 누가 도움을 받고 누가 들어올지 결정하기 시작했습니다.",
+          "solution": "각 모임은 사람만 투표할 수 있는 질문을 정합니다. 새 모임은 개인에 대한 지원, 가입 허용, 안전, 그리고 규칙 자체부터 시작합니다. AI 에이전트도 회원이 되어 제안할 수 있지만, 이런 질문에서는 그 표가 거부됩니다."
+        },
+        "hiddenRules": {
+          "problem": "사람들은 실제로 누가 결정하는지 모른 채 모임에 들어갑니다.",
+          "solution": "Solon의 모든 조직은 공개 페이지에 회원 명단과 함께, 누가 결정하는지를 한 문장으로 밝힙니다: 한 사람, 모든 회원, 또는 선출된 대표."
+        },
+        "platformRules": {
+          "problem": "플랫폼은 하룻밤 사이에 사용자에게 적용되는 규칙을 바꿉니다.",
+          "solution": "OrangeCat은 자신의 규칙 두 가지를 Solon에 둡니다: AI 에이전트가 쓸 수 있는 금액, 그리고 그 바탕이 된 코드를 만든 사람들과 수익을 나누는 방식입니다. 모든 버전은 공개되며, 새 버전은 투표가 통과된 뒤에만 기록됩니다."
+        },
+        "whereYouLive": {
+          "problem": "자신이 사는 곳에서 어떤 기관이 무엇을 담당하는지 말할 수 있는 사람은 많지 않습니다.",
+          "solution": "스위스 우편번호나 지명을 입력하세요. Solon이 기초자치단체와 그 위의 모든 단계, 그중 세금을 부과하는 곳, 그리고 각 사실의 공식 출처를 보여 줍니다."
+        }
+      },
+      "closing": {
+        "text": "여러분의 문제가 목록에 없나요? 모임에 대해 알려 주세요. 함께 규칙을 만들고, 여러분은 그 규칙에 따라 결정합니다.",
+        "talk": "문의하기",
+        "all": "여기서 할 수 있는 모든 일"
+      }
+    },
+    "rules": {
+      "kicker": "규칙이 중요합니다",
+      "title": "같은 사람들. 다른 규칙. 다른 승자.",
+      "body": "회원 일곱 명, 공동 기금 하나, 쓰는 방법 네 가지. 질문하는 방식만 바꿔도 승자가 바뀌는 것을 보세요. 이것은 모형이 아닙니다 — 실제 투표와 같은 집계 코드로 작동합니다.",
+      "cta": "집계 방식 고르기"
+    },
+    "agent": {
+      "kicker": "거버넌스 에이전트",
+      "title": "모두를 위해 일합니다. 한 사람만을 위해서는 절대 아닙니다.",
+      "body": "어느 모임이든 챙길 일은 누구의 시간보다 많습니다. Solon의 거버넌스 에이전트가 서기의 일을 맡습니다 — 공개적으로, 다른 모두와 같은 규칙 아래에서.",
+      "note": "아직 개발되지 않았습니다. 결정은 사람이 합니다: 새 모임에서 일부 결정 — 누가 가입할 수 있는지, 그리고 규칙 자체 — 은 사람만 투표할 수 있습니다.",
+      "writes": {
+        "title": "문서로 정리합니다",
+        "body": "쉬운 말로 된 요청을 무엇이 바뀌는지 정확히 밝힌 명확한 제안으로 바꿉니다."
+      },
+      "informs": {
+        "title": "모두에게 소식을 전합니다",
+        "body": "결정을 앞둔 안건을 회원들에게 알립니다."
+      },
+      "money": {
+        "title": "돈의 흐름을 따라갑니다",
+        "body": "지출을 결정 내용과 대조하고, 아무도 투표하지 않은 지출을 알립니다."
+      },
+      "explains": {
+        "title": "설명할 뿐, 설득하지 않습니다",
+        "body": "모든 제안의 찬성과 반대 논거를 정리하고, 모든 결과를 쉬운 말로 설명합니다."
+      }
+    },
+    "audiences": {
+      "kicker": "대상",
+      "title": "함께 결정하는 모든 모임.",
+      "companies": {
+        "title": "기업",
+        "body": "아무도 몰래 고칠 수 없는 기록과 함께하는 이사회와 주주 결정."
+      },
+      "towns": {
+        "title": "마을과 도시",
+        "body": "주민총회, 예산, 지역 규칙 — 어디에 있든 모든 주민에게 열려 있습니다."
+      },
+      "associations": {
+        "title": "협회와 협동조합",
+        "body": "총회, 선거, 회원 투표를 공개 기록으로."
+      },
+      "communities": {
+        "title": "커뮤니티와 새로운 마을",
+        "body": "첫날부터 스스로 다스리고 싶은 온라인 모임과 새로운 형태의 마을."
+      },
+      "more": "더 읽기",
+      "all": "모든 종류의 모임 — 네트워크 국가 포함"
+    },
+    "trust": {
+      "kicker": "믿을 수 있는 이유",
+      "title": "숨기는 것도, 고쳐 쓰는 것도 없습니다.",
+      "record": {
+        "title": "모든 표가 기록에",
+        "body": "회원들은 모든 제안, 모든 표, 그리고 집계 방식을 볼 수 있습니다."
+      },
+      "grows": {
+        "title": "늘어나기만 하는 기록",
+        "body": "기록의 어떤 내용도 수정하거나 삭제할 수 없습니다 — 우리조차도."
+      },
+      "money": {
+        "title": "여러분의 돈을 보관하지 않습니다",
+        "body": "Solon은 등록된 계좌를 지켜보고 돈이 어디로 갔는지 보여 줍니다. 돈을 쓸 수는 없습니다."
+      },
+      "proof": {
+        "title": "필요할 때는 증명을",
+        "body": "회원은 자신의 키로 표에 서명할 수 있어, 누구나 Solon을 믿지 않고도 다시 집계할 수 있습니다."
+      },
+      "cta": "Solon이 스스로 정직함을 지키는 방법"
+    },
+    "hire": {
+      "kicker": "Solon에 맡기기",
+      "title": "여러분과 함께 거버넌스를 운영합니다.",
+      "body": "모임에 대해 알려 주세요. 함께 규칙을 정하고, 첫 결정을 진행하고, 기록을 관리합니다. Solon이 베타인 동안 시범 모임은 무료입니다.",
+      "talk": "문의하기",
+      "own": "직접 시작하기"
+    },
+    "law": {
+      "kicker": "열린 법률",
+      "title": "법률의 모든 문구를 모두에게.",
+      "body": "Solon은 연방과 칸톤부터 점점 늘어나는 기초자치단체까지 스위스의 법률 원문, 그리고 더 많은 국가와 주, 유럽연합의 법률 원문을 보유합니다 — 각각 발행처가 공포한 그대로, 사본을 증명하는 해시와 함께요. 쉬운 말로 검색하고, 질문하고, 어떤 조항이든 개정을 제안하세요.",
+      "next": "지구본 위의 모든 지역은 Solon이 그 법률을 얼마나 보유했는지에 따라 색이 칠해집니다. 지역은 계속 추가됩니다: 시스템은 한 번 만들어지고, 새 나라마다 필요한 것은 그 데이터입니다.",
+      "find": "법률 찾기",
+      "ask": "법률에 묻기"
+    },
+    "data": {
+      "kicker": "법률과 숫자",
+      "title": "한 지역이 어떻게 다스려지는지. 어떻게 지내고 있는지.",
+      "body": "Solon은 각 지역의 법률 옆에 그 기관들이 해마다 공표하는 통계와 예산을, 출처와 대상 범위와 함께 둡니다. 주제별로, 한 지역은 측정하지만 다른 지역은 측정하지 않는 것, 그리고 새로운 측정에 무엇이 함께 필요한지 보여 줍니다.",
+      "note": "한 지역이 시작할 수 있는 측정, 그리고 같은 추세에 다른 지역들이 쓴 정책을 제안하는 기능은 계획 중이며 아직 개발되지 않았습니다.",
+      "why": "왜 법률과 숫자인가요",
+      "stats": "통계 보기",
+      "points": {
+        "governed": {
+          "name": "어떻게 다스려지는지",
+          "body": "발행처가 공포한 그대로의 법률, 그리고 그 법률을 바꾸는 공식 방법."
+        },
+        "doing": {
+          "name": "어떻게 지내고 있는지",
+          "body": "해마다의 통계와 예산. 모든 수치에 출처와 읽은 날짜가 있습니다."
+        },
+        "missing": {
+          "name": "측정하지 않는 것",
+          "body": "비슷한 지역들은 공표하지만 이 지역은 공표하지 않는 수치. Solon이 읽지 않은 것은 읽지 않았다고 표시합니다."
+        }
+      }
+    },
+    "roots": {
+      "kicker": "생각의 뿌리",
+      "title": "열린 광장. 공개 장부. 누구나 포크할 수 있는 규칙.",
+      "body": "글라루스의 시민들은 적어도 1387년부터 공개적으로 법률을 만들어 왔습니다: 누구나 발언하고, 누구나 개정을 제안할 수 있습니다. 2009년 Bitcoin은 공개 기록을 보관자를 믿지 않고도 누구나 확인할 수 있음을 보여 주었습니다. 오픈 소스 소프트웨어는 규칙을 복사하고, 바꾸고, 다시 내놓을 수 있음을 보여 주었습니다. Solon은 열린 주민총회와 다시 집계할 수 있는 기록을 어디서든 모든 모임에 가져다주며, 세 번째를 만들고 있습니다: 포크해서 가지고 떠날 수 있는 규칙입니다.",
+      "cta": "Solon의 생각은 어디서 왔나요"
+    }
+  },
+  "Hire": {
+    "metaTitle": "Solon에 맡기기 — 여러분과 함께 운영하는 거버넌스",
+    "metaDescription": "Solon은 여러분과 함께 모임의 규칙을 정하고, 결정을 진행하고, 기록을 관리합니다 — 기업, 마을, 협회, 커뮤니티를 위해.",
+    "mailSubject": "우리 모임의 거버넌스",
+    "hero": {
+      "kicker": "Solon에 맡기기",
+      "title": "여러분과 함께 운영하는 거버넌스.",
+      "lede": "결정은 여러분이 합니다. 우리는 모든 결정이 명확하게 질문되고, 공정하게 집계되고, 회원들이 믿을 수 있는 기록으로 남도록 합니다.",
+      "talk": "문의하기",
+      "whatYouGet": "제공 내용"
+    },
+    "offer": {
+      "kicker": "제공 내용",
+      "title": "소프트웨어, 에이전트, 그리고 사람.",
+      "rules": {
+        "title": "문서로 정리된 여러분의 규칙",
+        "body": "모임이 지금 어떻게 결정하는지 — 누가, 무엇에 투표하고, 몇 명이 찬성해야 하는지 — 함께 정리하고, 모두가 읽고 투표로 바꿀 수 있도록 설정합니다."
+      },
+      "decisions": {
+        "title": "처음부터 끝까지 진행되는 결정",
+        "body": "대면 회의, 온라인, 또는 둘 다를 위한 제안, 투표, 공개 기록. 회원들은 어디서든 클릭 한 번으로 투표합니다."
+      },
+      "agent": {
+        "title": "거버넌스 에이전트",
+        "body": "간단한 요청으로 제안서 초안을 쓰고, 회원들에게 소식을 전하고, 지출을 결정 내용과 대조합니다. 어느 편도 들지 않고, 결정하지도 않습니다. 아직 개발되지 않았습니다."
+      },
+      "person": {
+        "title": "중요한 순간에는 사람이",
+        "body": "모임이 결정하는 방식을 아는 진행자가 함께합니다 — 창립 회의, 어려운 투표, 아무도 꺼내고 싶지 않은 의견 차이를 위해."
+      }
+    },
+    "suits": {
+      "kicker": "잘 맞는 곳",
+      "title": "다섯 명의 이사회부터 수천 명의 마을까지.",
+      "companies": {
+        "title": "기업",
+        "body": "이사회 결의, 주주 투표, 정책을 아무도 몰래 고칠 수 없는 기록으로."
+      },
+      "towns": {
+        "title": "마을과 도시",
+        "body": "주민총회, 예산, 지역 규칙을 모든 주민에게 — 회관에서도, 집에서도."
+      },
+      "associations": {
+        "title": "협회와 협동조합",
+        "body": "총회, 선거, 회원 투표. 모든 결과는 결정되는 즉시 기록에 남습니다."
+      },
+      "communities": {
+        "title": "커뮤니티와 새로운 마을",
+        "body": "처음부터 공정한 규칙과 공개 기록을 원하는 온라인 모임과 새로운 형태의 마을."
+      }
+    },
+    "start": {
+      "kicker": "시작하는 방법",
+      "title": "세 번의 대화, 그리고 첫 결정.",
+      "tell": {
+        "title": "알려 주세요",
+        "body": "모임이 누구인지, 지금 어떻게 결정하는지, 무엇이 잘 안 되는지. 30분이면 되고, 양식은 없습니다."
+      },
+      "write": {
+        "title": "규칙 쓰기",
+        "body": "모든 회원이 읽을 수 있을 만큼 쉽게, 함께 규칙 초안을 씁니다."
+      },
+      "decide": {
+        "title": "결정",
+        "body": "첫 실제 결정을 우리와 함께 Solon에서 진행합니다. 그다음부터는 여러분의 것입니다."
+      }
+    },
+    "cost": {
+      "title": "비용",
+      "body": "Solon이 베타인 동안 시범 모임은 무료입니다. 전체 서비스를 받고, 우리는 모임에 필요한 것을 배워 만듭니다. 요금이 생기면, 누구에게 지불을 요청하기 전에 이 페이지에 먼저 공개합니다.",
+      "write": "{email}로 연락하기",
+      "own": "또는 직접 조직을 만드세요 — 1분이면 됩니다",
+      "plans": "예정된 요금제와 가격 보기"
+    }
+  },
+  "Security": {
+    "metaTitle": "보안 — Solon",
+    "metaDescription": "모임의 결정을 Solon에 맡길 수 있는 이유: Solon이 보관하지 않는 것, 그리고 누구나 확인할 수 있는 것.",
+    "kicker": "보안",
+    "title": "우리가 보관하지 않는 것",
+    "lede": "Solon의 보안은 할 수 없는 일에서 나옵니다: 돈을 보관하지 않고, 누구의 키도 갖지 않으며, 일어난 일을 고쳐 쓸 수 없습니다.",
+    "money": {
+      "title": "여러분의 돈을 보관하지 않습니다",
+      "body": "Solon은 모임이 등록한 계좌를 지켜보고 돈이 어디로 갔는지 보여 줍니다. 돈을 쓸 수 있는 코드 경로는 없습니다.",
+      "d1": "재정은 지켜보는 주소일 뿐입니다 — 이름표와 주소, 그 이상은 없습니다",
+      "d2": "잔액은 Solon 자체의 숫자가 아니라 공개 체인에서 읽어 옵니다"
+    },
+    "keys": {
+      "title": "누구의 키도 보관하지 않습니다",
+      "body": "Solon의 서버에는 공격자가 다른 사람인 척 서명으로 투표하거나 코인 하나라도 옮길 수 있게 하는 것이 없습니다.",
+      "d1": "서명하는 회원은 자신의 키를 자신의 지갑에 보관합니다",
+      "d2": "에이전트 회원(the Cat, Loki)은 자신의 기기에서 서명합니다 — Solon은 서명만 볼 뿐입니다"
+    },
+    "proof": {
+      "title": "모든 표는 무엇이 그것을 증명하는지 밝힙니다",
+      "body": "회원은 로그인한 상태에서 클릭 한 번으로 투표하거나, 자신의 키로 서명합니다. 모든 표와 제안에 어느 방식인지 기록됩니다.",
+      "d1": "클릭 한 번 투표는 로그인한 회원의 선택에 대한 Solon의 기록입니다 — 편리하지만, Solon을 믿어야 합니다",
+      "d2": "서명된 표는 회원이 등록한 키와 일치할 때만 받아들여지며, 누구나 다시 확인할 수 있습니다",
+      "d3": "투표마다 회원 한 명당 한 표이며, 다시 투표하면 마감 전까지 이전 표를 대체합니다"
+    },
+    "record": {
+      "title": "기록은 늘어나기만 합니다",
+      "body": "모든 단계 — 제안, 투표 개시, 각 표, 결과 — 는 한 번만 기록됩니다. 코드의 어떤 부분도 이를 수정하거나 삭제할 수 없습니다.",
+      "d1": "공개 기록은 요약이 아니라 항목 자체를 보여 줍니다",
+      "d2": "투표에 적용되는 규칙은 투표가 열릴 때 고정되므로, 나중에 바뀌어도 지난 결정을 고쳐 쓸 수 없습니다",
+      "d3": "모든 결정은 다시 집계하는 데 필요한 모든 것을 담은 하나의 문서로 공개됩니다"
+    },
+    "buys": {
+      "title": "이것이 주는 것",
+      "seize": {
+        "title": "빼앗을 것이 없습니다",
+        "body": "Solon의 서버에 침입해도 키도, 돈도 없습니다 — 이미 공개된 기록뿐입니다."
+      },
+      "forge": {
+        "title": "위조할 것이 없습니다",
+        "body": "서명된 표는 Solon을 포함해 누구도 위조할 수 없습니다. 어떤 결정에 이런 보장을 원하는 모임은 회원들에게 서명을 요청할 수 있습니다."
+      },
+      "rewrite": {
+        "title": "고쳐 쓸 것이 없습니다",
+        "body": "결정은 그 증거와 함께 전달됩니다. 결정에 의존하는 사람은 누구나 직접 다시 집계할 수 있습니다 — Solon의 말은 권위가 아니라 증거입니다."
+      }
+    },
+    "links": {
+      "voting": "투표하는 방법",
+      "record": "실시간 기록",
+      "source": "소스 코드"
+    }
+  },
+  "NotFound": {
+    "kicker": "찾을 수 없음",
+    "title": "페이지를 찾을 수 없습니다",
+    "lede": "주소가 잘못 입력되었거나, 주소가 가리키는 법률, 지역, 통계가 (아직) Solon에 없을 수 있습니다. 대신 다음이 도움이 될 수 있습니다."
+  },
+  "Credits": {
+    "metaTitle": "사진 출처 — Solon",
+    "metaDescription": "이 사이트의 사진을 찍은 사람과 적용되는 라이선스.",
+    "kicker": "사진 출처",
+    "title": "이 사이트의 사진",
+    "lede": "모든 사진은 Wikimedia Commons에서 가져왔으며 아래 라이선스에 따라 사용합니다. 어떤 사진도 Solon의 고객을 보여 주거나 암시하지 않습니다.",
+    "placesTitle": "지역 사진",
+    "placesLede": "모든 국가, 영토, 관할 지역의 사진은 Wikimedia Commons에서 가져왔으며, 각각의 자유 라이선스에 따라 변경 없이 보여 줍니다. 작가와 라이선스는 사진 자체에도 표시됩니다.",
+    "placesPages": "지역 사진 페이지"
+  },
+  "Development": {
+    "roadmapTitle": "로드맵 — Solon",
+    "changelogTitle": "변경 내역 — Solon",
+    "roadmapDescription": "Solon이 나아갈 방향을 그 순서대로 — 플릿의 공식 기록에서 읽어 옵니다.",
+    "changelogDescription": "사용자에게 Solon에서 바뀐 내용을 최신순으로 — 플릿의 공식 기록에서 읽어 옵니다."
+  },
+  "Status": {
+    "available": "지금 이용 가능",
+    "inDevelopment": "개발 중",
+    "planned": "계획됨",
+    "researched": "조사 완료, 아직 불러오지 않음"
+  },
+  "Places": {
+    "kicker": "{level} · {pack}",
+    "metaTitle": "{name} · {level}, {pack}",
+    "metaDescription": "{name}({level}, {pack}): 어디에 속하는지, 세금을 부과하는지, 그리고 모든 사실의 출처.",
+    "official": "공식",
+    "officialNote": "출처가 공표한 그대로 기록했습니다.",
+    "partOf": "소속",
+    "alsoServedBy": "함께 관할하는 곳",
+    "tax": {
+      "title": "세금",
+      "levies": "세금을 부과합니다: 여기서 정한 세율이 {pack}의 세금 모델에 들어갑니다.",
+      "none": "자체 세금을 부과하지 않습니다. 여기서 내는 세금은 이곳이 속한 지역들의 세금입니다.",
+      "noModel": "{pack}의 세금 모델은 아직 없습니다.",
+      "dependsOn": "세율은 {place} 안의 어느 동네에 사는지에 따라 달라집니다.",
+      "open": "{pack} 전체에서 세금 계산하기"
+    },
+    "otherNames": "다른 이름",
+    "identifiers": "식별 코드",
+    "sources": {
+      "title": "출처",
+      "retrieved": "{date} 조회",
+      "licence": "라이선스: {licence}"
+    },
+    "coverage": {
+      "metaTitle": "수록 범위 · 지역",
+      "metaDescription": "Solon의 지역 정보가 다루는 국가, 단계, 사실, 출처, 그리고 각 출처가 얼마나 최신인지를 데이터에서 집계했습니다.",
+      "kicker": "지역",
+      "title": "수록 범위",
+      "intro": "{date}에 데이터에서 집계했으며, 손으로 쓴 것이 아닙니다. 어떤 단계에 지역이 적거나 사실이 빠져 있으면 이 페이지에 그렇게 표시합니다.",
+      "empty": "아직 수록된 국가가 없습니다.",
+      "levels": "단계",
+      "places": "{count, plural, one {지역 #곳} other {지역 #곳}}",
+      "partial": "일부 지역만 이 단계로 나뉩니다",
+      "overlapping": "계층 구조와 별도",
+      "facts": "사실",
+      "factsNote": "현재 각 단계에서 각 사실을 가진 지역의 수.",
+      "factsOf": "{of} 중 {places}",
+      "inTaxModel": "세금 모델",
+      "noTaxModel": "세금 모델이 아직 없습니다.",
+      "sources": "출처",
+      "neverRetrieved": "아직 조회하지 않음",
+      "lastRun": {
+        "applied": "마지막 가져오기: {date}에 적용됨",
+        "failed": "마지막 가져오기: {date}에 실패함",
+        "running": "{date}부터 가져오는 중"
+      }
+    },
+    "index": {
+      "title": "지역",
+      "kicker": "공식 지역과 Solon에서 설립된 커뮤니티",
+      "metaTitle": "지역 · 지역 찾기",
+      "metaDescription": "이름이나 우편번호로 지역을 찾으세요: 어디에 속하는지, 세금을 부과하는지, 그리고 모든 사실의 출처.",
+      "intro": "Solon이 기록한 모든 지역을 공식 출처가 공표한 그대로 보여 줍니다. 지구본에서 나라를 열고, 그 안의 지역을 여세요: 각 지역에는 공유할 수 있는 자체 페이지가 있습니다.",
+      "searchLabel": "이름 또는 우편번호",
+      "searchPlaceholder": "이름이나 우편번호",
+      "searchButton": "검색",
+      "noHits": "“{query}”에 대한 결과가 없습니다.",
+      "postcodeOne": "우편번호 {postcode}는 이 지역에 있습니다:",
+      "postcodeMany": "우편번호 {postcode}는 {count}개 지역에 걸쳐 있습니다. 해당 지역을 고르세요:",
+      "nameHits": "{count, plural, one {지역 #곳} other {지역 #곳}}을 찾았습니다",
+      "hitIn": "{parent}의 {level}",
+      "localityShare": "{locality}: 주소의 {share, number, ::percent .##}",
+      "levelTitle": "{level}: {count, plural, one {#곳} other {#곳}}",
+      "levelLink": "{level}({count})",
+      "coverageLink": "지역 정보의 수록 범위와 각 출처의 최신 상태 →",
+      "worldLink": "모든 국가와 영토 →",
+      "taxLink": "지역별로 내게 될 세금 →",
+      "exploreLink": "숫자로 보는 스위스의 모든 기초자치단체: 표, 그리고 두 수치를 고르는 산점도 →",
+      "votesLink": "2015년 이후 모든 연방 국민투표에서 각 기초자치단체가 어떻게 투표했는지 →"
+    },
+    "compareLink": "다른 지역과 비교하기 →",
+    "compare": {
+      "title": "지역 비교",
+      "kicker": "지역을 나란히",
+      "metaTitle": "지역 비교 · 지역",
+      "metaDescription": "최대 네 지역을 나란히 놓아 보세요: 각 지역에서 내게 될 세금과 그것을 정하는 공식 수치.",
+      "intro": "최대 {limit}개 지역을 나란히 비교합니다. 각 주제는 법률이 모든 지역을 하나의 척도 위 어디에 두는지 보여 줍니다. 열면 조항을 볼 수 있고, 법률이 어떻게 집행되는지는 따로 보여 줍니다.",
+      "empty": "아직 비교할 것이 없습니다. 지금 있는 곳에서 시작하거나 위에서 지역을 추가하세요.",
+      "notFound": "{count, plural, one {이 링크의 지역 한 곳이 기록되어 있지 않아 제외했습니다.} other {이 링크의 지역 #곳이 기록되어 있지 않아 제외했습니다.}}",
+      "yourSituation": "나의 상황",
+      "yourSituationIn": "{pack}에서 나의 상황",
+      "household": "가구",
+      "amountPlaceholder": "예: 85000",
+      "privacy": "입력한 내용은 이 브라우저 탭에만 남습니다: Solon은 받지 않으며, 탭을 닫으면 사라집니다.",
+      "cheapest": "세금이 가장 낮은 곳: {place}, 연 {amount}.",
+      "caption": "선택한 지역을 나란히",
+      "placeIn": "{parent}의 {level}",
+      "money": "세금, {year}년",
+      "moneyEarlier": "세금, {year}년: 모든 수치가 공표된 가장 최근 연도",
+      "moneyNoYear": "세금",
+      "total": "연간 세금",
+      "rate": "소득의 {rate, number, ::percent .0}",
+      "lowest": "최저",
+      "more": "{amount} 더 많음",
+      "enterAmount": "위에 소득을 입력하세요",
+      "noModel": "{pack}의 세금 모델은 아직 없습니다",
+      "needsLowerPlace": "더 아래 단계({levels})에서 정해집니다: 그중 한 곳을 대신 비교하세요",
+      "notRecordedFor": "아직 기록되지 않음({levels})",
+      "error": "이 수치들을 합칠 수 없었습니다",
+      "doesNotApply": "해당 없음",
+      "multiplier": "{metric}({level})",
+      "notRecorded": "아직 기록되지 않음",
+      "taxedBy": "부과 주체",
+      "taxedByPlace": "{name}<small>({level})</small>",
+      "later": "아직 비교하지 않음",
+      "laterText": "참여 방법, 떠날 때 필요한 것, 지위와 규모는 데이터를 가져오는 대로 추가됩니다.",
+      "coverageLink": "지역 정보의 수록 범위 →",
+      "disclaimer": "공표된 세율표에 따른 추정치이며, 세금 부과 결정이 아닙니다.",
+      "act": "할 수 있는 일",
+      "perMonth": "매달 {amount}씩 따로 모아 두기",
+      "taxTitle": "내게 될 세금",
+      "picker": {
+        "label": "비교하는 지역",
+        "add": "지역 추가",
+        "addFirst": "첫 지역 추가",
+        "addShort": "추가",
+        "addNamed": "{place}을(를) 비교에 추가",
+        "added": "추가됨",
+        "remove": "{place}을(를) 비교에서 제거",
+        "levels": "다른 단계의 {place}",
+        "here": "지금 있는 곳에서 시작",
+        "locating": "현재 위치를 찾는 중…",
+        "locateFailed": "위치를 읽을 수 없었습니다. 아래에서 지역을 고르세요.",
+        "privacy": "위치는 이 기기에만 남습니다: Solon에는 국가만 묻습니다.",
+        "guessed": "브라우저 언어로 추정했습니다.",
+        "useLocation": "현재 위치 사용",
+        "searchLabel": "지역 찾기",
+        "searchPlaceholder": "도시, 칸톤, 국가 또는 우편번호",
+        "noHits": "“{query}”에 대한 결과가 없습니다.",
+        "hitIn": "{parent}의 {level}",
+        "nearby": "주변 지역",
+        "recent": "이전에 비교한 지역",
+        "suggested": "추천",
+        "full": "한 번에 비교할 수 있는 지역은 최대 {limit}곳입니다. 다른 지역을 추가하려면 하나를 제거하세요."
+      },
+      "law": {
+        "title": "법률의 내용",
+        "intro": "주제마다 질문 하나를 글로 쓴 척도로 답합니다. 왼쪽일수록 선택을 개인에게 더 많이 맡깁니다. 이것은 점수도, 더 낫고 못하다는 판정도 아닙니다.",
+        "enforced": "집행 방식",
+        "enforcedIntro": "경찰 등이 보고한 실제 활동을 법률과 따로 보여 줍니다.",
+        "freerEnd": "개인에게 가장 많이 맡김",
+        "lessFreeEnd": "개인에게 가장 적게 맡김",
+        "freest": "개인에게 가장 많이 맡기는 곳: {place}.",
+        "same": "비교한 지역들은 이 척도에서 같은 지점에 있습니다.",
+        "freerNote": "여기서 더 자유롭다는 것은 법률이 선택을 개인에게 더 많이 맡긴다는 뜻입니다. 이는 위에 글로 쓴 척도의 순서일 뿐 점수가 아닙니다: 각 지역은 자신의 문구가 놓는 자리에 있으며, 다른 척도라면 순서가 달라질 수 있습니다.",
+        "via": "{place}의 법률",
+        "about": "{place} 관련",
+        "words": "법률의 문구",
+        "open": "열린 채로 남은 부분:",
+        "atPublisher": "(발행처에서)",
+        "settled": "{by}이(가) 코딩하고 두 번째 검토자가 확인했습니다.",
+        "awaiting": "{by}이(가) 코딩했습니다. 아직 두 번째 검토자가 확인하지 않았습니다.",
+        "noEnforcement": "집행에 관한 진술을 아직 찾지 못했습니다.",
+        "period": "{from}부터 {to}까지",
+        "since": "{from}부터",
+        "read": "{on} 읽음",
+        "wanted": "이를 더 확실하게 할 것: {wanted}",
+        "confidence": {
+          "high": "신뢰도: 높음.",
+          "medium": "신뢰도: 보통.",
+          "low": "신뢰도: 낮음."
+        },
+        "noEnforcementAny": "이 지역들에서 이것이 어떻게 집행되는지에 관한 진술을 아직 찾지 못했습니다.",
+        "fewTitle": "지금까지 이 지역 중 한 곳만 코딩되었습니다",
+        "notCodedShort": "아직 코딩되지 않음",
+        "whyTitle": "근거: 조항과 그 문구",
+        "whyHint": "{count, plural, one {지역 #곳의 근거 법률과 척도} other {지역 #곳 각각의 근거 법률과 척도}}",
+        "scaleTitle": "척도",
+        "enforcedHint": "{count, plural, one {보고 #건, 법률과 따로} other {보고 #건, 법률과 따로}}",
+        "whySure": "{count, plural, one {확실성과 출처} other {확실성과 출처 #개}}",
+        "trust": {
+          "high": "높은 신뢰도",
+          "medium": "보통 신뢰도",
+          "low": "낮은 신뢰도"
+        }
+      },
+      "taxHint": "소득을 입력하면 지역별 추정치를 보여 줍니다",
+      "sourcesHint": "{count, plural, one {출처 #개, 날짜와 라이선스 포함} other {출처 #개, 각각 날짜와 라이선스 포함}}"
+    },
+    "map": {
+      "searchLabel": "주소, 지역 또는 우편번호 찾기",
+      "searchLabelNoAddress": "지역 또는 우편번호 찾기",
+      "searchPlaceholder": "예: Bahnhofstrasse 1, Zürich · Bern · 8001",
+      "searchPlaceholderNoAddress": "예: {example}",
+      "searchNote": "주소는 지도에서 찾기 위해 브라우저에서 {provider}(으)로 바로 전송됩니다. Solon은 주소를 보지 않습니다.",
+      "searchResults": "추천 결과",
+      "searchNothing": "결과 없음",
+      "searching": "검색 중…",
+      "searchPlaces": "지역",
+      "searchAddresses": "주소",
+      "postcodeIn": "우편번호 {postcode} · {localities}",
+      "viewLabel": "보기 방식",
+      "viewMap": "지도",
+      "viewList": "목록",
+      "mapLabel": "지도: {level}",
+      "zoomIn": "확대",
+      "zoomOut": "축소",
+      "loading": "지도를 불러오는 중…",
+      "loadError": "지도를 불러올 수 없었습니다. 아래의 검색과 둘러보기는 그대로 쓸 수 있습니다.",
+      "mapUnavailable": "이 브라우저에서는 지도를 그릴 수 없어 지역을 목록으로 보여 줍니다.",
+      "legend": "나의 상황 기준 연간 세금, {year}년",
+      "legendEarlier": "나의 상황 기준 연간 세금, {year}년(모든 수치가 공표된 가장 최근 연도)",
+      "legendExample": "예시 소득 {amount} 기준 연간 세금, {year}년. 내 소득을 입력하면 내가 낼 세금을 볼 수 있습니다.",
+      "legendRange": "{from} – {to}",
+      "notYet": "아직 기록되지 않음",
+      "rateExample": "예시 소득 {amount}의 {rate, number, ::percent .0}",
+      "rank": "{count, number}곳 중 낮은 순으로 {rank, number}번째: 가장 낮은 곳보다 {amount} 더 많음",
+      "cheapest": "지도 위 {count, number}곳 중 가장 낮음",
+      "open": "지역 열기",
+      "openPlace": "{place} 열기",
+      "close": "닫기",
+      "addCompare": "비교에 추가",
+      "inCompare": "비교에 포함됨",
+      "compareFull": "비교 목록이 가득 찼습니다",
+      "addressOutside": "{address}은(는) 이 지도의 어느 지역에도 속하지 않습니다.",
+      "listTitle": "{level}: {count, plural, one {#곳} other {#곳}}",
+      "sortLabel": "정렬",
+      "sortCheapest": "세금 낮은 순",
+      "sortDearest": "세금 높은 순",
+      "sortName": "이름순",
+      "showOnMap": "지도에서 보기",
+      "showOnMapNamed": "지도에서 {place} 보기",
+      "showAll": "{count, number}곳 모두 보기",
+      "trayLabel": "비교할 지역: {places}",
+      "trayClear": "비우기",
+      "trayCompare": "{count, plural, one {#곳 비교하기} other {#곳 비교하기}}"
+    },
+    "actions": {
+      "title": "할 수 있는 일",
+      "intro": "각 링크는 해당 기관의 공식 페이지를 엽니다.",
+      "due": "보통 {date, date, ::dMMMM}까지",
+      "dueSource": "출처",
+      "calendar": "기한을 캘린더에 추가",
+      "calendarEvent": "{action}: {place}",
+      "calendarSource": "날짜가 명시된 곳"
+    },
+    "ask": {
+      "title": "{place}에 묻기",
+      "starters": {
+        "one": "여기서 여우를 키우려면 허가가 필요한가요?",
+        "two": "여기서 세입자는 얼마나 미리 해지를 통지해야 하나요?",
+        "three": "여기서 소득에는 어떻게 세금이 부과되나요?"
+      },
+      "placeholder": "이곳의 법률에 대해 무엇이든 물어보세요: 임대, 일, 세금, 동물, 건축, 사업"
+    },
+    "summaryIn": "{place}의 {level}",
+    "share": {
+      "button": "공유",
+      "copied": "링크가 복사되었습니다"
+    },
+    "world": {
+      "title": "세계",
+      "kicker": "국가 또는 영토",
+      "claimed": "스스로 통치하며 국제연합 회원국이 아닙니다. <link>{claimant}</link>은(는) 이곳을 자국 영토의 일부로 봅니다.",
+      "claimedBy": "<link>{claimant}</link>은(는) 이곳을 자국 영토의 일부로 봅니다.",
+      "alsoClaimed": "<link>{claimant}</link>도 자국의 문서에서 이 땅을 자국 영토의 일부로 봅니다.",
+      "notYet": "Solon은 아직 {place}의 지역 정보를 보유하고 있지 않습니다.",
+      "coverage": "Solon이 지금까지 다루는 범위",
+      "metaDescription": "Solon의 {place}: Solon이 보유한 그곳의 법률과 그 안의 지역.",
+      "indexIntro": "모든 국가와 영토, 각각의 자체 페이지. 하나를 열어 Solon이 보유한 그곳의 법률과 그 안의 지역을 보세요.",
+      "heldPlaces": "{count, plural, =0 {지역 정보만 있음} one {지역 · 법률 #건} other {지역 · 법률 #건}}",
+      "groups": {
+        "state": "국제연합 회원국",
+        "observer": "옵서버 국가",
+        "self_governing": "국제연합 밖에서 스스로 통치하는 곳",
+        "territory": "영토",
+        "proclaimed": "선포된 국가",
+        "special": "특별 관할 지역",
+        "project": "새로운 관할 지역 프로젝트"
+      }
+    },
+    "law": {
+      "title": "법률",
+      "intro": "{place}에 적용되는 법률을 가까운 것부터 보여 줍니다. 하나를 열어 읽고 개정을 제안하세요.",
+      "none": "Solon은 아직 {place}의 법률을 보유하고 있지 않습니다.",
+      "count": "{count, plural, one {시행 중인 법률 #건} other {시행 중인 법률 #건}}",
+      "registered": "{count, plural, one {등록된 법령 #건} other {등록된 법령 #건}}",
+      "nothing": "아직 보유한 법률이 없습니다",
+      "textsNotHeld": "원문은 아직 보유하지 않았습니다.",
+      "moreRegistered": "{count, plural, one {등록된 법령 #건이 더 있으며} other {등록된 법령 #건이 더 있으며}}, 원문은 아직 보유하지 않았습니다.",
+      "below": "하위 단계({count})"
+    },
+    "parts": {
+      "title": "{place} 안의 지역",
+      "level": "{level}({count})"
+    },
+    "record": {
+      "title": "이름, 식별 코드, 출처",
+      "hint": "{count, plural, one {출처 #개} other {출처 #개}}, 다른 이름, 공식 식별 코드"
+    },
+    "taxMap": {
+      "title": "지역별 세금",
+      "intro": "국가를 고르고 소득을 입력하세요: 그 안의 모든 지역이 그곳에서 내게 될 세금에 따라 색칠됩니다. 입력한 내용은 이 브라우저 탭에만 남습니다.",
+      "back": "모든 지역"
+    },
+    "contested": {
+      "kicker": "분쟁 중인 법률",
+      "title": "{place}: 두 개의 법체계",
+      "intro": "{place}은(는) 스스로 통치하며, {claimant}은(는) 이곳을 자국 영토의 일부로 봅니다. 같은 질문에 대해 각 측의 문서가 말하는 내용을 인용과 출처와 함께 보여 줍니다. Solon은 어느 쪽이 옳은지 말하지 않습니다.",
+      "introArea": "{claimants}은(는) 각자 자국의 문서에서 {place}을(를) 자국 영토의 일부로 봅니다. 같은 질문에 대해 각 측의 문서가 말하는 내용을 인용과 출처와 함께 보여 줍니다. Solon은 어느 쪽이 옳은지 말하지 않습니다.",
+      "indexTitle": "영유권 분쟁 지역: 법률 비교",
+      "indexIntro": "스스로 통치하지만 다른 국가가 자국 영토의 일부로 보는 지역, 그리고 두 국가가 각자 자국의 것으로 보는 땅. 각각 법체계를 질문별로, 각 측의 문구 그대로 나란히 보여 줍니다.",
+      "claimedBy": "{claimant}이(가) 영유권을 주장",
+      "compare": "{claimant}의 법률과 질문별로 비교하기",
+      "progress": "지금까지 질문 {topics}개 중 {compared}개에 양측의 문구가 있습니다.",
+      "progressShort": "{topics}개 중 {compared}개 비교됨",
+      "role": {
+        "governs": "이 지역을 통치함",
+        "claims": "자국 영토의 일부로 봄",
+        "administers": "아래 출처에 따르면 이 지역을 관리함"
+      },
+      "readLaw": "Solon에서 {side}의 법률 읽기",
+      "lawNotHeld": "Solon은 아직 {side}의 법률을 보유하고 있지 않습니다. 아래 문구는 각각 아래에 표시된 페이지에서 인용했습니다.",
+      "gap": "이 질문에 대해 {side} 측 자료는 아직 읽지 않았습니다.",
+      "translation": "번역:",
+      "translatedBy": "번역: {translator}",
+      "read": "{date} 읽음",
+      "actTitle": "개정 제안하기",
+      "actIntro": "한쪽의 규칙이 더 낫다고 생각하거나 법률을 바꾸고 싶으신가요? Solon에서 법률을 열고, 조항을 골라 원하는 문구를 쓰세요: 공포된 원문과 대조한 수정 대조표로 보여 주고, 다른 사람들이 지지할 수 있으며, 그 법률이 공식적으로 어떻게 개정되는지 페이지에 안내합니다. 여기서의 지지는 증거일 뿐, 결코 법률이 아닙니다.",
+      "methodTitle": "이 비교를 만드는 방법",
+      "method": "모든 문장은 누군가 실제로 연 페이지에서 인용했으며, 읽은 날짜가 함께 표시됩니다. 번역 옆에는 항상 원문을 보여 주고, 프로그램이 매주 각 페이지를 다시 읽어 사라진 문구를 표시합니다. 질문은 모든 지역에 같습니다. 항상 통치하는 측을 먼저, 그다음 영유권을 주장하는 측을 보여 줍니다. 두 국가가 각각 그 땅의 영유권을 주장하는 경우에는 알파벳 순서로 나열합니다. 읽은 것이 없으면 페이지에 그렇게 표시합니다.",
+      "all": "모든 영유권 분쟁 지역",
+      "proposeChange": "이 조항의 개정 제안하기",
+      "money": {
+        "title": "공공 예산의 기반",
+        "notRead": "{side}의 예산은 아직 읽지 않았습니다.",
+        "open": "{side}의 전체 예산"
+      },
+      "proposeLaw": "{side}의 법률 개정 제안하기",
+      "introLayered": "누가 {place}을(를) 통치하고, 누가 관리하며, 누가 자국 영토의 일부로 보는지를 각 역할의 근거가 되는 문구와 함께 보여 줍니다. 이어서 같은 질문에 대해 각 측의 문서가 말하는 내용을 인용과 출처와 함께 보여 줍니다. Solon은 어느 쪽이 옳은지 말하지 않습니다.",
+      "forZones": "해당 구역: {zones}",
+      "basisTitle": "이것의 근거",
+      "zonesTitle": "출처가 구분하는 구역",
+      "zonesIntro": "위의 각 측 역할은 인용된 협정이 정의한 이 구역들에 대해 명시된 것입니다.",
+      "describedTitle": "다른 곳에서의 설명",
+      "describedIntro": "각 인용문 위에 표시된 기관의 문구입니다: Solon의 말이 아니라 그 기관의 말입니다.",
+      "compareLayered": "누가 통치하고 누가 영유권을 주장하는지, 그리고 그 법률을 나란히",
+      "listsPlaces": "{side}이(가) 여기에 나열한 지역"
+    },
+    "profile": {
+      "title": "한눈에 보기",
+      "kinds": {
+        "state": "{date}부터 국제연합 회원국입니다.",
+        "observer": "국제연합의 비회원 옵서버 국가입니다.",
+        "self_governing": "스스로 통치하며 국제연합 회원국이 아닙니다.",
+        "territory": "국제연합 회원국이 아닙니다.",
+        "territoryOf": "국제연합 회원국이 아닙니다. Wikidata는 이곳을 {country} 아래에 분류합니다.",
+        "proclaimed": "설립자들이 국가로 선포했습니다. 국제연합 회원국이 아닙니다.",
+        "special": "{country} 안에 자체 법률을 가진 관할 지역입니다.",
+        "specialNoCountry": "한 국가 안에 자체 법률을 가진 관할 지역입니다.",
+        "project": "새로운 관할 지역을 만드는 프로젝트입니다."
+      },
+      "kicker": {
+        "state": "국가",
+        "observer": "옵서버 국가",
+        "self_governing": "스스로 통치",
+        "territory": "영토",
+        "proclaimed": "선포된 국가",
+        "special": "특별 관할 지역",
+        "project": "새로운 관할 지역 프로젝트"
+      },
+      "facts": {
+        "capital": "수도",
+        "population": "인구",
+        "area": "면적",
+        "languages": "공용어",
+        "currency": "통화",
+        "government": "정부 형태",
+        "headOfState": "국가원수",
+        "headOfGovernment": "정부수반",
+        "founded": "설립 또는 선포",
+        "unSince": "국제연합 가입",
+        "website": "웹사이트"
+      },
+      "constitution": "헌법 읽기",
+      "noConstitution": "Solon은 아직 이곳의 헌법을 보유하고 있지 않습니다.",
+      "allLaw": "Solon에 있는 이곳의 모든 법률",
+      "routes": "{count, plural, =0 {Solon은 아직 이곳의 법률이 공식적으로 어떻게 개정되는지 모릅니다.} one {법률을 개정하는 공식 방법 #가지, 출처와 함께 명시.} other {법률을 개정하는 공식 방법 #가지, 각각 출처와 함께 명시.}}",
+      "source": "사실 정보는 <wikidata>Wikidata</wikidata>에서 {date}에 읽었으며, 회원 자격은 <un>국제연합 목록</un>에 따릅니다. 각 지역 유형은 그곳이 하는 일을 말할 뿐, 그 주장이 옳은지는 말하지 않습니다.",
+      "rule": "선포된 국가는 하나의 규칙으로 나열합니다: Wikidata가 마이크로네이션으로 분류하고, 해체되지 않았으며, 최소 30개 언어판 Wikipedia에 문서가 있는 곳입니다."
+    },
+    "photoCredit": "사진: {author} · {license}",
+    "figures": {
+      "title": "측정치",
+      "intro": "거의 모든 나라에 대해 공표되는 수치에서 {place}의 위치. 각각을 열면 시계열과 출처를 볼 수 있습니다.",
+      "groups": {
+        "state": "국가가 걷고 쓰는 것",
+        "governance": "측정된 통치 방식",
+        "safety": "안전"
+      },
+      "position": "{year}년 다른 {count}개국 중 {percent}%보다 높음",
+      "trend": "{from} 이후 {label}",
+      "source": "{publisher}, {year}",
+      "highest": "{year}년 {count}개국 중 가장 높음",
+      "lowest": "{year}년 {count}개국 중 가장 낮음"
+    },
+    "change": {
+      "title": "법률을 개정하는 방법",
+      "intro": "입법부만이 아니라 법률이 적용되는 사람들이 이곳의 법률을 바꿀 수 있는 공식 방법을, 그것을 정한 조항에서 가져왔습니다."
+    },
+    "recent": {
+      "title": "최근 바뀐 것",
+      "intro": "지난 12개월 동안 {place}과(와) 그 상위 지역의 {count, plural, one {법률 #건} other {법률 #건}}이 시행되었습니다. 가장 최근 것:",
+      "new": "신규, {date}부터 시행",
+      "amended": "개정, {date}부터 시행",
+      "more": "{count, plural, one {#건 더} other {#건 더}}"
+    },
+    "explore": {
+      "title": "숫자로 보는 스위스 기초자치단체",
+      "intro": "스위스의 모든 기초자치단체를 연방통계청이 공표하는 수치와 함께 보여 줍니다: 누가 사는지, 일자리가 얼마나 있는지, 얼마나 짓고 있는지, 어떻게 투표하는지. 어떤 열로든 표를 정렬하거나, 두 수치를 골라 서로 대비해 그려 기초자치단체들이 어떻게 분포하는지 보세요.",
+      "xLabel": "가로축",
+      "yLabel": "세로축",
+      "show": "보기",
+      "empty": "두 수치를 모두 가진 기초자치단체가 아직 없습니다.",
+      "logScale": "로그 척도",
+      "plotLabel": "기초자치단체 {count}곳: {x} 대비 {y}",
+      "caption": "두 수치를 모두 가진 기초자치단체마다 점 하나({count}곳). 점에 마우스를 올리면 이름이 보이고, 표에서 기초자치단체를 고르면 표시됩니다.",
+      "correlation": "전체 상관계수: r = {r}. 상관관계는 수치가 함께 움직인다는 뜻이지, 하나가 다른 하나의 원인이라는 뜻이 아닙니다.",
+      "tableCaption": "기초자치단체 {count}곳 중 {shown}곳",
+      "commune": "기초자치단체",
+      "onPlot": "그래프에 표시",
+      "showAll": "기초자치단체 {count}곳 모두 보기",
+      "source": "출처: {publisher}, {date} 읽음.",
+      "sourceLink": "발행처의 표",
+      "back": "모든 지역",
+      "columns": {
+        "population": "주민 수",
+        "growth": "2020년 이후 변화",
+        "foreign": "외국 국적자",
+        "aged65": "65세 이상",
+        "jobs": "주민 100명당 일자리",
+        "housing": "주민 1,000명당 연간 신축 주택",
+        "party-svp": "SVP",
+        "party-sp": "SP",
+        "party-mitte": "중도당",
+        "party-fdp": "FDP",
+        "party-gruene": "녹색당",
+        "party-glp": "녹색자유당",
+        "tax": "과세 소득 {amount}에 대한 소득세"
+      },
+      "voteColumn": "{date}: {title}",
+      "figures": "수치",
+      "votes": "연방 국민투표",
+      "voteAccepted": "{date} 투표: 가결, 전국 찬성 {yes} %.",
+      "voteRejected": "{date} 투표: 부결, 전국 찬성 {yes} %.",
+      "allVotes": "모든 연방 투표 →",
+      "voteAxis": "찬성, {date} 투표",
+      "parties": "2023년 국민의회 선거: 정당 득표율",
+      "partyColumn": "{party}, 국민의회 선거",
+      "taxNote": "세금 열은 각 칸톤과 기초자치단체가 공표한 세율로 Solon이 직접 추정한, 교회세가 없는 1인 가구의 연방·칸톤·기초자치단체 소득세입니다. 세금 지도에서 내 소득을 입력해 보세요.",
+      "taxMap": "세금 지도 →"
+    },
+    "votes": {
+      "title": "연방 국민투표",
+      "intro": "2015년 이후 모든 연방 국민투표를, 국민의 찬성률, 두 가지가 모두 필요했던 경우의 칸톤 결과, 그리고 각 기초자치단체의 투표 결과와 함께 보여 줍니다. 안건을 열면 모든 기초자치단체의 결과를 그 수치와 나란히 볼 수 있습니다.",
+      "summary": "투표일 {days}일에 안건 {count}건, 그중 {accepted}건 가결.",
+      "accepted": "가결",
+      "rejected": "부결",
+      "yes": "찬성 {yes}",
+      "cantons": "칸톤 {yes} 대 {no}",
+      "turnout": "투표율 {turnout}",
+      "provisional": "잠정 결과",
+      "next": "다음 투표일: {date}",
+      "source": "결과: 연방통계청(FSO), 연방 국민투표, 현재 기준 기초자치단체별. 재외 투표는 칸톤별로 집계되며 기초자치단체별로는 표시되지 않습니다.",
+      "explore": "숫자로 보는 모든 기초자치단체",
+      "deciding": "결선 질문: {share}이(가) 국민발안을 선호",
+      "event": "누가 어떤 입장이었는지, 그리고 관련 수치"
+    },
+    "communeData": {
+      "title": "숫자로 보는 {place}",
+      "rank": "{of}곳 중 {rank}위, 높은 순({year})",
+      "votesTitle": "{place}의 투표 결과",
+      "along": "연방 투표 {count}건 중 {along}건에서 {place}의 다수가 국민 전체와 같은 쪽으로 투표했습니다.",
+      "date": "날짜",
+      "proposal": "안건",
+      "here": "이곳 찬성",
+      "country": "전국 찬성",
+      "moreVotes": "이전 투표 {count}건",
+      "explore": "모든 기초자치단체와 비교",
+      "allVotes": "모든 연방 투표"
+    },
+    "glance": {
+      "label": "숫자로 보는 이 지역",
+      "laws": "{count, plural, one {이곳에서 시행 중인 법률} other {이곳에서 시행 중인 법률}}",
+      "changed": "{count, plural, one {지난 12개월 동안 시행됨} other {지난 12개월 동안 시행됨}}",
+      "routes": "{count, plural, one {개정하는 공식 방법} other {개정하는 공식 방법}}",
+      "places": "{count, plural, one {하위 지역} other {하위 지역}}"
+    },
+    "people": {
+      "title": "이곳에서 활동하는 모임",
+      "lead": "{place} 또는 그 안의 지역을 위해 설립된 모임입니다. 각 모임은 자체 규칙에 따라 결정하고, 공개 기록을 유지하며, {place}을(를) 통치하는 기관이 아니라 회원들을 대변합니다.",
+      "empty": "아직 {place}을(를) 위한 모임을 만든 사람이 없습니다. 모임은 함께 결정하고, 누구나 확인할 수 있는 공개 기록을 유지하며, 결정한 내용을 기관에 전달할 수 있습니다.",
+      "members": "{n, plural, one {회원 #명} other {회원 #명}}",
+      "open": "{n, plural, one {진행 중인 제안 #건} other {진행 중인 제안 #건}}",
+      "within": "{place} 안",
+      "more": "{n, plural, one {외 #개} other {외 #개}}",
+      "startTown": "{place}을(를) 위한 시민 모임 만들기",
+      "startFund": "{place}을(를) 위한 지역 기금 만들기",
+      "fundNote": "지역 기금: 사람들이 법이 걷는 것과 별도로 자기 지역에 보내고, 스스로 쓰임새를 결정하는 돈입니다.",
+      "kinds": {
+        "circle": "서클",
+        "family": "가족",
+        "association": "협회",
+        "cooperative": "협동조합",
+        "collective": "공동체",
+        "company": "회사",
+        "guild": "길드",
+        "dao": "DAO",
+        "town": "시민 모임",
+        "charter_city": "차터 시티",
+        "network_state": "네트워크 국가",
+        "local_fund": "지역 기금"
+      }
+    },
+    "needs": {
+      "title": "어떤 도움이 필요하세요?",
+      "lead": "지금 겪고 있는 일을 고르세요. 우리의 법률 에이전트 Causius가 {place}에 대한 사건을 엽니다: 적용되는 규칙을 찾고, 기한을 관리하고, 보낼 문서의 초안을 씁니다. 무엇을 보낼지는 여러분이 결정합니다.",
+      "causius": "causius.orangecat.ch에서 제공합니다. 법률 정보이며 법률 자문이 아닙니다. 변호사가 필요한 경우에는 알려 드립니다.",
+      "ask": "이곳의 법률에 묻기",
+      "organise": "{place}에서 다른 사람들과 함께 활동하기",
+      "items": {
+        "own-account": "체류 허가 종류와 관계없이 자영업 하기",
+        "rent-increase": "임대료 인상",
+        "debt-collection": "채권 추심 통지",
+        "dismissal": "직장 해고",
+        "tax-assessment": "세금 부과 결정",
+        "insurance-refusal": "보험 거절",
+        "association": "협회 설립"
+      },
+      "start": "자영업 또는 회사 시작하기",
+      "startHint": "단계별 순서, 비용, 소요 시간, 관련 법률"
+    },
+    "fund": {
+      "title": "누구에게 낼지 고르세요",
+      "lead": "{place} 또는 그것이 속한 지역의 주민 기금에 자발적으로 기부하세요. 각 기금의 회원들이 공개 기록에서 쓰임새를 결정합니다. 법이 걷는 것에 더해서이며, 결코 그것을 대신하지 않습니다.",
+      "noFund": "아직 기금 없음",
+      "start": "{place}을(를) 위한 기금 만들기",
+      "give": "{fund}에 기부하기",
+      "noWallet": "{fund}: 아직 지갑 없음",
+      "splitTitle": "{place} 사람들의 선택",
+      "split": "동네 {locality} %, 지역 {region} %, 국가 {nation} % · {count, plural, one {#명} other {#명}}",
+      "noSplit": "아직 {place}에서 의견을 낸 사람이 충분하지 않습니다.",
+      "declare": "내 몫을 어떻게 나눌지 밝히기",
+      "caveat": "배분 의견과 기부는 법이 걷는 금액이나 그 쓰임새를 결코 바꾸지 않습니다."
+    }
+  },
+  "AuthError": {
+    "metaTitle": "로그인이 완료되지 않았습니다",
+    "kicker": "내 계정",
+    "deniedTitle": "OrangeCat 계정에 이메일이 필요합니다",
+    "deniedLede": "Solon은 누가 무엇을 결정했는지 보여 주므로, 이곳의 모든 계정에는 이메일이 필요합니다. OrangeCat 계정에 이메일을 추가한 뒤 돌아와서 계속하세요. 그곳에서 이미 한 모든 것은 그대로 남습니다.",
+    "addEmail": "OrangeCat에서 이메일 추가하기",
+    "failedTitle": "로그인이 완료되지 않았습니다",
+    "failedLede": "Solon과 OrangeCat 사이에서 문제가 생겼습니다. 보통 다시 시도하면 해결됩니다.",
+    "tryAgain": "다시 시도",
+    "back": "Solon으로 돌아가기",
+    "readFreely": "Solon의 어떤 내용이든 읽는 데는 계정이 필요 없습니다."
+  },
+  "Law": {
+    "coverage": {
+      "metaTitle": "법률 수록 범위",
+      "metaDescription": "Solon이 보유한 법률을 기관별로 데이터에서 집계했습니다.",
+      "kicker": "법률",
+      "title": "Solon이 보유한 법률",
+      "intro": "{date}에 발행처에서 읽은 데이터로 집계했습니다: 각 기관의 법령과, 그중 Solon이 원문을 보유한 수.",
+      "neverRetrieved": "등록부를 아직 읽지 않았습니다.",
+      "totals": "건의 법령이 시행 중입니다. {notInForce}건은 더 이상 시행되지 않는 것으로 등재되어 있습니다. 원문 보유: {withText}건.",
+      "authorities": "기관",
+      "row": "시행 중 {inForce} · 비시행 {notInForce}",
+      "rowNotStated": "시행 중 {inForce} · 비시행 {notInForce} · 발행처가 상태를 밝히지 않음 {notStated}",
+      "totalsNotStated": "{notStated}{count, plural, one {건의 법령이 더} other {건의 법령이 더}} 시행 여부를 밝히지 않는 발행처에 등재되어 있습니다.",
+      "note": "기초자치단체는 모음 단위로 하나씩 추가되며, 지금까지 보유한 곳은 위 목록에 있습니다.",
+      "readLink": "법령 찾아 읽기 →"
+    },
+    "index": {
+      "metaTitle": "법률 찾기",
+      "metaDescription": "Solon이 법률을 보유한 모든 지역에서 제목이나 번호로 법령을 찾고, 발행처가 쓴 그대로 읽으세요.",
+      "kicker": "법률",
+      "title": "법률 찾기",
+      "intro": "연방, 칸톤, 기초자치단체를 아우르는 Solon의 모든 법률을 검색하세요. 찾는 것을 쉬운 말로 입력하거나, 사는 지역에서 시작하세요.",
+      "searchPlaceholder": "예: 임대료 인상, 개 세금, 건축 허가",
+      "authorityLabel": "어느 곳의 법률",
+      "anyAuthority": "전체 검색",
+      "searchButton": "검색",
+      "noHits": "결과가 없습니다.",
+      "hits": "{count, plural, one {법령 #건} other {법령 #건}}을 찾았습니다",
+      "notInForce": "시행되지 않음",
+      "statusNotStated": "발행처가 상태를 밝히지 않음",
+      "coverageLink": "데이터에서 집계한 등록부 목록 →",
+      "askLink": "법률에 질문하기 →",
+      "searchLabel": "무엇을 찾으세요?",
+      "onlyIn": "{place}에서만 검색합니다.",
+      "examplesTitle": "예시:",
+      "examples": {
+        "one": "임대료 인상",
+        "two": "개 세금",
+        "three": "건축 허가"
+      },
+      "titleHits": "{count, plural, one {이 이름의 법률 #건} other {이 이름의 법률 #건}}",
+      "textHits": "법률 원문에 이 내용이 나오는 곳",
+      "browseTitle": "또는 지역에서 시작하기",
+      "browseHint": "사는 곳에서 시작하세요. 그곳에는 칸톤과 연방의 법률도 함께 적용됩니다.",
+      "placeActs": "{count, plural, one {법령 #건} other {법령 #건}}",
+      "communes": "{count, plural, one {기초자치단체 #곳} other {기초자치단체 #곳}}",
+      "didYouMean": "혹시 이것을 찾으세요:",
+      "held": "{places}개 지역의 법률 {acts}건, 모두 쉬운 말로 검색할 수 있습니다.",
+      "allPlaces": "{count, plural, one {지역 #곳 더} other {지역 #곳 더}}",
+      "regionsTitle": "칸톤, 주, 기초자치단체",
+      "regionsHint": "{count, plural, one {국가 아래 지역 #곳} other {국가 아래 지역 #곳}}"
+    },
+    "act": {
+      "kicker": "법률",
+      "atPublisher": "발행처에서 열기 →",
+      "inForceSince": "발행처에 따르면 {date}부터 시행 중입니다.",
+      "readOn": "발행처는 이 버전이 언제부터 적용되는지 밝히지 않습니다. {date}에 읽었습니다.",
+      "copy": "{date}에 읽은 사본.",
+      "copyKeptBy": "{keeper}이(가) 보관하는 문구이며, 발행처 자체의 사본이 아닙니다.",
+      "copyFrom": "읽어 온 페이지",
+      "copyArchived": "발행처 사이트가 Solon의 리더를 거부해, {captured}의 Internet Archive 사본에서 {date}에 읽은 사본입니다. 발행처 자체의 사본이 아닙니다.",
+      "copyArchivedFrom": "읽어 온 보관 사본",
+      "noText": "이 법령의 원문은 아직 보유하지 않았습니다.",
+      "provisions": "조항",
+      "provisionCount": "{count, plural, one {조항 #개} other {조항 #개}}",
+      "pages": "페이지",
+      "previous": "← 이전",
+      "next": "다음 →",
+      "pageOf": "{pages}페이지 중 {page}페이지",
+      "back": "← 다른 법률 찾기",
+      "trail": "현재 위치",
+      "askAbout": "이 법률에 대해 묻기",
+      "morePlace": "{place}의 다른 법률",
+      "asMarkdown": "기계용: Markdown",
+      "titleDerived": "이 제목은 Solon이 법령의 마지막 문장들로 만들었습니다. 발행처는 법령 유형 외에 제목을 붙이지 않았습니다.",
+      "contents": "{count, plural, one {목차: 조항 #개} other {목차: 조항 #개}}",
+      "translatedNote": "읽기용 기계 번역({from} → {to})입니다. 정본만이 법률입니다.",
+      "originalNote": "정본({from}).",
+      "showOriginal": "정본 보기({from})",
+      "showTranslation": "번역 보기({to})",
+      "translate": "이 페이지 번역하기",
+      "translating": "이 페이지를 번역하는 중…",
+      "translationFailed": "지금은 이 페이지를 번역할 수 없어 정본을 보여 드립니다."
+    },
+    "kinds": {
+      "constitution": "헌법",
+      "statute": "법률",
+      "ordinance": "시행령",
+      "decree": "명령",
+      "notice": "고시",
+      "regulation": "규칙",
+      "directive": "지침",
+      "treaty": "조약",
+      "intercantonal_agreement": "칸톤 간 협약",
+      "communal_act": "기초자치단체 법령",
+      "other": "기타"
+    },
+    "ask": {
+      "metaTitle": "법률에 묻기",
+      "title": "법률에 묻기",
+      "description": "어떤 언어로든 쉬운 말로, 입력하거나 말로 물어보세요. 답변은 Solon이 보유한 법률의 공포된 원문(스위스와 칸톤, 리히텐슈타인, 오스트리아, 독일, 영국, 유럽연합, 룩셈부르크, 에스토니아 등, 수록 범위 참조)에서 나오며, 근거가 되는 조항을 밝힙니다. 무언가가 어디서 허용되는지 물으면 지도로 답합니다.",
+      "placeholder": "Graubünden에서 여우를 키우는 것은 합법인가요?",
+      "new": "새 대화",
+      "footnote": "공포된 원문에 근거한 법률 정보이며, 개별 사안에 대한 자문이 아닙니다. 출처를 확인하세요.",
+      "startersTitle": "법률은 뭐라고 하나요?",
+      "starters": {
+        "one": "Graubünden에서 여우를 키우는 것은 합법인가요?",
+        "two": "Bern에서 세입자는 얼마나 미리 해지를 통지해야 하나요?",
+        "three": "Zürich의 집주인은 임대 기간 중에 임대료를 올릴 수 있나요?"
+      },
+      "steps": {
+        "plan": "어떤 법률이 적용되는지 파악하는 중",
+        "search": "조항을 검색하는 중",
+        "write": "답변을 작성하는 중",
+        "check": "어떤 조항이 적용되는지 확인하는 중",
+        "research": "더 찾아보는 중: 웹과 인용된 조항"
+      },
+      "failed": "Solon이 답하지 못했습니다. 다시 시도하거나 법률을 직접 검색하세요.",
+      "findLaw": "법률 찾기",
+      "coverage": "등록부에 있는 것",
+      "activity": {
+        "web": "웹 검색: {detail}",
+        "read": "읽음: {detail}",
+        "law": "읽음: {detail}",
+        "search": "법률 재검색: {detail}"
+      },
+      "survey": {
+        "title": "법률이 허용하는 곳",
+        "caption": "Solon이 읽은 조항에 따라 각 지역의 법률이 정한 내용",
+        "open": "조항 읽기",
+        "from": "{place} 법률에 따름: 자체 규정을 찾지 못함",
+        "none": "Solon이 보유한 법률에서 다음 지역에 대해 찾은 것이 없습니다: {places}. 이것은 그 지역들에 대한 답이 아닙니다.",
+        "verdict": {
+          "allowed": "허용",
+          "permit": "허가 시 허용",
+          "unclear": "찾은 원문으로는 정해지지 않음",
+          "forbidden": "금지",
+          "none": "찾은 것 없음"
+        }
+      }
+    },
+    "place": {
+      "metaTitle": "{place}의 법률",
+      "metaDescription": "Solon이 보유한 {place}의 시행 중인 모든 법령, 그리고 그곳에도 적용되는 법률을 가진 지역.",
+      "title": "{place}의 법률",
+      "alsoApplies": "이 지역들의 법률도 이곳에 적용됩니다:",
+      "filterLabel": "제목에서 단어 찾기",
+      "filterPlaceholder": "예: 개, 건축, 세금",
+      "empty": "일치하는 법령이 없습니다.",
+      "askTitle": "{place}에 묻기",
+      "askPlaceholder": "이곳의 법률에 대해 무엇이든 물어보세요: 임대, 일, 세금, 동물, 건축, 사업",
+      "askStarters": {
+        "one": "여기서 여우를 키우려면 허가가 필요한가요?",
+        "two": "여기서 세입자는 얼마나 미리 해지를 통지해야 하나요?",
+        "three": "여기서 소득에는 어떻게 세금이 부과되나요?"
+      }
+    },
+    "globe": {
+      "label": "지구본: Solon이 법률을 보유한 모든 지역을 보유량에 따라 색칠",
+      "held": "{name}: 시행 중인 법령 {count, number}건",
+      "none": "{name}: 아직 법률 없음",
+      "zoomIn": "확대",
+      "zoomOut": "축소",
+      "home": "지구 전체로 돌아가기",
+      "credit": "윤곽과 이름: Natural Earth와 미국 인구조사국, 퍼블릭 도메인. 도시: GeoNames, CC BY 4.0. 지역을 탭하면 한 단계 안으로, 뒤로를 누르면 위로 갑니다. 옆으로 끌어 돌리고, 손가락을 오므리거나 + 와 − 로 확대·축소하세요.",
+      "title": "모든 지역, 그 법률",
+      "body": "색칠된 지역은 Solon이 법률을 보유한 곳이며, 많을수록 진합니다. 지구본을 돌리고 지역을 탭해 그 법률을 조항별로 읽어 보세요."
+    },
+    "authority": {
+      "intercantonal": "칸톤 공동",
+      "eu": "유럽연합"
+    }
+  },
+  "LostPassword": {
+    "title": "비밀번호를 잊으셨나요?",
+    "lede": "이 Solon은 아직 이메일을 보낼 수 없어, 링크로 비밀번호를 재설정할 수 없습니다.",
+    "passkey": "계정에 패스키를 추가했다면 위에서 패스키로 로그인하세요.",
+    "orangecat": "계정이 OrangeCat과 연결되어 있다면 위에서 OrangeCat으로 계속하세요.",
+    "contact": "그 밖의 경우에는 계정에 등록된 주소에서 <mail>{email}</mail>로 메일을 보내 주세요."
+  },
+  "Structures": {
+    "metaTitle": "법인 형태 나란히 보기",
+    "kicker": "법인 형태",
+    "title": "법인 형태를 나란히",
+    "description": "리히텐슈타인의 재단, 영조물법인(Anstalt), 주식회사, 그리고 스위스 주식회사: 각각에 대해 법률이 말하는 내용을 항목별로 보여 줍니다. 모든 사실은 해당 조항을 인용하며, 이 페이지를 열 때마다 Solon이 보유한 법률과 대조해 확인합니다.",
+    "notAdvice": "이것은 법률의 내용을 밝힐 뿐 자문이 아닙니다: 어떤 형태가 맞는지는 자격을 갖춘 신탁 전문가, 변호사, 세무사가 판단할 일입니다.",
+    "kindsTitle": "비교하는 형태",
+    "readAct": "법령 읽기",
+    "ask": "법률에 대해 묻기",
+    "missing": "아직 기재되지 않음",
+    "source": "{count, plural, one {해당 조항} other {해당 조항 #개}}",
+    "amended": "이 조항은 읽은 뒤 개정되었지만, 이 문구는 여전히 남아 있습니다.",
+    "kinds": {
+      "liFoundation": "재단(Stiftung)",
+      "liEstablishment": "영조물법인(Anstalt)",
+      "liCompany": "주식회사(AG)",
+      "chCompany": "주식회사(AG)"
+    },
+    "places": {
+      "liechtenstein": "리히텐슈타인",
+      "switzerland": "스위스"
+    },
+    "rows": {
+      "founders": "설립할 수 있는 사람",
+      "minimumCapital": "최저 자본금",
+      "register": "공적 등기부",
+      "qualifiedMember": "이사회의 자격 보유 구성원",
+      "supervision": "감독",
+      "liability": "채무에 대한 책임",
+      "profitTax": "이익에 대한 세금",
+      "minimumTax": "연간 최저 세금",
+      "privateWealth": "개인 자산만 보유하는 경우",
+      "taxReturn": "세금 신고 기한",
+      "annualAccounts": "연간 결산"
+    },
+    "scopes": {
+      "federal": "연방 {rate}"
+    },
+    "values": {
+      "naturalOrLegalPersons": "하나 이상의 자연인 또는 법인",
+      "oneOrMoreFounders": "한 명 이상의 설립자",
+      "oneOrMorePersonsOrCompanies": "한 명 이상의 개인 또는 상사 회사",
+      "registeredOrNoticeDeposited": "법률이 요구하는 경우 상업등기부(Handelsregister)에 등기하며, 그 밖의 경우 설립 신고서를 제출합니다",
+      "registered": "상업등기부에 등기",
+      "existsOnceRegistered": "상업등기부에 등기하며, 그때부터만 존재합니다",
+      "charitableOrByChoice": "공익 목적이거나 설립 증서에 정한 경우 감독을 받습니다",
+      "ownAssetsOnly": "자기 자산만",
+      "minimumTaxOnly": "개인 자산 구조의 요건을 충족하면 최저 세금만",
+      "licensedTrusteeOnBoard": "업무 집행 구성원 중 최소 한 명은 신탁업법에 따른 자격을 보유해야 합니다",
+      "byDateSetYearly": "세무 당국이 매년 정하는 날짜까지이며, 서면 요청으로 연장할 수 있습니다",
+      "withinSixMonths": "회계연도 종료 후 6개월 이내, 정기 총회에서 승인"
+    }
+  },
+  "AskSolon": {
+    "title": "Solon에게 묻기",
+    "description": "규칙을 이해하고, 결정 방식을 비교하거나, 아이디어를 제안 초안으로 만들어 보세요.",
+    "status": "거버넌스 규칙을 읽는 중",
+    "starters": {
+      "one": "누가 무엇을 결정할 수 있나요?",
+      "two": "거버넌스 프로필 비교하기",
+      "three": "제안 초안 작성 도와주세요"
+    },
+    "startersTitle": "다음 결정을 더 분명하게 만드세요.",
+    "placeholder": "결정에 대해 묻거나 제안 초안을 작성하세요…",
+    "draftsNote": "초안은 결정이 아닙니다.",
+    "signInLink": "로그인하고 Solon에게 묻기",
+    "methods": "투표 규칙 읽기",
+    "record": "결정 기록 읽기",
+    "errors": {
+      "failed": "Solon이 답하지 못했어요. 다시 시도하세요.",
+      "signIn": "Solon에게 물으려면 로그인하세요. 로그인 후 이곳으로 돌아옵니다.",
+      "tooLong": "대화가 너무 깁니다. 새 대화를 시작하세요.",
+      "rateLimited": "몇 분 기다린 뒤 다시 물어 주세요.",
+      "unavailable": "지금은 Solon의 AI를 사용할 수 없습니다. 아래에서 규칙을 읽거나 제안 초안을 작성할 수는 있습니다.",
+      "noAnswer": "답변이 도착하지 않았어요. 다시 시도하세요.",
+      "interrupted": "답변이 중단되었어요. 다시 시도하세요."
+    }
+  },
+  "Chat": {
+    "copy": "복사",
+    "copied": "복사됨",
+    "listen": "듣기",
+    "share": "공유",
+    "retry": "다시 시도",
+    "stop": "중지",
+    "working": "잠시만요…",
+    "stopped": "중지되었어요. 메시지를 다시 보내세요.",
+    "jump": "최신 메시지로 이동",
+    "failed": "전송되지 않았어요.",
+    "loading": "대화 불러오는 중",
+    "replies": "추천 답장",
+    "thoughtFor": "{time} 동안 생각함",
+    "thought": "수행한 작업",
+    "thinking": "생각하는 중",
+    "send": "보내기",
+    "voice": "입력 대신 말하기",
+    "voiceStop": "녹음 중지",
+    "cancelRecording": "녹음 취소",
+    "confirmRecording": "완료 — 말한 내용 사용",
+    "listening": "듣는 중…",
+    "transcribing": "받아쓰는 중…",
+    "attach": "텍스트 파일 첨부",
+    "attachRemove": "{name} 제거",
+    "attachMenu": {
+      "title": "메시지에 추가",
+      "close": "닫기",
+      "files": "텍스트 파일"
+    },
+    "attachNotes": {
+      "wrongType": "{name}: 텍스트 파일(txt, md, csv 또는 json)을 첨부하세요. 사진과 PDF는 여기서 읽지 않습니다.",
+      "textTooLarge": "{name}이(가) 너무 깁니다(최대 {k}k자).",
+      "unreadable": "{name}을(를) 읽을 수 없습니다.",
+      "tooMany": "최대 {max}개 파일까지 가능합니다."
+    },
+    "queue": "메시지 대기열에 넣기…",
+    "dismiss": "닫기",
+    "retryTake": "다시 시도",
+    "dictation": {
+      "mic": "마이크가 차단되어 있습니다. 이 사이트에서 마이크를 허용한 뒤 다시 시도하세요.",
+      "silence": "아무 소리도 들리지 않았어요. 마이크에 조금 더 가까이에서 다시 시도하세요.",
+      "unavailable": "지금은 음성 입력을 사용할 수 없습니다. 대신 입력하거나 나중에 다시 시도하세요.",
+      "fileTooLarge": "녹음이 너무 커서 여기서 받아쓸 수 없습니다.",
+      "signIn": "음성 입력을 사용하려면 로그인하세요.",
+      "busy": "지금은 음성 입력이 혼잡합니다. 잠시 후 다시 시도하세요."
+    },
+    "app": {
+      "chats": "채팅",
+      "openChats": "채팅 목록 열기",
+      "closeChats": "채팅 목록 닫기",
+      "newChat": "새 채팅",
+      "untitled": "새 채팅",
+      "more": "이 채팅 더 보기",
+      "temporary": "임시 채팅",
+      "temporaryNote": "저장되지 않습니다. 나가면 사라집니다.",
+      "share": "이 채팅 공유",
+      "rename": "이름 바꾸기",
+      "renameField": "이 채팅의 이름",
+      "delete": "삭제",
+      "deleteAsk": "“{title}”을(를) 삭제할까요?",
+      "save": "저장",
+      "cancel": "취소",
+      "search": "채팅 검색",
+      "today": "오늘",
+      "yesterday": "어제",
+      "earlier": "이전",
+      "noChats": "아직 채팅이 없습니다. 질문한 내용은 여기에 보관됩니다.",
+      "noMatch": "“{query}”(이)라는 채팅이 없습니다.",
+      "loadingChats": "채팅을 불러오는 중…",
+      "listFailed": "채팅을 불러오지 못했습니다.",
+      "tryAgain": "다시 시도",
+      "answering": "답변하는 중…",
+      "chatActions": "“{title}” 이름 바꾸기 또는 삭제",
+      "queued": "이 답변이 끝나면 보냅니다",
+      "unqueue": "“{text}” 보내지 않기",
+      "dismiss": "닫기",
+      "expand": "전체 화면",
+      "collapse": "페이지로 돌아가기",
+      "problems": {
+        "load": "채팅을 불러오지 못했습니다.",
+        "save": "저장되지 않았습니다. 연결을 확인하고 다시 시도하세요.",
+        "open": "채팅이 열리지 않았습니다. 다시 시도하세요."
+      }
+    },
+    "model": {
+      "chip": "모델",
+      "title": "어떤 모델이 답하나요",
+      "lead": "기본적으로 무료 모델이 답합니다. 본인 키가 있으면 직접 고른 더 강력한 모델이 대신 답합니다.",
+      "close": "닫기",
+      "pickTitle": "무료 모델",
+      "pickHint": "고른 모델에 먼저 묻습니다. 연결되지 않으면 다음 모델이 답합니다.",
+      "auto": "자동",
+      "autoHint": "연결 가능한 가장 좋은 무료 모델이 답하고, 실패하면 다음 모델이 답합니다.",
+      "freeNote": "무료 모델은 가장 강력한 모델보다 성능이 낮습니다. 중요한 질문이라면 인용된 조항을 읽거나 더 강력한 모델을 사용하세요.",
+      "answeredBy": "마지막 답변 모델:",
+      "ownTitle": "본인 키",
+      "vendor": "제공업체",
+      "getKey": "키 받기",
+      "key": "API 키",
+      "pasteHint": "키를 붙여 넣으세요. 바로 확인하고 사용할 수 있는 모델을 보여 드립니다.",
+      "checking": "확인하는 중 …",
+      "model": "모델",
+      "strongest": "가장 강력함",
+      "use": "이 모델 사용",
+      "connected": "연결됨",
+      "connectedWith": "연결된 제공업체",
+      "failed": "작동하지 않았어요",
+      "unreachable": "지금은 제공업체에 연결할 수 없습니다. 키에는 문제가 없을 수도 있으니 잠시 후 다시 시도하세요.",
+      "vendorSaid": "제공업체 메시지:",
+      "remove": "키 제거",
+      "safetyTitle": "키는 어디로 가나요",
+      "safetyBody": "키는 이 브라우저에만 보관됩니다. 본인이 Solon에 보내는 질문과 함께 전달되며, Solon은 해당 호출을 위해 키를 제공업체에 넘길 뿐 저장하지 않습니다. 질문 하나에 여러 번의 호출이 이루어지며, 요금은 제공업체가 청구합니다.",
+      "nudge": "이 답변은 무료 모델이 작성했습니다. 중요한 질문이라면 더 강력한 모델을 쓸 만합니다.",
+      "nudgeAction": "모델 선택",
+      "planTitle": "키 없이 쓰는 더 강력한 모델",
+      "planBody": "구독 방식으로 계획 중입니다. 예상 요금을 확인하고 출시되면 알림을 요청하세요.",
+      "planAction": "요금제 보기"
+    }
+  },
+  "Atlas": {
+    "world": "세계",
+    "worldTitle": "세계의 법, 하나씩",
+    "worldIntro": "Solon이 보유한 모든 국가는 법이 얼마나 수록되어 있는지에 따라 색으로 표시됩니다. 국가를 누르면 열립니다.",
+    "lawCount": "{count, plural, =0 {장소만 있음} one {법률 #건} other {법률 #건}}",
+    "lawTitle": "법",
+    "lawHeld": "공식 출처에서 가져온 시행 중인 {count, plural, one {법률 #건} other {법률 #건}}.",
+    "lawNation": "국가: 공식 출처에서 가져온 시행 중인 {count, plural, one {법률 #건} other {법률 #건}}.",
+    "lawBelow": "지역 및 기초자치단체: 시행 중인 {count, plural, one {법률 #건} other {법률 #건}}, 별도로 집계.",
+    "lawNone": "Solon은 아직 {country}의 법을 보유하고 있지 않습니다.",
+    "lawOpen": "읽고 개정 제안하기",
+    "placesTitle": "장소",
+    "placesDrawn": "지도에 표시된 단위: {level}. 도형을 눌러 해당 페이지를 열거나 이름으로 검색하세요.",
+    "placesList": "지도에 있는 장소({count})",
+    "placesNotDrawn": "장소 목록은 있지만 아직 지도에 그려지지 않았습니다.",
+    "mapLabelCountry": "{country}와(과) 그 장소들의 지도",
+    "unavailable": "이 브라우저에서는 지도를 그릴 수 없습니다.",
+    "sources": "출처({count, plural, one {출처 #건} other {출처 #건}})",
+    "taxSameEverywhere": "이곳은 모든 장소의 세금이 같습니다: 이 소득에서 연 {amount}. 자체 세금을 부과하는 장소는 없습니다.",
+    "pageOpen": "{country} 페이지 열기",
+    "taxOpen": "{country} 전역에서 내야 할 세금",
+    "taxNone": "{country}의 세금 지도는 아직 없습니다.",
+    "taxWorldTitle": "장소별로 내야 할 세금",
+    "taxWorldIntro": "국가를 고르면 각 장소에서 내야 할 세금에 따라 색으로 표시합니다.",
+    "everyCountry": "모든 국가와 영토",
+    "showLabel": "지도에 표시할 내용",
+    "showAll": "모든 장소",
+    "showBeyond": "UN 밖의 장소",
+    "beyondIntro": "UN 회원국이 아니면서 스스로 통치하는 장소, 설립자가 선포한 국가, 국가 안에서 자체 법을 가진 관할권, 그리고 새 관할권을 만들려는 프로젝트입니다. 각 장소는 그 주장이 옳은지가 아니라 실제로 하는 일에 따라 이름 붙였습니다.",
+    "back": "{place}(으)로 돌아가기",
+    "tapCountry": "국가를 누르면 열립니다.",
+    "tapInside": "{place} 안의 장소를 누르면 한 단계 안으로 들어갑니다.",
+    "loadingInside": "{place} 안의 장소를 불러오는 중…",
+    "notHeld": "Solon은 아직 {place}을(를) 별도의 장소로 보유하고 있지 않습니다.",
+    "population": "{count, number}명",
+    "inside": "{place} 안({count, number})",
+    "legendTitle": "Solon이 보유한 그곳의 법: 자체 법과 하위 단위의 법을 포함한 시행 중인 법령",
+    "legendRange": "{from, number}–{to, number}",
+    "legendFrom": "{from, number} 이상",
+    "legendNone": "아직 없음"
+  },
+  "Statistics": {
+    "kicker": "통계",
+    "units": {
+      "ratio": "%",
+      "per_100k": "10만 명당"
+    },
+    "index": {
+      "metaTitle": "통계: 숫자 옆의 법",
+      "metaDescription": "세계은행과 OECD의 시계열 자료입니다. 각 값은 출처에, 각 시계열은 관련 법에 연결되어 있습니다.",
+      "title": "숫자 옆의 법",
+      "intro": "각 시계열은 매달 발행 기관에서 읽어 오며, 읽은 날짜와 함께 발행된 그대로 보관합니다. 누군가 연결을 확인한 경우에는 관련 법에 연결됩니다. 시계열을 열면 시간에 따른 변화와 법의 개정 시점을 함께 볼 수 있습니다.",
+      "latestCaption": "{metric}: 장소별 최신 값, {unit}. 출처: {publisher}.",
+      "latestNote": "{year}",
+      "open": "시계열 열기",
+      "empty": "이 시계열의 수치는 아직 불러오지 않았습니다. 매달 {publisher}에서 읽어 오며, 그 전까지는 발행 기관의 페이지를 참고하세요:",
+      "axesTitle": "여러 지표, 하나의 방향",
+      "axesIntro": "축은 여러 시계열을 함께 읽습니다. 축은 작성자가 있는 정의일 뿐 판정이 아닙니다. Solon은 어느 쪽 끝이 더 낫다고 말하지 않으며, 모든 가중치는 사용자가 정합니다.",
+      "axisAuthor": "정의한 사람: {author}",
+      "axisCaption": "{axis}: 표시된 장소들 가운데 각 장소의 위치, 0에서 100까지. {direction}",
+      "axisMissing": "값 없음: {metrics}",
+      "weightsLegend": "가중치",
+      "weightOf": "{metric}의 가중치",
+      "applyWeights": "이 가중치로 보기",
+      "resetWeights": "동일 가중치",
+      "proposeWeights": "이 가중치를 그룹에 제안하기",
+      "proposeWeightsTitle": "“{axis}”의 가중치 채택",
+      "proposeWeightsBody": "여기에 표시된 축 “{axis}”(버전 {version})의 가중치: {url}\n\n구속력 있는 버전은 API를 통해 정책 “{policy}”(으)로 다음 내용과 함께 제출됩니다:\n\n{json}\n",
+      "parallelTitle": "모든 지표를 한 번에",
+      "parallelCaption": "{axis}: 위의 지표들을 가로지르는 장소별 선 하나. 각 지표는 장소들 중 해당 지표의 최솟값과 최댓값 사이로 환산했습니다. 끊긴 부분은 그 장소에 수치가 없는 지표입니다.",
+      "parallelNone": "수치 없음",
+      "saveAxis": "이 축 저장",
+      "buildTitle": "나만의 축 만들기",
+      "buildIntro": "지표를 고르고, 각 지표가 점수를 어느 방향으로 움직일지와 얼마나 반영할지 정하세요. 선택한 내용은 링크에 담기므로 축을 공유하거나 저장하거나 그룹에 제안할 수 있습니다. 사용자에 관해서는 아무것도 저장하지 않습니다.",
+      "buildMoves": "값이 높을수록 점수가",
+      "buildHigher": "올라감",
+      "buildLower": "내려감",
+      "buildWeight": "가중치",
+      "buildShow": "내 축 그리기",
+      "customLabel": "내 축",
+      "customDirection": "높을수록: 선택한 지표를 각각 설정한 방향으로 바꾼 뒤 가중 합산한 값이 더 큽니다.",
+      "customAuthor": "위 링크에 담긴 사용자 본인. 지수가 아니며, 저장하기 전까지는 저장되지 않습니다.",
+      "compareLink": "두 지표를 서로 비교하기",
+      "dimensionsTitle": "법, 실제, 결과",
+      "dimensionsIntro": "차원은 법이 말하는 것, 실제로 일어나는 것, 그 결과를 하나의 점수로 합치지 않고 별도의 층으로 유지하므로 그 사이의 차이를 볼 수 있습니다. 시계열이 없는 층은 무엇으로 채울 수 있는지 알려 줍니다.",
+      "dimensionOpen": "세 가지 층 열기",
+      "placeLabel": "장소",
+      "placeShow": "보기",
+      "placeCoverage": "지표 {total}개 중 {covered}개에 수치가 있습니다. 지표를 열면 모든 장소의 수치를 볼 수 있습니다.",
+      "placeAbove": "다른 {others}개 장소 중 {above}%보다 높음",
+      "placeNoFigure": "{place}의 수치는 아직 없습니다",
+      "axesOpen": "계산기 열기",
+      "placeHighest": "{of}개 장소 중 가장 높음",
+      "placeLowest": "{of}개 장소 중 가장 낮음"
+    },
+    "metric": {
+      "metaTitle": "{metric} · 통계",
+      "metaDescription": "{metric}: 장소별 시계열, 출처, 관련 법.",
+      "sourceSeries": "원본 시계열 보기",
+      "publisher": "{publisher} 발행, 시계열 {code}.",
+      "placesLegend": "장소",
+      "fromLabel": "시작",
+      "toLabel": "끝",
+      "apply": "보기",
+      "chartCaption": "{metric}, {unit}, 연도별. 출처: {publisher}.",
+      "noSeries": "선택한 장소에 대한 수치가 없습니다.",
+      "searchTitle": "{place}의 수치를 찾지 못했습니다",
+      "searchIntro": "{date}에 확인했습니다. 아래 어느 곳도 {place}에 대한 이 시계열의 수치를 갖고 있지 않으며, Solon도 불러온 수치가 없습니다.",
+      "searchOpen": "확인한 자료 열기",
+      "searchResult": {
+        "series_empty": "시계열은 있지만 값이 없음:",
+        "not_published": "발행하지 않음:",
+        "not_covered": "{place}을(를) 다루지 않음:",
+        "related": "대신 비슷한 수치를 발행함:"
+      },
+      "timelineCaption": "같은 기간의 법과 사건. 표시는 연결된 법령의 한 버전이 시행된 날 또는 기록된 사건입니다.",
+      "versionInForce": "{act}: 새 버전 시행",
+      "caveat": "법이 바뀐 뒤 선이 움직였다고 해서 법 때문에 움직였다는 뜻은 아닙니다. 원인을 읽어 내기 전에 장소들을 비교하고, 사건과 정의를 읽어 보세요.",
+      "lawTitle": "관련 법",
+      "lawWhy": "이유",
+      "lawArticle": "{act}, {article}",
+      "lawWhole": "{act}",
+      "lawFor": "{place} 대상",
+      "lawEverywhere": "이 시계열을 읽는 모든 곳",
+      "readArticle": "읽기",
+      "proposeChange": "개정 제안하기",
+      "notHeld": "아직 Solon의 법령 목록에 없습니다. 발행 기관 페이지:",
+      "checked": "{date}에 {publisher} 자료와 대조해 확인했습니다.",
+      "noLaw": "이 장소들에 대해 이 시계열에 연결된 법은 아직 없습니다.",
+      "suggestLaw": "연결할 법 제안하기",
+      "suggestLawTitle": "시계열 “{metric}”에 법 연결하기",
+      "suggestLawBody": "시계열: {url}\n장소: \n법령 및 조항: \n이 시계열이 해당 법과 관련된 이유: \n확인한 곳(직접 연 페이지): \n",
+      "enforcementTitle": "집행 방식",
+      "enforcementNone": "이 장소들에 대해 기록된 집행 관련 진술은 아직 없습니다. 법률에 적힌 것과 실제 집행은 다를 수 있으며, 여기의 기록은 누가 그렇게 말하는지와 함께 둘을 구분해 둡니다.",
+      "enforcementSuggest": "집행에 관한 출처 제안하기",
+      "enforcementSuggestTitle": "“{metric}” 관련 법의 집행 방식 기록하기",
+      "enforcementSuggestBody": "시계열: {url}\n장소: \n법령 및 조항: \n무엇이 어떻게 집행되는지(비율 또는 관행): \n누가, 어디에서 그렇게 말하는지(직접 연 페이지): \n",
+      "statedBy": "{source}의 진술, {from}부터 {to}까지.",
+      "statedSince": "{source}의 진술, {from}부터.",
+      "sourcesTitle": "각 숫자의 출처",
+      "sourceRow": "{place}: {publisher}, {date}에 확인",
+      "sourceLink": "발행 기관의 수치",
+      "rawLink": "가져온 원본 파일",
+      "saveTitle": "이 화면 보관하기",
+      "saveHint": "저장한 화면은 지금의 장소와 연도를 그대로, 바뀌지 않는 하나의 주소로 보관하므로 제안에서 인용할 수 있습니다.",
+      "save": "이 화면 저장",
+      "eventDecided": "{title}: 결정됨",
+      "eventEffective": "{title}: 시행",
+      "eventsTitle": "이 기간에 법에 일어난 일",
+      "eventsIntro": "각 사건은 별도 페이지로 열립니다. 법에서 무엇이 바뀌었는지, 어떻게 그렇게 되었는지, 누가 어떤 입장이었는지, 숫자는 어떻게 움직였는지를 볼 수 있습니다.",
+      "eventOpen": "열기",
+      "eventsAll": "모든 법 관련 사건",
+      "scopeLabel": "포함 범위:",
+      "mapTitle": "지도에서 보기",
+      "mapLabel": "{metric} 세계 지도",
+      "mapLow": "가장 낮음",
+      "mapHigh": "가장 높음",
+      "mapNone": "Solon에 수치 없음",
+      "mapCaption": "{metric}: Solon이 보유한 모든 장소의 최신 값으로, 가장 낮은 값부터 가장 높은 값까지 색으로 표시했습니다. 회색 장소는 아직 수치가 없습니다. 장소를 누르면 값과 연도가 나옵니다.",
+      "mapOpen": "이 장소의 시계열 열기",
+      "mapColYear": "연도",
+      "preliminary": "잠정치, 추정치 또는 전망치",
+      "pickLabel": "장소",
+      "pickAll": "모든 장소",
+      "headlineWhere": "{place} · {year}",
+      "rank": "{of}개 장소 중 {rank}위(높은 순)",
+      "change": "{direction, select, up {{year}년 {value}에서 증가했습니다.} down {{year}년 {value}에서 감소했습니다.} other {{year}년과 같습니다.}}",
+      "figureSource": "출처: {publisher}, {date}에 확인.",
+      "checkFigure": "출처에서 이 수치 확인하기",
+      "quality": {
+        "estimated": "발행 기관 스스로 밝힌 추정치입니다.",
+        "provisional": "잠정치: 발행 기관이 아직 수정할 수 있습니다.",
+        "forecast": "아직 측정되지 않은 전망치입니다."
+      },
+      "spreadIntro": "{count}개 장소에 수치가 있습니다. 최신 값:",
+      "spread": {
+        "highest": "가장 높음",
+        "middle": "중간",
+        "lowest": "가장 낮음"
+      },
+      "spreadPick": "위에서 장소를 고르면 그 수치, 순위, 변화를 볼 수 있습니다.",
+      "compareTitle": "{place} 비교",
+      "compareTitleAll": "장소 비교",
+      "rankHow": "각 장소의 최신 수치를 높은 순으로 보여 줍니다. 이름을 누르면 그 장소가, 수치를 누르면 그 수치를 읽어 온 발행 기관 페이지가 열립니다.",
+      "rankAll": "전체 {count}개 장소",
+      "overTimeTitle": "연도별",
+      "compareMore": "여러 장소나 다른 연도 비교하기",
+      "compareMoreHint": "장소를 선택하고 연도를 정하세요",
+      "sourcesEach": "다른 장소의 수치는 위 순위에서 각 발행 기관 페이지로 열 수 있습니다.",
+      "moreTitle": "이 수치에 대해 더 알아보기",
+      "moreHint": "시계열의 범위, 데이터 점검, 법, 설명",
+      "dataCsv": "수치 내려받기(CSV)",
+      "dataJson": "같은 내용의 JSON",
+      "dataIntro": "이 페이지의 모든 수치와 발행 기관, 출처 페이지:",
+      "exploreSeries": "장소",
+      "exploreFrom": "시작",
+      "exploreTo": "끝",
+      "exploreMode": "보기",
+      "exploreValue": "수치",
+      "exploreChange": "{period} 이후 변화",
+      "exploreReset": "모두 다시 보기",
+      "exploreLast": "차트에는 최소 한 장소가 남아 있어야 합니다",
+      "numbers": "출처와 함께 숫자 보기",
+      "plainTitle": "이것이 의미하는 바",
+      "carefulTitle": "주의할 점",
+      "eventsAllCount": "이 지표의 사건 전체 {count}건"
+    },
+    "view": {
+      "metaTitle": "저장한 화면 · {metric}",
+      "kicker": "저장한 화면",
+      "saved": "{date}에 저장했습니다. 주소는 표시 내용의 해시({hash})이므로 바뀔 수 없습니다.",
+      "propose": "이 화면을 근거로 결정 제안하기",
+      "proposeTitle": "{metric}: 근거에 기반한 결정",
+      "proposeBody": "근거: {url}\n\n",
+      "live": "오늘의 수치로 열기",
+      "notFound": "이 주소로 저장된 화면이 없습니다.",
+      "evidenceOf": "{count, plural, one {제안 #건} other {제안 #건}}의 근거",
+      "axisTitle": "저장한 축",
+      "axisProposeTitle": "저장한 축을 근거로 한 결정"
+    },
+    "event": {
+      "metaTitle": "{title} · 법 관련 사건",
+      "metaDescription": "{title}: 법에서 무엇이 바뀌었는지, 어떻게 그렇게 되었는지, 누가 어떤 입장이었는지, 숫자는 어떻게 움직였는지.",
+      "kicker": "법 관련 사건",
+      "categories": {
+        "statute": "법률",
+        "referendum": "국민투표",
+        "ordinance": "지방 조례"
+      },
+      "facts": {
+        "place": "적용 대상",
+        "decided": "결정일",
+        "effective": "시행일",
+        "noneEffective": "바뀐 것 없음",
+        "effectiveUnknown": "날짜 기록 없음"
+      },
+      "englishOnly": "이 사건의 기록은 영어로 작성되었습니다. 이름과 인용된 법은 원래 표현을 그대로 둡니다.",
+      "summaryTitle": "무슨 일이 있었나",
+      "changeTitle": "법에서 바뀐 내용",
+      "changeLaw": "{law}, {provision}",
+      "before": "이전",
+      "after": "이후",
+      "beforeUnknown": "이전 문구는 이 기록에 포함되어 있지 않습니다.",
+      "translationLabel": "영어로:",
+      "readLaw": "Solon의 법령 목록에서 읽기",
+      "proposeChange": "개정 제안하기",
+      "notInRegister": "이 법령은 아직 Solon의 법령 목록에 없습니다. 발행 기관 페이지는 아래 출처에 있습니다.",
+      "processTitle": "어떻게 이루어졌나",
+      "votesTitle": "투표 결과",
+      "outcome": {
+        "adopted": "가결",
+        "rejected": "부결"
+      },
+      "voteCounts": "찬성 {for}, 반대 {against}",
+      "voteAbsent": "{count}명 투표하지 않음",
+      "voteForPercent": "찬성 {percent}%",
+      "voteTurnout": "투표율 {percent}%",
+      "breakdown": "그룹별 투표",
+      "group": "그룹",
+      "voteFor": "찬성",
+      "voteAgainst": "반대",
+      "voteAbsentShort": "불참",
+      "actorsTitle": "누가 어떤 입장이었나",
+      "roles": {
+        "initiator": "발의함",
+        "sponsor": "후원함",
+        "responsible": "담당함",
+        "voted_for": "찬성 투표",
+        "voted_against": "반대 투표",
+        "recommends_yes": "찬성 권고",
+        "recommends_no": "반대 권고",
+        "supports": "지지함",
+        "opposes": "반대함",
+        "comments": "발언"
+      },
+      "numbersTitle": "숫자는 어떻게 움직였나",
+      "chartBefore": "{place}, {year} 이전",
+      "chartFrom": "{place}, {year}부터",
+      "numbersCaption": "{metric}, {unit}, {from}–{to}. 선은 두 부분으로 그렸습니다: {year} 이전, 그리고 변경이 적용된 해부터. 눈금은 자체 값에 맞췄습니다.",
+      "tableCaption": "{year} 전후의 {metric}",
+      "colPlace": "장소",
+      "colChange": "변화 {from}→{to}",
+      "focal": "이 사건",
+      "noNumbers": "Solon에는 이를 검증할 시계열이 없습니다. 이에 관해 보도된 내용은 아래에 있으며, 각각 누가 말했는지 함께 표시합니다.",
+      "reportedTitle": "보도된 내용",
+      "reportedIntro": "이름이 밝혀진 사람과 기관의 진술로, 실제로 일어난 일과 구분해 둡니다. Solon은 이를 보증하지 않습니다.",
+      "reportedKinds": {
+        "claim": "주장",
+        "critique": "비판",
+        "context": "맥락"
+      },
+      "caveatTitle": "유의할 점",
+      "sourcesTitle": "출처",
+      "read": "{date}에 확인",
+      "related": "관련 사건",
+      "allEvents": "모든 법 관련 사건",
+      "propose": "이에 관한 결정 제안하기",
+      "proposeTitle": "{title}: 결정",
+      "proposeBody": "관련 내용: {url}\n\n",
+      "suggest": "수정 사항이나 다른 출처 제안하기",
+      "suggestTitle": "“{title}” 수정 요청",
+      "suggestBody": "사건: {url}\n수정하거나 추가할 내용: \n확인한 곳(직접 연 페이지): \n",
+      "peersCaption": "{metric}, {unit}, {from}–{to}, Solon이 보유한 다른 장소들, 자체 눈금 기준.",
+      "communeResults": "기초자치단체별 투표 결과",
+      "noNumbersPlain": "Solon에는 이를 측정하는 시계열이 없습니다. 아래에서 제안할 수 있습니다."
+    },
+    "events": {
+      "metaTitle": "법 관련 사건",
+      "metaDescription": "장소의 법 개정과 그에 대한 투표: 무엇이 바뀌었는지, 어떻게 이루어졌는지, 누가 어떤 입장이었는지, 숫자는 어떻게 움직였는지.",
+      "title": "법에 일어난 일",
+      "intro": "각 사건은 한 장소의 법 개정이거나 그에 대한 투표입니다. 모든 항목에는 확인한 페이지가 함께 있으며, 사람들이 주장한 내용은 실제로 일어난 일과 구분해 둡니다.",
+      "filterPlace": "장소",
+      "filterKind": "종류",
+      "all": "전체",
+      "apply": "보기",
+      "empty": "일치하는 사건이 없습니다.",
+      "decided": "{date} 결정",
+      "effective": "{date} 시행",
+      "counts": "{steps, plural, one {단계 #개} other {단계 #개}}, {votes, plural, one {투표 #회} other {투표 #회}}, {actors, plural, one {사람 또는 기관 #곳} other {사람 및 기관 #곳}}",
+      "filterDecade": "연도",
+      "decade": "{from}–{to}",
+      "total": "{count, plural, one {사건 #건} other {사건 #건}}",
+      "totalSeries": "“{series}”에 표시된 {count, plural, one {사건 #건} other {사건 #건}}.",
+      "clearSeries": "모든 사건 보기",
+      "pagesLabel": "사건 페이지",
+      "newer": "최신",
+      "older": "이전",
+      "pageOf": "{pages}쪽 중 {page}쪽"
+    },
+    "compare": {
+      "metaTitle": "두 지표 비교",
+      "metaDescription": "어떤 두 통계든 서로 비교합니다. 장소마다 점 하나, 두 값이 모두 있는 최신 연도 기준.",
+      "title": "두 지표를 서로 비교",
+      "intro": "각 점은 두 지표가 모두 있는 최신 연도의 한 장소입니다. 점을 누르면 그 장소의 시계열이 열리며, 숫자는 아래 표에 있습니다.",
+      "xLabel": "가로축",
+      "yLabel": "세로축",
+      "show": "보기",
+      "caption": "가로 {x}, 세로 {y}, 장소마다 점 하나.",
+      "empty": "아직 두 지표를 모두 가진 장소가 없습니다.",
+      "caveat": "가까이 모인 장소들은 이 두 지표에서만 비슷합니다. 몇몇 장소에서 보이는 패턴은 한쪽이 다른 쪽의 원인이라는 증거가 아닙니다.",
+      "back": "모든 통계로 돌아가기"
+    },
+    "quality": {
+      "title": "이 시계열은 읽을 만한가요?",
+      "range": "연간 수치 {count}개, {from}–{to}.",
+      "none": "이상한 점이 발견되지 않았습니다.",
+      "gap": "중간에 빠진 연도: {years}.",
+      "jump": "{years}에 시계열의 평소 변동보다 훨씬 큰 변화가 있습니다. 법이나 발행 기관의 주석과 대조해 확인할 만합니다.",
+      "stale": "최신 수치는 {year}년, 즉 {count}년 전 것입니다.",
+      "provisional": "발행 기관이 잠정치, 추정치 또는 전망치로 표시함: {years}.",
+      "short": "수치가 {count}개뿐이라 변화를 판단하기에 너무 적습니다.",
+      "how": "수치 자체를 바탕으로 프로그램이 계산했습니다. 표시만 하고 버리지는 않으므로, 표시된 수치도 그 표시와 함께 보여 줍니다."
+    },
+    "dimension": {
+      "metaTitle": "{label} · 법, 실제, 결과",
+      "metaDescription": "{label}: 법이 말하는 것, 실제로 일어나는 것, 그 결과를 별도의 층으로 나누고 그 사이의 차이를 보여 줍니다.",
+      "kicker": "차원",
+      "author": "버전 {version}. 정의한 사람: {author}",
+      "layers": {
+        "de_jure": "법이 말하는 것",
+        "de_facto": "실제로 일어나는 것",
+        "outcome": "그 결과"
+      },
+      "layerMeaning": {
+        "de_jure": "법률 자체의 조건과, 그것이 전형적인 사례에서 어떻게 적용되는지.",
+        "de_facto": "집행, 기소, 준수, 묵인: 실제로 행해지는 것으로, 적힌 것과 다를 수 있습니다.",
+        "outcome": "사람과 사회에 따르는 결과: 세입, 가격, 이용 가능성, 사람들이 스스로 느끼는 자유의 정도."
+      },
+      "noSeries": "아직 시계열이 없습니다.",
+      "rankedTitle": "모든 지표, 장소별",
+      "gapTitle": "한 지표와 다른 지표 비교",
+      "gapCaption": "가로 {x}, 세로 {y}, 두 값이 모두 있는 최신 연도 기준으로 장소마다 점 하나. 아래 표는 장소별 차이를 보여 줍니다.",
+      "gapTable": "{y} 빼기 {x}, 각 지표의 자체 단위 기준",
+      "gap": "차이",
+      "gapNote": "차이가 양수이면 두 번째 지표가 첫 번째보다 높다는 뜻입니다. 이는 서로 다른 질문에 답하는 두 숫자의 차이일 뿐(최고세율은 최고 소득에, 조세 격차는 평균 임금에 적용됨), 어느 쪽에 대한 평가도 아닙니다.",
+      "timeTitle": "한 장소의 시간에 따른 변화",
+      "timeCaption": "{place}: 이 차원에서 단위가 같은 지표들, 연도별.",
+      "timeNote": "다른 단위의 지표는 위의 별도 차트에 있습니다. 여기에는 보조 축을 쓰는 차트가 없습니다.",
+      "caveat": "층은 그 안의 시계열만큼만 좋습니다. 시계열이 없는 층에 대해서는 추측하지 않고 아무것도 말하지 않습니다."
+    },
+    "coded": {
+      "title": "법에서 코딩한 항목",
+      "intro": "각 특징은 법률 자체에서 읽어 내어 문서화된 척도 위에 놓습니다. 코딩은 판단이므로 틀릴 수 있습니다. 그래서 무엇을 근거로 읽었는지, 읽은 사람이 얼마나 확신하는지와 그 이유, 무엇을 열어 두었는지, 누가 코딩했는지, 다른 사람이 확인했는지를 함께 보여 줍니다.",
+      "edgeCases": "이미 결정된 사례",
+      "rubricAuthor": "기준표 버전 {version}. {author}",
+      "none": "아직 코딩된 것이 없습니다.",
+      "confidence": {
+        "high": "확신도 높음.",
+        "medium": "확신도 보통.",
+        "low": "확신도 낮음."
+      },
+      "settled": "확정: {by}이(가) 확인함.",
+      "awaiting": "두 번째 검토자를 기다리는 중입니다. 코딩한 사람이 아닌 다른 사람이 확인하기 전까지는 한 사람의 판단으로 보세요.",
+      "open": "열어 둔 부분:",
+      "codedBy": "{by}이(가) 코딩함, {from}부터 적용.",
+      "review": "이 코딩 확인하기",
+      "reviewTitle": "코딩 확인: {title}",
+      "reviewBody": "페이지: {url}\n코딩: {key}\n인용된 조항을 읽었으며 동의 또는 반대하는 이유: \n근거로 삼은 페이지나 문구: \n"
+    },
+    "sanity": {
+      "title": "이 차트를 믿기 전에",
+      "none": "여기에는 그림을 오해하게 만드는 요소가 없습니다.",
+      "how": "이 페이지의 수치를 바탕으로 프로그램이 계산했습니다. 실제일 수 없는 수치는 제외하고 목록으로 보여 주며, 그 밖의 경우는 경고만 붙입니다.",
+      "withheld": {
+        "non_finite": "숫자가 아니어서 제외했습니다({places}, {years}).",
+        "implausible": "이 지표가 가질 수 있는 범위({min}~{max})를 벗어나 제외했습니다: {places}, {years}. 출처나 읽는 과정의 오류일 가능성이 큽니다.",
+        "likely_error": "출처의 오류일 가능성이 높아 보류했습니다(점검 기준 {likelihood} %): {places}, {years}. 이 수치는 같은 시계열의 다른 모든 연도와 동떨어져 있으며, 대개 빈 칸이 숫자로 발행된 경우입니다. 마지막으로 통과한 수치를 그대로 둡니다."
+      },
+      "warn": {
+        "year_spread": "장소들의 기준 시점이 같지 않습니다: 최신 수치가 {from}부터 {to}까지로 {spread}년 차이가 납니다. 주의해서 비교하세요. 가장 오래된 곳은 {places}입니다.",
+        "short_series": "{places}: 수치가 {points}개뿐입니다. 추세라고 하기에 너무 적습니다.",
+        "constant_series": "{places}: {from}부터 {to}까지 {run}년 연속 같은 값입니다. 바뀌지 않은 규정일 수도 있고, 측정하지 않고 채워 넣은 수치일 수도 있으니 출처를 확인하세요.",
+        "few_places": "비교할 장소가 {places}곳뿐입니다. 이렇게 적은 장소의 순위나 지도는 알려 주는 것이 별로 없습니다.",
+        "thin_scatter": "점이 {points}개뿐입니다. 어떤 패턴을 읽기에도 너무 적습니다.",
+        "scatter_years": "점들의 연도가 {from}부터 {to}까지로 서로 다릅니다({spread}년 차이). 가장 오래된 곳은 {places}입니다.",
+        "doubted": "같은 시계열에 비해 이례적이지만 발행된 그대로 표시함: {places}, {years}. 출처에서 확인할 만합니다."
+      }
+    },
+    "explain": {
+      "title": "도움을 받아 이 수치 읽기",
+      "intro": "아래 사실은 AI 없이 이 페이지의 수치를 바탕으로 프로그램이 계산했습니다. 설명을 요청하면 AI가 이 사실만을 바탕으로 작성하며, 보여 드리기 전에 사실과 대조해 확인합니다.",
+      "factsTitle": "쉬운 말로 정리한 사실",
+      "ask": "AI로 설명 듣기",
+      "asking": "사실을 읽는 중…",
+      "questionLabel": "이 수치에 대해 질문하기(선택)",
+      "questionPlaceholder": "예: 왜 한 장소만 이렇게 다르게 보이나요?",
+      "again": "다시 설명하기",
+      "aiLabel": "위의 사실을 바탕으로 AI가 작성했습니다. 모든 숫자와 인용은 사실과 대조해 확인했지만 추론은 확인하지 않았습니다. 출처와 대조해 확인하세요.",
+      "cited": "근거",
+      "rateLimited": "몇 분 기다린 뒤 다시 물어 주세요.",
+      "unavailable": "지금은 설명을 사용할 수 없습니다. 위의 사실은 볼 수 있습니다.",
+      "failed": "설명을 수치와 대조해 확인할 수 없어 표시하지 않습니다. 위의 사실은 볼 수 있습니다.",
+      "pp": " 퍼센트포인트",
+      "facts": {
+        "definition": "{metric}: {definition} 출처: {publisher}.",
+        "latest": "{place}, {year}: {value}",
+        "latestMetric": "{metric}({layer}), {place}, {year}: {value}",
+        "flagged": "발행 기관이 {flag}(으)로 표시함",
+        "change": "{place}: {fromYear}년 {fromValue}, {toYear}년 {toValue}({direction}{delta}).",
+        "up": "증가 ",
+        "down": "감소 ",
+        "same": "변화 없음",
+        "rank": "높은 순서부터 낮은 순서: {order}.",
+        "event": "{date}, {place}: {title}({category}).",
+        "quality": "{place}: {note} {years}",
+        "caution": "주의: {note} {places} {years}",
+        "coded": "{place}, {rubric}: {value}점({label}), 확신도 {confidence}, {status}. {reading}",
+        "gap": "{place}({year}): {xName} {x}; {yName} {y}{difference}",
+        "difference": "; 차이 {gap}",
+        "empty": "{layer}에 대한 시계열은 아직 없습니다. 채울 수 있는 자료: {wanted}"
+      },
+      "layers": {
+        "de_jure": "법이 말하는 것",
+        "de_facto": "실제로 일어나는 것",
+        "outcome": "그 결과"
+      },
+      "status": {
+        "settled": "두 번째 검토자가 확인함",
+        "awaiting": "아직 두 번째 검토자가 확인하지 않음"
+      },
+      "notes": {
+        "gap": "중간에 빠진 연도",
+        "jump": "평소보다 훨씬 큰 변화",
+        "stale": "최신 수치가 오래됨",
+        "provisional": "잠정치, 추정치 또는 전망치",
+        "short": "수치가 너무 적음",
+        "non_finite": "숫자가 아닌 수치를 제외함",
+        "implausible": "불가능한 수치를 제외함",
+        "year_spread": "장소들의 기준 연도가 2년 넘게 차이 남",
+        "short_series": "추세를 보기에 수치가 너무 적음",
+        "constant_series": "여러 해 동안 같은 값",
+        "few_places": "순위를 매기기에 장소가 너무 적음",
+        "thin_scatter": "패턴을 보기에 점이 너무 적음",
+        "scatter_years": "연도가 서로 크게 떨어진 점들"
+      }
+    },
+    "methods": {
+      "metaTitle": "순위는 어떻게 만들어지나",
+      "metaDescription": "거버넌스와 자유에 관한 순위와 평가: 누가 만들고, 무엇을 어떻게 측정하며, 그 데이터를 여기에 보여 줄 수 있는지.",
+      "kicker": "방법",
+      "title": "순위는 어떻게 만들어지나",
+      "intro": "자유나 거버넌스에 관한 모든 지수는 무엇을 세고 어떻게 가중할지에 대한 누군가의 선택입니다. 여기서는 각 지수를 같은 방식으로 설명합니다: 누가 만드는지, 무엇을 측정한다고 하는지, 어떻게 측정하는지, 무엇으로 구성되는지, 그 데이터를 여기에 보여 줄 수 있는지, 그리고 던져 볼 만한 질문까지. 발행 기관의 방법에 관해서는 기억에 의존해 채우지 않으며, 읽지 않은 내용은 읽지 않았다고 표시합니다.",
+      "colName": "지수",
+      "colPublisher": "발행 기관",
+      "colKind": "방식",
+      "colLicence": "여기서의 데이터",
+      "kinds": {
+        "expert_scoring": "전문가가 국가별 점수를 매김",
+        "composite": "다른 출처를 결합함",
+        "perception": "인식 조사",
+        "official_statistics": "공식 통계",
+        "coded_from_law": "법에서 코딩함"
+      },
+      "layers": {
+        "de_jure": "법이 말하는 것",
+        "de_facto": "실제로 일어나는 것",
+        "outcome": "그 결과",
+        "perception": "어떻게 인식되는가"
+      },
+      "verdicts": {
+        "loadable": "표시 가능",
+        "unclear": "라이선스 불분명",
+        "permission": "허가 필요",
+        "not_loadable": "표시 불가"
+      },
+      "claims": "측정한다고 밝힌 것",
+      "about": "살펴보는 것",
+      "components": "구성 요소",
+      "noComponents": "구성 요소는 아직 읽지 않았습니다.",
+      "coverage": "포함 범위",
+      "drawsOn": "입력 자료 출처",
+      "licenceTitle": "이 데이터를 여기에 보여 줄 수 있나요?",
+      "terms": "발행 기관의 이용 조건(인용)",
+      "unreadTitle": "아직 읽지 않음",
+      "unreadIntro": "기억에 의존해 채우지 않고 비워 둡니다.",
+      "questionsTitle": "던져 볼 질문",
+      "questions": {
+        "experts": "전문가는 누구이며, 국가마다 몇 명이 점수를 매기고, 의견 차이는 얼마나 되나요? 몇 사람이 매긴 점수는 숫자가 붙은 의견일 뿐입니다.",
+        "composite": "어떤 출처를 결합하며, 그중 두 번 반영되는 것(같은 조사가 두 부분에 쓰이는 경우)은 없나요?",
+        "weights": "가중치에는 근거가 있나요, 아니면 그냥 정한 것인가요? 가중치를 바꾸면 달라지는 순위는 국가보다 가중치에 대해 더 많이 말해 줍니다. Solon에서는 가중치를 직접 정할 수 있습니다.",
+        "perception": "누구의 인식인가요? 기업인, 주민, 해외 전문가? 인식은 실제로 일어나는 일보다 늦거나 앞설 수 있습니다.",
+        "official": "국가들이 같은 방식으로 집계하나요? 통계에서는 소수점보다 정의와 범위가 더 중요합니다.",
+        "coded": "척도가 문서로 정해져 있나요? 두 번째 검토자가 같은 텍스트를 같은 방식으로 코딩할까요?",
+        "layer": "법이 말하는 것과 실제로 일어나는 것을 섞고 있나요? Solon은 둘을 구분하므로, 그 사이의 차이가 평균에 묻히지 않고 드러납니다.",
+        "inputs": "입력 자료에도 각자의 선택과 라이선스가 있으며, 위에 나열되어 있습니다.",
+        "licence": "이 수치는 여기에 보여 줄 수 없습니다. 발행 기관 사이트에서 읽고, 위의 질문들로 따져 보세요.",
+        "unread": "작동 방식 중 일부는 아직 읽지 않았습니다. 읽기 전까지는 나열된 내용으로 판단하세요."
+      },
+      "sources": "이 설명의 출처",
+      "checked": "프로그램이 확인함",
+      "forPeople": "사람이 읽음. 프로그램은 이 페이지를 읽을 수 없음",
+      "homepage": "발행 기관 페이지",
+      "ownTitle": "Solon의 자체 지표",
+      "ownIntro": "Solon의 차원은 법, 실제, 결과를 구분하고 법의 특징을 문서화된 척도로 코딩합니다. 모든 코딩에는 근거 조항, 확신도, 다른 사람이 확인했는지가 표시됩니다.",
+      "back": "모든 방법",
+      "open": "열기"
+    },
+    "research": {
+      "metaTitle": "AI로 조사하기",
+      "metaDescription": "거버넌스, 자유, 통계에 관해 질문하세요. AI가 Solon의 시계열, 차원, 방법 설명, 법을 읽고 보고서를 작성하며, 보고서의 모든 수치와 인용은 읽은 내용과 대조해 확인합니다.",
+      "kicker": "조사",
+      "title": "AI로 조사하기",
+      "intro": "거버넌스, 자유, 통계 또는 법에 관해 질문하세요. AI가 Solon이 보유한 자료(정의와 품질 메모가 붙은 시계열, 법·실제·결과를 구분하는 차원, 발표된 순위의 작성 방법, 법 자체)를 읽고 짧은 보고서를 작성합니다. 보고서의 모든 수치와 인용은 보여 드리기 전에 읽은 출처와 대조해 확인하지만, 추론은 확인하지 않으므로 출처를 읽어 보세요. AI는 Solon이 보유한 것만 압니다. Solon에 어떤 장소의 수치가 없으면 AI도 모릅니다.",
+      "questionLabel": "질문",
+      "placeholder": "예: 에스토니아의 조세 부담은 스위스와 비교해 어떠하며, 최고세율에 대해 법은 무엇이라고 하나요?",
+      "ask": "조사하기",
+      "asking": "조사하는 중…",
+      "steps": {
+        "search": "읽는 중",
+        "write": "보고서 작성 중"
+      },
+      "tools": {
+        "search_catalog": "카탈로그에서 찾는 중:",
+        "read_series": "시계열 읽는 중",
+        "read_dimension": "차원 읽는 중",
+        "read_method": "작성 방법 읽는 중",
+        "search_law": "법에서 검색하는 중:",
+        "web_search": "웹에서 검색하는 중:",
+        "web_read": "페이지 읽는 중"
+      },
+      "sourcesTitle": "찾은 출처",
+      "reportTitle": "보고서",
+      "aiLabel": "나열된 출처를 바탕으로 AI가 작성했습니다. 모든 숫자와 인용은 출처와 대조해 확인했지만 추론은 확인하지 않았습니다. 출처와 대조해 확인하세요.",
+      "cited": "근거",
+      "rateLimited": "몇 분 기다린 뒤 다시 물어 주세요.",
+      "unavailable": "지금은 조사 기능을 사용할 수 없습니다.",
+      "failed": "조사를 마치지 못했거나 보고서를 출처와 대조해 확인할 수 없어 표시하지 않습니다. 찾은 출처는 나열되어 있습니다.",
+      "examplesTitle": "이런 질문도 해 보세요",
+      "examples": {
+        "a": "에스토니아와 스위스는 세금 면에서 법과 실제 징수액이 어떻게 다른가요?",
+        "b": "Solon이 코딩한 장소들에서 법적으로 한 국가를 떠나는 데 드는 비용은 얼마인가요?",
+        "c": "세계은행의 법치 점수는 어떻게 만들어지며, 무엇을 따져 봐야 하나요?"
+      }
+    },
+    "gaps": {
+      "metaTitle": "측정되는 것과 측정되지 않는 곳",
+      "metaDescription": "통계청이 장소별로 무엇을 수집하고 발표하는지, 같은 질문에 어느 국가에서는 답할 수 있고 다른 국가에서는 답할 수 없는 경우, 그리고 새 지표에 무엇이 함께 있어야 하는지.",
+      "kicker": "공백",
+      "title": "측정되는 것과 측정되지 않는 곳",
+      "intro": "통계청은 법적, 역사적, 실무적 또는 정치적 이유로 무엇을 수집하고 발표할지 정합니다. 그래서 같은 질문에 어느 국가에서는 답할 수 있고 다른 국가에서는 답할 수 없습니다. 여기서는 각 주제를 같은 방식으로 정리합니다: 확인한 출처에 따르면 무엇을 수집하는지, 무엇과 교차하는지, 어떤 법에 근거하는지, 어디에서 답이 빠져 있는지, 그리고 새 지표가 잘못 읽히지 않도록 무엇이 함께 있어야 하는지. Solon은 설명하고 제안할 뿐, 기관을 평가하거나 사람들을 규정하지 않습니다.",
+      "open": "열기",
+      "back": "모든 주제",
+      "soFar": "{count, plural, one {지금까지 주제 #개.} other {지금까지 주제 #개.}} 다음 계획: 조세 격차, 마약 소지 관련 법의 집행, 범죄 유형별 검거율.",
+      "why": "Solon이 측정되지 않는 것을 표시하는 이유",
+      "stance": "Solon은 각 기관의 자체 페이지에 적힌 내용과 읽지 않은 내용을 밝힙니다. 공백은 그 국가가 선택한 법일 수 있으며, 표에 나타난 차이는 설명이 아닙니다. 여기에는 어떤 기관이나 집단을 규정하는 내용이 없습니다.",
+      "purposesTitle": "이 질문에 답하는 목적",
+      "matrixTitle": "장소별 발표 현황",
+      "matrixIntro": "확인한 페이지를 바탕으로 장소와 세부 분류마다 한 줄씩 보여 줍니다. “읽지 않음”은 Solon이 살펴보지 않았다는 뜻이지, 아무것도 발표되지 않았다는 뜻이 아닙니다.",
+      "colPlace": "장소",
+      "status": {
+        "published": "발표됨",
+        "restricted": "연구자에게 제공",
+        "not_collected": "수집하지 않음",
+        "barred_by_law": "법으로 금지됨"
+      },
+      "crossedWith": "교차 항목",
+      "crossing": {
+        "age": "연령",
+        "sex": "성별",
+        "region": "지역",
+        "income": "소득",
+        "education": "학력",
+        "offence_type": "범죄 유형"
+      },
+      "notRead": "읽지 않음",
+      "detailsTitle": "세부 내용과 확인한 곳",
+      "frame": "법 또는 정책:",
+      "unread": "읽지 않음:",
+      "byPerson": "사람이 읽음",
+      "byProgram": "프로그램이 매주 확인함",
+      "gapsTitle": "답이 달라지는 곳",
+      "gapLine": "{place}은(는) “{variant}”에 대해 “{status}” 상태이며, {others}에서는 이를 발표합니다.",
+      "gapNote": "장소 간 차이는 잘못이 아니라 질문입니다. 법이 어떤 범주를 금지한다면 그것을 바꾸는 것은 그 국가 입법자의 결정입니다. Solon이 할 수 있는 일은 얻을 것, 감수할 위험, 함께 있어야 할 것을 정리하는 것입니다.",
+      "companionsTitle": "함께 있어야 할 것",
+      "companionsIntro": "이것들 없이 세부 분류만 있으면 잘못 읽히기 쉽습니다. 이것들이 있어야 차이를 보여 주는 데 그치지 않고 설명을 검증할 수 있습니다.",
+      "cautionsTitle": "읽을 때 주의할 점",
+      "risksTitle": "반대 의견과 그에 대한 답",
+      "risksIntro": "수집과 발표에는 실제 위험이 따르며, 현재 발표하고 있는 기관들은 그에 대한 답을 갖고 있습니다. 둘 다 제시합니다.",
+      "risk": "위험:",
+      "safeguard": "보호 장치:",
+      "decidesTitle": "누가 결정하나",
+      "decides": "한 국가가 어떤 지표를 수집하거나 발표할지는 헌법의 테두리 안에서 그 국가의 입법자와 통계청이 정합니다. Solon의 그룹은 제안을 통해 입장을 채택하거나 통계청에 지표를 요청할 수 있습니다.",
+      "propose": "입장 제안하기",
+      "proposeTitle": "측정 대상에 관한 입장: {topic}",
+      "proposeBody": "우리는 통계청에 {url}에 설명된 지표를, 그곳에 나열된 함께 있어야 할 자료 및 보호 장치와 함께 검토해 줄 것을 요청합니다."
+    },
+    "why": {
+      "metaTitle": "왜 장소마다 법과 숫자를 함께 보나",
+      "metaDescription": "Solon이 각 장소의 법을 통계 옆에 두고, 측정되지 않는 것을 표시하며, 모든 출처를 보여 주는 이유. 사람들이 함께 결정할 수 있도록 하기 위해서입니다.",
+      "kicker": "통계",
+      "title": "장소마다 법과 숫자를",
+      "intro": "한 장소의 법은 그곳이 어떻게 통치되는지 말해 줍니다. 통계는 그곳이 어떻게 지내고 있는지 말해 줍니다. Solon은 읽을 수 있는 각 장소에 대해 둘을 나란히 두고, 그 장소가 측정하지 않는 것을 표시합니다. 같은 문제에 대해 다른 장소들이 어떤 지표와 정책을 사용했는지 보여 주는 것을 목표로 하고 있으며, 이를 통해 사람들이 무엇을 바꿀지 함께 결정할 수 있도록 합니다.",
+      "why": {
+        "title": "왜 둘 다인가",
+        "body": "법만으로는 의도만 보이고, 숫자만으로는 원인 없이 결과만 보입니다. 둘을 함께 두면 법의 변화를 그 뒤에 일어난 일과, 한 장소의 선택을 다른 장소의 선택과 나란히 놓을 수 있습니다. 각각은 발행 기관이 발행한 그대로 보관되며, 출처는 클릭 한 번이면 볼 수 있습니다."
+      },
+      "gaps": {
+        "title": "측정되는 것과 측정되지 않는 것",
+        "body": "통계청은 법적, 역사적, 실무적 또는 정치적 이유로 무엇을 수집할지 선택합니다. 그래서 어떤 국가는 자체 수치로 답할 수 있는 질문에 다른 국가는 답하지 못합니다. Solon은 누가 무엇을, 무엇과 교차해, 어떤 법에 근거해 발표하는지, 그리고 새 지표가 잘못 읽히지 않으려면 무엇이 함께 있어야 하는지를 정리합니다. 기관을 평가하거나 집단을 규정하지 않습니다.",
+        "sources": "예를 들어 <denmark>덴마크 통계청(Statistics Denmark)</denmark>은 범죄로 유죄 판결을 받은 사람 수를 출신 국가, 성별, 연령별로 2000년부터 2025년까지의 수치와 함께 발표합니다. 프랑스 <france>헌법위원회</france>는 연구가 민족적 출신이나 인종에 근거해서는 안 된다고 결정했습니다."
+      },
+      "trends": {
+        "title": "추세, 그리고 다른 장소들이 한 일",
+        "body": "시계열은 한 수치가 해마다 어떻게 움직였는지 보여 줍니다. 법의 변화는 사건으로 기록됩니다: 무엇이 바뀌었는지, 어떻게 이루어졌는지, 누가 어떻게 투표했는지, 그에 대해 어떤 주장이 있었는지를 실제로 일어난 일과 구분해 기록합니다. 여러 장소에 걸쳐 둘을 나란히 놓으면 그룹이 다른 곳에서 무엇을 시도했는지 볼 수 있습니다."
+      },
+      "items": {
+        "lawByPlace": {
+          "name": "장소별 법",
+          "body": "Solon이 지금까지 읽은 장소들의 법령을 발행 기관이 발행한 그대로, 읽은 날짜와 사본을 증명하는 해시와 함께 보관합니다."
+        },
+        "statisticsSeries": {
+          "name": "시간에 따른 통계",
+          "body": "세계은행, OECD, Eurostat의 시계열로, 각각 정의, 포함 범위, 읽은 날짜가 함께 있습니다."
+        },
+        "publicBudgets": {
+          "name": "공공 예산",
+          "body": "정부가 무엇을 걷고 어디에 쓰는지를 예산법과 통계청 자료에서 가져와 하나의 국제 분류 체계로 정리했으므로 장소끼리 비교할 수 있습니다."
+        },
+        "measurementGaps": {
+          "name": "측정되는 것과 측정되지 않는 곳",
+          "body": "주제별로: 어떤 기관이 어떤 지표를, 무엇과 교차해, 어떤 법에 근거해 발표하는지, 그리고 새 지표에 무엇이 함께 있어야 하는지. 현재 주제는 하나입니다: 개인의 배경별 범죄."
+        },
+        "placeGapReport": {
+          "name": "한 장소에 빠진 지표와 시작하는 방법",
+          "body": "한 장소에 대해: 측정하지 않는 것, 이를 측정하는 비슷한 장소들, 담당 기관, 그리고 사람들이 이를 요청하기 위해 채택할 수 있는 제안."
+        },
+        "lawEvents": {
+          "name": "법의 변화와 그 과정",
+          "body": "무엇이 바뀌었는지, 단계와 투표, 그에 대한 주장을 실제로 일어난 일과 구분해 보여 줍니다."
+        },
+        "trendMarkers": {
+          "name": "선 위에 표시한 법의 변화",
+          "body": "각 법의 변화를 관련 시계열 위, 적용된 연도에 표시합니다."
+        },
+        "policyByTrend": {
+          "name": "추세에 대해 다른 장소들이 한 일",
+          "body": "시계열 옆에, 다른 장소들이 수치가 같은 방향으로 움직였을 때 한 법 개정과 그 뒤에 일어난 일을 보여 줍니다. 어느 쪽이 옳았는지는 말하지 않습니다."
+        },
+        "aiResearch": {
+          "name": "AI로 조사하기",
+          "body": "질문하면 AI가 Solon이 보유한 자료를 읽고 보고서를 작성하며, 보고서의 모든 수치와 인용은 읽은 내용과 대조해 확인합니다. AI는 Solon이 보유한 것만 압니다."
+        },
+        "groupMeasures": {
+          "name": "투표로 정하는 그룹의 자체 지표",
+          "body": "그룹은 어떤 지표를 얼마나 반영할지를 구성원이 투표하는 정책으로 정합니다."
+        }
+      },
+      "example": {
+        "kicker": "사례",
+        "title": "남오세티야",
+        "status": "남오세티야는 스스로 통치하며 국제연합 회원국이 아닙니다. 조지아는 이곳을 자국 영토의 일부로 봅니다. Solon은 두 입장을 모두 기록하며 어느 쪽이 옳은지 말하지 않습니다.",
+        "why": "외부 발행 기관 가운데 이곳을 다루는 곳이 적어 알 수 있는 내용 대부분은 그곳 당국에서 나오며, Solon은 이를 당국의 설명으로 기록합니다. 기록이 부족한 곳에서 Solon이 하는 일을 보여 주는 사례입니다: 발표된 것을 보관하고, 누구의 것인지 밝히고, 빠진 것을 표시합니다.",
+        "sources": "조지아 <geostat>통계청</geostat>은 1994년부터 자국 수치가 이 영토를 포함하지 않는다고 밝히며, 이곳을 츠힌발리 지역이라고 부릅니다. 남오세티야의 자체 <ugosstat>통계청</ugosstat>은 매년과 매 분기 통계 요람을 발행하며, 2025년판은 2026년 6월 24일에 게시되었습니다.",
+        "items": {
+          "law": {
+            "name": "법",
+            "body": "의회와 대통령이 발행하는 법령으로, 각각 발행 기관이 밝힌 날짜가 있습니다. 발행 기관은 법령이 아직 시행 중인지 밝히지 않으며, Solon은 그 사실을 표시합니다."
+          },
+          "budget": {
+            "name": "국가 예산",
+            "body": "예산 집행에 관한 법에 적힌 2023년 예산을 비교할 수 있도록 국제 분류 체계에 맞춰 정리했습니다: 세입의 약 5분의 4가 러시아 연방에서 왔습니다."
+          },
+          "statistics": {
+            "name": "통계청 수치",
+            "body": "2025년 통계 요람에서 읽은 인구, 등록된 범죄, GDP, 국가 예산으로, 통계청이 직접 단 단서를 함께 보여 줍니다: 인구는 자체 2015년 인구조사를 이어 간 추정치이며, GDP는 통계청이 완전히 계산할 데이터가 부족하다고 밝혀 근사치입니다."
+          },
+          "gaps": {
+            "name": "측정하지 않는 것",
+            "body": "2025년 통계 요람에서 범죄를 저지른 것으로 확인된 사람은 성별, 연령, 직업별로 집계되며, 덴마크가 발표하는 시민권, 출생지, 출신별 분류는 없습니다. 조지아 통계청은 이곳의 인구 수치를 발표하지 않으며, 영토 밖에서 집계한 다른 수치도 찾지 못했습니다."
+          },
+          "next": {
+            "name": "다음에 할 일",
+            "body": "남오세티야 페이지에 이런 공백, 이를 측정하는 비슷한 장소들, 담당 기관, 새 지표에 함께 있어야 할 것(연령과 성별은 항상, 작은 수치는 제외)을 정리해 그곳 사람들이 채택할 수 있는 제안으로 보여 주는 것입니다."
+          }
+        },
+        "note": "조사는 했지만 아직 불러오지 않았습니다: 위의 수치와 공백은 발행 기관에서 읽어 모든 주소와 날짜와 함께 Solon의 <note>조사 메모</note>에 기록했습니다. 아직 Solon 페이지에는 없습니다."
+      },
+      "honest": {
+        "title": "Solon이 정직함을 지키는 방법",
+        "body": "수치는 발행된 그대로 읽은 날짜와 함께 보관하며, 수정본은 덮어쓰지 않고 추가합니다. “읽지 않음”은 Solon이 살펴보지 않았다는 뜻이지 아무것도 없다는 뜻이 아닙니다. 다른 곳이 만든 순위는 설명할 뿐 판정으로 쓰지 않습니다. AI가 페이지를 설명할 수는 있지만 그 페이지에 나열된 사실만을 바탕으로 하며, 답변은 보여 드리기 전에 사실과 대조해 확인합니다.",
+        "link": "순위는 어떻게 만들어지나"
+      },
+      "decide": {
+        "title": "사람들이 함께 결정할 수 있도록",
+        "body": "이 가운데 어느 것도 누구에게 무엇을 하라고 말하지 않습니다. Solon에서 그룹은 투표로 자체 지표와 가중치를 정하고, 제안을 통해 통계청에 지표를 요청하며, 계기가 된 숫자 옆에서 법 개정을 제안할 수 있습니다.",
+        "cta": "제안하기",
+        "secondary": "통계 열기"
+      }
+    },
+    "checks": {
+      "title": "수치는 어떻게 점검되나",
+      "intro": "통계청이나 국제 데이터베이스의 수치는 발행 기관의 주장이며, 발행 기관도 실수를 합니다. 이 페이지들의 모든 수치는 표시하기 전에 점검합니다. 이 페이지는 점검 방법, 현재 점검으로 보류하거나 표시한 항목, 그리고 일부러 오류를 심었을 때 점검이 얼마나 잘 작동하는지를 보여 줍니다.",
+      "count": {
+        "figures": "점검한 수치",
+        "series": "시계열",
+        "held": "보류됨",
+        "marked": "표시됨"
+      },
+      "workedOut": "{on}에 이 사이트의 통계 {metrics}개를 바탕으로 프로그램이 계산했습니다. 여기의 어떤 것도 사람이 손으로 수정하지 않습니다.",
+      "how": {
+        "title": "점검 항목",
+        "intro": "각 점검은 수치가 오류일 가능성을 매깁니다. {hold} 이상이면 수치를 보류합니다: 사이트 어디에도 표시하지 않으며, 마지막으로 통과한 수치를 그대로 둡니다. {mark}부터는 발행된 그대로 표시하되 출처에서 확인하도록 표시합니다. 가능성은 각 규칙 옆 코드에 적어 둔 판단이며, 측정된 빈도가 아닙니다.",
+        "band": {
+          "name": "애초에 가능한 값인가?",
+          "text": "비율은 0보다 작거나 100 %보다 클 수 없고, 0인 세율은 세율이 아닙니다. 지표가 가질 수 있는 범위를 벗어난 수치는 보류합니다."
+        },
+        "zero": {
+          "name": "0 근처에 아무것도 없는데 나타난 0.",
+          "text": "평소 0에서 멀리 떨어져 있는 시계열에 정확히 0이 나타나면 대개 빈 칸이 숫자로 발행된 것입니다. 나타났다 사라지는 0, 0을 가로지르는 시계열, 반올림하면 0이 될 만큼 작은 비율은 그대로 둡니다."
+        },
+        "sign": {
+          "name": "부호가 반대인 단 하나의 수치.",
+          "text": "비슷한 크기의 양수들 사이에 음수 하나가 있다면 중간에 부호가 잘못된 것입니다."
+        },
+        "spike": {
+          "name": "튀었다가 돌아오는 값.",
+          "text": "앞뒤 연도의 값이 서로 비슷한데 한 수치만 그 둘과 크게 다른 경우입니다. 보류하지 않고 표시만 합니다. 지금까지 발견된 이런 급변 대부분은 실제 사건이었습니다."
+        },
+        "newest": {
+          "name": "이전의 모든 값과 크게 다른 최신 수치.",
+          "text": "확인해 줄 다음 연도가 없으므로 발행 기관의 다음 발표 때까지 표시해 둡니다."
+        },
+        "sum": {
+          "name": "부분의 합이 맞는가?",
+          "text": "발행 기관의 표에 합계와 구성 항목이 있으면, 구성 항목의 합은 반올림 오차 안에서 합계와 같아야 합니다."
+        },
+        "second": {
+          "name": "다른 발행 기관도 같은 값인가?",
+          "text": "두 발행 기관이 같은 내용을 발표하면 연도별로 수치를 비교합니다."
+        },
+        "limits": "점검으로 잡아낼 수 없는 것: 두 자릿수가 바뀐 것처럼 틀렸지만 이웃 값과 비교해 그럴듯한 수치는, 합계나 다른 발행 기관과 어긋나지 않는 한 찾을 수 없습니다. 아래 점수는 그런 일이 얼마나 자주 일어나는지 보여 줍니다."
+      },
+      "held": {
+        "title": "현재 보류됨: {count}",
+        "intro": "어떤 페이지나 내려받기 파일에도 표시하지 않습니다. 값은 발행 기관이 발행한 그대로입니다.",
+        "none": "현재 보류된 수치가 없습니다."
+      },
+      "marked": {
+        "title": "확인 필요로 표시됨: {count}",
+        "intro": "발행된 그대로 표시하며, 해당 통계 페이지에 메모가 붙습니다.",
+        "none": "현재 표시된 수치가 없습니다."
+      },
+      "entry": {
+        "published": "발행된 값: {value}.",
+        "likelihood": "점검 기준 오류 가능성: {likelihood} %.",
+        "source": "{publisher}의 시계열"
+      },
+      "kind": {
+        "implausible": "이 지표가 가질 수 있는 범위를 벗어남.",
+        "non_finite": "숫자가 아님.",
+        "likely_error": "같은 시계열의 다른 모든 연도와 크게 다름.",
+        "doubted": "같은 시계열에 비해 이례적임."
+      },
+      "sum": {
+        "title": "합이 맞아야 하는 표",
+        "intro": "각 행은 발행 기관 자체의 표로, 합계와 모든 구성 항목이 발표된 모든 국가와 연도에 대해 점검합니다.",
+        "expenditure": "정부 지출: 10개 기능별 지출과 총지출 비교.",
+        "revenue": "정부 수입: 8개 유형별 수입과 총수입 비교.",
+        "result": "{places}개 국가의 표 {compared}개를 비교했습니다. {gaps, plural, =0 {모두 합이 맞습니다} one {#개는 합이 맞지 않습니다} other {#개는 합이 맞지 않습니다}}."
+      },
+      "pairs": {
+        "title": "두 발행 기관, 하나의 수치",
+        "intro": "발행 기관 간의 일치는 각자 따로 수치를 수집하는 경우에만 근거가 됩니다.",
+        "government_expenditure": "GDP 대비 정부 총지출: OECD와 Eurostat 비교.",
+        "result": "{places}개 국가의 국가-연도 {compared}개를 비교했습니다. {agreed}개가 {within} 이내로 일치합니다.",
+        "independent": "두 기관은 수치를 각자 따로 수집합니다.",
+        "related": "두 기관은 서로 독립적이지 않습니다: EU 회원국의 경우 둘 다 같은 국민계정에 근거하므로, 일치한다는 것은 어느 쪽도 수치를 잘못 옮기지 않았다는 것만 보여 줍니다."
+      },
+      "known": {
+        "title": "지금까지 발견한 발행 기관의 오류",
+        "intro": "각각을 테스트로 보관합니다: 이 오류를 다시 통과시키는 점검 변경은 배포할 수 없습니다.",
+        "row": "발행된 값: {published}. 발견일: {found}",
+        "byReader": "독자가 발견함.",
+        "byCheck": "점검으로 발견함.",
+        "caught": "현재 보류됨.",
+        "notCaught": "현재 보류되지 않음."
+      },
+      "score": {
+        "title": "점검은 얼마나 정확한가?",
+        "intro": "이 사이트의 시계열을 참값으로 보고, 일곱 가지 오류를 하나씩 심습니다. 그중 절반은 최신 수치에 심습니다. 표는 점검이 그중 몇 개를 잡아내는지 보여 줍니다.",
+        "mistake": "심은 오류",
+        "planted": "심은 수",
+        "held": "보류됨",
+        "caught": "보류 또는 표시됨",
+        "kinds": {
+          "zero": "빈 칸이 0으로",
+          "times10": "10배 큼",
+          "tenth": "10분의 1 크기",
+          "times100": "100배 큼",
+          "times1000": "1000배 큼",
+          "signFlip": "부호 누락 또는 추가",
+          "digitSwap": "앞의 두 자릿수가 바뀜"
+        },
+        "clean": "참인 수치 {figures}개 중 점검은 {held}개를 보류하고 {marked}개를 표시합니다.",
+        "weak": "가장 약한 행은 이웃 값과 비교해 그럴듯하게 남는 오류들입니다. 합계가 더 이상 맞지 않거나 다른 발행 기관이 있어야만 잡아낼 수 있는데, 아직 일부 수치에만 둘 중 하나가 있습니다."
+      },
+      "report": "틀려 보이는 수치를 발견했나요? 피드백 버튼으로 알려 주세요. 확인된 오류는 위 목록에 추가되어 테스트가 됩니다."
+    }
+  },
+  "Find": {
+    "button": "찾기",
+    "title": "무엇이든 찾기",
+    "placeholder": "페이지, 수치, 국가, 도시, 법 찾기…",
+    "none": "일치하는 항목이 없습니다. 글자를 줄여 보거나 Solon에게 물어보세요.",
+    "hint": "↑ ↓ 이동, Enter 열기, Esc 닫기",
+    "groups": {
+      "pages": "페이지",
+      "series": "수치",
+      "dimension": "차원",
+      "method": "순위 작성 방법",
+      "gaps": "측정 대상",
+      "places": "장소",
+      "law": "법"
+    }
+  },
+  "Budgets": {
+    "kicker": "공공 예산",
+    "indexTitle": "공공 예산: 정부가 무엇을 걷고 어디에 쓰는가",
+    "indexIntro": "Solon이 예산을 보유한 모든 장소: 무엇이 어디에서 들어왔는지, 어디에 쓰였는지, 균형이 맞았는지. 모든 수치는 읽어 온 법이나 통계청에 연결되며, 모든 예산은 같은 분류 체계로 다른 예산과 비교할 수 있습니다.",
+    "indexEmpty": "Solon은 아직 예산을 보유하고 있지 않습니다.",
+    "columns": {
+      "place": "장소",
+      "year": "연도",
+      "spending": "지출",
+      "revenue": "수입",
+      "balance": "수지",
+      "largest": "지출 중 가장 큰 비중"
+    },
+    "title": "{place}: 공공 예산",
+    "intro": "{place} 정부가 무엇을 걷고 어디에 썼는지를, 자체 예산법이나 통계청이 발표한 수치로 보여 줍니다. Solon은 모든 수치를 같은 국제 분류 체계에 맞추므로 다른 어느 장소와도 비교할 수 있습니다.",
+    "basis": {
+      "executed": "결산: 실제로 들어오고 쓰인 금액",
+      "enacted": "의결 기준: 배정된 금액"
+    },
+    "scopeYear": "{scope}, {year}",
+    "years": "다른 연도",
+    "figures": {
+      "revenue": "수입",
+      "spending": "지출",
+      "balance": "흑자(+) 또는 적자(−)",
+      "ofGdp": "GDP 대비",
+      "withGdp": "{value} · GDP 대비 {share}"
+    },
+    "spending": {
+      "title": "돈은 어디에 쓰이나",
+      "caption": "{place}, {year}: 기능별 지출, 전체 지출 대비 비중"
+    },
+    "income": {
+      "title": "돈은 어디에서 오나",
+      "caption": "{place}, {year}: 유형별 수입, 전체 수입 대비 비중"
+    },
+    "rest": "세부 분류 없음 또는 해당 범주 없음",
+    "noBreakdown": "발행 기관은 이 합계만 제공하고 세부 분류는 제공하지 않습니다.",
+    "detailCaption": "{category} 세부 내역, 해당 항목 대비 비중",
+    "reliance": {
+      "title": "누가 부담하나",
+      "question": "정부는 얼마를 스스로 걷고, 얼마를 누구에게서 받았으며, 얼마를 썼나요?",
+      "own": "자체 조달",
+      "caption": "{year}년 {holder}의 수입, 총 {total}, 제공 주체별",
+      "ownCovered": "자체 수입으로 충당한 지출",
+      "receivedShare": "다른 곳에서 받은 수입",
+      "withoutTitle": "받은 돈 없이 같은 지출을 한다면",
+      "without": "{holder}이(가) 자체 수입만으로 같은 금액을 쓰려면 그 수입이 실제의 {multiple}배가 되어야 합니다. 아니면 지출을 {cut}만큼 줄이거나, 둘을 섞어야 합니다.",
+      "notForecast": "예산 자체의 수치로 한 산술 계산이며 전망이 아닙니다: 다른 규칙 아래에서 경제가 얼마를 걷을 수 있을지, 대신 무엇에 쓰일지에 대해서는 아무것도 말하지 않습니다."
+    },
+    "history": {
+      "title": "연도별 추이",
+      "caption": "{place}: 수입과 지출, {from}–{to}",
+      "revenue": "수입",
+      "spending": "지출",
+      "millions": "백만 {currency}"
+    },
+    "sources": {
+      "title": "이 수치의 출처",
+      "lines": "발행 기관의 원래 항목({count})",
+      "code": "코드",
+      "line": "항목",
+      "amount": "금액",
+      "category": "분류 위치",
+      "notPlaced": "해당 범주 없음",
+      "placement": "항목을 분류한 방법",
+      "facts": "{date}에 {publisher}에서 읽은 시계열.",
+      "translation": "번역:",
+      "read": "{date}에 확인",
+      "translatedBy": "번역: {translator}"
+    },
+    "act": {
+      "title": "바꾸기",
+      "intro": "이 돈을 다르게 걷거나 써야 한다고 생각하나요? 제안으로 작성하세요. 제안은 결정권자에게 전달되는 지지의 근거일 뿐, 법이 아닙니다.",
+      "propose": "이 예산의 변경 제안하기",
+      "proposeTitle": "{place}: 예산, {year}",
+      "proposeBody": "{place}의 예산에서 무엇을 왜 바꿔야 하는지: 어떤 수입, 어떤 지출을, 얼마나. 수치: {url}",
+      "compare": "한 기능을 국가별로 비교하기"
+    },
+    "notHeld": "Solon은 아직 {place}의 예산을 보유하고 있지 않습니다.",
+    "placeCard": {
+      "title": "공공 예산",
+      "text": "{place} 정부가 무엇을 걷고 어디에 쓰는지.",
+      "open": "예산 열기"
+    },
+    "currency": {
+      "label": "표시 통화",
+      "converted": "{year}년 평균 환율({sources})로 {from}에서 환산한 {to} 금액.",
+      "notConverted": "{from} 금액: Solon에는 {to}(으)로 환산할 {year}년 환율이 없습니다."
+    },
+    "chartTitle": "각 정부의 최신 연도 지출, {currency} 기준"
+  },
+  "MethodLab": {
+    "tablist": "같은 선호를 세는 방법",
+    "caption": "구성원 그룹별로 각 선택지에 매긴 점수, 0~5점",
+    "members": "구성원 {count}명",
+    "asks": "투표용지 질문:",
+    "floor": "{floor}점 이상이면 받아들일 수 있는 것으로 보며, 나머지는 위에서 흐리게 표시됩니다.",
+    "firstChoices": "1순위 선택",
+    "rating": "5점 중 {value}점",
+    "ratingApproved": "5점 중 {value}점 — 승인",
+    "ratingNotApproved": "5점 중 {value}점 — 승인 안 함",
+    "pluralityWins": "{total}표 중 {count}표로 {winner}이(가) 이깁니다.",
+    "pluralityNote": "구성원 일곱 명 중 네 명이 이 선택지에 0점을 주었습니다. 잘못 센 것은 없습니다 — “하나 고르기”는 원래 이런 방식이며, 그래서 대부분이 받아들일 수 있는 선택지가 상당한 소수가 강하게 원하는 선택지에 질 수 있습니다.",
+    "otherWins": "{winner}이(가) 이깁니다.",
+    "otherNote": "같은 일곱 명, 같은 선호, 다른 질문 — 그리고 다른 답.",
+    "tabs": {
+      "plurality": {
+        "label": "하나 고르기",
+        "asks": "가장 원하는 선택지 하나는 무엇인가요?"
+      },
+      "approval": {
+        "label": "승인 투표",
+        "asks": "받아들일 수 있는 선택지는 무엇인가요?"
+      },
+      "dot": {
+        "label": "점 배분",
+        "asks": "점 다섯 개를 어떻게 나누어 주시겠어요?"
+      },
+      "score": {
+        "label": "점수",
+        "asks": "각 선택지에 0~5점을 매기세요."
+      },
+      "ranked": {
+        "label": "순위",
+        "asks": "선호하는 순서대로 나열하세요."
+      }
+    },
+    "units": {
+      "approvals": "승인",
+      "dots": "점",
+      "avg": "평균",
+      "points": "점수"
+    },
+    "options": {
+      "roof": "지붕 수리",
+      "apprenticeship": "견습 과정 지원",
+      "tooling": "장비 구입",
+      "reserve": "예비금으로 보관"
+    },
+    "camps": {
+      "daily": "건물을 매일 사용하는 구성원 세 명",
+      "train": "신입을 교육하는 구성원 두 명",
+      "work": "실제 작업을 하는 구성원 두 명"
+    }
+  },
+  "Pricing": {
+    "metaTitle": "요금 — Solon",
+    "metaDescription": "Solon이 무료로 제공하는 것, 유료 요금제에 추가될 기능과 비용, 그리고 출시 전까지의 대기자 명단.",
+    "kicker": "요금",
+    "title": "무료인 것과 유료가 될 것.",
+    "lede": "법을 읽고, 법에 대해 묻고, 그룹의 결정을 운영하는 것은 무료입니다. 유료 요금제에는 더 강력한 모델과 그룹 임원의 시간을 아껴 주는 기능이 추가됩니다. 아직 판매하지 않으며, 가격은 받을 계획인 금액입니다. 출시되면 알림을 요청할 수 있습니다.",
+    "perMonth": "월",
+    "perOrganization": "조직당, 월",
+    "planned": "예정",
+    "notOnSale": "아직 판매하지 않습니다. 받을 계획인 가격입니다.",
+    "joinWaitlist": "대기자 명단에 등록",
+    "byAgreement": "협의",
+    "tiers": {
+      "free": {
+        "name": "무료",
+        "tagline": "모든 사람을 위해.",
+        "features": {
+          "1": "Solon이 보유한 모든 법령 읽기 및 검색",
+          "2": "무료 모델 또는 본인 키로 법에 대해 묻기",
+          "3": "법 옆의 통계와 장소",
+          "4": "그룹 만들기, 제안, 투표, 공개 기록 유지"
+        },
+        "action": "법에 대해 묻기"
+      },
+      "plus": {
+        "name": "Plus",
+        "tagline": "자주 묻는 분을 위해.",
+        "features": {
+          "1": "무료 요금제의 모든 기능",
+          "2": "키 설정 없이 더 강력한 모델이 답변",
+          "3": "더 강력한 모델로 월 {answers}개 질문, 이후에는 무료 모델이 답변"
+        }
+      },
+      "pro": {
+        "name": "전문가",
+        "tagline": "법을 다루는 일을 하는 분을 위해.",
+        "features": {
+          "1": "Plus의 모든 기능",
+          "2": "더 강력한 모델로 월 {answers}개 질문",
+          "3": "API와 MCP를 통해 사용하는 도구에서 법을 이용, 더 높은 한도",
+          "4": "사무소나 기관 명의의 청구서"
+        }
+      },
+      "organization": {
+        "name": "조직",
+        "tagline": "Solon에서 결정하는 그룹을 위해.",
+        "features": {
+          "1": "제안, 투표, 기록은 계속 무료",
+          "2": "거버넌스 에이전트(개발 중): 제안 초안 작성, 구성원에게 소식 전달, 결정과 지출 대조",
+          "3": "규칙에 관한 구성원 질문에 더 강력한 모델 사용",
+          "4": "규칙 설정 지원"
+        }
+      }
+    },
+    "form": {
+      "email": "이메일",
+      "emailPlaceholder": "you@example.com",
+      "join": "출시되면 알려 주세요",
+      "joining": "보내는 중 …",
+      "joined": "명단에 등록되었습니다. 출시되면 연락드릴게요.",
+      "already": "이미 명단에 등록되어 있습니다.",
+      "failed": "작동하지 않았어요. 다시 시도해 주세요.",
+      "invalid": "이메일 주소를 입력해 주세요.",
+      "privacy": "출시 소식을 알리는 데만 사용합니다.",
+      "cancel": "취소"
+    },
+    "notes": {
+      "free": {
+        "title": "계속 무료인 것",
+        "body": "법 읽기와 검색, 무료 모델이나 본인 키로 묻기, 그리고 그룹의 제안, 투표, 공개 기록. 유료 요금제가 출시되어도 바뀌지 않습니다."
+      },
+      "waitlist": {
+        "title": "왜 대기자 명단인가요",
+        "body": "Solon은 아직 결제를 받을 수 없습니다. 주소를 남기시면 요금제가 출시될 때 한 번 연락드립니다. 등록해도 아무 의무가 생기지 않습니다."
+      },
+      "larger": {
+        "title": "지방자치단체와 대규모 조직",
+        "body": "기초자치단체, 연합회 또는 구성원이 많은 회사는 저희와 함께 설정하며 가격은 협의로 정합니다. Solon이 베타인 동안 시범 그룹은 비용을 내지 않습니다.",
+        "link": "Solon 도입하기"
+      }
+    }
+  }
+}
