@@ -1050,7 +1050,9 @@
         "tax-assessment": "Decisione di tassazione",
         "insurance-refusal": "Rifiuto dell'assicurazione",
         "association": "Fondare un'associazione"
-      }
+      },
+      "start": "Mettersi in proprio o fondare una società",
+      "startHint": "I passi in ordine, con costi, tempi e diritto"
     }
   },
   "AuthError": {
