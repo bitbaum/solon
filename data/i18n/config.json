@@ -5982,5 +5982,45 @@
     "zh": "行政单位：比利时统计局（Statbel），be.STAT；NIS代码：欧盟统计局，地方行政单位（LAU）2026；其他语言名称：Wikidata（CC0）",
     "ja": "行政単位:ベルギー統計局(Statbel)、be.STAT、NISコード:ユーロスタット、地方行政単位(LAU)2026、他言語の名称:Wikidata(CC0)",
     "ko": "행정 단위: 벨기에 통계청(Statbel), be.STAT; NIS 코드: 유로스타트, 지방 행정 단위(LAU) 2026; 다른 언어 명칭: Wikidata(CC0)"
+  },
+  "Netherlands": {
+    "zh": "荷兰",
+    "ja": "オランダ",
+    "ko": "네덜란드"
+  },
+  "Public body": {
+    "zh": "公共实体",
+    "ja": "公共団体",
+    "ko": "공공 기관"
+  },
+  "Belgium": {
+    "zh": "比利时",
+    "ja": "ベルギー",
+    "ko": "벨기에"
+  },
+  "Kingdom": {
+    "zh": "王国",
+    "ja": "王国",
+    "ko": "왕국"
+  },
+  "Administrative arrondissement": {
+    "zh": "行政区",
+    "ja": "行政区",
+    "ko": "행정구"
+  },
+  "Administrative arrondissement of Brussels-Capital": {
+    "zh": "布鲁塞尔首都行政区",
+    "ja": "ブリュッセル首都行政区",
+    "ko": "브뤼셀 수도 행정구"
+  },
+  "Municipality of the Brussels-Capital Region": {
+    "zh": "布鲁塞尔首都大区的市镇",
+    "ja": "ブリュッセル首都地域の基礎自治体",
+    "ko": "브뤼셀 수도 지역의 기초자치단체"
+  },
+  "Community": {
+    "zh": "语言共同体",
+    "ja": "共同体",
+    "ko": "공동체"
   }
 }
