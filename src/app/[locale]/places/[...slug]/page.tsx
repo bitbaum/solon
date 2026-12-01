@@ -6,6 +6,8 @@ import { toLocale, type Locale } from "@/i18n/routing";
 import PlaceProfile from "@/components/places/place-profile";
 import PlacePeople from "@/components/places/place-people";
 import { loadPlaceGroups } from "@/lib/places/groups";
+import PlaceNeeds from "@/components/places/place-needs";
+import { causiusPlace } from "@/lib/places/needs";
 import WorldRegionPage from "@/components/places/world-region-page";
 import { placesConfig } from "@/lib/config/places";
 import { regionName, worldRegion, worldRegionByCode, type WorldRegion } from "@/lib/config/world";
@@ -152,7 +154,7 @@ export default async function PlacePage({ params }: { params: Params }) {
     const budget = await budgetLink(country, locale);
     const profile = await profileOf(country, locale);
     const hero = placeViewHero({ view, country: country?.slug ?? null, profile, law, t });
-    const [numbers, votes, people] = await Promise.all([
+    const [numbers, votes, people, causiusCode] = await Promise.all([
       loadPlaceNumbers(db, view.id),
       loadPlaceVotes(db, view.id),
       loadPlaceGroups(
@@ -161,6 +163,7 @@ export default async function PlacePage({ params }: { params: Params }) {
         locale,
         pack?.defaultLocales ?? [],
       ),
+      causiusPlace(db, view.id),
     ]);
     const code =
       numbers.length > 0 || votes.length > 0
@@ -189,6 +192,15 @@ export default async function PlacePage({ params }: { params: Params }) {
             numbers={numbers}
             votes={votes}
             locale={locale}
+            t={t}
+          />
+        }
+        needs={
+          <PlaceNeeds
+            place={view.name}
+            code={causiusCode}
+            locale={locale}
+            hasChat={(view.lawAuthorities?.length ?? 0) > 0}
             t={t}
           />
         }

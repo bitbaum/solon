@@ -47,6 +47,8 @@ interface PlaceProfileProps {
   local?: React.ReactNode;
   /** Who is organising here: the groups founded for it, and the way to start one. */
   people?: React.ReactNode;
+  /** What a person can get done here: a case in Causius, the law chat, organising. */
+  needs?: React.ReactNode;
   locale?: Locale;
   t: PlacesTranslator;
 }
@@ -82,6 +84,7 @@ export default function PlaceProfile({
   recent = null,
   local = null,
   people = null,
+  needs = null,
   locale = "en",
   t,
 }: PlaceProfileProps) {
@@ -110,6 +113,8 @@ export default function PlaceProfile({
     >
       <>
         {contest && <ContestNote {...contest} statusShown={!!profile} t={t} />}
+
+        {needs}
 
         {people}
 
@@ -198,7 +203,7 @@ export default function PlaceProfile({
         )}
 
         {view.lawAuthorities && view.lawAuthorities.length > 0 && (
-          <div>
+          <div id="place-ask" className="scroll-mt-24">
             <LawChat
               scope={{ place: view.name, authorities: view.lawAuthorities }}
               title={t("ask.title", { place: view.name })}

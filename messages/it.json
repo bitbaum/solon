@@ -1035,6 +1035,22 @@
         "network_state": "Stato in rete",
         "local_fund": "Fondo locale"
       }
+    },
+    "needs": {
+      "title": "Che cosa volete risolvere?",
+      "lead": "Scegliete di che cosa si tratta. Causius, il nostro agente giuridico, apre un caso per {place}: trova le regole applicabili, tiene d'occhio le scadenze e redige ciò che va inviato. Che cosa inviare lo decidete voi.",
+      "causius": "Su causius.orangecat.ch. Informazione giuridica, non consulenza legale; Causius dice quando serve un avvocato.",
+      "ask": "Interrogare il diritto qui",
+      "organise": "Organizzarsi con altri a {place}",
+      "items": {
+        "own-account": "Lavorare in proprio, con qualsiasi permesso",
+        "rent-increase": "Aumento della pigione",
+        "debt-collection": "Precetto esecutivo",
+        "dismissal": "Licenziamento",
+        "tax-assessment": "Decisione di tassazione",
+        "insurance-refusal": "Rifiuto dell'assicurazione",
+        "association": "Fondare un'associazione"
+      }
     }
   },
   "AuthError": {
