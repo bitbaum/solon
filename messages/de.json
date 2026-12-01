@@ -1078,6 +1078,19 @@
       "noSplit": "In {place} haben sich noch nicht genug Menschen geäussert.",
       "declare": "Sagen Sie, wie Sie Ihren Teil aufteilen würden",
       "caveat": "Eine Aufteilung und eine Spende ändern nie, was das Gesetz erhebt oder wohin es geht."
+    },
+    "tasks": {
+      "title": "Was Menschen in {place} am häufigsten brauchen",
+      "lead": "Je mit dem zuständigen Amt, dem Vorgehen, den Kosten und dem Einstieg, von der Seite des Amtes selbst.",
+      "fee": "Kosten",
+      "time": "Wann",
+      "source": "Von der Seite jedes Amtes, gelesen am {date}. Etwas anderes? Fragen Sie unten."
+    },
+    "administration": {
+      "title": "Wer {place} führt",
+      "lead": "Die Departemente der Stadt, wer sie leitet und welche Ämter dazugehören, wie die Stadt sie aufführt.",
+      "offices": "{count, plural, one {# Amt} other {# Ämter}}",
+      "source": "Wie die Stadt sie aufführt, gelesen am {date}."
     }
   },
   "AuthError": {

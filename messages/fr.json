@@ -1078,6 +1078,19 @@
       "noSplit": "Pas encore assez de personnes de {place} se sont prononcées.",
       "declare": "Dire comment vous répartiriez la vôtre",
       "caveat": "Une répartition ou un don ne change jamais ce que la loi prélève ni où cela va."
+    },
+    "tasks": {
+      "title": "Ce dont les habitants de {place} ont le plus souvent besoin",
+      "lead": "Chaque démarche avec l'office qui s'en charge, comment, ce qu'elle coûte et où commencer, d'après la page de l'office.",
+      "fee": "Coût",
+      "time": "Quand",
+      "source": "D'après la page de chaque office, lue le {date}. Autre chose ? Demandez ci-dessous."
+    },
+    "administration": {
+      "title": "Qui dirige {place}",
+      "lead": "Les départements de la ville, qui les dirige et les offices qui en dépendent, tels que la ville les présente.",
+      "offices": "{count, plural, one {# office} other {# offices}}",
+      "source": "Tels que la ville les présente, lu le {date}."
     }
   },
   "AuthError": {
