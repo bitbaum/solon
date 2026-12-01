@@ -105,6 +105,17 @@ export const LICENCES = [
   // проекти та офіційні переклади" (Law No. 2811-IX "On Copyright and Related Rights", Art. 8(1)(3)).
   // Read 2026-11-10 from WIPO Lex's copy: https://www.wipo.int/wipolex/en/legislation/details/23798
   { spdx: "LicenseRef-ua-official-act", requiresAttribution: false, shareAlike: false },
+  // The Federal Tax Service of Russia's site: "Все материалы Интернет-сайта Федеральной налоговой
+  // службы Российской Федерации, за исключением информации предоставляемой через Интернет - сервисы,
+  // могут быть воспроизведены … на условиях ее свободного (бесплатного) использования. Обязательным
+  // условием перепечатки и ретрансляции является ссылка на первоисточник". Read 2026-12-01.
+  // https://www.nalog.gov.ru/rn77/copyright/
+  { spdx: "LicenseRef-ru-fns-reuse", requiresAttribution: true, shareAlike: false },
+  // Lithuania's administrative units as Statistics Lithuania's code lists state them. Its terms of
+  // use could not be read (osp.stat.gov.lt answered 403 on 2026-12-01), so, like South Ossetia's
+  // entry above, this admits only what the lists state as fact (the units, their names and codes),
+  // attributed; a Register decision on Statistics Lithuania's own licence replaces it.
+  { spdx: "LicenseRef-lt-official-facts", requiresAttribution: true, shareAlike: false },
   // The words of a country's law, wherever its own provision is not recorded yet. Laws are
   // published for everyone to be bound by them; the Berne Convention (Art. 2(4)) leaves official
   // texts to each country, and countries put them outside copyright. Decided by the owner on

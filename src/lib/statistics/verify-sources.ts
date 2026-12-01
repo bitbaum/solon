@@ -10,6 +10,7 @@
  */
 import { createHash } from "node:crypto";
 import { extractText } from "unpdf";
+import { decodePage } from "@/lib/decode-page";
 import type { CuratedRecord } from "./records";
 
 export interface EvidenceItem {
@@ -209,7 +210,7 @@ export const isPdf = (bytes: Uint8Array, contentType = "") =>
  * layer reads as empty, so its expected words are reported missing, not passed.
  */
 export async function pageText(bytes: Uint8Array, contentType = ""): Promise<string> {
-  if (!isPdf(bytes, contentType)) return new TextDecoder().decode(bytes);
+  if (!isPdf(bytes, contentType)) return decodePage(bytes, contentType);
   // unpdf takes the buffer over; it gets a copy so the hash is still taken of what was read.
   const { text } = await extractText(new Uint8Array(bytes), { mergePages: true });
   return String(text);

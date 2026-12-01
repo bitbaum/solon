@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { decodePage } from "@/lib/decode-page";
 import {
   cutArticles,
   editionToFollow,
@@ -119,5 +120,30 @@ describe("a copy of a constitution", () => {
       "Constitution of India (2020)/Part II",
       "Constitution of India (2020)/Part III",
     ]);
+  });
+});
+
+describe("a constitution's page in its own conventions", () => {
+  it("cuts Lithuanian articles numbered first, with or without the dot", () => {
+    const text = [
+      "1 straipsnis",
+      "Lietuvos valstybė yra nepriklausoma.",
+      "2. straipsnis",
+      "Suverenitetas.",
+    ].join("\n");
+    expect(cutArticles(text).map((p) => p.path)).toEqual(["art_1", "art_2"]);
+  });
+
+  it("reads a page in the character set it declares", () => {
+    // "Lietuvos" with "ė" (0xEB in windows-1257), declared in the page's own meta.
+    const page = new Uint8Array([
+      ...new TextEncoder().encode('<meta charset="windows-1257"><p>valstyb'),
+      0xeb,
+      ...new TextEncoder().encode("</p>"),
+    ]);
+    expect(decodePage(page, null)).toContain("valstybė");
+    expect(decodePage(new TextEncoder().encode("Статья"), "text/html; charset=utf-8")).toBe(
+      "Статья",
+    );
   });
 });

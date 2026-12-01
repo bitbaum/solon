@@ -8,6 +8,8 @@ export interface ContestNoteProps {
   href: string;
   /** Its sources say who governs which part: the page states only the claim, the comparison the rest. */
   layered?: boolean;
+  /** A unit of a pack whose land another country's unit also claims (not a place that governs itself). */
+  unit?: boolean;
 }
 
 /**
@@ -19,6 +21,7 @@ export default function ContestNote({
   claimant,
   href,
   layered = false,
+  unit = false,
   statusShown = false,
   t,
 }: ContestNoteProps & {
@@ -29,14 +32,17 @@ export default function ContestNote({
   return (
     <div className="space-y-2 rounded-surface border border-default bg-surface-base p-5 sm:p-6">
       <p className="mb-0 text-sm text-fg-secondary">
-        {t.rich(statusShown || layered ? "world.claimedBy" : "world.claimed", {
-          claimant: claimant.name,
-          link: (chunks) => (
-            <Link href={claimant.href} className="text-fg-primary hover:underline">
-              {chunks}
-            </Link>
-          ),
-        })}
+        {t.rich(
+          unit ? "world.alsoClaimed" : statusShown || layered ? "world.claimedBy" : "world.claimed",
+          {
+            claimant: claimant.name,
+            link: (chunks) => (
+              <Link href={claimant.href} className="text-fg-primary hover:underline">
+                {chunks}
+              </Link>
+            ),
+          },
+        )}
       </p>
       <Link
         href={href}

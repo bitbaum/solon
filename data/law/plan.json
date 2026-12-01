@@ -959,7 +959,14 @@
             "ended": false
           }
         ],
-        "chosen": null
+        "chosen": {
+          "kind": "official",
+          "url": "https://pravo.by/pravovaya-informatsiya/normativnye-dokumenty/konstitutsiya-respubliki-belarus/",
+          "lang": "ru",
+          "title": "Конституция Республики Беларусь",
+          "by": "person",
+          "why": "The text the National Legal Internet Portal publishes, with the amendments of the referendum of 27 February 2022"
+        }
       },
       "national": {
         "register": null,
@@ -3905,7 +3912,14 @@
           "constitute": "Lithuania_2022"
         },
         "candidates": [],
-        "chosen": null
+        "chosen": {
+          "kind": "official",
+          "url": "https://www.lrs.lt/home/Konstitucija/Konstitucija.htm",
+          "lang": "lt",
+          "title": "Lietuvos Respublikos Konstitucija",
+          "by": "person",
+          "why": "The text the Seimas publishes on its own site"
+        }
       },
       "national": {
         "register": null,
@@ -3977,7 +3991,14 @@
             "ended": false
           }
         ],
-        "chosen": null
+        "chosen": {
+          "kind": "official",
+          "url": "https://likumi.lv/ta/id/57980-latvijas-republikas-satversme",
+          "lang": "lv",
+          "title": "Latvijas Republikas Satversme",
+          "by": "person",
+          "why": "The consolidated text on likumi.lv, the official publisher Latvijas Vēstnesis's legal acts site"
+        }
       },
       "national": {
         "register": null,

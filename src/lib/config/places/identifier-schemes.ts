@@ -143,6 +143,46 @@ export const IDENTIFIER_SCHEMES: readonly IdentifierSchemeInput[] = [
     reserved: true,
   },
   {
+    // Ukraine's administrative-territorial units and territorial communities by their code in
+    // the KATOTTH codifier: UA, then seventeen digits (the levels' digits and a check part):
+    // UA05000000000010236 Vinnytska oblast.
+    key: "ua_katotth",
+    label: { en: "Ukrainian KATOTTH code", uk: "Код за Кодифікатором (КАТОТТГ)" },
+    pattern: "UA[0-9]{17}",
+    wikidataProperty: "P9435",
+    reserved: true,
+  },
+  {
+    // A subject of the Russian Federation by the two-digit code the Federal Tax Service numbers
+    // its regional offices by (01 Republic of Adygea … 95 Kherson oblast), as its site lists them
+    // (www.nalog.gov.ru, read 2026-12-01). The Nenets Autonomous Okrug has no office, and no code,
+    // of its own there.
+    key: "ru_subject_code",
+    label: { en: "Russian subject code (Federal Tax Service)", ru: "Код субъекта (ФНС России)" },
+    pattern: "[0-9]{2}",
+    reserved: true,
+  },
+  {
+    // Latvia's administrative territories and territorial units by their ATVK code, seven digits
+    // (0001000 Rīga, 0038001 Madonas novads), as the Central Statistical Bureau's classification gives them.
+    key: "lv_atvk",
+    label: { en: "Latvian ATVK code", lv: "ATVK kods" },
+    pattern: "00[0-9]{5}",
+    wikidataProperty: "P1115",
+    reserved: true,
+  },
+  {
+    // Lithuania's counties (01 to 10) and municipalities (two digits from 11), by the codes
+    // Statistics Lithuania's lists of administrative territories give them: 13 Vilniaus m. sav.
+    key: "lt_admin_code",
+    label: {
+      en: "Lithuanian administrative territory code (Statistics Lithuania)",
+      lt: "Administracinės teritorijos kodas",
+    },
+    pattern: "0[1-9]|10|[1-9][0-9]",
+    reserved: true,
+  },
+  {
     // The root of the world pack: the Earth, the one place every country is part of.
     key: "world_root",
     label: { en: "The Earth", de: "Die Erde" },

@@ -1,0 +1,4226 @@
+{
+  "pack": "lithuania",
+  "jurisdictions": [
+    {
+      "ref": {
+        "scheme": "iso_3166_1",
+        "value": "LT"
+      },
+      "levelKey": "nation",
+      "names": [
+        {
+          "locale": "lt",
+          "name": "Lietuva",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Lithuania",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Litauen",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Lituanie",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "Lituania",
+          "nameType": "common"
+        },
+        {
+          "locale": "ru",
+          "name": "Литва",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "iso_3166_2",
+        "value": "LT-AL"
+      },
+      "levelKey": "county",
+      "identifiers": [
+        {
+          "scheme": "lt_admin_code",
+          "value": "01"
+        },
+        {
+          "scheme": "wikidata",
+          "value": "Q669470"
+        }
+      ],
+      "names": [
+        {
+          "locale": "lt",
+          "name": "Alytaus apskritis",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Alytus County",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Bezirk Alytus",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Alytus",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "contea di Alytus",
+          "nameType": "common"
+        },
+        {
+          "locale": "ru",
+          "name": "Алитусский уезд",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "iso_3166_2",
+        "value": "LT-KU"
+      },
+      "levelKey": "county",
+      "identifiers": [
+        {
+          "scheme": "lt_admin_code",
+          "value": "02"
+        },
+        {
+          "scheme": "wikidata",
+          "value": "Q853861"
+        }
+      ],
+      "names": [
+        {
+          "locale": "lt",
+          "name": "Kauno apskritis",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Kaunas County",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Bezirk Kaunas",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Kaunas",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "contea di Kaunas",
+          "nameType": "common"
+        },
+        {
+          "locale": "ru",
+          "name": "Каунасский уезд",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "iso_3166_2",
+        "value": "LT-KL"
+      },
+      "levelKey": "county",
+      "identifiers": [
+        {
+          "scheme": "lt_admin_code",
+          "value": "03"
+        },
+        {
+          "scheme": "wikidata",
+          "value": "Q475207"
+        }
+      ],
+      "names": [
+        {
+          "locale": "lt",
+          "name": "Klaipėdos apskritis",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Klaipėda County",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Bezirk Klaipėda",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Klaipėda",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "contea di Klaipėda",
+          "nameType": "common"
+        },
+        {
+          "locale": "ru",
+          "name": "Клайпедский уезд",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "iso_3166_2",
+        "value": "LT-MR"
+      },
+      "levelKey": "county",
+      "identifiers": [
+        {
+          "scheme": "lt_admin_code",
+          "value": "04"
+        },
+        {
+          "scheme": "wikidata",
+          "value": "Q853948"
+        }
+      ],
+      "names": [
+        {
+          "locale": "lt",
+          "name": "Marijampolės apskritis",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Marijampolė County",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Bezirk Marijampolė",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Marijampolė",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "contea di Marijampolė",
+          "nameType": "common"
+        },
+        {
+          "locale": "ru",
+          "name": "Мариямпольский уезд",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "iso_3166_2",
+        "value": "LT-PN"
+      },
+      "levelKey": "county",
+      "identifiers": [
+        {
+          "scheme": "lt_admin_code",
+          "value": "05"
+        },
+        {
+          "scheme": "wikidata",
+          "value": "Q188085"
+        }
+      ],
+      "names": [
+        {
+          "locale": "lt",
+          "name": "Panevėžio apskritis",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Panevėžys County",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Bezirk Panevėžys",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Panevėžys",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "contea di Panevėžys",
+          "nameType": "common"
+        },
+        {
+          "locale": "ru",
+          "name": "Паневежский уезд",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "iso_3166_2",
+        "value": "LT-SA"
+      },
+      "levelKey": "county",
+      "identifiers": [
+        {
+          "scheme": "lt_admin_code",
+          "value": "06"
+        },
+        {
+          "scheme": "wikidata",
+          "value": "Q186410"
+        }
+      ],
+      "names": [
+        {
+          "locale": "lt",
+          "name": "Šiaulių apskritis",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Šiauliai County",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Bezirk Šiauliai",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Šiauliai",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "contea di Šiauliai",
+          "nameType": "common"
+        },
+        {
+          "locale": "ru",
+          "name": "Шяуляйский уезд",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "iso_3166_2",
+        "value": "LT-TA"
+      },
+      "levelKey": "county",
+      "identifiers": [
+        {
+          "scheme": "lt_admin_code",
+          "value": "07"
+        },
+        {
+          "scheme": "wikidata",
+          "value": "Q188960"
+        }
+      ],
+      "names": [
+        {
+          "locale": "lt",
+          "name": "Tauragės apskritis",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Tauragė County",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Bezirk Tauragė",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Tauragė",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "contea di Tauragė",
+          "nameType": "common"
+        },
+        {
+          "locale": "ru",
+          "name": "Таурагский уезд",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "iso_3166_2",
+        "value": "LT-TE"
+      },
+      "levelKey": "county",
+      "identifiers": [
+        {
+          "scheme": "lt_admin_code",
+          "value": "08"
+        },
+        {
+          "scheme": "wikidata",
+          "value": "Q188963"
+        }
+      ],
+      "names": [
+        {
+          "locale": "lt",
+          "name": "Telšių apskritis",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Telšiai County",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Bezirk Telšiai",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Telšiai",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "contea di Telšiai",
+          "nameType": "common"
+        },
+        {
+          "locale": "ru",
+          "name": "Тельшяйский уезд",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "iso_3166_2",
+        "value": "LT-UT"
+      },
+      "levelKey": "county",
+      "identifiers": [
+        {
+          "scheme": "lt_admin_code",
+          "value": "09"
+        },
+        {
+          "scheme": "wikidata",
+          "value": "Q188659"
+        }
+      ],
+      "names": [
+        {
+          "locale": "lt",
+          "name": "Utenos apskritis",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Utena County",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Bezirk Utena",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Utena",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "contea di Utena",
+          "nameType": "common"
+        },
+        {
+          "locale": "ru",
+          "name": "Утенский уезд",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "iso_3166_2",
+        "value": "LT-VL"
+      },
+      "levelKey": "county",
+      "identifiers": [
+        {
+          "scheme": "lt_admin_code",
+          "value": "10"
+        },
+        {
+          "scheme": "wikidata",
+          "value": "Q188061"
+        }
+      ],
+      "names": [
+        {
+          "locale": "lt",
+          "name": "Vilniaus apskritis",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Vilnius County",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Bezirk Vilnius",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Vilnius",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "contea di Vilnius",
+          "nameType": "common"
+        },
+        {
+          "locale": "ru",
+          "name": "Вильнюсский уезд",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "iso_3166_2",
+        "value": "LT-02"
+      },
+      "levelKey": "municipality",
+      "identifiers": [
+        {
+          "scheme": "lt_admin_code",
+          "value": "11"
+        },
+        {
+          "scheme": "wikidata",
+          "value": "Q3685407"
+        }
+      ],
+      "names": [
+        {
+          "locale": "lt",
+          "name": "Alytaus miesto savivaldybė",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Alytus City Municipality",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Stadtgemeinde Alytus",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Alytus",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "comune urbano di Alytus",
+          "nameType": "common"
+        },
+        {
+          "locale": "ru",
+          "name": "Алитусское городское самоуправление",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "iso_3166_2",
+        "value": "LT-05"
+      },
+      "levelKey": "municipality",
+      "identifiers": [
+        {
+          "scheme": "lt_admin_code",
+          "value": "12"
+        },
+        {
+          "scheme": "wikidata",
+          "value": "Q2015893"
+        }
+      ],
+      "names": [
+        {
+          "locale": "lt",
+          "name": "Birštono savivaldybė",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Birštonas Municipality",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Gemeinde Birštonas",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Birštonas",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "comune di Birštonas",
+          "nameType": "common"
+        },
+        {
+          "locale": "ru",
+          "name": "Бирштонское самоуправление",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "iso_3166_2",
+        "value": "LT-57"
+      },
+      "levelKey": "municipality",
+      "identifiers": [
+        {
+          "scheme": "lt_admin_code",
+          "value": "13"
+        },
+        {
+          "scheme": "wikidata",
+          "value": "Q923117"
+        }
+      ],
+      "names": [
+        {
+          "locale": "lt",
+          "name": "Vilniaus miesto savivaldybė",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Vilnius City Municipality",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Stadtgemeinde Vilnius",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Municipalité de la ville de Vilnius",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "comune urbano di Vilnius",
+          "nameType": "common"
+        },
+        {
+          "locale": "ru",
+          "name": "Вильнюсское городское самоуправление",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "iso_3166_2",
+        "value": "LT-07"
+      },
+      "levelKey": "municipality",
+      "identifiers": [
+        {
+          "scheme": "lt_admin_code",
+          "value": "15"
+        },
+        {
+          "scheme": "wikidata",
+          "value": "Q669649"
+        }
+      ],
+      "names": [
+        {
+          "locale": "lt",
+          "name": "Druskininkų savivaldybė",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Druskininkai municipality",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Gemeinde Druskininkai",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "municipalité de Druskininkai",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "comune di Druskininkai",
+          "nameType": "common"
+        },
+        {
+          "locale": "ru",
+          "name": "Друскининкайское самоуправление",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "iso_3166_2",
+        "value": "LT-25"
+      },
+      "levelKey": "municipality",
+      "identifiers": [
+        {
+          "scheme": "lt_admin_code",
+          "value": "18"
+        },
+        {
+          "scheme": "wikidata",
+          "value": "Q1931377"
+        }
+      ],
+      "names": [
+        {
+          "locale": "lt",
+          "name": "Marijampolės savivaldybė",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Marijampolė Municipality",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Marijampolė",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "municipalité de Marijampolė",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "comune di Marijampolė",
+          "nameType": "common"
+        },
+        {
+          "locale": "ru",
+          "name": "Мариямпольское самоуправление",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "iso_3166_2",
+        "value": "LT-15"
+      },
+      "levelKey": "municipality",
+      "identifiers": [
+        {
+          "scheme": "lt_admin_code",
+          "value": "19"
+        },
+        {
+          "scheme": "wikidata",
+          "value": "Q928938"
+        }
+      ],
+      "names": [
+        {
+          "locale": "lt",
+          "name": "Kauno miesto savivaldybė",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Kaunas City Municipality",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Stadtgemeinde Kaunas",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Kaunas",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "comune urbano di Kaunas",
+          "nameType": "common"
+        },
+        {
+          "locale": "ru",
+          "name": "Каунасское городское самоуправление",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "iso_3166_2",
+        "value": "LT-20"
+      },
+      "levelKey": "municipality",
+      "identifiers": [
+        {
+          "scheme": "lt_admin_code",
+          "value": "21"
+        },
+        {
+          "scheme": "wikidata",
+          "value": "Q16456513"
+        }
+      ],
+      "names": [
+        {
+          "locale": "lt",
+          "name": "Klaipėdos miesto savivaldybė",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Klaipeda City Municipality",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Stadtgemeinde Klaipėda",
+          "nameType": "common"
+        },
+        {
+          "locale": "ru",
+          "name": "Клайпедское городское самоуправление",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "iso_3166_2",
+        "value": "LT-28"
+      },
+      "levelKey": "municipality",
+      "identifiers": [
+        {
+          "scheme": "lt_admin_code",
+          "value": "23"
+        },
+        {
+          "scheme": "wikidata",
+          "value": "Q9305847"
+        }
+      ],
+      "names": [
+        {
+          "locale": "lt",
+          "name": "Neringos savivaldybė",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Neringa Municipality",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Gemeinde Neringa",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Municipalité de Neringa",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "comune di Neringa",
+          "nameType": "common"
+        },
+        {
+          "locale": "ru",
+          "name": "Нерингское самоуправление",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "iso_3166_2",
+        "value": "LT-31"
+      },
+      "levelKey": "municipality",
+      "identifiers": [
+        {
+          "scheme": "lt_admin_code",
+          "value": "25"
+        },
+        {
+          "scheme": "wikidata",
+          "value": "Q3685410"
+        }
+      ],
+      "names": [
+        {
+          "locale": "lt",
+          "name": "Palangos miesto savivaldybė",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Palanga City Municipality",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Stadtgemeinde Palanga",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Palanga",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "comune urbano di Palanga",
+          "nameType": "common"
+        },
+        {
+          "locale": "ru",
+          "name": "Палангское городское самоуправление",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "iso_3166_2",
+        "value": "LT-32"
+      },
+      "levelKey": "municipality",
+      "identifiers": [
+        {
+          "scheme": "lt_admin_code",
+          "value": "27"
+        },
+        {
+          "scheme": "wikidata",
+          "value": "Q3685412"
+        }
+      ],
+      "names": [
+        {
+          "locale": "lt",
+          "name": "Panevėžio miesto savivaldybė",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Panevėžys City Municipality",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Stadtgemeinde Panevėžys",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Panevėžys",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "comune urbano di Panevėžys",
+          "nameType": "common"
+        },
+        {
+          "locale": "ru",
+          "name": "Паневежское городское самоуправление",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "iso_3166_2",
+        "value": "LT-43"
+      },
+      "levelKey": "municipality",
+      "identifiers": [
+        {
+          "scheme": "lt_admin_code",
+          "value": "29"
+        },
+        {
+          "scheme": "wikidata",
+          "value": "Q4993831"
+        }
+      ],
+      "names": [
+        {
+          "locale": "lt",
+          "name": "Šiaulių miesto savivaldybė",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Šiauliai City Municipality",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Stadtgemeinde Šiauliai",
+          "nameType": "common"
+        },
+        {
+          "locale": "ru",
+          "name": "Шяуляйское городское самоуправление",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "iso_3166_2",
+        "value": "LT-59"
+      },
+      "levelKey": "municipality",
+      "identifiers": [
+        {
+          "scheme": "lt_admin_code",
+          "value": "30"
+        },
+        {
+          "scheme": "wikidata",
+          "value": "Q2558824"
+        }
+      ],
+      "names": [
+        {
+          "locale": "lt",
+          "name": "Visagino savivaldybė",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Visaginas Municipality",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Gemeinde Visaginas",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Visaginas",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "comune di Visaginas",
+          "nameType": "common"
+        },
+        {
+          "locale": "ru",
+          "name": "Висагинское самоуправление",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "iso_3166_2",
+        "value": "LT-01"
+      },
+      "levelKey": "municipality",
+      "identifiers": [
+        {
+          "scheme": "lt_admin_code",
+          "value": "32"
+        },
+        {
+          "scheme": "wikidata",
+          "value": "Q1023041"
+        }
+      ],
+      "names": [
+        {
+          "locale": "lt",
+          "name": "Akmenės rajono savivaldybė",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Akmenė District Municipality",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Rajongemeinde Akmenė",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Akmenė",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "comune distrettuale di Akmenė",
+          "nameType": "common"
+        },
+        {
+          "locale": "ru",
+          "name": "Акмянское районное самоуправление",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "iso_3166_2",
+        "value": "LT-03"
+      },
+      "levelKey": "municipality",
+      "identifiers": [
+        {
+          "scheme": "lt_admin_code",
+          "value": "33"
+        },
+        {
+          "scheme": "wikidata",
+          "value": "Q769940"
+        }
+      ],
+      "names": [
+        {
+          "locale": "lt",
+          "name": "Alytaus rajono savivaldybė",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Alytus District Municipality",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Rajongemeinde Alytus",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Alytus",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "comune distrettuale di Alytus",
+          "nameType": "common"
+        },
+        {
+          "locale": "ru",
+          "name": "Алитусское районное самоуправление",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "iso_3166_2",
+        "value": "LT-04"
+      },
+      "levelKey": "municipality",
+      "identifiers": [
+        {
+          "scheme": "lt_admin_code",
+          "value": "34"
+        },
+        {
+          "scheme": "wikidata",
+          "value": "Q2089772"
+        }
+      ],
+      "names": [
+        {
+          "locale": "lt",
+          "name": "Anykščių rajono savivaldybė",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Anykščiai District Municipality",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Rajongemeinde Anykščiai",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Municipalite du district d'Anyksčiai",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "comune distrettuale di Anykščiai",
+          "nameType": "common"
+        },
+        {
+          "locale": "ru",
+          "name": "Аникщяйское районное самоуправление",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "iso_3166_2",
+        "value": "LT-06"
+      },
+      "levelKey": "municipality",
+      "identifiers": [
+        {
+          "scheme": "lt_admin_code",
+          "value": "36"
+        },
+        {
+          "scheme": "wikidata",
+          "value": "Q763504"
+        }
+      ],
+      "names": [
+        {
+          "locale": "lt",
+          "name": "Biržų rajono savivaldybė",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Biržai District Municipality",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Rajongemeinde Biržai",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "municipalité du district de Biržai",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "comune distrettuale di Biržai",
+          "nameType": "common"
+        },
+        {
+          "locale": "ru",
+          "name": "Биржайский район",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "iso_3166_2",
+        "value": "LT-55"
+      },
+      "levelKey": "municipality",
+      "identifiers": [
+        {
+          "scheme": "lt_admin_code",
+          "value": "38"
+        },
+        {
+          "scheme": "wikidata",
+          "value": "Q1351747"
+        }
+      ],
+      "names": [
+        {
+          "locale": "lt",
+          "name": "Varėnos rajono savivaldybė",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Varėna District Municipality",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Rajongemeinde Varėna",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Varėna",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "comune distrettuale di Varėna",
+          "nameType": "common"
+        },
+        {
+          "locale": "ru",
+          "name": "Варенское районное самоуправление",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "iso_3166_2",
+        "value": "LT-56"
+      },
+      "levelKey": "municipality",
+      "identifiers": [
+        {
+          "scheme": "lt_admin_code",
+          "value": "39"
+        },
+        {
+          "scheme": "wikidata",
+          "value": "Q2021318"
+        }
+      ],
+      "names": [
+        {
+          "locale": "lt",
+          "name": "Vilkaviškio rajono savivaldybė",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Vilkaviškis District Municipality",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Rajongemeinde Vilkaviškis",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "municipalité du district de Vilkaviškis",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "comune distrettuale di Vilkaviškis",
+          "nameType": "common"
+        },
+        {
+          "locale": "ru",
+          "name": "Вилкавишкское районное самоуправление",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "iso_3166_2",
+        "value": "LT-58"
+      },
+      "levelKey": "municipality",
+      "identifiers": [
+        {
+          "scheme": "lt_admin_code",
+          "value": "41"
+        },
+        {
+          "scheme": "wikidata",
+          "value": "Q118903"
+        }
+      ],
+      "names": [
+        {
+          "locale": "lt",
+          "name": "Vilniaus rajono savivaldybė",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Vilnius District Municipality",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Rajongemeinde Vilnius",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Vilnius",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "comune distrettuale di Vilnius",
+          "nameType": "common"
+        },
+        {
+          "locale": "ru",
+          "name": "Вильнюсское районное самоуправление",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "iso_3166_2",
+        "value": "LT-08"
+      },
+      "levelKey": "municipality",
+      "identifiers": [
+        {
+          "scheme": "lt_admin_code",
+          "value": "42"
+        },
+        {
+          "scheme": "wikidata",
+          "value": "Q2089777"
+        }
+      ],
+      "names": [
+        {
+          "locale": "lt",
+          "name": "Elektrėnų savivaldybė",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Elektrėnai Municipality",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Gemeinde Elektrėnai",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Municipalité d'Elektrėnai",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "comune di Elektrėnai",
+          "nameType": "common"
+        },
+        {
+          "locale": "ru",
+          "name": "Электренское самоуправление",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "iso_3166_2",
+        "value": "LT-60"
+      },
+      "levelKey": "municipality",
+      "identifiers": [
+        {
+          "scheme": "lt_admin_code",
+          "value": "43"
+        },
+        {
+          "scheme": "wikidata",
+          "value": "Q664415"
+        }
+      ],
+      "names": [
+        {
+          "locale": "lt",
+          "name": "Zarasų rajono savivaldybė",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Zarasai District Municipality",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Rajongemeinde Zarasai",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "municipalité du district de Zarasai",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "comune distrettuale di Zarasai",
+          "nameType": "common"
+        },
+        {
+          "locale": "ru",
+          "name": "Зарасайское районное самоуправление",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "iso_3166_2",
+        "value": "LT-09"
+      },
+      "levelKey": "municipality",
+      "identifiers": [
+        {
+          "scheme": "lt_admin_code",
+          "value": "45"
+        },
+        {
+          "scheme": "wikidata",
+          "value": "Q2069330"
+        }
+      ],
+      "names": [
+        {
+          "locale": "lt",
+          "name": "Ignalinos rajono savivaldybė",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Ignalina District Municipality",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Rajongemeinde Ignalina",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "municipalité du district d'Ignalina",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "comune distrettuale di Ignalina",
+          "nameType": "common"
+        },
+        {
+          "locale": "ru",
+          "name": "Игналинское районное самоуправление",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "iso_3166_2",
+        "value": "LT-10"
+      },
+      "levelKey": "municipality",
+      "identifiers": [
+        {
+          "scheme": "lt_admin_code",
+          "value": "46"
+        },
+        {
+          "scheme": "wikidata",
+          "value": "Q1351768"
+        }
+      ],
+      "names": [
+        {
+          "locale": "lt",
+          "name": "Jonavos rajono savivaldybė",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Jonava District Municipality",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Rajongemeinde Jonava",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Jonava",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "comune distrettuale di Jonava",
+          "nameType": "common"
+        },
+        {
+          "locale": "ru",
+          "name": "Ионавское районное самоуправление",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "iso_3166_2",
+        "value": "LT-11"
+      },
+      "levelKey": "municipality",
+      "identifiers": [
+        {
+          "scheme": "lt_admin_code",
+          "value": "47"
+        },
+        {
+          "scheme": "wikidata",
+          "value": "Q610133"
+        }
+      ],
+      "names": [
+        {
+          "locale": "lt",
+          "name": "Joniškio rajono savivaldybė",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Joniškis District Municipality",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Rajongemeinde Joniškis",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Joniškis",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "comune distrettuale di Joniškis",
+          "nameType": "common"
+        },
+        {
+          "locale": "ru",
+          "name": "Ионишкское районное самоуправление",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "iso_3166_2",
+        "value": "LT-14"
+      },
+      "levelKey": "municipality",
+      "identifiers": [
+        {
+          "scheme": "lt_admin_code",
+          "value": "48"
+        },
+        {
+          "scheme": "wikidata",
+          "value": "Q1461987"
+        }
+      ],
+      "names": [
+        {
+          "locale": "lt",
+          "name": "Kalvarijos savivaldybė",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Kalvarija Municipality",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Kalvarija",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Kalvarija",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "comune di Kalvarija",
+          "nameType": "common"
+        },
+        {
+          "locale": "ru",
+          "name": "Калварийское самоуправление",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "iso_3166_2",
+        "value": "LT-13"
+      },
+      "levelKey": "municipality",
+      "identifiers": [
+        {
+          "scheme": "lt_admin_code",
+          "value": "49"
+        },
+        {
+          "scheme": "wikidata",
+          "value": "Q2069320"
+        }
+      ],
+      "names": [
+        {
+          "locale": "lt",
+          "name": "Kaišiadorių rajono savivaldybė",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Kaišiadorys District Municipality",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Rajongemeinde Kaišiadorys",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "municipalité du district de Kaišiadorys",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "comune distrettuale di Kaišiadorys",
+          "nameType": "common"
+        },
+        {
+          "locale": "ru",
+          "name": "Кайшядорское районное самоуправление",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "iso_3166_2",
+        "value": "LT-16"
+      },
+      "levelKey": "municipality",
+      "identifiers": [
+        {
+          "scheme": "lt_admin_code",
+          "value": "52"
+        },
+        {
+          "scheme": "wikidata",
+          "value": "Q1351722"
+        }
+      ],
+      "names": [
+        {
+          "locale": "lt",
+          "name": "Kauno rajono savivaldybė",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Kaunas District Municipality",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Rajongemeinde Kaunas",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Kaunas",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "comune distrettuale di Kaunas",
+          "nameType": "common"
+        },
+        {
+          "locale": "ru",
+          "name": "Каунасское районное самоуправление",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "iso_3166_2",
+        "value": "LT-18"
+      },
+      "levelKey": "municipality",
+      "identifiers": [
+        {
+          "scheme": "lt_admin_code",
+          "value": "53"
+        },
+        {
+          "scheme": "wikidata",
+          "value": "Q46786"
+        }
+      ],
+      "names": [
+        {
+          "locale": "lt",
+          "name": "Kėdainių rajono savivaldybė",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Kėdainiai District Municipality",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Rajongemeinde Kėdainiai",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Kėdainiai",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "comune distrettuale di Kėdainiai",
+          "nameType": "common"
+        },
+        {
+          "locale": "ru",
+          "name": "Кедайнское районное самоуправление",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "iso_3166_2",
+        "value": "LT-19"
+      },
+      "levelKey": "municipality",
+      "identifiers": [
+        {
+          "scheme": "lt_admin_code",
+          "value": "54"
+        },
+        {
+          "scheme": "wikidata",
+          "value": "Q1387044"
+        }
+      ],
+      "names": [
+        {
+          "locale": "lt",
+          "name": "Kelmės rajono savivaldybė",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Kelmė District Municipality",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Rajongemeinde Kelmė",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Kelmė",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "comune distrettuale di Kelmė",
+          "nameType": "common"
+        },
+        {
+          "locale": "ru",
+          "name": "Кельмеское районное самоуправление",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "iso_3166_2",
+        "value": "LT-21"
+      },
+      "levelKey": "municipality",
+      "identifiers": [
+        {
+          "scheme": "lt_admin_code",
+          "value": "55"
+        },
+        {
+          "scheme": "wikidata",
+          "value": "Q141132"
+        }
+      ],
+      "names": [
+        {
+          "locale": "lt",
+          "name": "Klaipėdos rajono savivaldybė",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Klaipėda District Municipality",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Rajongemeinde Klaipėda",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "municipalité du district de Klaipėda",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "comune distrettuale di Klaipėda",
+          "nameType": "common"
+        },
+        {
+          "locale": "ru",
+          "name": "Клайпедское районное самоуправление",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "iso_3166_2",
+        "value": "LT-22"
+      },
+      "levelKey": "municipality",
+      "identifiers": [
+        {
+          "scheme": "lt_admin_code",
+          "value": "56"
+        },
+        {
+          "scheme": "wikidata",
+          "value": "Q156560"
+        }
+      ],
+      "names": [
+        {
+          "locale": "lt",
+          "name": "Kretingos rajono savivaldybė",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Kretinga Municipality",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Rajongemeinde Kretinga",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Kretinga",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "comune distrettuale di Kretinga",
+          "nameType": "common"
+        },
+        {
+          "locale": "ru",
+          "name": "Кретингское районное самоуправление",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "iso_3166_2",
+        "value": "LT-23"
+      },
+      "levelKey": "municipality",
+      "identifiers": [
+        {
+          "scheme": "lt_admin_code",
+          "value": "57"
+        },
+        {
+          "scheme": "wikidata",
+          "value": "Q2089791"
+        }
+      ],
+      "names": [
+        {
+          "locale": "lt",
+          "name": "Kupiškio rajono savivaldybė",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Kupiškis District Municipality",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Rajongemeinde Kupiškis",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Kupiškis",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "comune distrettuale di Kupiškis",
+          "nameType": "common"
+        },
+        {
+          "locale": "ru",
+          "name": "Купишкское районное самоуправление",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "iso_3166_2",
+        "value": "LT-17"
+      },
+      "levelKey": "municipality",
+      "identifiers": [
+        {
+          "scheme": "lt_admin_code",
+          "value": "58"
+        },
+        {
+          "scheme": "wikidata",
+          "value": "Q1461972"
+        }
+      ],
+      "names": [
+        {
+          "locale": "lt",
+          "name": "Kazlų Rūdos savivaldybė",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Kazlų Rūda Municipality",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Kazlų Rūda",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "municipalité de Kazlų Rūda",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "comune di Kazlų Rūda",
+          "nameType": "common"
+        },
+        {
+          "locale": "ru",
+          "name": "Казлу-Рудское самоуправление",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "iso_3166_2",
+        "value": "LT-24"
+      },
+      "levelKey": "municipality",
+      "identifiers": [
+        {
+          "scheme": "lt_admin_code",
+          "value": "59"
+        },
+        {
+          "scheme": "wikidata",
+          "value": "Q2069342"
+        }
+      ],
+      "names": [
+        {
+          "locale": "lt",
+          "name": "Lazdijų rajono savivaldybė",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Lazdijai District Municipality",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Rajongemeinde Lazdijai",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "municipalité du district de Lazdijai",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "comune distrettuale di Lazdijai",
+          "nameType": "common"
+        },
+        {
+          "locale": "ru",
+          "name": "Лаздийское районное самоуправление",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "iso_3166_2",
+        "value": "LT-26"
+      },
+      "levelKey": "municipality",
+      "identifiers": [
+        {
+          "scheme": "lt_admin_code",
+          "value": "61"
+        },
+        {
+          "scheme": "wikidata",
+          "value": "Q313132"
+        }
+      ],
+      "names": [
+        {
+          "locale": "lt",
+          "name": "Mažeikių rajono savivaldybė",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Mažeikiai District Municipality",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Rajongemeinde Mažeikiai",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Mažeikiai",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "comune distrettuale di Mažeikiai",
+          "nameType": "common"
+        },
+        {
+          "locale": "ru",
+          "name": "Мажейкяйской районное самоуправление",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "iso_3166_2",
+        "value": "LT-27"
+      },
+      "levelKey": "municipality",
+      "identifiers": [
+        {
+          "scheme": "lt_admin_code",
+          "value": "62"
+        },
+        {
+          "scheme": "wikidata",
+          "value": "Q2089785"
+        }
+      ],
+      "names": [
+        {
+          "locale": "lt",
+          "name": "Molėtų rajono savivaldybė",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Molėtai District Municipality",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Rajongemeinde Molėtai",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Molėtai",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "comune distrettuale di Molėtai",
+          "nameType": "common"
+        },
+        {
+          "locale": "ru",
+          "name": "Молетское районное самоуправление",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "iso_3166_2",
+        "value": "LT-29"
+      },
+      "levelKey": "municipality",
+      "identifiers": [
+        {
+          "scheme": "lt_admin_code",
+          "value": "63"
+        },
+        {
+          "scheme": "wikidata",
+          "value": "Q2283574"
+        }
+      ],
+      "names": [
+        {
+          "locale": "lt",
+          "name": "Pagėgių savivaldybė",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Pagėgiai Municipality",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Pagėgiai",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Municipalité de Pagėgiai",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "comune di Pagėgiai",
+          "nameType": "common"
+        },
+        {
+          "locale": "ru",
+          "name": "Пагегское самоуправление",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "iso_3166_2",
+        "value": "LT-30"
+      },
+      "levelKey": "municipality",
+      "identifiers": [
+        {
+          "scheme": "lt_admin_code",
+          "value": "65"
+        },
+        {
+          "scheme": "wikidata",
+          "value": "Q1657116"
+        }
+      ],
+      "names": [
+        {
+          "locale": "lt",
+          "name": "Pakruojo rajono savivaldybė",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Pakruojis District Municipality",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Rajongemeinde Pakruojis",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "municipalité du district de Pakruojis",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "comune distrettuale di Pakruojis",
+          "nameType": "common"
+        },
+        {
+          "locale": "ru",
+          "name": "Пакруойское районное самоуправление",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "iso_3166_2",
+        "value": "LT-33"
+      },
+      "levelKey": "municipality",
+      "identifiers": [
+        {
+          "scheme": "lt_admin_code",
+          "value": "66"
+        },
+        {
+          "scheme": "wikidata",
+          "value": "Q1351758"
+        }
+      ],
+      "names": [
+        {
+          "locale": "lt",
+          "name": "Panevėžio rajono savivaldybė",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Panevėžys District Municipality",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Rajongemeinde Panevėžys",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Panevėžys",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "comune distrettuale di Panevėžys",
+          "nameType": "common"
+        },
+        {
+          "locale": "ru",
+          "name": "Паневежское районное самоуправление",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "iso_3166_2",
+        "value": "LT-34"
+      },
+      "levelKey": "municipality",
+      "identifiers": [
+        {
+          "scheme": "lt_admin_code",
+          "value": "67"
+        },
+        {
+          "scheme": "wikidata",
+          "value": "Q1461920"
+        }
+      ],
+      "names": [
+        {
+          "locale": "lt",
+          "name": "Pasvalio rajono savivaldybė",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Pasvalys District Municipality",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Rajongemeinde Pasvalys",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "municipalité du district de Pasvalys",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "comune distrettuale di Pasvalys",
+          "nameType": "common"
+        },
+        {
+          "locale": "ru",
+          "name": "Пасвальское районное самоуправление",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "iso_3166_2",
+        "value": "LT-35"
+      },
+      "levelKey": "municipality",
+      "identifiers": [
+        {
+          "scheme": "lt_admin_code",
+          "value": "68"
+        },
+        {
+          "scheme": "wikidata",
+          "value": "Q404943"
+        }
+      ],
+      "names": [
+        {
+          "locale": "lt",
+          "name": "Plungės rajono savivaldybė",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Plungė District Municipality",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Rajongemeinde Plungė",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Municipalité du district de Plungė",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "comune distrettuale di Plungė",
+          "nameType": "common"
+        },
+        {
+          "locale": "ru",
+          "name": "Плунгеское районное самоуправление",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "iso_3166_2",
+        "value": "LT-36"
+      },
+      "levelKey": "municipality",
+      "identifiers": [
+        {
+          "scheme": "lt_admin_code",
+          "value": "69"
+        },
+        {
+          "scheme": "wikidata",
+          "value": "Q47090"
+        }
+      ],
+      "names": [
+        {
+          "locale": "lt",
+          "name": "Prienų rajono savivaldybė",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Prienai District Municipality",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Rajongemeinde Prienai",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Prienai",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "comune distrettuale di Prienai",
+          "nameType": "common"
+        },
+        {
+          "locale": "ru",
+          "name": "Пренайское районное самоуправление",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "iso_3166_2",
+        "value": "LT-37"
+      },
+      "levelKey": "municipality",
+      "identifiers": [
+        {
+          "scheme": "lt_admin_code",
+          "value": "71"
+        },
+        {
+          "scheme": "wikidata",
+          "value": "Q1755961"
+        }
+      ],
+      "names": [
+        {
+          "locale": "lt",
+          "name": "Radviliškio rajono savivaldybė",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Radviliškis District Municipality",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Rajongemeinde Radviliškis",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Radviliškis",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "comune distrettuale di Radviliškis",
+          "nameType": "common"
+        },
+        {
+          "locale": "ru",
+          "name": "Радвилишкское районное самоуправление",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "iso_3166_2",
+        "value": "LT-38"
+      },
+      "levelKey": "municipality",
+      "identifiers": [
+        {
+          "scheme": "lt_admin_code",
+          "value": "72"
+        },
+        {
+          "scheme": "wikidata",
+          "value": "Q2069355"
+        }
+      ],
+      "names": [
+        {
+          "locale": "lt",
+          "name": "Raseinių rajono savivaldybė",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Raseiniai District Municipality",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Rajongemeinde Raseiniai",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Raseiniai",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "comune distrettuale di Raseiniai",
+          "nameType": "common"
+        },
+        {
+          "locale": "ru",
+          "name": "Расейнское районное самоуправление",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "iso_3166_2",
+        "value": "LT-40"
+      },
+      "levelKey": "municipality",
+      "identifiers": [
+        {
+          "scheme": "lt_admin_code",
+          "value": "73"
+        },
+        {
+          "scheme": "wikidata",
+          "value": "Q766969"
+        }
+      ],
+      "names": [
+        {
+          "locale": "lt",
+          "name": "Rokiškio rajono savivaldybė",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Rokiškis District Municipality",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Rajongemeinde Rokiškis",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Rokiškis",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "comune distrettuale di Rokiškis",
+          "nameType": "common"
+        },
+        {
+          "locale": "ru",
+          "name": "Рокишкское районное самоуправление",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "iso_3166_2",
+        "value": "LT-39"
+      },
+      "levelKey": "municipality",
+      "identifiers": [
+        {
+          "scheme": "lt_admin_code",
+          "value": "74"
+        },
+        {
+          "scheme": "wikidata",
+          "value": "Q712011"
+        }
+      ],
+      "names": [
+        {
+          "locale": "lt",
+          "name": "Rietavo savivaldybė",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Rietavas Municipality",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Rietavas",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Rietavas",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "comune di Rietavas",
+          "nameType": "common"
+        },
+        {
+          "locale": "ru",
+          "name": "Ретавское самоуправление",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "iso_3166_2",
+        "value": "LT-48"
+      },
+      "levelKey": "municipality",
+      "identifiers": [
+        {
+          "scheme": "lt_admin_code",
+          "value": "75"
+        },
+        {
+          "scheme": "wikidata",
+          "value": "Q219115"
+        }
+      ],
+      "names": [
+        {
+          "locale": "lt",
+          "name": "Skuodo rajono savivaldybė",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Skuodas District Municipality",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Rajongemeinde Skuodas",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Skuodas",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "comune distrettuale di Skuodas",
+          "nameType": "common"
+        },
+        {
+          "locale": "ru",
+          "name": "Скуодасское районное самоуправление",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "iso_3166_2",
+        "value": "LT-50"
+      },
+      "levelKey": "municipality",
+      "identifiers": [
+        {
+          "scheme": "lt_admin_code",
+          "value": "77"
+        },
+        {
+          "scheme": "wikidata",
+          "value": "Q2071640"
+        }
+      ],
+      "names": [
+        {
+          "locale": "lt",
+          "name": "Tauragės rajono savivaldybė",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Tauragė District Municipality",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Rajongemeinde Tauragė",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Tauragė",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "comune distrettuale di Tauragė",
+          "nameType": "common"
+        },
+        {
+          "locale": "ru",
+          "name": "Таурагское районное самоуправление",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "iso_3166_2",
+        "value": "LT-51"
+      },
+      "levelKey": "municipality",
+      "identifiers": [
+        {
+          "scheme": "lt_admin_code",
+          "value": "78"
+        },
+        {
+          "scheme": "wikidata",
+          "value": "Q588916"
+        }
+      ],
+      "names": [
+        {
+          "locale": "lt",
+          "name": "Telšių rajono savivaldybė",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Telšiai District Municipality",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Rajongemeinde Telšiai",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Telšiai",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "comune distrettuale di Telšiai",
+          "nameType": "common"
+        },
+        {
+          "locale": "ru",
+          "name": "Тельшяйское районное самоуправление",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "iso_3166_2",
+        "value": "LT-52"
+      },
+      "levelKey": "municipality",
+      "identifiers": [
+        {
+          "scheme": "lt_admin_code",
+          "value": "79"
+        },
+        {
+          "scheme": "wikidata",
+          "value": "Q1987743"
+        }
+      ],
+      "names": [
+        {
+          "locale": "lt",
+          "name": "Trakų rajono savivaldybė",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Trakai District Municipality",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Rajongemeinde Trakai",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "municipalité du district de Trakai",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "comune distrettuale di Trakai",
+          "nameType": "common"
+        },
+        {
+          "locale": "ru",
+          "name": "Тракайское районное самоуправление",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "iso_3166_2",
+        "value": "LT-53"
+      },
+      "levelKey": "municipality",
+      "identifiers": [
+        {
+          "scheme": "lt_admin_code",
+          "value": "81"
+        },
+        {
+          "scheme": "wikidata",
+          "value": "Q68929"
+        }
+      ],
+      "names": [
+        {
+          "locale": "lt",
+          "name": "Ukmergės rajono savivaldybė",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Ukmergė District Municipality",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Rajongemeinde Ukmergė",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Ukmergė",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "comune distrettuale di Ukmergė",
+          "nameType": "common"
+        },
+        {
+          "locale": "ru",
+          "name": "Укмергское районное самоуправление",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "iso_3166_2",
+        "value": "LT-54"
+      },
+      "levelKey": "municipality",
+      "identifiers": [
+        {
+          "scheme": "lt_admin_code",
+          "value": "82"
+        },
+        {
+          "scheme": "wikidata",
+          "value": "Q2089798"
+        }
+      ],
+      "names": [
+        {
+          "locale": "lt",
+          "name": "Utenos rajono savivaldybė",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Utena District Municipality",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Rajongemeinde Utena",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "municipalité du district d'Utena",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "comune distrettuale di Utena",
+          "nameType": "common"
+        },
+        {
+          "locale": "ru",
+          "name": "Утенское районное самоуправление",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "iso_3166_2",
+        "value": "LT-41"
+      },
+      "levelKey": "municipality",
+      "identifiers": [
+        {
+          "scheme": "lt_admin_code",
+          "value": "84"
+        },
+        {
+          "scheme": "wikidata",
+          "value": "Q2021307"
+        }
+      ],
+      "names": [
+        {
+          "locale": "lt",
+          "name": "Šakių rajono savivaldybė",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Šakiai District Municipality",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Rajongemeinde Šakiai",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Šakiai",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "comune distrettuale di Šakiai",
+          "nameType": "common"
+        },
+        {
+          "locale": "ru",
+          "name": "Шакяйское районное самоуправление",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "iso_3166_2",
+        "value": "LT-42"
+      },
+      "levelKey": "municipality",
+      "identifiers": [
+        {
+          "scheme": "lt_admin_code",
+          "value": "85"
+        },
+        {
+          "scheme": "wikidata",
+          "value": "Q1799182"
+        }
+      ],
+      "names": [
+        {
+          "locale": "lt",
+          "name": "Šalčininkų rajono savivaldybė",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Šalčininkai District Municipality",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Rajongemeinde Šalčininkai",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Šalčininkai",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "comune distrettuale di Šalčininkai",
+          "nameType": "common"
+        },
+        {
+          "locale": "ru",
+          "name": "Шальчининкское районное самоуправление",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "iso_3166_2",
+        "value": "LT-49"
+      },
+      "levelKey": "municipality",
+      "identifiers": [
+        {
+          "scheme": "lt_admin_code",
+          "value": "86"
+        },
+        {
+          "scheme": "wikidata",
+          "value": "Q1813849"
+        }
+      ],
+      "names": [
+        {
+          "locale": "lt",
+          "name": "Švenčionių rajono savivaldybė",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Švenčionys District Municipality",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Rajongemeinde Švenčionys",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Švenčionys",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "comune distrettuale di Švenčionys",
+          "nameType": "common"
+        },
+        {
+          "locale": "ru",
+          "name": "Швенчёнское районное самоуправление",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "iso_3166_2",
+        "value": "LT-45"
+      },
+      "levelKey": "municipality",
+      "identifiers": [
+        {
+          "scheme": "lt_admin_code",
+          "value": "87"
+        },
+        {
+          "scheme": "wikidata",
+          "value": "Q677400"
+        }
+      ],
+      "names": [
+        {
+          "locale": "lt",
+          "name": "Šilalės rajono savivaldybė",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Šilalė District Municipality",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Rajongemeinde Šilalė",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Šilalė",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "comune distrettuale di Šilalė",
+          "nameType": "common"
+        },
+        {
+          "locale": "ru",
+          "name": "Шилальское районное самоуправление",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "iso_3166_2",
+        "value": "LT-46"
+      },
+      "levelKey": "municipality",
+      "identifiers": [
+        {
+          "scheme": "lt_admin_code",
+          "value": "88"
+        },
+        {
+          "scheme": "wikidata",
+          "value": "Q282098"
+        }
+      ],
+      "names": [
+        {
+          "locale": "lt",
+          "name": "Šilutės rajono savivaldybė",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Šilutė District Municipality",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Rajongemeinde Šilutė",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Šilutė",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "comune distrettuale di Šilutė",
+          "nameType": "common"
+        },
+        {
+          "locale": "ru",
+          "name": "Шилутское районное самоуправление",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "iso_3166_2",
+        "value": "LT-47"
+      },
+      "levelKey": "municipality",
+      "identifiers": [
+        {
+          "scheme": "lt_admin_code",
+          "value": "89"
+        },
+        {
+          "scheme": "wikidata",
+          "value": "Q58882"
+        }
+      ],
+      "names": [
+        {
+          "locale": "lt",
+          "name": "Širvintų rajono savivaldybė",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Širvintos District Municipality",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Rajongemeinde Širvintos",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Municipalite du district de Širvintos",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "comune distrettuale di Širvintos",
+          "nameType": "common"
+        },
+        {
+          "locale": "ru",
+          "name": "Ширвинтское районное самоуправление",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "iso_3166_2",
+        "value": "LT-44"
+      },
+      "levelKey": "municipality",
+      "identifiers": [
+        {
+          "scheme": "lt_admin_code",
+          "value": "91"
+        },
+        {
+          "scheme": "wikidata",
+          "value": "Q1417346"
+        }
+      ],
+      "names": [
+        {
+          "locale": "lt",
+          "name": "Šiaulių rajono savivaldybė",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Šiauliai District Municipality",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Rajongemeinde Šiauliai",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "municipalité du district de Šiauliai",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "comune distrettuale di Šiauliai",
+          "nameType": "common"
+        },
+        {
+          "locale": "ru",
+          "name": "Шяуляйское районное самоуправление",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "iso_3166_2",
+        "value": "LT-12"
+      },
+      "levelKey": "municipality",
+      "identifiers": [
+        {
+          "scheme": "lt_admin_code",
+          "value": "94"
+        },
+        {
+          "scheme": "wikidata",
+          "value": "Q2089815"
+        }
+      ],
+      "names": [
+        {
+          "locale": "lt",
+          "name": "Jurbarko rajono savivaldybė",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Jurbarkas District Municipality",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Rajongemeinde Jurbarkas",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Jurbarkas",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "comune distrettuale di Jurbarkas",
+          "nameType": "common"
+        },
+        {
+          "locale": "ru",
+          "name": "Юрбаркское районное самоуправление",
+          "nameType": "common"
+        }
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "from": {
+        "scheme": "iso_3166_2",
+        "value": "LT-AL"
+      },
+      "to": {
+        "scheme": "iso_3166_1",
+        "value": "LT"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "iso_3166_2",
+        "value": "LT-KU"
+      },
+      "to": {
+        "scheme": "iso_3166_1",
+        "value": "LT"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "iso_3166_2",
+        "value": "LT-KL"
+      },
+      "to": {
+        "scheme": "iso_3166_1",
+        "value": "LT"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "iso_3166_2",
+        "value": "LT-MR"
+      },
+      "to": {
+        "scheme": "iso_3166_1",
+        "value": "LT"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "iso_3166_2",
+        "value": "LT-PN"
+      },
+      "to": {
+        "scheme": "iso_3166_1",
+        "value": "LT"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "iso_3166_2",
+        "value": "LT-SA"
+      },
+      "to": {
+        "scheme": "iso_3166_1",
+        "value": "LT"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "iso_3166_2",
+        "value": "LT-TA"
+      },
+      "to": {
+        "scheme": "iso_3166_1",
+        "value": "LT"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "iso_3166_2",
+        "value": "LT-TE"
+      },
+      "to": {
+        "scheme": "iso_3166_1",
+        "value": "LT"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "iso_3166_2",
+        "value": "LT-UT"
+      },
+      "to": {
+        "scheme": "iso_3166_1",
+        "value": "LT"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "iso_3166_2",
+        "value": "LT-VL"
+      },
+      "to": {
+        "scheme": "iso_3166_1",
+        "value": "LT"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "iso_3166_2",
+        "value": "LT-02"
+      },
+      "to": {
+        "scheme": "iso_3166_1",
+        "value": "LT"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "iso_3166_2",
+        "value": "LT-05"
+      },
+      "to": {
+        "scheme": "iso_3166_1",
+        "value": "LT"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "iso_3166_2",
+        "value": "LT-57"
+      },
+      "to": {
+        "scheme": "iso_3166_1",
+        "value": "LT"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "iso_3166_2",
+        "value": "LT-07"
+      },
+      "to": {
+        "scheme": "iso_3166_1",
+        "value": "LT"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "iso_3166_2",
+        "value": "LT-25"
+      },
+      "to": {
+        "scheme": "iso_3166_1",
+        "value": "LT"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "iso_3166_2",
+        "value": "LT-15"
+      },
+      "to": {
+        "scheme": "iso_3166_1",
+        "value": "LT"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "iso_3166_2",
+        "value": "LT-20"
+      },
+      "to": {
+        "scheme": "iso_3166_1",
+        "value": "LT"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "iso_3166_2",
+        "value": "LT-28"
+      },
+      "to": {
+        "scheme": "iso_3166_1",
+        "value": "LT"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "iso_3166_2",
+        "value": "LT-31"
+      },
+      "to": {
+        "scheme": "iso_3166_1",
+        "value": "LT"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "iso_3166_2",
+        "value": "LT-32"
+      },
+      "to": {
+        "scheme": "iso_3166_1",
+        "value": "LT"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "iso_3166_2",
+        "value": "LT-43"
+      },
+      "to": {
+        "scheme": "iso_3166_1",
+        "value": "LT"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "iso_3166_2",
+        "value": "LT-59"
+      },
+      "to": {
+        "scheme": "iso_3166_1",
+        "value": "LT"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "iso_3166_2",
+        "value": "LT-01"
+      },
+      "to": {
+        "scheme": "iso_3166_1",
+        "value": "LT"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "iso_3166_2",
+        "value": "LT-03"
+      },
+      "to": {
+        "scheme": "iso_3166_1",
+        "value": "LT"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "iso_3166_2",
+        "value": "LT-04"
+      },
+      "to": {
+        "scheme": "iso_3166_1",
+        "value": "LT"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "iso_3166_2",
+        "value": "LT-06"
+      },
+      "to": {
+        "scheme": "iso_3166_1",
+        "value": "LT"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "iso_3166_2",
+        "value": "LT-55"
+      },
+      "to": {
+        "scheme": "iso_3166_1",
+        "value": "LT"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "iso_3166_2",
+        "value": "LT-56"
+      },
+      "to": {
+        "scheme": "iso_3166_1",
+        "value": "LT"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "iso_3166_2",
+        "value": "LT-58"
+      },
+      "to": {
+        "scheme": "iso_3166_1",
+        "value": "LT"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "iso_3166_2",
+        "value": "LT-08"
+      },
+      "to": {
+        "scheme": "iso_3166_1",
+        "value": "LT"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "iso_3166_2",
+        "value": "LT-60"
+      },
+      "to": {
+        "scheme": "iso_3166_1",
+        "value": "LT"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "iso_3166_2",
+        "value": "LT-09"
+      },
+      "to": {
+        "scheme": "iso_3166_1",
+        "value": "LT"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "iso_3166_2",
+        "value": "LT-10"
+      },
+      "to": {
+        "scheme": "iso_3166_1",
+        "value": "LT"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "iso_3166_2",
+        "value": "LT-11"
+      },
+      "to": {
+        "scheme": "iso_3166_1",
+        "value": "LT"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "iso_3166_2",
+        "value": "LT-14"
+      },
+      "to": {
+        "scheme": "iso_3166_1",
+        "value": "LT"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "iso_3166_2",
+        "value": "LT-13"
+      },
+      "to": {
+        "scheme": "iso_3166_1",
+        "value": "LT"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "iso_3166_2",
+        "value": "LT-16"
+      },
+      "to": {
+        "scheme": "iso_3166_1",
+        "value": "LT"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "iso_3166_2",
+        "value": "LT-18"
+      },
+      "to": {
+        "scheme": "iso_3166_1",
+        "value": "LT"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "iso_3166_2",
+        "value": "LT-19"
+      },
+      "to": {
+        "scheme": "iso_3166_1",
+        "value": "LT"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "iso_3166_2",
+        "value": "LT-21"
+      },
+      "to": {
+        "scheme": "iso_3166_1",
+        "value": "LT"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "iso_3166_2",
+        "value": "LT-22"
+      },
+      "to": {
+        "scheme": "iso_3166_1",
+        "value": "LT"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "iso_3166_2",
+        "value": "LT-23"
+      },
+      "to": {
+        "scheme": "iso_3166_1",
+        "value": "LT"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "iso_3166_2",
+        "value": "LT-17"
+      },
+      "to": {
+        "scheme": "iso_3166_1",
+        "value": "LT"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "iso_3166_2",
+        "value": "LT-24"
+      },
+      "to": {
+        "scheme": "iso_3166_1",
+        "value": "LT"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "iso_3166_2",
+        "value": "LT-26"
+      },
+      "to": {
+        "scheme": "iso_3166_1",
+        "value": "LT"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "iso_3166_2",
+        "value": "LT-27"
+      },
+      "to": {
+        "scheme": "iso_3166_1",
+        "value": "LT"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "iso_3166_2",
+        "value": "LT-29"
+      },
+      "to": {
+        "scheme": "iso_3166_1",
+        "value": "LT"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "iso_3166_2",
+        "value": "LT-30"
+      },
+      "to": {
+        "scheme": "iso_3166_1",
+        "value": "LT"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "iso_3166_2",
+        "value": "LT-33"
+      },
+      "to": {
+        "scheme": "iso_3166_1",
+        "value": "LT"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "iso_3166_2",
+        "value": "LT-34"
+      },
+      "to": {
+        "scheme": "iso_3166_1",
+        "value": "LT"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "iso_3166_2",
+        "value": "LT-35"
+      },
+      "to": {
+        "scheme": "iso_3166_1",
+        "value": "LT"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "iso_3166_2",
+        "value": "LT-36"
+      },
+      "to": {
+        "scheme": "iso_3166_1",
+        "value": "LT"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "iso_3166_2",
+        "value": "LT-37"
+      },
+      "to": {
+        "scheme": "iso_3166_1",
+        "value": "LT"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "iso_3166_2",
+        "value": "LT-38"
+      },
+      "to": {
+        "scheme": "iso_3166_1",
+        "value": "LT"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "iso_3166_2",
+        "value": "LT-40"
+      },
+      "to": {
+        "scheme": "iso_3166_1",
+        "value": "LT"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "iso_3166_2",
+        "value": "LT-39"
+      },
+      "to": {
+        "scheme": "iso_3166_1",
+        "value": "LT"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "iso_3166_2",
+        "value": "LT-48"
+      },
+      "to": {
+        "scheme": "iso_3166_1",
+        "value": "LT"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "iso_3166_2",
+        "value": "LT-50"
+      },
+      "to": {
+        "scheme": "iso_3166_1",
+        "value": "LT"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "iso_3166_2",
+        "value": "LT-51"
+      },
+      "to": {
+        "scheme": "iso_3166_1",
+        "value": "LT"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "iso_3166_2",
+        "value": "LT-52"
+      },
+      "to": {
+        "scheme": "iso_3166_1",
+        "value": "LT"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "iso_3166_2",
+        "value": "LT-53"
+      },
+      "to": {
+        "scheme": "iso_3166_1",
+        "value": "LT"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "iso_3166_2",
+        "value": "LT-54"
+      },
+      "to": {
+        "scheme": "iso_3166_1",
+        "value": "LT"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "iso_3166_2",
+        "value": "LT-41"
+      },
+      "to": {
+        "scheme": "iso_3166_1",
+        "value": "LT"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "iso_3166_2",
+        "value": "LT-42"
+      },
+      "to": {
+        "scheme": "iso_3166_1",
+        "value": "LT"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "iso_3166_2",
+        "value": "LT-49"
+      },
+      "to": {
+        "scheme": "iso_3166_1",
+        "value": "LT"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "iso_3166_2",
+        "value": "LT-45"
+      },
+      "to": {
+        "scheme": "iso_3166_1",
+        "value": "LT"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "iso_3166_2",
+        "value": "LT-46"
+      },
+      "to": {
+        "scheme": "iso_3166_1",
+        "value": "LT"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "iso_3166_2",
+        "value": "LT-47"
+      },
+      "to": {
+        "scheme": "iso_3166_1",
+        "value": "LT"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "iso_3166_2",
+        "value": "LT-44"
+      },
+      "to": {
+        "scheme": "iso_3166_1",
+        "value": "LT"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "iso_3166_2",
+        "value": "LT-12"
+      },
+      "to": {
+        "scheme": "iso_3166_1",
+        "value": "LT"
+      },
+      "relation": "part_of"
+    }
+  ]
+}

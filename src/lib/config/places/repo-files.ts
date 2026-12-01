@@ -26,6 +26,11 @@ export const PLACES_REPO_FILES: readonly { source: string; file: string }[] = [
   { source: "il-cbs-localities", file: "data/places/israel/localities.json" },
   { source: "ee-income-tax", file: "data/places/estonia/income-tax.json" },
   { source: "us-census-units", file: "data/places/united-states/administrative-units.json" },
+  { source: "ua-katotth-units", file: "data/places/ukraine/administrative-units.json" },
+  { source: "ru-constitution-subjects", file: "data/places/russia/administrative-units.json" },
+  { source: "lv-atvk-units", file: "data/places/latvia/administrative-units.json" },
+  { source: "lt-stat-units", file: "data/places/lithuania/administrative-units.json" },
+  { source: "by-wikidata-units", file: "data/places/belarus/administrative-units.json" },
   {
     source: "us-census-county-boundaries",
     file: "data/places/united-states/county-boundaries.json",

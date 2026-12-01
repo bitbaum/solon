@@ -104,7 +104,9 @@ substance; it never says which side is right (design:
 - [ ] Georgia's law in the register (matsne.gov.ge refuses automated readers; a dated archive copy read from the box), the statutes each constitution defers to on both sides, and the compulsion and exit rubrics coded for both with a second reader {#contested-statutes}
 - [ ] What each side's law says about acts, documents and property made under the other's, as its own question {#contested-recognition}
 - [ ] Abkhazia, Transnistria, Northern Cyprus, Somaliland and Kosovo read the same way: config and readers, no new code {#contested-more}
-- [ ] Land one state administers and another claims (the areas disputed by Russia and Ukraine): sourced `claims` and `administers` rows, both countries' registers, the area hatched on the atlas {#contested-areas}
+- [x] Land two states each count as their own, held as data with no country named in code: a contest may be an area whose sides are two packs' units, every side claiming it in a quoted text of its own, listed alphabetically in the reader's language. Crimea, Sevastopol and the Donetsk, Luhansk, Zaporizhzhia and Kherson regions compared on five of the six questions, Ukraine's side from its Constitution on the Verkhovna Rada's site (Art. 2, 73, 133, 134; 4 and 25; 33; 65; 93), the Russian Federation's from its Constitution (Art. 65, 67; 6; 27; 59; 104) and each federal constitutional law's Art. 3 in Garant's consolidated copy; each side's unit page names the other claimant and links the comparison {#contested-areas}
+- [ ] Who administers which part of that land, as `administers` rows from a source that reports it (the extent differs by area and has changed), the area hatched on the atlas, and the Russian Federation's texts read from the official publication portal once it answers Solon's reader {#contested-areas-administers}
+- [ ] Taxes on both sides of those areas: Ukraine's Tax Code from the Rada's open data and the Russian Federation's from a copy that publishes it openly, the same three rates the other comparisons ask {#contested-areas-taxes}
 - [x] Layered regimes, where law applies by zone and by who a person is (shape C, design §5.2): a side names its own place or its own names, the zones it governs and the quoted words its role rests on; a contest names the zones a source draws and how others (UN Security Council resolutions) describe the place, attributed. The West Bank (Areas A, B and C and each side's jurisdiction from the Interim Agreement of 1995), East Jerusalem, the Gaza Strip (the Board of Peace as resolution 2803 (2025) names it) and the Golan Heights, each against the State of Palestine's Amended Basic Law, Israel's Basic Laws and Syria's Constitutional Declaration of 2025, every page re-read weekly (PDFs by their text layer) {#contested-layers}
 - [x] Israel's localities as places, from its Central Bureau of Statistics' locality file on data.gov.il (`pnpm run places:il-cbs-localities`): 7 districts and 1,267 localities, 127 of them in the file's Judea and Samaria Area {#contested-il-localities}
 - [ ] A second reader for the shape C comparisons (design §6 step 5 asks for two before they are shown; they shipped at the owner's request of 2026-12-01 with one) {#contested-layers-review}
@@ -181,6 +183,25 @@ use.
 - [x] The globe names the world: countries, first-level subdivisions (Natural Earth 1:10m, public domain) and every place of 1,000 people or more (GeoNames, CC BY 4.0), placed without overlap and revealed by zoom, loaded a country at a time; zoom where you point; built by `pnpm run geography:world` {#places-globe}
 - [ ] Second-level subdivisions (districts, counties) from geoBoundaries, loaded a country at a time like the first level, and villages under 1,000 people (GeoNames cities500). geoBoundaries carries a licence per country (Public Domain for the United States, swisstopo's terms for Switzerland, "Data license Germany – Attribution – Version 2.0" for Germany, read from its API on 2026-11-09), so each country's licence is read against the policy before its file is built, not the set loaded in bulk {#places-globe-more}
 - [ ] Every state's counties, and each state's own income tax beside the federal one {#places-us-states}
+
+### Ukraine, Russia, Belarus, the Baltic states, the Koreas and Singapore {#places-east}
+
+Each country as a pack of its own, from its own register where one could be read, taking its
+country and the ISO 3166-2 places over from the world pack (same rows, old paths redirecting).
+Read on 2026-12-01; every source is named on the source in `src/lib/config/places/sources.ts`.
+
+- [x] Ukraine: its 27 regions (the Autonomous Republic of Crimea, 24 oblasts, Kyiv and Sevastopol), 136 raions and 1,772 territorial communities from the KATOTTH codifier, as changed by order No. 1321 of 7 July 2026 {#places-ua}
+- [x] Russia: the 89 subjects Art. 65 of the Constitution lists, each with the Federal Tax Service's subject code (the Nenets Autonomous Okrug has none there) {#places-ru}
+- [ ] Russia's municipal level and its OKATO/OKTMO codes from Rosstat, and Art. 65 from the official publication portal; neither rosstat.gov.ru nor publication.pravo.gov.ru answered Solon's reader, and the codes were found only on an unofficial mirror, so none are used {#places-ru-oktmo}
+- [x] Latvia: its 7 state cities and 35 municipalities, and their towns and parishes, from the Central Statistical Bureau's ATVK (CC0), changes to 22 August 2026 {#places-lv}
+- [x] Lithuania: its 60 municipalities and 10 counties by Statistics Lithuania's codes {#places-lt}
+- [ ] Lithuania: each municipality in its county, from a source that states it (the Register of Addresses, which refused Solon's reader), and Statistics Lithuania's own terms of use in place of the facts-only licence entry (its site answered 403) {#places-lt-nesting}
+- [x] Belarus: its 6 regions, the city of Minsk and 118 districts, from Wikidata {#places-by}
+- [ ] Belarus from its own register: SOATO codes from Belstat or the National Cadastral Agency's register of administrative-territorial units, none of which answered Solon's reader {#places-by-register}
+- [x] Ukraine's and Russia's constitutions held, with their routes: Ukraine's from the Constitutional Court's copy (to the 2019 amendments; routes `ua-bill`, `ua-constitution`, `ua-referendum`: Art. 93, 154 to 157, 72 and 74), Russia's from ru.wikisource.org's copy (routes `ru-bill`, `ru-constitution`, the Russian Public Initiative) {#law-ua-ru-held}
+- [ ] Latvia's, Lithuania's and Belarus's constitutions loaded from their official publishers, chosen in the plan: likumi.lv (Latvijas Vēstnesis), the Seimas's own page, and pravo.by (with the amendments of 27 February 2022). Local dry runs cut them into 117, 155 and 177 provisions; the production load is by hand, like every publisher's (`law-text.yml`, source `plan-constitutions`) {#law-lv-lt-by-constitutions}
+- [ ] Their official routes read from those constitutions with the provision cited, as for Ukraine and Russia {#law-lv-lt-by-routes}
+- [ ] Each of the eight countries' national registers, in the plan's order (`law-national-registers`)
 
 ### Scope and order: what we load, where, and why {#law-scope}
 
