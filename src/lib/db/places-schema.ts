@@ -772,3 +772,37 @@ export const placePhotoBytes = pgTable("place_photo_bytes", {
   url: text("url").notNull(),
   recordedAt: recordedAt(),
 });
+
+// ---------------------------------------------------------------------------
+// Groups about a place (design 2026-09-places-and-jurisdictions §4.8).
+// ---------------------------------------------------------------------------
+
+/**
+ * A group that belongs to a place: Witikon's Quartierverein, a local fund
+ * for a commune, a civic body for a canton. The group is about the place
+ * without claiming to be its government; the place's page lists it, and
+ * the people who live there find it.
+ *
+ * Written only when the group is founded from the place's page (or later by
+ * the group's own decision), never inferred from a name: two groups may
+ * share a name and a place, and only the founder says which one it is.
+ */
+export const organizationPlaces = pgTable(
+  "organization_places",
+  {
+    organizationId: text("organization_id")
+      .notNull()
+      .references(() => organizations.id, { onDelete: "cascade" }),
+    jurisdictionId: text("jurisdiction_id")
+      .notNull()
+      .references(() => jurisdictions.id),
+    /** `home`: the place the group is for. More roles (a watchdog of, serving) come with their use. */
+    role: text("role").notNull().default("home"),
+    createdAt: timestamp("created_at", { precision: 3, mode: "date" }).notNull().defaultNow(),
+  },
+  (t) => [
+    primaryKey({ columns: [t.organizationId, t.jurisdictionId] }),
+    index("organization_places_jurisdiction_idx").on(t.jurisdictionId),
+    check("organization_places_role_check", sql`${t.role} IN ('home')`),
+  ],
+);

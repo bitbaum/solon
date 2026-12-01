@@ -17,6 +17,7 @@ import { DEFAULT_COLLECTIVE_KIND } from "@/lib/db/enums";
 import { bodyProblem, nameProblem, slugProblem } from "@/lib/domain/organization-rules";
 import ActStep from "./act-step";
 import KindPicker from "./kind-picker";
+import type { PlaceForGroup } from "@/lib/places/groups";
 import StructurePicker from "./structure-picker";
 
 interface Verdict {
@@ -40,11 +41,17 @@ export default function CreateOrganization({
   defaultFounderName,
   prefill,
   grant,
+  forPlace = null,
+  defaultKind = null,
 }: {
   actorId: string;
   defaultFounderName: string;
   prefill: { slug: string; name: string; description: string };
   grant: LokiGrant | null;
+  /** Founded from a place's page: the group is for that place and is listed there. */
+  forPlace?: PlaceForGroup | null;
+  /** The kind the link from the place's page proposes (a civic body, a local fund). */
+  defaultKind?: CollectiveKindId | null;
 }) {
   const router = useRouter();
   const [slug, setSlug] = useState(prefill.slug);
@@ -52,8 +59,16 @@ export default function CreateOrganization({
   const [description, setDescription] = useState(prefill.description);
   const [founderName, setFounderName] = useState(defaultFounderName);
   const [profile, setProfile] = useState<GovernanceProfileId>(DEFAULT_PROFILE);
-  const [kind, setKind] = useState<CollectiveKindId>(DEFAULT_COLLECTIVE_KIND);
-  const [place, setPlace] = useState({ country_code: "", region: "", locality: "" });
+  const [kind, setKind] = useState<CollectiveKindId>(defaultKind ?? DEFAULT_COLLECTIVE_KIND);
+  const [place, setPlace] = useState(
+    forPlace
+      ? {
+          country_code: forPlace.country_code,
+          region: forPlace.region,
+          locality: forPlace.locality,
+        }
+      : { country_code: "", region: "", locality: "" },
+  );
   const [orangecatGroup, setOrangecatGroup] = useState("");
   const [address, setAddress] = useState("");
   const [signature, setSignature] = useState("");
@@ -111,6 +126,7 @@ export default function CreateOrganization({
           kind,
           place: place.locality || place.region || place.country_code ? place : null,
           orangecatGroup: orangecatGroup.trim() || null,
+          placePath: forPlace?.path ?? null,
           ...(withKey ? { address, signature } : {}),
           grant,
         }),
@@ -175,6 +191,18 @@ export default function CreateOrganization({
       </div>
 
       <KindPicker value={kind} onChange={chooseKind} />
+
+      {forPlace && (
+        <p
+          className="rounded-surface border border-default bg-surface-raised p-4 text-sm leading-relaxed text-fg-secondary"
+          data-for-place={forPlace.path}
+        >
+          For <span className="font-semibold text-fg-primary">{forPlace.name}</span>
+          {forPlace.where ? ` (${forPlace.where})` : ""}. It will be listed on {forPlace.name}
+          &rsquo;s page, so the people who live there find it. It speaks for its members, not for
+          the authority that governs {forPlace.name}.
+        </p>
+      )}
 
       {/* Where it belongs. Required for a place-bound kind, offered to all:
           an association in Witikon is still in Witikon. */}

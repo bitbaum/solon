@@ -1,5 +1,6 @@
 import { and, asc, count, eq } from "drizzle-orm";
 import { db } from "@/lib/db/client";
+import { organizationPlaces } from "@/lib/db/places-schema";
 import {
   AuditEventType,
   KeyCustody,
@@ -91,6 +92,13 @@ export interface CreateOrganizationInput {
    */
   kind?: CollectiveKindId | null;
   place?: Partial<Place> | null;
+  /**
+   * The Solon place (a jurisdiction's id) the group is founded for, when it is
+   * founded from that place's page. The caller resolves it from the place's
+   * path (`findPlace`); it is stored with the group in the same transaction,
+   * so the place's page lists the group from its first moment.
+   */
+  placeId?: string | null;
   legal?: Partial<LegalRecord> | null;
   /**
    * The slug of an OrangeCat organisation to bind this body to. Accepted only
@@ -268,6 +276,11 @@ export async function createOrganization(
           orangecatGroupId,
         })
         .returning();
+
+      if (input.placeId)
+        await tx
+          .insert(organizationPlaces)
+          .values({ organizationId: org.id, jurisdictionId: input.placeId });
 
       const [founder] = await tx
         .insert(members)

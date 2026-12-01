@@ -274,6 +274,13 @@
       "when": 1796064804931,
       "tag": "0038_plan_waitlist",
       "breakpoints": true
+    },
+    {
+      "idx": 39,
+      "version": "7",
+      "when": 1796122548830,
+      "tag": "0039_organization_places",
+      "breakpoints": true
     }
   ]
 }

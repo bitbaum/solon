@@ -1009,6 +1009,32 @@
       "changed": "{count, plural, one {in den letzten 12 Monaten in Kraft getreten} other {in den letzten 12 Monaten in Kraft getreten}}",
       "routes": "{count, plural, one {offizieller Weg, sie zu ändern} other {offizielle Wege, sie zu ändern}}",
       "places": "{count, plural, one {Ort darin} other {Orte darin}}"
+    },
+    "people": {
+      "title": "Wer sich hier organisiert",
+      "lead": "Gruppen, die für {place} oder einen Ort darin gegründet wurden. Jede entscheidet nach ihren eigenen Regeln, führt ein öffentliches Protokoll und spricht für ihre Mitglieder, nicht für die Behörde von {place}.",
+      "empty": "Für {place} hat noch niemand eine Gruppe gegründet. Eine Gruppe entscheidet gemeinsam, führt ein öffentliches Protokoll, das alle prüfen können, und kann ihre Beschlüsse an die Behörde tragen.",
+      "members": "{n, plural, one {# Mitglied} other {# Mitglieder}}",
+      "open": "{n, plural, one {# offener Antrag} other {# offene Anträge}}",
+      "within": "in {place}",
+      "more": "{n, plural, one {und # weitere} other {und # weitere}}",
+      "startTown": "Eine Bürgergruppe für {place} gründen",
+      "startFund": "Einen lokalen Fonds für {place} gründen",
+      "fundNote": "Ein lokaler Fonds: Geld, das Menschen ihrem eigenen Ort zuweisen, von ihnen selbst verwaltet, zusätzlich zu dem, was das Gesetz erhebt.",
+      "kinds": {
+        "circle": "Kreis",
+        "family": "Familie",
+        "association": "Verein",
+        "cooperative": "Genossenschaft",
+        "collective": "Kollektiv",
+        "company": "Unternehmen",
+        "guild": "Zunft",
+        "dao": "DAO",
+        "town": "Bürgergruppe",
+        "charter_city": "Charterstadt",
+        "network_state": "Netzwerkstaat",
+        "local_fund": "Lokaler Fonds"
+      }
     }
   },
   "AuthError": {

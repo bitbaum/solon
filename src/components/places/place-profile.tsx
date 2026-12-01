@@ -45,6 +45,8 @@ interface PlaceProfileProps {
   recent?: { total: number; changes: readonly RecentChange[] } | null;
   /** Its own figures among its peers and how it voted, where it has any. */
   local?: React.ReactNode;
+  /** Who is organising here: the groups founded for it, and the way to start one. */
+  people?: React.ReactNode;
   locale?: Locale;
   t: PlacesTranslator;
 }
@@ -79,6 +81,7 @@ export default function PlaceProfile({
   figures = [],
   recent = null,
   local = null,
+  people = null,
   locale = "en",
   t,
 }: PlaceProfileProps) {
@@ -107,6 +110,8 @@ export default function PlaceProfile({
     >
       <>
         {contest && <ContestNote {...contest} statusShown={!!profile} t={t} />}
+
+        {people}
 
         <PlaceLawCard law={law} name={view.name} t={t} />
 
