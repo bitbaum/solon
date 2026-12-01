@@ -23,8 +23,10 @@
  * (owner, 2026-11-30). A tier goes on sale by changing its `access` to
  * `checkout` once a provider is connected (`@bitbaum/paykit`).
  *
- * The prices are the owner's to set. Those below are a proposal recorded on
- * 2026-11-30, not yet confirmed by him; change them here and nowhere else.
+ * The prices are the owner's to set. Those below were proposed on 2026-11-30;
+ * on 2026-12-01 the owner asked to go ahead without changing them. They are
+ * still what we PLAN to charge (nothing is sold): change them here and nowhere
+ * else.
  */
 import type { Tier } from "@bitbaum/paykit/plans";
 
