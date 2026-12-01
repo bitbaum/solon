@@ -1081,10 +1081,10 @@
     },
     "tasks": {
       "title": "Ce dont les habitants de {place} ont le plus souvent besoin",
-      "lead": "Chaque démarche avec l'office qui s'en charge, comment, ce qu'elle coûte et où commencer, d'après la page de l'office.",
+      "lead": "Chaque fois avec l’office qui s’en charge, comment faire, ce que cela coûte et par où commencer, d’après la page officielle que chacune cite.",
       "fee": "Coût",
       "time": "Quand",
-      "source": "D'après la page de chaque office, lue le {date}. Autre chose ? Demandez ci-dessous."
+      "source": "D’après les pages officielles que cite chaque démarche, lues le {date}. Autre chose ? Demandez ci-dessous."
     },
     "administration": {
       "title": "Qui dirige {place}",
