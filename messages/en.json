@@ -1513,7 +1513,11 @@
     },
     "change": {
       "title": "How its law is changed",
-      "intro": "The official ways for the people it applies to, not only its legislature, to change the law here, from the provisions that set them."
+      "intro": "The official ways for the people it applies to, not only its legislature, to change the law here, from the provisions that set them.",
+      "localTitle": "How a part of {place} gets more say",
+      "localIntro": "The ways a state, region, island or commune obtains more powers of its own, a statute or a vote of its own, under the country's own law.",
+      "examplesTitle": "Places that took one",
+      "exampleSource": "the text"
     },
     "recent": {
       "title": "What changed lately",

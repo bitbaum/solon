@@ -4,6 +4,7 @@ import Disclosure from "@/components/ui/disclosure";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
 import { localizeRoute, routesOfAuthority } from "@/lib/config/law/routes";
+import { LOCAL_SAY_EXAMPLES } from "@/lib/config/law/routes-world";
 import type { PlaceLaw } from "@/lib/law/place-law";
 import type { RecentChange } from "@/lib/law/recent";
 import type { PlacesTranslator } from "./translator";
@@ -38,14 +39,45 @@ export async function PlaceRoutes({
   return (
     <Disclosure id="place-routes" title={t("change.title")} hint={names.join(" · ")}>
       <p className="mb-0 text-fg-secondary">{t("change.intro")}</p>
-      {withRoutes.map(({ authority, routes }) => (
-        <div key={authority.key} className="space-y-3">
-          {withRoutes.length > 1 && (
-            <h3 className="text-sm font-semibold text-fg-secondary">{authority.name}</h3>
-          )}
-          <OfficialRoutes routes={routes} locale={locale} heading={false} />
-        </div>
-      ))}
+      {withRoutes.map(({ authority, routes }) => {
+        const examples = LOCAL_SAY_EXAMPLES.filter((e) => e.country === authority.key);
+        return (
+          <div key={authority.key} className="space-y-3">
+            {withRoutes.length > 1 && (
+              <h3 className="text-sm font-semibold text-fg-secondary">{authority.name}</h3>
+            )}
+            <OfficialRoutes
+              routes={routes}
+              locale={locale}
+              heading={false}
+              local={{
+                title: t("change.localTitle", { place: authority.name }),
+                intro: t("change.localIntro"),
+                examples: examples.length > 0 && (
+                  <div className="space-y-2">
+                    <h4 className="text-sm font-semibold text-fg-secondary">
+                      {t("change.examplesTitle")}
+                    </h4>
+                    <ul className="space-y-2 text-sm text-fg-secondary">
+                      {examples.map((e) => (
+                        <li key={`${e.place}-${e.year}`}>
+                          <span className="font-medium text-fg-primary">
+                            {e.place}, {e.year}:
+                          </span>{" "}
+                          {e.what}{" "}
+                          <a href={e.url} className="underline" rel="noopener">
+                            {t("change.exampleSource")}
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ),
+              }}
+            />
+          </div>
+        );
+      })}
     </Disclosure>
   );
 }
