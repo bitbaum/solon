@@ -10,7 +10,8 @@ import PlaceNeeds from "@/components/places/place-needs";
 import { causiusPlace } from "@/lib/places/needs";
 import PlaceFunds from "@/components/places/place-funds";
 import PlaceTasksList from "@/components/places/place-tasks";
-import { tasksFor } from "@/lib/config/services";
+import { administrationFor, tasksFor } from "@/lib/config/services";
+import PlaceAdministrationList from "@/components/places/place-administration";
 import { loadChainFunds, loadPlaceSplit } from "@/lib/places/place-fund";
 import { loadPlaceGroups, placeForGroup } from "@/lib/places/groups";
 import WorldRegionPage from "@/components/places/world-region-page";
@@ -220,6 +221,12 @@ export default async function PlacePage({ params }: { params: Params }) {
           const list = tasksFor(view.canonicalPath);
           return list ? (
             <PlaceTasksList place={view.name} list={list} locale={locale} t={t} />
+          ) : null;
+        })()}
+        administration={(() => {
+          const admin = administrationFor(view.canonicalPath);
+          return admin ? (
+            <PlaceAdministrationList place={view.name} admin={admin} locale={locale} t={t} />
           ) : null;
         })()}
         funds={<PlaceFunds place={view.name} chain={chainFunds} split={split} t={t} />}

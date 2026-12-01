@@ -1085,6 +1085,12 @@
       "fee": "Costo",
       "time": "Quando",
       "source": "Dalla pagina di ogni ufficio, letta il {date}. Altro? Chiedete qui sotto."
+    },
+    "administration": {
+      "title": "Chi guida {place}",
+      "lead": "I dipartimenti della città, chi li dirige e gli uffici che ne fanno parte, come li elenca la città.",
+      "offices": "{count, plural, one {# ufficio} other {# uffici}}",
+      "source": "Come li elenca la città, letto il {date}."
     }
   },
   "AuthError": {

@@ -51,6 +51,8 @@ interface PlaceProfileProps {
   needs?: React.ReactNode;
   /** What people here most often need from the authorities, office by office. */
   tasks?: React.ReactNode;
+  /** Who runs the place: its departments and offices. */
+  administration?: React.ReactNode;
   /** Who a person can pay here: the funds of this place and the places it lies in. */
   funds?: React.ReactNode;
   locale?: Locale;
@@ -90,6 +92,7 @@ export default function PlaceProfile({
   people = null,
   needs = null,
   tasks = null,
+  administration = null,
   funds = null,
   locale = "en",
   t,
@@ -127,6 +130,8 @@ export default function PlaceProfile({
         {people}
 
         {funds}
+
+        {administration}
 
         <PlaceLawCard law={law} name={view.name} t={t} />
 

@@ -1085,6 +1085,12 @@
       "fee": "Kosten",
       "time": "Wann",
       "source": "Von der Seite jedes Amtes, gelesen am {date}. Etwas anderes? Fragen Sie unten."
+    },
+    "administration": {
+      "title": "Wer {place} führt",
+      "lead": "Die Departemente der Stadt, wer sie leitet und welche Ämter dazugehören, wie die Stadt sie aufführt.",
+      "offices": "{count, plural, one {# Amt} other {# Ämter}}",
+      "source": "Wie die Stadt sie aufführt, gelesen am {date}."
     }
   },
   "AuthError": {

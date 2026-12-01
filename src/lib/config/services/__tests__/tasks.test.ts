@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { PLACE_TASKS, tasksFor, textIn } from "..";
+import { PLACE_ADMINISTRATIONS, PLACE_TASKS, administrationFor, tasksFor, textIn } from "..";
 
 describe("what people in a place most often need", () => {
   it("gives Witikon and every quarter the City of Zürich's list, and nothing to the canton", () => {
@@ -24,5 +24,20 @@ describe("what people in a place most often need", () => {
     const task = tasksFor("switzerland/zurich/bezirk-zurich/zurich")!.tasks[0]!;
     expect(textIn(task.title, "de")).toMatch(/Umzug/);
     expect(textIn(task.title, "ru")).toBe(task.title.en);
+  });
+});
+
+describe("who runs a place", () => {
+  it("lists the City of Zürich's departments for the city and Witikon, each with its page and offices", () => {
+    const admin = administrationFor("switzerland/zurich/bezirk-zurich/zurich/kreis-7/witikon")!;
+    expect(admin.departments.length).toBe(11);
+    const finance = admin.departments.find((d) => d.id === "fd")!;
+    expect(finance.units.map((u) => u.name)).toContain("Steueramt");
+    for (const a of PLACE_ADMINISTRATIONS)
+      for (const d of a.departments) {
+        expect(d.url, d.id).toMatch(/^https:\/\/www\.stadt-zuerich\.ch\//);
+        for (const u of d.units) expect(u.url, d.id).toMatch(/^https:\/\//);
+      }
+    expect(administrationFor("switzerland/zurich")).toBeNull();
   });
 });

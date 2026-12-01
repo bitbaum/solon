@@ -1666,6 +1666,12 @@
       "fee": "Cost",
       "time": "When",
       "source": "From each office's own page, read on {date}. Something else? Ask below."
+    },
+    "administration": {
+      "title": "Who runs {place}",
+      "lead": "The city's departments, who heads each and the offices under it, as the city lists them.",
+      "offices": "{count, plural, one {# office} other {# offices}}",
+      "source": "As the city lists them, read on {date}."
     }
   },
   "AuthError": {
