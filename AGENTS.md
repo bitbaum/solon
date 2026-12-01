@@ -67,7 +67,7 @@ Read `README.md` for what the product is. This file is how to work in the repo.
 ```bash
 pnpm run dev          # next dev (localhost:3000)
 pnpm run build        # next build (standalone) — no codegen step, Drizzle types come from the schema
-pnpm run verify       # format:check + lint + typecheck + design:check + check:places-literals + check:cycles + test:coverage — run before every commit
+pnpm run verify       # format:check + lint + typecheck + design:check + check:messages + check:places-literals + places:world-countries --check + check:cycles + test:coverage — run before every commit
 pnpm run test         # the same tests without the coverage report, for a quick loop
 ```
 
@@ -310,6 +310,13 @@ fleet's choice for i18n (fleet `STACK.md`; evig, hirnli and four others use it).
   `t()` keys against `en.json`, so a misspelt or missing key fails typecheck.
 - `src/i18n/__tests__/parity.test.ts` fails if a language lacks a key English
   has, has one English lacks, drops a `{placeholder}`, or leaves a string empty.
+- `pnpm run check:messages` (`@bitbaum/langkit`, in `verify`) reads every
+  message as ICU and fails on what the parity test cannot see: a `<tag>` or
+  argument English has and a language drops, and a plural without the forms
+  its language needs (Russian: `one`, `few`, `many`, `other`). Its `--pending`
+  list is the parity test's `PENDING_TRANSLATION`; change both together. An
+  ASCII apostrophe directly before `<` or `{` opens an ICU quote and the tag
+  renders as text (`L'<a>…` shows `L<a>…`): write the typographic `’`.
 - Pages move under `src/app/[locale]/`; API routes stay outside it. Link with
   `Link` / `useRouter` / `redirect` from `@/i18n/navigation`, never `next/link`,
   or a German reader clicks into English.
