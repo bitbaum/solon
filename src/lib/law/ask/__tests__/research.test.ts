@@ -28,21 +28,14 @@ describe("looking further before answering", () => {
     ).toEqual({ hits: [hit], web: [] });
   });
 
-  it("offers the web only when a search backend is configured, and the law tools always", async () => {
+  it("offers the law tools and the web always: a backend first, the keyless ones behind it", async () => {
     const offered: string[][] = [];
     const spy: ToolCaller = async ({ tools }) => {
       offered.push((tools as { function: { name: string } }[]).map((t) => t.function.name));
       return { text: "DONE", toolCalls: [] };
     };
+    // No key at all: a small free model can still look beyond the law Solon holds.
     await research({ db: noDb, turns: [], plan, hits: [], call: spy, env: {} });
-    await research({
-      db: noDb,
-      turns: [],
-      plan,
-      hits: [],
-      call: spy,
-      env: { SEARXNG_URL: "http://s" },
-    });
     expect(offered[0]).toEqual([
       "law_authorities",
       "law_search",
@@ -50,9 +43,10 @@ describe("looking further before answering", () => {
       "law_read_act",
       "law_read_provision",
       "law_changes",
+      "web_search",
+      "web_read",
     ]);
-    expect(offered[1]).toEqual([...offered[0]!, "web_search", "web_read"]);
-    expect(webLookupConfigured({ BRAVE_SEARCH_API_KEY: " " })).toBe(false);
+    expect(webLookupConfigured({})).toBe(true);
   });
 
   it("stops after two rounds however much the model asks", async () => {
