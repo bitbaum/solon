@@ -1513,7 +1513,11 @@
     },
     "change": {
       "title": "How its law is changed",
-      "intro": "The official ways for the people it applies to, not only its legislature, to change the law here, from the provisions that set them."
+      "intro": "The official ways for the people it applies to, not only its legislature, to change the law here, from the provisions that set them.",
+      "localTitle": "How a part of {place} gets more say",
+      "localIntro": "The ways a state, region, island or commune obtains more powers of its own, a statute or a vote of its own, under the country's own law.",
+      "examplesTitle": "Places that took one",
+      "exampleSource": "the text"
     },
     "recent": {
       "title": "What changed lately",
@@ -1662,10 +1666,10 @@
     },
     "tasks": {
       "title": "What people in {place} most often need",
-      "lead": "Each with the office that does it, how, what it costs and where to start, from the office's own page.",
+      "lead": "Each with the office that does it, how, what it costs and where to start, from the official page each one cites.",
       "fee": "Cost",
       "time": "When",
-      "source": "From each office's own page, read on {date}. Something else? Ask below."
+      "source": "From the official pages each task cites, read on {date}. Something else? Ask below."
     },
     "administration": {
       "title": "Who runs {place}",

@@ -11,77 +11,10 @@
 import type { Locale } from "@/i18n/routing";
 import type { LetterTemplate } from "@/lib/law/amend/letter";
 import type { ActKind } from "./index";
+import { WORLD_ROUTES } from "./routes-world";
 
-export type RouteVenue = "voters" | "legislature" | "town_meeting" | "authorities";
-
-/**
- * Whom a route is open to, so a page can tell a reader which way is theirs
- * and never leave them at one that is not: everyone; those entitled to vote
- * where the law applies; members of the legislature; or the person a decision
- * is addressed to (a fine).
- */
-export type RouteOpenTo = "everyone" | "voters" | "members" | "person_concerned";
-
-/**
- * A route's words in one language, written from the source's own words. Every
- * field replaces the English one; a field left out stays English. The numbers
- * are not repeated here: they are read from `signatures` and `window`.
- *
- * `whoMaySign` reads after "von" ("Unterschriften von ..."), so in German it
- * stands in the dative.
- */
-export interface RouteText {
-  name: string;
-  whoMaySign: string;
-  alsoRequired?: readonly string[];
-  cannotChange?: string;
-  outcome: string;
-  /** The base of a share ("of those who voted ..."), when the route has one. */
-  signatureBase?: string;
-  /** The source's title and provision, as the source words them. */
-  sourceTitle?: string;
-  provision?: string;
-}
-
-export interface OfficialRoute {
-  key: string;
-  /** Key in LAW_AUTHORITIES whose law the route changes. */
-  authority: string;
-  name: string;
-  /** What a route of this kind can change; an amendment to another kind of act cannot take it. */
-  appliesTo: readonly ActKind[];
-  /** Who decides once the route's bar is met. */
-  venue: RouteVenue;
-  /** Who may sign, in the source's own terms. */
-  whoMaySign: string;
-  /**
-   * How many must sign: a number, or a share of a stated base (Wyoming's 15%
-   * of those who voted in the last general election); null when the route has
-   * no bar.
-   */
-  signatures: { count: number } | { percent: number; of: string } | null;
-  /** What else the route requires, in the source's own terms (a spread across counties, sponsors). */
-  alsoRequired?: readonly string[];
-  /** What the route cannot be used for, in the source's own terms. */
-  cannotChange?: string;
-  /** How long the signatures may take, from the day the route says it starts; null when unbounded. */
-  window: { months: number } | { days: number } | null;
-  /** What the route obliges the authority to do once it is taken. */
-  outcome: string;
-  source: { title: string; provision: string; url: string; readOn: string };
-  /** The route's words in other languages; English (the fields above) is the fallback. */
-  text?: Partial<Record<Exclude<Locale, "en">, RouteText>>;
-  /** Whom the route is open to, when its source says. */
-  openTo?: RouteOpenTo;
-  /**
-   * "law" (the default): the route changes the law. "case": it is how one
-   * person contests a decision taken under the law, such as their own fine;
-   * it changes nothing for anyone else.
-   */
-  purpose?: "law" | "case";
-  /** The letter Solon drafts for this route: where it goes and what the place's law makes it say. */
-  letter?: LetterTemplate;
-}
+export type { OfficialRoute, RouteOpenTo, RouteText, RouteVenue } from "./route-types";
+import type { OfficialRoute, RouteText } from "./route-types";
 
 const LV_DE = "Verfassung des Fürstentums Liechtenstein (LR 101)";
 const LANDESBUERGER =
@@ -925,6 +858,7 @@ export const OFFICIAL_ROUTES: readonly OfficialRoute[] = [
     },
     text: { de: COMMUNE_DE },
   })),
+  ...WORLD_ROUTES,
 ];
 
 /**
