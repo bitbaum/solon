@@ -17,6 +17,10 @@ export const PLACES_REPO_FILES: readonly { source: string; file: string }[] = [
   { source: "li-communal-surcharges", file: "data/places/liechtenstein/communal-surcharges.csv" },
   { source: "li-communal-tax-steps", file: "data/places/liechtenstein/tax-steps.csv" },
   {
+    source: "zurich-postcode-quarters",
+    file: "data/places/switzerland/zurich-postcode-quarters.csv",
+  },
+  {
     source: "li-government-expenditure",
     file: "data/places/liechtenstein/government-expenditure.csv",
   },
