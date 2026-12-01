@@ -9,6 +9,7 @@
  * figures and invented sources, not proof the prose is wise; the page says
  * so, and the facts are one click away.
  */
+import { englishName } from "@/i18n/routing";
 import type { ChatMessage } from "@bitbaum/ai-kit";
 import type { BriefFact } from "./brief";
 
@@ -74,14 +75,6 @@ const LAYER_WORDS: Record<string, string> = {
   outcome: "what results",
 };
 
-const LANGUAGES: Record<string, string> = {
-  en: "English",
-  de: "German",
-  fr: "French",
-  it: "Italian",
-  ru: "Russian",
-};
-
 const instructions = (
   language: string,
 ) => `You help a reader interpret one statistic on a Solon page. You are given numbered facts, each with a handle like [F3]. They are everything you know about this page.
@@ -93,7 +86,7 @@ Rules:
 - Say what the measure means in plain words, what the figures show, and how the places compare. When a caution or quality fact applies, say so before anything leans on it. Two things that move together are not shown to cause each other; do not say they are.
 - Solon does not label places or people. Never call a place or a person free, unfree, better, worse, good or bad, and never name anyone an enemy of anything. Describe what the figures say and what the law does.
 - Short and plain: a few short paragraphs, the reading first. No preamble, no headings.
-- Write in ${LANGUAGES[language] ?? "English"}.`;
+- Write in ${englishName(language)}.`;
 
 export function explainMessages(
   facts: readonly BriefFact[],

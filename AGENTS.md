@@ -300,8 +300,11 @@ that can hold value is the thing a vote is about.
 
 ## Language
 
-**Five languages: English, German, French, Italian, Russian** — `next-intl`, the
-fleet's choice for i18n (fleet `STACK.md`; evig, hirnli and four others use it).
+**Eight languages: English, German, French, Italian, Russian, Chinese
+(Simplified), Japanese, Korean** — `next-intl`, the fleet's choice for i18n
+(fleet `STACK.md`; evig, hirnli and four others use it). Chinese, Japanese and
+Korean were translated by a model on 2026-12-01 and have not yet been read by
+a native speaker; their essays stay pending, as for every language.
 
 - `src/i18n/routing.ts` is the one list of locales. English is the source and
   the default: unprefixed (`/hire`); the others are prefixed (`/de/hire`). The
@@ -329,6 +332,10 @@ fleet's choice for i18n (fleet `STACK.md`; evig, hirnli and four others use it).
   skeleton to fill), and `src/lib/i18n/__tests__/config-texts.test.ts` fails
   while any text a translated page shows lacks a language.
 - German uses Swiss spelling (ss, never ß).
+- `NEUTRAL_COPY_TERMS` (`src/lib/config/places/neutral-terms.ts`) lists, per
+  language, the words that take a side about a place; Chinese, Japanese and
+  Korean terms match anywhere in a text (`MATCHES_ANYWHERE`), since those
+  languages run words together. A new language needs its list before it ships.
 
 **The one habit that matters:** never assemble a sentence by concatenation.
 `"You have " + n + " votes"` cannot be translated; `You have {n} votes` can.

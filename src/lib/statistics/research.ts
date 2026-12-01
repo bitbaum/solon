@@ -12,6 +12,7 @@
  * Pure: the model call and the tools are injected, so the loop is tested with
  * neither (research-tools.ts holds the database-backed tools).
  */
+import { englishName } from "@/i18n/routing";
 import { safeJsonObject, TEXT_TOOL_PROTOCOL_HINT, type ChatMessage } from "@bitbaum/ai-kit";
 import type { BriefFact } from "./brief";
 import { checkExplanation } from "./explain";
@@ -50,14 +51,6 @@ export const MAX_SOURCES = 40;
 /** A source longer than this is cut: the report cites sentences, not chapters. */
 export const SOURCE_CHARS = 1200;
 
-const LANGUAGES: Record<string, string> = {
-  en: "English",
-  de: "German",
-  fr: "French",
-  it: "Italian",
-  ru: "Russian",
-};
-
 const LOOK = (
   web: boolean,
 ) => `You research a question about governance, freedom, statistics or the law for a reader, using Solon's tools: its statistical series (with their definitions, scope and data-quality notes), its dimensions (what the law says, what happens, what results, kept apart), its descriptions of how published rankings are made, the law it holds${web ? ", and the open web" : ""}.
@@ -78,7 +71,7 @@ Rules:
 - Where several published rankings or sources bear on it, say how each is made and whether they agree. Disagreement is a finding.
 - Solon does not label places or people. Never call a place or a person free, unfree, better, worse, good or bad, and never name anyone an enemy of anything.
 - Plain and short: what was found first, then what is uncertain, then what to read next. No preamble, no headings.
-- Write in ${LANGUAGES[language] ?? "English"}.`;
+- Write in ${englishName(language)}.`;
 
 const clip = (text: string) =>
   text.length > SOURCE_CHARS ? `${text.slice(0, SOURCE_CHARS).trimEnd()} …` : text;
