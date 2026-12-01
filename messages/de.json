@@ -1078,6 +1078,13 @@
       "noSplit": "In {place} haben sich noch nicht genug Menschen geäussert.",
       "declare": "Sagen Sie, wie Sie Ihren Teil aufteilen würden",
       "caveat": "Eine Aufteilung und eine Spende ändern nie, was das Gesetz erhebt oder wohin es geht."
+    },
+    "tasks": {
+      "title": "Was Menschen in {place} am häufigsten brauchen",
+      "lead": "Je mit dem zuständigen Amt, dem Vorgehen, den Kosten und dem Einstieg, von der Seite des Amtes selbst.",
+      "fee": "Kosten",
+      "time": "Wann",
+      "source": "Von der Seite jedes Amtes, gelesen am {date}. Etwas anderes? Fragen Sie unten."
     }
   },
   "AuthError": {

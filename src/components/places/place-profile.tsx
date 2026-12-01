@@ -49,6 +49,8 @@ interface PlaceProfileProps {
   people?: React.ReactNode;
   /** What a person can get done here: a case in Causius, the law chat, organising. */
   needs?: React.ReactNode;
+  /** What people here most often need from the authorities, office by office. */
+  tasks?: React.ReactNode;
   /** Who a person can pay here: the funds of this place and the places it lies in. */
   funds?: React.ReactNode;
   locale?: Locale;
@@ -87,6 +89,7 @@ export default function PlaceProfile({
   local = null,
   people = null,
   needs = null,
+  tasks = null,
   funds = null,
   locale = "en",
   t,
@@ -116,6 +119,8 @@ export default function PlaceProfile({
     >
       <>
         {contest && <ContestNote {...contest} statusShown={!!profile} t={t} />}
+
+        {tasks}
 
         {needs}
 

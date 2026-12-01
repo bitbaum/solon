@@ -1659,6 +1659,13 @@
       "noSplit": "Not enough people in {place} have said yet.",
       "declare": "Say how you would divide yours",
       "caveat": "A split and a gift never change what the law takes or where it goes."
+    },
+    "tasks": {
+      "title": "What people in {place} most often need",
+      "lead": "Each with the office that does it, how, what it costs and where to start, from the office's own page.",
+      "fee": "Cost",
+      "time": "When",
+      "source": "From each office's own page, read on {date}. Something else? Ask below."
     }
   },
   "AuthError": {

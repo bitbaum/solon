@@ -1,0 +1,28 @@
+import { describe, expect, it } from "vitest";
+import { PLACE_TASKS, tasksFor, textIn } from "..";
+
+describe("what people in a place most often need", () => {
+  it("gives Witikon and every quarter the City of Zürich's list, and nothing to the canton", () => {
+    const city = "switzerland/zurich/bezirk-zurich/zurich";
+    expect(tasksFor(city)?.path).toBe(city);
+    expect(tasksFor(`${city}/kreis-7/witikon`)?.path).toBe(city);
+    expect(tasksFor("switzerland/zurich")).toBeNull();
+    expect(tasksFor("switzerland/zurich/bezirk-zurich/zurichberg")).toBeNull();
+  });
+
+  it("names the office and the page every fact was read from, with links only over https", () => {
+    for (const list of PLACE_TASKS)
+      for (const task of list.tasks) {
+        expect(task.office, task.id).toBeTruthy();
+        expect(task.source, task.id).toMatch(/^https:\/\//);
+        expect(task.links.length, task.id).toBeGreaterThan(0);
+        for (const link of task.links) expect(link.url, task.id).toMatch(/^https:\/\//);
+      }
+  });
+
+  it("speaks the place's language and English, and falls back to English", () => {
+    const task = tasksFor("switzerland/zurich/bezirk-zurich/zurich")!.tasks[0]!;
+    expect(textIn(task.title, "de")).toMatch(/Umzug/);
+    expect(textIn(task.title, "ru")).toBe(task.title.en);
+  });
+});
