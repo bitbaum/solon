@@ -1,9 +1,10 @@
-import { joinWaitlist, waitlistTiers } from "@bitbaum/paykit/plans";
+import { joinWaitlist, readWaitlistEntry, waitlistTiers } from "@bitbaum/paykit/plans";
 import { selfOriginOf } from "@/lib/auth/actor";
 import { readJsonBounded } from "@/lib/chat/body";
 import { checkAssistantRequest, clientIp, toHeaders } from "@/lib/chat/rate-limit";
 import { TIERS } from "@/lib/config/plans";
 import { db } from "@/lib/db/client";
+import { notifyWaitlist } from "@/lib/plans/notify";
 import { waitlistStore } from "@/lib/plans/waitlist";
 
 export const dynamic = "force-dynamic";
@@ -21,11 +22,12 @@ export async function POST(req: Request) {
     return Response.json({ ok: false }, { status: 429, headers: toHeaders(limit) });
   const read = await readJsonBounded(req, 1_000);
   try {
-    const result = await joinWaitlist({
-      body: read.ok ? read.body : null,
-      tiers: waitlistTiers(TIERS),
-      store: waitlistStore(db),
-    });
+    const body = read.ok ? read.body : null;
+    const tiers = waitlistTiers(TIERS);
+    const result = await joinWaitlist({ body, tiers, store: waitlistStore(db) });
+    // Somebody new: one mail to the owner, not awaited (lib/plans/notify.ts).
+    const entry = readWaitlistEntry(body, tiers);
+    if (result.body.ok && !result.body.already && entry.ok) void notifyWaitlist(entry.entry);
     return Response.json(result.body, {
       status: result.status,
       headers: { "Cache-Control": "no-store" },
