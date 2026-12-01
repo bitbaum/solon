@@ -1085,10 +1085,10 @@
     },
     "tasks": {
       "title": "Ciò di cui gli abitanti di {place} hanno più spesso bisogno",
-      "lead": "Ogni pratica con l'ufficio competente, come si fa, quanto costa e da dove iniziare, dalla pagina dell'ufficio.",
+      "lead": "Ognuna con l’ufficio che se ne occupa, come fare, quanto costa e da dove iniziare, secondo la pagina ufficiale che ciascuna cita.",
       "fee": "Costo",
       "time": "Quando",
-      "source": "Dalla pagina di ogni ufficio, letta il {date}. Altro? Chiedete qui sotto."
+      "source": "Secondo le pagine ufficiali che ogni pratica cita, lette il {date}. Altro? Chiedi qui sotto."
     },
     "administration": {
       "title": "Chi guida {place}",
