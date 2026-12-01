@@ -5,7 +5,10 @@ import { israel } from "./israel";
 import { latvia } from "./latvia";
 import { liechtenstein } from "./liechtenstein";
 import { lithuania } from "./lithuania";
+import { northKorea } from "./north_korea";
 import { russia } from "./russia";
+import { singapore } from "./singapore";
+import { southKorea } from "./south_korea";
 import { southOssetia } from "./south_ossetia";
 import { switzerland } from "./switzerland";
 import { ukraine } from "./ukraine";
@@ -29,6 +32,9 @@ const DEPTH: readonly CountryPackInput[] = [
   belarus,
   latvia,
   lithuania,
+  southKorea,
+  northKorea,
+  singapore,
 ];
 
 export const COUNTRY_PACKS: readonly CountryPackInput[] = [

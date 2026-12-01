@@ -1,0 +1,281 @@
+{
+  "pack": "singapore",
+  "jurisdictions": [
+    {
+      "ref": {
+        "scheme": "iso_3166_1",
+        "value": "SG"
+      },
+      "levelKey": "nation",
+      "names": [
+        {
+          "locale": "en",
+          "name": "Republic of Singapore",
+          "nameType": "self"
+        },
+        {
+          "locale": "de",
+          "name": "Singapur",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Singapour",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "Singapore",
+          "nameType": "common"
+        },
+        {
+          "locale": "ru",
+          "name": "Сингапур",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "iso_3166_2",
+        "value": "SG-01"
+      },
+      "levelKey": "cdc_district",
+      "identifiers": [
+        {
+          "scheme": "wikidata",
+          "value": "Q2544592"
+        }
+      ],
+      "names": [
+        {
+          "locale": "en",
+          "name": "Central Singapore Community Development Council",
+          "nameType": "self"
+        },
+        {
+          "locale": "zh",
+          "name": "中区社区发展理事会",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Central Singapore District",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Singapour central",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "iso_3166_2",
+        "value": "SG-02"
+      },
+      "levelKey": "cdc_district",
+      "identifiers": [
+        {
+          "scheme": "wikidata",
+          "value": "Q3710534"
+        }
+      ],
+      "names": [
+        {
+          "locale": "en",
+          "name": "North East Community Development Council",
+          "nameType": "self"
+        },
+        {
+          "locale": "zh",
+          "name": "东北社区发展理事会",
+          "nameType": "common"
+        },
+        {
+          "locale": "ms",
+          "name": "Majlis Pembangunan Masyarakat Timur Laut",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "North East",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "District du Nord-Est",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "Distretto Nordorientale",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "iso_3166_2",
+        "value": "SG-03"
+      },
+      "levelKey": "cdc_district",
+      "identifiers": [
+        {
+          "scheme": "wikidata",
+          "value": "Q5784118"
+        }
+      ],
+      "names": [
+        {
+          "locale": "en",
+          "name": "North West Community Development Council",
+          "nameType": "self"
+        },
+        {
+          "locale": "zh",
+          "name": "西北社区发展理事会",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "North West (Singapur)",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "District du Nord-Ouest",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "iso_3166_2",
+        "value": "SG-04"
+      },
+      "levelKey": "cdc_district",
+      "identifiers": [
+        {
+          "scheme": "wikidata",
+          "value": "Q1687545"
+        }
+      ],
+      "names": [
+        {
+          "locale": "en",
+          "name": "South East Community Development Council",
+          "nameType": "self"
+        },
+        {
+          "locale": "zh",
+          "name": "东南社区发展理事会",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Südost",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "District du Sud-Est",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "iso_3166_2",
+        "value": "SG-05"
+      },
+      "levelKey": "cdc_district",
+      "identifiers": [
+        {
+          "scheme": "wikidata",
+          "value": "Q5784126"
+        }
+      ],
+      "names": [
+        {
+          "locale": "en",
+          "name": "South West Community Development Council",
+          "nameType": "self"
+        },
+        {
+          "locale": "zh",
+          "name": "西南社区发展理事会",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "South West Singapore District",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "District du Sud-Ouest",
+          "nameType": "common"
+        }
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "from": {
+        "scheme": "iso_3166_2",
+        "value": "SG-01"
+      },
+      "to": {
+        "scheme": "iso_3166_1",
+        "value": "SG"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "iso_3166_2",
+        "value": "SG-02"
+      },
+      "to": {
+        "scheme": "iso_3166_1",
+        "value": "SG"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "iso_3166_2",
+        "value": "SG-03"
+      },
+      "to": {
+        "scheme": "iso_3166_1",
+        "value": "SG"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "iso_3166_2",
+        "value": "SG-04"
+      },
+      "to": {
+        "scheme": "iso_3166_1",
+        "value": "SG"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "iso_3166_2",
+        "value": "SG-05"
+      },
+      "to": {
+        "scheme": "iso_3166_1",
+        "value": "SG"
+      },
+      "relation": "part_of"
+    }
+  ]
+}

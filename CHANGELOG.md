@@ -30,6 +30,11 @@ one to read for the detail. Fixes get the same weight as features.
   its photograph, and its old address leads to the new one. A place named in Cyrillic or Hangul
   gets a readable address.
   {#places-ua} {#places-ru} {#places-lv} {#places-lt} {#places-by} {#law-ua-ru-held}
+- **South Korea, North Korea and Singapore too.** South Korea's provinces, metropolitan cities,
+  cities, counties and districts come from its Ministry of the Interior's code register, which
+  since 1 July 2026 lists Gwangju and South Jeolla as one unit; North Korea's provinces and
+  cities and Singapore's five Community Development Council districts come from Wikidata, since
+  neither country's own register answered. {#places-kr} {#places-kp} {#places-sg}
 - **Crimea, Sevastopol and the Donetsk, Luhansk, Zaporizhzhia and Kherson regions: both claims,
   side by side.** Ukraine and the Russian Federation each count this land as their own, each in
   its own text. Each now has a comparison page with both sides quoted on the same questions

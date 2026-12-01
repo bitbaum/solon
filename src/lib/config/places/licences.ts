@@ -116,6 +116,10 @@ export const LICENCES = [
   // entry above, this admits only what the lists state as fact (the units, their names and codes),
   // attributed; a Register decision on Statistics Lithuania's own licence replaces it.
   { spdx: "LicenseRef-lt-official-facts", requiresAttribution: true, shareAlike: false },
+  // The Republic of Korea's legal-dong code register: the public data portal's page for the same
+  // list states its permitted use as "이용허락범위 제한 없음" (no restriction). Read 2026-12-01.
+  // https://www.data.go.kr/data/15077871/openapi.do
+  { spdx: "LicenseRef-kr-public-data-unrestricted", requiresAttribution: false, shareAlike: false },
   // The words of a country's law, wherever its own provision is not recorded yet. Laws are
   // published for everyone to be bound by them; the Berne Convention (Art. 2(4)) leaves official
   // texts to each country, and countries put them outside copyright. Decided by the owner on

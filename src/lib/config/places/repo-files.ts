@@ -31,6 +31,9 @@ export const PLACES_REPO_FILES: readonly { source: string; file: string }[] = [
   { source: "lv-atvk-units", file: "data/places/latvia/administrative-units.json" },
   { source: "lt-stat-units", file: "data/places/lithuania/administrative-units.json" },
   { source: "by-wikidata-units", file: "data/places/belarus/administrative-units.json" },
+  { source: "kr-legal-dong-units", file: "data/places/south-korea/administrative-units.json" },
+  { source: "kp-wikidata-units", file: "data/places/north-korea/administrative-units.json" },
+  { source: "sg-wikidata-units", file: "data/places/singapore/administrative-units.json" },
   {
     source: "us-census-county-boundaries",
     file: "data/places/united-states/county-boundaries.json",

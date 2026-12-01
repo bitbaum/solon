@@ -1363,28 +1363,6 @@
       ]
     },
     {
-      "ref": { "scheme": "iso_3166_1", "value": "KP" },
-      "levelKey": "nation",
-      "names": [
-        { "locale": "en", "name": "North Korea", "nameType": "common" },
-        { "locale": "de", "name": "Nordkorea", "nameType": "common" },
-        { "locale": "fr", "name": "Corée du Nord", "nameType": "common" },
-        { "locale": "it", "name": "Corea del Nord", "nameType": "common" },
-        { "locale": "ru", "name": "КНДР", "nameType": "common" }
-      ]
-    },
-    {
-      "ref": { "scheme": "iso_3166_1", "value": "KR" },
-      "levelKey": "nation",
-      "names": [
-        { "locale": "en", "name": "South Korea", "nameType": "common" },
-        { "locale": "de", "name": "Südkorea", "nameType": "common" },
-        { "locale": "fr", "name": "Corée du Sud", "nameType": "common" },
-        { "locale": "it", "name": "Corea del Sud", "nameType": "common" },
-        { "locale": "ru", "name": "Республика Корея", "nameType": "common" }
-      ]
-    },
-    {
       "ref": { "scheme": "iso_3166_1", "value": "KW" },
       "levelKey": "nation",
       "names": [
@@ -2213,17 +2191,6 @@
         { "locale": "fr", "name": "Suède", "nameType": "common" },
         { "locale": "it", "name": "Svezia", "nameType": "common" },
         { "locale": "ru", "name": "Швеция", "nameType": "common" }
-      ]
-    },
-    {
-      "ref": { "scheme": "iso_3166_1", "value": "SG" },
-      "levelKey": "nation",
-      "names": [
-        { "locale": "en", "name": "Singapore", "nameType": "common" },
-        { "locale": "de", "name": "Singapur", "nameType": "common" },
-        { "locale": "fr", "name": "Singapour", "nameType": "common" },
-        { "locale": "it", "name": "Singapore", "nameType": "common" },
-        { "locale": "ru", "name": "Сингапур", "nameType": "common" }
       ]
     },
     {
@@ -3428,16 +3395,6 @@
       "relation": "part_of"
     },
     {
-      "from": { "scheme": "iso_3166_1", "value": "KP" },
-      "to": { "scheme": "world_root", "value": "earth" },
-      "relation": "part_of"
-    },
-    {
-      "from": { "scheme": "iso_3166_1", "value": "KR" },
-      "to": { "scheme": "world_root", "value": "earth" },
-      "relation": "part_of"
-    },
-    {
       "from": { "scheme": "iso_3166_1", "value": "KW" },
       "to": { "scheme": "world_root", "value": "earth" },
       "relation": "part_of"
@@ -3779,11 +3736,6 @@
     },
     {
       "from": { "scheme": "iso_3166_1", "value": "SE" },
-      "to": { "scheme": "world_root", "value": "earth" },
-      "relation": "part_of"
-    },
-    {
-      "from": { "scheme": "iso_3166_1", "value": "SG" },
       "to": { "scheme": "world_root", "value": "earth" },
       "relation": "part_of"
     },

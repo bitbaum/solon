@@ -1609,6 +1609,60 @@ export const SOURCES: readonly SourceInput[] = [
     packs: ["belarus"],
   },
   {
+    // The Republic of Korea's units from the Ministry of the Interior and Safety's register of
+    // legal-dong codes (code.go.kr, the full file "법정동코드 전체자료" of 25 November 2026, sha256
+    // cfa86808…2d85): every row it marks as existing (존재) at the levels of the province or
+    // metropolitan city (16, after the register ended Gwangju and South Jeolla and began
+    // 전남광주통합특별시 on 1 July 2026), the city, county or district (229), and the district of a
+    // city (39). ISO 3166-2 codes, Wikidata items and names in other languages from Wikidata
+    // (CC0); the register's and ISO's numbers differ for Sejong, Jeju, Gangwon and North Jeolla,
+    // and a unit keeps the ISO code Wikidata gives its item. The public data portal states no
+    // restriction on use for the same list (data.go.kr, dataset 15077871).
+    key: "kr-legal-dong-units",
+    publisher: "Ministry of the Interior and Safety (Republic of Korea); Wikidata",
+    dataset:
+      "Legal-dong codes (법정동코드), full file of 25 November 2026: provinces, cities, counties and districts",
+    homepage: "https://www.code.go.kr/stdcode/regCodeL.do",
+    licence: "LicenseRef-kr-public-data-unrestricted",
+    attribution: {
+      en: "Legal-dong codes: Ministry of the Interior and Safety, code.go.kr; names in other languages: Wikidata (CC0)",
+      ko: "법정동코드: 행정안전부, code.go.kr; 다른 언어의 이름: Wikidata (CC0)",
+    },
+    cadence: "0 6 8 1 *",
+    adapter: "fixture",
+    packs: ["south_korea"],
+  },
+  {
+    // North Korea's thirteen places with an ISO 3166-2 code, from Wikidata (CC0), queried
+    // 2026-12-01: no register of the Republic's own answered Solon's reader (naenara.com.kp,
+    // kcna.kp), nor the Ministry of Unification's portal (nkinfo.unikorea.go.kr). Korean names are
+    // Wikidata's labels.
+    key: "kp-wikidata-units",
+    publisher: "Wikidata",
+    dataset: "Provinces and cities of North Korea with an ISO 3166-2 code, their names and items",
+    homepage: "https://www.wikidata.org/wiki/Q423",
+    licence: "CC0-1.0",
+    attribution: { en: "Wikidata (CC0)", ko: "Wikidata (CC0)" },
+    cadence: "0 6 8 1 *",
+    adapter: "fixture",
+    packs: ["north_korea"],
+  },
+  {
+    // Singapore's five Community Development Council districts with their ISO 3166-2 codes, from
+    // Wikidata (CC0), queried 2026-12-01; the English names are those the People's Association
+    // (pa.gov.sg, Community Development Councils, last updated 15 January 2026) and cdc.gov.sg
+    // ("The Five Districts", last updated 3 August 2026) give.
+    key: "sg-wikidata-units",
+    publisher: "Wikidata",
+    dataset: "Community Development Council districts of Singapore, their names and items",
+    homepage: "https://www.cdc.gov.sg/about-us/five-districts/",
+    licence: "CC0-1.0",
+    attribution: { en: "Wikidata (CC0)" },
+    cadence: "0 6 8 1 *",
+    adapter: "fixture",
+    packs: ["singapore"],
+  },
+  {
     // The United States' fifty states and the District of Columbia, by state
     // FIPS code, with each one's ISO 3166-2 code (`US-` and the postal code
     // the list gives), from the Census Bureau's state code list

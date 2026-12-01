@@ -183,6 +183,15 @@ export const IDENTIFIER_SCHEMES: readonly IdentifierSchemeInput[] = [
     reserved: true,
   },
   {
+    // The Republic of Korea's units by the leading digits of their legal-dong code (법정동코드)
+    // in the Ministry of the Interior and Safety's register: two for a province or metropolitan
+    // city (11 Seoul), five for a city, county or district within one (41110 Suwon).
+    key: "kr_admin_code",
+    label: { en: "Korean legal-dong code", ko: "법정동코드" },
+    pattern: "[1-9][0-9]([0-9]{3})?",
+    reserved: true,
+  },
+  {
     // The root of the world pack: the Earth, the one place every country is part of.
     key: "world_root",
     label: { en: "The Earth", de: "Die Erde" },
