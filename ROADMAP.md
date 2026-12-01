@@ -333,8 +333,8 @@ Changing the law
 
 Statistics
 - [ ] A named list of series for Liechtenstein, each with its publisher and date. The World Bank's
-      API answers the box HTTP 403, so its series are read daily from a GitHub runner instead
-      (`fetchFrom: "runner"`, 2026-11-12); loaded once that run has applied them
+      series are read by the box's hourly worker again since 2026-12-01 (its API refused the box
+      from 2026-11-10, and the GitHub runner that read it instead stopped on 2026-11-15)
 - [ ] The tax model's rates read against the published tariff, with the article
 
 Keeping it true
