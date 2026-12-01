@@ -4,6 +4,10 @@ import CreateOrganization from "@/components/governance/create-organization";
 import { auth, authEnabled } from "@/lib/auth";
 import EntryLinks, { ENTRY_COST } from "@/components/auth/entry-links";
 import { verifyLokiGrant, type LokiGrant } from "@/lib/loki-grant";
+import { isCollectiveKindId } from "@/lib/collective-kinds";
+import { placesConfig } from "@/lib/config/places";
+import { db } from "@/lib/db/client";
+import { placeForGroup } from "@/lib/places/groups";
 
 export const metadata = { title: "Found an organization — Solon" };
 export const dynamic = "force-dynamic";
@@ -30,6 +34,12 @@ export default async function NewOrganizationPage({
   const prefill = { slug: one(q.slug), name: one(q.name), description: one(q.description) };
   const project = one(q.project);
   const sig = one(q.grant);
+  // From a place's page: `place` is its path, `kind` what it proposes. A path
+  // Solon does not hold is dropped, never shown as the place.
+  const placePath = one(q.place).slice(0, 300);
+  const forPlace = placePath ? await placeForGroup(db, placesConfig, placePath, "en") : null;
+  const askedKind = one(q.kind);
+  const defaultKind = isCollectiveKindId(askedKind) ? askedKind : null;
   const exp = Number(one(q.exp));
   const grant: LokiGrant | null = project && sig && exp ? { project, exp, sig } : null;
 
@@ -116,6 +126,8 @@ export default async function NewOrganizationPage({
           defaultFounderName={session.user?.name ?? "Founder"}
           prefill={prefill}
           grant={verdict?.valid ? grant : null}
+          forPlace={forPlace}
+          defaultKind={defaultKind}
         />
       </div>
     </PageLayout>

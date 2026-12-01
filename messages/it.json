@@ -1009,6 +1009,32 @@
       "changed": "{count, plural, one {entrata in vigore negli ultimi 12 mesi} other {entrate in vigore negli ultimi 12 mesi}}",
       "routes": "{count, plural, one {via ufficiale per cambiarle} other {vie ufficiali per cambiarle}}",
       "places": "{count, plural, one {luogo al suo interno} other {luoghi al suo interno}}"
+    },
+    "people": {
+      "title": "Chi si organizza qui",
+      "lead": "I gruppi fondati per {place} o per un luogo al suo interno. Ognuno decide secondo le proprie regole, tiene un registro pubblico e parla per i suoi membri, non per l'autorità che governa {place}.",
+      "empty": "Nessuno ha ancora fondato un gruppo per {place}. Un gruppo decide insieme, tiene un registro pubblico che chiunque può verificare e può portare le sue decisioni all'autorità.",
+      "members": "{n, plural, one {# membro} other {# membri}}",
+      "open": "{n, plural, one {# proposta aperta} other {# proposte aperte}}",
+      "within": "a {place}",
+      "more": "{n, plural, one {e # altro} other {e altri #}}",
+      "startTown": "Fondare un gruppo civico per {place}",
+      "startFund": "Fondare un fondo locale per {place}",
+      "fundNote": "Un fondo locale: denaro che le persone destinano al proprio luogo, deciso da loro, oltre a ciò che preleva la legge.",
+      "kinds": {
+        "circle": "Cerchia",
+        "family": "Famiglia",
+        "association": "Associazione",
+        "cooperative": "Cooperativa",
+        "collective": "Collettivo",
+        "company": "Impresa",
+        "guild": "Corporazione",
+        "dao": "DAO",
+        "town": "Gruppo civico",
+        "charter_city": "Città a statuto",
+        "network_state": "Stato in rete",
+        "local_fund": "Fondo locale"
+      }
     }
   },
   "AuthError": {

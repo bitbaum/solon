@@ -1590,6 +1590,32 @@
       "changed": "{count, plural, one {took effect in the past 12 months} other {took effect in the past 12 months}}",
       "routes": "{count, plural, one {official way to change them} other {official ways to change them}}",
       "places": "{count, plural, one {place inside} other {places inside}}"
+    },
+    "people": {
+      "title": "Who is organising here",
+      "lead": "Groups founded for {place} or a place inside it. Each decides by its own rules, keeps a public record and speaks for its members, not for the authority that governs {place}.",
+      "empty": "Nobody has founded a group for {place} yet. A group decides together, keeps a public record anyone can check, and can take what it decides to the authority.",
+      "members": "{n, plural, one {# member} other {# members}}",
+      "open": "{n, plural, one {# open proposal} other {# open proposals}}",
+      "within": "in {place}",
+      "more": "{n, plural, one {and # more} other {and # more}}",
+      "startTown": "Start a civic group for {place}",
+      "startFund": "Start a local fund for {place}",
+      "fundNote": "A local fund: money people direct to their own place, decided by them, on top of what the law takes.",
+      "kinds": {
+        "circle": "Circle",
+        "family": "Family",
+        "association": "Association",
+        "cooperative": "Cooperative",
+        "collective": "Collective",
+        "company": "Company",
+        "guild": "Guild",
+        "dao": "DAO",
+        "town": "Civic group",
+        "charter_city": "Charter city",
+        "network_state": "Network state",
+        "local_fund": "Local fund"
+      }
     }
   },
   "AuthError": {

@@ -4,6 +4,8 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { getPathname, redirect } from "@/i18n/navigation";
 import { toLocale, type Locale } from "@/i18n/routing";
 import PlaceProfile from "@/components/places/place-profile";
+import PlacePeople from "@/components/places/place-people";
+import { loadPlaceGroups } from "@/lib/places/groups";
 import WorldRegionPage from "@/components/places/world-region-page";
 import { placesConfig } from "@/lib/config/places";
 import { regionName, worldRegion, worldRegionByCode, type WorldRegion } from "@/lib/config/world";
@@ -150,9 +152,15 @@ export default async function PlacePage({ params }: { params: Params }) {
     const budget = await budgetLink(country, locale);
     const profile = await profileOf(country, locale);
     const hero = placeViewHero({ view, country: country?.slug ?? null, profile, law, t });
-    const [numbers, votes] = await Promise.all([
+    const [numbers, votes, people] = await Promise.all([
       loadPlaceNumbers(db, view.id),
       loadPlaceVotes(db, view.id),
+      loadPlaceGroups(
+        db,
+        { id: view.id, slugPath: view.slugPath },
+        locale,
+        pack?.defaultLocales ?? [],
+      ),
     ]);
     const code =
       numbers.length > 0 || votes.length > 0
@@ -181,6 +189,15 @@ export default async function PlacePage({ params }: { params: Params }) {
             numbers={numbers}
             votes={votes}
             locale={locale}
+            t={t}
+          />
+        }
+        people={
+          <PlacePeople
+            place={view.name}
+            path={view.canonicalPath}
+            groups={people.groups}
+            total={people.total}
             t={t}
           />
         }
