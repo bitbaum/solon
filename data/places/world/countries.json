@@ -120,17 +120,6 @@
       ]
     },
     {
-      "ref": { "scheme": "iso_3166_1", "value": "AR" },
-      "levelKey": "nation",
-      "names": [
-        { "locale": "en", "name": "Argentina", "nameType": "common" },
-        { "locale": "de", "name": "Argentinien", "nameType": "common" },
-        { "locale": "fr", "name": "Argentine", "nameType": "common" },
-        { "locale": "it", "name": "Argentina", "nameType": "common" },
-        { "locale": "ru", "name": "Аргентина", "nameType": "common" }
-      ]
-    },
-    {
       "ref": { "scheme": "iso_3166_1", "value": "AS" },
       "levelKey": "nation",
       "names": [
@@ -352,17 +341,6 @@
       ]
     },
     {
-      "ref": { "scheme": "iso_3166_1", "value": "BR" },
-      "levelKey": "nation",
-      "names": [
-        { "locale": "en", "name": "Brazil", "nameType": "common" },
-        { "locale": "de", "name": "Brasilien", "nameType": "common" },
-        { "locale": "fr", "name": "Brésil", "nameType": "common" },
-        { "locale": "it", "name": "Brasile", "nameType": "common" },
-        { "locale": "ru", "name": "Бразилия", "nameType": "common" }
-      ]
-    },
-    {
       "ref": { "scheme": "iso_3166_1", "value": "BS" },
       "levelKey": "nation",
       "names": [
@@ -490,17 +468,6 @@
         { "locale": "fr", "name": "Îles Cook", "nameType": "common" },
         { "locale": "it", "name": "Isole Cook", "nameType": "common" },
         { "locale": "ru", "name": "о-ва Кука", "nameType": "common" }
-      ]
-    },
-    {
-      "ref": { "scheme": "iso_3166_1", "value": "CL" },
-      "levelKey": "nation",
-      "names": [
-        { "locale": "en", "name": "Chile", "nameType": "common" },
-        { "locale": "de", "name": "Chile", "nameType": "common" },
-        { "locale": "fr", "name": "Chili", "nameType": "common" },
-        { "locale": "it", "name": "Cile", "nameType": "common" },
-        { "locale": "ru", "name": "Чили", "nameType": "common" }
       ]
     },
     {
@@ -2890,11 +2857,6 @@
       "relation": "part_of"
     },
     {
-      "from": { "scheme": "iso_3166_1", "value": "AR" },
-      "to": { "scheme": "world_root", "value": "earth" },
-      "relation": "part_of"
-    },
-    {
       "from": { "scheme": "iso_3166_1", "value": "AS" },
       "to": { "scheme": "world_root", "value": "earth" },
       "relation": "part_of"
@@ -2990,11 +2952,6 @@
       "relation": "part_of"
     },
     {
-      "from": { "scheme": "iso_3166_1", "value": "BR" },
-      "to": { "scheme": "world_root", "value": "earth" },
-      "relation": "part_of"
-    },
-    {
       "from": { "scheme": "iso_3166_1", "value": "BS" },
       "to": { "scheme": "world_root", "value": "earth" },
       "relation": "part_of"
@@ -3041,11 +2998,6 @@
     },
     {
       "from": { "scheme": "iso_3166_1", "value": "CK" },
-      "to": { "scheme": "world_root", "value": "earth" },
-      "relation": "part_of"
-    },
-    {
-      "from": { "scheme": "iso_3166_1", "value": "CL" },
       "to": { "scheme": "world_root", "value": "earth" },
       "relation": "part_of"
     },
