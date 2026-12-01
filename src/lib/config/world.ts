@@ -254,7 +254,16 @@ const LISTED: readonly WorldRegion[] = [
   { code: "SE", slug: "sweden" },
   { code: "CH", slug: "switzerland" },
   { code: "SY", slug: "syria" },
-  { code: "TW", slug: "taiwan" },
+  {
+    code: "TW",
+    slug: "taiwan",
+    // The Constitution of the People's Republic of China, preamble: "台湾是中华人民共和国的
+    // 神圣领土的一部分。" ("Taiwan is part of the sacred territory of the People's
+    // Republic of China."), as gov.cn publishes it (read 2026-12-01:
+    // https://www.gov.cn/guoqing/2018-03/22/content_5276318.htm). ISO 3166-2
+    // lists it as CN-TW for the same reason (SUBDIVISIONS_WITH_OWN_PAGE).
+    claimedBy: "CN",
+  },
   { code: "TJ", slug: "tajikistan" },
   { code: "TZ", slug: "tanzania" },
   { code: "TH", slug: "thailand" },
