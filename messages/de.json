@@ -1050,7 +1050,9 @@
         "tax-assessment": "Steuerveranlagung",
         "insurance-refusal": "Versicherung lehnt ab",
         "association": "Verein gründen"
-      }
+      },
+      "start": "Selbständig werden oder eine Firma gründen",
+      "startHint": "Die Schritte der Reihe nach, mit Kosten, Dauer und Recht"
     }
   },
   "AuthError": {

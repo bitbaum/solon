@@ -1,4 +1,6 @@
+import { Link } from "@/i18n/navigation";
 import { NEEDS, needHref } from "@/lib/places/needs";
+import { guideCovers } from "@/lib/config/guides/start-business";
 import type { PlacesTranslator } from "./translator";
 
 /**
@@ -32,6 +34,17 @@ export default function PlaceNeeds({
         {t("needs.title")}
       </h2>
       <p className="mt-1 text-sm text-fg-secondary">{t("needs.lead", { place })}</p>
+      {guideCovers(code) && (
+        <Link
+          href={`/do/start-a-business?${new URLSearchParams({ in: code }).toString()}`}
+          rel="nofollow"
+          data-need="start-a-business"
+          className="mt-4 flex min-h-11 flex-col justify-center rounded-control border border-strong px-4 py-2 text-sm"
+        >
+          <span className="font-semibold text-fg-primary">{t("needs.start")} →</span>
+          <span className="text-fg-secondary">{t("needs.startHint")}</span>
+        </Link>
+      )}
       <ul className="mt-4 grid grid-cols-[minmax(0,1fr)] gap-2 sm:grid-cols-2">
         {NEEDS.map((need) => (
           <li key={need} className="min-w-0">

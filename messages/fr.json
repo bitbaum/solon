@@ -1050,7 +1050,9 @@
         "tax-assessment": "Taxation fiscale",
         "insurance-refusal": "Refus d'assurance",
         "association": "Fonder une association"
-      }
+      },
+      "start": "Se mettre à son compte ou fonder une société",
+      "startHint": "Les étapes dans l'ordre, avec coûts, délais et droit"
     }
   },
   "AuthError": {

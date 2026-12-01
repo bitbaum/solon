@@ -1631,7 +1631,9 @@
         "tax-assessment": "Tax assessment",
         "insurance-refusal": "Insurance refused",
         "association": "Found an association"
-      }
+      },
+      "start": "Start working for yourself, or a company",
+      "startHint": "The steps in order, with costs, times and the law"
     }
   },
   "AuthError": {
