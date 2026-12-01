@@ -15,7 +15,7 @@ import Footer from "@/components/ui/footer";
 import TranslationNotice from "@/components/site/translation-notice";
 import ThemeScript from "@/components/theme/theme-script";
 import { authEnabled } from "@/lib/auth";
-import { routing, toLocale } from "@/i18n/routing";
+import { htmlLang, routing, toLocale } from "@/i18n/routing";
 import { SITE_URL } from "@/lib/site-config";
 
 export function generateStaticParams() {
@@ -62,7 +62,7 @@ export default async function LocaleLayout({
   // of them, hence suppressHydrationWarning — which covers this element's own
   // attributes only, not its children.
   return (
-    <html lang={locale} data-brand="solon" suppressHydrationWarning>
+    <html lang={htmlLang(locale)} data-brand="solon" suppressHydrationWarning>
       <head>
         <ThemeScript />
       </head>

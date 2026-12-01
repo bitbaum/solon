@@ -1,3 +1,4 @@
+import { locales } from "@/i18n/routing";
 import { completeStream } from "@bitbaum/ai-kit";
 import { sseResponse } from "@bitbaum/ai-kit/sse";
 import { z } from "zod";
@@ -11,7 +12,7 @@ import { checkAssistantRequest, toHeaders } from "@/lib/chat/rate-limit";
 import { governancePrompt } from "@/lib/chat/prompt";
 
 const Body = z.object({
-  locale: z.enum(["en", "de", "fr", "it", "ru"]).default("en"),
+  locale: z.enum(locales).default("en"),
   messages: z
     .array(z.object({ role: z.enum(["user", "assistant"]), content: z.string().min(1).max(12000) }))
     .min(1)

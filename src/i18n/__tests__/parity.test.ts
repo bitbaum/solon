@@ -13,10 +13,13 @@ import de from "../../../messages/de.json";
 import fr from "../../../messages/fr.json";
 import it_ from "../../../messages/it.json";
 import ru from "../../../messages/ru.json";
+import zh from "../../../messages/zh.json";
+import ja from "../../../messages/ja.json";
+import ko from "../../../messages/ko.json";
 
 type Tree = { [key: string]: string | Tree };
 
-const CATALOGS: Record<string, Tree> = { en, de, fr, it: it_, ru };
+const CATALOGS: Record<string, Tree> = { en, de, fr, it: it_, ru, zh, ja, ko };
 
 function leaves(tree: Tree, prefix = ""): Map<string, string> {
   const out = new Map<string, string>();
