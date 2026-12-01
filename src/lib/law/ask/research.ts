@@ -9,7 +9,8 @@
  * search found, as before.
  */
 import { safeJsonObject, TEXT_TOOL_PROTOCOL_HINT, type ChatMessage } from "@bitbaum/ai-kit";
-import { readPage, webSearch, type WebEnv } from "@bitbaum/ai-kit/web";
+import { readPage, webSearch, withKeylessFallback, type WebEnv } from "@bitbaum/ai-kit/web";
+import { HELD_LAW } from "./plan";
 import { LAW_AUTHORITIES } from "@/lib/config/law";
 import type { Database } from "@/lib/db/client";
 import { lawToolSpecs, runLawTool } from "../tools";
@@ -37,10 +38,21 @@ const MAX_SOURCES = 22;
 const MAX_PAGES = 3;
 const PAGE_CHARS = 6000;
 
-export const webLookupConfigured = (env: WebEnv): boolean =>
-  Boolean(
-    env.SEARXNG_URL?.trim() || env.BRAVE_SEARCH_API_KEY?.trim() || env.TAVILY_API_KEY?.trim(),
-  );
+/**
+ * Whether the research step may look things up on the web. Always: with a
+ * configured backend (SearXNG, Brave under either of its key names, Tavily)
+ * first, and Wikipedia and GDELT's news index behind them, which need no key
+ * (`withKeylessFallback`). A small free model must be able to look up what
+ * the law Solon holds does not settle (owner, 2026-12-01); web pages are never
+ * law, and the answer is told so.
+ */
+export const webLookupConfigured = (_env: WebEnv): boolean => true;
+
+/** The search backends, in the order they are tried. */
+const searchProviders = (env: WebEnv) =>
+  withKeylessFallback(env, {
+    userAgent: "Solon law research (+https://solon.orangecat.ch)",
+  });
 
 const WEB_SPECS = [
   {
@@ -71,10 +83,10 @@ const label = (hit: ProvisionHit, i: number) =>
 
 const instructions = (
   web: boolean,
-) => `You research a question about the law Solon holds (Switzerland, Liechtenstein, Luxembourg, Estonia and the US states of Wyoming and New Hampshire) before it is answered. The provisions found so far are listed below.
+) => `You research a question about the law Solon holds (${HELD_LAW}) before it is answered. The provisions found so far are listed below.
 
 If they settle the question, reply with the single word DONE.
-Otherwise call tools to find what is missing: the actual rule, a canton's or a commune's own act, the provision a cross-reference points to${web ? ", or an authority's own page for what the law leaves to it (a deadline set each year, a form, where to file or pay)" : ""}. Search with the law's own words in its language (German, French or Italian; Estonian for Estonia; English for Wyoming and New Hampshire). Read a provision before relying on it. ${web ? "Web pages are not law; prefer official pages (admin.ch, the canton's or commune's site, llv.li, gouvernement.lu, guichet.lu)." : ""}
+Otherwise call tools to find what is missing: the actual rule, a canton's or a commune's own act, the provision a cross-reference points to${web ? ", or an authority's own page for what the law leaves to it (a deadline set each year, a form, where to file or pay)" : ""}. Search with the law's own words in the language that place's law is written in (German, French or Italian in Switzerland; Russian in South Ossetia and the subjects of the Russian Federation; Estonian in Estonia; English in the United Kingdom and the US states), never in the language of the question. Read a provision before relying on it. ${web ? "When the law Solon holds for the place does not cover the question, search the web for that place's own law or its authority's page. Web pages are not law; prefer the place's official sites and its official law publisher." : ""}
 
 ${TEXT_TOOL_PROTOCOL_HINT}`;
 
@@ -157,7 +169,7 @@ export async function research(input: {
         const found = await webSearch(
           query,
           { limit: 6, site: args.site ? String(args.site) : undefined },
-          { env },
+          { env, providers: searchProviders(env) },
         );
         results.push(
           `${tc.name}(${JSON.stringify(args)}) → ${JSON.stringify(
