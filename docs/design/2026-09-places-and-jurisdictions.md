@@ -1106,6 +1106,12 @@ GitHub runner drains them daily with `pnpm run places:queue --from runner`
 (`.github/workflows/places-load-cloud.yml`), writing to the production database
 through an SSH tunnel and copying its snapshots back to the box. The schedule,
 the retries and the run log are the same on both sides.
+Since 2026-12-01 no source is runner-side: GitHub Actions has run nothing in
+the organization since 2026-11-15, so the runner's queue was no longer
+drained, and the World Bank answered the box's address again (every request
+of its source HTTP 200, measured 2026-12-01). The `fetchFrom` field and the
+runner side of the queue stay for the next publisher that refuses the box;
+such a source needs a runner that runs before it is marked.
 
 **Place pages are rendered on every visit** (2026-11-12). ISR was tried and
 left: Next keeps every rendered URL on the server's disk, a few thousand places

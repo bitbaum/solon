@@ -100,12 +100,13 @@ describe("who writes each statistic", () => {
 });
 
 describe("which side fetches a source", () => {
-  it("the box fetches every source with an address but the World Bank's, which a runner fetches", async () => {
+  // No runner drains a queue since GitHub Actions stopped (2026-11-15): a runner-side source is never read.
+  it("the box fetches every source with an address", async () => {
     const { fetchableFrom } = await import("@/lib/places/importer/queue");
     const fromBox = placesConfig.sources.filter(fetchableFrom("box")).map((s) => s.key);
     const fromRunner = placesConfig.sources.filter(fetchableFrom("runner")).map((s) => s.key);
-    expect(fromRunner).toEqual([WORLD_BANK_KEY]);
+    expect(fromRunner).toEqual([]);
     expect(fromBox).toContain(OECD_KEY);
-    expect(fromBox).not.toContain(WORLD_BANK_KEY);
+    expect(fromBox).toContain(WORLD_BANK_KEY);
   });
 });
