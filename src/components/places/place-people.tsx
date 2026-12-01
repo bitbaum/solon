@@ -30,9 +30,9 @@ export default function PlacePeople({
     <section
       aria-labelledby="place-people"
       data-place-people
-      className="rounded-surface border border-default bg-surface-base p-5 sm:p-6"
+      className="scroll-mt-24 rounded-surface border border-default bg-surface-base p-5 sm:p-6"
     >
-      <h2 id="place-people" className="font-semibold text-fg-primary">
+      <h2 id="place-people" className="scroll-mt-24 font-semibold text-fg-primary">
         {t("people.title")}
       </h2>
       <p className="mt-1 text-sm text-fg-secondary">

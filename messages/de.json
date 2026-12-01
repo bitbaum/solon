@@ -1035,6 +1035,22 @@
         "network_state": "Netzwerkstaat",
         "local_fund": "Lokaler Fonds"
       }
+    },
+    "needs": {
+      "title": "Was möchten Sie erledigen?",
+      "lead": "Wählen Sie, worum es geht. Causius, unser Rechts-Agent, eröffnet einen Fall für {place}: Er findet die geltenden Regeln, behält Ihre Fristen im Blick und entwirft, was Sie senden. Was gesendet wird, entscheiden Sie.",
+      "causius": "Auf causius.orangecat.ch. Rechtsinformation, keine Rechtsberatung; Causius sagt, wann Sie eine Anwältin oder einen Anwalt brauchen.",
+      "ask": "Hier das Recht fragen",
+      "organise": "Sich mit anderen in {place} organisieren",
+      "items": {
+        "own-account": "Selbständig arbeiten, mit jeder Bewilligung",
+        "rent-increase": "Mietzinserhöhung",
+        "debt-collection": "Zahlungsbefehl",
+        "dismissal": "Kündigung am Arbeitsplatz",
+        "tax-assessment": "Steuerveranlagung",
+        "insurance-refusal": "Versicherung lehnt ab",
+        "association": "Verein gründen"
+      }
     }
   },
   "AuthError": {

@@ -1616,6 +1616,22 @@
         "network_state": "Network state",
         "local_fund": "Local fund"
       }
+    },
+    "needs": {
+      "title": "What do you need done?",
+      "lead": "Pick what you are dealing with. Causius, our legal agent, opens a case for {place}: it finds the rules that apply, keeps your deadlines and drafts what to send. You decide what is sent.",
+      "causius": "On causius.orangecat.ch. Legal information, not legal advice; it says when you need a lawyer.",
+      "ask": "Ask the law here",
+      "organise": "Organise with others in {place}",
+      "items": {
+        "own-account": "Work for yourself, whatever your permit",
+        "rent-increase": "Rent increase",
+        "debt-collection": "Debt collection notice",
+        "dismissal": "Dismissal at work",
+        "tax-assessment": "Tax assessment",
+        "insurance-refusal": "Insurance refused",
+        "association": "Found an association"
+      }
     }
   },
   "AuthError": {
