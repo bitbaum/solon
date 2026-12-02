@@ -234,6 +234,16 @@ world pack. Read on 2026-12-01; every source is named on the source in
 - [x] Chile: its 16 regions, 56 provinces and 345 communes by CUT code, from the Library of the National Congress's vector maps {#places-cl}
 - [ ] Chile: SUBDERE's own CUT list, for the spelling BCN leaves without accents ("Los Angeles", "Los Alamos"); www.subdere.gov.cl answered 418 {#places-cl-subdere}
 
+### Austria {#places-austria}
+
+Austria as a pack of its own, taking the country and its nine Länder (by their ISO 3166-2 codes)
+over from the world pack. Read on 2026-12-02; every source is named on the source in
+`src/lib/config/places/sources.ts`.
+
+- [x] Austria: its 9 Länder, 79 political districts, 14 statutory cities, 2,077 Gemeinden in the districts, and Vienna's 23 districts, from Statistik Austria's open-data classification (CC BY 4.0) {#places-at}
+- [x] Austria: the Croatian and Hungarian names of the 22 Burgenland Gemeinden that the Volksgruppengesetz, Anlage 1, names whole {#places-at-names}
+- [ ] Austria: the localities (Ortschaften) below a Gemeinde, from Statistik Austria's Ortschaften list, and with them the Slovene names of Carinthia's and the Croatian and Hungarian names of Burgenland's localities that Anlage 1 gives {#places-at-localities}
+
 ### Scope and order: what we load, where, and why {#law-scope}
 
 The goal is every law and regulation of every place. The way to get there is to

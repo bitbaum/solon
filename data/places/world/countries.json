@@ -131,17 +131,6 @@
       ]
     },
     {
-      "ref": { "scheme": "iso_3166_1", "value": "AT" },
-      "levelKey": "nation",
-      "names": [
-        { "locale": "en", "name": "Austria", "nameType": "common" },
-        { "locale": "de", "name": "Österreich", "nameType": "common" },
-        { "locale": "fr", "name": "Autriche", "nameType": "common" },
-        { "locale": "it", "name": "Austria", "nameType": "common" },
-        { "locale": "ru", "name": "Австрия", "nameType": "common" }
-      ]
-    },
-    {
       "ref": { "scheme": "iso_3166_1", "value": "AU" },
       "levelKey": "nation",
       "names": [
@@ -2836,11 +2825,6 @@
     },
     {
       "from": { "scheme": "iso_3166_1", "value": "AS" },
-      "to": { "scheme": "world_root", "value": "earth" },
-      "relation": "part_of"
-    },
-    {
-      "from": { "scheme": "iso_3166_1", "value": "AT" },
       "to": { "scheme": "world_root", "value": "earth" },
       "relation": "part_of"
     },

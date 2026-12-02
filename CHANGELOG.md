@@ -4,6 +4,17 @@ What changed for the people who use Solon, newest first. Every entry comes
 from a merged pull request in this repository; the number in brackets is the
 one to read for the detail. Fixes get the same weight as features.
 
+## 2026-12-02
+
+### Added
+
+- **Austria has places of its own.** Its nine Länder, 79 political districts, 14 statutory cities
+  and 2,077 further Gemeinden come from Statistik Austria's regional classification, with Vienna
+  as the Land, district and Gemeinde it is and its 23 districts in it: Innsbruck, Kufstein and
+  every Tyrolean Gemeinde have a page under Tyrol. Twenty-one Burgenland Gemeinden carry the
+  Croatian name, and Oberpullendorf the Hungarian one, that the Volksgruppengesetz gives them.
+  Every place the world list held keeps its page. {#places-at} {#places-at-names}
+
 ## 2026-12-01
 
 ### Added
