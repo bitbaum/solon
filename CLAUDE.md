@@ -1,8 +1,6 @@
 # Solon
 
-**Note**: The main CLAUDE.md file is located at `.claude/CLAUDE.md`
+Read `.claude/CLAUDE.md` (the rules that matter most), then `AGENTS.md` (commands, CI, gotchas)
+and `README.md` (what Solon is). `pnpm run verify` is the gate; its steps are listed once, in `AGENTS.md`.
 
-@.claude/CLAUDE.md
-
-Org rules are [bitbaum/fleet AGENTS.md](https://github.com/bitbaum/fleet/blob/main/AGENTS.md): packages by default (say why if you skip one), search through `@bitbaum/searchkit`, chat through `@bitbaum/chatkit`, shared names and the identity contract. Read that file. Do not restate it here.
-
+Org rules: [bitbaum/fleet AGENTS.md](https://git.orangecat.ch/bitbaum/fleet/src/branch/main/AGENTS.md).
