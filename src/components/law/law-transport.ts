@@ -94,7 +94,12 @@ export function lawTransport(
     let survey: SurveyPlace[] | undefined;
     let served: { model?: string; by?: "own" | "plan" | "free" } = {};
     await readEventStream<LawChatEvent>(response.body, (event) => {
-      if (event.type === "error") throw new ChatTurnError(event.error || words.failed);
+      // The server's wording is English; the reader's own language is `words.failed`.
+      if (event.type === "error") throw new ChatTurnError(words.failed);
+      if (event.type === "restart") {
+        text = "";
+        turn.update({ text: "", steps: [...steps] });
+      }
       if (event.type === "step") {
         const label = words.step(event.step);
         steps.push({ label });
