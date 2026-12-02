@@ -1112,7 +1112,7 @@
       "kicker": "Diritto",
       "title": "Trovare un atto",
       "intro": "Cerchi in tutte le leggi che Solon conserva: Confederazione, cantoni e comuni. Scriva con parole semplici ciò che cerca, oppure parta dal luogo in cui abita.",
-      "searchPlaceholder": "Per esempio: aumento della pigione, tassa sui cani, licenza edilizia",
+      "searchPlaceholder": "p. es. pigione, tassa sui cani",
       "authorityLabel": "Il diritto di chi",
       "anyAuthority": "Cerca ovunque",
       "searchButton": "Cerca",

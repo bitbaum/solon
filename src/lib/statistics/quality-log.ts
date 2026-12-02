@@ -198,9 +198,23 @@ export function buildQualityLog(
   };
 }
 
-/** How long a log is kept: the figures change when a source is imported, a few times a day at most. */
+/**
+ * How long a log is fresh: the figures change when a source is imported, a few times a day at
+ * most. Past that it is still served, at once, while one new log is built behind it: a reader
+ * never waits for the build (it takes seconds and holds the process while it runs), and the
+ * pages that read it are the same for everyone meanwhile.
+ */
 const KEEP_MS = 10 * 60_000;
-const kept = new Map<string, { at: number; log: Promise<QualityLog> }>();
+const kept = new Map<string, { at: number; log: Promise<QualityLog>; refreshing: boolean }>();
+
+function build(db: Database, config: PlacesConfig, locale: string): Promise<QualityLog> {
+  return loadSeriesFor(
+    db,
+    config,
+    statisticMetrics(config).map((m) => m.key),
+    locale,
+  ).then((loaded) => buildQualityLog(config, loaded, new Date().toISOString().slice(0, 10)));
+}
 
 export function loadQualityLog(
   db: Database,
@@ -208,35 +222,20 @@ export function loadQualityLog(
   locale: string,
 ): Promise<QualityLog> {
   const held = kept.get(locale);
-  if (held && Date.now() - held.at < KEEP_MS) return held.log;
-  const log = loadSeriesFor(
-    db,
-    config,
-    statisticMetrics(config).map((m) => m.key),
-    locale,
-  ).then((loaded) => buildQualityLog(config, loaded, new Date().toISOString().slice(0, 10)));
-  kept.set(locale, { at: Date.now(), log });
+  if (held) {
+    if (Date.now() - held.at >= KEEP_MS && !held.refreshing) {
+      held.refreshing = true;
+      build(db, config, locale).then(
+        (fresh) => kept.set(locale, { at: Date.now(), log: Promise.resolve(fresh), refreshing: false }),
+        () => {
+          held.refreshing = false; // keep serving what is held; try again on a later request
+        },
+      );
+    }
+    return held.log;
+  }
+  const log = build(db, config, locale);
+  kept.set(locale, { at: Date.now(), log, refreshing: false });
   log.catch(() => kept.delete(locale));
   return log;
-}
-
-/**
- * Each place's latest figure that passed every check, per statistic: what an
- * index or a ranking reads. The same answer the statistic's own page gives.
- */
-export async function loadLatestChecked(
-  db: Database,
-  config: PlacesConfig,
-  metricKeys: readonly string[],
-  locale: string,
-): Promise<Map<string, PlaceSeries[]>> {
-  const log = await loadQualityLog(db, config, locale);
-  return new Map(
-    metricKeys.map((key) => [
-      key,
-      (log.screened.get(key) ?? [])
-        .filter((s) => s.points.length > 0)
-        .map((s) => ({ ...s, points: [s.points.at(-1)!] })),
-    ]),
-  );
 }

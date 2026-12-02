@@ -8,13 +8,14 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Script from "next/script";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
-import { getTranslations, setRequestLocale } from "next-intl/server";
+import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
 import Navigation from "@/components/ui/navigation";
 import { findIndex } from "@/lib/site/find-index";
 import Footer from "@/components/ui/footer";
 import TranslationNotice from "@/components/site/translation-notice";
 import ThemeScript from "@/components/theme/theme-script";
 import { authEnabled } from "@/lib/auth";
+import { CLIENT_NAMESPACES, pickMessages } from "@/i18n/client-messages";
 import { routing, toLocale } from "@/i18n/routing";
 import { SITE_URL } from "@/lib/site-config";
 
@@ -67,7 +68,7 @@ export default async function LocaleLayout({
         <ThemeScript />
       </head>
       <body className="flex min-h-screen flex-col antialiased font-sans">
-        <NextIntlClientProvider>
+        <NextIntlClientProvider messages={pickMessages(await getMessages(), CLIENT_NAMESPACES)}>
           <Navigation authEnabled={authEnabled} findEntries={findIndex(locale)} />
           <TranslationNotice />
           {/* No container: sections own their width so a photograph can

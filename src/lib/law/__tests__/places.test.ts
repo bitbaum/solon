@@ -67,8 +67,15 @@ describe("the place tree", () => {
     expect(seen.sort()).toEqual(LAW_AUTHORITIES.map((a) => a.key).sort());
   });
 
+  it("counts a place's laws as the acts whose text is held, the number /places prints", () => {
+    const uk = { ...counts[0]!, key: counts[0]!.key, inForce: 16076, withText: 7210 };
+    const tree = placeTree([uk, ...counts.slice(1)]);
+    const node = tree.find((n) => n.key === uk.key) ?? tree.flatMap((n) => n.children).find((n) => n.key === uk.key);
+    expect(node?.withText).toBe(7210);
+  });
+
   it("leaves out a place with no law and no descendant that has any", () => {
-    const empty = counts.map((c) => ({ ...c, inForce: 0 }));
+    const empty = counts.map((c) => ({ ...c, inForce: 0, withText: 0 }));
     expect(placeTree(empty)).toEqual([]);
   });
 });

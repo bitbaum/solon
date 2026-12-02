@@ -1693,7 +1693,7 @@
       "kicker": "Law",
       "title": "Find a law",
       "intro": "Search every law Solon holds, from the Confederation, the cantons and the communes. Type what you are looking for in plain words, or start from the place you live.",
-      "searchPlaceholder": "For example: rent increase, dog tax, building permit",
+      "searchPlaceholder": "e.g. rent increase, dog tax",
       "authorityLabel": "Whose law",
       "anyAuthority": "Search everywhere",
       "searchButton": "Search",

@@ -11,7 +11,13 @@ const SHOWN = 8;
 /** A place with fewer acts is a start, not yet a body of law: it waits in the folded list. */
 const DEEP = 10;
 
-const actsOf = (node: PlaceNode) => node.inForce + node.statusNotStated;
+/**
+ * The one number of laws a place has: the acts whose text Solon holds, the same
+ * count /places, the globe and a place page print (src/lib/law/counts.ts). The
+ * register lists more acts than that (some with no text read yet); those are
+ * on the coverage page, never beside this number.
+ */
+const actsOf = (node: PlaceNode) => node.withText;
 const everyNode = (nodes: readonly PlaceNode[]): PlaceNode[] =>
   nodes.flatMap((n) => [n, ...everyNode(n.children)]);
 

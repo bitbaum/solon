@@ -145,7 +145,7 @@ export default function Atlas({ mode, initial = null, layer = "places", metric }
   const tg = useTranslations("Law.globe");
   const tm = useTranslations("Places.map");
   const tc = useTranslations("Places.compare");
-  const tp = useTranslations("Places");
+  const tp = useTranslations("Places.profile.kicker");
   const locale = useLocale();
   const router = useRouter();
   const colours = useMapColours();
@@ -1077,7 +1077,7 @@ export default function Atlas({ mode, initial = null, layer = "places", metric }
         return list.length === 0 ? null : (
           <section key={kind} className="space-y-2">
             <h3 className="text-sm font-semibold text-fg-secondary">
-              {tp(`profile.kicker.${kind}`)} · {list.length}
+              {tp(kind)} · {list.length}
             </h3>
             <ul className="divide-y divide-default rounded-surface border border-default bg-surface-base">
               {list.map((r) => (
