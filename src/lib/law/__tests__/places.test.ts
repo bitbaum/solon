@@ -67,17 +67,23 @@ describe("the place tree", () => {
     expect(seen.sort()).toEqual(LAW_AUTHORITIES.map((a) => a.key).sort());
   });
 
-  it("counts a place's laws as the acts whose text is held, the number /places prints", () => {
+  it("keeps both numbers on a place: the acts its page lists and the acts whose text is held", () => {
     const uk = { ...counts[0]!, key: counts[0]!.key, inForce: 16076, withText: 7210 };
     const tree = placeTree([uk, ...counts.slice(1)]);
     const node =
       tree.find((n) => n.key === uk.key) ??
       tree.flatMap((n) => n.children).find((n) => n.key === uk.key);
     expect(node?.withText).toBe(7210);
+    expect(node?.inForce).toBe(16076);
+  });
+
+  it("keeps a place whose acts are listed but none has its text read yet", () => {
+    const listedOnly = counts.map((c, i) => ({ ...c, inForce: i === 0 ? 5 : 0, withText: 0 }));
+    expect(placeTree(listedOnly).length).toBeGreaterThan(0);
   });
 
   it("leaves out a place with no law and no descendant that has any", () => {
-    const empty = counts.map((c) => ({ ...c, inForce: 0, withText: 0 }));
+    const empty = counts.map((c) => ({ ...c, inForce: 0, statusNotStated: 0, withText: 0 }));
     expect(placeTree(empty)).toEqual([]);
   });
 });

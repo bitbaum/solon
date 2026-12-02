@@ -14,6 +14,14 @@ import type { AskScope } from "@/lib/law/ask/scope";
 import { lawTransport, type SurveyAnswer } from "./law-transport";
 import SurveyMap from "./survey-map";
 
+/** The handles an answer cites ("[L1, W2]"), in the order they first appear. */
+export function citedHandles(content: string): string[] {
+  const out: string[] = [];
+  for (const group of content.matchAll(/\[((?:[LW]\d+)(?:\s*,\s*[LW]\d+)*)\]/g))
+    for (const id of group[1]!.split(",").map((x) => x.trim())) if (!out.includes(id)) out.push(id);
+  return out;
+}
+
 /**
  * Ask the law a question in plain words, in any language, and read the answer
  * with the provisions it rests on. The whole chat is chatkit's ChatApp, as in
@@ -104,13 +112,42 @@ export function LawChat({
             const nudge = model.footer(m as AnsweredBy & { content?: string });
             // A question about WHERE: the places' verdicts on the globe, under the answer.
             const survey = (m as SurveyAnswer).survey;
-            if (!survey?.length) return nudge;
+            // The provisions the answer cites, each a link to the law text it was read from.
+            const citations = m.citations ?? {};
+            const cited = citedHandles(String((m as { content?: string }).content ?? ""))
+              .filter((id) => citations[id]?.href)
+              .slice(0, 12);
+            const sources = cited.length ? (
+              <nav aria-label={t("sources")} className="mt-3 text-sm">
+                <p className="font-semibold text-fg-secondary">{t("sources")}</p>
+                <ul className="mt-1 space-y-1">
+                  {cited.map((id) => (
+                    <li key={id}>
+                      <Link
+                        href={citations[id]!.href!}
+                        className="text-fg-primary underline underline-offset-4"
+                      >
+                        {citations[id]!.detail || citations[id]!.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            ) : null;
+            if (!survey?.length)
+              return (
+                <>
+                  {sources}
+                  {nudge}
+                </>
+              );
             const links = Object.fromEntries(
               Object.entries(m.citations ?? {}).map(([id, c]) => [id, c.href ?? ""]),
             );
             return (
               <>
                 <SurveyMap places={survey} links={links} />
+                {sources}
                 {nudge}
               </>
             );

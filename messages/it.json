@@ -1228,7 +1228,7 @@
         "check": "Verifico quali disposizioni si applicano",
         "research": "Cercare oltre: sul web e nelle disposizioni citate"
       },
-      "failed": "Solon non ha potuto rispondere. Riprovate o cercate il diritto direttamente.",
+      "failed": "Solon non ha potuto rispondere ora. Non si perde nulla: premi Riprova.",
       "findLaw": "Trovare un atto",
       "coverage": "Che cosa contiene il registro",
       "activity": {
@@ -1261,7 +1261,8 @@
           "forbidden": "Vietato",
           "none": "Nulla trovato"
         }
-      }
+      },
+      "sources": "Fonti"
     },
     "place": {
       "metaTitle": "Leggi di {place}",
@@ -2768,5 +2769,10 @@
     "unpublished": "{fees} + {count} non pubblicati",
     "asOf": "Uffici, emolumenti e tempi come la pagina di ciascun ufficio li indicava il {date}; la legge come Solon ne detiene oggi il testo pubblicato. Informazione giuridica, non consulenza legale.",
     "noRegion": "Gli uffici di una regione di {country} non sono ancora su questa pagina: i passi nazionali valgono ovunque."
+  },
+  "AccountEmail": {
+    "none": "non ancora aggiunta",
+    "why": "Aggiungi un'e-mail così Solon potrà inviarti link di accesso e novità.",
+    "add": "Aggiungi un'e-mail"
   }
 }
