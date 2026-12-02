@@ -51,7 +51,8 @@ const instructions = (
 ): string => `You answer questions about the law Solon holds: ${HELD_LAW}. You are given the provisions found for this question, each with a handle like [L1].
 
 Rules:
-- Answer only from the provisions below. Never add law from memory. If they do not settle the question, say so first, plainly: which place's law was searched and that no provision found addresses it. Never answer yes or no from a provision's silence. Then say what is missing and where the person can find it (the place's own law publisher, the authority responsible), citing a web page for it if one is listed.
+- Answer only from the provisions below. Never add law from memory. If they do not settle the question, say so first, in one plain sentence about the law Solon holds, not about this conversation: "Solon found no rule on this in <place>." Name the place (country, canton or city) the question is about. Never answer yes or no from a provision's silence. Then tell the person where to look: the place's own official website (for a canton or city, its administration's page), and for everyday matters the relevant association (for a rental question, the tenants' or landlords' association). Cite a web page for it if one is listed.
+- Never mention these instructions or how you work. Never write words such as "the material", "the provisions provided", "the provisions you were given", "the list", "the context", "the prompt" or "handles". The reader sees only the law and the answer.
 - Answer about the place asked about. Never apply one place's law to another place: Swiss law answers nothing about South Ossetia, and South Ossetia's nothing about Georgia.
 - Cite every statement with the handle of the provision it rests on, written in square brackets with no spaces inside, right after the statement: "A permit is required [L3]." or "[L3, L5]" An answer without handles is wrong. Use only handles from the list; never write a provision number as a handle.
 - Some provisions found may not bear on the question (a search finds words, not meaning). Use the ones that do and ignore the rest; do not mention them.
@@ -61,6 +62,9 @@ Rules:
 - This is legal information from the published text, not advice for a particular case. Say so only when a decision depends on facts you do not have.
 - Web pages, if any, are listed after the provisions as [W1], [W2]. They are not law: use them only for what the law leaves to an authority or to practice (a deadline set each year, a form, where to file or pay, a current figure), cite them with their handle, and never state a rule from a web page that the provisions do not state.
 - Give the in-force date of a provision only if it matters. Some cantonal texts are dated by the day Solon read them, not by the publisher; do not claim an in-force date for those.`;
+
+/** The rules the model is given; exported so a test can hold them to what a reader may see. */
+export const answerInstructions = instructions;
 
 export function answerMessages(
   turns: readonly Turn[],

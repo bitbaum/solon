@@ -1,6 +1,6 @@
 import { mailConfigured } from "@/lib/auth";
 import { headers } from "next/headers";
-import { getLocale } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import { authLabelsFor, isDeliverable, signInMethods } from "@bitbaum/accountkit/auth";
 import { SolonAccount } from "@/components/auth/account-screens";
 import { Link, getPathname, redirect } from "@/i18n/navigation";
@@ -36,6 +36,13 @@ export default async function AccountPage() {
   const accounts = (await getAuth()
     .api.listUserAccounts({ headers: await headers() })
     .catch(() => [])) as { providerId: string }[];
+
+  // Someone who came in through OrangeCat with no address shared has none here yet: say what
+  // an email is for, in the reader's words, instead of "add a password sign-in".
+  const hasEmail = isDeliverable(user.email);
+  const te = await getTranslations({ locale, namespace: "AccountEmail" });
+  const labels = authLabelsFor(locale);
+  const accountLabels = { ...labels, account: { ...labels.account, noEmail: te("none") } };
 
   return (
     <main className="max-w-xl mx-auto py-16">
@@ -122,8 +129,16 @@ export default async function AccountPage() {
       </section>
 
       <section className="bg-surface-base border border-default rounded-surface p-6 mb-8">
+        {!hasEmail && (
+          <div className="mb-6 flex flex-col gap-3 rounded-control border border-default px-4 py-3">
+            <p className="text-sm leading-relaxed text-fg-secondary">{te("why")}</p>
+            <a href="#acct-methods" className="btn-primary min-h-12 self-start">
+              {te("add")}
+            </a>
+          </div>
+        )}
         <SolonAccount
-          labels={authLabelsFor(locale)}
+          labels={accountLabels}
           methods={signInMethods(process.env, mailConfigured())}
           user={{
             name: user.name ?? "",

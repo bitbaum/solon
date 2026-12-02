@@ -1,3 +1,4 @@
+import { BUILD_SHA } from "@/lib/build-info";
 import { NextResponse } from "next/server";
 import { foundingGaps, founderRule } from "@/lib/domain/founder";
 import { unfoundedOrganizations } from "@/lib/domain/membership";
@@ -34,11 +35,12 @@ export async function GET() {
     const warnings = foundingGaps(await unfoundedOrganizations(), founderRule()).map(
       (gap) => gap.problem,
     );
-    return NextResponse.json({ status: "ok", warnings, placePhotos, load });
+    return NextResponse.json({ status: "ok", build: BUILD_SHA, warnings, placePhotos, load });
   } catch (error) {
     console.error("health: founding check failed", error);
     return NextResponse.json({
       status: "ok",
+      build: BUILD_SHA,
       warnings: ["founding check failed; see logs"],
       placePhotos,
       load,

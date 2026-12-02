@@ -12,12 +12,14 @@ const SHOWN = 8;
 const DEEP = 10;
 
 /**
- * The one number of laws a place has: the acts whose text Solon holds, the same
- * count /places, the globe and a place page print (src/lib/law/counts.ts). The
- * register lists more acts than that (some with no text read yet); those are
- * on the coverage page, never beside this number.
+ * The number a place's own page prints and lists ("16,076 acts found" on
+ * /law/place/uk): the acts the register lists as in force, plus those whose
+ * publisher states no status. The headline is the sum of these, so it equals
+ * what the place pages show. Acts whose text Solon holds are a subset of them
+ * (about a fifth have no text read yet); that figure is on the coverage page,
+ * beside this one, never in place of it.
  */
-const actsOf = (node: PlaceNode) => node.withText;
+const actsOf = (node: PlaceNode) => node.inForce + node.statusNotStated;
 const everyNode = (nodes: readonly PlaceNode[]): PlaceNode[] =>
   nodes.flatMap((n) => [n, ...everyNode(n.children)]);
 
@@ -69,7 +71,9 @@ export default async function LawPlaces({
     </li>
   );
   const grid = (list: readonly PlaceNode[]) => (
-    <ul className="grid grid-cols-2 gap-2 sm:grid-cols-4">{list.map(tile)}</ul>
+    <ul data-fc-avoid className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+      {list.map(tile)}
+    </ul>
   );
 
   return (
