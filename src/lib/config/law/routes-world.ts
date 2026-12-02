@@ -13,8 +13,23 @@
  * the legit way. Helping people organize and support each other and govern
  * together." A local route is how a place gains powers under its country's
  * law, never a way out of it.
+ *
+ * The English fields here are the record; the other languages live in
+ * ./routes-world-text/<locale>.ts, by route key and by an example's place and
+ * year, and are joined onto `text` below.
  */
-import type { OfficialRoute } from "./route-types";
+import type { LocalSayText, OfficialRoute, RouteText } from "./route-types";
+import * as de from "./routes-world-text/de";
+import * as fr from "./routes-world-text/fr";
+import * as it from "./routes-world-text/it";
+import * as ja from "./routes-world-text/ja";
+import * as ko from "./routes-world-text/ko";
+import * as ru from "./routes-world-text/ru";
+import * as zh from "./routes-world-text/zh";
+
+/** Each other language's words, by route key and by example. */
+const TEXT = { de, fr, it, ru, zh, ja, ko } as const;
+type OtherLocale = keyof typeof TEXT;
 
 /** A place that has taken a local-say route: when, what changed, where it is written. */
 export interface LocalSayExample {
@@ -26,9 +41,23 @@ export interface LocalSayExample {
   url: string;
   /** The route it took, when it is one of these. */
   route?: string;
+  /** Its place and what changed in other languages; English is the fallback. */
+  text?: Partial<Record<OtherLocale, LocalSayText>>;
 }
 
-export const WORLD_ROUTES: readonly OfficialRoute[] = [
+/** The text of one thing in every language that has it. */
+function inLanguages<T>(
+  pick: (words: (typeof TEXT)[OtherLocale]) => T | undefined,
+): Partial<Record<OtherLocale, T>> {
+  const out: Partial<Record<OtherLocale, T>> = {};
+  for (const locale of Object.keys(TEXT) as OtherLocale[]) {
+    const found = pick(TEXT[locale]);
+    if (found) out[locale] = found;
+  }
+  return out;
+}
+
+const ROUTES_IN_ENGLISH: readonly OfficialRoute[] = [
   {
     key: "kp-bill",
     authority: "kp",
@@ -5702,7 +5731,12 @@ export const WORLD_ROUTES: readonly OfficialRoute[] = [
   },
 ];
 
-export const LOCAL_SAY_EXAMPLES: readonly LocalSayExample[] = [
+export const WORLD_ROUTES: readonly OfficialRoute[] = ROUTES_IN_ENGLISH.map((route) => ({
+  ...route,
+  text: { ...inLanguages<RouteText>((words) => words.ROUTES[route.key]), ...route.text },
+}));
+
+const EXAMPLES_IN_ENGLISH: readonly LocalSayExample[] = [
   {
     country: "br",
     place: "Tocantins",
@@ -5888,3 +5922,15 @@ export const LOCAL_SAY_EXAMPLES: readonly LocalSayExample[] = [
     url: "https://www.finlex.fi/en/legislation/translations/1991/eng/1144",
   },
 ];
+
+/** The key an example's translations are stored under. */
+export function exampleKey(example: Pick<LocalSayExample, "place" | "year">): string {
+  return `${example.place}|${example.year}`;
+}
+
+export const LOCAL_SAY_EXAMPLES: readonly LocalSayExample[] = EXAMPLES_IN_ENGLISH.map(
+  (example) => ({
+    ...example,
+    text: inLanguages<LocalSayText>((words) => words.EXAMPLES[exampleKey(example)]),
+  }),
+);

@@ -872,6 +872,8 @@ export function localizeRoute(route: OfficialRoute, locale: Locale): OfficialRou
     ...route,
     name: text.name,
     whoMaySign: text.whoMaySign,
+    alsoBy: text.alsoBy ?? route.alsoBy,
+    concerns: text.concerns ?? route.concerns,
     alsoRequired: text.alsoRequired ?? route.alsoRequired,
     cannotChange: text.cannotChange ?? route.cannotChange,
     outcome: text.outcome,

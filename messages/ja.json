@@ -2608,5 +2608,30 @@
     "unpublished": "{fees} + 未公表{count}件",
     "asOf": "官庁、手数料、所要期間は、各官庁のページが {date} に記載していた内容です。法律は、Solon が現在保持している公布テキストによります。法律情報であり、法律相談ではありません。",
     "noRegion": "{country}の地域ごとの官庁はまだこのページに載っていません。全国共通の手続きがどこでも適用されます。"
+  },
+  "Amend": {
+    "amendment": {
+      "routes": "この法律が正式に改正される方法",
+      "noRoute": "Solon はこの法律の正式な改正手続をまだ把握していません。提案はそれでも記録され、手続の出典が追加されるとここに表示されます。",
+      "routeBar": "{count} 筆の署名（署名者：{who}）",
+      "routeWindowMonths": "{months} か月以内",
+      "routeWindowDays": "{days} 日以内",
+      "routeNoBar": "{who}。署名数の要件はありません",
+      "routeSource": "出典：{provision}、{title}",
+      "routeShare": "{of}の {percent}% に当たる署名（署名者：{who}）",
+      "routeAlsoBy": "署名なしで次の者も開始できます：{who}",
+      "caseRoutes": "ご自身が罰金を科された場合",
+      "caseRoutesIntro": "これらの手続は法律を変えるものではありません。法律に基づいて科された罰金に、本人が異議を申し立てるためのものです。",
+      "openTo": {
+        "everyone": "誰でも利用可能：国籍や選挙権は不要",
+        "voters": "ここで選挙権を持つ人のみ",
+        "members": "立法機関の議員が提出",
+        "person_concerned": "罰金を科された本人のため"
+      },
+      "writeLetter": {
+        "petition": "請願書を書く",
+        "single_initiative": "Einzelinitiative を書く"
+      }
+    }
   }
 }

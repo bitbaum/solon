@@ -14,7 +14,10 @@ export const PENDING_TRANSLATION = ["Capabilities", "UseCases", "Ideas", "NewEra
 /**
  * `Amend` (proposing a change to the law) is translated per language: it is
  * pending in every language not listed in AMEND_LOCALES (src/lib/site-config.ts),
- * which is also what takes its pages off the translation notice.
+ * which is also what takes its pages off the translation notice. A pending
+ * namespace may be filled in part (zh, ja and ko have the labels of an
+ * official route, `Amend.amendment.route*`, shown on every country's page):
+ * both checks read what is there and only excuse what is missing.
  */
 export const pendingFor = (locale: Locale): string[] =>
   AMEND_LOCALES.includes(locale) ? PENDING_TRANSLATION : [...PENDING_TRANSLATION, "Amend"];

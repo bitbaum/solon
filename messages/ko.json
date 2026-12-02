@@ -2608,5 +2608,30 @@
     "unpublished": "{fees} + 미공개 {count}건",
     "asOf": "관청, 수수료, 기간은 각 관청 페이지가 {date}에 밝힌 그대로입니다. 법률은 Solon이 현재 보유한 공포 원문 기준입니다. 법률 정보이며 법률 자문이 아닙니다.",
     "noRegion": "{country}의 지역별 관청은 아직 이 페이지에 없습니다. 전국 공통 절차가 어디에나 적용됩니다."
+  },
+  "Amend": {
+    "amendment": {
+      "routes": "이 법이 공식적으로 개정되는 방법",
+      "noRoute": "Solon은 아직 이 법의 공식 개정 경로를 알지 못합니다. 제안은 그래도 기록되며, 경로의 출처가 추가되면 여기에 표시됩니다.",
+      "routeBar": "서명 {count}건 (서명자: {who})",
+      "routeWindowMonths": "{months}개월 이내",
+      "routeWindowDays": "{days}일 이내",
+      "routeNoBar": "{who}; 정해진 서명 수는 없습니다",
+      "routeSource": "출처: {provision}, {title}",
+      "routeShare": "{of}의 {percent}%에 해당하는 서명 (서명자: {who})",
+      "routeAlsoBy": "서명 없이 다음도 시작할 수 있습니다: {who}",
+      "caseRoutes": "본인이 벌금을 부과받은 경우",
+      "caseRoutesIntro": "이 경로는 법을 바꾸지 않습니다. 법에 따라 부과된 벌금에 대해 한 사람이 이의를 제기하는 방법입니다.",
+      "openTo": {
+        "everyone": "누구나 이용 가능: 국적이나 투표권이 필요 없음",
+        "voters": "이곳에서 투표권을 가진 사람만",
+        "members": "입법기관 의원이 제출",
+        "person_concerned": "벌금을 부과받은 본인을 위한 경로"
+      },
+      "writeLetter": {
+        "petition": "청원서 작성",
+        "single_initiative": "Einzelinitiative 작성"
+      }
+    }
   }
 }
