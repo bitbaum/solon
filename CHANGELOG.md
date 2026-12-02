@@ -8,6 +8,13 @@ one to read for the detail. Fixes get the same weight as features.
 
 ### Added
 
+- **Brazil, Argentina and Chile have places of their own.** Brazil's 26 states, the Federal
+  District and its 5,569 municipalities come from IBGE, with Fernando de Noronha as the state
+  district Pernambuco's Constitution makes it. Argentina's 23 provinces and the Autonomous City of
+  Buenos Aires, their 512 departments and partidos, the City's 15 comunas and 1,877 local
+  governments come from the Instituto Geográfico Nacional. Chile's 16 regions, 56 provinces and
+  345 communes come from the Library of the National Congress, by their CUT codes. Every place the
+  world list held keeps its page. {#places-br} {#places-ar} {#places-cl}
 - **The West Bank, East Jerusalem, the Gaza Strip and the Golan Heights, side by side.** Each has
   a page and a comparison: who governs which part and over whom, in the words of the Interim
   Agreement of 1995 (Areas A, B and C), who regards it as part of its territory in that side's own

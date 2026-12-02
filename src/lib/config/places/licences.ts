@@ -120,6 +120,18 @@ export const LICENCES = [
   // list states its permitted use as "이용허락범위 제한 없음" (no restriction). Read 2026-12-01.
   // https://www.data.go.kr/data/15077871/openapi.do
   { spdx: "LicenseRef-kr-public-data-unrestricted", requiresAttribution: false, shareAlike: false },
+  // Brazil's states and municipalities as IBGE's localities API lists them. IBGE's own terms of use
+  // could not be read (www.ibge.gov.br and servicodados.ibge.gov.br/api/docs answered 403 on
+  // 2026-12-01). Brazilian law leaves outside copyright "as informações de uso comum tais como
+  // calendários, agendas, cadastros ou legendas" and "os nomes e títulos isolados" (Lei 9.610/1998,
+  // Art. 8, V and VI, planalto.gov.br, read 2026-12-01), so, like Lithuania's entry above, this
+  // admits only what the list states as fact (the units, their names and codes), attributed.
+  { spdx: "LicenseRef-br-official-facts", requiresAttribution: true, shareAlike: false },
+  // The Library of the National Congress of Chile's vector maps: "Las personas o instituciones
+  // pueden usar libremente esta información, señalando como fuente a la Biblioteca del Congreso
+  // Nacional de Chile" (www.bcn.cl/siit/mapas_vectoriales, read 2026-12-01). CC BY's obligation,
+  // in BCN's own words.
+  { spdx: "LicenseRef-cl-bcn-free-use", requiresAttribution: true, shareAlike: false },
   // The words of a country's law, wherever its own provision is not recorded yet. Laws are
   // published for everyone to be bound by them; the Berne Convention (Art. 2(4)) leaves official
   // texts to each country, and countries put them outside copyright. Decided by the owner on
