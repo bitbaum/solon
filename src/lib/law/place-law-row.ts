@@ -14,7 +14,7 @@ export interface LawRowCounts {
   registered: number;
 }
 
-export type LawRowKey = "count" | "registered" | "nothing" | "textsNotHeld" | "moreRegistered";
+export type LawRowKey = "count" | "registered" | "nothing" | "textsNotHeld" | "textsHeld";
 
 export interface LawRowText {
   /** The count on the right of the row. */
@@ -24,18 +24,19 @@ export interface LawRowText {
 }
 
 export function lawRowText({ acts, registered }: LawRowCounts): LawRowText {
-  const known = Math.max(registered, acts);
-  if (acts > 0) {
-    return {
-      label: { key: "count", count: acts },
-      detail: known > acts ? { key: "moreRegistered", count: known - acts } : null,
-    };
+  // The count on the row is the in-force count /law shows (counts.ts, inForceOf): never the
+  // smaller number of texts held, which is said beneath it.
+  if (registered > 0) {
+    return acts > 0
+      ? {
+          label: { key: "count", count: registered },
+          detail: acts < registered ? { key: "textsHeld", count: acts } : null,
+        }
+      : {
+          label: { key: "registered", count: registered },
+          detail: { key: "textsNotHeld", count: 0 },
+        };
   }
-  if (known > 0) {
-    return {
-      label: { key: "registered", count: known },
-      detail: { key: "textsNotHeld", count: 0 },
-    };
-  }
+  if (acts > 0) return { label: { key: "count", count: acts }, detail: null };
   return { label: { key: "nothing", count: 0 }, detail: null };
 }

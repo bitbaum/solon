@@ -813,7 +813,7 @@
       "registered": "{count, plural, one {# acte recensé} other {# actes recensés}}",
       "nothing": "Pas encore d'actes",
       "textsNotHeld": "Solon n'en tient pas encore les textes.",
-      "moreRegistered": "{count, plural, one {# autre acte recensé} other {# autres actes recensés}}, textes pas encore tenus.",
+      "textsHeld": "dont {count} avec le texte lu",
       "below": "En dessous ({count})"
     },
     "parts": {

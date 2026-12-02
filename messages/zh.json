@@ -813,7 +813,7 @@
       "registered": "{count, plural, one {已登记#部法规} other {已登记#部法规}}",
       "nothing": "尚未收录任何法律",
       "textsNotHeld": "尚未收录文本。",
-      "moreRegistered": "另有{count, plural, one {#部已登记法规} other {#部已登记法规}}，尚未收录文本。",
+      "textsHeld": "其中已读取全文的有 {count} 部",
       "below": "下级（{count}）"
     },
     "parts": {

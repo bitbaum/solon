@@ -16,10 +16,10 @@ describe("what a place's law row says", () => {
     });
   });
 
-  it("some texts held: says how many more are registered without a text", () => {
+  it("some texts held: the row carries the in-force count /law shows, and how many have their text", () => {
     expect(lawRowText({ acts: 40, registered: 100 })).toEqual({
-      label: { key: "count", count: 40 },
-      detail: { key: "moreRegistered", count: 60 },
+      label: { key: "count", count: 100 },
+      detail: { key: "textsHeld", count: 40 },
     });
   });
 

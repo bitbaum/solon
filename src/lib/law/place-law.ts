@@ -53,7 +53,7 @@ export function withParts(
 ): PlaceLaw[] {
   const count = (key: string) => {
     const acts = held.get(key) ?? 0;
-    return { acts, registered: Math.max(registered.get(key) ?? 0, acts) };
+    return { acts, registered: registered.get(key) ?? acts };
   };
   return chain.map((a, i) => {
     const parts =
