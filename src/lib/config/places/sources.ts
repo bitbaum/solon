@@ -1794,6 +1794,88 @@ export const SOURCES: readonly SourceInput[] = [
     packs: ["belgium"],
   },
   {
+    // Brazil's places, from IBGE's localities API, read 2026-12-01: /estados, the 27 federative
+    // units with their two-digit codes; /municipios, 5,571 municipal-level entries with their
+    // seven-digit codes, each in the state its code begins with. Two entries are no municipality:
+    // Brasília (5300108), the Federal District's own entry, since the District "vedada sua divisão
+    // em Municípios" (Constitution, Art. 32, planalto.gov.br); and Fernando de Noronha (2605459),
+    // which ADCT Art. 15 reincorporated into Pernambuco and whose Constitution (Art. 75, as amended
+    // by EC No. 68 of 18 December 2025, legis.alepe.pe.gov.br) calls it "o Distrito Estadual de
+    // Fernando de Noronha". So 26 states, the Federal District, 5,569 municipalities and one state
+    // district. www.ibge.gov.br and the API's documentation answered 403, so IBGE's terms were not
+    // read (licences.ts, `LicenseRef-br-official-facts`). Wikidata items by IBGE code (P1585) or
+    // ISO 3166-2 code (P300); names in other languages are their labels (CC0). Written by
+    // scripts/places/brazil-units.py.
+    key: "br-ibge-units",
+    publisher: "Brazilian Institute of Geography and Statistics (IBGE); Wikidata",
+    dataset: "Localities API: federative units and municipalities",
+    homepage: "https://servicodados.ibge.gov.br/api/v1/localidades/municipios",
+    licence: "LicenseRef-br-official-facts",
+    attribution: {
+      en: "States and municipalities: Brazilian Institute of Geography and Statistics (IBGE), localities API; names in other languages: Wikidata (CC0)",
+      pt: "Estados e municípios: Instituto Brasileiro de Geografia e Estatística (IBGE), API de localidades; nomes em outras línguas: Wikidata (CC0)",
+    },
+    cadence: "0 6 8 1 *",
+    adapter: "fixture",
+    packs: ["brazil"],
+  },
+  {
+    // Argentina's places, from the Georef API of the government's data portal
+    // (apis.datos.gob.ar/georef/api, Servicio de Normalización de Datos Geográficos), read
+    // 2026-12-01: /provincias (24, with ISO 3166-2 codes), /departamentos (529) and /municipios
+    // (2,082 local governments), every row from the Instituto Geográfico Nacional ("fuente":
+    // "IGN"). Its terms: "se disponibilizan bajo la licencia Creative Commons Attribution 4.0"
+    // (datosgobar.github.io/georef-ar-api/terms/). The City's comunas are its departments, by
+    // INDEC's Resolución 55/2019. Left out: the local governments of the five provinces where
+    // IGN lists exactly one for each department (02, 06, 46, 50, 70), since the department stands
+    // for both; and Tierra del Fuego's departments "Antártida Argentina" (94028) and "Islas del
+    // Atlántico Sur" (94021), whose territory Solon's world list holds as Antarctica, the Falkland
+    // Islands and South Georgia and the South Sandwich Islands. Wikidata items for the provinces by
+    // ISO 3166-2 code (P300), their labels (CC0); Wikidata has no property for the departments'
+    // codes. Written by scripts/places/argentina-units.py.
+    key: "ar-ign-units",
+    publisher: "Instituto Geográfico Nacional (IGN), Georef API (datos.gob.ar); Wikidata",
+    dataset:
+      "Provinces, departments and local governments (Servicio de Normalización de Datos Geográficos)",
+    homepage: "https://datosgobar.github.io/georef-ar-api/",
+    licence: "CC-BY-4.0",
+    attribution: {
+      en: "Provinces, departments and local governments: Instituto Geográfico Nacional (IGN), Georef API, datos.gob.ar, CC BY 4.0; names in other languages: Wikidata (CC0)",
+      es: "Provincias, departamentos y gobiernos locales: Instituto Geográfico Nacional (IGN), API Georef, datos.gob.ar, CC BY 4.0; nombres en otros idiomas: Wikidata (CC0)",
+    },
+    cadence: "0 6 8 1 *",
+    adapter: "fixture",
+    packs: ["argentina"],
+  },
+  {
+    // Chile's places, from the Library of the National Congress (BCN), "Mapas vectoriales"
+    // (www.bcn.cl/siit/mapas_vectoriales), read 2026-12-01: the attribute tables of its commune,
+    // province and region layers (comunas_final.zip, sha256 cca97e9c…30a6; Provincias_Final.zip,
+    // 801c9ea8…b9b3; Regiones.zip, 93b3efc9…db97), with each unit's CUT code. 345 communes, 56
+    // provinces and 16 regions; each layer's "Zona sin demarcar" (code 0) is no unit. The commune
+    // of Antártica (12202) is not in the layer and is not added: Solon's world list holds
+    // Antarctica as a place of its own. Names: the regions' as BCN's page "Regiones" writes them;
+    // a province's or commune's as BCN's page for its region writes it where the two differ only
+    // in accents (Chiloé, Última Esperanza, Ránquil). BCN's terms on the layers' page: "Las
+    // personas o instituciones pueden usar libremente esta información, señalando como fuente a la
+    // Biblioteca del Congreso Nacional de Chile." SUBDERE's CUT list and map service answered 418
+    // and 404, and apis.digital.gob.cl answered 502. Wikidata items by CUT code (P6929), a region's
+    // ISO 3166-2 code (P300) by its item, their labels (CC0). Written by
+    // scripts/places/chile-units.py.
+    key: "cl-bcn-units",
+    publisher: "Library of the National Congress of Chile (BCN); Wikidata",
+    dataset: "Mapas vectoriales: regional, provincial and communal division, with CUT codes",
+    homepage: "https://www.bcn.cl/siit/mapas_vectoriales",
+    licence: "LicenseRef-cl-bcn-free-use",
+    attribution: {
+      en: "Regions, provinces and communes: Library of the National Congress of Chile (BCN), Mapas vectoriales; names in other languages: Wikidata (CC0)",
+      es: "Regiones, provincias y comunas: Biblioteca del Congreso Nacional de Chile (BCN), Mapas vectoriales; nombres en otros idiomas: Wikidata (CC0)",
+    },
+    cadence: "0 6 8 1 *",
+    adapter: "fixture",
+    packs: ["chile"],
+  },
+  {
     // The United States' fifty states and the District of Columbia, by state
     // FIPS code, with each one's ISO 3166-2 code (`US-` and the postal code
     // the list gives), from the Census Bureau's state code list

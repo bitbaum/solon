@@ -221,6 +221,19 @@ world pack. Read on 2026-12-01; every source is named on the source in
 - [x] Belgium: its 3 regions, 10 provinces, 43 administrative arrondissements and 565 municipalities (after the mergers of 1 January 2025) as Statbel's be.STAT nests them, with the NIS codes of Eurostat's LAU 2026 list; the Flemish, French and German-speaking Communities overlapping the municipalities of their language areas {#places-be}
 - [ ] Belgium from Statbel's own REFNIS file and terms of use, in place of be.STAT, Eurostat and the facts-only licence entry: statbel.fgov.be answered Solon's reader with a CAPTCHA {#places-be-refnis}
 
+### Brazil, Argentina and Chile {#places-south-america}
+
+Each country as a pack of its own, taking its country and the ISO 3166-2 places over from the
+world pack. Read on 2026-12-01; every source is named on the source in
+`src/lib/config/places/sources.ts`.
+
+- [x] Brazil: its 26 states, the Federal District, 5,569 municipalities and the state district of Fernando de Noronha, from IBGE's localities API {#places-br}
+- [ ] Brazil: IBGE's own terms of use in place of the facts-only licence entry; www.ibge.gov.br answered Solon's reader with 403 {#places-br-terms}
+- [x] Argentina: its 23 provinces and the Autonomous City, 512 departments and partidos, the City's 15 comunas and 1,877 local governments, from IGN's units in the Georef API (CC BY 4.0) {#places-ar}
+- [ ] Argentina: the local governments of Santa Cruz and Santiago del Estero, which IGN's list does not hold, from each province's own register; and each local government nested in its department where the province's law says which {#places-ar-local}
+- [x] Chile: its 16 regions, 56 provinces and 345 communes by CUT code, from the Library of the National Congress's vector maps {#places-cl}
+- [ ] Chile: SUBDERE's own CUT list, for the spelling BCN leaves without accents ("Los Angeles", "Los Alamos"); www.subdere.gov.cl answered 418 {#places-cl-subdere}
+
 ### Scope and order: what we load, where, and why {#law-scope}
 
 The goal is every law and regulation of every place. The way to get there is to

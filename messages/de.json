@@ -934,7 +934,11 @@
     },
     "change": {
       "title": "Wie sein Recht geändert wird",
-      "intro": "Die amtlichen Wege, auf denen die Menschen, für die es gilt, und nicht nur das Parlament, das Recht hier ändern können, aus den Bestimmungen, die sie festlegen."
+      "intro": "Die amtlichen Wege, auf denen die Menschen, für die es gilt, und nicht nur das Parlament, das Recht hier ändern können, aus den Bestimmungen, die sie festlegen.",
+      "localTitle": "Wie ein Teil von {place} mehr Mitsprache erhält",
+      "localIntro": "Die Wege, auf denen ein Gliedstaat, eine Region, eine Insel oder eine Gemeinde nach dem eigenen Recht des Landes mehr eigene Befugnisse, ein eigenes Statut oder eine eigene Abstimmung erhält.",
+      "examplesTitle": "Orte, die einen davon gegangen sind",
+      "exampleSource": "der Text"
     },
     "recent": {
       "title": "Was sich zuletzt geändert hat",
@@ -1083,10 +1087,10 @@
     },
     "tasks": {
       "title": "Was Menschen in {place} am häufigsten brauchen",
-      "lead": "Je mit dem zuständigen Amt, dem Vorgehen, den Kosten und dem Einstieg, von der Seite des Amtes selbst.",
+      "lead": "Jeweils mit dem Amt, das es erledigt, wie es geht, was es kostet und wo man beginnt, nach der amtlichen Seite, die jede Aufgabe nennt.",
       "fee": "Kosten",
       "time": "Wann",
-      "source": "Von der Seite jedes Amtes, gelesen am {date}. Etwas anderes? Fragen Sie unten."
+      "source": "Nach den amtlichen Seiten, die jede Aufgabe nennt, gelesen am {date}. Etwas anderes? Fragen Sie unten."
     },
     "administration": {
       "title": "Wer {place} führt",

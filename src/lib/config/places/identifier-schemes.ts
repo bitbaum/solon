@@ -212,6 +212,40 @@ export const IDENTIFIER_SCHEMES: readonly IdentifierSchemeInput[] = [
     reserved: true,
   },
   {
+    // Brazil's states and municipalities by IBGE's code: two digits for a federative unit (42
+    // Santa Catarina, 53 the Federal District), seven for a municipality, the first two its state's
+    // (4205407 Florianópolis), as IBGE's localities API gives them. Wikidata's IBGE municipality
+    // code (P1585) holds the seven digits.
+    key: "br_ibge_code",
+    label: { en: "Brazilian IBGE code", pt: "Código IBGE" },
+    pattern: "[1-5][0-9]([0-9]{5})?",
+    wikidataProperty: "P1585",
+    reserved: true,
+  },
+  {
+    // Argentina's provinces, departments and local governments by the code the Georef API gives
+    // them from the Instituto Geográfico Nacional: two digits for a province or the City (50
+    // Mendoza, 02 the City), five for a department or comuna (50021 Godoy Cruz), six for a local
+    // government (140532 General Baldissera); the first two are the province's.
+    key: "ar_georef_code",
+    label: {
+      en: "Argentine territorial unit code (IGN, Georef)",
+      es: "Código de unidad territorial (IGN, Georef)",
+    },
+    pattern: "[0-9]{2}|[0-9]{5,6}",
+    reserved: true,
+  },
+  {
+    // Chile's regions, provinces and communes by their Código Único Territorial: two digits for a
+    // region (05 Valparaíso), three for a province (051), five for a commune (05101), each
+    // beginning with its parent's.
+    key: "cl_cut",
+    label: { en: "Chilean CUT code", es: "Código Único Territorial (CUT)" },
+    pattern: "[0-9]{2}|[0-9]{3}|[0-9]{5}",
+    wikidataProperty: "P6929",
+    reserved: true,
+  },
+  {
     // The root of the world pack: the Earth, the one place every country is part of.
     key: "world_root",
     label: { en: "The Earth", de: "Die Erde" },

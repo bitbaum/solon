@@ -934,7 +934,11 @@
     },
     "change": {
       "title": "Comment son droit est modifié",
-      "intro": "Les voies officielles par lesquelles les personnes auxquelles il s'applique, et pas seulement le législateur, peuvent modifier le droit ici, d'après les dispositions qui les fixent."
+      "intro": "Les voies officielles par lesquelles les personnes auxquelles il s'applique, et pas seulement le législateur, peuvent modifier le droit ici, d'après les dispositions qui les fixent.",
+      "localTitle": "Comment une partie de {place} obtient davantage de voix",
+      "localIntro": "Les voies par lesquelles un État fédéré, une région, une île ou une commune obtient davantage de compétences propres, un statut ou un vote qui lui est propre, selon le droit du pays lui-même.",
+      "examplesTitle": "Lieux qui en ont pris une",
+      "exampleSource": "le texte"
     },
     "recent": {
       "title": "Ce qui a changé récemment",
@@ -1083,10 +1087,10 @@
     },
     "tasks": {
       "title": "Ce dont les habitants de {place} ont le plus souvent besoin",
-      "lead": "Chaque démarche avec l'office qui s'en charge, comment, ce qu'elle coûte et où commencer, d'après la page de l'office.",
+      "lead": "Chaque fois avec l’office qui s’en charge, comment faire, ce que cela coûte et par où commencer, d’après la page officielle que chacune cite.",
       "fee": "Coût",
       "time": "Quand",
-      "source": "D'après la page de chaque office, lue le {date}. Autre chose ? Demandez ci-dessous."
+      "source": "D’après les pages officielles que cite chaque démarche, lues le {date}. Autre chose ? Demandez ci-dessous."
     },
     "administration": {
       "title": "Qui dirige {place}",

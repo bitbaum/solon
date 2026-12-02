@@ -6122,5 +6122,32 @@
     "zh": "在许多人在此工作却住在别处的地方，这一数字偏高：他们的产出计入该地，但他们不在作为除数的居民之中。它不是当地居民的收入。",
     "ja": "多くの人がそこで働きながら別の場所に住んでいる場合、この数値は高くなる。その人たちの生産はそこで計上されるが、割る側の住民には含まれないためである。そこに住む人の所得ではない。",
     "ko": "많은 사람이 그곳에서 일하지만 다른 곳에 사는 경우 이 수치는 높습니다. 그들의 생산은 그곳에서 집계되지만 나누는 주민 수에는 포함되지 않기 때문입니다. 그곳에 사는 사람들의 소득이 아닙니다."
+  },
+  "States and municipalities: Brazilian Institute of Geography and Statistics (IBGE), localities API; names in other languages: Wikidata (CC0)": {
+    "de": "Bundesstaaten und Gemeinden: Brasilianisches Institut für Geographie und Statistik (IBGE), Lokalitäten-API; Namen in anderen Sprachen: Wikidata (CC0)",
+    "fr": "États et municipalités : Institut brésilien de géographie et de statistique (IBGE), API des localités ; noms dans d’autres langues : Wikidata (CC0)",
+    "it": "Stati e comuni: Istituto brasiliano di geografia e statistica (IBGE), API delle località; nomi in altre lingue: Wikidata (CC0)",
+    "ru": "Штаты и муниципалитеты: Бразильский институт географии и статистики (IBGE), API населённых пунктов; названия на других языках: Wikidata (CC0)",
+    "zh": "州和市：巴西地理与统计研究所（IBGE），地点API；其他语言名称：Wikidata（CC0）",
+    "ja": "州とムニシピオ:ブラジル地理統計院(IBGE)、地域API、他言語の名称:Wikidata(CC0)",
+    "ko": "주와 무니시피우: 브라질 지리통계원(IBGE), 지역 API; 다른 언어 명칭: Wikidata(CC0)"
+  },
+  "Provinces, departments and local governments: Instituto Geográfico Nacional (IGN), Georef API, datos.gob.ar, CC BY 4.0; names in other languages: Wikidata (CC0)": {
+    "de": "Provinzen, Departamentos und Gemeinden: Instituto Geográfico Nacional (IGN), Georef-API, datos.gob.ar, CC BY 4.0; Namen in anderen Sprachen: Wikidata (CC0)",
+    "fr": "Provinces, départements et collectivités locales : Instituto Geográfico Nacional (IGN), API Georef, datos.gob.ar, CC BY 4.0 ; noms dans d’autres langues : Wikidata (CC0)",
+    "it": "Province, dipartimenti ed enti locali: Instituto Geográfico Nacional (IGN), API Georef, datos.gob.ar, CC BY 4.0; nomi in altre lingue: Wikidata (CC0)",
+    "ru": "Провинции, департаменты и органы местного самоуправления: Национальный географический институт (IGN), API Georef, datos.gob.ar, CC BY 4.0; названия на других языках: Wikidata (CC0)",
+    "zh": "省、省辖区和地方政府：阿根廷国家地理研究所（IGN），Georef API，datos.gob.ar，CC BY 4.0；其他语言名称：Wikidata（CC0）",
+    "ja": "州、県・郡、地方自治体:アルゼンチン国立地理院(IGN)、Georef API、datos.gob.ar、CC BY 4.0、他言語の名称:Wikidata(CC0)",
+    "ko": "주, 하위 행정구역, 지방자치단체: 아르헨티나 국립지리원(IGN), Georef API, datos.gob.ar, CC BY 4.0; 다른 언어 명칭: Wikidata(CC0)"
+  },
+  "Regions, provinces and communes: Library of the National Congress of Chile (BCN), Mapas vectoriales; names in other languages: Wikidata (CC0)": {
+    "de": "Regionen, Provinzen und Gemeinden: Bibliothek des Nationalkongresses von Chile (BCN), Mapas vectoriales; Namen in anderen Sprachen: Wikidata (CC0)",
+    "fr": "Régions, provinces et communes : Bibliothèque du Congrès national du Chili (BCN), Mapas vectoriales ; noms dans d’autres langues : Wikidata (CC0)",
+    "it": "Regioni, province e comuni: Biblioteca del Congresso nazionale del Cile (BCN), Mapas vectoriales; nomi in altre lingue: Wikidata (CC0)",
+    "ru": "Области, провинции и коммуны: Библиотека Национального конгресса Чили (BCN), Mapas vectoriales; названия на других языках: Wikidata (CC0)",
+    "zh": "大区、省和市镇：智利国会图书馆（BCN），Mapas vectoriales；其他语言名称：Wikidata（CC0）",
+    "ja": "州、県、コムーナ:チリ国会図書館(BCN)、Mapas vectoriales、他言語の名称:Wikidata(CC0)",
+    "ko": "주, 도, 코무나: 칠레 국회도서관(BCN), Mapas vectoriales; 다른 언어 명칭: Wikidata(CC0)"
   }
 }
