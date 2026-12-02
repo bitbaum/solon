@@ -19,10 +19,10 @@ size (21,728 federal and cantonal texts in force, as LexFind counts them on
 2026-10-22) and the sources are in `docs/design/2026-10-law-as-data.md`.
 
 - [x] The register of what exists for the Confederation, the 26 cantons and the intercantonal agreements: 33,441 acts (22,047 in force) with title and number, read from LexFind's list, and a coverage page counted from the data {#law-register}
-- [x] The register for Liechtenstein: the 3,407 acts of the Government's Systematic Register, named by LR number with the Landesgesetzblatt issue that published each {#law-register-li}
+- [x] The register for Liechtenstein: the 3,412 acts of the Government's Systematic Register, named by LR number with the Landesgesetzblatt issue that published each {#law-register-li}
 - [ ] Each act's own page at the authority that publishes it, for the Swiss acts (built and tested; the production load is not done), and the communes in the register {#law-register-links}
 - [x] Federal text from Fedlex, every act in force, loaded in production; read again by the law sync {#law-federal}
-- [x] Liechtenstein text from gesetze.li, every act, loaded in production. Each version is dated by the day it was read, because Lilex does not state when one took effect {#law-li}
+- [x] Liechtenstein text from gesetze.li, every act, loaded in production. Each act is dated by the day it was read, not yet by the in-force date Lilex prints beside each of its dated versions {#law-li}
 - [x] Cantonal text for all 26 cantons and the intercantonal agreements, loaded in production. Zürich is read from the canton's own publication with the canton's in-force date; the other 25 from each act's document, cut into articles and dated by the day it was read, until each has a reader of its own {#law-cantons}
 - [x] The law sync on a clock: every Sunday it reads every publisher again, Wyoming included, so what Solon holds stays current without anyone running it (`/law/coverage` shows the date) {#law-sync-clock}
 - [x] Places data kept in the repository imported after every deploy, when its bytes changed: an edited tariff reaches the site by itself {#places-data-auto}
@@ -30,7 +30,7 @@ size (21,728 federal and cantonal texts in force, as LexFind counts them on
 - [x] Search over the text of the provisions in force, ranked, each hit citing its act, anchor, publisher's page and hash; the first piece of the retrieval layer for the assistants {#law-search}
 - [x] Ask the law: a chat that plans which places and law words a question needs, searches those provisions and answers from them only, citing each one; public, in any language {#law-ask}
 - [ ] Earlier versions of every act, and what changed between them {#law-history}
-- [ ] Municipal regulations, commune by commune (one adapter per collection, a shared loader). Loaded: the City of Zürich, the eleven communes of Zug, the three of Glarus and ten of Liechtenstein's eleven. Triesenberg, the eleventh, answers Solon's reader with a bot check (2026-11-07), so its regulations are read from the Internet Archive's newest copies, each act page saying it is the archive's copy and of which day; its first load waits for a run on Solon's server, which can reach the archive. Any publisher that refuses Solon's reader is read the same way. Of Switzerland's twenty most populous communes, fifteen more are configured (2026-11-08): Winterthur, St. Gallen and Biel/Bienne on LexWork; Luzern, Thun, Chur, Schaffhausen and Sion in the i-web CMS's legal module, which Solon now reads; and Genève, Lausanne, Köniz, Fribourg, Neuchâtel, Lugano and Bellinzona, which link their acts from pages of their own and are read the same way as Liechtenstein's communes. Their first load, a dry run first, runs on Solon's server, as the sandbox they were added from could reach neither their sites nor the archive. Basel's communal law is the canton's; Bern, Vernier and La Chaux-de-Fonds are not yet read. The other Swiss communes, about 2,100, are not; the most populous go first {#law-communes}
+- [ ] Municipal regulations, commune by commune (one adapter per collection, a shared loader). Loaded: the City of Zürich, the eleven communes of Zug, the three of Glarus and all eleven of Liechtenstein's communes. Triesenberg answers Solon's reader with a bot check (2026-11-07), so its regulations are read from the Internet Archive's newest copies, each act page saying it is the archive's copy and of which day. Any publisher that refuses Solon's reader is read the same way. Of Switzerland's twenty most populous communes, fifteen more are configured (2026-11-08): Winterthur, St. Gallen and Biel/Bienne on LexWork; Luzern, Thun, Chur, Schaffhausen and Sion in the i-web CMS's legal module, which Solon now reads; and Genève, Lausanne, Köniz, Fribourg, Neuchâtel, Lugano and Bellinzona, which link their acts from pages of their own and are read the same way as Liechtenstein's communes. Their first load, a dry run first, runs on Solon's server, as the sandbox they were added from could reach neither their sites nor the archive. Basel's communal law is the canton's; Bern, Vernier and La Chaux-de-Fonds are not yet read. The other Swiss communes, about 2,100, are not; the most populous go first {#law-communes}
 - [ ] A public API, and Causius reading the law from here with the publisher as its fallback {#law-api}
 - [x] Law in the site's main menu, beside Places and Decisions {#law-menu}
 
@@ -242,6 +242,16 @@ over from it. Read on 2026-12-02; the source is named in `src/lib/config/places/
 - [x] Italy: its 20 regions (5 of special statute), 110 supra-municipal units (83 provinces, 15 metropolitan cities, 6 free municipal consortia, the autonomous provinces of Trento and Bolzano/Bozen, and Friuli-Venezia Giulia's 4 statistical units) and 7,894 comuni, from ISTAT's SITUAS at the current date, Sardinia's units as recoded from 1 January 2026; a comune's German, Ladin or Slovene name where ISTAT gives it {#places-it}
 - [ ] Italy: the Ladin names of South Tyrol's Ladin comuni and of the Fassa valley's other comuni, and the French "Aoste" for Aosta, each where a provincial or regional law gives it; ISTAT's list gives only Italian and one other name {#places-it-names}
 - [ ] Italy: SITUAS read by `places:fetch` on its own cadence in place of the fixture file, so a merger of comuni (as Castegnero Nanto on 21 February 2026) reaches the pages without a pull request {#places-it-fetch}
+
+### Austria {#places-austria}
+
+Austria as a pack of its own, taking the country and its nine Länder (by their ISO 3166-2 codes)
+over from the world pack. Read on 2026-12-02; every source is named on the source in
+`src/lib/config/places/sources.ts`.
+
+- [x] Austria: its 9 Länder, 79 political districts, 14 statutory cities, 2,077 Gemeinden in the districts, and Vienna's 23 districts, from Statistik Austria's open-data classification (CC BY 4.0) {#places-at}
+- [x] Austria: the Croatian and Hungarian names of the 22 Burgenland Gemeinden that the Volksgruppengesetz, Anlage 1, names whole {#places-at-names}
+- [ ] Austria: the localities (Ortschaften) below a Gemeinde, from Statistik Austria's Ortschaften list, and with them the Slovene names of Carinthia's and the Croatian and Hungarian names of Burgenland's localities that Anlage 1 gives {#places-at-localities}
 
 ### Scope and order: what we load, where, and why {#law-scope}
 

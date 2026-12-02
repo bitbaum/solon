@@ -24,7 +24,7 @@ Next.js 16 Bitcoin governance platform:
 | Data | Location |
 |------|----------|
 | Navigation | `lib/site-config.ts` |
-| Design Tokens | Tailwind config |
+| Design Tokens | `@bitbaum/design-tokens` (alias `@fleet/design-tokens`) |
 | Database | `src/lib/db/schema.ts` |
 | Bitcoin Config | Environment variables |
 
@@ -35,8 +35,9 @@ Next.js 16 Bitcoin governance platform:
 
 ## Design System
 
-Tokens live in `src/app/globals.css` and nowhere else. Solon shares OrangeCat's
-token names and values, light and dark. `npm run design:check` (part of
+Tokens live in the shared `@bitbaum/design-tokens` package (installed here as
+`@fleet/design-tokens`) and nowhere else; `globals.css` and `tailwind.config.js`
+hold none. Light and dark. `ppnpm run design:check` (part of
 `verify`) fails the build on violations — see `docs/development/ui-guidelines.md`.
 
 ```tsx

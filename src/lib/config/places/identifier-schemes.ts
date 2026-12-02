@@ -267,6 +267,28 @@ export const IDENTIFIER_SCHEMES: readonly IdentifierSchemeInput[] = [
     reserved: true,
   },
   {
+    // Austria's Gemeinden by Statistik Austria's Gemeindekennziffer: five digits, the first its
+    // Land's, the first three its district's (70508 Ebbs, in Kufstein, 705). Vienna is 90001; its
+    // 23 districts carry Statistik Austria's Gemeindecodes 90101 to 92301, which Wikidata's Austrian
+    // municipality key (P964) holds too.
+    key: "at_gkz",
+    label: { en: "Austrian municipality code (Gemeindekennziffer)", de: "Gemeindekennziffer" },
+    pattern: "[1-9][0-9]{4}",
+    wikidataProperty: "P964",
+    reserved: true,
+  },
+  {
+    // Austria's political districts by Statistik Austria's code: three digits, the first the
+    // Land's (705 Kufstein; 701 Innsbruck, a Statutarstadt; 900 Vienna, 901 to 923 its districts).
+    key: "at_district_code",
+    label: {
+      en: "Austrian political district code",
+      de: "Kennziffer des politischen Bezirks",
+    },
+    pattern: "[1-9][0-9]{2}",
+    reserved: true,
+  },
+  {
     // The root of the world pack: the Earth, the one place every country is part of.
     key: "world_root",
     label: { en: "The Earth", de: "Die Erde" },

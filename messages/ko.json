@@ -1228,7 +1228,7 @@
         "check": "어떤 조항이 적용되는지 확인하는 중",
         "research": "더 찾아보는 중: 웹과 인용된 조항"
       },
-      "failed": "Solon이 답하지 못했습니다. 다시 시도하거나 법률을 직접 검색하세요.",
+      "failed": "Solon이 지금 답하지 못했습니다. 내용은 그대로입니다. '다시 시도'를 눌러 주세요.",
       "findLaw": "법률 찾기",
       "coverage": "등록부에 있는 것",
       "activity": {
@@ -1261,7 +1261,8 @@
           "forbidden": "금지",
           "none": "찾은 것 없음"
         }
-      }
+      },
+      "sources": "출처"
     },
     "place": {
       "metaTitle": "{place}의 법률",
@@ -2644,5 +2645,10 @@
         "single_initiative": "Einzelinitiative 작성"
       }
     }
+  },
+  "AccountEmail": {
+    "none": "아직 없음",
+    "why": "이메일을 추가하면 Solon이 로그인 링크와 소식을 보내 드릴 수 있어요.",
+    "add": "이메일 추가"
   }
 }

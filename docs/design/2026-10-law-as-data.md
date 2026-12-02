@@ -232,10 +232,13 @@ first, treaties last, three seconds apart.
   marks are dropped. An act with no articles is one provision, `text`. Where a
   page repeats an anchor (the same article in more than one wording) the first
   is kept; the page is in the snapshot.
-- **Lilex does not state when a consolidated version took effect.** The version
-  is therefore dated by the day it was read, and says so: `date_basis` is
-  `retrieved`, not `publisher` (migration 0017). This is *as at*, not *in force
-  since*, and nothing may present it as the latter.
+- **Lilex's in-force date is not yet read.** Lilex does publish dated versions
+  (`/konso/pdf/<id>?version=N`; the Constitution has about 41) and prints the day
+  each took effect, but the reader built here stores one version per act and dates
+  it by the day it was read: `date_basis` is `retrieved`, not `publisher`
+  (migration 0017). That is *as at*, not *in force since*, and nothing may present
+  it as the latter. Reading the printed date is the first item of
+  `docs/design/world-law-model.md`.
 - **The proof-of-work page ends the run.** It is recognised, never parsed as law,
   never solved; the run reports `stoppedByChallenge` and the next run continues.
 

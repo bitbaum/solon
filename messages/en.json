@@ -1809,7 +1809,7 @@
         "check": "Checking which provisions apply",
         "research": "Looking further: the web and the provisions cited"
       },
-      "failed": "Solon could not answer. Try again, or search the law directly.",
+      "failed": "Solon could not answer just now. Nothing is lost: press Try again.",
       "findLaw": "Find a law",
       "coverage": "What the register holds",
       "activity": {
@@ -1842,7 +1842,8 @@
           "forbidden": "Forbidden",
           "none": "Nothing found"
         }
-      }
+      },
+      "sources": "Sources"
     },
     "place": {
       "metaTitle": "Laws of {place}",
@@ -3349,5 +3350,10 @@
     "unpublished": "{fees} + {count} unpublished",
     "asOf": "Offices, fees and times as each office’s own page stated them on {date}; the law as Solon holds its published text today. Legal information, not legal advice.",
     "noRegion": "The offices of a region of {country} are not on this page yet: the national steps apply everywhere."
+  },
+  "AccountEmail": {
+    "none": "not added yet",
+    "why": "Add an email so Solon can send you sign-in links and updates.",
+    "add": "Add an email"
   }
 }

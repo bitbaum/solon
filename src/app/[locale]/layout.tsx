@@ -5,6 +5,7 @@ import "@fleet/design-tokens/tokens.css";
 import "@bitbaum/accountkit/styles.css";
 import "../globals.css";
 import type { Metadata } from "next";
+import { BUILD_SHA } from "@/lib/build-info";
 import { notFound } from "next/navigation";
 import Script from "next/script";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
@@ -37,6 +38,7 @@ export async function generateMetadata({
     metadataBase: new URL(SITE_URL),
     title: t("title"),
     description,
+    other: { "solon-build": BUILD_SHA },
     openGraph: { title: "Solon", description, url: SITE_URL, siteName: "Solon" },
     alternates: {
       languages: Object.fromEntries(

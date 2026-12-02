@@ -10,13 +10,13 @@ globs: ["**/*.test.*", "**/*.spec.*", "**/tests/**"]
 
 ```bash
 # Playwright E2E
-npm run test:e2e
+pnpm run test:e2e
 
 # Puppeteer smoke tests
-npm run test:puppeteer
+pnpm run test:puppeteer
 
 # Mega menu tests (IMPORTANT)
-npm run test:puppeteer:mega
+pnpm run test:puppeteer:mega
 ```
 
 ## Puppeteer Smoke Tests
@@ -69,7 +69,7 @@ Critical: All navigation links must work!
 
 ## Before Committing
 
-1. `npm run test:puppeteer:mega` - All navigation works
-2. `npm run build` - Build succeeds
+1. `pnpm run test:puppeteer:mega` - All navigation works
+2. `pnpm run build` - Build succeeds
 3. Check all pages render correctly
 4. Verify Bitcoin integration (even if stubbed)

@@ -1,6 +1,6 @@
 # Solon
 
-Org rules are [bitbaum/fleet AGENTS.md](https://github.com/bitbaum/fleet/blob/main/AGENTS.md): packages by default (say why if you skip one), search through `@bitbaum/searchkit`, chat through `@bitbaum/chatkit`, shared names and the identity contract. Read that file. Do not restate it here.
+Org rules are [bitbaum/fleet AGENTS.md](https://git.orangecat.ch/bitbaum/fleet/src/branch/main/AGENTS.md): packages by default (say why if you skip one), search through `@bitbaum/searchkit`, chat through `@bitbaum/chatkit`, shared names and the identity contract. Read that file. Do not restate it here.
 
 
 ---
@@ -23,15 +23,13 @@ A second copy of the truth is a copy that goes stale, so it is gone.
 
 ## The three that matter most
 
-**`pnpm run verify` is the gate.** format:check + lint + typecheck + design:check +
-check:messages + check:places-literals + places:world-countries --check + check:cycles + test:coverage (the unit tests, measured, with a
-floor in `vitest.config.ts`). CI's `verify` job runs it. Run it before every commit.
+**`pnpm run verify` is the gate.** CI's `verify` job runs it; run it before every commit. What it
+checks is listed once, in `AGENTS.md`.
 
 **Design tokens live in the shared package, not in this repo.** It is
 `bitbaum/design-tokens`, published as `@bitbaum/design-tokens`; Solon installs it
 under the alias `@fleet/design-tokens`, and Loki depends on it as
-`@bitbaum/design-tokens`. OrangeCat does not depend on it — its `globals.css`
-mirrors some of the values. The package owns the tokens *and* the self-hosted
+`@bitbaum/design-tokens`; so does OrangeCat (`orangecat/package.json`). The package owns the tokens *and* the self-hosted
 faces, so changing the display typeface for Solon and Loki is one line in one
 file. `globals.css` holds no tokens and `tailwind.config.js` defines
 no colours; both would fail `design:check` if they did. Solon is light and dark,
@@ -72,12 +70,12 @@ through sign-in and `/join` (`src/lib/domain/proposal-draft.ts`). CI that finds 
 rules change with no decision behind it warns and links the ratification
 proposal (`scripts/check-governance-ratified.ts`); it does not fail the job.
 This is fleet-wide, not Solon's alone; its permanent home is
-[bitbaum/fleet AGENTS.md](https://github.com/bitbaum/fleet/blob/main/AGENTS.md).
+[bitbaum/fleet AGENTS.md](https://git.orangecat.ch/bitbaum/fleet/src/branch/main/AGENTS.md).
 
 ## One shape per kind
 
 The fleet-wide design rule is stated once, in
-[bitbaum/fleet AGENTS.md → "One shape per kind"](https://github.com/bitbaum/fleet/blob/main/AGENTS.md):
+[bitbaum/fleet AGENTS.md → "One shape per kind"](https://git.orangecat.ch/bitbaum/fleet/src/branch/main/AGENTS.md):
 things of the same kind look the same, sit in the same place and are the same
 size; siblings share one frame; rows of one list have one anatomy; a row of
 choices is one row (never wrapping pills); one primary action per screen;

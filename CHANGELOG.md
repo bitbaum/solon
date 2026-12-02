@@ -15,6 +15,12 @@ one to read for the detail. Fixes get the same weight as features.
   Giovanni di Fassa and the Slovene-speaking comuni near Gorizia and Trieste carry their second
   official name beside the Italian one. Every region and province the world list held keeps its
   page, but for the provinces of Sassari and South Sardinia, which the reform abolished. {#places-it}
+- **Austria has places of its own.** Its nine Länder, 79 political districts, 14 statutory cities
+  and 2,077 further Gemeinden come from Statistik Austria's regional classification, with Vienna
+  as the Land, district and Gemeinde it is and its 23 districts in it: Innsbruck, Kufstein and
+  every Tyrolean Gemeinde have a page under Tyrol. Twenty-one Burgenland Gemeinden carry the
+  Croatian name, and Oberpullendorf the Hungarian one, that the Volksgruppengesetz gives them.
+  Every place the world list held keeps its page. {#places-at} {#places-at-names}
 
 ## 2026-12-01
 

@@ -1907,6 +1907,36 @@ export const SOURCES: readonly SourceInput[] = [
     packs: ["italy"],
   },
   {
+    // Austria's places, from Statistik Austria, read 2026-12-02: the attribute tables of its
+    // open-data layers "Gliederung Österreichs in Gemeinden" and "... in Politische Bezirke"
+    // (data.statistik.gv.at, OGDEXT_GEM_1 and OGDEXT_POLBEZ_1, as of 2026-01-01), whose metadata
+    // state "Lizenz Creative Commons Namensnennung 4.0 International", each Gemeinde and district
+    // by its code; and, checked against them code by code and name by name, the lists
+    // polbezirke.csv and gemliste_knz.csv ("Gebietsstand 2026", statistik.at/verzeichnis/reglisten,
+    // linked from the page "Regionale Gliederungen"), for each district's Land and the Länder's
+    // names, and which Gemeinden are Statutarstädte ("SR"). 2,092 Gemeinden and 94 districts, as
+    // that page counts them. A Statutarstadt is a Gemeinde and its own district (B-VG Art. 116
+    // para. 3): one place with both codes. Vienna is a Land, a district and a Gemeinde: the Land
+    // carries both codes, and its 23 districts sit in it. Croatian and Hungarian names of the
+    // Burgenland Gemeinden that the Volksgruppengesetz, Anlage 1, names whole (RIS, Gesetzesnummer
+    // 10000602; a law is free of copyright, Urheberrechtsgesetz § 7 para. 1). Wikidata items by
+    // ISO 3166-2 code (P300) or Austrian municipality key (P964), a district's by the item its
+    // Gemeinden are located in (P131); names in other languages are their labels (CC0). Written by
+    // scripts/places/austria-units.py.
+    key: "at-statistik-units",
+    publisher: "Statistik Austria; Wikidata",
+    dataset: "Gliederung Österreichs in Gemeinden und Politische Bezirke (regional classification)",
+    homepage: "https://www.statistik.at/services/tools/services/regionales/regionale-gliederungen",
+    licence: "CC-BY-4.0",
+    attribution: {
+      en: "Länder, districts and municipalities: Statistik Austria, data.statistik.gv.at, CC BY 4.0; Croatian and Hungarian names: Volksgruppengesetz, Anlage 1; names in other languages: Wikidata (CC0)",
+      de: "Länder, Bezirke und Gemeinden: Statistik Austria, data.statistik.gv.at, CC BY 4.0; kroatische und ungarische Namen: Volksgruppengesetz, Anlage 1; Namen in anderen Sprachen: Wikidata (CC0)",
+    },
+    cadence: "0 6 8 1 *",
+    adapter: "fixture",
+    packs: ["austria"],
+  },
+  {
     // The United States' fifty states and the District of Columbia, by state
     // FIPS code, with each one's ISO 3166-2 code (`US-` and the postal code
     // the list gives), from the Census Bureau's state code list
