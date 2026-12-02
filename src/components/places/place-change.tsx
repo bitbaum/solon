@@ -70,17 +70,21 @@ export async function PlaceRoutes({
                       {t("change.examplesTitle")}
                     </h4>
                     <ul className="space-y-2 text-sm text-fg-secondary">
-                      {examples.map((e) => (
-                        <li key={`${e.place}-${e.year}`}>
-                          <span className="font-medium text-fg-primary">
-                            {e.place}, {e.year}:
-                          </span>{" "}
-                          {e.what}{" "}
-                          <a href={e.url} className="underline" rel="noopener">
-                            {t("change.exampleSource")}
-                          </a>
-                        </li>
-                      ))}
+                      {examples.map((e) => {
+                        // Matched by its English place above; shown in the reader's language.
+                        const words = locale === "en" ? undefined : e.text?.[locale];
+                        return (
+                          <li key={`${e.place}-${e.year}`}>
+                            <span className="font-medium text-fg-primary">
+                              {words?.place ?? e.place}, {e.year}:
+                            </span>{" "}
+                            {words?.what ?? e.what}{" "}
+                            <a href={e.url} className="underline" rel="noopener">
+                              {t("change.exampleSource")}
+                            </a>
+                          </li>
+                        );
+                      })}
                     </ul>
                   </div>
                 ),

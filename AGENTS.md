@@ -330,7 +330,16 @@ a native speaker; their essays stay pending, as for every language.
   is written in the languages of `AMEND_LOCALES` only, and only there do its
   pages lose the notice. An official route's words per language live on the
   route (`OfficialRoute.text`, `src/lib/config/law/routes.ts`); English is the
-  fallback.
+  fallback. The world routes and the local-say examples keep theirs in
+  `src/lib/config/law/routes-world-text/<locale>.ts`, by route key and by an
+  example's place and year: machine-translated on 2026-12-02, not yet read by
+  a native speaker, every English number kept
+  (`src/lib/config/__tests__/law-routes-world-text.test.ts`). Each language's
+  `whoMaySign` and `signatureBase` must read inside its own `routeBar` /
+  `routeShare` (German dative after "von", Russian genitive after "%"). A
+  pending namespace may be filled in part: Chinese, Japanese and Korean have
+  the `Amend.amendment` labels the route card prints, and the checks read
+  what is there and excuse only what is missing.
 - Words in the configuration (a rubric, a budget line, a source's attribution,
   who published a series) are written once, in English, beside their source.
   Their other languages live in `data/i18n/config.json`, keyed by the English

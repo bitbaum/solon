@@ -2619,5 +2619,30 @@
     "unpublished": "{fees} + {count} 项未公布",
     "asOf": "机关、费用和时间以各机关网页在 {date} 所载为准；法律以 Solon 当前所存的公布文本为准。法律信息，非法律意见。",
     "noRegion": "{country} 各地区的机关尚未列入本页：各地均适用全国性步骤。"
+  },
+  "Amend": {
+    "amendment": {
+      "routes": "该法律如何正式修改",
+      "noRoute": "Solon 尚不了解该法律的官方修改途径。提案照样会被记录，一旦补充了途径的来源，它就会显示在这里。",
+      "routeBar": "须有 {count} 个签名；签名人：{who}",
+      "routeWindowMonths": "须在 {months} 个月内",
+      "routeWindowDays": "须在 {days} 天内",
+      "routeNoBar": "{who}；不要求一定数量的签名",
+      "routeSource": "来源：{provision}，{title}",
+      "routeShare": "签名须达到{of}的 {percent}%；签名人：{who}",
+      "routeAlsoBy": "无须签名，也可由以下提出：{who}",
+      "caseRoutes": "如果您本人被罚款",
+      "caseRoutesIntro": "这些途径不会改变法律，而是让个人对依据该法律作出的罚款提出异议。",
+      "openTo": {
+        "everyone": "向所有人开放：无须国籍或投票权",
+        "voters": "仅限在此享有投票权的人",
+        "members": "由立法机关的成员提出",
+        "person_concerned": "供被罚款的当事人使用"
+      },
+      "writeLetter": {
+        "petition": "撰写请愿书",
+        "single_initiative": "撰写 Einzelinitiative"
+      }
+    }
   }
 }

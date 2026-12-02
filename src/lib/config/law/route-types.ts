@@ -21,12 +21,18 @@ export type RouteOpenTo = "everyone" | "voters" | "members" | "person_concerned"
  * field replaces the English one; a field left out stays English. The numbers
  * are not repeated here: they are read from `signatures` and `window`.
  *
- * `whoMaySign` reads after "von" ("Unterschriften von ..."), so in German it
- * stands in the dative.
+ * `whoMaySign` takes the place the language's `Amend.amendment.routeBar` and
+ * `routeShare` give it: after "von" in German (the dative), after "de" in
+ * French and "di" in Italian (no article), after "подписывают:" in Russian
+ * (the nominative). Where the route has no bar it stands alone (`routeNoBar`).
+ * `signatureBase` follows "von" (German), "de" (French), "di" (Italian) and
+ * the percent sign in Russian (the genitive).
  */
 export interface RouteText {
   name: string;
   whoMaySign: string;
+  /** Who else may start the route without signatures, read after `routeAlsoBy`. */
+  alsoBy?: string;
   alsoRequired?: readonly string[];
   cannotChange?: string;
   outcome: string;
@@ -35,6 +41,14 @@ export interface RouteText {
   /** The source's title and provision, as the source words them. */
   sourceTitle?: string;
   provision?: string;
+  /** The part of the country a local route concerns. */
+  concerns?: string;
+}
+
+/** A local-say example's words in another language; `place` only where its name differs. */
+export interface LocalSayText {
+  place?: string;
+  what: string;
 }
 
 export interface OfficialRoute {

@@ -36,8 +36,10 @@ const placeholders = (s: string) => [...s.matchAll(/\{(\w+)\}/g)].map((m) => m[1
 const isPending = (locale: Locale, key: string) =>
   pendingFor(locale).some((ns) => key.startsWith(`${ns}.`));
 
-const sourceFor = (locale: Locale) =>
-  new Map([...leaves(en)].filter(([k]) => !isPending(locale, k)));
+const english = leaves(en);
+
+/** What a language must say: every English key outside its pending namespaces. */
+const sourceFor = (locale: Locale) => new Map([...english].filter(([k]) => !isPending(locale, k)));
 
 describe("message catalogs", () => {
   it("has a catalog for every declared locale", () => {
@@ -47,7 +49,10 @@ describe("message catalogs", () => {
   for (const locale of locales.filter((l) => l !== "en")) {
     describe(locale, () => {
       const source = sourceFor(locale);
-      const target = new Map([...leaves(CATALOGS[locale])].filter(([k]) => !isPending(locale, k)));
+      // A pending namespace may be filled in part (the route labels of `Amend`
+      // in zh/ja/ko): what is there is checked like the rest, only nothing
+      // is missing from it.
+      const target = leaves(CATALOGS[locale]);
 
       it("has every key English has", () => {
         const missing = [...source.keys()].filter((k) => !target.has(k));
@@ -55,12 +60,12 @@ describe("message catalogs", () => {
       });
 
       it("has no key English lacks", () => {
-        const extra = [...target.keys()].filter((k) => !source.has(k));
+        const extra = [...target.keys()].filter((k) => !english.has(k));
         expect(extra).toEqual([]);
       });
 
       it("keeps every {placeholder}", () => {
-        const broken = [...source].filter(
+        const broken = [...english].filter(
           ([k, v]) =>
             target.has(k) && placeholders(v).join() !== placeholders(target.get(k)!).join(),
         );
