@@ -1133,7 +1133,7 @@
       "kicker": "법률",
       "title": "법률 찾기",
       "intro": "연방, 칸톤, 기초자치단체를 아우르는 Solon의 모든 법률을 검색하세요. 찾는 것을 쉬운 말로 입력하거나, 사는 지역에서 시작하세요.",
-      "searchPlaceholder": "예: 임대료 인상, 개 세금, 건축 허가",
+      "searchPlaceholder": "예: 임대료 인상, 개 세금",
       "authorityLabel": "어느 곳의 법률",
       "anyAuthority": "전체 검색",
       "searchButton": "검색",
@@ -1234,8 +1234,19 @@
       "activity": {
         "web": "웹 검색: {detail}",
         "read": "읽음: {detail}",
-        "law": "읽음: {detail}",
-        "search": "법률 재검색: {detail}"
+        "law": "조문 1건을 읽었습니다",
+        "search": "법률 검색: {detail}",
+        "other": "질문을 검토했습니다",
+        "tools": {
+          "law_authorities": "관련 기관을 확인했습니다",
+          "law_search": "법률을 검색했습니다",
+          "law_find_acts": "알맞은 법령을 찾았습니다",
+          "law_read_act": "법령 1건을 읽었습니다",
+          "law_read_provision": "조문 1건을 읽었습니다",
+          "law_changes": "법률 개정 내용을 확인했습니다",
+          "web_search": "웹을 검색했습니다",
+          "web_read": "웹 페이지를 읽었습니다"
+        }
       },
       "survey": {
         "title": "법률이 허용하는 곳",

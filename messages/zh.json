@@ -1133,7 +1133,7 @@
       "kicker": "法律",
       "title": "查找法律",
       "intro": "搜索 Solon 收录的所有法律，包括联邦、各州和各市镇的法律。用平实的语言输入您要找的内容，或从您居住的地方开始。",
-      "searchPlaceholder": "例如：房租上涨、养狗税、建筑许可",
+      "searchPlaceholder": "例如：房租上涨、养狗税",
       "authorityLabel": "哪里的法律",
       "anyAuthority": "搜索全部",
       "searchButton": "搜索",
@@ -1234,8 +1234,19 @@
       "activity": {
         "web": "已搜索网络：{detail}",
         "read": "已阅读 {detail}",
-        "law": "已阅读 {detail}",
-        "search": "再次搜索法律：{detail}"
+        "law": "已阅读一项条文",
+        "search": "已搜索法律：{detail}",
+        "other": "已处理该问题",
+        "tools": {
+          "law_authorities": "已检查相关主管机关",
+          "law_search": "已搜索法律",
+          "law_find_acts": "已查找合适的法规",
+          "law_read_act": "已阅读一项法规",
+          "law_read_provision": "已阅读一项条文",
+          "law_changes": "已查看法律的变更",
+          "web_search": "已搜索网络",
+          "web_read": "已阅读一个网页"
+        }
       },
       "survey": {
         "title": "法律在哪些地方允许",

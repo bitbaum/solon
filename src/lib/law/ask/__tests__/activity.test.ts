@@ -3,12 +3,15 @@ import de from "../../../../../messages/de.json";
 import en from "../../../../../messages/en.json";
 import fr from "../../../../../messages/fr.json";
 import it_ from "../../../../../messages/it.json";
+import ja from "../../../../../messages/ja.json";
+import ko from "../../../../../messages/ko.json";
 import ru from "../../../../../messages/ru.json";
+import zh from "../../../../../messages/zh.json";
 import { LAW_TOOLS } from "../../tools";
 import { ACTIVITY_TOOLS, searchWords } from "../activity";
 
 type Messages = { Law: { ask: { activity: { other: string; tools: Record<string, string> } } } };
-const locales: Record<string, Messages> = { en, de, fr, it: it_, ru } as never;
+const locales: Record<string, Messages> = { en, de, fr, it: it_, ru, zh, ja, ko } as never;
 
 describe("the research steps a reader sees", () => {
   it("covers every tool the research step can call", () => {
