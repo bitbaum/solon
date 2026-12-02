@@ -13,6 +13,7 @@ import {
 } from "@bitbaum/chatkit/react";
 import { textAttachmentsOf } from "@/lib/chat/attachments";
 import type { LawChatEvent } from "@/lib/chat/events";
+import { searchWords } from "@/lib/law/ask/activity";
 import type { Proposal } from "@/lib/law/ask/consult";
 import type { AskScope } from "@/lib/law/ask/scope";
 import type { SurveyPlace } from "@/lib/law/ask/survey";
@@ -22,7 +23,7 @@ type Citations = NonNullable<ChatMessageData["citations"]>;
 export interface LawTransportWords {
   step: (step: "plan" | "search" | "check" | "research" | "write") => string;
   /** One line for what the research step did: searched the web, read a page or a provision. */
-  activity: (kind: "web" | "read" | "law" | "search", detail: string) => string;
+  activity: (kind: "web" | "read" | "law" | "search" | "tool", detail: string) => string;
   failed: string;
 }
 
@@ -102,8 +103,22 @@ export function lawTransport(
       if (event.type === "activity") {
         const [kind, ...rest] = event.label.split(":");
         const detail = rest.join(":");
-        if (kind === "web" || kind === "read" || kind === "law" || kind === "search") {
-          steps.push({ label: words.activity(kind, kind === "read" ? hostOf(detail) : detail) });
+        if (
+          kind === "web" ||
+          kind === "read" ||
+          kind === "law" ||
+          kind === "search" ||
+          kind === "tool"
+        ) {
+          const shown =
+            kind === "read"
+              ? hostOf(detail)
+              : kind === "search"
+                ? searchWords(detail)
+                : kind === "law"
+                  ? ""
+                  : detail;
+          steps.push({ label: words.activity(kind, shown) });
           turn.update({ status: steps.at(-1)!.label, steps: [...steps], text });
         }
       }

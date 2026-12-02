@@ -1714,7 +1714,7 @@
       "kicker": "Law",
       "title": "Find a law",
       "intro": "Search every law Solon holds, from the Confederation, the cantons and the communes. Type what you are looking for in plain words, or start from the place you live.",
-      "searchPlaceholder": "For example: rent increase, dog tax, building permit",
+      "searchPlaceholder": "e.g. rent increase, dog tax",
       "authorityLabel": "Whose law",
       "anyAuthority": "Search everywhere",
       "searchButton": "Search",
@@ -1815,8 +1815,19 @@
       "activity": {
         "web": "Searched the web: {detail}",
         "read": "Read {detail}",
-        "law": "Read {detail}",
-        "search": "Searched the law again: {detail}"
+        "law": "Read a provision",
+        "search": "Searched the law for: {detail}",
+        "other": "Worked on the question",
+        "tools": {
+          "law_authorities": "Checked the relevant authorities",
+          "law_search": "Searched the law",
+          "law_find_acts": "Looked for the right acts",
+          "law_read_act": "Read an act",
+          "law_read_provision": "Read a provision",
+          "law_changes": "Checked what changed in the law",
+          "web_search": "Searched the web",
+          "web_read": "Read a web page"
+        }
       },
       "survey": {
         "title": "Where the law allows it",

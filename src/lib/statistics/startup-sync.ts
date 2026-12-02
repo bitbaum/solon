@@ -45,3 +45,34 @@ export function startStatisticsSync(): void {
   }, START_DELAY_MS);
   timer.unref();
 }
+
+/**
+ * The statistics overview reads a log that takes seconds to build and holds the
+ * process while it does (quality-log.ts). Built here, once per language and a
+ * few seconds apart, it is ready before the first reader asks, and a deploy no
+ * longer makes the first visitors of /statistics wait (and the busy page appear
+ * for everyone else meanwhile).
+ */
+export function warmStatistics(locales: readonly string[]): void {
+  if (process.env.NODE_ENV !== "production") return;
+  locales.forEach((locale, i) => {
+    const timer = setTimeout(
+      () => {
+        void (async () => {
+          try {
+            const [{ db }, { placesConfig }, { loadQualityLog }] = await Promise.all([
+              import("@/lib/db/client"),
+              import("@/lib/config/places"),
+              import("./quality-log"),
+            ]);
+            await loadQualityLog(db, placesConfig, locale);
+          } catch (error) {
+            console.error(`statistics: log not warmed for ${locale}`, error);
+          }
+        })();
+      },
+      START_DELAY_MS + 10_000 + i * 8_000,
+    );
+    timer.unref();
+  });
+}
