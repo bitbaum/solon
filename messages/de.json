@@ -1228,7 +1228,7 @@
         "check": "Ich prüfe, welche Bestimmungen gelten",
         "research": "Weiter suchen: im Web und in den verwiesenen Bestimmungen"
       },
-      "failed": "Solon konnte nicht antworten. Versuchen Sie es erneut oder suchen Sie das Recht direkt.",
+      "failed": "Solon konnte gerade nicht antworten. Nichts ist verloren: Tippen Sie auf «Nochmals versuchen».",
       "findLaw": "Einen Erlass finden",
       "coverage": "Was das Register führt",
       "activity": {
@@ -1261,7 +1261,8 @@
           "forbidden": "Verboten",
           "none": "Nichts gefunden"
         }
-      }
+      },
+      "sources": "Quellen"
     },
     "place": {
       "metaTitle": "Gesetze von {place}",
@@ -2768,5 +2769,10 @@
     "unpublished": "{fees} + {count} nicht veröffentlicht",
     "asOf": "Ämter, Gebühren und Fristen, wie die Seite jedes Amts sie am {date} angab; das Gesetz, wie Solon seinen veröffentlichten Text heute führt. Rechtsinformation, keine Rechtsberatung.",
     "noRegion": "Die Ämter einer Region von {country} sind noch nicht auf dieser Seite: Die nationalen Schritte gelten überall."
+  },
+  "AccountEmail": {
+    "none": "noch keine",
+    "why": "Fügen Sie eine E-Mail hinzu, damit Solon Ihnen Anmeldelinks und Neuigkeiten schicken kann.",
+    "add": "E-Mail hinzufügen"
   }
 }

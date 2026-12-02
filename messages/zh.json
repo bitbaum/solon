@@ -1228,7 +1228,7 @@
         "check": "正在核查适用哪些条款",
         "research": "进一步查找：网络及所引条款"
       },
-      "failed": "Solon 无法作答。请重试，或直接搜索法律。",
+      "failed": "Solon 暂时无法回答。内容不会丢失：请点「重试」。",
       "findLaw": "查找法律",
       "coverage": "登记册收录了什么",
       "activity": {
@@ -1261,7 +1261,8 @@
           "forbidden": "禁止",
           "none": "未找到"
         }
-      }
+      },
+      "sources": "来源"
     },
     "place": {
       "metaTitle": "{place} 的法律",
@@ -2619,5 +2620,10 @@
     "unpublished": "{fees} + {count} 项未公布",
     "asOf": "机关、费用和时间以各机关网页在 {date} 所载为准；法律以 Solon 当前所存的公布文本为准。法律信息，非法律意见。",
     "noRegion": "{country} 各地区的机关尚未列入本页：各地均适用全国性步骤。"
+  },
+  "AccountEmail": {
+    "none": "尚未添加",
+    "why": "添加电子邮箱，Solon 就能给你发送登录链接和更新。",
+    "add": "添加电子邮箱"
   }
 }
