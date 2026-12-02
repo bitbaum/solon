@@ -46,8 +46,10 @@ export interface OfficialRoute {
   appliesTo: readonly ActKind[];
   /** Who decides once the route's bar is met. */
   venue: RouteVenue;
-  /** Who may sign, in the source's own terms. */
+  /** Who may sign, in the source's own terms: a plural noun phrase, read after "signatures from". */
   whoMaySign: string;
+  /** Who else may start the route without signatures (a government, a council, municipalities). */
+  alsoBy?: string;
   /**
    * How many must sign: a number, or a share of a stated base (Wyoming's 15%
    * of those who voted in the last general election); null when the route has

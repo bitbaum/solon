@@ -107,8 +107,9 @@ export const WORLD_ROUTES: readonly OfficialRoute[] = [
     appliesTo: ["statute"],
     venue: "legislature",
     openTo: "members",
-    whoMaySign:
-      "The NPC Presidium; the NPC Standing Committee, the State Council, the Central Military Commission, the National Supervisory Commission, the Supreme People's Court, the Supreme People's Procuratorate and the NPC special committees; one delegation, or 30 or more deputies jointly. Citizens do not hold the right themselves.",
+    whoMaySign: "NPC deputies jointly (or one delegation)",
+    alsoBy:
+      "the NPC Presidium, the NPC Standing Committee, the State Council, the Central Military Commission, the National Supervisory Commission, the Supreme People's Court, the Supreme People's Procuratorate and the NPC special committees",
     signatures: {
       count: 30,
     },
@@ -122,9 +123,7 @@ export const WORLD_ROUTES: readonly OfficialRoute[] = [
       url: "https://www.gov.cn/xinwen/2023-03/14/content_5746569.htm",
       readOn: "2026-12-01",
     },
-    alsoRequired: [
-      "The 30 signatures are of NPC deputies, not citizens; alternatively one delegation",
-    ],
+    alsoRequired: ["citizens do not hold this right themselves"],
     quote: {
       text: "(Unofficial English rendering of the Chinese text read.) Art. 17: The Presidium of the NPC may submit bills to the NPC for deliberation at the session. The NPC Standing Committee, the State Council, the Central Military Commission, the National Supervisory Commission, the Supreme People's Court, the Supreme People's Procuratorate and the special committees of the NPC may submit bills to the NPC, and the Presidium decides to place them on the session agenda. Art. 18: A delegation or thirty or more deputies jointly may submit a bill to the NPC; the Presidium decides whether to place it on the agenda, or first refers it to the relevant special committee for deliberation and an opinion on whether to place it on the agenda, and then decides.",
       original:
@@ -138,8 +137,9 @@ export const WORLD_ROUTES: readonly OfficialRoute[] = [
     appliesTo: ["statute"],
     venue: "legislature",
     openTo: "members",
-    whoMaySign:
-      "The Council of Chairpersons; the State Council, the Central Military Commission, the National Supervisory Commission, the Supreme People's Court, the Supreme People's Procuratorate and the NPC special committees; ten or more members of the Standing Committee jointly. Citizens do not hold the right themselves.",
+    whoMaySign: "members of the NPC Standing Committee jointly",
+    alsoBy:
+      "the Council of Chairpersons, the State Council, the Central Military Commission, the National Supervisory Commission, the Supreme People's Court, the Supreme People's Procuratorate and the NPC special committees",
     signatures: {
       count: 10,
     },
@@ -152,7 +152,7 @@ export const WORLD_ROUTES: readonly OfficialRoute[] = [
       url: "https://www.gov.cn/xinwen/2023-03/14/content_5746569.htm",
       readOn: "2026-12-01",
     },
-    alsoRequired: ["The 10 signatures are of Standing Committee members, not citizens"],
+    alsoRequired: ["citizens do not hold this right themselves"],
     quote: {
       text: "(Unofficial English rendering of the Chinese text read.) Art. 29: The Council of Chairpersons may submit bills to the Standing Committee ... The State Council, the Central Military Commission, the National Supervisory Commission, the Supreme People's Court, the Supreme People's Procuratorate and the special committees of the NPC may submit bills to the Standing Committee ... Art. 30: Ten or more members of the Standing Committee jointly may submit a bill to the Standing Committee; the Council of Chairpersons decides whether to place it on the agenda ... If it is not placed on the agenda, this shall be reported to the Standing Committee meeting or explained to the proposers.",
       original:
@@ -166,12 +166,13 @@ export const WORLD_ROUTES: readonly OfficialRoute[] = [
     appliesTo: ["constitution"],
     venue: "legislature",
     openTo: "members",
-    whoMaySign:
-      "The NPC Standing Committee, or more than one-fifth of NPC deputies. No referendum is provided. Citizens do not hold the right themselves.",
+    whoMaySign: "deputies to the National People's Congress",
+    alsoBy: "the NPC Standing Committee",
     signatures: {
       percent: 20,
-      of: "deputies to the National People's Congress (more than one-fifth)",
+      of: "all deputies (more than one fifth is needed)",
     },
+    alsoRequired: ["no referendum is provided", "citizens do not hold this right themselves"],
     window: null,
     outcome:
       "Adopted by a majority vote of more than two-thirds of all the deputies to the Congress.",
@@ -307,8 +308,7 @@ export const WORLD_ROUTES: readonly OfficialRoute[] = [
     appliesTo: ["statute", "constitution", "ordinance"],
     venue: "legislature",
     openTo: "everyone",
-    whoMaySign:
-      "Any person who desires to petition the National Assembly ('국회에 청원을 하려는 자'), registering on the electronic petition system; consent from 'the people' (국민)",
+    whoMaySign: "anyone (“the people”, 국민), on the National Assembly's e-petition system",
     signatures: {
       count: 50000,
     },
@@ -647,7 +647,7 @@ export const WORLD_ROUTES: readonly OfficialRoute[] = [
     appliesTo: ["ordinance"],
     venue: "legislature",
     openTo: "voters",
-    whoMaySign: "Persons entitled to vote for the local assembly and head (選挙権を有する者)",
+    whoMaySign: "persons entitled to vote for the local assembly and head (選挙権を有する者)",
     signatures: {
       percent: 2,
       of: "persons entitled to vote in the local government (one fiftieth)",
@@ -784,8 +784,9 @@ export const WORLD_ROUTES: readonly OfficialRoute[] = [
     appliesTo: ["statute"],
     venue: "legislature",
     openTo: "voters",
-    whoMaySign:
-      "citizens having the right to vote, not fewer than 50 thousand; also the President, the All-Belarusian People's Assembly, deputies of the House of Representatives, the Council of the Republic and the Government",
+    whoMaySign: "citizens having the right to vote",
+    alsoBy:
+      "the President, the All-Belarusian People's Assembly, deputies of the House of Representatives, the Council of the Republic and the Government",
     signatures: {
       count: 50000,
     },
@@ -816,8 +817,9 @@ export const WORLD_ROUTES: readonly OfficialRoute[] = [
     appliesTo: ["statute", "constitution"],
     venue: "voters",
     openTo: "voters",
-    whoMaySign:
-      "citizens having the right to vote: not fewer than 450 thousand, including not fewer than 30 thousand from each of the regions (oblasts) and the city of Minsk",
+    whoMaySign: "citizens having the right to vote",
+    alsoBy:
+      "the President, on his own initiative or on the proposal of the All-Belarusian People's Assembly or of both chambers of Parliament",
     signatures: {
       count: 450000,
     },
@@ -849,8 +851,9 @@ export const WORLD_ROUTES: readonly OfficialRoute[] = [
     appliesTo: ["constitution"],
     venue: "legislature",
     openTo: "voters",
-    whoMaySign:
-      "not fewer than 150 thousand citizens of the Republic of Belarus having the right to vote; also the President, the All-Belarusian People's Assembly, or not fewer than one third of the full membership of each chamber of Parliament",
+    whoMaySign: "citizens of the Republic of Belarus having the right to vote",
+    alsoBy:
+      "the President, the All-Belarusian People's Assembly, or one third of the full membership of each chamber of Parliament",
     signatures: {
       count: 150000,
     },
@@ -1030,8 +1033,7 @@ export const WORLD_ROUTES: readonly OfficialRoute[] = [
     appliesTo: ["statute"],
     venue: "legislature",
     openTo: "everyone",
-    whoMaySign:
-      "anyone (jedermann), individually or jointly; co-signers need a valid e-mail address (online) or may support by post",
+    whoMaySign: "anyone (jedermann), online with a valid e-mail address or by post",
     signatures: {
       count: 30000,
     },
@@ -1386,7 +1388,7 @@ export const WORLD_ROUTES: readonly OfficialRoute[] = [
     appliesTo: ["ordinance", "other"],
     venue: "legislature",
     openTo: "voters",
-    whoMaySign: "a person entitled to vote for the Amsterdam council (kiesgerechtigde)",
+    whoMaySign: "people entitled to vote for the Amsterdam council (kiesgerechtigden)",
     signatures: {
       count: 200,
     },
@@ -1419,7 +1421,7 @@ export const WORLD_ROUTES: readonly OfficialRoute[] = [
     appliesTo: ["ordinance", "other"],
     venue: "voters",
     openTo: "voters",
-    whoMaySign: "3 to 7 initiators and supporters entitled to vote for the Amsterdam council",
+    whoMaySign: "people entitled to vote for the Amsterdam council, 3 to 7 of them as initiators",
     signatures: {
       count: 10000,
     },
@@ -1456,7 +1458,7 @@ export const WORLD_ROUTES: readonly OfficialRoute[] = [
     appliesTo: ["ordinance", "other"],
     venue: "voters",
     openTo: "voters",
-    whoMaySign: "3 to 7 initiators and supporters entitled to vote for the Amsterdam council",
+    whoMaySign: "people entitled to vote for the Amsterdam council, 3 to 7 of them as initiators",
     signatures: {
       count: 1000,
     },
@@ -1666,7 +1668,7 @@ export const WORLD_ROUTES: readonly OfficialRoute[] = [
     venue: "legislature",
     openTo: "everyone",
     whoMaySign:
-      "signatories aged 16 or over giving name, first name, date of birth and domicile (residence in Wallonia not stated)",
+      "people aged 16 or over giving name, first name, date of birth and domicile (residence in Wallonia not stated)",
     signatures: {
       count: 1000,
     },
@@ -2117,11 +2119,12 @@ export const WORLD_ROUTES: readonly OfficialRoute[] = [
     appliesTo: ["constitution"],
     venue: "legislature",
     openTo: "voters",
-    whoMaySign:
-      "one third of the members of the Legislative Assembly; the Governor; more than half of the Municipal Chambers; or at least 2.5% of the state electorate",
+    whoMaySign: "the State's electors",
+    alsoBy:
+      "one third of the members of the Legislative Assembly, the Governor, or more than half of the Municipal Chambers",
     signatures: {
       percent: 2.5,
-      of: "state electorate, distributed over at least forty Municipalities, with no less than one per cent of the electors of each",
+      of: "the state electorate, distributed over at least forty municipalities, with no less than one per cent of the electors of each",
     },
     window: null,
     outcome: "promulgated by the Board of the Legislative Assembly",
@@ -2830,11 +2833,12 @@ export const WORLD_ROUTES: readonly OfficialRoute[] = [
     appliesTo: ["ordinance", "other"],
     venue: "voters",
     openTo: "voters",
-    whoMaySign:
-      "citizens entitled to vote in the commune (also: the mayor with the council's agreement, two thirds of councillors, or the civil-society council ratified by two thirds of councillors)",
+    whoMaySign: "citizens entitled to vote in the commune",
+    alsoBy:
+      "the mayor with the council's agreement, two thirds of the councillors, or the civil-society council ratified by two thirds of the councillors",
     signatures: {
       percent: 10,
-      of: "citizens who voted in the last municipal election (as of 31 December of the previous year), signing before a notary or Civil Registry officer",
+      of: "citizens who voted in the last municipal election (as of 31 December of the previous year)",
     },
     window: null,
     outcome:
@@ -2847,6 +2851,7 @@ export const WORLD_ROUTES: readonly OfficialRoute[] = [
       readOn: "2026-12-01",
     },
     alsoRequired: [
+      "signatures are given before a notary or Civil Registry officer",
       "matters of local administration within municipal competence: specific investments, the communal development plan, the regulatory plan, or others of local interest (Art. 99)",
       "the mayor issues the convening decree within ten days; the vote is held 120 days after its publication (Art. 101)",
       "not in the 8 months before or 2 months after any popular election, nor in a municipal-election year, nor on the same matter twice in a mayoral term (Art. 102)",
@@ -2891,8 +2896,7 @@ export const WORLD_ROUTES: readonly OfficialRoute[] = [
     appliesTo: ["statute"],
     venue: "voters",
     openTo: "voters",
-    whoMaySign:
-      "Started by one fifth of the members of Parliament; supported by one tenth of the voters registered on the electoral lists",
+    whoMaySign: "voters registered on the electoral lists",
     signatures: {
       percent: 10,
       of: "voters registered on the electoral lists",
@@ -2958,7 +2962,7 @@ export const WORLD_ROUTES: readonly OfficialRoute[] = [
     appliesTo: ["statute", "ordinance"],
     venue: "authorities",
     openTo: "everyone",
-    whoMaySign: "Petitioners, under the conditions of an organic law",
+    whoMaySign: "anyone, under the conditions of an organic law (not read)",
     signatures: {
       count: 150000,
     },
@@ -2987,7 +2991,7 @@ export const WORLD_ROUTES: readonly OfficialRoute[] = [
     appliesTo: ["statute"],
     venue: "legislature",
     openTo: "everyone",
-    whoMaySign: "Signatories identified through FranceConnect (per the Senate petitions site)",
+    whoMaySign: "signatories identified through FranceConnect",
     signatures: {
       count: 100000,
     },
@@ -3065,11 +3069,10 @@ export const WORLD_ROUTES: readonly OfficialRoute[] = [
     appliesTo: ["ordinance"],
     venue: "authorities",
     openTo: "voters",
-    whoMaySign:
-      "In a commune, one tenth of the voters registered on the electoral lists; in the other collectivités territoriales, one twentieth of the voters",
+    whoMaySign: "voters registered on the electoral lists",
     signatures: {
       percent: 10,
-      of: "voters registered in the commune (5% — one twentieth — in other collectivités territoriales)",
+      of: "the voters of a commune (5%, one twentieth, in the other collectivités territoriales)",
     },
     window: null,
     outcome:
@@ -3328,7 +3331,7 @@ export const WORLD_ROUTES: readonly OfficialRoute[] = [
     appliesTo: ["statute"],
     venue: "legislature",
     openTo: "voters",
-    whoMaySign: "Citizens registered on the electoral lists",
+    whoMaySign: "citizens registered on the electoral lists",
     signatures: {
       count: 50000,
     },
@@ -3362,7 +3365,8 @@ export const WORLD_ROUTES: readonly OfficialRoute[] = [
     appliesTo: ["statute"],
     venue: "voters",
     openTo: "voters",
-    whoMaySign: "Voters (or five Regional Councils)",
+    whoMaySign: "voters",
+    alsoBy: "five Regional Councils",
     signatures: {
       count: 500000,
     },
@@ -3419,9 +3423,9 @@ export const WORLD_ROUTES: readonly OfficialRoute[] = [
     name: "Amending the Constitution (and the confirmatory referendum)",
     appliesTo: ["constitution"],
     venue: "legislature",
-    openTo: "members",
-    whoMaySign:
-      "Adopted by each Chamber; a referendum may be requested by one fifth of the members of a Chamber, 500,000 voters or five Regional Councils",
+    openTo: "voters",
+    whoMaySign: "voters, within three months of publication",
+    alsoBy: "one fifth of the members of a Chamber, or five Regional Councils",
     signatures: {
       count: 500000,
     },
@@ -3513,7 +3517,8 @@ export const WORLD_ROUTES: readonly OfficialRoute[] = [
     appliesTo: ["constitution"],
     venue: "voters",
     openTo: "voters",
-    whoMaySign: "One fiftieth of the region's voters, or one fifth of the Regional Council",
+    whoMaySign: "voters of the Region",
+    alsoBy: "one fifth of the Regional Council",
     signatures: {
       percent: 2,
       of: "voters of the Region (one fiftieth)",
@@ -3634,8 +3639,9 @@ export const WORLD_ROUTES: readonly OfficialRoute[] = [
     appliesTo: ["statute"],
     venue: "legislature",
     openTo: "voters",
-    whoMaySign:
-      "At least 5,000 voters of the Region; or at least ten communes or communes with at least 50,000 inhabitants; a province; the metropolitan city",
+    whoMaySign: "voters of the Region",
+    alsoBy:
+      "at least ten communes, or communes with at least 50,000 inhabitants, a province, or the metropolitan city",
     signatures: {
       count: 5000,
     },
@@ -3666,11 +3672,10 @@ export const WORLD_ROUTES: readonly OfficialRoute[] = [
     appliesTo: ["statute", "ordinance"],
     venue: "voters",
     openTo: "voters",
-    whoMaySign:
-      "At least 3.5% of those registered on the electoral lists of the last regional election",
+    whoMaySign: "people registered on the electoral lists of the last regional election",
     signatures: {
       percent: 3.5,
-      of: "registered on the electoral lists of the last regional elections",
+      of: "those registered on the electoral lists of the last regional election",
     },
     window: null,
     outcome:
@@ -3733,8 +3738,8 @@ export const WORLD_ROUTES: readonly OfficialRoute[] = [
     appliesTo: ["statute"],
     venue: "voters",
     openTo: "voters",
-    whoMaySign:
-      "The Sardinian people (law initiative); for the form-of-government law: one fiftieth of the Region's voters or one fifth of the Regional Council",
+    whoMaySign: "voters of the Region",
+    alsoBy: "one fifth of the Regional Council",
     signatures: {
       percent: 2,
       of: "voters of the Region (one fiftieth), for a referendum on the form-of-government law",
@@ -3752,6 +3757,7 @@ export const WORLD_ROUTES: readonly OfficialRoute[] = [
       readOn: "2026-12-01",
     },
     alsoRequired: [
+      "the initiative of laws also belongs to the Sardinian people (Statute Art. 28)",
       "the form-of-government ('statutory') law regulates the popular initiative and the regional abrogative, propositive and consultative referendum",
       "if that law passed with two thirds of the Council, the referendum needs one thirtieth of those entitled to vote",
     ],
@@ -3770,7 +3776,8 @@ export const WORLD_ROUTES: readonly OfficialRoute[] = [
     appliesTo: ["constitution"],
     venue: "legislature",
     openTo: "voters",
-    whoMaySign: "Also the Regional Council or at least 20,000 voters",
+    whoMaySign: "voters",
+    alsoBy: "the Regional Council",
     signatures: {
       count: 20000,
     },
@@ -3835,8 +3842,8 @@ export const WORLD_ROUTES: readonly OfficialRoute[] = [
     appliesTo: ["statute"],
     venue: "voters",
     openTo: "voters",
-    whoMaySign:
-      "For a referendum on the provincial form-of-government law: one fiftieth of the voters or one fifth of the Provincial Council",
+    whoMaySign: "voters of the Province",
+    alsoBy: "one fifth of the Provincial Council",
     signatures: {
       percent: 2,
       of: "voters of the Province (one fiftieth)",
@@ -4010,8 +4017,8 @@ export const WORLD_ROUTES: readonly OfficialRoute[] = [
     appliesTo: ["statute"],
     venue: "legislature",
     openTo: "everyone",
-    whoMaySign:
-      "Bürgerinitiative: at least 500 Austrian citizens aged 16 or over at the time of support; the first signatory must be on the electoral register. Petition: handed in by a member of the Nationalrat",
+    whoMaySign: "Austrian citizens aged 16 or over (the first signatory on the electoral register)",
+    alsoBy: "a member of the Nationalrat, as a petition",
     signatures: {
       count: 500,
     },
@@ -4121,8 +4128,8 @@ export const WORLD_ROUTES: readonly OfficialRoute[] = [
     appliesTo: ["statute"],
     venue: "legislature",
     openTo: "voters",
-    whoMaySign:
-      "At least 7,500 persons entitled to vote for the Landtag, or at least 40 municipalities, or the City of Innsbruck by municipal council resolution",
+    whoMaySign: "persons entitled to vote for the Landtag",
+    alsoBy: "at least 40 municipalities, or the City of Innsbruck, by council resolution",
     signatures: {
       count: 7500,
     },
@@ -4154,8 +4161,8 @@ export const WORLD_ROUTES: readonly OfficialRoute[] = [
     appliesTo: ["statute"],
     venue: "voters",
     openTo: "voters",
-    whoMaySign:
-      "The Landtag, or at least 7,500 persons entitled to vote for the Landtag, or at least 40 municipalities by council resolution",
+    whoMaySign: "persons entitled to vote for the Landtag",
+    alsoBy: "the Landtag, or at least 40 municipalities by council resolution",
     signatures: {
       count: 7500,
     },
@@ -4187,8 +4194,9 @@ export const WORLD_ROUTES: readonly OfficialRoute[] = [
     appliesTo: ["statute", "ordinance"],
     venue: "voters",
     openTo: "voters",
-    whoMaySign:
-      "Land-wide: the Landtag, or at least 7,500 persons entitled to vote for the Landtag, or at least 40 municipalities; in part of the Land: 25% of the voters with main residence there, or the municipalities there",
+    whoMaySign: "persons entitled to vote for the Landtag",
+    alsoBy:
+      "the Landtag, or at least 40 municipalities; for part of the Land, 25% of its voters with main residence there, or its municipalities",
     signatures: {
       count: 7500,
     },
@@ -4277,7 +4285,7 @@ export const WORLD_ROUTES: readonly OfficialRoute[] = [
     venue: "voters",
     openTo: "voters",
     whoMaySign:
-      "Persons registered in the register of parliamentary electors for the constituency (aged 18 or over on the last day of the signing period)",
+      "persons registered in the register of parliamentary electors for the constituency (aged 18 or over on the last day of the signing period)",
     signatures: {
       percent: 10,
       of: "eligible registered electors in the constituency",
@@ -4412,7 +4420,7 @@ export const WORLD_ROUTES: readonly OfficialRoute[] = [
     venue: "legislature",
     openTo: "everyone",
     whoMaySign:
-      "Created only by people or organisations with an address in Wales; 2 supporters needed; anyone may sign once",
+      "anyone, once (a person or organisation with an address in Wales creates it, with 2 supporters)",
     signatures: {
       count: 250,
     },
@@ -4550,8 +4558,7 @@ export const WORLD_ROUTES: readonly OfficialRoute[] = [
     appliesTo: ["statute"],
     venue: "legislature",
     openTo: "voters",
-    whoMaySign:
-      "Spanish citizens of age registered in the electoral roll (Censo Electoral); a Promoting Commission (Comisión Promotora) files the text",
+    whoMaySign: "Spanish citizens of age on the electoral roll (Censo Electoral)",
     signatures: {
       count: 500000,
     },
@@ -4568,6 +4575,7 @@ export const WORLD_ROUTES: readonly OfficialRoute[] = [
       readOn: "2026-12-01",
     },
     alsoRequired: [
+      "a Promoting Commission (Comisión Promotora) files the text",
       "Admission by the Bureau of the Congress (15 days) before collection",
       "Window may be extended by 3 months for force majeure",
       "Signatures may also be collected electronically",
@@ -4697,11 +4705,15 @@ export const WORLD_ROUTES: readonly OfficialRoute[] = [
     appliesTo: ["statute"],
     venue: "authorities",
     openTo: "members",
-    whoMaySign:
-      "The President of the Government, the Defender of the People (Defensor del Pueblo), 50 Deputies, 50 Senators, the executive bodies of the Self-governing Communities and, where applicable, their Assemblies. Individuals may lodge a recurso de amparo for violation of rights, not this appeal.",
+    whoMaySign: "members of Congress (or 50 Senators)",
+    alsoBy:
+      "the President of the Government, the Defender of the People (Defensor del Pueblo), and the executive body of a Self-governing Community and, where applicable, its Assembly",
     signatures: {
       count: 50,
     },
+    alsoRequired: [
+      "individuals may lodge a recurso de amparo for their own rights, not this appeal",
+    ],
     window: null,
     outcome:
       "The Constitutional Court decides; a declaration of unconstitutionality affects the law (Art. 161.1.a).",
@@ -4818,7 +4830,9 @@ export const WORLD_ROUTES: readonly OfficialRoute[] = [
     venue: "voters",
     openTo: "voters",
     whoMaySign:
-      "Initiative: the Parliament of Catalonia (on a proposal of one fifth of its Deputies) and the Government of the Generalitat (and, for Titles other than I and II, also the Cortes Generales). Citizens of Catalonia with the right to vote (300,000 accredited signatures) or at least 20% of municipal plenaries representing at least 20% of the population may propose that Parliament exercise the initiative.",
+      "citizens of Catalonia with the right to vote, asking Parliament to exercise the initiative",
+    alsoBy:
+      "one fifth of the Deputies of the Parliament of Catalonia, the Government of the Generalitat, or 20% of municipal plenaries representing 20% of the population (and, for Titles other than I and II, the Cortes Generales)",
     signatures: {
       count: 300000,
     },
@@ -4852,7 +4866,7 @@ export const WORLD_ROUTES: readonly OfficialRoute[] = [
     appliesTo: ["ordinance", "other"],
     venue: "authorities",
     openTo: "voters",
-    whoMaySign: "Residents (vecinos) entitled to vote in municipal elections",
+    whoMaySign: "residents (vecinos) entitled to vote in municipal elections",
     signatures: {
       percent: 10,
       of: "residents of the municipality (20% up to 5,000 inhabitants; 15% from 5,001 to 20,000; 10% from 20,001)",
@@ -4941,8 +4955,7 @@ export const WORLD_ROUTES: readonly OfficialRoute[] = [
     appliesTo: ["statute", "other"],
     venue: "legislature",
     openTo: "voters",
-    whoMaySign:
-      "Anyone with the right to vote in Folketing elections (identified with MitID); 3 to 10 co-sponsors with voting rights must confirm within 14 days",
+    whoMaySign: "people with the right to vote in Folketing elections (identified with MitID)",
     signatures: {
       count: 50000,
     },
@@ -4959,6 +4972,7 @@ export const WORLD_ROUTES: readonly OfficialRoute[] = [
       readOn: "2026-12-01",
     },
     alsoRequired: [
+      "3 to 10 co-sponsors with voting rights must confirm within 14 days",
       "A proposal whose compatibility with the Constitution is unclear is marked with a note and may not be introduced even with 50,000 supporters",
     ],
     quote: {
@@ -5167,8 +5181,7 @@ export const WORLD_ROUTES: readonly OfficialRoute[] = [
     appliesTo: ["statute"],
     venue: "legislature",
     openTo: "voters",
-    whoMaySign:
-      "Finnish citizens entitled to vote; started by at least five such citizens (the persons responsible)",
+    whoMaySign: "Finnish citizens entitled to vote",
     signatures: {
       count: 50000,
     },
@@ -5185,6 +5198,7 @@ export const WORLD_ROUTES: readonly OfficialRoute[] = [
       readOn: "2026-12-01",
     },
     alsoRequired: [
+      "started by at least five such citizens (the persons responsible)",
       "Contains a bill or a proposal to start drafting legislation, with reasons; one subject only",
       "Signatures verified by the Digital and Population Data Services Agency",
       "Submitted to Parliament within one year of the Agency's decision, or it lapses",
@@ -5355,7 +5369,7 @@ export const WORLD_ROUTES: readonly OfficialRoute[] = [
     appliesTo: ["other"],
     venue: "voters",
     openTo: "everyone",
-    whoMaySign: "Residents of the municipality aged at least 15",
+    whoMaySign: "residents of the municipality aged at least 15",
     signatures: {
       percent: 4,
       of: "residents of the municipality aged at least 15",
@@ -5518,11 +5532,12 @@ export const WORLD_ROUTES: readonly OfficialRoute[] = [
     venue: "voters",
     openTo: "voters",
     whoMaySign:
-      "Members of the municipality or region entitled to vote under the Municipal Referendums Act (1994:692); handwritten signatures with name, personal identity number and address",
+      "members of the municipality or region entitled to vote (Municipal Referendums Act 1994:692)",
     signatures: {
       percent: 10,
       of: "members of the municipality or region entitled to vote",
     },
+    alsoRequired: ["handwritten signatures with name, personal identity number and address"],
     window: {
       months: 6,
     },
@@ -5631,7 +5646,7 @@ export const WORLD_ROUTES: readonly OfficialRoute[] = [
     appliesTo: ["ordinance", "other"],
     venue: "authorities",
     openTo: "everyone",
-    whoMaySign: "The inhabitants of the municipality or county authority",
+    whoMaySign: "inhabitants of the municipality or county authority",
     signatures: {
       percent: 2,
       of: "inhabitants (300 signatures in a municipality or 500 in a county always suffice)",

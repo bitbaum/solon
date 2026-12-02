@@ -935,7 +935,7 @@
     "change": {
       "title": "Comment son droit est modifié",
       "intro": "Les voies officielles par lesquelles les personnes auxquelles il s'applique, et pas seulement le législateur, peuvent modifier le droit ici, d'après les dispositions qui les fixent.",
-      "localTitle": "Comment une partie de {place} obtient davantage de voix",
+      "localTitle": "Comment une partie du pays obtient davantage de voix",
       "localIntro": "Les voies par lesquelles un État fédéré, une région, une île ou une commune obtient davantage de compétences propres, un statut ou un vote qui lui est propre, selon le droit du pays lui-même.",
       "examplesTitle": "Lieux qui en ont pris une",
       "exampleSource": "le texte"
@@ -1569,6 +1569,7 @@
       "chain": "Chaque proposition et chaque soutien est une entrée d'une même chaîne de hachage que chacun peut vérifier.",
       "chainLink": "Lire la chaîne",
       "routeShare": "Signatures de {who} égales à {percent} % de {of}",
+      "routeAlsoBy": "Peut aussi être engagée, sans signatures, par {who}",
       "realHere": "Ce qu'il faut ici pour que cela devienne réalité",
       "caseRoutes": "Si vous avez vous-même reçu une amende",
       "caseRoutesIntro": "Ces voies ne changent pas la loi. Elles permettent à une personne de contester une amende infligée en vertu de celle-ci.",

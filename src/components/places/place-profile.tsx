@@ -146,7 +146,14 @@ export default function PlaceProfile({
         {/* The reference parts, a row each until asked for. */}
         {(routesAlong(law).length > 0 || view.parts.length > 0) && (
           <div className="space-y-3">
-            {routesAlong(law).length > 0 && <PlaceRoutes law={law} locale={locale} t={t} />}
+            {routesAlong(law).length > 0 && (
+              <PlaceRoutes
+                law={law}
+                locale={locale}
+                t={t}
+                here={[view.name, ...view.otherNames.map((n) => n.name)]}
+              />
+            )}
             {view.parts.length > 0 && <PlaceParts view={view} t={t} />}
           </div>
         )}

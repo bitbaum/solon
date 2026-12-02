@@ -935,7 +935,7 @@
     "change": {
       "title": "Come si cambia il suo diritto",
       "intro": "Le vie ufficiali con cui le persone a cui si applica, non solo il legislatore, possono cambiare il diritto qui, secondo le disposizioni che le stabiliscono.",
-      "localTitle": "Come una parte di {place} ottiene più voce in capitolo",
+      "localTitle": "Come una parte del Paese ottiene più voce in capitolo",
       "localIntro": "Le vie per cui uno Stato federato, una regione, un'isola o un comune ottiene più competenze proprie, uno statuto o un voto proprio, secondo il diritto del Paese stesso.",
       "examplesTitle": "Luoghi che ne hanno percorsa una",
       "exampleSource": "il testo"
@@ -1569,6 +1569,7 @@
       "chain": "Ogni proposta e ogni sostegno è una voce di un'unica catena di hash che chiunque può verificare.",
       "chainLink": "Leggi la catena",
       "routeShare": "Firme di {who} pari al {percent}% di {of}",
+      "routeAlsoBy": "Può essere avviata anche, senza firme, da {who}",
       "realHere": "Che cosa serve qui perché diventi realtà",
       "caseRoutes": "Se avete ricevuto voi stessi una multa",
       "caseRoutesIntro": "Queste vie non cambiano la legge. Servono a una persona per contestare una multa inflitta in base a essa.",
