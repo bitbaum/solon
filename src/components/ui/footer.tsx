@@ -1,5 +1,6 @@
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
+import SupportSolon from "@/components/site/support-solon";
 import Logo from "./logo";
 import { ECOSYSTEM_PILLARS, SOLON_GITHUB_URL } from "@/lib/config/ecosystem";
 import { CONTACT_EMAIL, SITE_SECTIONS } from "@/lib/site-config";
@@ -27,6 +28,9 @@ export default function Footer() {
             >
               {CONTACT_EMAIL}
             </a>
+            <div className="mt-8">
+              <SupportSolon variant="footer" />
+            </div>
           </div>
           {SITE_SECTIONS.map((section) => (
             <div key={section.key}>

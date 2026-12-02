@@ -3355,5 +3355,11 @@
     "none": "not added yet",
     "why": "Add an email so Solon can send you sign-in links and updates.",
     "add": "Add an email"
+  },
+  "Support": {
+    "title": "Support Solon",
+    "body": "Solon stays free to read: the law, the statistics, and Ask the law. Keeping every act, every amendment, and the numbers beside them is not free. If this is useful, please support Solon. Today that is a Bitcoin donation, not a subscription. Francs and cards aren't available yet.",
+    "footer": "Solon stays free to read. If it is useful, please support it with a Bitcoin donation through OrangeCat.",
+    "button": "Support Solon on OrangeCat"
   }
 }

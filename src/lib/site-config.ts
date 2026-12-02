@@ -197,6 +197,10 @@ export const PRIMARY_NAV = MENU.map(({ key, href }) => ({ key, href }));
 
 export const HIRE_HREF = "/hire";
 
+/** Solon's own OrangeCat project, at its pay section: support runs through OrangeCat. */
+export const SUPPORT_HREF =
+  "https://www.orangecat.ch/projects/d380535d-58c9-4a8c-9c57-c073f5111be8#pay";
+
 /**
  * Where this site actually serves. Next resolves the generated og:image against
  * `metadataBase`; without it the tag is emitted as http://localhost:3000/... —
