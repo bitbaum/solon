@@ -42,13 +42,25 @@ export default async function OfficialRoutes({
    * Where a part of the country gets more say: its heading, intro and the
    * places that took such a route. Without it, local routes stand with the rest.
    */
-  local?: { title: string; intro: string; examples?: ReactNode };
+  local?: {
+    title: string;
+    intro: string;
+    examples?: ReactNode;
+    /** A route that concerns the page's own place, shown first. */
+    isHere?: (route: OfficialRoute) => boolean;
+  };
 }) {
   const t = await getTranslations({ locale, namespace: "Amend.amendment" });
   const format = await getFormatter({ locale });
   const apart = (r: OfficialRoute) => !!local && !!r.local;
   const lawRoutes = routes.filter((r) => r.purpose !== "case" && !apart(r));
-  const localRoutes = routes.filter(apart);
+  const here = local?.isHere ?? (() => false);
+  // The page's own place first; otherwise the order the sources give.
+  const localRoutes = routes
+    .filter(apart)
+    .map((r, i) => ({ r, i, first: here(r) ? 0 : 1 }))
+    .sort((a, b) => a.first - b.first || a.i - b.i)
+    .map(({ r }) => r);
   const caseRoutes = routes.filter((r) => r.purpose === "case");
 
   const routeCard = (raw: OfficialRoute) => {
@@ -80,6 +92,9 @@ export default async function OfficialRoutes({
                 : t("routeWindowDays", { days: route.window.days })
             }`}
         </p>
+        {route.alsoBy && (
+          <p className="text-sm text-fg-secondary">{t("routeAlsoBy", { who: route.alsoBy })}</p>
+        )}
         {route.alsoRequired && route.alsoRequired.length > 0 && (
           <ul className="list-disc space-y-1 pl-5 text-sm text-fg-secondary [overflow-wrap:anywhere]">
             {route.alsoRequired.map((requirement) => (

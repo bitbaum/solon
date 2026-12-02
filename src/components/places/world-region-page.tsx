@@ -73,7 +73,9 @@ export default function WorldRegionPage({
 
         <PlaceFigures figures={figures} place={name} locale={locale} t={t} />
 
-        {routesAlong(law).length > 0 && <PlaceRoutes law={law} locale={locale} t={t} />}
+        {routesAlong(law).length > 0 && (
+          <PlaceRoutes law={law} locale={locale} t={t} here={[name]} />
+        )}
 
         {budget && <BudgetLinkCard {...budget} />}
 

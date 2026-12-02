@@ -21,14 +21,21 @@ export const routesAlong = (law: readonly PlaceLaw[]) =>
     .map((a) => ({ authority: a, routes: routesOfAuthority(a.key) }))
     .filter((a) => a.routes.length > 0);
 
+/** Whether a text names one of the place's own names (a route's `concerns`, an example's place). */
+const namesHere = (text: string | undefined, here: readonly string[]) =>
+  !!text && here.some((n) => n.length >= 4 && text.toLowerCase().includes(n.toLowerCase()));
+
 export async function PlaceRoutes({
   law,
   locale,
   t,
+  here = [],
 }: {
   law: readonly PlaceLaw[];
   locale: Locale;
   t: PlacesTranslator;
+  /** The page's own place, by its names: its routes and examples come first. */
+  here?: readonly string[];
 }) {
   const withRoutes = routesAlong(law);
   if (withRoutes.length === 0) return null;
@@ -40,7 +47,10 @@ export async function PlaceRoutes({
     <Disclosure id="place-routes" title={t("change.title")} hint={names.join(" · ")}>
       <p className="mb-0 text-fg-secondary">{t("change.intro")}</p>
       {withRoutes.map(({ authority, routes }) => {
-        const examples = LOCAL_SAY_EXAMPLES.filter((e) => e.country === authority.key);
+        const examples = LOCAL_SAY_EXAMPLES.filter((e) => e.country === authority.key)
+          .map((e, i) => ({ e, i, first: namesHere(e.place, here) ? 0 : 1 }))
+          .sort((a, b) => a.first - b.first || a.i - b.i)
+          .map(({ e }) => e);
         return (
           <div key={authority.key} className="space-y-3">
             {withRoutes.length > 1 && (
@@ -51,8 +61,9 @@ export async function PlaceRoutes({
               locale={locale}
               heading={false}
               local={{
-                title: t("change.localTitle", { place: authority.name }),
+                title: t("change.localTitle"),
                 intro: t("change.localIntro"),
+                isHere: (r) => namesHere(r.concerns, here),
                 examples: examples.length > 0 && (
                   <div className="space-y-2">
                     <h4 className="text-sm font-semibold text-fg-secondary">

@@ -935,7 +935,7 @@
     "change": {
       "title": "Wie sein Recht geändert wird",
       "intro": "Die amtlichen Wege, auf denen die Menschen, für die es gilt, und nicht nur das Parlament, das Recht hier ändern können, aus den Bestimmungen, die sie festlegen.",
-      "localTitle": "Wie ein Teil von {place} mehr Mitsprache erhält",
+      "localTitle": "Wie ein Teil des Landes mehr Mitsprache erhält",
       "localIntro": "Die Wege, auf denen ein Gliedstaat, eine Region, eine Insel oder eine Gemeinde nach dem eigenen Recht des Landes mehr eigene Befugnisse, ein eigenes Statut oder eine eigene Abstimmung erhält.",
       "examplesTitle": "Orte, die einen davon gegangen sind",
       "exampleSource": "der Text"
@@ -1364,6 +1364,7 @@
       "chain": "Jeder Vorschlag und jede Unterstützung ist ein Eintrag in einer einzigen Hashkette, die jede Person überprüfen kann.",
       "chainLink": "Die Kette lesen",
       "routeShare": "Unterschriften von {who} im Umfang von {percent} % von {of}",
+      "routeAlsoBy": "Auch ohne Unterschriften einzuleiten durch {who}",
       "realHere": "Was es hier braucht, damit es Wirklichkeit wird",
       "caseRoutes": "Wenn Sie selbst gebüsst wurden",
       "caseRoutesIntro": "Diese Wege ändern das Gesetz nicht. Mit ihnen wehrt sich eine Person gegen eine Busse, die nach ihm ausgesprochen wurde.",
