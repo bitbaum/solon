@@ -72,3 +72,48 @@ describe("Places batch files that hold a whole pack", () => {
     },
   );
 });
+
+describe("Italy's pack file", () => {
+  const italy = packFiles.find((f) => f.pack.key === "italy")!;
+  const byRef = new Map(italy.batch.jurisdictions.map((j) => [refKey(j.ref), j]));
+  const parent = new Map(partOf(italy.batch).map((e) => [e.childId, e.parentId]));
+  const chain = (ref: string) => {
+    const names: string[] = [];
+    for (let at: string | undefined = ref; at; at = parent.get(at)) {
+      names.push(byRef.get(at)!.names[0]!.name);
+    }
+    return names;
+  };
+  const comune = (code: string) => refKey({ scheme: "it_istat_code", value: code });
+  const count = (level: string) =>
+    italy.batch.jurisdictions.filter((j) => j.levelKey === level).length;
+
+  it("holds ISTAT's 20 regions, 110 units and 7,894 comuni of 2 December 2026", () => {
+    expect([count("regione"), count("supra_municipal"), count("comune")]).toEqual([20, 110, 7894]);
+  });
+
+  it("keeps every region by the ISO 3166-2 code the world pack held it by", () => {
+    const regions = italy.batch.jurisdictions.filter((j) => j.levelKey === "regione");
+    expect(regions.map((j) => j.ref.value).sort()).toEqual(
+      ["21", "23", "25", "32", "34", "36", "42", "45", "52", "55"]
+        .concat(["57", "62", "65", "67", "72", "75", "77", "78", "82", "88"])
+        .map((n) => `IT-${n}`),
+    );
+  });
+
+  it("puts Genova, Cagliari and Bolzano/Bozen in their unit and region", () => {
+    expect(chain(comune("010025"))).toEqual(["Genova", "Genova", "Liguria", "Italia"]);
+    expect(chain(comune("118006"))).toEqual(["Cagliari", "Cagliari", "Sardegna", "Italia"]);
+    expect(chain(comune("021008"))).toEqual([
+      "Bolzano",
+      "Bolzano/Bozen",
+      "Trentino-Alto Adige/Südtirol",
+      "Italia",
+    ]);
+    const bolzano = byRef.get(comune("021008"))!.names.filter((n) => n.nameType === "self");
+    expect(bolzano.map((n) => [n.locale, n.name])).toEqual([
+      ["it", "Bolzano"],
+      ["de", "Bozen"],
+    ]);
+  });
+});

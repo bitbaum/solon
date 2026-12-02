@@ -1876,6 +1876,37 @@ export const SOURCES: readonly SourceInput[] = [
     packs: ["chile"],
   },
   {
+    // Italy's places, from ISTAT's SITUAS (situas.istat.it), the list "at the current date" that
+    // ISTAT's page "Codici statistici delle unità amministrative territoriali" points to, read
+    // 2026-12-02 for 02/12/2026 (situas-servizi.istat.it/publish/reportspooljson, reports 68, 64
+    // and 61): 20 regions (5 of special statute), 110 supra-municipal units (83 provinces, 15
+    // metropolitan cities, 6 free municipal consortia, 2 autonomous provinces and Friuli-Venezia
+    // Giulia's 4 "unità non amministrative") and 7,894 comuni, each with its code, unit and region.
+    // Sardinia's units are those of Regional Law 7/2021 and the Regional Government's resolution
+    // 36/34 of 9 July 2025, recoded from 1 January 2026 (ISTAT's page). ISTAT's permalink file
+    // Elenco-comuni-italiani.csv still held 7,896 comuni and Sardinia's former units, so it is not
+    // used. Names as ISTAT writes them, a comune's in Italian and, where ISTAT gives it, in German,
+    // Ladin or Slovene beside it. ISTAT's terms: "tutti i contenuti pubblicati su questo sito sono
+    // soggetti alla licenza Creative Commons – Attribuzione – versione 4.0" (istat.it/note-legali).
+    // Wikidata items by ISTAT code (P635) or cadastral code (P806); a region's and, where the item
+    // carries the unit's code, a unit's ISO 3166-2 code (P300); their labels (CC0). Written by
+    // scripts/places/italy-units.py.
+    key: "it-istat-units",
+    publisher: "Italian National Institute of Statistics (ISTAT), SITUAS; Wikidata",
+    dataset:
+      "Statistical codes and names of the territorial units: regions, supra-municipal units and comuni",
+    homepage:
+      "https://www.istat.it/classificazione/codici-dei-comuni-delle-province-e-delle-regioni/",
+    licence: "CC-BY-4.0",
+    attribution: {
+      en: "Regions, provinces and comuni: Italian National Institute of Statistics (ISTAT), SITUAS, CC BY 4.0; names in other languages: Wikidata (CC0)",
+      it: "Regioni, province e comuni: Istituto nazionale di statistica (Istat), SITUAS, CC BY 4.0; nomi in altre lingue: Wikidata (CC0)",
+    },
+    cadence: "0 6 8 1 *",
+    adapter: "fixture",
+    packs: ["italy"],
+  },
+  {
     // The United States' fifty states and the District of Columbia, by state
     // FIPS code, with each one's ISO 3166-2 code (`US-` and the postal code
     // the list gives), from the Census Bureau's state code list

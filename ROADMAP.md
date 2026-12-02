@@ -234,6 +234,15 @@ world pack. Read on 2026-12-01; every source is named on the source in
 - [x] Chile: its 16 regions, 56 provinces and 345 communes by CUT code, from the Library of the National Congress's vector maps {#places-cl}
 - [ ] Chile: SUBDERE's own CUT list, for the spelling BCN leaves without accents ("Los Angeles", "Los Alamos"); www.subdere.gov.cl answered 418 {#places-cl-subdere}
 
+### Italy {#places-italy}
+
+Italy as a pack of its own, taking its country, its regions and the provinces the world pack held
+over from it. Read on 2026-12-02; the source is named in `src/lib/config/places/sources.ts`.
+
+- [x] Italy: its 20 regions (5 of special statute), 110 supra-municipal units (83 provinces, 15 metropolitan cities, 6 free municipal consortia, the autonomous provinces of Trento and Bolzano/Bozen, and Friuli-Venezia Giulia's 4 statistical units) and 7,894 comuni, from ISTAT's SITUAS at the current date, Sardinia's units as recoded from 1 January 2026; a comune's German, Ladin or Slovene name where ISTAT gives it {#places-it}
+- [ ] Italy: the Ladin names of South Tyrol's Ladin comuni and of the Fassa valley's other comuni, and the French "Aoste" for Aosta, each where a provincial or regional law gives it; ISTAT's list gives only Italian and one other name {#places-it-names}
+- [ ] Italy: SITUAS read by `places:fetch` on its own cadence in place of the fixture file, so a merger of comuni (as Castegnero Nanto on 21 February 2026) reaches the pages without a pull request {#places-it-fetch}
+
 ### Scope and order: what we load, where, and why {#law-scope}
 
 The goal is every law and regulation of every place. The way to get there is to
