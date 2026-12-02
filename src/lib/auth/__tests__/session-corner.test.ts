@@ -13,4 +13,11 @@ describe("the header's session corner", () => {
   it("offers sign in only once it is known nobody is signed in", () => {
     expect(sessionCorner({ isPending: false, data: null })).toBe("sign-in");
   });
+  it("stays neutral while a failed session request may still recover, never claiming sign in", () => {
+    expect(sessionCorner({ isPending: false, data: null, error: { status: 503 } })).toBe("pending");
+    expect(sessionCorner({ isPending: false, data: null, error: { status: 401 } })).toBe("sign-in");
+    expect(
+      sessionCorner({ isPending: false, data: null, error: { status: 503 }, givenUp: true }),
+    ).toBe("sign-in");
+  });
 });

@@ -90,3 +90,11 @@ describe("law counts", () => {
     ]);
   });
 });
+
+describe("the one count of laws in force", () => {
+  it("is the publisher's in-force acts plus those with no stated status", async () => {
+    const { inForceOf } = await import("../counts");
+    expect(inForceOf({ inForce: 5343, statusNotStated: 0 })).toBe(5343);
+    expect(inForceOf({ inForce: 10, statusNotStated: 2 })).toBe(12);
+  });
+});

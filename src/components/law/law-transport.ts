@@ -11,12 +11,16 @@ import {
   type ChatTransport,
   type ThinkingStep,
 } from "@bitbaum/chatkit/react";
+import { quietGuard } from "@/lib/chat/quiet-stream";
 import { textAttachmentsOf } from "@/lib/chat/attachments";
 import type { LawChatEvent } from "@/lib/chat/events";
 import { searchWords } from "@/lib/law/ask/activity";
 import type { Proposal } from "@/lib/law/ask/consult";
 import type { AskScope } from "@/lib/law/ask/scope";
 import type { SurveyPlace } from "@/lib/law/ask/survey";
+
+/** No byte from the server for this long ends the turn with the plain error and its Try again. */
+export const QUIET_MS = 75_000;
 
 type Citations = NonNullable<ChatMessageData["citations"]>;
 
@@ -93,55 +97,60 @@ export function lawTransport(
     let citations: Citations = {};
     let survey: SurveyPlace[] | undefined;
     let served: { model?: string; by?: "own" | "plan" | "free" } = {};
-    await readEventStream<LawChatEvent>(response.body, (event) => {
-      // The server's wording is English; the reader's own language is `words.failed`.
-      if (event.type === "error") throw new ChatTurnError(words.failed);
-      if (event.type === "restart") {
-        text = "";
-        turn.update({ text: "", steps: [...steps] });
-      }
-      if (event.type === "step") {
-        const label = words.step(event.step);
-        steps.push({ label });
-        turn.update({ status: label, steps: [...steps], text });
-      }
-      if (event.type === "activity") {
-        const [kind, ...rest] = event.label.split(":");
-        const detail = rest.join(":");
-        if (
-          kind === "web" ||
-          kind === "read" ||
-          kind === "law" ||
-          kind === "search" ||
-          kind === "tool"
-        ) {
-          const shown =
-            kind === "read"
-              ? hostOf(detail)
-              : kind === "search"
-                ? searchWords(detail)
-                : kind === "law"
-                  ? ""
-                  : detail;
-          steps.push({ label: words.activity(kind, shown) });
-          turn.update({ status: steps.at(-1)!.label, steps: [...steps], text });
+    try {
+      await readEventStream<LawChatEvent>(quietGuard(response.body, QUIET_MS), (event) => {
+        // The server's wording is English; the reader's own language is `words.failed`.
+        if (event.type === "error") throw new ChatTurnError(words.failed);
+        if (event.type === "restart") {
+          text = "";
+          turn.update({ text: "", steps: [...steps] });
         }
-      }
-      if (event.type === "sources")
-        citations = Object.fromEntries(
-          event.sources.map(({ id, label, detail, href }) => [id, { label, detail, href }]),
-        );
-      if (event.type === "text") {
-        text += event.text ?? "";
-        turn.update({ text: plainHandles(text), steps: [...steps] });
-      }
-      if (event.type === "survey") survey = event.places;
-      if (event.type === "done") {
-        answer = plainHandles(event.text ?? "");
-        served = { model: event.model, by: event.by };
-        if (event.model) model?.answered(event.model);
-      }
-    });
+        if (event.type === "step") {
+          const label = words.step(event.step);
+          steps.push({ label });
+          turn.update({ status: label, steps: [...steps], text });
+        }
+        if (event.type === "activity") {
+          const [kind, ...rest] = event.label.split(":");
+          const detail = rest.join(":");
+          if (
+            kind === "web" ||
+            kind === "read" ||
+            kind === "law" ||
+            kind === "search" ||
+            kind === "tool"
+          ) {
+            const shown =
+              kind === "read"
+                ? hostOf(detail)
+                : kind === "search"
+                  ? searchWords(detail)
+                  : kind === "law"
+                    ? ""
+                    : detail;
+            steps.push({ label: words.activity(kind, shown) });
+            turn.update({ status: steps.at(-1)!.label, steps: [...steps], text });
+          }
+        }
+        if (event.type === "sources")
+          citations = Object.fromEntries(
+            event.sources.map(({ id, label, detail, href }) => [id, { label, detail, href }]),
+          );
+        if (event.type === "text") {
+          text += event.text ?? "";
+          turn.update({ text: plainHandles(text), steps: [...steps] });
+        }
+        if (event.type === "survey") survey = event.places;
+        if (event.type === "done") {
+          answer = plainHandles(event.text ?? "");
+          served = { model: event.model, by: event.by };
+          if (event.model) model?.answered(event.model);
+        }
+      });
+    } catch (error) {
+      if (turn.signal?.aborted || error instanceof ChatTurnError) throw error;
+      throw new ChatTurnError(words.failed);
+    }
     if (!answer.trim()) throw new ChatTurnError(words.failed);
     const result = {
       content: answer,

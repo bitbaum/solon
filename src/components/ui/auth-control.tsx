@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
 import { authClient } from "@/lib/auth/client";
@@ -16,8 +17,20 @@ import { entryHref } from "@/lib/auth/entry-href";
  * `compact` is the full-width version the mobile menu uses.
  */
 export default function AuthControl({ compact = false }: { compact?: boolean }) {
-  const { data: session, isPending } = authClient.useSession();
-  const corner = sessionCorner({ isPending, data: session });
+  const { data: session, isPending, error } = authClient.useSession();
+  // A failed session request keeps the corner neutral for a while, then offers sign in.
+  const [givenUp, setGivenUp] = useState(false);
+  useEffect(() => {
+    if (!error) return;
+    const timer = setTimeout(() => setGivenUp(true), 8000);
+    return () => clearTimeout(timer);
+  }, [error]);
+  const corner = sessionCorner({
+    isPending,
+    data: session,
+    error,
+    givenUp: Boolean(error) && givenUp,
+  });
   const pathname = usePathname();
   const t = useTranslations("Nav");
   const locale = useLocale();

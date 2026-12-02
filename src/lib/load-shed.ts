@@ -194,16 +194,18 @@ export function currentBusy(): { busy: number; busyLong: number } {
 }
 
 /**
- * The status the small page is sent with. Asked to earn a pass: 200, because
- * the site is up and this is a step on the way to the page, not a failure. As
- * 503 it made everything that checks the site from outside without a browser
- * call it down: solon#651's deploy was marked failed while its release was
- * live ("did not return 2xx/3xx after deploy (last: 503)", 2026-11-30), and an
- * uptime check would page for an outage that is not one. Told to try again
- * because the process is never free: 503, which is what that is.
+ * The status the small page is sent with: 503 with Retry-After, never 200 (2026-12-02: a
+ * "busy" page served as 200 is cached, indexed and counted as the page by anything that does
+ * not run the script). The one exception is a request that does not ask for HTML at all
+ * (no text/html in Accept, as curl, deploy and uptime scripts send): it is told 200, because the process
+ * is up and answering. solon#651's deploy was marked failed while its release was live
+ * ("did not return 2xx/3xx after deploy (last: 503)", 2026-11-30). /api/health is outside the
+ * proxy's matcher and is always 200. Browsers still run the page's script and refresh by
+ * themselves on a 503.
  */
-export function statusOf(shed: "prove" | "reader-later"): 200 | 503 {
-  return shed === "prove" ? 200 : 503;
+export function statusOf(shed: "prove" | "reader-later", accept?: string | null): 200 | 503 {
+  if (shed === "prove" && accept != null && !/text\/html/i.test(accept)) return 200;
+  return 503;
 }
 
 const BUSY_WORDS: Record<string, { title: string; text: string }> = {

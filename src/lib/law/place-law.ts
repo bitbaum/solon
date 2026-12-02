@@ -5,7 +5,7 @@
  */
 import type { Database } from "@/lib/db/client";
 import { authorityName, loadAuthorityNames } from "./authority-names";
-import { heldOf } from "./counts";
+import { heldOf, inForceOf } from "./counts";
 import { chainOf, countryAuthority, partsOf } from "./places";
 import { loadLawCoverage } from "./register/coverage";
 
@@ -35,9 +35,7 @@ export async function loadPlaceLaw(
   const shown = [...nearest.map((a) => a.key), ...partsOf(nearest[0]!.key).map((p) => p.key)];
   const coverage = await loadLawCoverage(db, { authorities: shown });
   const held = heldOf(coverage);
-  const registered = new Map(
-    coverage.authorities.map((a) => [a.key, a.inForce + a.statusNotStated]),
-  );
+  const registered = new Map(coverage.authorities.map((a) => [a.key, inForceOf(a)]));
   const names = await loadAuthorityNames(locale);
   return withParts(nearest, held, (a) => authorityName(names, a.key), registered);
 }

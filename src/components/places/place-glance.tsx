@@ -27,7 +27,8 @@ export default function PlaceGlance({
   t: PlacesTranslator;
 }) {
   const number = new Intl.NumberFormat(locale);
-  const inForce = counts.law.reduce((sum, a) => sum + a.acts, 0);
+  // The in-force count /law shows (counts.ts), not the subset whose text is held.
+  const inForce = counts.law.reduce((sum, a) => sum + a.registered, 0);
   const routes = routesAlong(counts.law).reduce((sum, a) => sum + a.routes.length, 0);
   const tiles = [
     { key: "laws" as const, count: inForce, href: "#place-law" },

@@ -33,6 +33,7 @@ import {
 } from "@/lib/law/ask/survey";
 import { countryOf } from "@/lib/config/law";
 import { authorityName, loadAuthorityNames } from "@/lib/law/authority-names";
+import { idleGuard, leaksItsInput, NO_LEAK_NOTE, withDeadline } from "@/lib/law/ask/guard";
 import { loadActView } from "@/lib/law/view";
 
 export const maxDuration = 120;
@@ -43,6 +44,8 @@ const DEADLINE_MS = (maxDuration - 8) * 1000;
 const STREAM_MS = 60_000;
 /** A link that has produced no word by now is slow beyond use; try the next. */
 const FIRST_TOKEN_MS = 15_000;
+/** A stream that says nothing for this long, after it began, has stalled. */
+const IDLE_MS = 25_000;
 /** A second try is only worth starting with this much time left. */
 const MIN_RETRY_MS = 15_000;
 
@@ -106,140 +109,174 @@ export async function POST(req: Request) {
     };
   }
   return sseResponse<LawChatEvent>(
-    async (emit, signal) => {
-      const started = Date.now();
-      emit({ type: "step", step: "plan" });
-      // The answer, streamed: what the reader reads, whichever way it was researched.
-      const write = async (messages: ChatMessage[]) => {
-        // One automatic second try, on the next model in the chain, if the first breaks:
-        // a link that is slow to begin, or a stream cut off part-way (the 2026-12 flakiness:
-        // a single 40 s cap on the whole stream ended slow answers on the red banner).
-        for (let attempt = 0; attempt < 2; attempt++) {
-          const left = DEADLINE_MS - (Date.now() - started);
-          if (attempt > 0 && left < MIN_RETRY_MS) break;
-          let finished = false;
-          try {
-            for await (const delta of completeStream({
-              chain: attempt === 0 ? chain : [...chain.slice(1), ...chain.slice(0, 1)],
+    (emit, signal) =>
+      // Whatever hangs inside, the turn ends before the function does, with the plain error.
+      withDeadline(
+        (async () => {
+          const started = Date.now();
+          emit({ type: "step", step: "plan" });
+          // The answer, streamed: what the reader reads, whichever way it was researched.
+          const writeOnce = async (
+            messages: ChatMessage[],
+          ): Promise<{ text: string; model: string }> => {
+            // One automatic second try, on the next model in the chain, if the first breaks:
+            // a link that is slow to begin, or a stream cut off part-way (the 2026-12 flakiness:
+            // a single 40 s cap on the whole stream ended slow answers on the red banner).
+            for (let attempt = 0; attempt < 2; attempt++) {
+              const left = DEADLINE_MS - (Date.now() - started);
+              if (attempt > 0 && left < MIN_RETRY_MS) break;
+              try {
+                // A stream that goes quiet part-way ends too (idleGuard): the write step always ends.
+                for await (const delta of idleGuard(
+                  completeStream({
+                    chain: attempt === 0 ? chain : [...chain.slice(1), ...chain.slice(0, 1)],
+                    env,
+                    extraHeaders,
+                    feature: "law-ask",
+                    messages,
+                    maxTokens: 2400,
+                    // Per attempt, and never past the function's own limit.
+                    timeoutMs: Math.max(
+                      MIN_RETRY_MS,
+                      Math.min(attempt === 0 ? STREAM_MS : left, left),
+                    ),
+                    // A link that says nothing for this long is abandoned for the next one.
+                    firstTokenMs: FIRST_TOKEN_MS,
+                    signal,
+                  }),
+                  IDLE_MS,
+                )) {
+                  if (delta.type === "text") emit({ type: "text", text: delta.text });
+                  if (delta.type === "end") {
+                    if (!delta.text.trim()) throw new Error("Empty answer");
+                    return { text: delta.text, model: delta.id };
+                  }
+                }
+                throw new Error("Incomplete answer");
+              } catch (error) {
+                if (signal.aborted) return { text: "", model: "" };
+                console.error(
+                  `law-ask: answer attempt ${attempt + 1} failed after ${Date.now() - started} ms:`,
+                  error instanceof Error ? error.message : error,
+                );
+                if (attempt === 1) throw error;
+                emit({ type: "restart" });
+              }
+            }
+            throw new Error("No time left for a second try");
+          };
+          // The answer, then a check: wording that talks about "the provided provisions" is written
+          // again once, with a note; the reader sees only the law.
+          const write = async (messages: ChatMessage[]) => {
+            let result = await writeOnce(messages);
+            if (signal.aborted) return;
+            if (leaksItsInput(result.text) && DEADLINE_MS - (Date.now() - started) > MIN_RETRY_MS) {
+              emit({ type: "restart" });
+              try {
+                result = await writeOnce([...messages, { role: "user", content: NO_LEAK_NOTE }]);
+              } catch (error) {
+                console.error(
+                  "law-ask: rewrite failed:",
+                  error instanceof Error ? error.message : error,
+                );
+              }
+            }
+            emit({ type: "done", text: result.text, model: result.model, by });
+          };
+          const ask: Completer = (options) =>
+            complete({
+              ...options,
+              chain,
               env,
               extraHeaders,
               feature: "law-ask",
-              messages,
-              maxTokens: 2400,
-              // Per attempt, and never past the function's own limit.
-              timeoutMs: Math.max(MIN_RETRY_MS, Math.min(attempt === 0 ? STREAM_MS : left, left)),
-              // A link that says nothing for this long is abandoned for the next one.
-              firstTokenMs: FIRST_TOKEN_MS,
+              timeoutMs: 20000,
               signal,
-            })) {
-              if (delta.type === "text") emit({ type: "text", text: delta.text });
-              if (delta.type === "end") {
-                if (!delta.text.trim()) throw new Error("Empty answer");
-                emit({ type: "done", text: delta.text, model: delta.id, by });
-                finished = true;
-              }
-            }
-            if (!finished && !signal.aborted) throw new Error("Incomplete answer");
-            return;
-          } catch (error) {
-            if (signal.aborted) return;
-            console.error(
-              `law-ask: answer attempt ${attempt + 1} failed after ${Date.now() - started} ms:`,
-              error instanceof Error ? error.message : error,
+            });
+          // A second opinion from the next model in the chain, if the first plan is weak.
+          const askAgain: Completer = (options) =>
+            complete({
+              ...options,
+              chain: [...chain.slice(1), ...chain.slice(0, 1)],
+              env,
+              extraHeaders,
+              feature: "law-ask",
+              timeoutMs: 20000,
+              signal,
+            });
+          const context = proposal && act ? proposalContext(proposal, act) : scopeContext(scope);
+          const plan = applyScope(await planResearch(turns, ask, askAgain, context), scope);
+          emit({
+            type: "plan",
+            authorities: plan.authorities,
+            acts: plan.acts,
+            groups: plan.groups,
+          });
+          emit({ type: "step", step: "search" });
+          // "Where can I …?": every place's law, a verdict for each, a map under the answer.
+          if (!proposal && isSurvey(plan, authoritiesNamed(turns.at(-1)?.content ?? ""))) {
+            // Asked from a place's page, "where" means where within its country (the cantons, for Switzerland).
+            const countries = new Set((scope?.authorities ?? []).map(countryOf).filter(Boolean));
+            const places = countries.size
+              ? SURVEY_AUTHORITIES.filter((a) => countries.has(countryOf(a)))
+              : SURVEY_AUTHORITIES;
+            const found = await surveyRetrieve(db, plan, places);
+            emit({ type: "step", step: "check" });
+            const names = await loadAuthorityNames(parsed.data.locale);
+            const survey = await classifySurvey(ask, plan, found, places, (key) =>
+              authorityName(names, key),
             );
-            if (attempt === 1) throw error;
-            emit({ type: "restart" });
+            emit({ type: "sources", sources: sourcesOf(survey.hits) });
+            emit({ type: "survey", places: survey.places });
+            emit({ type: "step", step: "write" });
+            const messages = surveyMessages(turns, plan, survey);
+            await write(messages);
+            return;
           }
-        }
-        throw new Error("No time left for a second try");
-      };
-      const ask: Completer = (options) =>
-        complete({
-          ...options,
-          chain,
-          env,
-          extraHeaders,
-          feature: "law-ask",
-          timeoutMs: 20000,
-          signal,
-        });
-      // A second opinion from the next model in the chain, if the first plan is weak.
-      const askAgain: Completer = (options) =>
-        complete({
-          ...options,
-          chain: [...chain.slice(1), ...chain.slice(0, 1)],
-          env,
-          extraHeaders,
-          feature: "law-ask",
-          timeoutMs: 20000,
-          signal,
-        });
-      const context = proposal && act ? proposalContext(proposal, act) : scopeContext(scope);
-      const plan = applyScope(await planResearch(turns, ask, askAgain, context), scope);
-      emit({ type: "plan", authorities: plan.authorities, acts: plan.acts, groups: plan.groups });
-      emit({ type: "step", step: "search" });
-      // "Where can I …?": every place's law, a verdict for each, a map under the answer.
-      if (!proposal && isSurvey(plan, authoritiesNamed(turns.at(-1)?.content ?? ""))) {
-        // Asked from a place's page, "where" means where within its country (the cantons, for Switzerland).
-        const countries = new Set((scope?.authorities ?? []).map(countryOf).filter(Boolean));
-        const places = countries.size
-          ? SURVEY_AUTHORITIES.filter((a) => countries.has(countryOf(a)))
-          : SURVEY_AUTHORITIES;
-        const found = await surveyRetrieve(db, plan, places);
-        emit({ type: "step", step: "check" });
-        const names = await loadAuthorityNames(parsed.data.locale);
-        const survey = await classifySurvey(ask, plan, found, places, (key) =>
-          authorityName(names, key),
-        );
-        emit({ type: "sources", sources: sourcesOf(survey.hits) });
-        emit({ type: "survey", places: survey.places });
-        emit({ type: "step", step: "write" });
-        const messages = surveyMessages(turns, plan, survey);
-        await write(messages);
-        return;
-      }
-      const found = await retrieve(db, plan, turns.at(-1)?.content);
-      emit({ type: "step", step: "check" });
-      const pointed = await readRefs(db, plan.refs ?? []);
-      const refinedAll = await refine(db, ask, plan, found);
-      // The provisions the model pointed at, read from the law, come first; none twice.
-      const seenRef = new Set(pointed.map((h) => `${h.actId}#${h.path}`));
-      const refined = [
-        ...pointed,
-        ...refinedAll.filter((h) => !seenRef.has(`${h.actId}#${h.path}`)),
-      ];
-      emit({ type: "step", step: "research" });
-      // The same tools /api/mcp offers, and the web when a search backend is set.
-      const callTools: ToolCaller = (options) =>
-        complete({
-          ...options,
-          chain,
-          env,
-          extraHeaders,
-          feature: "law-ask",
-          timeoutMs: 20000,
-          signal,
-        });
-      const { hits: researched, web } = await research({
-        db,
-        turns,
-        plan,
-        hits: refined,
-        call: callTools,
-        env: process.env,
-        onActivity: (label) => emit({ type: "activity", label }),
-        ...(proposal ? { purpose: CONSULT_RESEARCH } : {}),
-      });
-      // What the answer reads must fit what a free model takes in a minute (refs.ts).
-      const hits = withinBudget(researched);
-      emit({ type: "sources", sources: sourcesOf(hits, web) });
-      emit({ type: "step", step: "write" });
-      await write(
-        proposal && act
-          ? consultMessages(turns, plan, hits, web, proposal, act)
-          : answerMessages(turns, plan, hits, web),
-      );
-    },
+          const found = await retrieve(db, plan, turns.at(-1)?.content);
+          emit({ type: "step", step: "check" });
+          const pointed = await readRefs(db, plan.refs ?? []);
+          const refinedAll = await refine(db, ask, plan, found);
+          // The provisions the model pointed at, read from the law, come first; none twice.
+          const seenRef = new Set(pointed.map((h) => `${h.actId}#${h.path}`));
+          const refined = [
+            ...pointed,
+            ...refinedAll.filter((h) => !seenRef.has(`${h.actId}#${h.path}`)),
+          ];
+          emit({ type: "step", step: "research" });
+          // The same tools /api/mcp offers, and the web when a search backend is set.
+          const callTools: ToolCaller = (options) =>
+            complete({
+              ...options,
+              chain,
+              env,
+              extraHeaders,
+              feature: "law-ask",
+              timeoutMs: 20000,
+              signal,
+            });
+          const { hits: researched, web } = await research({
+            db,
+            turns,
+            plan,
+            hits: refined,
+            call: callTools,
+            env: process.env,
+            onActivity: (label) => emit({ type: "activity", label }),
+            ...(proposal ? { purpose: CONSULT_RESEARCH } : {}),
+          });
+          // What the answer reads must fit what a free model takes in a minute (refs.ts).
+          const hits = withinBudget(researched);
+          emit({ type: "sources", sources: sourcesOf(hits, web) });
+          emit({ type: "step", step: "write" });
+          await write(
+            proposal && act
+              ? consultMessages(turns, plan, hits, web, proposal, act)
+              : answerMessages(turns, plan, hits, web),
+          );
+        })(),
+        DEADLINE_MS,
+      ),
     {
       signal: req.signal,
       onError: (error) => {
