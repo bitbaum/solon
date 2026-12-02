@@ -2,6 +2,7 @@ import { Meter } from "@bitbaum/chartkit/react";
 import { getLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import Disclosure from "@/components/ui/disclosure";
+import { inForceOf } from "@/lib/law/counts";
 import type { PlaceNode } from "@/lib/law/places";
 import { authorityName, readerAuthorityNames } from "@/lib/law/authority-names";
 import type { LawTranslator } from "./coverage-report";
@@ -19,7 +20,7 @@ const DEEP = 10;
  * (about a fifth have no text read yet); that figure is on the coverage page,
  * beside this one, never in place of it.
  */
-const actsOf = (node: PlaceNode) => node.inForce + node.statusNotStated;
+const actsOf = inForceOf;
 const everyNode = (nodes: readonly PlaceNode[]): PlaceNode[] =>
   nodes.flatMap((n) => [n, ...everyNode(n.children)]);
 

@@ -84,7 +84,7 @@ export default function proxy(request: NextRequest) {
   if (shed === "reader-later" || shed === "prove") {
     // Without a pass the page carries the script that earns one (reader-pass.ts).
     const script = shed === "prove" ? passScript(issue()) : "";
-    const status = statusOf(shed);
+    const status = statusOf(shed, request.headers.get("accept"));
     return new NextResponse(busyPage(request.nextUrl.pathname, script), {
       status,
       headers: {

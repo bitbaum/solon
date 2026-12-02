@@ -18,6 +18,15 @@ import type { Database } from "@/lib/db/client";
 import { chainOf } from "./places";
 import { loadLawCoverage, type LawCoverage } from "./register/coverage";
 
+/**
+ * THE count of laws in force at an authority, for every page that says "N laws in force"
+ * (/law, /law/place/*, a place's or country's profile): the acts the publisher says are in
+ * force plus those whose publisher states no status. The text Solon holds is a subset, shown
+ * apart (`withText`), never in its place.
+ */
+export const inForceOf = (a: { inForce: number; statusNotStated: number }): number =>
+  a.inForce + a.statusNotStated;
+
 /** What a number of laws counts. A bare number is never shown: say which. */
 export type CountScope = "own" | "within";
 

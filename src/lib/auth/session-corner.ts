@@ -11,7 +11,15 @@ export type SessionCorner = "pending" | "account" | "sign-in";
 export function sessionCorner(state: {
   isPending: boolean;
   data?: { user?: unknown } | null;
+  /** The session request's error: anything but a 401 means "unknown", not "signed out". */
+  error?: { status?: number } | null;
+  /** The request has failed for long enough that the reader must be offered a way in. */
+  givenUp?: boolean;
 }): SessionCorner {
   if (state.data?.user) return "account";
-  return state.isPending ? "pending" : "sign-in";
+  if (state.isPending) return "pending";
+  // A busy server answering 503/5xx or a dropped request is not "nobody is signed in":
+  // claiming "Sign in" there flashed the signed-out header over a signed-in reader.
+  if (state.error && state.error.status !== 401 && !state.givenUp) return "pending";
+  return "sign-in";
 }

@@ -179,9 +179,11 @@ describe("the page a reader gets meanwhile", () => {
     expect(busyPage("/ru/places")).toContain("перегружен");
   });
 
-  it("is not an error while a pass is being earned, and is one when the process is never free", () => {
-    expect(statusOf("prove")).toBe(200);
-    expect(statusOf("reader-later")).toBe(503);
+  it("is a 503 for a browser, and a 200 only for a script that does not ask for HTML", () => {
+    expect(statusOf("prove", "text/html,application/xhtml+xml")).toBe(503);
+    expect(statusOf("prove")).toBe(503);
+    expect(statusOf("reader-later", "text/html")).toBe(503);
+    expect(statusOf("prove", "*/*")).toBe(200);
   });
 
   it("fetches nothing more from the busy process", () => {
