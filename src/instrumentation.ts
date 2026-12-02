@@ -9,6 +9,8 @@ export async function register() {
   if (process.env.NEXT_PHASE === "phase-production-build") return;
   const { startPlacePhotoJobs } = await import("./lib/places/photo-jobs");
   startPlacePhotoJobs();
-  const { startStatisticsSync } = await import("./lib/statistics/startup-sync");
+  const { startStatisticsSync, warmStatistics } = await import("./lib/statistics/startup-sync");
   startStatisticsSync();
+  const { routing } = await import("./i18n/routing");
+  warmStatistics(routing.locales);
 }

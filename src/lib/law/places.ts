@@ -100,7 +100,7 @@ export function placeTree(counts: readonly AuthorityCoverage[]): PlaceNode[] {
   const sorted = (list: PlaceNode[]): PlaceNode[] =>
     list
       .map((n) => ({ ...n, children: sorted(n.children) }))
-      .filter((n) => n.inForce > 0 || n.statusNotStated > 0 || n.children.length > 0)
+      .filter((n) => n.withText > 0 || n.children.length > 0)
       .sort((a, b) => a.name.localeCompare(b.name));
   return sorted(roots);
 }

@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { eq } from "drizzle-orm";
 import { db } from "@/lib/db/client";
 import { proposals } from "@/lib/db/schema";
+import { isTestProposal } from "@/lib/domain/test-data";
 import { readOptions, sessionAggregate } from "@/lib/domain/voting";
 import { methodId } from "@/lib/domain/methods/db-enum";
 import { DEFAULT_DOT_BUDGET } from "@/lib/domain/methods";
@@ -42,8 +43,10 @@ export default async function ProposalPage({
   });
   if (!proposal) notFound();
 
-  const aggregate = proposal.session ? await sessionAggregate(proposal.session.id) : null;
   const viewer = await viewerFor((await auth())?.actorId, proposal.organizationId);
+  // Test data is for the people who run the organization, not for visitors.
+  if (isTestProposal(proposal) && !viewer.seat) notFound();
+  const aggregate = proposal.session ? await sessionAggregate(proposal.session.id) : null;
 
   return (
     <PageLayout

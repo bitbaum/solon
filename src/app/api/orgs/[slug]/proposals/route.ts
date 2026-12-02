@@ -1,8 +1,9 @@
 import { NextResponse } from "next/server";
-import { desc, eq } from "drizzle-orm";
+import { and, desc, eq } from "drizzle-orm";
 import { db } from "@/lib/db/client";
 import { proposals as proposalsTable } from "@/lib/db/schema";
 import { orgBySlug } from "@/lib/domain/org";
+import { realProposals } from "@/lib/domain/test-data";
 
 export const dynamic = "force-dynamic";
 
@@ -13,7 +14,7 @@ export async function GET(_: Request, ctx: { params: Promise<{ slug: string }> }
   if (!org) return NextResponse.json({ error: "Organization not found" }, { status: 404 });
 
   const proposals = await db.query.proposals.findMany({
-    where: eq(proposalsTable.organizationId, org.id),
+    where: and(eq(proposalsTable.organizationId, org.id), realProposals),
     orderBy: desc(proposalsTable.createdAt),
     limit: 200,
     with: {

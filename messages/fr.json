@@ -1133,7 +1133,7 @@
       "kicker": "Droit",
       "title": "Trouver un acte",
       "intro": "Cherchez dans toutes les lois que Solon détient : Confédération, cantons et communes. Écrivez en mots simples ce que vous cherchez, ou partez de votre lieu de domicile.",
-      "searchPlaceholder": "Par exemple : hausse de loyer, taxe sur les chiens, permis de construire",
+      "searchPlaceholder": "p. ex. loyer, taxe sur les chiens",
       "authorityLabel": "Le droit de qui",
       "anyAuthority": "Chercher partout",
       "searchButton": "Chercher",
@@ -1234,8 +1234,19 @@
       "activity": {
         "web": "Recherché sur le web : {detail}",
         "read": "Lu : {detail}",
-        "law": "Lu : {detail}",
-        "search": "Recherché à nouveau dans le droit : {detail}"
+        "law": "Lu une disposition",
+        "search": "Recherché dans le droit : {detail}",
+        "other": "Travaillé sur la question",
+        "tools": {
+          "law_authorities": "Vérifié les autorités concernées",
+          "law_search": "Recherché dans le droit",
+          "law_find_acts": "Cherché les actes pertinents",
+          "law_read_act": "Lu un acte",
+          "law_read_provision": "Lu une disposition",
+          "law_changes": "Vérifié ce qui a changé dans le droit",
+          "web_search": "Recherché sur le web",
+          "web_read": "Lu une page web"
+        }
       },
       "survey": {
         "title": "Où le droit le permet",

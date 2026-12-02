@@ -1133,7 +1133,7 @@
       "kicker": "Recht",
       "title": "Erlass finden",
       "intro": "Suchen Sie in allen Gesetzen, die Solon führt: Bund, Kantone und Gemeinden. Schreiben Sie in einfachen Worten, was Sie suchen, oder beginnen Sie bei Ihrem Wohnort.",
-      "searchPlaceholder": "Zum Beispiel: Mietzinserhöhung, Hundesteuer, Baubewilligung",
+      "searchPlaceholder": "z. B. Mietzins, Hundesteuer",
       "authorityLabel": "Wessen Recht",
       "anyAuthority": "Überall suchen",
       "searchButton": "Suchen",
@@ -1234,8 +1234,19 @@
       "activity": {
         "web": "Im Web gesucht: {detail}",
         "read": "Gelesen: {detail}",
-        "law": "Gelesen: {detail}",
-        "search": "Erneut im Recht gesucht: {detail}"
+        "law": "Eine Bestimmung gelesen",
+        "search": "Im Recht gesucht nach: {detail}",
+        "other": "An der Frage gearbeitet",
+        "tools": {
+          "law_authorities": "Die zuständigen Behörden geprüft",
+          "law_search": "Im Recht gesucht",
+          "law_find_acts": "Nach den passenden Erlassen gesucht",
+          "law_read_act": "Einen Erlass gelesen",
+          "law_read_provision": "Eine Bestimmung gelesen",
+          "law_changes": "Geprüft, was sich im Recht geändert hat",
+          "web_search": "Im Web gesucht",
+          "web_read": "Eine Webseite gelesen"
+        }
       },
       "survey": {
         "title": "Wo das Recht es erlaubt",

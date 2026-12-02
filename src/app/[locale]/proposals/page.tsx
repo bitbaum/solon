@@ -1,7 +1,8 @@
 import { Link } from "@/i18n/navigation";
-import { desc, eq } from "drizzle-orm";
+import { and, desc, eq } from "drizzle-orm";
 import { db } from "@/lib/db/client";
 import { proposals as proposalsTable } from "@/lib/db/schema";
+import { realProposals } from "@/lib/domain/test-data";
 import { primaryOrg } from "@/lib/domain/org";
 import PageLayout from "@/components/ui/page-layout";
 import { CATEGORY_LABEL } from "@/lib/config/governance";
@@ -20,7 +21,7 @@ export default async function ProposalsPage() {
   const org = await primaryOrg();
   const proposals = org
     ? await db.query.proposals.findMany({
-        where: eq(proposalsTable.organizationId, org.id),
+        where: and(eq(proposalsTable.organizationId, org.id), realProposals),
         orderBy: desc(proposalsTable.createdAt),
         with: { proposer: true, session: true },
       })

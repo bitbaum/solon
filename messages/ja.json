@@ -1133,7 +1133,7 @@
       "kicker": "法令",
       "title": "法令を探す",
       "intro": "連邦、州、市町村まで、Solonが保有するすべての法令を検索できます。探しているものをわかりやすい言葉で入力するか、住んでいる地域から始めてください。",
-      "searchPlaceholder": "例：家賃の値上げ、犬税、建築許可",
+      "searchPlaceholder": "例：家賃の値上げ、犬税",
       "authorityLabel": "どこの法令か",
       "anyAuthority": "すべてを検索",
       "searchButton": "検索",
@@ -1234,8 +1234,19 @@
       "activity": {
         "web": "ウェブを検索しました：{detail}",
         "read": "{detail}を読みました",
-        "law": "{detail}を読みました",
-        "search": "法令を再検索しました：{detail}"
+        "law": "条文を1件読みました",
+        "search": "法令を検索しました：{detail}",
+        "other": "質問を検討しました",
+        "tools": {
+          "law_authorities": "関係する機関を確認しました",
+          "law_search": "法令を検索しました",
+          "law_find_acts": "該当する法令を探しました",
+          "law_read_act": "法令を1件読みました",
+          "law_read_provision": "条文を1件読みました",
+          "law_changes": "法令の改正を確認しました",
+          "web_search": "ウェブを検索しました",
+          "web_read": "ウェブページを読みました"
+        }
       },
       "survey": {
         "title": "法令が認めている地域",
