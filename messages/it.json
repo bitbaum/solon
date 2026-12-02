@@ -2719,5 +2719,42 @@
         "link": "Incaricare Solon"
       }
     }
+  },
+  "StartBusiness": {
+    "metaTitle": "Mettersi in proprio o fondare una società — Solon",
+    "metaDescription": "I passi in ordine, per la forma scelta: quanto costa e quanto dura ciascuno, la legge su cui si fonda, dove si svolge e come la stessa cosa si confronta altrove.",
+    "kicker": "Avviare un’impresa · {place}",
+    "title": "Mettersi in proprio o fondare una società",
+    "lead": "Ogni ufficio pubblica la propria parte sul proprio sito. Ecco i passi in ordine, per la forma che sceglie: quanto costa e quanto dura ciascuno, la legge su cui si fonda e dove si svolge.",
+    "countries": "Paese",
+    "ways": "Forme possibili",
+    "capital": "Capitale",
+    "liability": "Chi risponde dei debiti",
+    "register": "Iscrizione",
+    "stepsOffices": "Passi · uffici",
+    "knownFees": "Emolumenti noti",
+    "thisForm": "I passi qui sotto valgono per questa forma.",
+    "showSteps": "Mostra i suoi passi",
+    "stepsTitle": "I passi: {form}, {place}",
+    "summary": "{steps, plural, one {# passo} other {# passi}} con {offices, plural, one {# ufficio} other {# uffici}}; emolumenti noti {fees}.",
+    "summaryUnknown": "{steps, plural, one {# passo} other {# passi}} con {offices, plural, one {# ufficio} other {# uffici}}; emolumenti noti {fees}, e {unknown, plural, one {# emolumento che nessuna pagina ufficiale indica} other {# emolumenti che nessuna pagina ufficiale indica}}.",
+    "fee": "Emolumento: {fee}",
+    "time": "Durata: {time}",
+    "routes": "Trovare le vie aperte a lei, con Causius",
+    "law": "La legge su cui si fonda",
+    "helpTitle": "Farlo con un aiuto",
+    "helpBody": "Causius, l’agente giuridico della flotta, apre un caso ({place}): legge queste regole per la sua situazione, rispetta le scadenze e redige i moduli. Decide lei che cosa viene inviato; l’atto del notaio e l’iscrizione nel registro restano di loro competenza.",
+    "helpOpen": "Aprire un caso in Causius",
+    "officialHelp": "Aiuto ufficiale: <link>{name} ↗</link>. {note}",
+    "compareTitle": "La stessa cosa altrove",
+    "compareLead": "Che cosa chiede l’avvio a ogni fondatore, contato allo stesso modo in ogni luogo per cui Solon ha una guida: passi, uffici con cui trattare e gli emolumenti che gli uffici pubblicano. Un passo di permesso, che solo alcuni fondatori compiono, non è contato.",
+    "colPlace": "Luogo",
+    "colForm": "Forma",
+    "colSteps": "Passi",
+    "colOffices": "Uffici",
+    "colFees": "Emolumenti noti",
+    "unpublished": "{fees} + {count} non pubblicati",
+    "asOf": "Uffici, emolumenti e tempi come la pagina di ciascun ufficio li indicava il {date}; la legge come Solon ne detiene oggi il testo pubblicato. Informazione giuridica, non consulenza legale.",
+    "noRegion": "Gli uffici di una regione di {country} non sono ancora su questa pagina: i passi nazionali valgono ovunque."
   }
 }

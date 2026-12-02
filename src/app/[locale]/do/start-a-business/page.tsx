@@ -1,4 +1,4 @@
-import { setRequestLocale } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { toLocale } from "@/i18n/routing";
 import { db } from "@/lib/db/client";
@@ -13,16 +13,20 @@ import {
   type GuideFee,
 } from "@/lib/config/guides/start-business";
 import { CAUSIUS_URL } from "@/lib/places/needs";
+import { cite } from "@/lib/i18n/config-catalog";
 
 export const dynamic = "force-dynamic";
 
 type Search = Promise<{ in?: string; form?: string }>;
+type Params = Promise<{ locale: string }>;
 
-export const metadata = {
-  title: "Work for yourself or found a company — Solon",
-  description:
-    "The steps in order, for the form you pick: what each costs and takes, the law it rests on, where it is done, and how the same thing compares elsewhere.",
-};
+export async function generateMetadata({ params }: { params: Params }) {
+  const t = await getTranslations({
+    locale: toLocale((await params).locale),
+    namespace: "StartBusiness",
+  });
+  return { title: t("metaTitle"), description: t("metaDescription") };
+}
 
 const keyOf = (ref: ProvisionRef) => `${ref.authority}:${ref.act}:${ref.article}`;
 
@@ -81,11 +85,14 @@ export default async function StartABusinessPage({
   params,
   searchParams,
 }: {
-  params: Promise<{ locale: string }>;
+  params: Params;
   searchParams: Search;
 }) {
   const locale = toLocale((await params).locale);
   setRequestLocale(locale);
+  const t = await getTranslations({ locale, namespace: "StartBusiness" });
+  /** The guide's facts are written once, in English; their words in the reader's language. */
+  const say = (english: string) => cite(english, locale);
   const query = await searchParams;
   const found = guideFor(query.in) ?? { guide: GUIDES[0]!, region: firstRegion(GUIDES[0]!) };
   const { guide, region } = found;
@@ -94,7 +101,7 @@ export default async function StartABusinessPage({
   const steps = all.filter((s) => s.forms.includes(form.id));
   const law = await lawFor([...all.flatMap((s) => s.law), ...guide.forms.flatMap((f) => f.law)]);
   const label = (ref: ProvisionRef) => `${ref.act} ${ref.article}`;
-  const here = (region && guide.regions[region]) || guide.name;
+  const here = say((region && guide.regions[region]) || guide.name);
   const code = region ?? guide.country;
   const help = region ? OFFICIAL_HELP[region as keyof typeof OFFICIAL_HELP] : undefined;
   const causius = (workflow?: string) =>
@@ -111,16 +118,14 @@ export default async function StartABusinessPage({
       data-guide="start-a-business"
       data-country={guide.country}
     >
-      <div className="kicker">Start a business · {here}</div>
-      <h1 className="headline-caps mt-5 max-w-3xl text-3xl sm:text-5xl">
-        Work for yourself or found a company
+      <div className="kicker">{t("kicker", { place: here })}</div>
+      {/* Every word of the title fits a 320px line in each language: no hyphen is needed, and `hyphens: auto` cut «fon-der» where none was. */}
+      <h1 className="headline-caps mt-5 max-w-3xl text-3xl hyphens-manual sm:text-5xl">
+        {t("title")}
       </h1>
-      <p className="mt-6 max-w-2xl text-lg text-fg-primary">
-        Each office publishes its own part on its own site. Here are the steps in order, for the
-        form you pick: what each costs and takes, the law it rests on, and where it is done.
-      </p>
+      <p className="mt-6 max-w-2xl text-lg text-fg-primary">{t("lead")}</p>
 
-      <nav aria-label="Country" className="mt-6 flex flex-wrap gap-2 text-sm">
+      <nav aria-label={t("countries")} className="mt-6 flex flex-wrap gap-2 text-sm">
         {GUIDES.map((g) => {
           const c = firstRegion(g) ?? g.country;
           const on = g.country === guide.country;
@@ -132,13 +137,13 @@ export default async function StartABusinessPage({
               aria-current={on ? "page" : undefined}
               className={`rounded-control border px-3 py-2 ${on ? "border-strong font-semibold text-fg-primary" : "border-default text-fg-secondary"}`}
             >
-              {g.regions[c] ?? g.name}
+              {say(g.regions[c] ?? g.name)}
             </Link>
           );
         })}
       </nav>
 
-      <h2 className="mt-10 text-xl font-semibold text-fg-primary">Ways to start</h2>
+      <h2 className="mt-10 text-xl font-semibold text-fg-primary">{t("ways")}</h2>
       <ul className="mt-4 grid grid-cols-[minmax(0,1fr)] gap-4 md:grid-cols-2 xl:grid-cols-3">
         {guide.forms.map((f) => {
           const chosen = f.id === form.id;
@@ -150,14 +155,14 @@ export default async function StartABusinessPage({
               aria-current={chosen ? "true" : undefined}
               className={`min-w-0 rounded-surface border bg-surface-base p-5 ${chosen ? "border-strong" : "border-default"}`}
             >
-              <h3 className="font-semibold text-fg-primary">{f.name}</h3>
+              <h3 className="font-semibold text-fg-primary">{say(f.name)}</h3>
               <dl className="mt-3 space-y-2 text-sm">
                 {[
-                  ["Capital", f.capital],
-                  ["Who pays its debts", f.liability],
-                  ["Register", f.register],
-                  ["Steps · offices", `${counted.steps} · ${counted.offices}`],
-                  ["Known fees", money(counted.fees, locale)],
+                  [t("capital"), say(f.capital)],
+                  [t("liability"), say(f.liability)],
+                  [t("register"), say(f.register)],
+                  [t("stepsOffices"), `${counted.steps} · ${counted.offices}`],
+                  [t("knownFees"), money(counted.fees, locale)],
                 ].map(([k, v]) => (
                   <div
                     key={k}
@@ -169,12 +174,10 @@ export default async function StartABusinessPage({
                 ))}
               </dl>
               {chosen ? (
-                <p className="mt-4 text-sm font-semibold text-fg-primary">
-                  The steps below are for this form.
-                </p>
+                <p className="mt-4 text-sm font-semibold text-fg-primary">{t("thisForm")}</p>
               ) : (
                 <Link href={hrefFor(code, f.id)} rel="nofollow" className="btn-frame mt-4">
-                  Show its steps
+                  {t("showSteps")}
                 </Link>
               )}
             </li>
@@ -183,13 +186,21 @@ export default async function StartABusinessPage({
       </ul>
 
       <h2 className="mt-12 text-xl font-semibold text-fg-primary">
-        The steps: {form.name}, {here}
+        {t("stepsTitle", { form: say(form.name), place: here })}
       </h2>
       <p className="mt-2 text-sm text-fg-secondary">
-        {friction.steps} steps with {friction.offices} offices; known fees{" "}
-        {money(friction.fees, locale)}
-        {friction.unknownFees > 0 && `, and ${friction.unknownFees} fee(s) no official page states`}
-        .
+        {friction.unknownFees > 0
+          ? t("summaryUnknown", {
+              steps: friction.steps,
+              offices: friction.offices,
+              fees: money(friction.fees, locale),
+              unknown: friction.unknownFees,
+            })
+          : t("summary", {
+              steps: friction.steps,
+              offices: friction.offices,
+              fees: money(friction.fees, locale),
+            })}
       </p>
       <ol className="mt-4 space-y-4">
         {steps.map((step, i) => (
@@ -199,15 +210,17 @@ export default async function StartABusinessPage({
             className="min-w-0 rounded-surface border border-default bg-surface-base p-5 sm:p-6"
           >
             <div className="font-mono text-sm text-fg-tertiary">
-              {String(i + 1).padStart(2, "0")} · {step.office}
+              {String(i + 1).padStart(2, "0")} · {say(step.office)}
             </div>
-            <h3 className="mt-1 text-lg font-semibold text-fg-primary">{step.title}</h3>
-            <p className="mt-2 text-fg-secondary">{step.body}</p>
+            <h3 className="mt-1 text-lg font-semibold text-fg-primary">{say(step.title)}</h3>
+            <p className="mt-2 text-fg-secondary">{say(step.body)}</p>
             {(step.fee || step.feeNote || step.time) && (
               <p className="mt-3 text-sm text-fg-primary">
                 {[
-                  step.feeNote ?? (step.fee && `Fee: ${money([step.fee], locale)}`),
-                  step.time && `Time: ${step.time}`,
+                  step.feeNote
+                    ? say(step.feeNote)
+                    : step.fee && t("fee", { fee: money([step.fee], locale) }),
+                  step.time && t("time", { time: say(step.time) }),
                 ]
                   .filter(Boolean)
                   .join(" · ")}
@@ -223,7 +236,7 @@ export default async function StartABusinessPage({
                       rel="noopener noreferrer"
                       className="text-fg-primary underline underline-offset-4"
                     >
-                      {l.label} ↗
+                      {say(l.label)} ↗
                     </a>
                   </li>
                 ))}
@@ -236,13 +249,13 @@ export default async function StartABusinessPage({
                 className="btn-frame mt-4"
                 data-causius={step.causius}
               >
-                Find the routes open to you, with Causius
+                {t("routes")}
               </a>
             )}
             {step.law.length > 0 && (
               <details className="mt-4 text-sm">
                 <summary className="cursor-pointer font-semibold text-fg-primary">
-                  The law this rests on
+                  {t("law")}
                 </summary>
                 <ul className="mt-2 space-y-3">
                   {step.law.map((ref) => (
@@ -256,47 +269,43 @@ export default async function StartABusinessPage({
       </ol>
 
       <section className="mt-12 rounded-surface border border-default bg-surface-base p-5 sm:p-6">
-        <h2 className="font-semibold text-fg-primary">Do it with help</h2>
-        <p className="mt-2 text-fg-secondary">
-          Causius, the fleet&rsquo;s legal agent, opens a case for {here}: it reads these rules for
-          your situation, keeps the deadlines and drafts the forms. You decide what is sent; a
-          notary&rsquo;s deed and a register&rsquo;s entry stay with them.
-        </p>
+        <h2 className="font-semibold text-fg-primary">{t("helpTitle")}</h2>
+        <p className="mt-2 text-fg-secondary">{t("helpBody", { place: here })}</p>
         <a href={causius()} rel="nofollow" className="btn-frame mt-4">
-          Open a case in Causius
+          {t("helpOpen")}
         </a>
         {help && (
           <p className="mt-4 text-sm text-fg-secondary">
-            Official help:{" "}
-            <a
-              href={help.page}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-semibold text-fg-primary underline underline-offset-4"
-            >
-              {help.name} ↗
-            </a>
-            . {help.note}
+            {t.rich("officialHelp", {
+              name: say(help.name),
+              note: say(help.note),
+              link: (chunks) => (
+                <a
+                  href={help.page}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-semibold text-fg-primary underline underline-offset-4"
+                >
+                  {chunks}
+                </a>
+              ),
+            })}
           </p>
         )}
       </section>
 
       <section className="mt-12" data-compare>
-        <h2 className="text-xl font-semibold text-fg-primary">The same thing elsewhere</h2>
-        <p className="mt-2 max-w-2xl text-sm text-fg-secondary">
-          What starting asks of every founder, counted the same way in every place Solon has a guide
-          for: steps, offices to deal with, and the fees the offices publish. A permit step, which
-          only some founders take, is not counted.
-        </p>
+        <h2 className="text-xl font-semibold text-fg-primary">{t("compareTitle")}</h2>
+        <p className="mt-2 max-w-2xl text-sm text-fg-secondary">{t("compareLead")}</p>
         <div className="mt-4 overflow-x-auto">
           <table className="w-full min-w-[32rem] text-left text-sm">
             <thead className="text-fg-secondary">
               <tr>
-                <th className="py-2 pr-4 font-medium">Place</th>
-                <th className="py-2 pr-4 font-medium">Form</th>
-                <th className="py-2 pr-4 font-medium">Steps</th>
-                <th className="py-2 pr-4 font-medium">Offices</th>
-                <th className="py-2 font-medium">Known fees</th>
+                <th className="py-2 pr-4 font-medium">{t("colPlace")}</th>
+                <th className="py-2 pr-4 font-medium">{t("colForm")}</th>
+                <th className="py-2 pr-4 font-medium">{t("colSteps")}</th>
+                <th className="py-2 pr-4 font-medium">{t("colOffices")}</th>
+                <th className="py-2 font-medium">{t("colFees")}</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-subtle border-y border-subtle">
@@ -309,21 +318,24 @@ export default async function StartABusinessPage({
                   const c = frictionOf(ss.filter((s) => s.forms.includes(f.id)));
                   return [
                     <tr key={`${g.country}-${f.id}`} data-compare-row={`${g.country}-${f.id}`}>
-                      <td className="py-2 pr-4 text-fg-primary">{(r && g.regions[r]) || g.name}</td>
+                      <td className="py-2 pr-4 text-fg-primary">
+                        {say((r && g.regions[r]) || g.name)}
+                      </td>
                       <td className="py-2 pr-4">
                         <Link
                           href={hrefFor(r ?? g.country, f.id)}
                           rel="nofollow"
                           className="text-fg-primary hover:underline"
                         >
-                          {f.name}
+                          {say(f.name)}
                         </Link>
                       </td>
                       <td className="py-2 pr-4">{c.steps}</td>
                       <td className="py-2 pr-4">{c.offices}</td>
                       <td className="py-2">
-                        {money(c.fees, locale)}
-                        {c.unknownFees > 0 && ` + ${c.unknownFees} unpublished`}
+                        {c.unknownFees > 0
+                          ? t("unpublished", { fees: money(c.fees, locale), count: c.unknownFees })
+                          : money(c.fees, locale)}
                       </td>
                     </tr>,
                   ];
@@ -335,10 +347,12 @@ export default async function StartABusinessPage({
       </section>
 
       <p className="mt-8 text-xs text-fg-tertiary">
-        Offices, fees and times as each office&rsquo;s own page stated them on {guide.readOn}; the
-        law as Solon holds its published text today. Legal information, not legal advice.
-        {!region &&
-          ` The offices of a region of ${guide.name} are not on this page yet: the national steps apply everywhere.`}
+        {t("asOf", {
+          date: new Intl.DateTimeFormat(locale, { dateStyle: "long", timeZone: "UTC" }).format(
+            new Date(guide.readOn),
+          ),
+        })}
+        {!region && <> {t("noRegion", { country: say(guide.name) })}</>}
       </p>
     </main>
   );

@@ -316,8 +316,9 @@ a native speaker; their essays stay pending, as for every language.
 - `pnpm run check:messages` (`@bitbaum/langkit`, in `verify`) reads every
   message as ICU and fails on what the parity test cannot see: a `<tag>` or
   argument English has and a language drops, and a plural without the forms
-  its language needs (Russian: `one`, `few`, `many`, `other`). Its `--pending`
-  list is the parity test's `PENDING_TRANSLATION`; change both together. An
+  its language needs (Russian: `one`, `few`, `many`, `other`). It and the
+  parity test leave out the same pending namespaces, per language
+  (`src/i18n/pending.ts`; `Amend` outside `AMEND_LOCALES`). An
   ASCII apostrophe directly before `<` or `{` opens an ICU quote and the tag
   renders as text (`L'<a>…` shows `L<a>…`): write the typographic `’`.
 - Pages move under `src/app/[locale]/`; API routes stay outside it. Link with

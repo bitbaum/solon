@@ -2571,5 +2571,42 @@
         "link": "聘请 Solon"
       }
     }
+  },
+  "StartBusiness": {
+    "metaTitle": "自主创业或创办公司 — Solon",
+    "metaDescription": "按顺序列出所选组织形式的步骤：每一步的费用和所需时间、所依据的法律、在哪里办理，以及与其他地方的比较。",
+    "kicker": "创办企业 · {place}",
+    "title": "自主创业或创办公司",
+    "lead": "每个机关都在自己的网站上公布自己负责的部分。这里按顺序列出您所选组织形式的步骤：每一步的费用和所需时间、所依据的法律，以及在哪里办理。",
+    "countries": "国家",
+    "ways": "创业形式",
+    "capital": "资本",
+    "liability": "谁承担债务",
+    "register": "登记",
+    "stepsOffices": "步骤 · 机关",
+    "knownFees": "已知费用",
+    "thisForm": "下面的步骤适用于这种形式。",
+    "showSteps": "查看其步骤",
+    "stepsTitle": "步骤：{form}，{place}",
+    "summary": "{steps, plural, one {# 个步骤} other {# 个步骤}}，涉及 {offices, plural, one {# 个机关} other {# 个机关}}；已知费用 {fees}。",
+    "summaryUnknown": "{steps, plural, one {# 个步骤} other {# 个步骤}}，涉及 {offices, plural, one {# 个机关} other {# 个机关}}；已知费用 {fees}，另有 {unknown, plural, one {# 项费用没有官方页面说明} other {# 项费用没有官方页面说明}}。",
+    "fee": "费用：{fee}",
+    "time": "所需时间：{time}",
+    "routes": "借助 Causius 找到您可走的途径",
+    "law": "所依据的法律",
+    "helpTitle": "在帮助下办理",
+    "helpBody": "Causius 是本系列产品的法律助手，会为 {place} 开立一个案件：它根据您的情况解读这些规定、跟踪期限并起草表格。发送什么由您决定；公证文书和登记事项仍由相关机构负责。",
+    "helpOpen": "在 Causius 中开立案件",
+    "officialHelp": "官方帮助：<link>{name} ↗</link>。{note}",
+    "compareTitle": "其他地方的情况",
+    "compareLead": "创业对每位创办人的要求，在 Solon 有指南的每个地方都以同样方式统计：步骤、需要打交道的机关，以及机关公布的费用。只有部分创办人需要的许可步骤不计入。",
+    "colPlace": "地方",
+    "colForm": "形式",
+    "colSteps": "步骤",
+    "colOffices": "机关",
+    "colFees": "已知费用",
+    "unpublished": "{fees} + {count} 项未公布",
+    "asOf": "机关、费用和时间以各机关网页在 {date} 所载为准；法律以 Solon 当前所存的公布文本为准。法律信息，非法律意见。",
+    "noRegion": "{country} 各地区的机关尚未列入本页：各地均适用全国性步骤。"
   }
 }

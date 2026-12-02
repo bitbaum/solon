@@ -9,6 +9,7 @@ import { BUDGET_DOCUMENTS } from "@/lib/config/budgets";
 import { COFOG } from "@/lib/config/budgets/cofog";
 import { ESA_REVENUE } from "@/lib/config/budgets/revenue";
 import { BUDGET_SCOPES } from "@/lib/config/budgets/scopes";
+import { guideTexts } from "@/lib/config/guides/start-business";
 import { CONTEST_TOPICS, CONTESTS } from "@/lib/config/places/contested";
 import { RATES } from "@/lib/config/money";
 import { placesConfig } from "@/lib/config/places";
@@ -59,6 +60,7 @@ export const CONFIG_TEXT_SETS: readonly {
   { key: "places.metrics", core: true, value: placesConfig.metrics },
   { key: "money", core: true, value: RATES.sources },
   { key: "budgets", core: true, value: [BUDGET_DOCUMENTS, COFOG, ESA_REVENUE, BUDGET_SCOPES] },
+  { key: "guides.start-business", core: true, value: guideTexts() },
 ];
 
 /**

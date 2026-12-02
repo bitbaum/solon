@@ -2571,5 +2571,42 @@
         "link": "Solon 도입하기"
       }
     }
+  },
+  "StartBusiness": {
+    "metaTitle": "자영업 시작 또는 회사 설립 — Solon",
+    "metaDescription": "선택한 형태의 절차를 순서대로: 각 절차의 비용과 기간, 근거 법률, 처리하는 곳, 그리고 다른 곳과의 비교.",
+    "kicker": "창업 · {place}",
+    "title": "자영업 시작 또는 회사 설립",
+    "lead": "각 관청은 자기 몫의 안내를 자기 사이트에 게시합니다. 여기서는 선택한 형태의 절차를 순서대로 보여 줍니다. 각 절차의 비용과 기간, 근거 법률, 처리하는 곳입니다.",
+    "countries": "국가",
+    "ways": "창업 형태",
+    "capital": "자본금",
+    "liability": "채무 책임",
+    "register": "등기",
+    "stepsOffices": "절차 · 관청",
+    "knownFees": "알려진 수수료",
+    "thisForm": "아래 절차는 이 형태에 해당합니다.",
+    "showSteps": "절차 보기",
+    "stepsTitle": "절차: {form}, {place}",
+    "summary": "{steps, plural, one {절차 #개} other {절차 #개}}, {offices, plural, one {관청 #곳} other {관청 #곳}}; 알려진 수수료 {fees}.",
+    "summaryUnknown": "{steps, plural, one {절차 #개} other {절차 #개}}, {offices, plural, one {관청 #곳} other {관청 #곳}}; 알려진 수수료 {fees}, 그리고 {unknown, plural, one {공식 페이지에 나와 있지 않은 수수료 #건} other {공식 페이지에 나와 있지 않은 수수료 #건}}.",
+    "fee": "수수료: {fee}",
+    "time": "기간: {time}",
+    "routes": "Causius로 열려 있는 경로 찾기",
+    "law": "근거 법률",
+    "helpTitle": "도움을 받아 진행",
+    "helpBody": "플릿의 법률 에이전트 Causius가 {place}에 대한 사건을 엽니다. 당신의 상황에 맞춰 이 규칙들을 읽고, 기한을 관리하며, 서식을 작성합니다. 무엇을 보낼지는 당신이 정합니다. 공증인의 증서와 등기부 기재는 그들의 몫으로 남습니다.",
+    "helpOpen": "Causius에서 사건 열기",
+    "officialHelp": "공식 지원: <link>{name} ↗</link>. {note}",
+    "compareTitle": "다른 곳에서는",
+    "compareLead": "창업이 모든 설립자에게 요구하는 것을 Solon에 안내가 있는 모든 곳에서 같은 방식으로 셉니다. 절차, 상대해야 할 관청, 관청이 공개한 수수료입니다. 일부 설립자에게만 필요한 허가 절차는 세지 않습니다.",
+    "colPlace": "지역",
+    "colForm": "형태",
+    "colSteps": "절차",
+    "colOffices": "관청",
+    "colFees": "알려진 수수료",
+    "unpublished": "{fees} + 미공개 {count}건",
+    "asOf": "관청, 수수료, 기간은 각 관청 페이지가 {date}에 밝힌 그대로입니다. 법률은 Solon이 현재 보유한 공포 원문 기준입니다. 법률 정보이며 법률 자문이 아닙니다.",
+    "noRegion": "{country}의 지역별 관청은 아직 이 페이지에 없습니다. 전국 공통 절차가 어디에나 적용됩니다."
   }
 }

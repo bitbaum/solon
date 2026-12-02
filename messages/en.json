@@ -3300,5 +3300,42 @@
         "link": "Hire Solon"
       }
     }
+  },
+  "StartBusiness": {
+    "metaTitle": "Work for yourself or found a company — Solon",
+    "metaDescription": "The steps in order, for the form you pick: what each costs and takes, the law it rests on, where it is done, and how the same thing compares elsewhere.",
+    "kicker": "Start a business · {place}",
+    "title": "Work for yourself or found a company",
+    "lead": "Each office publishes its own part on its own site. Here are the steps in order, for the form you pick: what each costs and takes, the law it rests on, and where it is done.",
+    "countries": "Country",
+    "ways": "Ways to start",
+    "capital": "Capital",
+    "liability": "Who pays its debts",
+    "register": "Register",
+    "stepsOffices": "Steps · offices",
+    "knownFees": "Known fees",
+    "thisForm": "The steps below are for this form.",
+    "showSteps": "Show its steps",
+    "stepsTitle": "The steps: {form}, {place}",
+    "summary": "{steps, plural, one {# step} other {# steps}} with {offices, plural, one {# office} other {# offices}}; known fees {fees}.",
+    "summaryUnknown": "{steps, plural, one {# step} other {# steps}} with {offices, plural, one {# office} other {# offices}}; known fees {fees}, and {unknown, plural, one {# fee no official page states} other {# fees no official page states}}.",
+    "fee": "Fee: {fee}",
+    "time": "Time: {time}",
+    "routes": "Find the routes open to you, with Causius",
+    "law": "The law this rests on",
+    "helpTitle": "Do it with help",
+    "helpBody": "Causius, the fleet’s legal agent, opens a case for {place}: it reads these rules for your situation, keeps the deadlines and drafts the forms. You decide what is sent; a notary’s deed and a register’s entry stay with them.",
+    "helpOpen": "Open a case in Causius",
+    "officialHelp": "Official help: <link>{name} ↗</link>. {note}",
+    "compareTitle": "The same thing elsewhere",
+    "compareLead": "What starting asks of every founder, counted the same way in every place Solon has a guide for: steps, offices to deal with, and the fees the offices publish. A permit step, which only some founders take, is not counted.",
+    "colPlace": "Place",
+    "colForm": "Form",
+    "colSteps": "Steps",
+    "colOffices": "Offices",
+    "colFees": "Known fees",
+    "unpublished": "{fees} + {count} unpublished",
+    "asOf": "Offices, fees and times as each office’s own page stated them on {date}; the law as Solon holds its published text today. Legal information, not legal advice.",
+    "noRegion": "The offices of a region of {country} are not on this page yet: the national steps apply everywhere."
   }
 }
