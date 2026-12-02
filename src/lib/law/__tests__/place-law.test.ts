@@ -51,8 +51,11 @@ describe("the law on a country's page", () => {
     expect(li).toMatchObject({ acts: 3412, registered: 3412 });
   });
 
-  it("never reports fewer registered than held", () => {
+  it("reports the in-force count as /law does, even when more texts are held than are in force", () => {
     const [li] = withParts(chainOf("li"), new Map([["li", 10]]), undefined, new Map([["li", 3]]));
-    expect(li!.registered).toBe(10);
+    expect(li!.registered).toBe(3);
+    // An authority the coverage does not list falls back to the texts held.
+    const [none] = withParts(chainOf("li"), new Map([["li", 10]]), undefined, new Map());
+    expect(none!.registered).toBe(10);
   });
 });

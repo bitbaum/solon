@@ -813,7 +813,7 @@
       "registered": "{count, plural, one {등록된 법령 #건} other {등록된 법령 #건}}",
       "nothing": "아직 보유한 법률이 없습니다",
       "textsNotHeld": "원문은 아직 보유하지 않았습니다.",
-      "moreRegistered": "{count, plural, one {등록된 법령 #건이 더 있으며} other {등록된 법령 #건이 더 있으며}}, 원문은 아직 보유하지 않았습니다.",
+      "textsHeld": "이 중 본문을 읽은 법령 {count}건",
       "below": "하위 단계({count})"
     },
     "parts": {

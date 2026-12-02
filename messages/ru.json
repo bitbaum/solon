@@ -813,7 +813,7 @@
       "registered": "{count, plural, one {# акт внесён} few {# акта внесено} many {# актов внесено} other {# акта внесено}}",
       "nothing": "Актов пока нет",
       "textsNotHeld": "Тексты Solon пока не хранит.",
-      "moreRegistered": "{count, plural, one {Ещё # акт внесён} few {Ещё # акта внесено} many {Ещё # актов внесено} other {Ещё # акта внесено}}, текстов пока нет.",
+      "textsHeld": "из них с прочитанным текстом: {count}",
       "below": "Ниже по уровню ({count})"
     },
     "parts": {

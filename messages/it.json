@@ -813,7 +813,7 @@
       "registered": "{count, plural, one {# atto registrato} other {# atti registrati}}",
       "nothing": "Ancora nessun atto",
       "textsNotHeld": "I testi non sono ancora raccolti.",
-      "moreRegistered": "{count, plural, one {# altro atto registrato} other {# altri atti registrati}}, testi non ancora raccolti.",
+      "textsHeld": "di cui {count} con il testo letto",
       "below": "Al di sotto ({count})"
     },
     "parts": {

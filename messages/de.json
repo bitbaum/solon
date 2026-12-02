@@ -813,7 +813,7 @@
       "registered": "{count, plural, one {# Erlass erfasst} other {# Erlasse erfasst}}",
       "nothing": "Noch keine Erlasse geführt",
       "textsNotHeld": "Die Texte führt Solon noch nicht.",
-      "moreRegistered": "{count, plural, one {# weiterer Erlass erfasst} other {# weitere Erlasse erfasst}}, Texte noch nicht geführt.",
+      "textsHeld": "{count} davon mit gelesenem Text",
       "below": "Darunter ({count})"
     },
     "parts": {

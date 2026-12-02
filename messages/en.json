@@ -1394,7 +1394,7 @@
       "registered": "{count, plural, one {# act registered} other {# acts registered}}",
       "nothing": "No laws held yet",
       "textsNotHeld": "Texts not held yet.",
-      "moreRegistered": "{count, plural, one {# more act registered} other {# more acts registered}}, texts not held yet.",
+      "textsHeld": "{count} with the text read",
       "below": "Below it ({count})"
     },
     "parts": {

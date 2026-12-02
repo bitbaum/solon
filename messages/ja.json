@@ -813,7 +813,7 @@
       "registered": "{count, plural, one {登録済みの法令 # 件} other {登録済みの法令 # 件}}",
       "nothing": "保有している法令はまだありません",
       "textsNotHeld": "本文はまだ保有していません。",
-      "moreRegistered": "{count, plural, one {ほかに登録済みの法令 # 件} other {ほかに登録済みの法令 # 件}}、本文はまだ保有していません。",
+      "textsHeld": "うち本文を読み込み済み: {count}",
       "below": "下位の地域（{count}）"
     },
     "parts": {
