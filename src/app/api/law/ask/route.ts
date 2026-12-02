@@ -37,6 +37,15 @@ import { loadActView } from "@/lib/law/view";
 
 export const maxDuration = 120;
 
+/** What the whole turn may spend, leaving the function a margin to close the stream. */
+const DEADLINE_MS = (maxDuration - 8) * 1000;
+/** The answer's stream: long enough for a free reasoning model to think and write ~2400 tokens. */
+const STREAM_MS = 60_000;
+/** A link that has produced no word by now is slow beyond use; try the next. */
+const FIRST_TOKEN_MS = 15_000;
+/** A second try is only worth starting with this much time left. */
+const MIN_RETRY_MS = 15_000;
+
 const Body = z.object({
   messages: z
     .array(z.object({ role: z.enum(["user", "assistant"]), content: z.string().min(1).max(6000) }))
@@ -98,28 +107,51 @@ export async function POST(req: Request) {
   }
   return sseResponse<LawChatEvent>(
     async (emit, signal) => {
+      const started = Date.now();
       emit({ type: "step", step: "plan" });
       // The answer, streamed: what the reader reads, whichever way it was researched.
       const write = async (messages: ChatMessage[]) => {
-        let finished = false;
-        for await (const delta of completeStream({
-          chain,
-          env,
-          extraHeaders,
-          feature: "law-ask",
-          messages,
-          maxTokens: 2400,
-          timeoutMs: 40000,
-          signal,
-        })) {
-          if (delta.type === "text") emit({ type: "text", text: delta.text });
-          if (delta.type === "end") {
-            if (!delta.text.trim()) throw new Error("Empty answer");
-            emit({ type: "done", text: delta.text, model: delta.id, by });
-            finished = true;
+        // One automatic second try, on the next model in the chain, if the first breaks:
+        // a link that is slow to begin, or a stream cut off part-way (the 2026-12 flakiness:
+        // a single 40 s cap on the whole stream ended slow answers on the red banner).
+        for (let attempt = 0; attempt < 2; attempt++) {
+          const left = DEADLINE_MS - (Date.now() - started);
+          if (attempt > 0 && left < MIN_RETRY_MS) break;
+          let finished = false;
+          try {
+            for await (const delta of completeStream({
+              chain: attempt === 0 ? chain : [...chain.slice(1), ...chain.slice(0, 1)],
+              env,
+              extraHeaders,
+              feature: "law-ask",
+              messages,
+              maxTokens: 2400,
+              // Per attempt, and never past the function's own limit.
+              timeoutMs: Math.max(MIN_RETRY_MS, Math.min(attempt === 0 ? STREAM_MS : left, left)),
+              // A link that says nothing for this long is abandoned for the next one.
+              firstTokenMs: FIRST_TOKEN_MS,
+              signal,
+            })) {
+              if (delta.type === "text") emit({ type: "text", text: delta.text });
+              if (delta.type === "end") {
+                if (!delta.text.trim()) throw new Error("Empty answer");
+                emit({ type: "done", text: delta.text, model: delta.id, by });
+                finished = true;
+              }
+            }
+            if (!finished && !signal.aborted) throw new Error("Incomplete answer");
+            return;
+          } catch (error) {
+            if (signal.aborted) return;
+            console.error(
+              `law-ask: answer attempt ${attempt + 1} failed after ${Date.now() - started} ms:`,
+              error instanceof Error ? error.message : error,
+            );
+            if (attempt === 1) throw error;
+            emit({ type: "restart" });
           }
         }
-        if (!finished && !signal.aborted) throw new Error("Incomplete answer");
+        throw new Error("No time left for a second try");
       };
       const ask: Completer = (options) =>
         complete({
@@ -210,10 +242,13 @@ export async function POST(req: Request) {
     },
     {
       signal: req.signal,
-      onError: () => ({
-        type: "error",
-        error: "Solon could not answer just now. Try again, or search the law directly.",
-      }),
+      onError: (error) => {
+        console.error("law-ask: turn failed:", error instanceof Error ? error.message : error);
+        return {
+          type: "error",
+          error: "Solon could not answer just now. Please try again.",
+        };
+      },
     },
   );
 }

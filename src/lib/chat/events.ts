@@ -15,4 +15,6 @@ export type LawChatEvent =
   | { type: "sources"; sources: { id: string; label: string; detail: string; href: string }[] }
   /** A question about WHERE: each place's verdict, for the map under the answer (survey.ts). */
   | { type: "survey"; places: SurveyPlace[] }
+  /** The first try at the answer broke; what was shown is discarded and a second try follows. */
+  | { type: "restart" }
   | ChatEvent;
