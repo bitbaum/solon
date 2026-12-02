@@ -2571,5 +2571,42 @@
         "link": "Solonに依頼する"
       }
     }
+  },
+  "StartBusiness": {
+    "metaTitle": "自営で働く・会社を設立する — Solon",
+    "metaDescription": "選んだ事業形態の手続きを順番に：それぞれの費用と所要期間、根拠となる法律、手続きの場所、そして他の地域との比較。",
+    "kicker": "起業する · {place}",
+    "title": "自営で働く・会社を設立する",
+    "lead": "各官庁は、それぞれが担当する部分を自分のサイトで公開しています。ここでは、選んだ事業形態の手続きを順番に示します。それぞれの費用と所要期間、根拠となる法律、手続きの場所です。",
+    "countries": "国",
+    "ways": "事業形態",
+    "capital": "資本金",
+    "liability": "債務を負う者",
+    "register": "登記",
+    "stepsOffices": "手続き · 官庁",
+    "knownFees": "判明している手数料",
+    "thisForm": "下の手続きはこの形態のものです。",
+    "showSteps": "手続きを見る",
+    "stepsTitle": "手続き：{form}、{place}",
+    "summary": "{steps, plural, one {#件の手続き} other {#件の手続き}}、{offices, plural, one {#つの官庁} other {#つの官庁}}。判明している手数料 {fees}。",
+    "summaryUnknown": "{steps, plural, one {#件の手続き} other {#件の手続き}}、{offices, plural, one {#つの官庁} other {#つの官庁}}。判明している手数料 {fees}、ほかに{unknown, plural, one {公式ページに記載のない手数料が#件} other {公式ページに記載のない手数料が#件}}。",
+    "fee": "手数料：{fee}",
+    "time": "所要期間：{time}",
+    "routes": "Causius で利用できる道筋を探す",
+    "law": "根拠となる法律",
+    "helpTitle": "サポートを受けて進める",
+    "helpBody": "フリートの法律エージェントである Causius が {place} の案件を開きます。あなたの状況に合わせてこれらの規則を読み、期限を管理し、書式を起案します。何を送るかはあなたが決めます。公証人の証書と登記は、それぞれの担当者に残ります。",
+    "helpOpen": "Causius で案件を開く",
+    "officialHelp": "公式の支援：<link>{name} ↗</link>。{note}",
+    "compareTitle": "他の地域では",
+    "compareLead": "起業がすべての設立者に求めるものを、Solon にガイドがあるすべての地域で同じ方法で数えています。手続き、関わる官庁、官庁が公表する手数料です。一部の設立者にだけ必要な許可の手続きは数えていません。",
+    "colPlace": "地域",
+    "colForm": "形態",
+    "colSteps": "手続き",
+    "colOffices": "官庁",
+    "colFees": "判明している手数料",
+    "unpublished": "{fees} + 未公表{count}件",
+    "asOf": "官庁、手数料、所要期間は、各官庁のページが {date} に記載していた内容です。法律は、Solon が現在保持している公布テキストによります。法律情報であり、法律相談ではありません。",
+    "noRegion": "{country}の地域ごとの官庁はまだこのページに載っていません。全国共通の手続きがどこでも適用されます。"
   }
 }

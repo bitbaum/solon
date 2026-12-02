@@ -2747,6 +2747,9 @@
     "ko": "스위스 연방 세무청, 세금 계산기: 세율표"
   },
   "Switzerland": {
+    "de": "Schweiz",
+    "fr": "Suisse",
+    "it": "Svizzera",
     "ru": "Швейцария",
     "zh": "瑞士",
     "ja": "スイス",
@@ -6149,5 +6152,734 @@
     "zh": "大区、省和市镇：智利国会图书馆（BCN），Mapas vectoriales；其他语言名称：Wikidata（CC0）",
     "ja": "州、県、コムーナ:チリ国会図書館(BCN)、Mapas vectoriales、他言語の名称:Wikidata(CC0)",
     "ko": "주, 도, 코무나: 칠레 국회도서관(BCN), Mapas vectoriales; 다른 언어 명칭: Wikidata(CC0)"
+  },
+  "Canton of Zürich": {
+    "de": "Kanton Zürich",
+    "fr": "Canton de Zurich",
+    "it": "Canton Zurigo",
+    "ru": "Кантон Цюрих",
+    "zh": "苏黎世州",
+    "ja": "チューリッヒ州",
+    "ko": "취리히주"
+  },
+  "Sole proprietorship (Einzelunternehmen)": {
+    "de": "Einzelunternehmen",
+    "fr": "Entreprise individuelle (Einzelunternehmen)",
+    "it": "Ditta individuale (Einzelunternehmen)",
+    "ru": "Индивидуальное предприятие (Einzelunternehmen)",
+    "zh": "个人独资企业（Einzelunternehmen）",
+    "ja": "個人事業（Einzelunternehmen）",
+    "ko": "개인사업체(Einzelunternehmen)"
+  },
+  "None required": {
+    "de": "Keines vorgeschrieben",
+    "fr": "Aucun n’est exigé",
+    "it": "Nessuno richiesto",
+    "ru": "Не требуется",
+    "zh": "无要求",
+    "ja": "不要",
+    "ko": "필요 없음"
+  },
+  "You, with everything you own": {
+    "de": "Sie, mit Ihrem ganzen Vermögen",
+    "fr": "Vous, sur tous vos biens",
+    "it": "Lei, con tutto il suo patrimonio",
+    "ru": "Вы, всем своим имуществом",
+    "zh": "您本人，以您的全部财产承担",
+    "ja": "あなた自身が全財産で",
+    "ko": "본인이 전 재산으로"
+  },
+  "Required once a year's turnover reaches CHF 100,000; allowed before": {
+    "de": "Pflicht, sobald der Jahresumsatz CHF 100'000 erreicht; vorher freiwillig möglich",
+    "fr": "Obligatoire dès que le chiffre d’affaires annuel atteint 100 000 CHF ; possible avant",
+    "it": "Obbligatoria quando la cifra d’affari annua raggiunge CHF 100 000; possibile prima",
+    "ru": "Обязательна, когда годовой оборот достигает 100 000 CHF; до этого — по желанию",
+    "zh": "年营业额达到 100,000 瑞士法郎时必须登记；在此之前可自愿登记",
+    "ja": "年間売上高が100,000スイスフランに達したら義務。それ以前も登記可能",
+    "ko": "연 매출이 100,000스위스프랑에 이르면 의무, 그 전에도 등록 가능"
+  },
+  "Limited company (GmbH)": {
+    "de": "Gesellschaft mit beschränkter Haftung (GmbH)",
+    "fr": "Société à responsabilité limitée (GmbH)",
+    "it": "Società a garanzia limitata (GmbH)",
+    "ru": "Общество с ограниченной ответственностью (GmbH)",
+    "zh": "有限责任公司（GmbH）",
+    "ja": "有限責任会社（GmbH）",
+    "ko": "유한책임회사(GmbH)"
+  },
+  "At least CHF 20,000, paid in full at founding": {
+    "de": "Mindestens CHF 20'000, bei der Gründung voll einbezahlt",
+    "fr": "Au moins 20 000 CHF, entièrement libérés à la fondation",
+    "it": "Almeno CHF 20 000, interamente liberati alla costituzione",
+    "ru": "Не менее 20 000 CHF, полностью оплаченных при учреждении",
+    "zh": "至少 20,000 瑞士法郎，设立时全额缴足",
+    "ja": "最低20,000スイスフラン、設立時に全額払込み",
+    "ko": "최소 20,000스위스프랑, 설립 시 전액 납입"
+  },
+  "Only the company's assets": {
+    "de": "Nur das Gesellschaftsvermögen",
+    "fr": "Seulement les biens de la société",
+    "it": "Solo il patrimonio della società",
+    "ru": "Только имущество общества",
+    "zh": "仅以公司财产承担",
+    "ja": "会社の財産のみ",
+    "ko": "회사 재산만"
+  },
+  "Always; the company exists only once it is entered": {
+    "de": "Immer; die Gesellschaft entsteht erst mit dem Eintrag",
+    "fr": "Toujours ; la société n’existe qu’une fois inscrite",
+    "it": "Sempre; la società esiste solo una volta iscritta",
+    "ru": "Всегда; общество возникает только после внесения в реестр",
+    "zh": "始终需要；公司自登记之时起才成立",
+    "ja": "常に必要。会社は登記されて初めて成立する",
+    "ko": "항상 필요. 회사는 등기되어야 비로소 성립"
+  },
+  "If you are not Swiss: check that your permit allows it": {
+    "de": "Wenn Sie nicht Schweizerin oder Schweizer sind: prüfen Sie, ob Ihre Bewilligung es erlaubt",
+    "fr": "Si vous n’êtes pas suisse : vérifiez que votre autorisation le permet",
+    "it": "Se non è cittadino svizzero: verifichi che il suo permesso lo consenta",
+    "ru": "Если вы не гражданин Швейцарии: проверьте, позволяет ли это ваше разрешение",
+    "zh": "如果您不是瑞士公民：请确认您的许可允许这样做",
+    "ja": "スイス国籍でない場合：在留許可がそれを認めているか確認する",
+    "ko": "스위스 국민이 아니라면: 체류허가가 이를 허용하는지 확인"
+  },
+  "Working for yourself is a permit question before it is a business one. Foreign nationals from outside the EU and EFTA may be admitted to self-employment when it serves the economy as a whole and the business can carry them; the cantonal authority decides, with a business plan, the founding deed and the register extract. Where your status does not allow it, Causius sets out every lawful route open to you.": {
+    "de": "Selbständig zu arbeiten ist eine Frage der Bewilligung, bevor es eine geschäftliche ist. Ausländerinnen und Ausländer von ausserhalb der EU und EFTA können zur selbständigen Erwerbstätigkeit zugelassen werden, wenn dies im gesamtwirtschaftlichen Interesse liegt und das Unternehmen sie tragen kann; die kantonale Behörde entscheidet, mit Businessplan, Gründungsurkunde und Handelsregisterauszug. Wo Ihr Status es nicht erlaubt, zeigt Causius jeden rechtmässigen Weg, der Ihnen offensteht.",
+    "fr": "Travailler à son compte est une question d’autorisation avant d’être une question d’affaires. Les ressortissants de pays hors de l’UE et de l’AELE peuvent être admis à exercer une activité indépendante lorsque cela sert l’ensemble de l’économie et que l’entreprise peut les faire vivre ; l’autorité cantonale décide, sur la base d’un plan d’affaires, de l’acte constitutif et de l’extrait du registre. Là où votre statut ne le permet pas, Causius expose toutes les voies légales qui vous sont ouvertes.",
+    "it": "Lavorare in proprio è una questione di permesso prima che di affari. I cittadini stranieri di Paesi esterni all’UE e all’AELS possono essere ammessi a un’attività indipendente se ciò serve all’economia nel suo complesso e l’impresa è in grado di mantenerli; decide l’autorità cantonale, sulla base di un business plan, dell’atto costitutivo e dell’estratto del registro. Dove il suo statuto non lo consente, Causius espone ogni via legale aperta a lei.",
+    "ru": "Работа на себя — это сначала вопрос разрешения и только потом вопрос бизнеса. Иностранцы из стран вне ЕС и ЕАСТ могут быть допущены к самостоятельной деятельности, если она служит экономике в целом и предприятие способно их обеспечить; решает кантональное ведомство на основании бизнес-плана, учредительного акта и выписки из реестра. Если ваш статус этого не позволяет, Causius покажет все законные пути, открытые для вас.",
+    "zh": "自主创业首先是许可问题，其次才是商业问题。来自欧盟和欧洲自由贸易联盟以外的外国人，如果其自营活动有利于整体经济且企业能够维持其生计，可获准从事自营职业；由州主管机关根据商业计划、设立文书和登记摘录作出决定。如果您的身份不允许，Causius 会列出您可走的每一条合法途径。",
+    "ja": "自営で働くことは、事業の問題である前に在留許可の問題です。EU・EFTA域外の外国人は、経済全体に資し、事業が本人の生計を支えられる場合に自営業を認められることがあります。判断するのは州の当局で、事業計画、設立証書、登記簿抄本に基づきます。あなたの在留資格で認められない場合は、Causius が利用できるすべての合法的な道筋を示します。",
+    "ko": "자영업은 사업 문제이기 전에 체류허가 문제입니다. EU와 EFTA 밖의 외국인은 경제 전체에 도움이 되고 사업이 본인의 생계를 감당할 수 있을 때 자영업을 허가받을 수 있으며, 주(칸톤) 당국이 사업계획서, 설립증서, 등기부 초본을 보고 결정합니다. 체류 자격상 허용되지 않는 경우 Causius가 열려 있는 모든 합법적 경로를 안내합니다."
+  },
+  "The cantonal migration office": {
+    "de": "Das kantonale Migrationsamt",
+    "fr": "L’office cantonal des migrations",
+    "it": "L’ufficio cantonale della migrazione",
+    "ru": "Кантональное миграционное ведомство",
+    "zh": "州移民局",
+    "ja": "州の移民局",
+    "ko": "주 이민청"
+  },
+  "SEM: questions on work and permits": {
+    "de": "SEM: Fragen zu Arbeit und Bewilligungen",
+    "fr": "SEM : questions sur le travail et les autorisations",
+    "it": "SEM: domande su lavoro e permessi",
+    "ru": "SEM: вопросы о работе и разрешениях",
+    "zh": "SEM：关于工作与许可的问答",
+    "ja": "SEM：就労と許可に関する質問",
+    "ko": "SEM: 취업과 허가에 관한 질문"
+  },
+  "Pay the capital into a blocked bank account": {
+    "de": "Das Kapital auf ein Sperrkonto einzahlen",
+    "fr": "Verser le capital sur un compte bancaire bloqué",
+    "it": "Versare il capitale su un conto bancario bloccato",
+    "ru": "Внести капитал на заблокированный банковский счёт",
+    "zh": "将资本缴入银行冻结账户",
+    "ja": "資本金を銀行の封鎖口座に払い込む",
+    "ko": "자본금을 은행 동결계좌에 납입"
+  },
+  "Every share is paid in full at founding, at least CHF 20,000 in all. Money goes into an account at a bank, at the company's sole disposal; the bank releases it only once the company is in the register.": {
+    "de": "Jeder Stammanteil wird bei der Gründung voll einbezahlt, insgesamt mindestens CHF 20'000. Das Geld geht auf ein Konto bei einer Bank, ausschliesslich zur Verfügung der Gesellschaft; die Bank gibt es erst frei, wenn die Gesellschaft im Handelsregister eingetragen ist.",
+    "fr": "Chaque part est entièrement libérée à la fondation, au moins 20 000 CHF au total. L’argent est versé sur un compte bancaire, à la seule disposition de la société ; la banque ne le libère qu’une fois la société inscrite au registre.",
+    "it": "Ogni quota è interamente liberata alla costituzione, almeno CHF 20 000 in tutto. Il denaro va su un conto presso una banca, a esclusiva disposizione della società; la banca lo libera solo quando la società è iscritta nel registro.",
+    "ru": "Каждая доля оплачивается полностью при учреждении, в сумме не менее 20 000 CHF. Деньги поступают на счёт в банке в исключительное распоряжение общества; банк освобождает их только после внесения общества в реестр.",
+    "zh": "每份出资在设立时全额缴足，合计至少 20,000 瑞士法郎。资金存入银行账户，仅供公司支配；公司登记后银行才解冻。",
+    "ja": "各出資持分は設立時に全額払い込み、合計で最低20,000スイスフラン。資金は銀行口座に入り、会社のみが処分できます。銀行は会社が登記されて初めて資金を解放します。",
+    "ko": "각 출자지분은 설립 시 전액 납입하며 합계 최소 20,000스위스프랑입니다. 돈은 회사만 처분할 수 있는 은행 계좌에 들어가고, 은행은 회사가 등기된 뒤에야 이를 풀어 줍니다."
+  },
+  "A bank": {
+    "de": "Eine Bank",
+    "fr": "Une banque",
+    "it": "Una banca",
+    "ru": "Банк",
+    "zh": "银行",
+    "ja": "銀行",
+    "ko": "은행"
+  },
+  "Sign the founding deed before a notary": {
+    "de": "Die Gründungsurkunde vor einer Notarin oder einem Notar unterzeichnen",
+    "fr": "Signer l’acte constitutif devant un notaire",
+    "it": "Firmare l’atto costitutivo davanti a un notaio",
+    "ru": "Подписать учредительный акт у нотариуса",
+    "zh": "在公证人面前签署设立文书",
+    "ja": "公証人の前で設立証書に署名する",
+    "ko": "공증인 앞에서 설립증서에 서명"
+  },
+  "The founders declare in a public deed that they found the company, adopt its statutes and appoint its managing directors. At least one person who can represent the company must live in Switzerland and be a managing director or a director.": {
+    "de": "Die Gründerinnen und Gründer erklären in öffentlicher Urkunde, eine Gesellschaft zu gründen, legen die Statuten fest und bestellen die Geschäftsführung. Mindestens eine Person, die die Gesellschaft vertreten kann, muss in der Schweiz wohnen und Geschäftsführerin oder Geschäftsführer bzw. Direktorin oder Direktor sein.",
+    "fr": "Les fondateurs déclarent par acte authentique fonder la société, en adoptent les statuts et désignent ses gérants. Au moins une personne habilitée à représenter la société doit être domiciliée en Suisse et être gérant ou directeur.",
+    "it": "I fondatori dichiarano in un atto pubblico di costituire la società, ne adottano lo statuto e ne nominano i gerenti. Almeno una persona che può rappresentare la società deve essere domiciliata in Svizzera ed essere gerente o direttore.",
+    "ru": "Учредители заявляют в публичном акте об учреждении общества, утверждают его устав и назначают управляющих. По меньшей мере одно лицо, уполномоченное представлять общество, должно проживать в Швейцарии и быть управляющим или директором.",
+    "zh": "创办人以公证文书声明设立公司、通过公司章程并任命执行董事。至少一名有权代表公司的人员必须居住在瑞士，并担任执行董事或经理。",
+    "ja": "設立者は公正証書で会社の設立を宣言し、定款を定め、業務執行者を選任します。会社を代表できる者のうち少なくとも1人は、スイスに居住し、業務執行者または支配人でなければなりません。",
+    "ko": "설립자는 공정증서로 회사 설립을 선언하고 정관을 채택하며 업무집행자를 선임합니다. 회사를 대표할 수 있는 사람 중 최소 1명은 스위스에 거주하며 업무집행자나 지배인이어야 합니다."
+  },
+  "A notary": {
+    "de": "Eine Notarin oder ein Notar",
+    "fr": "Un notaire",
+    "it": "Un notaio",
+    "ru": "Нотариус",
+    "zh": "公证人",
+    "ja": "公証人",
+    "ko": "공증인"
+  },
+  "The notary's fee: no official page read states it": {
+    "de": "Die Gebühr der Notarin oder des Notars: keine gelesene amtliche Seite nennt sie",
+    "fr": "Les honoraires du notaire : aucune page officielle consultée ne les indique",
+    "it": "L’onorario del notaio: nessuna pagina ufficiale consultata lo indica",
+    "ru": "Плата нотариусу: ни одна прочитанная официальная страница её не называет",
+    "zh": "公证费：所查阅的官方页面均未说明",
+    "ja": "公証人の手数料：確認した公式ページには記載がない",
+    "ko": "공증 수수료: 확인한 공식 페이지 어디에도 나와 있지 않음"
+  },
+  "VAT: register once you will reach CHF 100,000": {
+    "de": "MWST: anmelden, sobald Sie CHF 100'000 erreichen werden",
+    "fr": "TVA : s’inscrire dès que vous atteindrez 100 000 CHF",
+    "it": "IVA: iscriversi quando raggiungerà CHF 100 000",
+    "ru": "НДС: зарегистрироваться, как только оборот достигнет 100 000 CHF",
+    "zh": "增值税：预计达到 100,000 瑞士法郎时登记",
+    "ja": "付加価値税：100,000スイスフランに達する見込みになったら登録",
+    "ko": "부가가치세: 100,000스위스프랑에 이를 것으로 보이면 등록"
+  },
+  "A business is exempt from VAT while its turnover stays below CHF 100,000 a year. A new business is liable from its start if it will likely reach that within twelve months; below it, it may register voluntarily. Registration is online, with the register extract and UID number (and the AHV number for a sole proprietorship); the answer comes within days, and nothing can be corrected once it is sent.": {
+    "de": "Ein Unternehmen ist von der MWST befreit, solange sein Umsatz unter CHF 100'000 im Jahr bleibt. Ein neues Unternehmen ist ab Beginn steuerpflichtig, wenn es diesen Betrag voraussichtlich innerhalb von zwölf Monaten erreicht; darunter kann es sich freiwillig anmelden. Die Anmeldung erfolgt online, mit Handelsregisterauszug und UID-Nummer (bei einem Einzelunternehmen auch mit der AHV-Nummer); die Antwort kommt innert Tagen, und nach dem Absenden lässt sich nichts mehr korrigieren.",
+    "fr": "Une entreprise est exonérée de la TVA tant que son chiffre d’affaires reste inférieur à 100 000 CHF par an. Une nouvelle entreprise est assujettie dès son début si elle atteindra probablement ce montant dans les douze mois ; en dessous, elle peut s’inscrire volontairement. L’inscription se fait en ligne, avec l’extrait du registre et le numéro IDE (et le numéro AVS pour une entreprise individuelle) ; la réponse arrive en quelques jours, et rien ne peut être corrigé une fois l’envoi fait.",
+    "it": "Un’impresa è esente dall’IVA finché la sua cifra d’affari resta sotto CHF 100 000 l’anno. Una nuova impresa è assoggettata fin dall’inizio se probabilmente raggiungerà tale importo entro dodici mesi; al di sotto può iscriversi volontariamente. L’iscrizione avviene online, con l’estratto del registro e il numero IDI (e il numero AVS per una ditta individuale); la risposta arriva in pochi giorni, e nulla può essere corretto dopo l’invio.",
+    "ru": "Предприятие освобождено от НДС, пока его оборот остаётся ниже 100 000 CHF в год. Новое предприятие становится плательщиком с самого начала, если оно, вероятно, достигнет этой суммы в течение двенадцати месяцев; ниже этого порога оно может зарегистрироваться добровольно. Регистрация проходит онлайн, с выпиской из реестра и номером UID (а для индивидуального предприятия — и номером AHV); ответ приходит в течение нескольких дней, и после отправки ничего исправить нельзя.",
+    "zh": "企业年营业额低于 100,000 瑞士法郎时免征增值税。新企业如果很可能在十二个月内达到该数额，则自开业起即负有纳税义务；低于该数额的可以自愿登记。登记在网上办理，需提供商业登记摘录和 UID 编号（个人独资企业还需 AHV 号码）；数日内即有答复，提交后无法更正。",
+    "ja": "年間売上高が100,000スイスフラン未満の事業者は付加価値税が免除されます。新しい事業者は、12か月以内にその額に達する見込みであれば開業時から納税義務を負い、それ未満でも任意で登録できます。登録はオンラインで、登記簿抄本とUID番号（個人事業の場合はAHV番号も）を用います。回答は数日以内に届き、送信後は一切訂正できません。",
+    "ko": "연 매출이 100,000스위스프랑 미만인 동안에는 부가가치세가 면제됩니다. 새 사업체가 12개월 안에 이 금액에 이를 것으로 보이면 개업 시점부터 납세의무가 있으며, 그 미만이면 자발적으로 등록할 수 있습니다. 등록은 온라인으로 하며 등기부 초본과 UID 번호(개인사업체는 AHV 번호도)가 필요합니다. 답변은 며칠 안에 오고, 제출한 뒤에는 아무것도 정정할 수 없습니다."
+  },
+  "Federal Tax Administration (ESTV)": {
+    "de": "Eidgenössische Steuerverwaltung (ESTV)",
+    "fr": "Administration fédérale des contributions (ESTV)",
+    "it": "Amministrazione federale delle contribuzioni (ESTV)",
+    "ru": "Федеральная налоговая администрация (ESTV)",
+    "zh": "联邦税务局（ESTV）",
+    "ja": "連邦税務局（ESTV）",
+    "ko": "연방 세무청(ESTV)"
+  },
+  "Register for VAT (ESTV)": {
+    "de": "Für die MWST anmelden (ESTV)",
+    "fr": "S’inscrire à la TVA (ESTV)",
+    "it": "Iscriversi all’IVA (ESTV)",
+    "ru": "Регистрация плательщика НДС (ESTV)",
+    "zh": "办理增值税登记（ESTV）",
+    "ja": "付加価値税の登録（ESTV）",
+    "ko": "부가가치세 등록(ESTV)"
+  },
+  "Who must register": {
+    "de": "Wer sich anmelden muss",
+    "fr": "Qui doit s’inscrire",
+    "it": "Chi deve iscriversi",
+    "ru": "Кто обязан регистрироваться",
+    "zh": "谁必须登记",
+    "ja": "登録が必要な人",
+    "ko": "등록 의무 대상"
+  },
+  "Enter it in the commercial register (Handelsregisteramt des Kantons Zürich)": {
+    "de": "Ins Handelsregister eintragen (Handelsregisteramt des Kantons Zürich)",
+    "fr": "L’inscrire au registre du commerce (Handelsregisteramt des Kantons Zürich)",
+    "it": "Iscriverla nel registro di commercio (Handelsregisteramt des Kantons Zürich)",
+    "ru": "Внести в торговый реестр (Handelsregisteramt des Kantons Zürich)",
+    "zh": "在商业登记处登记（Handelsregisteramt des Kantons Zürich）",
+    "ja": "商業登記簿に登記する（Handelsregisteramt des Kantons Zürich）",
+    "ko": "상업등기부에 등기(Handelsregisteramt des Kantons Zürich)"
+  },
+  "Required once your business has reached CHF 100,000 turnover in its last business year; before that you may register if you choose to. Fill in the office's form, add a copy of your ID, and pay the fee in advance on its invoice. Send it online (each file as PDF/A with a qualified electronic signature, through IncaMail or PrivaSphere), by post, or at the counter; a new signature must be certified, by a notary, a Gemeindeammannamt or the office itself. Everything filed is public: leave out what need not be published.": {
+    "de": "Pflicht, sobald Ihr Unternehmen im letzten Geschäftsjahr CHF 100'000 Umsatz erreicht hat; vorher können Sie sich freiwillig eintragen lassen. Füllen Sie das Formular des Amts aus, legen Sie eine Kopie Ihres Ausweises bei und bezahlen Sie die Gebühr im Voraus auf dessen Rechnung. Senden Sie es online (jede Datei als PDF/A mit qualifizierter elektronischer Signatur, über IncaMail oder PrivaSphere), per Post oder am Schalter; eine neue Unterschrift muss beglaubigt werden, durch eine Notarin oder einen Notar, ein Gemeindeammannamt oder das Amt selbst. Alles Eingereichte ist öffentlich: Lassen Sie weg, was nicht veröffentlicht werden muss.",
+    "fr": "Obligatoire dès que votre entreprise a atteint 100 000 CHF de chiffre d’affaires lors de son dernier exercice ; avant, vous pouvez vous inscrire si vous le souhaitez. Remplissez le formulaire de l’office, joignez une copie de votre pièce d’identité et payez l’émolument d’avance sur sa facture. Envoyez-le en ligne (chaque fichier en PDF/A avec une signature électronique qualifiée, par IncaMail ou PrivaSphere), par la poste ou au guichet ; une nouvelle signature doit être légalisée, par un notaire, un Gemeindeammannamt ou l’office lui-même. Tout ce qui est déposé est public : omettez ce qui n’a pas à être publié.",
+    "it": "Obbligatoria quando la sua impresa ha raggiunto CHF 100 000 di cifra d’affari nell’ultimo esercizio; prima può iscriversi se lo desidera. Compili il modulo dell’ufficio, alleghi una copia del documento d’identità e paghi l’emolumento in anticipo sulla sua fattura. Lo invii online (ogni file in PDF/A con firma elettronica qualificata, tramite IncaMail o PrivaSphere), per posta o allo sportello; una nuova firma deve essere autenticata, da un notaio, da un Gemeindeammannamt o dall’ufficio stesso. Tutto ciò che viene depositato è pubblico: ometta ciò che non deve essere pubblicato.",
+    "ru": "Обязательно, как только оборот вашего предприятия за последний финансовый год достиг 100 000 CHF; до этого можно зарегистрироваться по желанию. Заполните форму ведомства, приложите копию удостоверения личности и оплатите пошлину заранее по его счёту. Отправьте онлайн (каждый файл в формате PDF/A с квалифицированной электронной подписью, через IncaMail или PrivaSphere), по почте или в окошке приёма; новая подпись должна быть заверена нотариусом, Gemeindeammannamt или самим ведомством. Всё поданное публично: не указывайте того, что публиковать не обязательно.",
+    "zh": "企业上一个营业年度营业额达到 100,000 瑞士法郎后必须登记；在此之前可自愿登记。填写登记处的表格，附上身份证件复印件，并按其发票预先缴费。可在线提交（每个文件为 PDF/A 格式并带合格电子签名，通过 IncaMail 或 PrivaSphere），也可邮寄或到窗口办理；新签名须经公证人、Gemeindeammannamt 或登记处本身认证。所有提交的内容都会公开：不必公开的内容请勿填写。",
+    "ja": "直前の事業年度の売上高が100,000スイスフランに達したら義務です。それ以前も希望すれば登記できます。登記所の書式に記入し、身分証明書の写しを添えて、請求書に従い手数料を前払いします。提出はオンライン（各ファイルを適格電子署名付きのPDF/Aにし、IncaMailまたはPrivaSphere経由）、郵送、または窓口で行います。新しい署名は、公証人、Gemeindeammannamt、または登記所自身による認証が必要です。提出したものはすべて公開されます。公開する必要のないものは記載しないでください。",
+    "ko": "직전 사업연도 매출이 100,000스위스프랑에 이르면 의무이며, 그 전에는 원하면 등기할 수 있습니다. 등기소 양식을 작성하고 신분증 사본을 첨부한 뒤 청구서에 따라 수수료를 선납합니다. 온라인(각 파일을 적격 전자서명이 있는 PDF/A로, IncaMail 또는 PrivaSphere를 통해), 우편 또는 창구로 제출합니다. 새 서명은 공증인, Gemeindeammannamt 또는 등기소가 인증해야 합니다. 제출한 모든 것은 공개되므로 공개할 필요가 없는 내용은 빼십시오."
+  },
+  "Handelsregisteramt des Kantons Zürich": {
+    "de": "Handelsregisteramt des Kantons Zürich",
+    "fr": "Handelsregisteramt des Kantons Zürich",
+    "it": "Handelsregisteramt des Kantons Zürich",
+    "ru": "Handelsregisteramt des Kantons Zürich",
+    "zh": "Handelsregisteramt des Kantons Zürich",
+    "ja": "Handelsregisteramt des Kantons Zürich",
+    "ko": "Handelsregisteramt des Kantons Zürich"
+  },
+  "Usually 7 to 10 days, longer near the end of the year": {
+    "de": "In der Regel 7 bis 10 Tage, gegen Jahresende länger",
+    "fr": "En général 7 à 10 jours, davantage vers la fin de l’année",
+    "it": "Di solito da 7 a 10 giorni, di più verso fine anno",
+    "ru": "Обычно 7–10 дней, ближе к концу года дольше",
+    "zh": "通常 7 至 10 天，年底前后更久",
+    "ja": "通常7〜10日、年末近くはそれより長い",
+    "ko": "보통 7~10일, 연말에는 더 걸림"
+  },
+  "Register a sole proprietorship": {
+    "de": "Ein Einzelunternehmen eintragen",
+    "fr": "Inscrire une entreprise individuelle",
+    "it": "Iscrivere una ditta individuale",
+    "ru": "Зарегистрировать индивидуальное предприятие",
+    "zh": "登记个人独资企业",
+    "ja": "個人事業を登記する",
+    "ko": "개인사업체 등기"
+  },
+  "Handelsregisteramt des Kantons Zürich: +41 43 259 74 00, kanzlei.hra@ji.zh.ch": {
+    "de": "Handelsregisteramt des Kantons Zürich: +41 43 259 74 00, kanzlei.hra@ji.zh.ch",
+    "fr": "Handelsregisteramt des Kantons Zürich : +41 43 259 74 00, kanzlei.hra@ji.zh.ch",
+    "it": "Handelsregisteramt des Kantons Zürich: +41 43 259 74 00, kanzlei.hra@ji.zh.ch",
+    "ru": "Handelsregisteramt des Kantons Zürich: +41 43 259 74 00, kanzlei.hra@ji.zh.ch",
+    "zh": "Handelsregisteramt des Kantons Zürich：+41 43 259 74 00，kanzlei.hra@ji.zh.ch",
+    "ja": "Handelsregisteramt des Kantons Zürich：+41 43 259 74 00、kanzlei.hra@ji.zh.ch",
+    "ko": "Handelsregisteramt des Kantons Zürich: +41 43 259 74 00, kanzlei.hra@ji.zh.ch"
+  },
+  "File the founding with the commercial register (Handelsregisteramt des Kantons Zürich)": {
+    "de": "Die Gründung beim Handelsregister anmelden (Handelsregisteramt des Kantons Zürich)",
+    "fr": "Déposer la fondation au registre du commerce (Handelsregisteramt des Kantons Zürich)",
+    "it": "Notificare la costituzione al registro di commercio (Handelsregisteramt des Kantons Zürich)",
+    "ru": "Подать заявку об учреждении в торговый реестр (Handelsregisteramt des Kantons Zürich)",
+    "zh": "向商业登记处申报设立（Handelsregisteramt des Kantons Zürich）",
+    "ja": "設立を商業登記所に申請する（Handelsregisteramt des Kantons Zürich）",
+    "ko": "상업등기소에 설립 신청(Handelsregisteramt des Kantons Zürich)"
+  },
+  "The office asks for its application form, the founding deed, the statutes, the bank's certificate (unless the deed names the bank), each managing director's acceptance, a copy of their ID, a certified signature specimen, and the auditor's acceptance unless the founders opt out of the limited audit. The office publishes sample statutes and deed. Zürich's notaries make no digital copy of a deed, so the original goes by post or to the counter. The company exists from its entry.": {
+    "de": "Das Amt verlangt sein Anmeldeformular, die Gründungsurkunde, die Statuten, die Bankbestätigung (ausser die Urkunde nennt die Bank), die Annahmeerklärung jeder Geschäftsführerin und jedes Geschäftsführers, eine Ausweiskopie, eine beglaubigte Unterschrift und die Annahmeerklärung der Revisionsstelle, sofern die Gründer nicht auf die eingeschränkte Revision verzichten. Das Amt veröffentlicht Musterstatuten und eine Musterurkunde. Zürcher Notariate erstellen keine digitale Ausfertigung einer Urkunde, daher geht das Original per Post oder an den Schalter. Die Gesellschaft entsteht mit dem Eintrag.",
+    "fr": "L’office demande son formulaire de réquisition, l’acte constitutif, les statuts, l’attestation bancaire (sauf si l’acte nomme la banque), l’acceptation de chaque gérant, une copie de sa pièce d’identité, un spécimen de signature légalisé, et l’acceptation de l’organe de révision, sauf si les fondateurs renoncent au contrôle restreint. L’office publie des modèles de statuts et d’acte. Les notaires zurichois n’établissent pas de copie numérique d’un acte : l’original est envoyé par la poste ou remis au guichet. La société existe dès son inscription.",
+    "it": "L’ufficio chiede il suo modulo di notificazione, l’atto costitutivo, lo statuto, l’attestazione della banca (salvo che l’atto nomini la banca), l’accettazione di ogni gerente, una copia del suo documento d’identità, un saggio di firma autenticato e l’accettazione dell’ufficio di revisione, salvo che i fondatori rinuncino alla revisione limitata. L’ufficio pubblica modelli di statuto e di atto. I notai zurighesi non rilasciano copie digitali di un atto, quindi l’originale va spedito per posta o consegnato allo sportello. La società esiste dalla sua iscrizione.",
+    "ru": "Ведомство требует свою форму заявления, учредительный акт, устав, справку банка (если акт не называет банк), согласие каждого управляющего, копию его удостоверения личности, заверенный образец подписи и согласие ревизора, если учредители не отказались от ограниченной ревизии. Ведомство публикует образцы устава и акта. Нотариусы Цюриха не изготавливают цифровую копию акта, поэтому оригинал отправляется по почте или сдаётся в окошко. Общество возникает с момента внесения в реестр.",
+    "zh": "登记处要求提交其申请表、设立文书、公司章程、银行证明（设立文书已写明银行的除外）、每名执行董事的接受声明及其身份证件复印件、经认证的签名样本，以及审计机构的接受声明（创办人选择放弃有限审计的除外）。登记处公布了章程和设立文书的样本。苏黎世的公证人不制作文书的电子副本，因此原件须邮寄或送到窗口。公司自登记之时起成立。",
+    "ja": "登記所が求めるのは、所定の申請書、設立証書、定款、銀行の証明書（設立証書に銀行名がある場合を除く）、各業務執行者の就任承諾とその身分証明書の写し、認証済みの署名見本、そして設立者が限定監査を省略しない場合は監査人の就任承諾です。登記所は定款と設立証書のひな形を公開しています。チューリッヒの公証人は証書のデジタル謄本を作成しないため、原本は郵送するか窓口に持参します。会社は登記の時から成立します。",
+    "ko": "등기소는 소정의 신청서, 설립증서, 정관, 은행 확인서(설립증서에 은행이 명시된 경우 제외), 각 업무집행자의 취임 승낙서와 신분증 사본, 인증된 서명 견본, 그리고 설립자가 제한감사를 생략하지 않는 한 감사인의 취임 승낙서를 요구합니다. 등기소는 정관과 설립증서 견본을 공개합니다. 취리히 공증인은 증서의 디지털 사본을 만들지 않으므로 원본은 우편이나 창구로 제출합니다. 회사는 등기된 때부터 존재합니다."
+  },
+  "Register a GmbH (cash contribution)": {
+    "de": "Eine GmbH eintragen (Bareinlage)",
+    "fr": "Inscrire une GmbH (apport en espèces)",
+    "it": "Iscrivere una GmbH (conferimento in contanti)",
+    "ru": "Зарегистрировать GmbH (денежный вклад)",
+    "zh": "登记 GmbH（现金出资）",
+    "ja": "GmbHを登記する（金銭出資）",
+    "ko": "GmbH 등기(현금 출자)"
+  },
+  "Register as self-employed with SVA Zürich": {
+    "de": "Sich bei der SVA Zürich als selbständigerwerbend anmelden",
+    "fr": "S’annoncer comme indépendant auprès de la SVA Zürich",
+    "it": "Annunciarsi come indipendente presso la SVA Zürich",
+    "ru": "Зарегистрироваться как самозанятый в SVA Zürich",
+    "zh": "在 SVA Zürich 登记为自雇人士",
+    "ja": "SVA Zürich に自営業者として登録する",
+    "ko": "SVA Zürich에 자영업자로 등록"
+  },
+  "Your old-age and survivors' contributions are set on your income from self-employment. Whether you count as self-employed is decided by the compensation office, case by case: apply with its form.": {
+    "de": "Ihre AHV-Beiträge werden auf Ihrem Einkommen aus selbständiger Erwerbstätigkeit festgesetzt. Ob Sie als selbständigerwerbend gelten, entscheidet die Ausgleichskasse im Einzelfall: Melden Sie sich mit ihrem Formular an.",
+    "fr": "Vos cotisations à l’assurance-vieillesse et survivants sont fixées sur votre revenu d’activité indépendante. C’est la caisse de compensation qui décide, au cas par cas, si vous êtes considéré comme indépendant : faites la demande avec son formulaire.",
+    "it": "I suoi contributi all’assicurazione vecchiaia e superstiti sono fissati sul reddito da attività indipendente. Se lei è considerato indipendente lo decide la cassa di compensazione, caso per caso: faccia domanda con il suo modulo.",
+    "ru": "Ваши взносы в страхование по старости и потере кормильца начисляются с дохода от самостоятельной деятельности. Считаетесь ли вы самозанятым, решает компенсационная касса в каждом случае отдельно: подайте заявление по её форме.",
+    "zh": "您的养老和遗属保险缴费按自雇收入核定。您是否算作自雇人士，由补偿基金逐案决定：请用其表格申请。",
+    "ja": "老齢・遺族年金の保険料は、自営業による所得に基づいて決まります。自営業者に当たるかどうかは補償金庫が個別に判断するので、その書式で申請してください。",
+    "ko": "노령·유족연금 보험료는 자영업 소득을 기준으로 정해집니다. 자영업자로 인정되는지는 보상기금이 사안별로 결정하므로, 그 양식으로 신청하십시오."
+  },
+  "SVA Zürich": {
+    "de": "SVA Zürich",
+    "fr": "SVA Zürich",
+    "it": "SVA Zürich",
+    "ru": "SVA Zürich",
+    "zh": "SVA Zürich",
+    "ja": "SVA Zürich",
+    "ko": "SVA Zürich"
+  },
+  "Apply as self-employed": {
+    "de": "Als selbständigerwerbend anmelden",
+    "fr": "S’annoncer comme indépendant",
+    "it": "Annunciarsi come indipendente",
+    "ru": "Подать заявление как самозанятый",
+    "zh": "申请登记为自雇人士",
+    "ja": "自営業者として申請する",
+    "ko": "자영업자로 신청"
+  },
+  "What it costs: contribution calculator": {
+    "de": "Was es kostet: Beitragsrechner",
+    "fr": "Ce que cela coûte : calculateur de cotisations",
+    "it": "Quanto costa: calcolatore dei contributi",
+    "ru": "Сколько это стоит: калькулятор взносов",
+    "zh": "费用多少：缴费计算器",
+    "ja": "費用はいくらか：保険料計算ツール",
+    "ko": "비용: 보험료 계산기"
+  },
+  "SVA Zürich: becoming self-employed": {
+    "de": "SVA Zürich: selbständig werden",
+    "fr": "SVA Zürich : devenir indépendant",
+    "it": "SVA Zürich: diventare indipendenti",
+    "ru": "SVA Zürich: как стать самозанятым",
+    "zh": "SVA Zürich：成为自雇人士",
+    "ja": "SVA Zürich：自営業者になる",
+    "ko": "SVA Zürich: 자영업 시작하기"
+  },
+  "Register the company as an employer with SVA Zürich": {
+    "de": "Die Gesellschaft bei der SVA Zürich als Arbeitgeberin anmelden",
+    "fr": "Annoncer la société comme employeur auprès de la SVA Zürich",
+    "it": "Annunciare la società come datore di lavoro presso la SVA Zürich",
+    "ru": "Зарегистрировать общество как работодателя в SVA Zürich",
+    "zh": "在 SVA Zürich 将公司登记为雇主",
+    "ja": "SVA Zürich に会社を雇用主として登録する",
+    "ko": "SVA Zürich에 회사를 고용주로 등록"
+  },
+  "When the company pays a salary, yours included, it deducts the contributions from each payment and pays them with its own share.": {
+    "de": "Wenn die Gesellschaft einen Lohn zahlt, auch Ihren eigenen, zieht sie die Beiträge von jeder Zahlung ab und überweist sie zusammen mit ihrem eigenen Anteil.",
+    "fr": "Lorsque la société verse un salaire, y compris le vôtre, elle déduit les cotisations de chaque paiement et les verse avec sa propre part.",
+    "it": "Quando la società paga un salario, compreso il suo, trattiene i contributi da ogni pagamento e li versa insieme alla propria quota.",
+    "ru": "Когда общество выплачивает зарплату, в том числе вам, оно удерживает взносы из каждой выплаты и перечисляет их вместе со своей долей.",
+    "zh": "公司支付工资（包括您自己的工资）时，从每笔工资中扣除缴费，并连同公司自己承担的部分一起缴纳。",
+    "ja": "会社が給与（あなた自身の給与を含む）を支払うときは、支払いごとに保険料を天引きし、会社負担分と合わせて納付します。",
+    "ko": "회사가 급여(본인 급여 포함)를 지급할 때는 지급할 때마다 보험료를 공제하고 회사 부담분과 함께 납부합니다."
+  },
+  "Germany": {
+    "de": "Deutschland",
+    "fr": "Allemagne",
+    "it": "Germania",
+    "ru": "Германия",
+    "zh": "德国",
+    "ja": "ドイツ",
+    "ko": "독일"
+  },
+  "Berlin": {
+    "de": "Berlin",
+    "fr": "Berlin",
+    "it": "Berlino",
+    "ru": "Берлин",
+    "zh": "柏林",
+    "ja": "ベルリン",
+    "ko": "베를린"
+  },
+  "Sole trader (Einzelunternehmen)": {
+    "de": "Einzelunternehmen",
+    "fr": "Entrepreneur individuel (Einzelunternehmen)",
+    "it": "Impresa individuale (Einzelunternehmen)",
+    "ru": "Индивидуальный предприниматель (Einzelunternehmen)",
+    "zh": "个体经营者（Einzelunternehmen）",
+    "ja": "個人事業主（Einzelunternehmen）",
+    "ko": "개인사업자(Einzelunternehmen)"
+  },
+  "A trade notice when the trade starts; freelance professions give none": {
+    "de": "Eine Gewerbeanzeige bei Beginn des Gewerbes; freie Berufe erstatten keine",
+    "fr": "Une déclaration d’activité au début de l’activité ; les professions libérales n’en font pas",
+    "it": "Una denuncia d’esercizio all’inizio dell’attività; le libere professioni non la presentano",
+    "ru": "Уведомление о промысле при его начале; свободные профессии его не подают",
+    "zh": "开始营业时提交营业申报；自由职业者无需申报",
+    "ja": "営業開始時に営業届を出す。自由業は不要",
+    "ko": "영업 개시 시 영업 신고. 자유직업은 신고하지 않음"
+  },
+  "At least EUR 25,000; a quarter of each share, and at least half the minimum in all, paid before filing": {
+    "de": "Mindestens EUR 25.000; vor der Anmeldung ein Viertel jedes Geschäftsanteils und insgesamt mindestens die Hälfte des Mindestbetrags eingezahlt",
+    "fr": "Au moins 25 000 EUR ; un quart de chaque part, et au moins la moitié du minimum au total, versés avant le dépôt",
+    "it": "Almeno 25 000 EUR; un quarto di ogni quota, e in tutto almeno metà del minimo, versati prima del deposito",
+    "ru": "Не менее 25 000 EUR; до подачи заявки оплачена четверть каждой доли и в сумме не менее половины минимума",
+    "zh": "至少 25,000 欧元；申请登记前，每份出资须缴付四分之一，且合计至少缴付最低额的一半",
+    "ja": "最低25,000ユーロ。申請前に各持分の4分の1、かつ合計で最低額の半分以上を払込み",
+    "ko": "최소 25,000유로. 신청 전 각 지분의 4분의 1, 합계로는 최저액의 절반 이상 납입"
+  },
+  "Commercial register at the court of its seat": {
+    "de": "Handelsregister beim Gericht ihres Sitzes",
+    "fr": "Registre du commerce auprès du tribunal de son siège",
+    "it": "Registro di commercio presso il tribunale della sua sede",
+    "ru": "Торговый реестр при суде по месту нахождения",
+    "zh": "在公司住所地法院的商业登记簿登记",
+    "ja": "本店所在地の裁判所の商業登記簿",
+    "ko": "본점 소재지 법원의 상업등기부"
+  },
+  "Mini-GmbH (UG, haftungsbeschränkt)": {
+    "de": "Unternehmergesellschaft (UG, haftungsbeschränkt)",
+    "fr": "Mini-GmbH (UG, haftungsbeschränkt)",
+    "it": "Mini-GmbH (UG, haftungsbeschränkt)",
+    "ru": "Мини-GmbH (UG, haftungsbeschränkt)",
+    "zh": "迷你有限责任公司（UG, haftungsbeschränkt）",
+    "ja": "ミニGmbH（UG, haftungsbeschränkt）",
+    "ko": "미니 GmbH(UG, haftungsbeschränkt)"
+  },
+  "Less than EUR 25,000, paid in full and in cash before filing; a quarter of each year's profit kept as a reserve": {
+    "de": "Weniger als EUR 25.000, vor der Anmeldung voll und in bar eingezahlt; ein Viertel des Jahresgewinns wird als Rücklage einbehalten",
+    "fr": "Moins de 25 000 EUR, versés intégralement et en espèces avant le dépôt ; un quart du bénéfice de chaque année est mis en réserve",
+    "it": "Meno di 25 000 EUR, versati interamente e in contanti prima del deposito; un quarto dell’utile di ogni anno accantonato come riserva",
+    "ru": "Менее 25 000 EUR, полностью и деньгами до подачи заявки; четверть прибыли каждого года отчисляется в резерв",
+    "zh": "低于 25,000 欧元，申请登记前以现金全额缴足；每年利润的四分之一须留作公积金",
+    "ja": "25,000ユーロ未満、申請前に現金で全額払込み。毎年の利益の4分の1を準備金として積み立てる",
+    "ko": "25,000유로 미만, 신청 전 현금으로 전액 납입. 매년 이익의 4분의 1을 준비금으로 적립"
+  },
+  "If you are not an EU national: check that your permit allows it": {
+    "de": "Wenn Sie keine EU-Staatsangehörigkeit haben: prüfen Sie, ob Ihr Aufenthaltstitel es erlaubt",
+    "fr": "Si vous n’êtes pas ressortissant de l’UE : vérifiez que votre titre de séjour le permet",
+    "it": "Se non è cittadino dell’UE: verifichi che il suo permesso lo consenta",
+    "ru": "Если вы не гражданин ЕС: проверьте, позволяет ли это ваш вид на жительство",
+    "zh": "如果您不是欧盟公民：请确认您的居留许可允许这样做",
+    "ja": "EU市民でない場合：在留許可がそれを認めているか確認する",
+    "ko": "EU 시민이 아니라면: 체류허가가 이를 허용하는지 확인"
+  },
+  "A residence permit for self-employment may be granted where there is an economic interest or a regional need, the business can be expected to help the economy, and its financing is secured by own capital or a loan commitment. A freelance profession can be permitted once its professional licence is granted or promised. The trade office asks non-EU nationals for their residence title. Where your status does not allow it, Causius sets out every lawful route open to you.": {
+    "de": "Eine Aufenthaltserlaubnis zur selbständigen Tätigkeit kann erteilt werden, wenn ein wirtschaftliches Interesse oder ein regionales Bedürfnis besteht, die Tätigkeit positive Auswirkungen auf die Wirtschaft erwarten lässt und die Finanzierung durch Eigenkapital oder eine Kreditzusage gesichert ist. Ein freier Beruf kann erlaubt werden, sobald die Berufsausübungserlaubnis erteilt oder zugesagt ist. Das Gewerbeamt verlangt von Nicht-EU-Staatsangehörigen ihren Aufenthaltstitel. Wo Ihr Status es nicht erlaubt, zeigt Causius jeden rechtmässigen Weg, der Ihnen offensteht.",
+    "fr": "Un titre de séjour pour activité indépendante peut être accordé lorsqu’il existe un intérêt économique ou un besoin régional, que l’activité devrait profiter à l’économie et que son financement est assuré par des fonds propres ou une promesse de prêt. Une profession libérale peut être autorisée dès que son autorisation d’exercer est accordée ou promise. L’office des métiers demande aux ressortissants hors UE leur titre de séjour. Là où votre statut ne le permet pas, Causius expose toutes les voies légales qui vous sont ouvertes.",
+    "it": "Un permesso di soggiorno per lavoro autonomo può essere rilasciato se esiste un interesse economico o un bisogno regionale, se ci si può attendere che l’attività giovi all’economia e se il finanziamento è garantito da capitale proprio o da un impegno di prestito. Una libera professione può essere autorizzata una volta rilasciata o promessa l’abilitazione professionale. L’ufficio delle attività commerciali chiede ai cittadini non UE il loro titolo di soggiorno. Dove il suo statuto non lo consente, Causius espone ogni via legale aperta a lei.",
+    "ru": "Вид на жительство для самостоятельной деятельности может быть выдан, если есть экономический интерес или региональная потребность, от деятельности можно ожидать пользы для экономики, а её финансирование обеспечено собственным капиталом или обязательством о кредите. Свободная профессия может быть разрешена, как только выдано или обещано разрешение на профессиональную деятельность. Ведомство по промыслам запрашивает у граждан стран вне ЕС их вид на жительство. Если ваш статус этого не позволяет, Causius покажет все законные пути, открытые для вас.",
+    "zh": "存在经济利益或地区需求、预计该经营将有益于经济，且资金已由自有资本或贷款承诺落实时，可发放自雇居留许可。自由职业在其执业许可已获批准或承诺后即可获准。营业登记机关会要求非欧盟公民出示居留证件。如果您的身份不允许，Causius 会列出您可走的每一条合法途径。",
+    "ja": "自営業のための在留許可は、経済的利益または地域の需要があり、事業が経済に資すると見込まれ、資金が自己資本または融資確約で確保されている場合に付与されることがあります。自由業は、職業資格が付与または確約されれば許可されることがあります。営業所管庁はEU域外の国民に在留資格の提示を求めます。あなたの在留資格で認められない場合は、Causius が利用できるすべての合法的な道筋を示します。",
+    "ko": "경제적 이익이나 지역적 수요가 있고, 사업이 경제에 도움이 될 것으로 기대되며, 자금이 자기자본이나 대출 확약으로 확보된 경우 자영업 체류허가가 발급될 수 있습니다. 자유직업은 직업 면허가 발급되거나 약속되면 허가될 수 있습니다. 영업 관청은 EU 밖 국민에게 체류허가증을 요구합니다. 체류 자격상 허용되지 않는 경우 Causius가 열려 있는 모든 합법적 경로를 안내합니다."
+  },
+  "The immigration office (Ausländerbehörde)": {
+    "de": "Die Ausländerbehörde",
+    "fr": "Le service des étrangers (Ausländerbehörde)",
+    "it": "L’ufficio stranieri (Ausländerbehörde)",
+    "ru": "Ведомство по делам иностранцев (Ausländerbehörde)",
+    "zh": "外国人管理局（Ausländerbehörde）",
+    "ja": "外国人局（Ausländerbehörde）",
+    "ko": "외국인청(Ausländerbehörde)"
+  },
+  "Pay in the capital": {
+    "de": "Das Kapital einzahlen",
+    "fr": "Verser le capital",
+    "it": "Versare il capitale",
+    "ru": "Внести капитал",
+    "zh": "缴付资本",
+    "ja": "資本金を払い込む",
+    "ko": "자본금 납입"
+  },
+  "A GmbH may be filed for registration once a quarter of each share is paid, and at least half of the EUR 25,000 minimum in all. A UG only once its capital is paid in full, and only in cash.": {
+    "de": "Eine GmbH kann zur Eintragung angemeldet werden, sobald auf jeden Geschäftsanteil ein Viertel und insgesamt mindestens die Hälfte des Mindestkapitals von EUR 25.000 eingezahlt ist. Eine UG erst, wenn ihr Kapital voll eingezahlt ist, und nur in bar.",
+    "fr": "Une GmbH peut être déposée pour inscription dès qu’un quart de chaque part est versé, et au moins la moitié du minimum de 25 000 EUR au total. Une UG seulement une fois son capital entièrement versé, et uniquement en espèces.",
+    "it": "Una GmbH può essere notificata per l’iscrizione quando è versato un quarto di ogni quota e in tutto almeno metà del minimo di 25 000 EUR. Una UG solo quando il suo capitale è interamente versato, e solo in contanti.",
+    "ru": "GmbH можно подать на регистрацию, когда по каждой доле оплачена четверть, а в сумме — не менее половины минимума в 25 000 EUR. UG — только после полной оплаты капитала и только деньгами.",
+    "zh": "GmbH 在每份出资缴付四分之一、且合计至少缴付 25,000 欧元最低额的一半后，即可申请登记。UG 则须在资本全额缴足后才能申请，且只能以现金出资。",
+    "ja": "GmbHは、各持分の4分の1、かつ合計で最低額25,000ユーロの半分以上が払い込まれれば登記を申請できます。UGは資本金を全額、しかも現金で払い込んで初めて申請できます。",
+    "ko": "GmbH는 각 지분의 4분의 1, 합계로 최저액 25,000유로의 절반 이상이 납입되면 등기를 신청할 수 있습니다. UG는 자본금을 전액, 그것도 현금으로만 납입한 뒤에 신청할 수 있습니다."
+  },
+  "Have the company agreement notarised": {
+    "de": "Den Gesellschaftsvertrag notariell beurkunden lassen",
+    "fr": "Faire authentifier les statuts par un notaire",
+    "it": "Far autenticare l’atto costitutivo da un notaio",
+    "ru": "Нотариально удостоверить учредительный договор",
+    "zh": "将公司章程交公证人公证",
+    "ja": "会社契約（定款）を公証人に認証してもらう",
+    "ko": "회사계약(정관) 공증"
+  },
+  "The company agreement needs a notary's form and every shareholder's signature; it can also be done by video. A company with at most three shareholders and one managing director can use the statutory sample protocol (Musterprotokoll), with nothing added to it.": {
+    "de": "Der Gesellschaftsvertrag bedarf der notariellen Form und der Unterschrift aller Gesellschafter; das ist auch per Video möglich. Eine Gesellschaft mit höchstens drei Gesellschaftern und einem Geschäftsführer kann das gesetzliche Musterprotokoll verwenden, ohne Ergänzungen.",
+    "fr": "Les statuts doivent être établis en la forme notariée et signés par chaque associé ; cela peut aussi se faire par vidéo. Une société d’au plus trois associés et un gérant peut utiliser le protocole type légal (Musterprotokoll), sans rien y ajouter.",
+    "it": "L’atto costitutivo richiede la forma notarile e la firma di ogni socio; può avvenire anche in video. Una società con al massimo tre soci e un amministratore può usare il protocollo modello di legge (Musterprotokoll), senza aggiunte.",
+    "ru": "Учредительный договор требует нотариальной формы и подписи каждого участника; это можно сделать и по видеосвязи. Общество не более чем с тремя участниками и одним управляющим может использовать типовой протокол по закону (Musterprotokoll), ничего к нему не добавляя.",
+    "zh": "公司章程须采用公证形式并由每位股东签署；也可通过视频办理。股东不超过三人且只有一名执行董事的公司，可使用法定样本议定书（Musterprotokoll），不得作任何增补。",
+    "ja": "会社契約には公証の方式と全社員の署名が必要で、ビデオでも行えます。社員3人以下・業務執行者1人の会社は、法定のひな形議事録（Musterprotokoll）を何も追加せずに使えます。",
+    "ko": "회사계약은 공증 방식과 모든 사원의 서명이 필요하며 화상으로도 할 수 있습니다. 사원이 3명 이하이고 업무집행자가 1명인 회사는 법정 표준 의정서(Musterprotokoll)를 아무것도 덧붙이지 않고 사용할 수 있습니다."
+  },
+  "Filing with the commercial register": {
+    "de": "Anmeldung zum Handelsregister",
+    "fr": "Dépôt au registre du commerce",
+    "it": "Notificazione al registro di commercio",
+    "ru": "Подача заявки в торговый реестр",
+    "zh": "向商业登记簿申请登记",
+    "ja": "商業登記の申請",
+    "ko": "상업등기 신청"
+  },
+  "The company is filed for entry in the commercial register at the court of the district where it has its seat.": {
+    "de": "Die Gesellschaft wird beim Handelsregister des Gerichts angemeldet, in dessen Bezirk sie ihren Sitz hat.",
+    "fr": "La société est déposée pour inscription au registre du commerce du tribunal du ressort de son siège.",
+    "it": "La società è notificata per l’iscrizione nel registro di commercio presso il tribunale del distretto in cui ha sede.",
+    "ru": "Общество подаётся на внесение в торговый реестр при суде того округа, где находится его место нахождения.",
+    "zh": "公司向其住所地所在区法院的商业登记簿申请登记。",
+    "ja": "会社は、本店所在地を管轄する裁判所の商業登記簿への登記を申請します。",
+    "ko": "회사는 본점 소재지를 관할하는 법원의 상업등기부에 등기를 신청합니다."
+  },
+  "The register court (Amtsgericht)": {
+    "de": "Das Registergericht (Amtsgericht)",
+    "fr": "Le tribunal du registre (Amtsgericht)",
+    "it": "Il tribunale del registro (Amtsgericht)",
+    "ru": "Регистрационный суд (Amtsgericht)",
+    "zh": "登记法院（Amtsgericht）",
+    "ja": "登記裁判所（Amtsgericht）",
+    "ko": "등기법원(Amtsgericht)"
+  },
+  "The court's fee: no official page read states it": {
+    "de": "Die Gerichtsgebühr: keine gelesene amtliche Seite nennt sie",
+    "fr": "Les frais du tribunal : aucune page officielle consultée ne les indique",
+    "it": "La tassa del tribunale: nessuna pagina ufficiale consultata la indica",
+    "ru": "Судебная пошлина: ни одна прочитанная официальная страница её не называет",
+    "zh": "法院费用：所查阅的官方页面均未说明",
+    "ja": "裁判所の手数料：確認した公式ページには記載がない",
+    "ko": "법원 수수료: 확인한 공식 페이지 어디에도 나와 있지 않음"
+  },
+  "Give notice of the trade": {
+    "de": "Das Gewerbe anmelden",
+    "fr": "Déclarer l’activité",
+    "it": "Denunciare l’attività",
+    "ru": "Уведомить о промысле",
+    "zh": "办理营业申报",
+    "ja": "営業届を出す",
+    "ko": "영업 신고"
+  },
+  "Give notice when the trade starts, to the trade office of the municipality where the business sits. Freelance professions give no trade notice.": {
+    "de": "Melden Sie das Gewerbe bei Beginn beim Gewerbeamt der Gemeinde an, in der der Betrieb sitzt. Freie Berufe erstatten keine Gewerbeanzeige.",
+    "fr": "Déclarez l’activité à son début, auprès de l’office des métiers de la commune où se trouve l’entreprise. Les professions libérales ne font pas de déclaration d’activité.",
+    "it": "Denunci l’attività al suo inizio, presso l’ufficio delle attività commerciali del comune in cui ha sede l’impresa. Le libere professioni non presentano la denuncia.",
+    "ru": "Уведомите о начале промысла ведомство по промыслам той общины, где находится предприятие. Свободные профессии уведомления не подают.",
+    "zh": "开始营业时，向企业所在市镇的营业登记机关申报。自由职业者无需申报。",
+    "ja": "営業を始めるときに、事業所のある市町村の営業所管庁に届け出ます。自由業は営業届を出しません。",
+    "ko": "영업을 시작할 때 사업장이 있는 지방자치단체의 영업 관청에 신고합니다. 자유직업은 영업 신고를 하지 않습니다."
+  },
+  "The municipality's trade office": {
+    "de": "Das Gewerbeamt der Gemeinde",
+    "fr": "L’office des métiers de la commune",
+    "it": "L’ufficio delle attività commerciali del comune",
+    "ru": "Ведомство по промыслам общины",
+    "zh": "市镇营业登记机关",
+    "ja": "市町村の営業所管庁",
+    "ko": "지방자치단체 영업 관청"
+  },
+  "Give notice when the trade starts, to the trade office of the municipality where the business sits.": {
+    "de": "Melden Sie das Gewerbe bei Beginn beim Gewerbeamt der Gemeinde an, in der der Betrieb sitzt.",
+    "fr": "Déclarez l’activité à son début, auprès de l’office des métiers de la commune où se trouve l’entreprise.",
+    "it": "Denunci l’attività al suo inizio, presso l’ufficio delle attività commerciali del comune in cui ha sede l’impresa.",
+    "ru": "Уведомите о начале промысла ведомство по промыслам той общины, где находится предприятие.",
+    "zh": "开始营业时，向企业所在市镇的营业登记机关申报。",
+    "ja": "営業を始めるときに、事業所のある市町村の営業所管庁に届け出ます。",
+    "ko": "영업을 시작할 때 사업장이 있는 지방자치단체의 영업 관청에 신고합니다."
+  },
+  "Tell the tax office about the business": {
+    "de": "Das Finanzamt über den Betrieb informieren",
+    "fr": "Informer le centre des impôts de l’activité",
+    "it": "Informare l’ufficio delle imposte dell’attività",
+    "ru": "Сообщить о предприятии в налоговую инспекцию",
+    "zh": "向税务局报告经营情况",
+    "ja": "税務署に事業について届け出る",
+    "ko": "세무서에 사업 신고"
+  },
+  "Opening a business is notified to the municipality, which informs the tax office; a freelance profession is notified to the tax office directly. The tax office then asks for the facts that matter for taxation, sent as the official electronic data set (ELSTER), on paper only by its leave.": {
+    "de": "Die Eröffnung eines Betriebs wird der Gemeinde mitgeteilt, die das Finanzamt unterrichtet; ein freier Beruf wird dem Finanzamt direkt mitgeteilt. Das Finanzamt fragt dann die steuerlich erheblichen Angaben ab, übermittelt als amtlicher elektronischer Datensatz (ELSTER), auf Papier nur mit seiner Erlaubnis.",
+    "fr": "L’ouverture d’une entreprise est déclarée à la commune, qui informe le centre des impôts ; une profession libérale est déclarée directement au centre des impôts. Celui-ci demande ensuite les informations utiles à l’imposition, envoyées sous forme du jeu de données électronique officiel (ELSTER), sur papier seulement avec son accord.",
+    "it": "L’apertura di un’impresa è comunicata al comune, che informa l’ufficio delle imposte; una libera professione è comunicata direttamente all’ufficio delle imposte. L’ufficio chiede poi i dati rilevanti per l’imposizione, inviati come set di dati elettronico ufficiale (ELSTER), su carta solo con il suo permesso.",
+    "ru": "Об открытии предприятия сообщают общине, которая информирует налоговую инспекцию; о свободной профессии сообщают непосредственно в налоговую инспекцию. Затем инспекция запрашивает сведения, важные для налогообложения, которые передаются официальным электронным набором данных (ELSTER), на бумаге — только с её разрешения.",
+    "zh": "开办企业须向市镇申报，由市镇通知税务局；自由职业则直接向税务局申报。税务局随后会询问与征税相关的情况，须以官方电子数据格式（ELSTER）提交，只有经其许可才可用纸质方式。",
+    "ja": "事業の開始は市町村に届け出て、市町村が税務署に通知します。自由業は税務署に直接届け出ます。その後、税務署が課税上重要な事項を照会し、回答は公式の電子データ（ELSTER）で送ります。紙での提出は税務署の許可がある場合に限られます。",
+    "ko": "사업 개시는 지방자치단체에 신고하고, 지방자치단체가 세무서에 알립니다. 자유직업은 세무서에 직접 신고합니다. 그 뒤 세무서가 과세에 중요한 사항을 묻고, 답변은 공식 전자 데이터(ELSTER)로 보내며 종이 제출은 세무서가 허락할 때만 가능합니다."
+  },
+  "The tax office (Finanzamt)": {
+    "de": "Das Finanzamt",
+    "fr": "Le centre des impôts (Finanzamt)",
+    "it": "L’ufficio delle imposte (Finanzamt)",
+    "ru": "Налоговая инспекция (Finanzamt)",
+    "zh": "税务局（Finanzamt）",
+    "ja": "税務署（Finanzamt）",
+    "ko": "세무서(Finanzamt)"
+  },
+  "ELSTER, the tax office's online service": {
+    "de": "ELSTER, der Online-Dienst der Finanzverwaltung",
+    "fr": "ELSTER, le service en ligne de l’administration fiscale",
+    "it": "ELSTER, il servizio online dell’amministrazione fiscale",
+    "ru": "ELSTER — онлайн-сервис налоговой службы",
+    "zh": "ELSTER，税务局的在线服务",
+    "ja": "ELSTER（税務署のオンラインサービス）",
+    "ko": "ELSTER, 세무서 온라인 서비스"
+  },
+  "VAT: small business or not": {
+    "de": "Umsatzsteuer: Kleinunternehmer oder nicht",
+    "fr": "TVA : petite entreprise ou non",
+    "it": "IVA: piccola impresa o no",
+    "ru": "НДС: малое предприятие или нет",
+    "zh": "增值税：是否属于小企业",
+    "ja": "付加価値税：小規模事業者かどうか",
+    "ko": "부가가치세: 소규모 사업자 여부"
+  },
+  "A business is exempt from VAT as a small business (Kleinunternehmer) when its turnover did not exceed EUR 25,000 last year and does not exceed EUR 100,000 this year; it may waive the exemption, which then binds it for at least five years.": {
+    "de": "Ein Unternehmen ist als Kleinunternehmer von der Umsatzsteuer befreit, wenn sein Umsatz im Vorjahr EUR 25.000 nicht überstiegen hat und im laufenden Jahr EUR 100.000 nicht übersteigt; es kann auf die Befreiung verzichten, was es dann für mindestens fünf Jahre bindet.",
+    "fr": "Une entreprise est exonérée de TVA en tant que petite entreprise (Kleinunternehmer) lorsque son chiffre d’affaires n’a pas dépassé 25 000 EUR l’année précédente et ne dépasse pas 100 000 EUR l’année en cours ; elle peut renoncer à l’exonération, ce qui l’engage alors pour au moins cinq ans.",
+    "it": "Un’impresa è esente dall’IVA come piccola impresa (Kleinunternehmer) se la sua cifra d’affari non ha superato 25 000 EUR l’anno precedente e non supera 100 000 EUR l’anno in corso; può rinunciare all’esenzione, che allora la vincola per almeno cinque anni.",
+    "ru": "Предприятие освобождено от НДС как малое (Kleinunternehmer), если его оборот в прошлом году не превысил 25 000 EUR и в текущем году не превышает 100 000 EUR; оно может отказаться от освобождения, и тогда этот отказ связывает его не менее чем на пять лет.",
+    "zh": "企业上一年营业额不超过 25,000 欧元且本年不超过 100,000 欧元的，作为小企业（Kleinunternehmer）免征增值税；企业可以放弃免税，但放弃后至少五年内受其约束。",
+    "ja": "前年の売上高が25,000ユーロを超えず、当年も100,000ユーロを超えない事業者は、小規模事業者（Kleinunternehmer）として付加価値税が免除されます。免除を放棄することもできますが、その場合は少なくとも5年間拘束されます。",
+    "ko": "전년도 매출이 25,000유로를 넘지 않고 올해 100,000유로를 넘지 않는 사업체는 소규모 사업자(Kleinunternehmer)로서 부가가치세가 면제됩니다. 면제를 포기할 수 있으나, 그러면 최소 5년간 그 결정에 구속됩니다."
+  },
+  "Landesamt für Einwanderung": {
+    "de": "Landesamt für Einwanderung",
+    "fr": "Landesamt für Einwanderung",
+    "it": "Landesamt für Einwanderung",
+    "ru": "Landesamt für Einwanderung",
+    "zh": "Landesamt für Einwanderung",
+    "ja": "Landesamt für Einwanderung",
+    "ko": "Landesamt für Einwanderung"
+  },
+  "Give notice of the trade (Berlin)": {
+    "de": "Das Gewerbe anmelden (Berlin)",
+    "fr": "Déclarer l’activité (Berlin)",
+    "it": "Denunciare l’attività (Berlino)",
+    "ru": "Уведомить о промысле (Берлин)",
+    "zh": "办理营业申报（柏林）",
+    "ja": "営業届を出す（ベルリン）",
+    "ko": "영업 신고(베를린)"
+  },
+  "Give notice when the trade starts, to the Ordnungsamt of the Bezirk where the business sits. Online with a BundID account, by PDF form or in person, with your ID and, if you are not an EU national, your residence title. The office passes the notice on to the tax office, the chamber (IHK or Handwerkskammer), the register court and the employers' liability insurer. Freelance professions (doctors, lawyers, tax advisers, artists, writers, scientists) give no trade notice.": {
+    "de": "Melden Sie das Gewerbe bei Beginn beim Ordnungsamt des Bezirks an, in dem der Betrieb sitzt. Online mit einem BundID-Konto, per PDF-Formular oder persönlich, mit Ihrem Ausweis und, wenn Sie keine EU-Staatsangehörigkeit haben, Ihrem Aufenthaltstitel. Das Amt leitet die Anzeige an das Finanzamt, die Kammer (IHK oder Handwerkskammer), das Registergericht und die Berufsgenossenschaft weiter. Freie Berufe (Ärztinnen und Ärzte, Anwältinnen und Anwälte, Steuerberater, Kunstschaffende, Schriftstellerinnen und Schriftsteller, Wissenschaftlerinnen und Wissenschaftler) erstatten keine Gewerbeanzeige.",
+    "fr": "Déclarez l’activité à son début, auprès de l’Ordnungsamt du Bezirk où se trouve l’entreprise. En ligne avec un compte BundID, par formulaire PDF ou en personne, avec votre pièce d’identité et, si vous n’êtes pas ressortissant de l’UE, votre titre de séjour. L’office transmet la déclaration au centre des impôts, à la chambre (IHK ou Handwerkskammer), au tribunal du registre et à l’assurance accidents des employeurs. Les professions libérales (médecins, avocats, conseillers fiscaux, artistes, écrivains, scientifiques) ne font pas de déclaration d’activité.",
+    "it": "Denunci l’attività al suo inizio, presso l’Ordnungsamt del Bezirk in cui ha sede l’impresa. Online con un account BundID, con modulo PDF o di persona, con il suo documento d’identità e, se non è cittadino dell’UE, il suo titolo di soggiorno. L’ufficio trasmette la denuncia all’ufficio delle imposte, alla camera (IHK o Handwerkskammer), al tribunale del registro e all’assicurazione infortuni dei datori di lavoro. Le libere professioni (medici, avvocati, consulenti fiscali, artisti, scrittori, scienziati) non presentano la denuncia.",
+    "ru": "Уведомите о начале промысла Ordnungsamt того Bezirk, где находится предприятие. Онлайн с учётной записью BundID, по форме в PDF или лично, с удостоверением личности и, если вы не гражданин ЕС, с видом на жительство. Ведомство передаёт уведомление в налоговую инспекцию, палату (IHK или Handwerkskammer), регистрационный суд и страховщика работодателей от несчастных случаев. Свободные профессии (врачи, юристы, налоговые консультанты, художники, писатели, учёные) уведомления не подают.",
+    "zh": "开始营业时，向企业所在 Bezirk 的 Ordnungsamt 申报。可凭 BundID 账户在线办理、使用 PDF 表格或亲自办理，须携带身份证件；如果您不是欧盟公民，还须出示居留证件。该机关会把申报转给税务局、商会（IHK 或 Handwerkskammer）、登记法院和雇主责任保险机构。自由职业者（医生、律师、税务顾问、艺术家、作家、科学家）无需申报。",
+    "ja": "営業を始めるときに、事業所のある Bezirk の Ordnungsamt に届け出ます。BundID アカウントでオンライン、PDF書式、または窓口で、身分証明書と、EU市民でない場合は在留許可証を添えて行います。同庁は届出を税務署、商工会議所（IHK または Handwerkskammer）、登記裁判所、労災保険組合に回付します。自由業（医師、弁護士、税理士、芸術家、作家、研究者）は営業届を出しません。",
+    "ko": "영업을 시작할 때 사업장이 있는 Bezirk의 Ordnungsamt에 신고합니다. BundID 계정으로 온라인, PDF 양식 또는 방문으로 하며, 신분증과 EU 시민이 아니라면 체류허가증이 필요합니다. 이 관청은 신고 내용을 세무서, 상공회의소(IHK 또는 Handwerkskammer), 등기법원, 산재보험조합에 전달합니다. 자유직업(의사, 변호사, 세무사, 예술가, 작가, 과학자)은 영업 신고를 하지 않습니다."
+  },
+  "The Ordnungsamt of your Bezirk": {
+    "de": "Das Ordnungsamt Ihres Bezirks",
+    "fr": "L’Ordnungsamt de votre Bezirk",
+    "it": "L’Ordnungsamt del suo Bezirk",
+    "ru": "Ordnungsamt вашего Bezirk",
+    "zh": "您所在 Bezirk 的 Ordnungsamt",
+    "ja": "お住まいの Bezirk の Ordnungsamt",
+    "ko": "해당 Bezirk의 Ordnungsamt"
+  },
+  "EUR 26; EUR 15 online": {
+    "de": "EUR 26; online EUR 15",
+    "fr": "26 EUR ; 15 EUR en ligne",
+    "it": "26 EUR; 15 EUR online",
+    "ru": "26 EUR; онлайн 15 EUR",
+    "zh": "26 欧元；在线办理 15 欧元",
+    "ja": "26ユーロ（オンラインは15ユーロ）",
+    "ko": "26유로, 온라인 15유로"
+  },
+  "Trade notice in Berlin (Gewerbeanmeldung)": {
+    "de": "Gewerbeanmeldung in Berlin",
+    "fr": "Déclaration d’activité à Berlin (Gewerbeanmeldung)",
+    "it": "Denuncia d’esercizio a Berlino (Gewerbeanmeldung)",
+    "ru": "Уведомление о промысле в Берлине (Gewerbeanmeldung)",
+    "zh": "柏林营业申报（Gewerbeanmeldung）",
+    "ja": "ベルリンでの営業届（Gewerbeanmeldung）",
+    "ko": "베를린 영업 신고(Gewerbeanmeldung)"
+  },
+  "Give notice when the trade starts, to the Ordnungsamt of the Bezirk where the business sits; for a GmbH or UG its managing directors do it, with the notarised agreement while the company is being formed. Online with a BundID account, by PDF form or in person, with your ID and, if you are not an EU national, your residence title. The office passes the notice on to the tax office, the chamber (IHK or Handwerkskammer), the register court and the employers' liability insurer.": {
+    "de": "Melden Sie das Gewerbe bei Beginn beim Ordnungsamt des Bezirks an, in dem der Betrieb sitzt; bei einer GmbH oder UG tun das ihre Geschäftsführer, während der Gründung mit dem notariellen Gesellschaftsvertrag. Online mit einem BundID-Konto, per PDF-Formular oder persönlich, mit Ihrem Ausweis und, wenn Sie keine EU-Staatsangehörigkeit haben, Ihrem Aufenthaltstitel. Das Amt leitet die Anzeige an das Finanzamt, die Kammer (IHK oder Handwerkskammer), das Registergericht und die Berufsgenossenschaft weiter.",
+    "fr": "Déclarez l’activité à son début, auprès de l’Ordnungsamt du Bezirk où se trouve l’entreprise ; pour une GmbH ou une UG, ce sont ses gérants qui le font, avec les statuts notariés pendant la constitution. En ligne avec un compte BundID, par formulaire PDF ou en personne, avec votre pièce d’identité et, si vous n’êtes pas ressortissant de l’UE, votre titre de séjour. L’office transmet la déclaration au centre des impôts, à la chambre (IHK ou Handwerkskammer), au tribunal du registre et à l’assurance accidents des employeurs.",
+    "it": "Denunci l’attività al suo inizio, presso l’Ordnungsamt del Bezirk in cui ha sede l’impresa; per una GmbH o una UG lo fanno i suoi amministratori, con l’atto notarile durante la costituzione. Online con un account BundID, con modulo PDF o di persona, con il suo documento d’identità e, se non è cittadino dell’UE, il suo titolo di soggiorno. L’ufficio trasmette la denuncia all’ufficio delle imposte, alla camera (IHK o Handwerkskammer), al tribunale del registro e all’assicurazione infortuni dei datori di lavoro.",
+    "ru": "Уведомите о начале промысла Ordnungsamt того Bezirk, где находится предприятие; за GmbH или UG это делают её управляющие, в период учреждения — с нотариально удостоверенным договором. Онлайн с учётной записью BundID, по форме в PDF или лично, с удостоверением личности и, если вы не гражданин ЕС, с видом на жительство. Ведомство передаёт уведомление в налоговую инспекцию, палату (IHK или Handwerkskammer), регистрационный суд и страховщика работодателей от несчастных случаев.",
+    "zh": "开始营业时，向企业所在 Bezirk 的 Ordnungsamt 申报；GmbH 或 UG 由其执行董事办理，公司设立期间凭经公证的章程办理。可凭 BundID 账户在线办理、使用 PDF 表格或亲自办理，须携带身份证件；如果您不是欧盟公民，还须出示居留证件。该机关会把申报转给税务局、商会（IHK 或 Handwerkskammer）、登记法院和雇主责任保险机构。",
+    "ja": "営業を始めるときに、事業所のある Bezirk の Ordnungsamt に届け出ます。GmbH や UG の場合は業務執行者が行い、設立中は公証済みの会社契約を添えます。BundID アカウントでオンライン、PDF書式、または窓口で、身分証明書と、EU市民でない場合は在留許可証を添えて行います。同庁は届出を税務署、商工会議所（IHK または Handwerkskammer）、登記裁判所、労災保険組合に回付します。",
+    "ko": "영업을 시작할 때 사업장이 있는 Bezirk의 Ordnungsamt에 신고합니다. GmbH나 UG는 업무집행자가 하며, 설립 중에는 공증된 회사계약을 함께 냅니다. BundID 계정으로 온라인, PDF 양식 또는 방문으로 하며, 신분증과 EU 시민이 아니라면 체류허가증이 필요합니다. 이 관청은 신고 내용을 세무서, 상공회의소(IHK 또는 Handwerkskammer), 등기법원, 산재보험조합에 전달합니다."
+  },
+  "EUR 31 with one legal representative, EUR 13 for each further one; EUR 15 online": {
+    "de": "EUR 31 mit einer gesetzlichen Vertretung, EUR 13 für jede weitere; online EUR 15",
+    "fr": "31 EUR avec un représentant légal, 13 EUR pour chaque représentant supplémentaire ; 15 EUR en ligne",
+    "it": "31 EUR con un rappresentante legale, 13 EUR per ciascuno in più; 15 EUR online",
+    "ru": "31 EUR при одном законном представителе, 13 EUR за каждого следующего; онлайн 15 EUR",
+    "zh": "一名法定代表人 31 欧元，每增加一名加收 13 欧元；在线办理 15 欧元",
+    "ja": "法定代表者1人で31ユーロ、1人増えるごとに13ユーロ（オンラインは15ユーロ）",
+    "ko": "법정대리인 1명 31유로, 1명 추가마다 13유로, 온라인 15유로"
+  },
+  "Einheitlicher Ansprechpartner Berlin": {
+    "de": "Einheitlicher Ansprechpartner Berlin",
+    "fr": "Einheitlicher Ansprechpartner Berlin",
+    "it": "Einheitlicher Ansprechpartner Berlin",
+    "ru": "Einheitlicher Ansprechpartner Berlin",
+    "zh": "Einheitlicher Ansprechpartner Berlin",
+    "ja": "Einheitlicher Ansprechpartner Berlin",
+    "ko": "Einheitlicher Ansprechpartner Berlin"
+  },
+  "Explains the steps, documents, offices, costs and time, and passes online applications on to the offices. It charges nothing; the offices' own fees still apply.": {
+    "de": "Erklärt die Schritte, Unterlagen, Ämter, Kosten und Fristen und leitet Online-Anträge an die Ämter weiter. Er kostet nichts; die Gebühren der Ämter fallen trotzdem an.",
+    "fr": "Explique les étapes, les documents, les offices, les coûts et les délais, et transmet les demandes en ligne aux offices. Il ne facture rien ; les émoluments des offices restent dus.",
+    "it": "Spiega i passi, i documenti, gli uffici, i costi e i tempi, e trasmette le domande online agli uffici. Non costa nulla; gli emolumenti degli uffici restano dovuti.",
+    "ru": "Объясняет шаги, документы, ведомства, расходы и сроки и передаёт онлайн-заявления в ведомства. Это бесплатно; пошлины самих ведомств всё равно взимаются.",
+    "zh": "讲解步骤、所需文件、主管机关、费用和时间，并把在线申请转交各机关。本身不收费；各机关自己的费用仍须缴纳。",
+    "ja": "手続き、書類、担当官庁、費用、期間を説明し、オンライン申請を各官庁に回付します。利用は無料ですが、各官庁の手数料はかかります。",
+    "ko": "절차, 서류, 담당 관청, 비용과 기간을 설명하고 온라인 신청을 각 관청에 전달합니다. 이용료는 없지만 각 관청의 수수료는 그대로 부과됩니다."
   }
 }

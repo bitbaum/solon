@@ -2719,5 +2719,42 @@
         "link": "Engager Solon"
       }
     }
+  },
+  "StartBusiness": {
+    "metaTitle": "Se mettre à son compte ou fonder une société — Solon",
+    "metaDescription": "Les étapes dans l’ordre, pour la forme choisie : ce que chacune coûte et prend, la loi sur laquelle elle repose, où elle se fait, et comment la même chose se compare ailleurs.",
+    "kicker": "Créer une entreprise · {place}",
+    "title": "Se mettre à son compte ou fonder une société",
+    "lead": "Chaque office publie sa propre partie sur son propre site. Voici les étapes dans l’ordre, pour la forme que vous choisissez : ce que chacune coûte et prend, la loi sur laquelle elle repose, et où elle se fait.",
+    "countries": "Pays",
+    "ways": "Formes possibles",
+    "capital": "Capital",
+    "liability": "Qui répond des dettes",
+    "register": "Inscription",
+    "stepsOffices": "Étapes · offices",
+    "knownFees": "Frais connus",
+    "thisForm": "Les étapes ci-dessous concernent cette forme.",
+    "showSteps": "Voir ses étapes",
+    "stepsTitle": "Les étapes : {form}, {place}",
+    "summary": "{steps, plural, one {# étape} other {# étapes}} avec {offices, plural, one {# office} other {# offices}} ; frais connus {fees}.",
+    "summaryUnknown": "{steps, plural, one {# étape} other {# étapes}} avec {offices, plural, one {# office} other {# offices}} ; frais connus {fees}, et {unknown, plural, one {# frais qu’aucune page officielle n’indique} other {# frais qu’aucune page officielle n’indique}}.",
+    "fee": "Frais : {fee}",
+    "time": "Délai : {time}",
+    "routes": "Trouver les voies qui vous sont ouvertes, avec Causius",
+    "law": "La loi sur laquelle cela repose",
+    "helpTitle": "Le faire avec de l’aide",
+    "helpBody": "Causius, l’agent juridique de la flotte, ouvre un dossier ({place}) : il lit ces règles pour votre situation, tient les délais et rédige les formulaires. Vous décidez de ce qui est envoyé ; l’acte du notaire et l’inscription au registre restent de leur ressort.",
+    "helpOpen": "Ouvrir un dossier dans Causius",
+    "officialHelp": "Aide officielle : <link>{name} ↗</link>. {note}",
+    "compareTitle": "La même chose ailleurs",
+    "compareLead": "Ce que la création demande à chaque fondateur, compté de la même façon partout où Solon a un guide : les étapes, les offices concernés et les frais que les offices publient. Une étape d’autorisation, que seuls certains fondateurs franchissent, n’est pas comptée.",
+    "colPlace": "Lieu",
+    "colForm": "Forme",
+    "colSteps": "Étapes",
+    "colOffices": "Offices",
+    "colFees": "Frais connus",
+    "unpublished": "{fees} + {count} non publiés",
+    "asOf": "Offices, frais et délais tels que la page de chaque office les indiquait le {date} ; la loi telle que Solon en détient le texte publié aujourd’hui. Information juridique, pas un conseil juridique.",
+    "noRegion": "Les offices d’une région de {country} ne figurent pas encore sur cette page : les étapes nationales s’appliquent partout."
   }
 }

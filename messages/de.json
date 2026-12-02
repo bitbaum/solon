@@ -2719,5 +2719,42 @@
         "link": "Solon beauftragen"
       }
     }
+  },
+  "StartBusiness": {
+    "metaTitle": "Selbständig werden oder eine Firma gründen — Solon",
+    "metaDescription": "Die Schritte der Reihe nach, für die gewählte Rechtsform: was jeder kostet und dauert, auf welchem Gesetz er beruht, wo er erledigt wird und wie es anderswo aussieht.",
+    "kicker": "Unternehmen gründen · {place}",
+    "title": "Selbständig werden oder eine Firma gründen",
+    "lead": "Jedes Amt veröffentlicht seinen Teil auf seiner eigenen Website. Hier stehen die Schritte der Reihe nach, für die Rechtsform, die Sie wählen: was jeder kostet und dauert, auf welchem Gesetz er beruht und wo er erledigt wird.",
+    "countries": "Land",
+    "ways": "Rechtsformen",
+    "capital": "Kapital",
+    "liability": "Wer für Schulden haftet",
+    "register": "Eintrag",
+    "stepsOffices": "Schritte · Ämter",
+    "knownFees": "Bekannte Gebühren",
+    "thisForm": "Die Schritte unten gelten für diese Rechtsform.",
+    "showSteps": "Ihre Schritte zeigen",
+    "stepsTitle": "Die Schritte: {form}, {place}",
+    "summary": "{steps, plural, one {# Schritt} other {# Schritte}} mit {offices, plural, one {# Amt} other {# Ämtern}}; bekannte Gebühren {fees}.",
+    "summaryUnknown": "{steps, plural, one {# Schritt} other {# Schritte}} mit {offices, plural, one {# Amt} other {# Ämtern}}; bekannte Gebühren {fees}, dazu {unknown, plural, one {# Gebühr, die keine amtliche Seite nennt} other {# Gebühren, die keine amtliche Seite nennt}}.",
+    "fee": "Gebühr: {fee}",
+    "time": "Dauer: {time}",
+    "routes": "Die Wege finden, die Ihnen offenstehen, mit Causius",
+    "law": "Das Gesetz, auf dem dies beruht",
+    "helpTitle": "Mit Unterstützung erledigen",
+    "helpBody": "Causius, der juristische Agent der Flotte, eröffnet einen Fall ({place}): Er liest diese Regeln für Ihre Lage, hält die Fristen ein und entwirft die Formulare. Sie entscheiden, was gesendet wird; die Urkunde der Notarin oder des Notars und der Registereintrag bleiben bei ihnen.",
+    "helpOpen": "Einen Fall in Causius eröffnen",
+    "officialHelp": "Amtliche Hilfe: <link>{name} ↗</link>. {note}",
+    "compareTitle": "Dasselbe anderswo",
+    "compareLead": "Was die Gründung von allen Gründerinnen und Gründern verlangt, überall gleich gezählt, wo Solon eine Anleitung hat: Schritte, beteiligte Ämter und die Gebühren, die die Ämter veröffentlichen. Ein Bewilligungsschritt, den nur manche brauchen, wird nicht gezählt.",
+    "colPlace": "Ort",
+    "colForm": "Rechtsform",
+    "colSteps": "Schritte",
+    "colOffices": "Ämter",
+    "colFees": "Bekannte Gebühren",
+    "unpublished": "{fees} + {count} nicht veröffentlicht",
+    "asOf": "Ämter, Gebühren und Fristen, wie die Seite jedes Amts sie am {date} angab; das Gesetz, wie Solon seinen veröffentlichten Text heute führt. Rechtsinformation, keine Rechtsberatung.",
+    "noRegion": "Die Ämter einer Region von {country} sind noch nicht auf dieser Seite: Die nationalen Schritte gelten überall."
   }
 }

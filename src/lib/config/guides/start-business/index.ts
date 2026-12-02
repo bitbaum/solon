@@ -27,3 +27,29 @@ export function guideFor(
 export function guideCovers(code: string | null | undefined): code is string {
   return guideFor(code) !== null;
 }
+
+/**
+ * Every word the guide page shows from these files, for every country and
+ * region, as a text written in English (`{ en }`). Their other languages are
+ * in `data/i18n/config.json`, keyed by the English, so the facts stay written
+ * once; `pnpm run i18n:config` finds them here, and the configuration test
+ * holds each to every language.
+ */
+export function guideTexts(): { en: string }[] {
+  const out = new Set<string>();
+  const add = (s: string | undefined) => {
+    if (s) out.add(s);
+  };
+  for (const g of GUIDES) {
+    add(g.name);
+    Object.values(g.regions).forEach(add);
+    for (const f of g.forms) [f.name, f.capital, f.liability, f.register].forEach(add);
+    for (const region of [null, ...Object.keys(g.regions)])
+      for (const s of g.steps(region)) {
+        [s.title, s.body, s.office, s.feeNote, s.time].forEach(add);
+        s.links.forEach((l) => add(l.label));
+      }
+  }
+  for (const h of Object.values(OFFICIAL_HELP)) [h.name, h.note].forEach(add);
+  return [...out].map((en) => ({ en }));
+}

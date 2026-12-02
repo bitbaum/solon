@@ -217,6 +217,7 @@ export const TRANSLATED_ROUTES = new Set<string>([
   "/security",
   "/credits",
   "/auth/error",
+  "/do/start-a-business",
 ]);
 
 /** Sections translated as a whole: every page under the prefix. */
