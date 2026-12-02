@@ -38,7 +38,8 @@ const placeholders = (s: string) => [...s.matchAll(/\{(\w+)\}/g)].map((m) => m[1
  * stay out of TRANSLATED_ROUTES, so a reader in another language sees the
  * English text with a notice saying so. The essays wait for a native review
  * of their terms of art (AGENTS.md, "Language"). Removing a name here is how
- * a translation becomes required.
+ * a translation becomes required. `check:messages` in package.json passes the
+ * same list to langkit as `--pending`; change both together.
  */
 const PENDING_TRANSLATION = ["Capabilities", "UseCases", "Ideas", "NewEra", "Platform"];
 

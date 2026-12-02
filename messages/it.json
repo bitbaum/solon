@@ -912,7 +912,7 @@
       "noConstitution": "Solon non ha ancora la sua costituzione.",
       "allLaw": "Tutto il suo diritto in Solon",
       "routes": "{count, plural, =0 {Solon non sa ancora come il suo diritto viene modificato ufficialmente.} one {# via ufficiale per modificare il suo diritto, con la fonte.} other {# vie ufficiali per modificare il suo diritto, con le fonti.}}",
-      "source": "Dati da <wikidata>Wikidata</wikidata>, letti il {date}; appartenenza dall'<un>elenco delle Nazioni Unite</un>. Ogni tipo di luogo dice cosa fa, non se la sua rivendicazione è fondata.",
+      "source": "Dati da <wikidata>Wikidata</wikidata>, letti il {date}; appartenenza dall’<un>elenco delle Nazioni Unite</un>. Ogni tipo di luogo dice cosa fa, non se la sua rivendicazione è fondata.",
       "rule": "Gli Stati proclamati sono elencati secondo un'unica regola: Wikidata li classifica come micronazioni, non disciolte, con una voce in almeno 30 Wikipedie."
     },
     "photoCredit": "Foto: {author} · {license}",
@@ -2327,7 +2327,7 @@
         "title": "Ossezia del Sud",
         "status": "L'Ossezia del Sud si amministra da sé e non è membro delle Nazioni Unite. La Georgia la considera parte del proprio territorio. Solon registra entrambe le cose e non dice chi ha ragione.",
         "why": "Pochi editori esterni se ne occupano, quindi gran parte di ciò che si può sapere viene dalle sue stesse autorità, e Solon lo registra come la loro versione. Mostra cosa fa Solon dove le fonti sono scarse: conservare ciò che è pubblicato, dire di chi è e segnalare ciò che manca.",
-        "sources": "L'<geostat>ufficio statistico</geostat> della Georgia dichiara che, dal 1994, i suoi dati non coprono il territorio, che chiama regione di Tskhinvali. L'<ugosstat>ufficio statistico</ugosstat> dell'Ossezia del Sud pubblica una raccolta ogni anno e ogni trimestre; l'edizione 2025 è stata pubblicata il 24 giugno 2026.",
+        "sources": "L’<geostat>ufficio statistico</geostat> della Georgia dichiara che, dal 1994, i suoi dati non coprono il territorio, che chiama regione di Tskhinvali. L’<ugosstat>ufficio statistico</ugosstat> dell’Ossezia del Sud pubblica una raccolta ogni anno e ogni trimestre; l’edizione 2025 è stata pubblicata il 24 giugno 2026.",
         "items": {
           "law": {
             "name": "Il suo diritto",
