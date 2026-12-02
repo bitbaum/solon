@@ -246,6 +246,27 @@ export const IDENTIFIER_SCHEMES: readonly IdentifierSchemeInput[] = [
     reserved: true,
   },
   {
+    // Italy's regions, supra-municipal units and comuni by ISTAT's statistical code: two digits for
+    // a region (07 Liguria), three for a unit (210 the Metropolitan City of Genova, 021 the
+    // autonomous province of Bolzano/Bozen), six for a comune, the first three its unit's
+    // historical province code (010025 Genova), as ISTAT's SITUAS lists them. Wikidata's ISTAT ID
+    // (P635) holds the same codes.
+    key: "it_istat_code",
+    label: { en: "Italian ISTAT code", it: "Codice ISTAT" },
+    pattern: "[0-9]{2}|[0-9]{3}|[0-9]{6}",
+    wikidataProperty: "P635",
+    reserved: true,
+  },
+  {
+    // An Italian comune's cadastral code (codice catastale, or Belfiore code): a letter and three
+    // digits (D969 Genova), as ISTAT's list gives it; the code a tax code names the comune of birth by.
+    key: "it_cadastral_code",
+    label: { en: "Italian cadastral code", it: "Codice catastale" },
+    pattern: "[A-Z][0-9]{3}",
+    wikidataProperty: "P806",
+    reserved: true,
+  },
+  {
     // Austria's Gemeinden by Statistik Austria's Gemeindekennziffer: five digits, the first its
     // Land's, the first three its district's (70508 Ebbs, in Kufstein, 705). Vienna is 90001; its
     // 23 districts carry Statistik Austria's Gemeindecodes 90101 to 92301, which Wikidata's Austrian

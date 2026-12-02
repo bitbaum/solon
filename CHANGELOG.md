@@ -8,6 +8,13 @@ one to read for the detail. Fixes get the same weight as features.
 
 ### Added
 
+- **Italy has places of its own.** Its 20 regions, five of them with a special statute, its 110
+  provinces, metropolitan cities, free municipal consortia and autonomous provinces (Trento and
+  Bolzano/Bozen), and its 7,894 comuni come from ISTAT's list of the current date, Sardinia's
+  provinces as they stand since the reform of 1 January 2026. A comune of South Tyrol, San
+  Giovanni di Fassa and the Slovene-speaking comuni near Gorizia and Trieste carry their second
+  official name beside the Italian one. Every region and province the world list held keeps its
+  page, but for the provinces of Sassari and South Sardinia, which the reform abolished. {#places-it}
 - **Austria has places of its own.** Its nine Länder, 79 political districts, 14 statutory cities
   and 2,077 further Gemeinden come from Statistik Austria's regional classification, with Vienna
   as the Land, district and Gemeinde it is and its 23 districts in it: Innsbruck, Kufstein and

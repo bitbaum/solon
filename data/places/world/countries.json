@@ -1183,17 +1183,6 @@
       ]
     },
     {
-      "ref": { "scheme": "iso_3166_1", "value": "IT" },
-      "levelKey": "nation",
-      "names": [
-        { "locale": "en", "name": "Italy", "nameType": "common" },
-        { "locale": "de", "name": "Italien", "nameType": "common" },
-        { "locale": "fr", "name": "Italie", "nameType": "common" },
-        { "locale": "it", "name": "Italia", "nameType": "common" },
-        { "locale": "ru", "name": "Италия", "nameType": "common" }
-      ]
-    },
-    {
       "ref": { "scheme": "iso_3166_1", "value": "JE" },
       "levelKey": "nation",
       "names": [
@@ -3245,11 +3234,6 @@
     },
     {
       "from": { "scheme": "iso_3166_1", "value": "IS" },
-      "to": { "scheme": "world_root", "value": "earth" },
-      "relation": "part_of"
-    },
-    {
-      "from": { "scheme": "iso_3166_1", "value": "IT" },
       "to": { "scheme": "world_root", "value": "earth" },
       "relation": "part_of"
     },

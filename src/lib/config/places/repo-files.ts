@@ -43,6 +43,7 @@ export const PLACES_REPO_FILES: readonly { source: string; file: string }[] = [
   { source: "br-ibge-units", file: "data/places/brazil/administrative-units.json" },
   { source: "ar-ign-units", file: "data/places/argentina/administrative-units.json" },
   { source: "cl-bcn-units", file: "data/places/chile/administrative-units.json" },
+  { source: "it-istat-units", file: "data/places/italy/administrative-units.json" },
   { source: "at-statistik-units", file: "data/places/austria/administrative-units.json" },
   {
     source: "us-census-county-boundaries",

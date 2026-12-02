@@ -7,6 +7,7 @@ import { brazil } from "./brazil";
 import { chile } from "./chile";
 import { estonia } from "./estonia";
 import { israel } from "./israel";
+import { italy } from "./italy";
 import { latvia } from "./latvia";
 import { liechtenstein } from "./liechtenstein";
 import { lithuania } from "./lithuania";
@@ -46,6 +47,7 @@ const DEPTH: readonly CountryPackInput[] = [
   brazil,
   argentina,
   chile,
+  italy,
   austria,
 ];
 
