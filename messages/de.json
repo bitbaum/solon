@@ -1213,8 +1213,19 @@
       "activity": {
         "web": "Im Web gesucht: {detail}",
         "read": "Gelesen: {detail}",
-        "law": "Gelesen: {detail}",
-        "search": "Erneut im Recht gesucht: {detail}"
+        "law": "Eine Bestimmung gelesen",
+        "search": "Im Recht gesucht nach: {detail}",
+        "other": "An der Frage gearbeitet",
+        "tools": {
+          "law_authorities": "Die zuständigen Behörden geprüft",
+          "law_search": "Im Recht gesucht",
+          "law_find_acts": "Nach den passenden Erlassen gesucht",
+          "law_read_act": "Einen Erlass gelesen",
+          "law_read_provision": "Eine Bestimmung gelesen",
+          "law_changes": "Geprüft, was sich im Recht geändert hat",
+          "web_search": "Im Web gesucht",
+          "web_read": "Eine Webseite gelesen"
+        }
       },
       "survey": {
         "title": "Wo das Recht es erlaubt",

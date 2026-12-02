@@ -13,6 +13,7 @@ import { readPage, webSearch, withKeylessFallback, type WebEnv } from "@bitbaum/
 import { HELD_LAW } from "./plan";
 import { LAW_AUTHORITIES } from "@/lib/config/law";
 import type { Database } from "@/lib/db/client";
+import { searchWords } from "./activity";
 import { lawToolSpecs, runLawTool } from "../tools";
 import { searchProvisions, type ProvisionHit } from "../search";
 import { loadActView } from "../view";
@@ -198,7 +199,7 @@ export async function research(input: {
           else results.push(`${tc.name} → already among the provisions found`);
         } else results.push(`${tc.name} → ${out.error}`);
       } else if (tc.name === "law_search") {
-        onActivity?.(`search:${JSON.stringify(args.ideas ?? args.terms ?? args.query ?? "")}`);
+        onActivity?.(`search:${searchWords(JSON.stringify(args.ideas ?? args.terms ?? args.query ?? ""))}`);
         const out = await runLawTool(tc.name, args, { db });
         if (!out.ok) {
           results.push(`${tc.name} → ${out.error}`);
@@ -218,7 +219,7 @@ export async function research(input: {
           `${tc.name} → ${added.length ? added.map((h) => label(h, hits.indexOf(h))).join("\n") : "nothing new"}`,
         );
       } else {
-        onActivity?.(`law:${tc.name}`);
+        onActivity?.(`tool:${tc.name}`);
         const out = await runLawTool(tc.name, args, { db });
         results.push(
           `${tc.name} → ${out.ok ? JSON.stringify(out.result).slice(0, 4000) : out.error}`,

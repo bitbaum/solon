@@ -8,6 +8,7 @@ import { chatComposer } from "@/components/chat/composer-config";
 import { useChatLabels } from "@/components/chat/use-chat-labels";
 import { useSolonModel, type AnsweredBy } from "@/components/chat/use-solon-model";
 import { Link } from "@/i18n/navigation";
+import { isActivityTool } from "@/lib/law/ask/activity";
 import type { Proposal } from "@/lib/law/ask/consult";
 import type { AskScope } from "@/lib/law/ask/scope";
 import { lawTransport, type SurveyAnswer } from "./law-transport";
@@ -61,7 +62,14 @@ export function LawChat({
           : undefined,
         {
           step: (step) => t(`steps.${step}`),
-          activity: (kind, detail) => t(`activity.${kind}`, { detail }),
+          activity: (kind, detail) =>
+            kind === "tool"
+              ? isActivityTool(detail)
+                ? t(`activity.tools.${detail}`)
+                : t("activity.other")
+              : kind === "search" && !detail
+                ? t("activity.tools.law_search")
+                : t(`activity.${kind}`, { detail }),
           failed: t("failed"),
         },
         draft === undefined ? undefined : () => JSON.parse(draft) as Proposal | null,

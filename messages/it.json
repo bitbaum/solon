@@ -1213,8 +1213,19 @@
       "activity": {
         "web": "Cercato sul web: {detail}",
         "read": "Letto: {detail}",
-        "law": "Letto: {detail}",
-        "search": "Cercato di nuovo nel diritto: {detail}"
+        "law": "Letta una disposizione",
+        "search": "Cercato nel diritto: {detail}",
+        "other": "Lavorato sulla domanda",
+        "tools": {
+          "law_authorities": "Controllate le autorità competenti",
+          "law_search": "Cercato nel diritto",
+          "law_find_acts": "Cercati gli atti pertinenti",
+          "law_read_act": "Letto un atto",
+          "law_read_provision": "Letta una disposizione",
+          "law_changes": "Controllato cosa è cambiato nel diritto",
+          "web_search": "Cercato sul web",
+          "web_read": "Letta una pagina web"
+        }
       },
       "survey": {
         "title": "Dove il diritto lo permette",
