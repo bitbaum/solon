@@ -1,3 +1,4 @@
+import SupportSolon from "@/components/site/support-solon";
 import { use } from "react";
 import { formatMoney } from "@bitbaum/paykit/plans";
 import type { PlanCard, PlanTableLabels } from "@bitbaum/sitekit/react";
@@ -92,6 +93,9 @@ export default function PricingPage({ params }: Params) {
               )}
             </div>
           ))}
+        </div>
+        <div className="section-shell mt-12">
+          <SupportSolon />
         </div>
       </section>
     </main>

@@ -2774,5 +2774,11 @@
     "none": "pas encore ajoutée",
     "why": "Ajoutez un e-mail pour que Solon puisse vous envoyer des liens de connexion et des nouvelles.",
     "add": "Ajouter un e-mail"
+  },
+  "Support": {
+    "title": "Soutenir Solon",
+    "body": "Solon reste gratuit à lire : le droit, les statistiques et « Interroger le droit ». Conserver chaque acte, chaque modification et les chiffres qui les accompagnent n'est pas gratuit. Si cela vous est utile, merci de soutenir Solon. Aujourd'hui, cela se fait par un don en Bitcoin, pas par un abonnement. Les francs et les cartes ne sont pas encore disponibles.",
+    "footer": "Solon reste gratuit à lire. Si cela vous est utile, merci de le soutenir par un don en Bitcoin via OrangeCat.",
+    "button": "Soutenir Solon sur OrangeCat"
   }
 }

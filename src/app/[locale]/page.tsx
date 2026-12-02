@@ -5,6 +5,7 @@ import { use } from "react";
 import { Link } from "@/i18n/navigation";
 import FullBleed from "@/components/site/full-bleed";
 import { MethodLab } from "@/components/learn/method-lab";
+import SupportSolon from "@/components/site/support-solon";
 import Atlas from "@/components/atlas/atlas";
 import { PHOTOS } from "@/lib/content/photos";
 import AudienceTile from "@/components/site/audience-tile";
@@ -64,6 +65,9 @@ export default function Home({ params }: { params: Promise<{ locale: string }> }
           </div>
           <div className="mx-auto w-full max-w-xl min-w-0">
             <Atlas mode="preview" />
+            <div className="mt-10">
+              <SupportSolon />
+            </div>
           </div>
         </div>
       </section>
