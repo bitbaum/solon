@@ -70,7 +70,9 @@ describe("the place tree", () => {
   it("counts a place's laws as the acts whose text is held, the number /places prints", () => {
     const uk = { ...counts[0]!, key: counts[0]!.key, inForce: 16076, withText: 7210 };
     const tree = placeTree([uk, ...counts.slice(1)]);
-    const node = tree.find((n) => n.key === uk.key) ?? tree.flatMap((n) => n.children).find((n) => n.key === uk.key);
+    const node =
+      tree.find((n) => n.key === uk.key) ??
+      tree.flatMap((n) => n.children).find((n) => n.key === uk.key);
     expect(node?.withText).toBe(7210);
   });
 

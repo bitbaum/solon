@@ -226,7 +226,8 @@ export function loadQualityLog(
     if (Date.now() - held.at >= KEEP_MS && !held.refreshing) {
       held.refreshing = true;
       build(db, config, locale).then(
-        (fresh) => kept.set(locale, { at: Date.now(), log: Promise.resolve(fresh), refreshing: false }),
+        (fresh) =>
+          kept.set(locale, { at: Date.now(), log: Promise.resolve(fresh), refreshing: false }),
         () => {
           held.refreshing = false; // keep serving what is held; try again on a later request
         },
@@ -238,4 +239,25 @@ export function loadQualityLog(
   kept.set(locale, { at: Date.now(), log, refreshing: false });
   log.catch(() => kept.delete(locale));
   return log;
+}
+
+/**
+ * Each place's latest figure that passed every check, per statistic: what an
+ * index or a ranking reads. The same answer the statistic's own page gives.
+ */
+export async function loadLatestChecked(
+  db: Database,
+  config: PlacesConfig,
+  metricKeys: readonly string[],
+  locale: string,
+): Promise<Map<string, PlaceSeries[]>> {
+  const log = await loadQualityLog(db, config, locale);
+  return new Map(
+    metricKeys.map((key) => [
+      key,
+      (log.screened.get(key) ?? [])
+        .filter((s) => s.points.length > 0)
+        .map((s) => ({ ...s, points: [s.points.at(-1)!] })),
+    ]),
+  );
 }

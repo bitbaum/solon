@@ -8,7 +8,8 @@ import { proposals } from "@/lib/db/schema";
  * title, in one place, so a page cannot forget it: a SQL condition for lists
  * and a predicate for a single row. Both read the same pattern.
  */
-const TEST_TITLE = /(^|[^a-z])(smoke[ -]?test|e2e|end[ -]to[ -]end test|\[test\])([^a-z]|$)|^test( |$)/i;
+const TEST_TITLE =
+  /(^|[^a-z])(smoke[ -]?test|e2e|end[ -]to[ -]end test|\[test\])([^a-z]|$)|^test( |$)/i;
 
 /** True for a proposal that is test data, by its title. */
 export const isTestProposal = (p: { title: string }): boolean => TEST_TITLE.test(p.title);

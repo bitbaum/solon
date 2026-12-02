@@ -199,7 +199,9 @@ export async function research(input: {
           else results.push(`${tc.name} → already among the provisions found`);
         } else results.push(`${tc.name} → ${out.error}`);
       } else if (tc.name === "law_search") {
-        onActivity?.(`search:${searchWords(JSON.stringify(args.ideas ?? args.terms ?? args.query ?? ""))}`);
+        onActivity?.(
+          `search:${searchWords(JSON.stringify(args.ideas ?? args.terms ?? args.query ?? ""))}`,
+        );
         const out = await runLawTool(tc.name, args, { db });
         if (!out.ok) {
           results.push(`${tc.name} → ${out.error}`);
