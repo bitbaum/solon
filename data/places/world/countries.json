@@ -120,17 +120,6 @@
       ]
     },
     {
-      "ref": { "scheme": "iso_3166_1", "value": "AR" },
-      "levelKey": "nation",
-      "names": [
-        { "locale": "en", "name": "Argentina", "nameType": "common" },
-        { "locale": "de", "name": "Argentinien", "nameType": "common" },
-        { "locale": "fr", "name": "Argentine", "nameType": "common" },
-        { "locale": "it", "name": "Argentina", "nameType": "common" },
-        { "locale": "ru", "name": "Аргентина", "nameType": "common" }
-      ]
-    },
-    {
       "ref": { "scheme": "iso_3166_1", "value": "AS" },
       "levelKey": "nation",
       "names": [
@@ -242,17 +231,6 @@
       ]
     },
     {
-      "ref": { "scheme": "iso_3166_1", "value": "BE" },
-      "levelKey": "nation",
-      "names": [
-        { "locale": "en", "name": "Belgium", "nameType": "common" },
-        { "locale": "de", "name": "Belgien", "nameType": "common" },
-        { "locale": "fr", "name": "Belgique", "nameType": "common" },
-        { "locale": "it", "name": "Belgio", "nameType": "common" },
-        { "locale": "ru", "name": "Бельгия", "nameType": "common" }
-      ]
-    },
-    {
       "ref": { "scheme": "iso_3166_1", "value": "BF" },
       "levelKey": "nation",
       "names": [
@@ -352,17 +330,6 @@
       ]
     },
     {
-      "ref": { "scheme": "iso_3166_1", "value": "BR" },
-      "levelKey": "nation",
-      "names": [
-        { "locale": "en", "name": "Brazil", "nameType": "common" },
-        { "locale": "de", "name": "Brasilien", "nameType": "common" },
-        { "locale": "fr", "name": "Brésil", "nameType": "common" },
-        { "locale": "it", "name": "Brasile", "nameType": "common" },
-        { "locale": "ru", "name": "Бразилия", "nameType": "common" }
-      ]
-    },
-    {
       "ref": { "scheme": "iso_3166_1", "value": "BS" },
       "levelKey": "nation",
       "names": [
@@ -393,17 +360,6 @@
         { "locale": "fr", "name": "Botswana", "nameType": "common" },
         { "locale": "it", "name": "Botswana", "nameType": "common" },
         { "locale": "ru", "name": "Ботсвана", "nameType": "common" }
-      ]
-    },
-    {
-      "ref": { "scheme": "iso_3166_1", "value": "BY" },
-      "levelKey": "nation",
-      "names": [
-        { "locale": "en", "name": "Belarus", "nameType": "common" },
-        { "locale": "de", "name": "Belarus", "nameType": "common" },
-        { "locale": "fr", "name": "Biélorussie", "nameType": "common" },
-        { "locale": "it", "name": "Bielorussia", "nameType": "common" },
-        { "locale": "ru", "name": "Беларусь", "nameType": "common" }
       ]
     },
     {
@@ -501,17 +457,6 @@
         { "locale": "fr", "name": "Îles Cook", "nameType": "common" },
         { "locale": "it", "name": "Isole Cook", "nameType": "common" },
         { "locale": "ru", "name": "о-ва Кука", "nameType": "common" }
-      ]
-    },
-    {
-      "ref": { "scheme": "iso_3166_1", "value": "CL" },
-      "levelKey": "nation",
-      "names": [
-        { "locale": "en", "name": "Chile", "nameType": "common" },
-        { "locale": "de", "name": "Chile", "nameType": "common" },
-        { "locale": "fr", "name": "Chili", "nameType": "common" },
-        { "locale": "it", "name": "Cile", "nameType": "common" },
-        { "locale": "ru", "name": "Чили", "nameType": "common" }
       ]
     },
     {
@@ -1374,28 +1319,6 @@
       ]
     },
     {
-      "ref": { "scheme": "iso_3166_1", "value": "KP" },
-      "levelKey": "nation",
-      "names": [
-        { "locale": "en", "name": "North Korea", "nameType": "common" },
-        { "locale": "de", "name": "Nordkorea", "nameType": "common" },
-        { "locale": "fr", "name": "Corée du Nord", "nameType": "common" },
-        { "locale": "it", "name": "Corea del Nord", "nameType": "common" },
-        { "locale": "ru", "name": "КНДР", "nameType": "common" }
-      ]
-    },
-    {
-      "ref": { "scheme": "iso_3166_1", "value": "KR" },
-      "levelKey": "nation",
-      "names": [
-        { "locale": "en", "name": "South Korea", "nameType": "common" },
-        { "locale": "de", "name": "Südkorea", "nameType": "common" },
-        { "locale": "fr", "name": "Corée du Sud", "nameType": "common" },
-        { "locale": "it", "name": "Corea del Sud", "nameType": "common" },
-        { "locale": "ru", "name": "Республика Корея", "nameType": "common" }
-      ]
-    },
-    {
       "ref": { "scheme": "iso_3166_1", "value": "KW" },
       "levelKey": "nation",
       "names": [
@@ -1495,17 +1418,6 @@
       ]
     },
     {
-      "ref": { "scheme": "iso_3166_1", "value": "LT" },
-      "levelKey": "nation",
-      "names": [
-        { "locale": "en", "name": "Lithuania", "nameType": "common" },
-        { "locale": "de", "name": "Litauen", "nameType": "common" },
-        { "locale": "fr", "name": "Lituanie", "nameType": "common" },
-        { "locale": "it", "name": "Lituania", "nameType": "common" },
-        { "locale": "ru", "name": "Литва", "nameType": "common" }
-      ]
-    },
-    {
       "ref": { "scheme": "iso_3166_1", "value": "LU" },
       "levelKey": "nation",
       "names": [
@@ -1514,17 +1426,6 @@
         { "locale": "fr", "name": "Luxembourg", "nameType": "common" },
         { "locale": "it", "name": "Lussemburgo", "nameType": "common" },
         { "locale": "ru", "name": "Люксембург", "nameType": "common" }
-      ]
-    },
-    {
-      "ref": { "scheme": "iso_3166_1", "value": "LV" },
-      "levelKey": "nation",
-      "names": [
-        { "locale": "en", "name": "Latvia", "nameType": "common" },
-        { "locale": "de", "name": "Lettland", "nameType": "common" },
-        { "locale": "fr", "name": "Lettonie", "nameType": "common" },
-        { "locale": "it", "name": "Lettonia", "nameType": "common" },
-        { "locale": "ru", "name": "Латвия", "nameType": "common" }
       ]
     },
     {
@@ -1871,17 +1772,6 @@
       ]
     },
     {
-      "ref": { "scheme": "iso_3166_1", "value": "NL" },
-      "levelKey": "nation",
-      "names": [
-        { "locale": "en", "name": "Netherlands", "nameType": "common" },
-        { "locale": "de", "name": "Niederlande", "nameType": "common" },
-        { "locale": "fr", "name": "Pays-Bas", "nameType": "common" },
-        { "locale": "it", "name": "Paesi Bassi", "nameType": "common" },
-        { "locale": "ru", "name": "Нидерланды", "nameType": "common" }
-      ]
-    },
-    {
       "ref": { "scheme": "iso_3166_1", "value": "NO" },
       "levelKey": "nation",
       "names": [
@@ -2183,17 +2073,6 @@
       ]
     },
     {
-      "ref": { "scheme": "iso_3166_1", "value": "RU" },
-      "levelKey": "nation",
-      "names": [
-        { "locale": "en", "name": "Russia", "nameType": "common" },
-        { "locale": "de", "name": "Russland", "nameType": "common" },
-        { "locale": "fr", "name": "Russie", "nameType": "common" },
-        { "locale": "it", "name": "Russia", "nameType": "common" },
-        { "locale": "ru", "name": "Россия", "nameType": "common" }
-      ]
-    },
-    {
       "ref": { "scheme": "iso_3166_1", "value": "RW" },
       "levelKey": "nation",
       "names": [
@@ -2257,17 +2136,6 @@
         { "locale": "fr", "name": "Suède", "nameType": "common" },
         { "locale": "it", "name": "Svezia", "nameType": "common" },
         { "locale": "ru", "name": "Швеция", "nameType": "common" }
-      ]
-    },
-    {
-      "ref": { "scheme": "iso_3166_1", "value": "SG" },
-      "levelKey": "nation",
-      "names": [
-        { "locale": "en", "name": "Singapore", "nameType": "common" },
-        { "locale": "de", "name": "Singapur", "nameType": "common" },
-        { "locale": "fr", "name": "Singapour", "nameType": "common" },
-        { "locale": "it", "name": "Singapore", "nameType": "common" },
-        { "locale": "ru", "name": "Сингапур", "nameType": "common" }
       ]
     },
     {
@@ -2638,17 +2506,6 @@
       ]
     },
     {
-      "ref": { "scheme": "iso_3166_1", "value": "UA" },
-      "levelKey": "nation",
-      "names": [
-        { "locale": "en", "name": "Ukraine", "nameType": "common" },
-        { "locale": "de", "name": "Ukraine", "nameType": "common" },
-        { "locale": "fr", "name": "Ukraine", "nameType": "common" },
-        { "locale": "it", "name": "Ucraina", "nameType": "common" },
-        { "locale": "ru", "name": "Украина", "nameType": "common" }
-      ]
-    },
-    {
       "ref": { "scheme": "iso_3166_1", "value": "UG" },
       "levelKey": "nation",
       "names": [
@@ -2978,11 +2835,6 @@
       "relation": "part_of"
     },
     {
-      "from": { "scheme": "iso_3166_1", "value": "AR" },
-      "to": { "scheme": "world_root", "value": "earth" },
-      "relation": "part_of"
-    },
-    {
       "from": { "scheme": "iso_3166_1", "value": "AS" },
       "to": { "scheme": "world_root", "value": "earth" },
       "relation": "part_of"
@@ -3024,11 +2876,6 @@
     },
     {
       "from": { "scheme": "iso_3166_1", "value": "BD" },
-      "to": { "scheme": "world_root", "value": "earth" },
-      "relation": "part_of"
-    },
-    {
-      "from": { "scheme": "iso_3166_1", "value": "BE" },
       "to": { "scheme": "world_root", "value": "earth" },
       "relation": "part_of"
     },
@@ -3078,11 +2925,6 @@
       "relation": "part_of"
     },
     {
-      "from": { "scheme": "iso_3166_1", "value": "BR" },
-      "to": { "scheme": "world_root", "value": "earth" },
-      "relation": "part_of"
-    },
-    {
       "from": { "scheme": "iso_3166_1", "value": "BS" },
       "to": { "scheme": "world_root", "value": "earth" },
       "relation": "part_of"
@@ -3094,11 +2936,6 @@
     },
     {
       "from": { "scheme": "iso_3166_1", "value": "BW" },
-      "to": { "scheme": "world_root", "value": "earth" },
-      "relation": "part_of"
-    },
-    {
-      "from": { "scheme": "iso_3166_1", "value": "BY" },
       "to": { "scheme": "world_root", "value": "earth" },
       "relation": "part_of"
     },
@@ -3134,11 +2971,6 @@
     },
     {
       "from": { "scheme": "iso_3166_1", "value": "CK" },
-      "to": { "scheme": "world_root", "value": "earth" },
-      "relation": "part_of"
-    },
-    {
-      "from": { "scheme": "iso_3166_1", "value": "CL" },
       "to": { "scheme": "world_root", "value": "earth" },
       "relation": "part_of"
     },
@@ -3488,16 +3320,6 @@
       "relation": "part_of"
     },
     {
-      "from": { "scheme": "iso_3166_1", "value": "KP" },
-      "to": { "scheme": "world_root", "value": "earth" },
-      "relation": "part_of"
-    },
-    {
-      "from": { "scheme": "iso_3166_1", "value": "KR" },
-      "to": { "scheme": "world_root", "value": "earth" },
-      "relation": "part_of"
-    },
-    {
       "from": { "scheme": "iso_3166_1", "value": "KW" },
       "to": { "scheme": "world_root", "value": "earth" },
       "relation": "part_of"
@@ -3543,17 +3365,7 @@
       "relation": "part_of"
     },
     {
-      "from": { "scheme": "iso_3166_1", "value": "LT" },
-      "to": { "scheme": "world_root", "value": "earth" },
-      "relation": "part_of"
-    },
-    {
       "from": { "scheme": "iso_3166_1", "value": "LU" },
-      "to": { "scheme": "world_root", "value": "earth" },
-      "relation": "part_of"
-    },
-    {
-      "from": { "scheme": "iso_3166_1", "value": "LV" },
       "to": { "scheme": "world_root", "value": "earth" },
       "relation": "part_of"
     },
@@ -3703,11 +3515,6 @@
       "relation": "part_of"
     },
     {
-      "from": { "scheme": "iso_3166_1", "value": "NL" },
-      "to": { "scheme": "world_root", "value": "earth" },
-      "relation": "part_of"
-    },
-    {
       "from": { "scheme": "iso_3166_1", "value": "NO" },
       "to": { "scheme": "world_root", "value": "earth" },
       "relation": "part_of"
@@ -3823,11 +3630,6 @@
       "relation": "part_of"
     },
     {
-      "from": { "scheme": "iso_3166_1", "value": "RU" },
-      "to": { "scheme": "world_root", "value": "earth" },
-      "relation": "part_of"
-    },
-    {
       "from": { "scheme": "iso_3166_1", "value": "RW" },
       "to": { "scheme": "world_root", "value": "earth" },
       "relation": "part_of"
@@ -3854,11 +3656,6 @@
     },
     {
       "from": { "scheme": "iso_3166_1", "value": "SE" },
-      "to": { "scheme": "world_root", "value": "earth" },
-      "relation": "part_of"
-    },
-    {
-      "from": { "scheme": "iso_3166_1", "value": "SG" },
       "to": { "scheme": "world_root", "value": "earth" },
       "relation": "part_of"
     },
@@ -4004,11 +3801,6 @@
     },
     {
       "from": { "scheme": "iso_3166_1", "value": "TZ" },
-      "to": { "scheme": "world_root", "value": "earth" },
-      "relation": "part_of"
-    },
-    {
-      "from": { "scheme": "iso_3166_1", "value": "UA" },
       "to": { "scheme": "world_root", "value": "earth" },
       "relation": "part_of"
     },

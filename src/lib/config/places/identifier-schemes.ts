@@ -143,6 +143,109 @@ export const IDENTIFIER_SCHEMES: readonly IdentifierSchemeInput[] = [
     reserved: true,
   },
   {
+    // Ukraine's administrative-territorial units and territorial communities by their code in
+    // the KATOTTH codifier: UA, then seventeen digits (the levels' digits and a check part):
+    // UA05000000000010236 Vinnytska oblast.
+    key: "ua_katotth",
+    label: { en: "Ukrainian KATOTTH code", uk: "Код за Кодифікатором (КАТОТТГ)" },
+    pattern: "UA[0-9]{17}",
+    wikidataProperty: "P9435",
+    reserved: true,
+  },
+  {
+    // A subject of the Russian Federation by the two-digit code the Federal Tax Service numbers
+    // its regional offices by (01 Republic of Adygea … 95 Kherson oblast), as its site lists them
+    // (www.nalog.gov.ru, read 2026-12-01). The Nenets Autonomous Okrug has no office, and no code,
+    // of its own there.
+    key: "ru_subject_code",
+    label: { en: "Russian subject code (Federal Tax Service)", ru: "Код субъекта (ФНС России)" },
+    pattern: "[0-9]{2}",
+    reserved: true,
+  },
+  {
+    // Latvia's administrative territories and territorial units by their ATVK code, seven digits
+    // (0001000 Rīga, 0038001 Madonas novads), as the Central Statistical Bureau's classification gives them.
+    key: "lv_atvk",
+    label: { en: "Latvian ATVK code", lv: "ATVK kods" },
+    pattern: "00[0-9]{5}",
+    wikidataProperty: "P1115",
+    reserved: true,
+  },
+  {
+    // Lithuania's counties (01 to 10) and municipalities (two digits from 11), by the codes
+    // Statistics Lithuania's lists of administrative territories give them: 13 Vilniaus m. sav.
+    key: "lt_admin_code",
+    label: {
+      en: "Lithuanian administrative territory code (Statistics Lithuania)",
+      lt: "Administracinės teritorijos kodas",
+    },
+    pattern: "0[1-9]|10|[1-9][0-9]",
+    reserved: true,
+  },
+  {
+    // The Republic of Korea's units by the leading digits of their legal-dong code (법정동코드)
+    // in the Ministry of the Interior and Safety's register: two for a province or metropolitan
+    // city (11 Seoul), five for a city, county or district within one (41110 Suwon).
+    key: "kr_admin_code",
+    label: { en: "Korean legal-dong code", ko: "법정동코드" },
+    pattern: "[1-9][0-9]([0-9]{3})?",
+    reserved: true,
+  },
+  {
+    // The Netherlands' municipalities and provinces by the code Statistics Netherlands (CBS) gives
+    // them: GM and four digits for a municipality (GM0363 Amsterdam; GM9001 to GM9003 for the
+    // Caribbean public bodies), PV and two for a province (PV27 Noord-Holland). Wikidata's CBS
+    // municipality code (P382) holds the four digits without "GM", so no property is named here.
+    key: "nl_cbs_code",
+    label: { en: "Dutch CBS region code", nl: "CBS-gebiedscode" },
+    pattern: "GM[0-9]{4}|PV[0-9]{2}",
+    reserved: true,
+  },
+  {
+    // Belgium's regions, provinces, arrondissements and municipalities by their NIS (REFNIS) code,
+    // five digits, as Statistics Belgium numbers them: 02000 Flemish Region, 10000 Antwerp
+    // province, 11000 arrondissement of Antwerp, 11002 Antwerp.
+    key: "be_nis_code",
+    label: { en: "Belgian NIS code", nl: "NIS-code", fr: "code INS", de: "NIS-Kode" },
+    pattern: "[0-9]{5}",
+    wikidataProperty: "P1567",
+    reserved: true,
+  },
+  {
+    // Brazil's states and municipalities by IBGE's code: two digits for a federative unit (42
+    // Santa Catarina, 53 the Federal District), seven for a municipality, the first two its state's
+    // (4205407 Florianópolis), as IBGE's localities API gives them. Wikidata's IBGE municipality
+    // code (P1585) holds the seven digits.
+    key: "br_ibge_code",
+    label: { en: "Brazilian IBGE code", pt: "Código IBGE" },
+    pattern: "[1-5][0-9]([0-9]{5})?",
+    wikidataProperty: "P1585",
+    reserved: true,
+  },
+  {
+    // Argentina's provinces, departments and local governments by the code the Georef API gives
+    // them from the Instituto Geográfico Nacional: two digits for a province or the City (50
+    // Mendoza, 02 the City), five for a department or comuna (50021 Godoy Cruz), six for a local
+    // government (140532 General Baldissera); the first two are the province's.
+    key: "ar_georef_code",
+    label: {
+      en: "Argentine territorial unit code (IGN, Georef)",
+      es: "Código de unidad territorial (IGN, Georef)",
+    },
+    pattern: "[0-9]{2}|[0-9]{5,6}",
+    reserved: true,
+  },
+  {
+    // Chile's regions, provinces and communes by their Código Único Territorial: two digits for a
+    // region (05 Valparaíso), three for a province (051), five for a commune (05101), each
+    // beginning with its parent's.
+    key: "cl_cut",
+    label: { en: "Chilean CUT code", es: "Código Único Territorial (CUT)" },
+    pattern: "[0-9]{2}|[0-9]{3}|[0-9]{5}",
+    wikidataProperty: "P6929",
+    reserved: true,
+  },
+  {
     // The root of the world pack: the Earth, the one place every country is part of.
     key: "world_root",
     label: { en: "The Earth", de: "Die Erde" },

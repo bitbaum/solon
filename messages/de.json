@@ -789,6 +789,7 @@
       "kicker": "Land oder Gebiet",
       "claimed": "Verwaltet sich selbst und ist nicht Mitglied der Vereinten Nationen. <link>{claimant}</link> betrachtet es als Teil seines Staatsgebiets.",
       "claimedBy": "<link>{claimant}</link> betrachtet es als Teil seines Staatsgebiets.",
+      "alsoClaimed": "Nach dem eigenen Text von <link>{claimant}</link> gehört dieses Land auch zum Gebiet dieses Staates.",
       "notYet": "Solon führt die Orte von {place} noch nicht.",
       "coverage": "Was Solon bisher abdeckt",
       "metaDescription": "{place} auf Solon: das Recht, das Solon dort führt, und die Orte darin.",
@@ -832,8 +833,9 @@
       "kicker": "Umstrittenes Recht",
       "title": "{place}: zwei Rechtsordnungen",
       "intro": "{place} regiert sich selbst; {claimant} betrachtet es als Teil seines Gebiets. Hier steht, was der eigene Text jeder Seite zu denselben Fragen sagt, zitiert und belegt. Solon sagt nicht, welche Seite recht hat.",
+      "introArea": "{claimants} zählen {place} je in ihrem eigenen Text zu ihrem Gebiet. Hier steht, was der Text jeder Seite zu denselben Fragen sagt, zitiert und belegt. Solon sagt nicht, welche Seite recht hat.",
       "indexTitle": "Umstrittene Orte: das Recht vergleichen",
-      "indexIntro": "Orte, die sich selbst regieren, während ein anderer Staat sie als Teil seines Gebiets betrachtet. Jeder öffnet beide Rechtsordnungen nebeneinander, Frage für Frage, in den eigenen Worten jeder Seite.",
+      "indexIntro": "Orte, die sich selbst regieren, während ein anderer Staat sie als Teil seines Gebiets betrachtet, und Land, das zwei Staaten je zu ihrem eigenen zählen. Jeder Eintrag stellt die Rechtsordnungen Frage für Frage nebeneinander, in den eigenen Worten jeder Seite.",
       "claimedBy": "Beansprucht von {claimant}",
       "compare": "Sein Recht mit dem von {claimant} vergleichen, Frage für Frage",
       "progress": "Bisher haben {compared} von {topics} Fragen Worte von beiden Seiten.",
@@ -852,7 +854,7 @@
       "actTitle": "Eine Änderung vorschlagen",
       "actIntro": "Halten Sie die Regel einer Seite für besser oder wollen Sie ein Gesetz ändern? Öffnen Sie das Gesetz in Solon, wählen Sie den Artikel und schreiben Sie die Worte, die Sie wollen: Sie werden als Änderung gegenüber dem veröffentlichten Text gezeigt, andere können sie unterstützen, und die Seite sagt, wie dieses Gesetz offiziell geändert wird. Unterstützung hier ist ein Beleg, nie Gesetz.",
       "methodTitle": "Wie dieser Vergleich entsteht",
-      "method": "Jede Zeile ist ein Zitat von einer Seite, die jemand geöffnet hat, mit dem Tag der Lektüre; das Original steht neben jeder Übersetzung, und ein Programm liest jede Seite wöchentlich neu und meldet Worte, die fehlen. Die Fragen sind für jeden Ort dieselben. Die Seite, die regiert, steht immer zuerst, dann die beanspruchende. Wo nichts gelesen wurde, sagt die Seite das.",
+      "method": "Jede Zeile ist ein Zitat aus einer Seite, die jemand geöffnet hat, mit dem Tag, an dem sie gelesen wurde; das Original steht neben jeder Übersetzung, und ein Programm liest jede Seite wöchentlich neu und meldet Worte, die verschwunden sind. Die Fragen sind für jeden Ort dieselben. Die Seite, die regiert, steht immer zuerst, dann die beanspruchende; wo zwei Staaten das Land je beanspruchen, stehen sie in alphabetischer Reihenfolge. Wo noch nichts gelesen wurde, sagt die Seite das.",
       "all": "Alle umstrittenen Orte",
       "proposeChange": "Eine Änderung dieses Artikels vorschlagen",
       "money": {
@@ -917,10 +919,12 @@
     "figures": {
       "title": "Gemessen",
       "intro": "Wo {place} bei Zahlen steht, die für fast jedes Land veröffentlicht werden. Jede führt zu ihrer Reihe und ihrer Quelle.",
+      "introPart": "{place} in amtlichen Statistiken. Jede Zahl führt zu ihrer Reihe, neben den anderen Orten, für die es sie gibt, und zu ihrer Quelle.",
       "groups": {
         "state": "Was der Staat einnimmt und ausgibt",
         "governance": "Wie regiert wird, gemessen",
-        "safety": "Sicherheit"
+        "safety": "Sicherheit",
+        "size": "Bevölkerung, Fläche und Wirtschaftsleistung"
       },
       "position": "Höher als in {percent} % von {count} anderen Ländern im Jahr {year}",
       "trend": "{label} seit {from}",
@@ -930,7 +934,11 @@
     },
     "change": {
       "title": "Wie sein Recht geändert wird",
-      "intro": "Die amtlichen Wege, auf denen die Menschen, für die es gilt, und nicht nur das Parlament, das Recht hier ändern können, aus den Bestimmungen, die sie festlegen."
+      "intro": "Die amtlichen Wege, auf denen die Menschen, für die es gilt, und nicht nur das Parlament, das Recht hier ändern können, aus den Bestimmungen, die sie festlegen.",
+      "localTitle": "Wie ein Teil von {place} mehr Mitsprache erhält",
+      "localIntro": "Die Wege, auf denen ein Gliedstaat, eine Region, eine Insel oder eine Gemeinde nach dem eigenen Recht des Landes mehr eigene Befugnisse, ein eigenes Statut oder eine eigene Abstimmung erhält.",
+      "examplesTitle": "Orte, die einen davon gegangen sind",
+      "exampleSource": "der Text"
     },
     "recent": {
       "title": "Was sich zuletzt geändert hat",
@@ -1076,6 +1084,19 @@
       "noSplit": "In {place} haben sich noch nicht genug Menschen geäussert.",
       "declare": "Sagen Sie, wie Sie Ihren Teil aufteilen würden",
       "caveat": "Eine Aufteilung und eine Spende ändern nie, was das Gesetz erhebt oder wohin es geht."
+    },
+    "tasks": {
+      "title": "Was Menschen in {place} am häufigsten brauchen",
+      "lead": "Jeweils mit dem Amt, das es erledigt, wie es geht, was es kostet und wo man beginnt, nach der amtlichen Seite, die jede Aufgabe nennt.",
+      "fee": "Kosten",
+      "time": "Wann",
+      "source": "Nach den amtlichen Seiten, die jede Aufgabe nennt, gelesen am {date}. Etwas anderes? Fragen Sie unten."
+    },
+    "administration": {
+      "title": "Wer {place} führt",
+      "lead": "Die Departemente der Stadt, wer sie leitet und welche Ämter dazugehören, wie die Stadt sie aufführt.",
+      "offices": "{count, plural, one {# Amt} other {# Ämter}}",
+      "source": "Wie die Stadt sie aufführt, gelesen am {date}."
     }
   },
   "AuthError": {
@@ -2709,5 +2730,42 @@
         "link": "Solon beauftragen"
       }
     }
+  },
+  "StartBusiness": {
+    "metaTitle": "Selbständig werden oder eine Firma gründen — Solon",
+    "metaDescription": "Die Schritte der Reihe nach, für die gewählte Rechtsform: was jeder kostet und dauert, auf welchem Gesetz er beruht, wo er erledigt wird und wie es anderswo aussieht.",
+    "kicker": "Unternehmen gründen · {place}",
+    "title": "Selbständig werden oder eine Firma gründen",
+    "lead": "Jedes Amt veröffentlicht seinen Teil auf seiner eigenen Website. Hier stehen die Schritte der Reihe nach, für die Rechtsform, die Sie wählen: was jeder kostet und dauert, auf welchem Gesetz er beruht und wo er erledigt wird.",
+    "countries": "Land",
+    "ways": "Rechtsformen",
+    "capital": "Kapital",
+    "liability": "Wer für Schulden haftet",
+    "register": "Eintrag",
+    "stepsOffices": "Schritte · Ämter",
+    "knownFees": "Bekannte Gebühren",
+    "thisForm": "Die Schritte unten gelten für diese Rechtsform.",
+    "showSteps": "Ihre Schritte zeigen",
+    "stepsTitle": "Die Schritte: {form}, {place}",
+    "summary": "{steps, plural, one {# Schritt} other {# Schritte}} mit {offices, plural, one {# Amt} other {# Ämtern}}; bekannte Gebühren {fees}.",
+    "summaryUnknown": "{steps, plural, one {# Schritt} other {# Schritte}} mit {offices, plural, one {# Amt} other {# Ämtern}}; bekannte Gebühren {fees}, dazu {unknown, plural, one {# Gebühr, die keine amtliche Seite nennt} other {# Gebühren, die keine amtliche Seite nennt}}.",
+    "fee": "Gebühr: {fee}",
+    "time": "Dauer: {time}",
+    "routes": "Die Wege finden, die Ihnen offenstehen, mit Causius",
+    "law": "Das Gesetz, auf dem dies beruht",
+    "helpTitle": "Mit Unterstützung erledigen",
+    "helpBody": "Causius, der juristische Agent der Flotte, eröffnet einen Fall ({place}): Er liest diese Regeln für Ihre Lage, hält die Fristen ein und entwirft die Formulare. Sie entscheiden, was gesendet wird; die Urkunde der Notarin oder des Notars und der Registereintrag bleiben bei ihnen.",
+    "helpOpen": "Einen Fall in Causius eröffnen",
+    "officialHelp": "Amtliche Hilfe: <link>{name} ↗</link>. {note}",
+    "compareTitle": "Dasselbe anderswo",
+    "compareLead": "Was die Gründung von allen Gründerinnen und Gründern verlangt, überall gleich gezählt, wo Solon eine Anleitung hat: Schritte, beteiligte Ämter und die Gebühren, die die Ämter veröffentlichen. Ein Bewilligungsschritt, den nur manche brauchen, wird nicht gezählt.",
+    "colPlace": "Ort",
+    "colForm": "Rechtsform",
+    "colSteps": "Schritte",
+    "colOffices": "Ämter",
+    "colFees": "Bekannte Gebühren",
+    "unpublished": "{fees} + {count} nicht veröffentlicht",
+    "asOf": "Ämter, Gebühren und Fristen, wie die Seite jedes Amts sie am {date} angab; das Gesetz, wie Solon seinen veröffentlichten Text heute führt. Rechtsinformation, keine Rechtsberatung.",
+    "noRegion": "Die Ämter einer Region von {country} sind noch nicht auf dieser Seite: Die nationalen Schritte gelten überall."
   }
 }

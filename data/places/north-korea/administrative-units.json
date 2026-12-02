@@ -1,0 +1,774 @@
+{
+  "pack": "north_korea",
+  "jurisdictions": [
+    {
+      "ref": {
+        "scheme": "iso_3166_1",
+        "value": "KP"
+      },
+      "levelKey": "nation",
+      "names": [
+        {
+          "locale": "ko",
+          "name": "조선민주주의인민공화국",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "North Korea",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Nordkorea",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Corée du Nord",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "Corea del Nord",
+          "nameType": "common"
+        },
+        {
+          "locale": "ru",
+          "name": "КНДР",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "iso_3166_2",
+        "value": "KP-01"
+      },
+      "levelKey": "city",
+      "identifiers": [
+        {
+          "scheme": "wikidata",
+          "value": "Q18808"
+        }
+      ],
+      "names": [
+        {
+          "locale": "ko",
+          "name": "평양시",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Pyongyang",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Pjöngjang",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Pyongyang",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "Pyongyang",
+          "nameType": "common"
+        },
+        {
+          "locale": "ru",
+          "name": "Пхеньян",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "iso_3166_2",
+        "value": "KP-02"
+      },
+      "levelKey": "province",
+      "identifiers": [
+        {
+          "scheme": "wikidata",
+          "value": "Q109380"
+        }
+      ],
+      "names": [
+        {
+          "locale": "ko",
+          "name": "평안남도",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "South Pyongan Province",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "P’yŏngan-namdo",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Pyongan du Sud",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "Sud Pyongan",
+          "nameType": "common"
+        },
+        {
+          "locale": "ru",
+          "name": "Пхёнан-Намдо",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "iso_3166_2",
+        "value": "KP-03"
+      },
+      "levelKey": "province",
+      "identifiers": [
+        {
+          "scheme": "wikidata",
+          "value": "Q109348"
+        }
+      ],
+      "names": [
+        {
+          "locale": "ko",
+          "name": "평안북도",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "North Pyongan Province",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "P’yŏngan-pukto",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Pyongan du Nord",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "Nord Pyongan",
+          "nameType": "common"
+        },
+        {
+          "locale": "ru",
+          "name": "Пхёнан-Пукто",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "iso_3166_2",
+        "value": "KP-04"
+      },
+      "levelKey": "province",
+      "identifiers": [
+        {
+          "scheme": "wikidata",
+          "value": "Q272406"
+        }
+      ],
+      "names": [
+        {
+          "locale": "ko",
+          "name": "자강도",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Chagang Province",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Chagang-do",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Chagang",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "Chagang",
+          "nameType": "common"
+        },
+        {
+          "locale": "ru",
+          "name": "Чагандо",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "iso_3166_2",
+        "value": "KP-05"
+      },
+      "levelKey": "province",
+      "identifiers": [
+        {
+          "scheme": "wikidata",
+          "value": "Q626052"
+        }
+      ],
+      "names": [
+        {
+          "locale": "ko",
+          "name": "황해남도",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "South Hwanghae Province",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Hwanghae-namdo",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Hwanghae du Sud",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "Sud Hwanghae",
+          "nameType": "common"
+        },
+        {
+          "locale": "ru",
+          "name": "Хванхэ-Намдо",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "iso_3166_2",
+        "value": "KP-06"
+      },
+      "levelKey": "province",
+      "identifiers": [
+        {
+          "scheme": "wikidata",
+          "value": "Q109342"
+        }
+      ],
+      "names": [
+        {
+          "locale": "ko",
+          "name": "황해북도",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "North Hwanghae Province",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Hwanghae-pukto",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Hwanghae du Nord",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "Nord Hwanghae",
+          "nameType": "common"
+        },
+        {
+          "locale": "ru",
+          "name": "Хванхэ-Пукто",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "iso_3166_2",
+        "value": "KP-07"
+      },
+      "levelKey": "province",
+      "identifiers": [
+        {
+          "scheme": "wikidata",
+          "value": "Q41416"
+        }
+      ],
+      "names": [
+        {
+          "locale": "ko",
+          "name": "강원도",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Kangwon Province",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Kangwŏn-do",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Kangwŏn",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "Kangwon",
+          "nameType": "common"
+        },
+        {
+          "locale": "ru",
+          "name": "Канвондо",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "iso_3166_2",
+        "value": "KP-08"
+      },
+      "levelKey": "province",
+      "identifiers": [
+        {
+          "scheme": "wikidata",
+          "value": "Q109368"
+        }
+      ],
+      "names": [
+        {
+          "locale": "ko",
+          "name": "함경남도",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "South Hamgyong Province",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Hamgyŏng-namdo",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Hamgyong du Sud",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "Sud Hamgyong",
+          "nameType": "common"
+        },
+        {
+          "locale": "ru",
+          "name": "Хамгён-Намдо",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "iso_3166_2",
+        "value": "KP-09"
+      },
+      "levelKey": "province",
+      "identifiers": [
+        {
+          "scheme": "wikidata",
+          "value": "Q109361"
+        }
+      ],
+      "names": [
+        {
+          "locale": "ko",
+          "name": "함경북도",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "North Hamgyong Province",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Hamgyŏng-pukto",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Hamgyong du Nord",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "Nord Hamgyong",
+          "nameType": "common"
+        },
+        {
+          "locale": "ru",
+          "name": "Хамгён-Пукто",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "iso_3166_2",
+        "value": "KP-10"
+      },
+      "levelKey": "province",
+      "identifiers": [
+        {
+          "scheme": "wikidata",
+          "value": "Q110171"
+        }
+      ],
+      "names": [
+        {
+          "locale": "ko",
+          "name": "량강도",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Ryanggang Province",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Ryanggang-do",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Ryanggang",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "Ryanggang",
+          "nameType": "common"
+        },
+        {
+          "locale": "ru",
+          "name": "Янгандо",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "iso_3166_2",
+        "value": "KP-13"
+      },
+      "levelKey": "city",
+      "identifiers": [
+        {
+          "scheme": "wikidata",
+          "value": "Q221734"
+        }
+      ],
+      "names": [
+        {
+          "locale": "ko",
+          "name": "라선시",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Rason",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Rasŏn",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Rasŏn",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "Rasŏn",
+          "nameType": "common"
+        },
+        {
+          "locale": "ru",
+          "name": "Насон",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "iso_3166_2",
+        "value": "KP-14"
+      },
+      "levelKey": "city",
+      "identifiers": [
+        {
+          "scheme": "wikidata",
+          "value": "Q109386"
+        }
+      ],
+      "names": [
+        {
+          "locale": "ko",
+          "name": "남포시",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Nampo",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Namp’o",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Nampo",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "Namp'o",
+          "nameType": "common"
+        },
+        {
+          "locale": "ru",
+          "name": "Нампхо",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "iso_3166_2",
+        "value": "KP-15"
+      },
+      "levelKey": "city",
+      "identifiers": [
+        {
+          "scheme": "wikidata",
+          "value": "Q109079"
+        }
+      ],
+      "names": [
+        {
+          "locale": "ko",
+          "name": "개성시",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Kaesong",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Kaesŏng",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Kaesŏng",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "Kaesŏng",
+          "nameType": "common"
+        },
+        {
+          "locale": "ru",
+          "name": "Кэсон",
+          "nameType": "common"
+        }
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "from": {
+        "scheme": "iso_3166_2",
+        "value": "KP-01"
+      },
+      "to": {
+        "scheme": "iso_3166_1",
+        "value": "KP"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "iso_3166_2",
+        "value": "KP-02"
+      },
+      "to": {
+        "scheme": "iso_3166_1",
+        "value": "KP"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "iso_3166_2",
+        "value": "KP-03"
+      },
+      "to": {
+        "scheme": "iso_3166_1",
+        "value": "KP"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "iso_3166_2",
+        "value": "KP-04"
+      },
+      "to": {
+        "scheme": "iso_3166_1",
+        "value": "KP"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "iso_3166_2",
+        "value": "KP-05"
+      },
+      "to": {
+        "scheme": "iso_3166_1",
+        "value": "KP"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "iso_3166_2",
+        "value": "KP-06"
+      },
+      "to": {
+        "scheme": "iso_3166_1",
+        "value": "KP"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "iso_3166_2",
+        "value": "KP-07"
+      },
+      "to": {
+        "scheme": "iso_3166_1",
+        "value": "KP"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "iso_3166_2",
+        "value": "KP-08"
+      },
+      "to": {
+        "scheme": "iso_3166_1",
+        "value": "KP"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "iso_3166_2",
+        "value": "KP-09"
+      },
+      "to": {
+        "scheme": "iso_3166_1",
+        "value": "KP"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "iso_3166_2",
+        "value": "KP-10"
+      },
+      "to": {
+        "scheme": "iso_3166_1",
+        "value": "KP"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "iso_3166_2",
+        "value": "KP-13"
+      },
+      "to": {
+        "scheme": "iso_3166_1",
+        "value": "KP"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "iso_3166_2",
+        "value": "KP-14"
+      },
+      "to": {
+        "scheme": "iso_3166_1",
+        "value": "KP"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "iso_3166_2",
+        "value": "KP-15"
+      },
+      "to": {
+        "scheme": "iso_3166_1",
+        "value": "KP"
+      },
+      "relation": "part_of"
+    }
+  ]
+}

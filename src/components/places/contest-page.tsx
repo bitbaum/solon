@@ -140,9 +140,11 @@ export default function ContestPage({
       kicker={t("contested.kicker")}
       description={
         // Where the sources say who governs which part, the page says so instead of the plain claim.
-        view.layered
-          ? t("contested.introLayered", { place: view.name })
-          : t("contested.intro", { place: view.name, claimant: view.claimant.name })
+        view.area
+          ? t("contested.introArea", { place: view.name, claimants: view.claimant.name })
+          : view.layered
+            ? t("contested.introLayered", { place: view.name })
+            : t("contested.intro", { place: view.name, claimant: view.claimant.name })
       }
     >
       <div className="max-w-5xl space-y-10">

@@ -19,6 +19,7 @@ import {
   WORLD_SUBDIVISIONS_KEY,
 } from "./world";
 import { METRICS } from "./metrics";
+import { EUROSTAT_REGIONAL_PUBLISHER, REGIONAL_REQUESTS } from "./regional-metrics";
 import { UNITS } from "./units";
 import type { SourceInput } from "./schema";
 
@@ -305,8 +306,8 @@ const worldBankSource = (countries: readonly string[]): SourceInput => ({
   key: WORLD_BANK_KEY,
   // One source a country until 2026-11-12: rows read then keep their key.
   formerKeys: countries.map((a2) => `worldbank-wdi-${a2.toLowerCase()}`),
-  // The World Bank's API answers the box's address HTTP 403 (2026-11-10): a runner reads it.
-  fetchFrom: "runner",
+  // Read by the box: the API refused its address (HTTP 403) on 2026-11-10 and answered every one
+  // of these requests 200 again on 2026-12-01, when the runner that read it in between had stopped.
   publisher: "World Bank",
   dataset: "World Development Indicators and Worldwide Governance Indicators",
   homepage: "https://datacatalog.worldbank.org/search/dataset/0037712",
@@ -855,6 +856,37 @@ export const SOURCES: readonly SourceInput[] = [
         values: [...LOCALITY_COMMUNES],
         reason: "its rates depend on the locality; estv-tax-localities gives them",
       },
+    },
+    packs: ["switzerland"],
+  },
+  {
+    // Computed 2026-12-01 by scripts/places/zurich-postcode-quarters.py: every
+    // address of the City of Zürich in swisstopo's official register of building
+    // addresses, placed in the city's statistical quarters (geo_statistische_
+    // quartiere, CC0), counted per postcode. The commune-level directory above
+    // led 8053 to "Zürich"; 98.6 % of its addresses are in Witikon. Rerun the
+    // script when either source changes; the file is imported when it does.
+    key: "zurich-postcode-quarters",
+    publisher: "Solon, from swisstopo and the City of Zürich",
+    dataset: "The City of Zürich's postcodes by statistical quarter, by share of addresses",
+    homepage:
+      "https://github.com/bitbaum/solon/blob/main/data/places/switzerland/zurich-postcode-quarters.csv",
+    licence: "LicenseRef-opendata-swiss-by",
+    attribution: {
+      en: "Federal Office of Topography swisstopo, official directory of building addresses; City of Zürich, statistical quarters",
+      de: "Bundesamt für Landestopografie swisstopo, amtliches Gebäudeadressverzeichnis; Stadt Zürich, statistische Quartiere",
+      fr: "Office fédéral de topographie swisstopo, répertoire officiel des adresses de bâtiments; Ville de Zurich, quartiers statistiques",
+      it: "Ufficio federale di topografia swisstopo, elenco ufficiale degli indirizzi degli edifici; Città di Zurigo, quartieri statistici",
+      ru: "Федеральное управление топографии swisstopo, официальный реестр адресов зданий; город Цюрих, статистические кварталы",
+    },
+    // Nothing to fetch: the file is handed in (`places:import`) after each run of the script.
+    cadence: "0 5 4 1 *",
+    adapter: "csv_postcodes",
+    options: {
+      postcode: "postcode",
+      locality: "locality",
+      place: { scheme: "zurich_statistical_quarter", column: "quarter" },
+      share: { column: "share", divideBy: 100 },
     },
     packs: ["switzerland"],
   },
@@ -1490,6 +1522,358 @@ export const SOURCES: readonly SourceInput[] = [
     cadence: "0 6 4 1 *",
     adapter: "fixture",
     packs: ["estonia"],
+  },
+  {
+    // Ukraine's places, from its own register: the Codifier of administrative-territorial
+    // units and territories of territorial communities (KATOTTH), approved by order No. 290 of
+    // 26 November 2020 (as restated by order No. 48 of 19 January 2024), in the edition with
+    // the changes of order No. 1321 of 7 July 2026, the newest the Ministry for Communities and
+    // Territories Development lists on its page on 2026-12-01. Read from its xlsx file
+    // (https://mindev.gov.ua/storage/app/sites/1/uploaded-files/kodifikator-07-07.xlsx, sha256
+    // 5c531775…ecbea), with the list of abbreviations it links (spisok-skorocen072026.docx):
+    // "O" the Autonomous Republic of Crimea or an oblast, "K" a city with special status, "P" a
+    // raion, "H" the adjective part of a territorial community's name. The first three levels
+    // are held: 27 regions, 136 raions, 1,772 territorial communities. Names in other languages
+    // are Wikidata's (CC0) for the item that carries the code (KATOTTH ID, P9435), where exactly
+    // one does; a region's are the world file's for its ISO 3166-2 code. The codifier is part
+    // of a ministry's order, an act of a state body, which is not protected by copyright (Law of
+    // Ukraine No. 2811-IX, Art. 8(1)(3), as `data/law/plan.json` cites it).
+    key: "ua-katotth-units",
+    publisher: "Ministry for Communities and Territories Development of Ukraine; Wikidata",
+    dataset:
+      "Codifier of administrative-territorial units and territories of territorial communities (KATOTTH), changes of 7 July 2026 (order No. 1321), levels 1 to 3",
+    homepage:
+      "https://mindev.gov.ua/diialnist/rozvytok-mistsevoho-samovriaduvannia/kodyfikator-administratyvno-terytorialnykh-odynyts-ta-terytorii-terytorialnykh-hromad",
+    licence: "LicenseRef-ua-official-act",
+    attribution: {
+      en: "Codifier of administrative-territorial units and territories of territorial communities (KATOTTH), as changed by order No. 1321 of 7 July 2026: Ministry for Communities and Territories Development of Ukraine. Names in other languages: Wikidata (CC0)",
+      uk: "Кодифікатор адміністративно-територіальних одиниць та територій територіальних громад, зі змінами за наказом № 1321 від 7 липня 2026 року: Міністерство розвитку громад та територій України. Назви іншими мовами: Wikidata (CC0)",
+    },
+    // Nothing to fetch: the file is handed in (`places:import`) after each edit.
+    cadence: "0 6 8 1 *",
+    adapter: "fixture",
+    packs: ["ukraine"],
+  },
+  {
+    // The Russian Federation's 89 subjects as the Constitution lists them (Art. 65 part 1), read
+    // from Garant's consolidated copy (https://base.garant.ru/10103000/), which states that its
+    // text follows the official publication on pravo.gov.ru of 6 October 2022, No.
+    // 0001202210060013, and checked name by name against ru.wikisource.org's copy; the official
+    // portals did not answer Solon's reader on 2026-12-01. Each subject's two-digit code from the
+    // Federal Tax Service's list of its regional offices (www.nalog.gov.ru, sha256 23c494e9…98f5);
+    // ISO 3166-2 codes, Wikidata items and names in other languages from Wikidata (CC0). A Wikidata
+    // item that a place of another pack already carries is left off (Sevastopol's, Q7525, which is
+    // also the item of Ukraine's unit UA-40). A bracketed form in Art. 65 ("Республика Адыгея
+    // (Адыгея)") is the subject's other official name.
+    key: "ru-constitution-subjects",
+    publisher:
+      "Russian Federation (Constitution, Art. 65); Federal Tax Service of Russia; Wikidata",
+    dataset:
+      "Subjects of the Russian Federation (Constitution, Art. 65 part 1, as amended to 6 October 2022) and their Federal Tax Service codes",
+    homepage: "https://base.garant.ru/10103000/",
+    licence: "LicenseRef-ru-fns-reuse",
+    attribution: {
+      en: "Constitution of the Russian Federation, Art. 65 (Garant's consolidated copy); subject codes: Federal Tax Service of Russia, www.nalog.gov.ru; names in other languages: Wikidata (CC0)",
+      ru: "Конституция Российской Федерации, ст. 65 (консолидированная копия «Гарант»); коды субъектов: ФНС России, www.nalog.gov.ru; названия на других языках: Wikidata (CC0)",
+    },
+    // Nothing to fetch: the file is handed in (`places:import`) after each edit.
+    cadence: "0 6 8 1 *",
+    adapter: "fixture",
+    packs: ["russia"],
+  },
+  {
+    // Latvia's administrative territories and territorial units, from the Central Statistical
+    // Bureau's ATVK on data.gov.lv (atvk2021_22082026.csv, sha256 ad2980c8…2c32), in force since
+    // 1 July 2021 with the changes of 1 July 2022, 30 June 2024 and 22 August 2026; CC0 1.0 as
+    // the portal states. Only the current rows (no end date): 628 units. The seven state cities
+    // and 35 municipalities are those the annex to the Law on Administrative Territories and
+    // Populated Areas lists (likumi.lv/ta/id/315654, as amended by the law of 23 July 2026).
+    // Wikidata items (by ATVK ID, P1115) and names in other languages from Wikidata (CC0).
+    key: "lv-atvk-units",
+    publisher: "Central Statistical Bureau of Latvia; Wikidata",
+    dataset:
+      "Classification of Administrative Territories and Territorial Units (ATVK), changes to 22 August 2026",
+    homepage: "https://data.gov.lv/dati/lv/dataset/atvk",
+    licence: "CC0-1.0",
+    attribution: {
+      en: "Classification of Administrative Territories and Territorial Units (ATVK): Central Statistical Bureau of Latvia, data.gov.lv (CC0); names in other languages: Wikidata (CC0)",
+      lv: "Administratīvo teritoriju un teritoriālo vienību klasifikators (ATVK): Centrālā statistikas pārvalde, data.gov.lv (CC0); nosaukumi citās valodās: Wikidata (CC0)",
+    },
+    cadence: "0 6 8 1 *",
+    adapter: "fixture",
+    packs: ["latvia"],
+  },
+  {
+    // Lithuania's counties and municipalities by Statistics Lithuania's codes, from its SDMX
+    // service (osp-rs.stat.gov.lt): the code list of administrative territories of its 2024–2026
+    // series (admin_vnt_M3010320, sha256 b8668964…b4c4) for which municipalities are current (60)
+    // and the names in full of the list savivaldybesRegdb (sha256 9954d24b…0d7a), whose
+    // abbreviations ("r. sav.", "m. sav.") are written out. Neither list states a municipality's
+    // county. Wikidata items, matched by name, and names in other languages from Wikidata (CC0).
+    key: "lt-stat-units",
+    publisher: "State Data Agency (Statistics Lithuania); Wikidata",
+    dataset:
+      "Administrative territories: counties and municipalities, by Statistics Lithuania's codes",
+    homepage:
+      "https://osp-rs.stat.gov.lt/ords/ipospp/ospp/rest_xml/datastructure/LSD/M3010320?references=children",
+    licence: "LicenseRef-lt-official-facts",
+    attribution: {
+      en: "Administrative territories: State Data Agency (Statistics Lithuania); names in other languages: Wikidata (CC0)",
+      lt: "Administracinės teritorijos: Valstybės duomenų agentūra; pavadinimai kitomis kalbomis: Wikidata (CC0)",
+    },
+    cadence: "0 6 8 1 *",
+    adapter: "fixture",
+    packs: ["lithuania"],
+  },
+  {
+    // Belarus's six regions, the city of Minsk and 118 districts with the region each lies in,
+    // from Wikidata (CC0), queried 2026-12-01: none of Belarus's registers answered Solon's reader
+    // that day (Belstat, the National Cadastral Agency, the state register's portal). Names in
+    // Belarusian and Russian are Wikidata's labels. Replaced by a register when one is read.
+    key: "by-wikidata-units",
+    publisher: "Wikidata",
+    dataset: "Regions and districts of Belarus, their names and items",
+    homepage: "https://www.wikidata.org/wiki/Q184",
+    licence: "CC0-1.0",
+    attribution: { en: "Wikidata (CC0)", be: "Wikidata (CC0)", ru: "Wikidata (CC0)" },
+    cadence: "0 6 8 1 *",
+    adapter: "fixture",
+    packs: ["belarus"],
+  },
+  {
+    // The Republic of Korea's units from the Ministry of the Interior and Safety's register of
+    // legal-dong codes (code.go.kr, the full file "법정동코드 전체자료" of 25 November 2026, sha256
+    // cfa86808…2d85): every row it marks as existing (존재) at the levels of the province or
+    // metropolitan city (16, after the register ended Gwangju and South Jeolla and began
+    // 전남광주통합특별시 on 1 July 2026), the city, county or district (229), and the district of a
+    // city (39). ISO 3166-2 codes, Wikidata items and names in other languages from Wikidata
+    // (CC0); the register's and ISO's numbers differ for Sejong, Jeju, Gangwon and North Jeolla,
+    // and a unit keeps the ISO code Wikidata gives its item. The public data portal states no
+    // restriction on use for the same list (data.go.kr, dataset 15077871).
+    key: "kr-legal-dong-units",
+    publisher: "Ministry of the Interior and Safety (Republic of Korea); Wikidata",
+    dataset:
+      "Legal-dong codes (법정동코드), full file of 25 November 2026: provinces, cities, counties and districts",
+    homepage: "https://www.code.go.kr/stdcode/regCodeL.do",
+    licence: "LicenseRef-kr-public-data-unrestricted",
+    attribution: {
+      en: "Legal-dong codes: Ministry of the Interior and Safety, code.go.kr; names in other languages: Wikidata (CC0)",
+      ko: "법정동코드: 행정안전부, code.go.kr; 다른 언어의 이름: Wikidata (CC0)",
+    },
+    cadence: "0 6 8 1 *",
+    adapter: "fixture",
+    packs: ["south_korea"],
+  },
+  {
+    // North Korea's thirteen places with an ISO 3166-2 code, from Wikidata (CC0), queried
+    // 2026-12-01: no register of the Republic's own answered Solon's reader (naenara.com.kp,
+    // kcna.kp), nor the Ministry of Unification's portal (nkinfo.unikorea.go.kr). Korean names are
+    // Wikidata's labels.
+    key: "kp-wikidata-units",
+    publisher: "Wikidata",
+    dataset: "Provinces and cities of North Korea with an ISO 3166-2 code, their names and items",
+    homepage: "https://www.wikidata.org/wiki/Q423",
+    licence: "CC0-1.0",
+    attribution: { en: "Wikidata (CC0)", ko: "Wikidata (CC0)" },
+    cadence: "0 6 8 1 *",
+    adapter: "fixture",
+    packs: ["north_korea"],
+  },
+  {
+    // Singapore's five Community Development Council districts with their ISO 3166-2 codes, from
+    // Wikidata (CC0), queried 2026-12-01; the English names are those the People's Association
+    // (pa.gov.sg, Community Development Councils, last updated 15 January 2026) and cdc.gov.sg
+    // ("The Five Districts", last updated 3 August 2026) give.
+    key: "sg-wikidata-units",
+    publisher: "Wikidata",
+    dataset: "Community Development Council districts of Singapore, their names and items",
+    homepage: "https://www.cdc.gov.sg/about-us/five-districts/",
+    licence: "CC0-1.0",
+    attribution: { en: "Wikidata (CC0)" },
+    cadence: "0 6 8 1 *",
+    adapter: "fixture",
+    packs: ["singapore"],
+  },
+  {
+    // The Netherlands' places, from Statistics Netherlands (CBS) open data, read 2026-12-01: the
+    // table "Gebieden in Nederland 2026" (86247NED, modified 17 November 2026; OData TypedDataSet,
+    // sha256 5cf76e1b…de75), whose 342 rows are the municipalities of 2026 with their codes and
+    // their province (PV20 to PV31); and the region list of table 83698NED (Caribisch Nederland),
+    // which names Bonaire, Sint Eustatius and Saba GM9001 to GM9003 and describes each as a public
+    // body (openbaar lichaam) of the Netherlands since 10 October 2010. A municipality's start date
+    // is CBS's where its description gives one ("Ontstaan per 01-01-1998"). CBS's content is CC BY
+    // 4.0 unless stated otherwise (cbs.nl, copyright page, read 2026-12-01). Wikidata items, matched
+    // by CBS municipality code (P382) or, for a province or public body, by the item of its ISO
+    // 3166-2 code in Solon's world file; names in other languages are their Wikidata labels (CC0).
+    // CBS has published "Gebieden in Nederland 2027" (86438NED) for the municipalities of
+    // 1 January 2027; rerun scripts/places/netherlands-units.py with it on that day.
+    key: "nl-cbs-units",
+    publisher: "Statistics Netherlands (CBS); Wikidata",
+    dataset:
+      "Gebieden in Nederland 2026 (86247NED): municipalities and provinces; Caribbean Netherlands' public bodies (83698NED)",
+    homepage: "https://opendata.cbs.nl/ODataApi/OData/86247NED",
+    licence: "CC-BY-4.0",
+    attribution: {
+      en: "Gebieden in Nederland 2026: Statistics Netherlands (CBS), CC BY 4.0; names in other languages: Wikidata (CC0)",
+      nl: "Gebieden in Nederland 2026: Centraal Bureau voor de Statistiek (CBS), CC BY 4.0; namen in andere talen: Wikidata (CC0)",
+    },
+    cadence: "0 6 8 1 *",
+    adapter: "fixture",
+    packs: ["netherlands"],
+  },
+  {
+    // Belgium's places, read 2026-12-01. The hierarchy is Statistics Belgium's (Statbel): its
+    // dissemination platform be.STAT, the views "Number of local units per quarter, per
+    // municipality" in English, Dutch and French (JSON, sha256 9a90ad24…d8f8, d8cce9f2…3806,
+    // 1e787382…2c48), one row per municipality with its region, province (none in Brussels) and
+    // administrative arrondissement, after the mergers of 1 January 2025. The municipalities and
+    // their NIS codes are Eurostat's list of local administrative units "EU-27-LAU-2026-NUTS-2024"
+    // (sheet BE, version of 22 September 2026, sha256 667bb208…2fd8), which Statbel delivers: 565,
+    // matched to be.STAT by name. The be.STAT view does not list Herstappe (73028); it takes the
+    // arrondissement of the other municipalities of its NUTS 3 region (BE223, Tongeren).
+    // The codes of the regions, provinces and arrondissements are Wikidata's (NIS code, P1567), each
+    // checked against the leading digits of its municipalities' codes. Which communities overlap
+    // which municipalities: the Constitution (Art. 2, 127, 128, 130; the Chamber's editions of
+    // March 2021), vlaanderen.be ("Taalgebieden in België"), federation-wallonie-bruxelles.be
+    // ("Périmètre territorial") and Eurostat's NUTS 2024 names (BE336, "Bezirk Verviers —
+    // Deutschsprachige Gemeinschaft"). Names: Statbel's Dutch and French, Eurostat's for the
+    // German-language municipalities, Wikidata's labels (CC0) for the other languages.
+    // statbel.fgov.be, where its REFNIS file is, answered Solon's reader with a CAPTCHA.
+    key: "be-statbel-units",
+    publisher: "Statistics Belgium (Statbel); Eurostat; Wikidata",
+    dataset:
+      "Regions, provinces, administrative arrondissements and municipalities (be.STAT, 1 January 2025 map) with their NIS codes (Eurostat LAU 2026)",
+    homepage: "https://bestat.statbel.fgov.be/bestat/",
+    licence: "LicenseRef-be-official-facts",
+    attribution: {
+      en: "Administrative units: Statistics Belgium (Statbel), be.STAT; NIS codes: Eurostat, local administrative units (LAU) 2026; names in other languages: Wikidata (CC0)",
+      nl: "Administratieve eenheden: Statbel (Algemene Directie Statistiek), be.STAT; NIS-codes: Eurostat, lokale administratieve eenheden (LAU) 2026; namen in andere talen: Wikidata (CC0)",
+      fr: "Unités administratives : Statbel (Direction générale Statistique), be.STAT ; codes INS : Eurostat, unités administratives locales (LAU) 2026 ; noms dans d’autres langues : Wikidata (CC0)",
+    },
+    cadence: "0 6 8 1 *",
+    adapter: "fixture",
+    packs: ["belgium"],
+  },
+  {
+    // Belgium and each of its parts in Eurostat's figures: population on 1 January, area, GDP
+    // and GDP per inhabitant (src/lib/config/places/regional-metrics.ts), by NUTS 2024 code.
+    // BE1, BE2 and BE3 are the Brussels-Capital, Flemish and Walloon Regions (Eurostat's own
+    // labels for them, read 2026-12-01); BE336, "Bezirk Verviers — Deutschsprachige
+    // Gemeinschaft", is the German language area, the nine municipalities the German-speaking
+    // Community overlaps (be-statbel-units). The Walloon Region's figures include BE336's. The
+    // Flemish and French Communities have no territory of their own in Brussels, so no region
+    // of Eurostat's is theirs and they have no figures here.
+    key: "eurostat-regions-be",
+    publisher: EUROSTAT_REGIONAL_PUBLISHER,
+    dataset:
+      "Population on 1 January (demo_r_pjanaggr3), area (reg_area3) and GDP (nama_10r_3gdp) by NUTS region",
+    homepage: "https://ec.europa.eu/eurostat/web/regions/database",
+    licence: "LicenseRef-eurostat-reuse",
+    attribution: {
+      en: "Eurostat, regional statistics by NUTS region (demo_r_pjanaggr3, reg_area3, nama_10r_3gdp)",
+      de: "Eurostat, Regionalstatistik nach NUTS-Regionen (demo_r_pjanaggr3, reg_area3, nama_10r_3gdp)",
+      fr: "Eurostat, statistiques régionales par région NUTS (demo_r_pjanaggr3, reg_area3, nama_10r_3gdp)",
+      it: "Eurostat, statistiche regionali per regione NUTS (demo_r_pjanaggr3, reg_area3, nama_10r_3gdp)",
+      ru: "Евростат, региональная статистика по регионам NUTS (demo_r_pjanaggr3, reg_area3, nama_10r_3gdp)",
+    },
+    // Monthly: Eurostat updates these tables a few times a year (last on 19 November 2026 for
+    // population, 22 January for area, 10 February for GDP).
+    cadence: "0 5 21 * *",
+    adapter: "eurostat_json",
+    options: {
+      geos: [
+        { code: "BE", place: { scheme: COUNTRY_SCHEME, value: "BE" } },
+        { code: "BE1", place: { scheme: "iso_3166_2", value: "BE-BRU" } },
+        { code: "BE2", place: { scheme: "iso_3166_2", value: "BE-VLG" } },
+        { code: "BE3", place: { scheme: "iso_3166_2", value: "BE-WAL" } },
+        { code: "BE336", place: { scheme: "wikidata", value: "Q90027" } },
+      ],
+      fromYear: 2010,
+      requests: REGIONAL_REQUESTS,
+    },
+    packs: ["belgium"],
+  },
+  {
+    // Brazil's places, from IBGE's localities API, read 2026-12-01: /estados, the 27 federative
+    // units with their two-digit codes; /municipios, 5,571 municipal-level entries with their
+    // seven-digit codes, each in the state its code begins with. Two entries are no municipality:
+    // Brasília (5300108), the Federal District's own entry, since the District "vedada sua divisão
+    // em Municípios" (Constitution, Art. 32, planalto.gov.br); and Fernando de Noronha (2605459),
+    // which ADCT Art. 15 reincorporated into Pernambuco and whose Constitution (Art. 75, as amended
+    // by EC No. 68 of 18 December 2025, legis.alepe.pe.gov.br) calls it "o Distrito Estadual de
+    // Fernando de Noronha". So 26 states, the Federal District, 5,569 municipalities and one state
+    // district. www.ibge.gov.br and the API's documentation answered 403, so IBGE's terms were not
+    // read (licences.ts, `LicenseRef-br-official-facts`). Wikidata items by IBGE code (P1585) or
+    // ISO 3166-2 code (P300); names in other languages are their labels (CC0). Written by
+    // scripts/places/brazil-units.py.
+    key: "br-ibge-units",
+    publisher: "Brazilian Institute of Geography and Statistics (IBGE); Wikidata",
+    dataset: "Localities API: federative units and municipalities",
+    homepage: "https://servicodados.ibge.gov.br/api/v1/localidades/municipios",
+    licence: "LicenseRef-br-official-facts",
+    attribution: {
+      en: "States and municipalities: Brazilian Institute of Geography and Statistics (IBGE), localities API; names in other languages: Wikidata (CC0)",
+      pt: "Estados e municípios: Instituto Brasileiro de Geografia e Estatística (IBGE), API de localidades; nomes em outras línguas: Wikidata (CC0)",
+    },
+    cadence: "0 6 8 1 *",
+    adapter: "fixture",
+    packs: ["brazil"],
+  },
+  {
+    // Argentina's places, from the Georef API of the government's data portal
+    // (apis.datos.gob.ar/georef/api, Servicio de Normalización de Datos Geográficos), read
+    // 2026-12-01: /provincias (24, with ISO 3166-2 codes), /departamentos (529) and /municipios
+    // (2,082 local governments), every row from the Instituto Geográfico Nacional ("fuente":
+    // "IGN"). Its terms: "se disponibilizan bajo la licencia Creative Commons Attribution 4.0"
+    // (datosgobar.github.io/georef-ar-api/terms/). The City's comunas are its departments, by
+    // INDEC's Resolución 55/2019. Left out: the local governments of the five provinces where
+    // IGN lists exactly one for each department (02, 06, 46, 50, 70), since the department stands
+    // for both; and Tierra del Fuego's departments "Antártida Argentina" (94028) and "Islas del
+    // Atlántico Sur" (94021), whose territory Solon's world list holds as Antarctica, the Falkland
+    // Islands and South Georgia and the South Sandwich Islands. Wikidata items for the provinces by
+    // ISO 3166-2 code (P300), their labels (CC0); Wikidata has no property for the departments'
+    // codes. Written by scripts/places/argentina-units.py.
+    key: "ar-ign-units",
+    publisher: "Instituto Geográfico Nacional (IGN), Georef API (datos.gob.ar); Wikidata",
+    dataset:
+      "Provinces, departments and local governments (Servicio de Normalización de Datos Geográficos)",
+    homepage: "https://datosgobar.github.io/georef-ar-api/",
+    licence: "CC-BY-4.0",
+    attribution: {
+      en: "Provinces, departments and local governments: Instituto Geográfico Nacional (IGN), Georef API, datos.gob.ar, CC BY 4.0; names in other languages: Wikidata (CC0)",
+      es: "Provincias, departamentos y gobiernos locales: Instituto Geográfico Nacional (IGN), API Georef, datos.gob.ar, CC BY 4.0; nombres en otros idiomas: Wikidata (CC0)",
+    },
+    cadence: "0 6 8 1 *",
+    adapter: "fixture",
+    packs: ["argentina"],
+  },
+  {
+    // Chile's places, from the Library of the National Congress (BCN), "Mapas vectoriales"
+    // (www.bcn.cl/siit/mapas_vectoriales), read 2026-12-01: the attribute tables of its commune,
+    // province and region layers (comunas_final.zip, sha256 cca97e9c…30a6; Provincias_Final.zip,
+    // 801c9ea8…b9b3; Regiones.zip, 93b3efc9…db97), with each unit's CUT code. 345 communes, 56
+    // provinces and 16 regions; each layer's "Zona sin demarcar" (code 0) is no unit. The commune
+    // of Antártica (12202) is not in the layer and is not added: Solon's world list holds
+    // Antarctica as a place of its own. Names: the regions' as BCN's page "Regiones" writes them;
+    // a province's or commune's as BCN's page for its region writes it where the two differ only
+    // in accents (Chiloé, Última Esperanza, Ránquil). BCN's terms on the layers' page: "Las
+    // personas o instituciones pueden usar libremente esta información, señalando como fuente a la
+    // Biblioteca del Congreso Nacional de Chile." SUBDERE's CUT list and map service answered 418
+    // and 404, and apis.digital.gob.cl answered 502. Wikidata items by CUT code (P6929), a region's
+    // ISO 3166-2 code (P300) by its item, their labels (CC0). Written by
+    // scripts/places/chile-units.py.
+    key: "cl-bcn-units",
+    publisher: "Library of the National Congress of Chile (BCN); Wikidata",
+    dataset: "Mapas vectoriales: regional, provincial and communal division, with CUT codes",
+    homepage: "https://www.bcn.cl/siit/mapas_vectoriales",
+    licence: "LicenseRef-cl-bcn-free-use",
+    attribution: {
+      en: "Regions, provinces and communes: Library of the National Congress of Chile (BCN), Mapas vectoriales; names in other languages: Wikidata (CC0)",
+      es: "Regiones, provincias y comunas: Biblioteca del Congreso Nacional de Chile (BCN), Mapas vectoriales; nombres en otros idiomas: Wikidata (CC0)",
+    },
+    cadence: "0 6 8 1 *",
+    adapter: "fixture",
+    packs: ["chile"],
   },
   {
     // The United States' fifty states and the District of Columbia, by state

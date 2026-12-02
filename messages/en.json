@@ -1370,6 +1370,7 @@
       "kicker": "Country or territory",
       "claimed": "Governs itself and is not a member of the United Nations. <link>{claimant}</link> regards it as part of its territory.",
       "claimedBy": "<link>{claimant}</link> regards it as part of its territory.",
+      "alsoClaimed": "<link>{claimant}</link> also counts this land as part of its territory, in its own text.",
       "notYet": "Solon does not hold the places of {place} yet.",
       "coverage": "What Solon covers so far",
       "metaDescription": "{place} on Solon: the law Solon holds there and the places inside it.",
@@ -1413,8 +1414,9 @@
       "kicker": "Contested law",
       "title": "{place}: two sets of law",
       "intro": "{place} governs itself; {claimant} regards it as part of its territory. Here is what each side's own text says on the same questions, quoted and sourced. Solon does not say which is right.",
+      "introArea": "{claimants} each count {place} as part of their own territory, each in its own text. Here is what each side's text says on the same questions, quoted and sourced. Solon does not say which is right.",
       "indexTitle": "Contested places: compare the law",
-      "indexIntro": "Places that govern themselves while another state regards them as part of its territory. Each opens the two sets of law side by side, question by question, in each side's own words.",
+      "indexIntro": "Places that govern themselves while another state regards them as part of its territory, and land two states each count as their own. Each opens the sets of law side by side, question by question, in each side's own words.",
       "claimedBy": "Claimed by {claimant}",
       "compare": "Compare its law with {claimant}'s, question by question",
       "progress": "{compared} of {topics} questions have words from both sides so far.",
@@ -1433,7 +1435,7 @@
       "actTitle": "Propose a change",
       "actIntro": "Think one side's rule is better, or want a law changed? Open the law in Solon, pick the article and write the words you want: it is shown as a redline against the published text, others can support it, and the page says how that law is officially changed. Support here is evidence, never law.",
       "methodTitle": "How this comparison is made",
-      "method": "Every line is a quotation from a page someone opened, with the day it was read; the original is shown beside any translation, and a program re-reads each page every week and flags words that are gone. The questions are the same for every place. The side that governs is shown first, then the claimant, always. Where nothing has been read, the page says so.",
+      "method": "Every line is a quotation from a page someone opened, with the day it was read; the original is shown beside any translation, and a program re-reads each page every week and flags words that are gone. The questions are the same for every place. The side that governs is shown first, then the claimant, always; where two states each claim the land, they are listed in alphabetical order. Where nothing has been read, the page says so.",
       "all": "Every contested place",
       "proposeChange": "Propose a change to this article",
       "money": {
@@ -1498,10 +1500,12 @@
     "figures": {
       "title": "Measured",
       "intro": "Where {place} stands on figures published for nearly every country. Each opens its series and its source.",
+      "introPart": "{place} in official statistics. Each figure opens its series, beside the other places that have it, and its source.",
       "groups": {
         "state": "What the state takes and spends",
         "governance": "How it is governed, as measured",
-        "safety": "Safety"
+        "safety": "Safety",
+        "size": "Population, area and output"
       },
       "position": "Higher than {percent}% of {count} other countries in {year}",
       "trend": "{label} since {from}",
@@ -1511,7 +1515,11 @@
     },
     "change": {
       "title": "How its law is changed",
-      "intro": "The official ways for the people it applies to, not only its legislature, to change the law here, from the provisions that set them."
+      "intro": "The official ways for the people it applies to, not only its legislature, to change the law here, from the provisions that set them.",
+      "localTitle": "How a part of {place} gets more say",
+      "localIntro": "The ways a state, region, island or commune obtains more powers of its own, a statute or a vote of its own, under the country's own law.",
+      "examplesTitle": "Places that took one",
+      "exampleSource": "the text"
     },
     "recent": {
       "title": "What changed lately",
@@ -1657,6 +1665,19 @@
       "noSplit": "Not enough people in {place} have said yet.",
       "declare": "Say how you would divide yours",
       "caveat": "A split and a gift never change what the law takes or where it goes."
+    },
+    "tasks": {
+      "title": "What people in {place} most often need",
+      "lead": "Each with the office that does it, how, what it costs and where to start, from the official page each one cites.",
+      "fee": "Cost",
+      "time": "When",
+      "source": "From the official pages each task cites, read on {date}. Something else? Ask below."
+    },
+    "administration": {
+      "title": "Who runs {place}",
+      "lead": "The city's departments, who heads each and the offices under it, as the city lists them.",
+      "offices": "{count, plural, one {# office} other {# offices}}",
+      "source": "As the city lists them, read on {date}."
     }
   },
   "AuthError": {
@@ -3290,5 +3311,42 @@
         "link": "Hire Solon"
       }
     }
+  },
+  "StartBusiness": {
+    "metaTitle": "Work for yourself or found a company — Solon",
+    "metaDescription": "The steps in order, for the form you pick: what each costs and takes, the law it rests on, where it is done, and how the same thing compares elsewhere.",
+    "kicker": "Start a business · {place}",
+    "title": "Work for yourself or found a company",
+    "lead": "Each office publishes its own part on its own site. Here are the steps in order, for the form you pick: what each costs and takes, the law it rests on, and where it is done.",
+    "countries": "Country",
+    "ways": "Ways to start",
+    "capital": "Capital",
+    "liability": "Who pays its debts",
+    "register": "Register",
+    "stepsOffices": "Steps · offices",
+    "knownFees": "Known fees",
+    "thisForm": "The steps below are for this form.",
+    "showSteps": "Show its steps",
+    "stepsTitle": "The steps: {form}, {place}",
+    "summary": "{steps, plural, one {# step} other {# steps}} with {offices, plural, one {# office} other {# offices}}; known fees {fees}.",
+    "summaryUnknown": "{steps, plural, one {# step} other {# steps}} with {offices, plural, one {# office} other {# offices}}; known fees {fees}, and {unknown, plural, one {# fee no official page states} other {# fees no official page states}}.",
+    "fee": "Fee: {fee}",
+    "time": "Time: {time}",
+    "routes": "Find the routes open to you, with Causius",
+    "law": "The law this rests on",
+    "helpTitle": "Do it with help",
+    "helpBody": "Causius, the fleet’s legal agent, opens a case for {place}: it reads these rules for your situation, keeps the deadlines and drafts the forms. You decide what is sent; a notary’s deed and a register’s entry stay with them.",
+    "helpOpen": "Open a case in Causius",
+    "officialHelp": "Official help: <link>{name} ↗</link>. {note}",
+    "compareTitle": "The same thing elsewhere",
+    "compareLead": "What starting asks of every founder, counted the same way in every place Solon has a guide for: steps, offices to deal with, and the fees the offices publish. A permit step, which only some founders take, is not counted.",
+    "colPlace": "Place",
+    "colForm": "Form",
+    "colSteps": "Steps",
+    "colOffices": "Offices",
+    "colFees": "Known fees",
+    "unpublished": "{fees} + {count} unpublished",
+    "asOf": "Offices, fees and times as each office’s own page stated them on {date}; the law as Solon holds its published text today. Legal information, not legal advice.",
+    "noRegion": "The offices of a region of {country} are not on this page yet: the national steps apply everywhere."
   }
 }

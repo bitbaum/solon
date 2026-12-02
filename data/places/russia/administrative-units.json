@@ -1,0 +1,4913 @@
+{
+  "pack": "russia",
+  "jurisdictions": [
+    {
+      "ref": {
+        "scheme": "iso_3166_1",
+        "value": "RU"
+      },
+      "levelKey": "nation",
+      "names": [
+        {
+          "locale": "ru",
+          "name": "Российская Федерация",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Russia",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Russland",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Russie",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "Russia",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "iso_3166_2",
+        "value": "RU-AD"
+      },
+      "levelKey": "subject",
+      "identifiers": [
+        {
+          "scheme": "ru_subject_code",
+          "value": "01"
+        },
+        {
+          "scheme": "wikidata",
+          "value": "Q3734"
+        }
+      ],
+      "names": [
+        {
+          "locale": "ru",
+          "name": "Республика Адыгея",
+          "nameType": "self"
+        },
+        {
+          "locale": "ru",
+          "name": "Адыгея",
+          "nameType": "official_other"
+        },
+        {
+          "locale": "en",
+          "name": "Adygea",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Adygeja",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Adyguée",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "Adighezia",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "iso_3166_2",
+        "value": "RU-AL"
+      },
+      "levelKey": "subject",
+      "identifiers": [
+        {
+          "scheme": "ru_subject_code",
+          "value": "04"
+        },
+        {
+          "scheme": "wikidata",
+          "value": "Q5971"
+        }
+      ],
+      "names": [
+        {
+          "locale": "ru",
+          "name": "Республика Алтай",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Altai Republic",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Republik Altai",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "république de l'Altaï",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "Repubblica dell'Altaj",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "iso_3166_2",
+        "value": "RU-BA"
+      },
+      "levelKey": "subject",
+      "identifiers": [
+        {
+          "scheme": "ru_subject_code",
+          "value": "02"
+        },
+        {
+          "scheme": "wikidata",
+          "value": "Q5710"
+        }
+      ],
+      "names": [
+        {
+          "locale": "ru",
+          "name": "Республика Башкортостан",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Bashkortostan",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Baschkortostan",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Bachkirie",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "Baschiria",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "iso_3166_2",
+        "value": "RU-BU"
+      },
+      "levelKey": "subject",
+      "identifiers": [
+        {
+          "scheme": "ru_subject_code",
+          "value": "03"
+        },
+        {
+          "scheme": "wikidata",
+          "value": "Q6809"
+        }
+      ],
+      "names": [
+        {
+          "locale": "ru",
+          "name": "Республика Бурятия",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Buryatia",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Burjatien",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Bouriatie",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "Buriazia",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "iso_3166_2",
+        "value": "RU-DA"
+      },
+      "levelKey": "subject",
+      "identifiers": [
+        {
+          "scheme": "ru_subject_code",
+          "value": "05"
+        },
+        {
+          "scheme": "wikidata",
+          "value": "Q5118"
+        }
+      ],
+      "names": [
+        {
+          "locale": "ru",
+          "name": "Республика Дагестан",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Dagestan",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Dagestan",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Daghestan",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "Daghestan",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "ru_subject_code",
+        "value": "93"
+      },
+      "levelKey": "subject",
+      "identifiers": [
+        {
+          "scheme": "wikidata",
+          "value": "Q16150196"
+        }
+      ],
+      "names": [
+        {
+          "locale": "ru",
+          "name": "Донецкая Народная Республика",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Donetsk People's Republic",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Volksrepublik Donezk",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "république populaire de Donetsk",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "Repubblica Popolare di Doneck",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "iso_3166_2",
+        "value": "RU-IN"
+      },
+      "levelKey": "subject",
+      "identifiers": [
+        {
+          "scheme": "ru_subject_code",
+          "value": "06"
+        },
+        {
+          "scheme": "wikidata",
+          "value": "Q5219"
+        }
+      ],
+      "names": [
+        {
+          "locale": "ru",
+          "name": "Республика Ингушетия",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Ingushetia",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Inguschetien",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Ingouchie",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "Inguscezia",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "iso_3166_2",
+        "value": "RU-KB"
+      },
+      "levelKey": "subject",
+      "identifiers": [
+        {
+          "scheme": "ru_subject_code",
+          "value": "07"
+        },
+        {
+          "scheme": "wikidata",
+          "value": "Q5267"
+        }
+      ],
+      "names": [
+        {
+          "locale": "ru",
+          "name": "Кабардино-Балкарская Республика",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Kabardino-Balkaria",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Kabardino-Balkarien",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Kabardino-Balkarie",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "Cabardino-Balcaria",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "iso_3166_2",
+        "value": "RU-KL"
+      },
+      "levelKey": "subject",
+      "identifiers": [
+        {
+          "scheme": "ru_subject_code",
+          "value": "08"
+        },
+        {
+          "scheme": "wikidata",
+          "value": "Q3953"
+        }
+      ],
+      "names": [
+        {
+          "locale": "ru",
+          "name": "Республика Калмыкия",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Kalmykia",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Kalmückien",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Kalmoukie",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "Calmucchia",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "iso_3166_2",
+        "value": "RU-KC"
+      },
+      "levelKey": "subject",
+      "identifiers": [
+        {
+          "scheme": "ru_subject_code",
+          "value": "09"
+        },
+        {
+          "scheme": "wikidata",
+          "value": "Q5328"
+        }
+      ],
+      "names": [
+        {
+          "locale": "ru",
+          "name": "Карачаево-Черкесская Республика",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Karachay-Cherkessia",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Karatschai-Tscherkessien",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Karatchaïévo-Tcherkessie",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "Karačaj-Circassia",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "iso_3166_2",
+        "value": "RU-KR"
+      },
+      "levelKey": "subject",
+      "identifiers": [
+        {
+          "scheme": "ru_subject_code",
+          "value": "10"
+        },
+        {
+          "scheme": "wikidata",
+          "value": "Q1914"
+        }
+      ],
+      "names": [
+        {
+          "locale": "ru",
+          "name": "Республика Карелия",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Republic of Karelia",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Karelien",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Carélie",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "Repubblica di Carelia",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "iso_3166_2",
+        "value": "RU-KO"
+      },
+      "levelKey": "subject",
+      "identifiers": [
+        {
+          "scheme": "ru_subject_code",
+          "value": "11"
+        },
+        {
+          "scheme": "wikidata",
+          "value": "Q2073"
+        }
+      ],
+      "names": [
+        {
+          "locale": "ru",
+          "name": "Республика Коми",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Komi Republic",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Republik Komi",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "république des Komis",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "Repubblica dei Komi",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "ru_subject_code",
+        "value": "91"
+      },
+      "levelKey": "subject",
+      "identifiers": [
+        {
+          "scheme": "wikidata",
+          "value": "Q15966495"
+        }
+      ],
+      "names": [
+        {
+          "locale": "ru",
+          "name": "Республика Крым",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Republic of Crimea",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Republik Krim",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "république de Crimée",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "Repubblica di Crimea",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "ru_subject_code",
+        "value": "94"
+      },
+      "levelKey": "subject",
+      "identifiers": [
+        {
+          "scheme": "wikidata",
+          "value": "Q16746854"
+        }
+      ],
+      "names": [
+        {
+          "locale": "ru",
+          "name": "Луганская Народная Республика",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Luhansk People's Republic",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Volksrepublik Lugansk",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "république populaire de Lougansk",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "Repubblica Popolare di Lugansk",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "iso_3166_2",
+        "value": "RU-ME"
+      },
+      "levelKey": "subject",
+      "identifiers": [
+        {
+          "scheme": "ru_subject_code",
+          "value": "12"
+        },
+        {
+          "scheme": "wikidata",
+          "value": "Q5446"
+        }
+      ],
+      "names": [
+        {
+          "locale": "ru",
+          "name": "Республика Марий Эл",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Mari El",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Mari El",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Mari El",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "Repubblica dei Mari",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "iso_3166_2",
+        "value": "RU-MO"
+      },
+      "levelKey": "subject",
+      "identifiers": [
+        {
+          "scheme": "ru_subject_code",
+          "value": "13"
+        },
+        {
+          "scheme": "wikidata",
+          "value": "Q5340"
+        }
+      ],
+      "names": [
+        {
+          "locale": "ru",
+          "name": "Республика Мордовия",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Mordovia",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Mordwinien",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Mordovie",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "Mordovia",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "iso_3166_2",
+        "value": "RU-SA"
+      },
+      "levelKey": "subject",
+      "identifiers": [
+        {
+          "scheme": "ru_subject_code",
+          "value": "14"
+        },
+        {
+          "scheme": "wikidata",
+          "value": "Q6605"
+        }
+      ],
+      "names": [
+        {
+          "locale": "ru",
+          "name": "Республика Саха",
+          "nameType": "self"
+        },
+        {
+          "locale": "ru",
+          "name": "Якутия",
+          "nameType": "official_other"
+        },
+        {
+          "locale": "en",
+          "name": "Sakha Republic",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Sacha",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "république de Sakha",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "Sacha",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "iso_3166_2",
+        "value": "RU-SE"
+      },
+      "levelKey": "subject",
+      "identifiers": [
+        {
+          "scheme": "ru_subject_code",
+          "value": "15"
+        },
+        {
+          "scheme": "wikidata",
+          "value": "Q5237"
+        }
+      ],
+      "names": [
+        {
+          "locale": "ru",
+          "name": "Республика Северная Осетия - Алания",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "North Ossetia–Alania",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Nordossetien-Alanien",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Ossétie du Nord-Alanie",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "Ossezia Settentrionale-Alania",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "iso_3166_2",
+        "value": "RU-TA"
+      },
+      "levelKey": "subject",
+      "identifiers": [
+        {
+          "scheme": "ru_subject_code",
+          "value": "16"
+        },
+        {
+          "scheme": "wikidata",
+          "value": "Q5481"
+        }
+      ],
+      "names": [
+        {
+          "locale": "ru",
+          "name": "Республика Татарстан",
+          "nameType": "self"
+        },
+        {
+          "locale": "ru",
+          "name": "Татарстан",
+          "nameType": "official_other"
+        },
+        {
+          "locale": "en",
+          "name": "Tatarstan",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Tatarstan",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Tatarstan",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "Tatarstan",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "iso_3166_2",
+        "value": "RU-TY"
+      },
+      "levelKey": "subject",
+      "identifiers": [
+        {
+          "scheme": "ru_subject_code",
+          "value": "17"
+        },
+        {
+          "scheme": "wikidata",
+          "value": "Q960"
+        }
+      ],
+      "names": [
+        {
+          "locale": "ru",
+          "name": "Республика Тыва",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Tuva",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Tuwa",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Touva",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "Tuva",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "iso_3166_2",
+        "value": "RU-UD"
+      },
+      "levelKey": "subject",
+      "identifiers": [
+        {
+          "scheme": "ru_subject_code",
+          "value": "18"
+        },
+        {
+          "scheme": "wikidata",
+          "value": "Q5422"
+        }
+      ],
+      "names": [
+        {
+          "locale": "ru",
+          "name": "Удмуртская Республика",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Udmurtia",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Udmurtien",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Oudmourtie",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "Udmurtia",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "iso_3166_2",
+        "value": "RU-KK"
+      },
+      "levelKey": "subject",
+      "identifiers": [
+        {
+          "scheme": "ru_subject_code",
+          "value": "19"
+        },
+        {
+          "scheme": "wikidata",
+          "value": "Q6543"
+        }
+      ],
+      "names": [
+        {
+          "locale": "ru",
+          "name": "Республика Хакасия",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Khakassia",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Chakassien",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Khakassie",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "Chakassia",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "iso_3166_2",
+        "value": "RU-CE"
+      },
+      "levelKey": "subject",
+      "identifiers": [
+        {
+          "scheme": "ru_subject_code",
+          "value": "20"
+        },
+        {
+          "scheme": "wikidata",
+          "value": "Q5187"
+        }
+      ],
+      "names": [
+        {
+          "locale": "ru",
+          "name": "Чеченская Республика",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Chechnya",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Tschetschenien",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Tchétchénie",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "Cecenia",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "iso_3166_2",
+        "value": "RU-CU"
+      },
+      "levelKey": "subject",
+      "identifiers": [
+        {
+          "scheme": "ru_subject_code",
+          "value": "21"
+        },
+        {
+          "scheme": "wikidata",
+          "value": "Q5466"
+        }
+      ],
+      "names": [
+        {
+          "locale": "ru",
+          "name": "Чувашская Республика - Чувашия",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Chuvashia",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Tschuwaschien",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Tchouvachie",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "Ciuvascia",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "iso_3166_2",
+        "value": "RU-ALT"
+      },
+      "levelKey": "subject",
+      "identifiers": [
+        {
+          "scheme": "ru_subject_code",
+          "value": "22"
+        },
+        {
+          "scheme": "wikidata",
+          "value": "Q5942"
+        }
+      ],
+      "names": [
+        {
+          "locale": "ru",
+          "name": "Алтайский край",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Altai Krai",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Region Altai",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "kraï de l'Altaï",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "Territorio dell'Altaj",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "iso_3166_2",
+        "value": "RU-ZAB"
+      },
+      "levelKey": "subject",
+      "identifiers": [
+        {
+          "scheme": "ru_subject_code",
+          "value": "75"
+        },
+        {
+          "scheme": "wikidata",
+          "value": "Q6838"
+        }
+      ],
+      "names": [
+        {
+          "locale": "ru",
+          "name": "Забайкальский край",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Zabaykalsky Krai",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Region Transbaikalien",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "kraï de Transbaïkalie",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "Territorio della Transbajkalia",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "iso_3166_2",
+        "value": "RU-KAM"
+      },
+      "levelKey": "subject",
+      "identifiers": [
+        {
+          "scheme": "ru_subject_code",
+          "value": "41"
+        },
+        {
+          "scheme": "wikidata",
+          "value": "Q7948"
+        }
+      ],
+      "names": [
+        {
+          "locale": "ru",
+          "name": "Камчатский край",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Kamchatka Krai",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Region Kamtschatka",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "kraï du Kamtchatka",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "Territorio della Kamčatka",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "iso_3166_2",
+        "value": "RU-KDA"
+      },
+      "levelKey": "subject",
+      "identifiers": [
+        {
+          "scheme": "ru_subject_code",
+          "value": "23"
+        },
+        {
+          "scheme": "wikidata",
+          "value": "Q3680"
+        }
+      ],
+      "names": [
+        {
+          "locale": "ru",
+          "name": "Краснодарский край",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Krasnodar Krai",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Region Krasnodar",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "région de Krasnodar",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "Territorio di Krasnodar",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "iso_3166_2",
+        "value": "RU-KYA"
+      },
+      "levelKey": "subject",
+      "identifiers": [
+        {
+          "scheme": "ru_subject_code",
+          "value": "24"
+        },
+        {
+          "scheme": "wikidata",
+          "value": "Q6563"
+        }
+      ],
+      "names": [
+        {
+          "locale": "ru",
+          "name": "Красноярский край",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Krasnoyarsk Krai",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Region Krasnojarsk",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "kraï de Krasnoïarsk",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "Territorio di Krasnojarsk",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "iso_3166_2",
+        "value": "RU-PER"
+      },
+      "levelKey": "subject",
+      "identifiers": [
+        {
+          "scheme": "ru_subject_code",
+          "value": "59"
+        },
+        {
+          "scheme": "wikidata",
+          "value": "Q5400"
+        }
+      ],
+      "names": [
+        {
+          "locale": "ru",
+          "name": "Пермский край",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Perm Krai",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Region Perm",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "kraï de Perm",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "Territorio di Perm'",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "iso_3166_2",
+        "value": "RU-PRI"
+      },
+      "levelKey": "subject",
+      "identifiers": [
+        {
+          "scheme": "ru_subject_code",
+          "value": "25"
+        },
+        {
+          "scheme": "wikidata",
+          "value": "Q4341"
+        }
+      ],
+      "names": [
+        {
+          "locale": "ru",
+          "name": "Приморский край",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Primorsky Krai",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Region Primorje",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "kraï du Primorié",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "Territorio del Litorale",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "iso_3166_2",
+        "value": "RU-STA"
+      },
+      "levelKey": "subject",
+      "identifiers": [
+        {
+          "scheme": "ru_subject_code",
+          "value": "26"
+        },
+        {
+          "scheme": "wikidata",
+          "value": "Q5207"
+        }
+      ],
+      "names": [
+        {
+          "locale": "ru",
+          "name": "Ставропольский край",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Stavropol Krai",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Region Stawropol",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "kraï de Stavropol",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "Territorio di Stavropol'",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "iso_3166_2",
+        "value": "RU-KHA"
+      },
+      "levelKey": "subject",
+      "identifiers": [
+        {
+          "scheme": "ru_subject_code",
+          "value": "27"
+        },
+        {
+          "scheme": "wikidata",
+          "value": "Q7788"
+        }
+      ],
+      "names": [
+        {
+          "locale": "ru",
+          "name": "Хабаровский край",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Khabarovsk Krai",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Region Chabarowsk",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "kraï de Khabarovsk",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "Territorio di Chabarovsk",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "iso_3166_2",
+        "value": "RU-AMU"
+      },
+      "levelKey": "subject",
+      "identifiers": [
+        {
+          "scheme": "ru_subject_code",
+          "value": "28"
+        },
+        {
+          "scheme": "wikidata",
+          "value": "Q6886"
+        }
+      ],
+      "names": [
+        {
+          "locale": "ru",
+          "name": "Амурская область",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Amur Oblast",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Oblast Amur",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "oblast de l'Amour",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "oblast' dell'Amur",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "iso_3166_2",
+        "value": "RU-ARK"
+      },
+      "levelKey": "subject",
+      "identifiers": [
+        {
+          "scheme": "ru_subject_code",
+          "value": "29"
+        },
+        {
+          "scheme": "wikidata",
+          "value": "Q1875"
+        }
+      ],
+      "names": [
+        {
+          "locale": "ru",
+          "name": "Архангельская область",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Arkhangelsk Oblast",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Oblast Archangelsk",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "oblast d'Arkhangelsk",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "oblast' di Arcangelo",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "iso_3166_2",
+        "value": "RU-AST"
+      },
+      "levelKey": "subject",
+      "identifiers": [
+        {
+          "scheme": "ru_subject_code",
+          "value": "30"
+        },
+        {
+          "scheme": "wikidata",
+          "value": "Q3941"
+        }
+      ],
+      "names": [
+        {
+          "locale": "ru",
+          "name": "Астраханская область",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Astrakhan Oblast",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Oblast Astrachan",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "oblast d'Astrakhan",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "oblast' di Astrachan'",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "iso_3166_2",
+        "value": "RU-BEL"
+      },
+      "levelKey": "subject",
+      "identifiers": [
+        {
+          "scheme": "ru_subject_code",
+          "value": "31"
+        },
+        {
+          "scheme": "wikidata",
+          "value": "Q3329"
+        }
+      ],
+      "names": [
+        {
+          "locale": "ru",
+          "name": "Белгородская область",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Belgorod Oblast",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Oblast Belgorod",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "oblast de Belgorod",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "oblast' di Belgorod",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "iso_3166_2",
+        "value": "RU-BRY"
+      },
+      "levelKey": "subject",
+      "identifiers": [
+        {
+          "scheme": "ru_subject_code",
+          "value": "32"
+        },
+        {
+          "scheme": "wikidata",
+          "value": "Q2810"
+        }
+      ],
+      "names": [
+        {
+          "locale": "ru",
+          "name": "Брянская область",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Bryansk Oblast",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Oblast Brjansk",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "oblast de Briansk",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "oblast' di Brjansk",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "iso_3166_2",
+        "value": "RU-VLA"
+      },
+      "levelKey": "subject",
+      "identifiers": [
+        {
+          "scheme": "ru_subject_code",
+          "value": "33"
+        },
+        {
+          "scheme": "wikidata",
+          "value": "Q2702"
+        }
+      ],
+      "names": [
+        {
+          "locale": "ru",
+          "name": "Владимирская область",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Vladimir Oblast",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Oblast Wladimir",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "oblast de Vladimir",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "oblast' di Vladimir",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "iso_3166_2",
+        "value": "RU-VGG"
+      },
+      "levelKey": "subject",
+      "identifiers": [
+        {
+          "scheme": "ru_subject_code",
+          "value": "34"
+        },
+        {
+          "scheme": "wikidata",
+          "value": "Q3819"
+        }
+      ],
+      "names": [
+        {
+          "locale": "ru",
+          "name": "Волгоградская область",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Volgograd Oblast",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Oblast Wolgograd",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "oblast de Volgograd",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "oblast' di Volgograd",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "iso_3166_2",
+        "value": "RU-VLG"
+      },
+      "levelKey": "subject",
+      "identifiers": [
+        {
+          "scheme": "ru_subject_code",
+          "value": "35"
+        },
+        {
+          "scheme": "wikidata",
+          "value": "Q2015"
+        }
+      ],
+      "names": [
+        {
+          "locale": "ru",
+          "name": "Вологодская область",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Vologda Oblast",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Oblast Wologda",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "oblast de Vologda",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "oblast' di Vologda",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "iso_3166_2",
+        "value": "RU-VOR"
+      },
+      "levelKey": "subject",
+      "identifiers": [
+        {
+          "scheme": "ru_subject_code",
+          "value": "36"
+        },
+        {
+          "scheme": "wikidata",
+          "value": "Q3447"
+        }
+      ],
+      "names": [
+        {
+          "locale": "ru",
+          "name": "Воронежская область",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Voronezh Oblast",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Oblast Woronesch",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "oblast de Voronej",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "oblast' di Voronež",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "ru_subject_code",
+        "value": "90"
+      },
+      "levelKey": "subject",
+      "identifiers": [
+        {
+          "scheme": "wikidata",
+          "value": "Q114333615"
+        }
+      ],
+      "names": [
+        {
+          "locale": "ru",
+          "name": "Запорожская область",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Zaporozhye Oblast",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Oblast Saporoshje",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "oblast de Zaporojie",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "oblast' di Zaporož'e",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "iso_3166_2",
+        "value": "RU-IVA"
+      },
+      "levelKey": "subject",
+      "identifiers": [
+        {
+          "scheme": "ru_subject_code",
+          "value": "37"
+        },
+        {
+          "scheme": "wikidata",
+          "value": "Q2654"
+        }
+      ],
+      "names": [
+        {
+          "locale": "ru",
+          "name": "Ивановская область",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Ivanovo Oblast",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Oblast Iwanowo",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "oblast d'Ivanovo",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "oblast' di Ivanovo",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "iso_3166_2",
+        "value": "RU-IRK"
+      },
+      "levelKey": "subject",
+      "identifiers": [
+        {
+          "scheme": "ru_subject_code",
+          "value": "38"
+        },
+        {
+          "scheme": "wikidata",
+          "value": "Q6585"
+        }
+      ],
+      "names": [
+        {
+          "locale": "ru",
+          "name": "Иркутская область",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Irkutsk Oblast",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Oblast Irkutsk",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "oblast d'Irkoutsk",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "oblast' di Irkutsk",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "iso_3166_2",
+        "value": "RU-KGD"
+      },
+      "levelKey": "subject",
+      "identifiers": [
+        {
+          "scheme": "ru_subject_code",
+          "value": "39"
+        },
+        {
+          "scheme": "wikidata",
+          "value": "Q1749"
+        }
+      ],
+      "names": [
+        {
+          "locale": "ru",
+          "name": "Калининградская область",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Kaliningrad Oblast",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Oblast Kaliningrad",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "oblast de Kaliningrad",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "oblast' di Kaliningrad",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "iso_3166_2",
+        "value": "RU-KLU"
+      },
+      "levelKey": "subject",
+      "identifiers": [
+        {
+          "scheme": "ru_subject_code",
+          "value": "40"
+        },
+        {
+          "scheme": "wikidata",
+          "value": "Q2842"
+        }
+      ],
+      "names": [
+        {
+          "locale": "ru",
+          "name": "Калужская область",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Kaluga Oblast",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Oblast Kaluga",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "oblast de Kalouga",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "oblast' di Kaluga",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "iso_3166_2",
+        "value": "RU-KEM"
+      },
+      "levelKey": "subject",
+      "identifiers": [
+        {
+          "scheme": "ru_subject_code",
+          "value": "42"
+        },
+        {
+          "scheme": "wikidata",
+          "value": "Q6076"
+        }
+      ],
+      "names": [
+        {
+          "locale": "ru",
+          "name": "Кемеровская область - Кузбасс",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Kemerovo Oblast",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Oblast Kemerowo",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "oblast de Kemerovo",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "oblast' di Kemerovo",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "iso_3166_2",
+        "value": "RU-KIR"
+      },
+      "levelKey": "subject",
+      "identifiers": [
+        {
+          "scheme": "ru_subject_code",
+          "value": "43"
+        },
+        {
+          "scheme": "wikidata",
+          "value": "Q5387"
+        }
+      ],
+      "names": [
+        {
+          "locale": "ru",
+          "name": "Кировская область",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Kirov Oblast",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Oblast Kirow",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "oblast de Kirov",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "oblast' di Kirov",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "iso_3166_2",
+        "value": "RU-KOS"
+      },
+      "levelKey": "subject",
+      "identifiers": [
+        {
+          "scheme": "ru_subject_code",
+          "value": "44"
+        },
+        {
+          "scheme": "wikidata",
+          "value": "Q2596"
+        }
+      ],
+      "names": [
+        {
+          "locale": "ru",
+          "name": "Костромская область",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Kostroma Oblast",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Oblast Kostroma",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "oblast de Kostroma",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "oblast' di Kostroma",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "iso_3166_2",
+        "value": "RU-KGN"
+      },
+      "levelKey": "subject",
+      "identifiers": [
+        {
+          "scheme": "ru_subject_code",
+          "value": "45"
+        },
+        {
+          "scheme": "wikidata",
+          "value": "Q5741"
+        }
+      ],
+      "names": [
+        {
+          "locale": "ru",
+          "name": "Курганская область",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Kurgan Oblast",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Oblast Kurgan",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "oblast de Kourgan",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "oblast' di Kurgan",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "iso_3166_2",
+        "value": "RU-KRS"
+      },
+      "levelKey": "subject",
+      "identifiers": [
+        {
+          "scheme": "ru_subject_code",
+          "value": "46"
+        },
+        {
+          "scheme": "wikidata",
+          "value": "Q3178"
+        }
+      ],
+      "names": [
+        {
+          "locale": "ru",
+          "name": "Курская область",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Kursk Oblast",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Oblast Kursk",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "oblast de Koursk",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "oblast' di Kursk",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "iso_3166_2",
+        "value": "RU-LEN"
+      },
+      "levelKey": "subject",
+      "identifiers": [
+        {
+          "scheme": "ru_subject_code",
+          "value": "47"
+        },
+        {
+          "scheme": "wikidata",
+          "value": "Q2191"
+        }
+      ],
+      "names": [
+        {
+          "locale": "ru",
+          "name": "Ленинградская область",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Leningrad Oblast",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Oblast Leningrad",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "oblast de Léningrad",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "oblast' di Leningrado",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "iso_3166_2",
+        "value": "RU-LIP"
+      },
+      "levelKey": "subject",
+      "identifiers": [
+        {
+          "scheme": "ru_subject_code",
+          "value": "48"
+        },
+        {
+          "scheme": "wikidata",
+          "value": "Q3510"
+        }
+      ],
+      "names": [
+        {
+          "locale": "ru",
+          "name": "Липецкая область",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Lipetsk Oblast",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Oblast Lipezk",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "oblast de Lipetsk",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "oblast' di Lipeck",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "iso_3166_2",
+        "value": "RU-MAG"
+      },
+      "levelKey": "subject",
+      "identifiers": [
+        {
+          "scheme": "ru_subject_code",
+          "value": "49"
+        },
+        {
+          "scheme": "wikidata",
+          "value": "Q7971"
+        }
+      ],
+      "names": [
+        {
+          "locale": "ru",
+          "name": "Магаданская область",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Magadan Oblast",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Oblast Magadan",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "oblast de Magadan",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "oblast' di Magadan",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "iso_3166_2",
+        "value": "RU-MOS"
+      },
+      "levelKey": "subject",
+      "identifiers": [
+        {
+          "scheme": "ru_subject_code",
+          "value": "50"
+        },
+        {
+          "scheme": "wikidata",
+          "value": "Q1697"
+        }
+      ],
+      "names": [
+        {
+          "locale": "ru",
+          "name": "Московская область",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Moscow Oblast",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Oblast Moskau",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "oblast de Moscou",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "oblast' di Mosca",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "iso_3166_2",
+        "value": "RU-MUR"
+      },
+      "levelKey": "subject",
+      "identifiers": [
+        {
+          "scheme": "ru_subject_code",
+          "value": "51"
+        },
+        {
+          "scheme": "wikidata",
+          "value": "Q1759"
+        }
+      ],
+      "names": [
+        {
+          "locale": "ru",
+          "name": "Мурманская область",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Murmansk Oblast",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Oblast Murmansk",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "oblast de Mourmansk",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "oblast' di Murmansk",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "iso_3166_2",
+        "value": "RU-NIZ"
+      },
+      "levelKey": "subject",
+      "identifiers": [
+        {
+          "scheme": "ru_subject_code",
+          "value": "52"
+        },
+        {
+          "scheme": "wikidata",
+          "value": "Q2246"
+        }
+      ],
+      "names": [
+        {
+          "locale": "ru",
+          "name": "Нижегородская область",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Nizhny Novgorod Oblast",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Oblast Nischni Nowgorod",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "oblast de Nijni Novgorod",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "oblast' di Nižnij Novgorod",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "iso_3166_2",
+        "value": "RU-NGR"
+      },
+      "levelKey": "subject",
+      "identifiers": [
+        {
+          "scheme": "ru_subject_code",
+          "value": "53"
+        },
+        {
+          "scheme": "wikidata",
+          "value": "Q2240"
+        }
+      ],
+      "names": [
+        {
+          "locale": "ru",
+          "name": "Новгородская область",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Novgorod Oblast",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Oblast Nowgorod",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "oblast de Novgorod",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "oblast' di Novgorod",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "iso_3166_2",
+        "value": "RU-NVS"
+      },
+      "levelKey": "subject",
+      "identifiers": [
+        {
+          "scheme": "ru_subject_code",
+          "value": "54"
+        },
+        {
+          "scheme": "wikidata",
+          "value": "Q5851"
+        }
+      ],
+      "names": [
+        {
+          "locale": "ru",
+          "name": "Новосибирская область",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Novosibirsk Oblast",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Oblast Nowosibirsk",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "oblast de Novossibirsk",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "oblast' di Novosibirsk",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "iso_3166_2",
+        "value": "RU-OMS"
+      },
+      "levelKey": "subject",
+      "identifiers": [
+        {
+          "scheme": "ru_subject_code",
+          "value": "55"
+        },
+        {
+          "scheme": "wikidata",
+          "value": "Q5835"
+        }
+      ],
+      "names": [
+        {
+          "locale": "ru",
+          "name": "Омская область",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Omsk Oblast",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Oblast Omsk",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "oblast d'Omsk",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "oblast' di Omsk",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "iso_3166_2",
+        "value": "RU-ORE"
+      },
+      "levelKey": "subject",
+      "identifiers": [
+        {
+          "scheme": "ru_subject_code",
+          "value": "56"
+        },
+        {
+          "scheme": "wikidata",
+          "value": "Q5338"
+        }
+      ],
+      "names": [
+        {
+          "locale": "ru",
+          "name": "Оренбургская область",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Orenburg Oblast",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Oblast Orenburg",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "oblast d'Orenbourg",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "oblast' di Orenburg",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "iso_3166_2",
+        "value": "RU-ORL"
+      },
+      "levelKey": "subject",
+      "identifiers": [
+        {
+          "scheme": "ru_subject_code",
+          "value": "57"
+        },
+        {
+          "scheme": "wikidata",
+          "value": "Q3129"
+        }
+      ],
+      "names": [
+        {
+          "locale": "ru",
+          "name": "Орловская область",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Oryol Oblast",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Oblast Orjol",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "oblast d'Orel",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "oblast' di Orël",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "iso_3166_2",
+        "value": "RU-PNZ"
+      },
+      "levelKey": "subject",
+      "identifiers": [
+        {
+          "scheme": "ru_subject_code",
+          "value": "58"
+        },
+        {
+          "scheme": "wikidata",
+          "value": "Q5545"
+        }
+      ],
+      "names": [
+        {
+          "locale": "ru",
+          "name": "Пензенская область",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Penza Oblast",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Oblast Pensa",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "oblast de Penza",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "oblast' di Penza",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "iso_3166_2",
+        "value": "RU-PSK"
+      },
+      "levelKey": "subject",
+      "identifiers": [
+        {
+          "scheme": "ru_subject_code",
+          "value": "60"
+        },
+        {
+          "scheme": "wikidata",
+          "value": "Q2218"
+        }
+      ],
+      "names": [
+        {
+          "locale": "ru",
+          "name": "Псковская область",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Pskov Oblast",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Oblast Pskow",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "oblast de Pskov",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "oblast' di Pskov",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "iso_3166_2",
+        "value": "RU-ROS"
+      },
+      "levelKey": "subject",
+      "identifiers": [
+        {
+          "scheme": "ru_subject_code",
+          "value": "61"
+        },
+        {
+          "scheme": "wikidata",
+          "value": "Q3573"
+        }
+      ],
+      "names": [
+        {
+          "locale": "ru",
+          "name": "Ростовская область",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Rostov Oblast",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Oblast Rostow",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "oblast de Rostov",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "oblast' di Rostov",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "iso_3166_2",
+        "value": "RU-RYA"
+      },
+      "levelKey": "subject",
+      "identifiers": [
+        {
+          "scheme": "ru_subject_code",
+          "value": "62"
+        },
+        {
+          "scheme": "wikidata",
+          "value": "Q2753"
+        }
+      ],
+      "names": [
+        {
+          "locale": "ru",
+          "name": "Рязанская область",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Ryazan Oblast",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Oblast Rjasan",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "oblast de Riazan",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "oblast' di Rjazan'",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "iso_3166_2",
+        "value": "RU-SAM"
+      },
+      "levelKey": "subject",
+      "identifiers": [
+        {
+          "scheme": "ru_subject_code",
+          "value": "63"
+        },
+        {
+          "scheme": "wikidata",
+          "value": "Q1727"
+        }
+      ],
+      "names": [
+        {
+          "locale": "ru",
+          "name": "Самарская область",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Samara Oblast",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Oblast Samara",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "oblast de Samara",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "oblast' di Samara",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "iso_3166_2",
+        "value": "RU-SAR"
+      },
+      "levelKey": "subject",
+      "identifiers": [
+        {
+          "scheme": "ru_subject_code",
+          "value": "64"
+        },
+        {
+          "scheme": "wikidata",
+          "value": "Q5334"
+        }
+      ],
+      "names": [
+        {
+          "locale": "ru",
+          "name": "Саратовская область",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Saratov Oblast",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Oblast Saratow",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "oblast de Saratov",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "oblast' di Saratov",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "iso_3166_2",
+        "value": "RU-SAK"
+      },
+      "levelKey": "subject",
+      "identifiers": [
+        {
+          "scheme": "ru_subject_code",
+          "value": "65"
+        },
+        {
+          "scheme": "wikidata",
+          "value": "Q7797"
+        }
+      ],
+      "names": [
+        {
+          "locale": "ru",
+          "name": "Сахалинская область",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Sakhalin Oblast",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Oblast Sachalin",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "oblast de Sakhaline",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "oblast' di Sachalin",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "iso_3166_2",
+        "value": "RU-SVE"
+      },
+      "levelKey": "subject",
+      "identifiers": [
+        {
+          "scheme": "ru_subject_code",
+          "value": "66"
+        },
+        {
+          "scheme": "wikidata",
+          "value": "Q5462"
+        }
+      ],
+      "names": [
+        {
+          "locale": "ru",
+          "name": "Свердловская область",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Sverdlovsk Oblast",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Oblast Swerdlowsk",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "oblast de Sverdlovsk",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "oblast' di Sverdlovsk",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "iso_3166_2",
+        "value": "RU-SMO"
+      },
+      "levelKey": "subject",
+      "identifiers": [
+        {
+          "scheme": "ru_subject_code",
+          "value": "67"
+        },
+        {
+          "scheme": "wikidata",
+          "value": "Q2347"
+        }
+      ],
+      "names": [
+        {
+          "locale": "ru",
+          "name": "Смоленская область",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Smolensk Oblast",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Oblast Smolensk",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "oblast de Smolensk",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "oblast' di Smolensk",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "iso_3166_2",
+        "value": "RU-TAM"
+      },
+      "levelKey": "subject",
+      "identifiers": [
+        {
+          "scheme": "ru_subject_code",
+          "value": "68"
+        },
+        {
+          "scheme": "wikidata",
+          "value": "Q3550"
+        }
+      ],
+      "names": [
+        {
+          "locale": "ru",
+          "name": "Тамбовская область",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Tambov Oblast",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Oblast Tambow",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "oblast de Tambov",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "oblast' di Tambov",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "iso_3166_2",
+        "value": "RU-TVE"
+      },
+      "levelKey": "subject",
+      "identifiers": [
+        {
+          "scheme": "ru_subject_code",
+          "value": "69"
+        },
+        {
+          "scheme": "wikidata",
+          "value": "Q2292"
+        }
+      ],
+      "names": [
+        {
+          "locale": "ru",
+          "name": "Тверская область",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Tver Oblast",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Oblast Twer",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "oblast de Tver",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "oblast' di Tver'",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "iso_3166_2",
+        "value": "RU-TOM"
+      },
+      "levelKey": "subject",
+      "identifiers": [
+        {
+          "scheme": "ru_subject_code",
+          "value": "70"
+        },
+        {
+          "scheme": "wikidata",
+          "value": "Q5884"
+        }
+      ],
+      "names": [
+        {
+          "locale": "ru",
+          "name": "Томская область",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Tomsk Oblast",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Oblast Tomsk",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "oblast de Tomsk",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "oblast' di Tomsk",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "iso_3166_2",
+        "value": "RU-TUL"
+      },
+      "levelKey": "subject",
+      "identifiers": [
+        {
+          "scheme": "ru_subject_code",
+          "value": "71"
+        },
+        {
+          "scheme": "wikidata",
+          "value": "Q2792"
+        }
+      ],
+      "names": [
+        {
+          "locale": "ru",
+          "name": "Тульская область",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Tula Oblast",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Oblast Tula",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "oblast de Toula",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "oblast' di Tula",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "iso_3166_2",
+        "value": "RU-TYU"
+      },
+      "levelKey": "subject",
+      "identifiers": [
+        {
+          "scheme": "ru_subject_code",
+          "value": "72"
+        },
+        {
+          "scheme": "wikidata",
+          "value": "Q5824"
+        }
+      ],
+      "names": [
+        {
+          "locale": "ru",
+          "name": "Тюменская область",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Tyumen Oblast",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Oblast Tjumen",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "oblast de Tioumen",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "oblast' di Tjumen'",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "iso_3166_2",
+        "value": "RU-ULY"
+      },
+      "levelKey": "subject",
+      "identifiers": [
+        {
+          "scheme": "ru_subject_code",
+          "value": "73"
+        },
+        {
+          "scheme": "wikidata",
+          "value": "Q5634"
+        }
+      ],
+      "names": [
+        {
+          "locale": "ru",
+          "name": "Ульяновская область",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Ulyanovsk Oblast",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Oblast Uljanowsk",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "oblast d'Oulianovsk",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "oblast' di Ul'janovsk",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "ru_subject_code",
+        "value": "95"
+      },
+      "levelKey": "subject",
+      "identifiers": [
+        {
+          "scheme": "wikidata",
+          "value": "Q114331288"
+        }
+      ],
+      "names": [
+        {
+          "locale": "ru",
+          "name": "Херсонская область",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Kherson Oblast",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Oblast Cherson",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "oblast de Kherson",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "iso_3166_2",
+        "value": "RU-CHE"
+      },
+      "levelKey": "subject",
+      "identifiers": [
+        {
+          "scheme": "ru_subject_code",
+          "value": "74"
+        },
+        {
+          "scheme": "wikidata",
+          "value": "Q5714"
+        }
+      ],
+      "names": [
+        {
+          "locale": "ru",
+          "name": "Челябинская область",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Chelyabinsk Oblast",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Oblast Tscheljabinsk",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "oblast de Tcheliabinsk",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "oblast' di Čeljabinsk",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "iso_3166_2",
+        "value": "RU-YAR"
+      },
+      "levelKey": "subject",
+      "identifiers": [
+        {
+          "scheme": "ru_subject_code",
+          "value": "76"
+        },
+        {
+          "scheme": "wikidata",
+          "value": "Q2448"
+        }
+      ],
+      "names": [
+        {
+          "locale": "ru",
+          "name": "Ярославская область",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Yaroslavl Oblast",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Oblast Jaroslawl",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "oblast de Iaroslavl",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "oblast' di Jaroslavl'",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "iso_3166_2",
+        "value": "RU-MOW"
+      },
+      "levelKey": "subject",
+      "identifiers": [
+        {
+          "scheme": "ru_subject_code",
+          "value": "77"
+        },
+        {
+          "scheme": "wikidata",
+          "value": "Q649"
+        }
+      ],
+      "names": [
+        {
+          "locale": "ru",
+          "name": "Москва",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Moscow",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Moskau",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Moscou",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "Mosca",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "iso_3166_2",
+        "value": "RU-SPE"
+      },
+      "levelKey": "subject",
+      "identifiers": [
+        {
+          "scheme": "ru_subject_code",
+          "value": "78"
+        },
+        {
+          "scheme": "wikidata",
+          "value": "Q656"
+        }
+      ],
+      "names": [
+        {
+          "locale": "ru",
+          "name": "Санкт-Петербург",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Saint Petersburg",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Sankt Petersburg",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Saint-Pétersbourg",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "San Pietroburgo",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "ru_subject_code",
+        "value": "92"
+      },
+      "levelKey": "subject",
+      "identifiers": [],
+      "names": [
+        {
+          "locale": "ru",
+          "name": "Севастополь",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Sevastopol",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Sewastopol",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Sébastopol",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "Sebastopoli",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "iso_3166_2",
+        "value": "RU-YEV"
+      },
+      "levelKey": "subject",
+      "identifiers": [
+        {
+          "scheme": "ru_subject_code",
+          "value": "79"
+        },
+        {
+          "scheme": "wikidata",
+          "value": "Q7730"
+        }
+      ],
+      "names": [
+        {
+          "locale": "ru",
+          "name": "Еврейская автономная область",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Jewish Autonomous Oblast",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Jüdische Autonome Oblast",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "oblast autonome juif",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "oblast' autonoma ebraica",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "iso_3166_2",
+        "value": "RU-NEN"
+      },
+      "levelKey": "subject",
+      "identifiers": [
+        {
+          "scheme": "wikidata",
+          "value": "Q2164"
+        }
+      ],
+      "names": [
+        {
+          "locale": "ru",
+          "name": "Ненецкий автономный округ",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Nenets Autonomous Okrug",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Autonomer Kreis der Nenzen",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Nénétsie",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "circondario autonomo dei Nenec",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "iso_3166_2",
+        "value": "RU-KHM"
+      },
+      "levelKey": "subject",
+      "identifiers": [
+        {
+          "scheme": "ru_subject_code",
+          "value": "86"
+        },
+        {
+          "scheme": "wikidata",
+          "value": "Q6320"
+        }
+      ],
+      "names": [
+        {
+          "locale": "ru",
+          "name": "Ханты-Мансийский автономный округ - Югра",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Khanty-Mansi Autonomous Okrug",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Autonomer Kreis der Chanten und Mansen/Jugra",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Khantys-Mansis",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "circondario autonomo degli Chanty-Mansi-Jugra",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "iso_3166_2",
+        "value": "RU-CHU"
+      },
+      "levelKey": "subject",
+      "identifiers": [
+        {
+          "scheme": "ru_subject_code",
+          "value": "87"
+        },
+        {
+          "scheme": "wikidata",
+          "value": "Q7984"
+        }
+      ],
+      "names": [
+        {
+          "locale": "ru",
+          "name": "Чукотский автономный округ",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Chukotka Autonomous Okrug",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Autonomer Kreis der Tschuktschen",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Tchoukotka",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "circondario autonomo della Čukotka",
+          "nameType": "common"
+        }
+      ]
+    },
+    {
+      "ref": {
+        "scheme": "iso_3166_2",
+        "value": "RU-YAN"
+      },
+      "levelKey": "subject",
+      "identifiers": [
+        {
+          "scheme": "ru_subject_code",
+          "value": "89"
+        },
+        {
+          "scheme": "wikidata",
+          "value": "Q6407"
+        }
+      ],
+      "names": [
+        {
+          "locale": "ru",
+          "name": "Ямало-Ненецкий автономный округ",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Yamalo-Nenets Autonomous Okrug",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Autonomer Kreis der Jamal-Nenzen",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Iamalie",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "circondario autonomo Jamalo-Nenec",
+          "nameType": "common"
+        }
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "from": {
+        "scheme": "iso_3166_2",
+        "value": "RU-AD"
+      },
+      "to": {
+        "scheme": "iso_3166_1",
+        "value": "RU"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "iso_3166_2",
+        "value": "RU-AL"
+      },
+      "to": {
+        "scheme": "iso_3166_1",
+        "value": "RU"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "iso_3166_2",
+        "value": "RU-BA"
+      },
+      "to": {
+        "scheme": "iso_3166_1",
+        "value": "RU"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "iso_3166_2",
+        "value": "RU-BU"
+      },
+      "to": {
+        "scheme": "iso_3166_1",
+        "value": "RU"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "iso_3166_2",
+        "value": "RU-DA"
+      },
+      "to": {
+        "scheme": "iso_3166_1",
+        "value": "RU"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "ru_subject_code",
+        "value": "93"
+      },
+      "to": {
+        "scheme": "iso_3166_1",
+        "value": "RU"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "iso_3166_2",
+        "value": "RU-IN"
+      },
+      "to": {
+        "scheme": "iso_3166_1",
+        "value": "RU"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "iso_3166_2",
+        "value": "RU-KB"
+      },
+      "to": {
+        "scheme": "iso_3166_1",
+        "value": "RU"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "iso_3166_2",
+        "value": "RU-KL"
+      },
+      "to": {
+        "scheme": "iso_3166_1",
+        "value": "RU"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "iso_3166_2",
+        "value": "RU-KC"
+      },
+      "to": {
+        "scheme": "iso_3166_1",
+        "value": "RU"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "iso_3166_2",
+        "value": "RU-KR"
+      },
+      "to": {
+        "scheme": "iso_3166_1",
+        "value": "RU"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "iso_3166_2",
+        "value": "RU-KO"
+      },
+      "to": {
+        "scheme": "iso_3166_1",
+        "value": "RU"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "ru_subject_code",
+        "value": "91"
+      },
+      "to": {
+        "scheme": "iso_3166_1",
+        "value": "RU"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "ru_subject_code",
+        "value": "94"
+      },
+      "to": {
+        "scheme": "iso_3166_1",
+        "value": "RU"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "iso_3166_2",
+        "value": "RU-ME"
+      },
+      "to": {
+        "scheme": "iso_3166_1",
+        "value": "RU"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "iso_3166_2",
+        "value": "RU-MO"
+      },
+      "to": {
+        "scheme": "iso_3166_1",
+        "value": "RU"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "iso_3166_2",
+        "value": "RU-SA"
+      },
+      "to": {
+        "scheme": "iso_3166_1",
+        "value": "RU"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "iso_3166_2",
+        "value": "RU-SE"
+      },
+      "to": {
+        "scheme": "iso_3166_1",
+        "value": "RU"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "iso_3166_2",
+        "value": "RU-TA"
+      },
+      "to": {
+        "scheme": "iso_3166_1",
+        "value": "RU"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "iso_3166_2",
+        "value": "RU-TY"
+      },
+      "to": {
+        "scheme": "iso_3166_1",
+        "value": "RU"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "iso_3166_2",
+        "value": "RU-UD"
+      },
+      "to": {
+        "scheme": "iso_3166_1",
+        "value": "RU"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "iso_3166_2",
+        "value": "RU-KK"
+      },
+      "to": {
+        "scheme": "iso_3166_1",
+        "value": "RU"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "iso_3166_2",
+        "value": "RU-CE"
+      },
+      "to": {
+        "scheme": "iso_3166_1",
+        "value": "RU"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "iso_3166_2",
+        "value": "RU-CU"
+      },
+      "to": {
+        "scheme": "iso_3166_1",
+        "value": "RU"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "iso_3166_2",
+        "value": "RU-ALT"
+      },
+      "to": {
+        "scheme": "iso_3166_1",
+        "value": "RU"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "iso_3166_2",
+        "value": "RU-ZAB"
+      },
+      "to": {
+        "scheme": "iso_3166_1",
+        "value": "RU"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "iso_3166_2",
+        "value": "RU-KAM"
+      },
+      "to": {
+        "scheme": "iso_3166_1",
+        "value": "RU"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "iso_3166_2",
+        "value": "RU-KDA"
+      },
+      "to": {
+        "scheme": "iso_3166_1",
+        "value": "RU"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "iso_3166_2",
+        "value": "RU-KYA"
+      },
+      "to": {
+        "scheme": "iso_3166_1",
+        "value": "RU"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "iso_3166_2",
+        "value": "RU-PER"
+      },
+      "to": {
+        "scheme": "iso_3166_1",
+        "value": "RU"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "iso_3166_2",
+        "value": "RU-PRI"
+      },
+      "to": {
+        "scheme": "iso_3166_1",
+        "value": "RU"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "iso_3166_2",
+        "value": "RU-STA"
+      },
+      "to": {
+        "scheme": "iso_3166_1",
+        "value": "RU"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "iso_3166_2",
+        "value": "RU-KHA"
+      },
+      "to": {
+        "scheme": "iso_3166_1",
+        "value": "RU"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "iso_3166_2",
+        "value": "RU-AMU"
+      },
+      "to": {
+        "scheme": "iso_3166_1",
+        "value": "RU"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "iso_3166_2",
+        "value": "RU-ARK"
+      },
+      "to": {
+        "scheme": "iso_3166_1",
+        "value": "RU"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "iso_3166_2",
+        "value": "RU-AST"
+      },
+      "to": {
+        "scheme": "iso_3166_1",
+        "value": "RU"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "iso_3166_2",
+        "value": "RU-BEL"
+      },
+      "to": {
+        "scheme": "iso_3166_1",
+        "value": "RU"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "iso_3166_2",
+        "value": "RU-BRY"
+      },
+      "to": {
+        "scheme": "iso_3166_1",
+        "value": "RU"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "iso_3166_2",
+        "value": "RU-VLA"
+      },
+      "to": {
+        "scheme": "iso_3166_1",
+        "value": "RU"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "iso_3166_2",
+        "value": "RU-VGG"
+      },
+      "to": {
+        "scheme": "iso_3166_1",
+        "value": "RU"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "iso_3166_2",
+        "value": "RU-VLG"
+      },
+      "to": {
+        "scheme": "iso_3166_1",
+        "value": "RU"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "iso_3166_2",
+        "value": "RU-VOR"
+      },
+      "to": {
+        "scheme": "iso_3166_1",
+        "value": "RU"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "ru_subject_code",
+        "value": "90"
+      },
+      "to": {
+        "scheme": "iso_3166_1",
+        "value": "RU"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "iso_3166_2",
+        "value": "RU-IVA"
+      },
+      "to": {
+        "scheme": "iso_3166_1",
+        "value": "RU"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "iso_3166_2",
+        "value": "RU-IRK"
+      },
+      "to": {
+        "scheme": "iso_3166_1",
+        "value": "RU"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "iso_3166_2",
+        "value": "RU-KGD"
+      },
+      "to": {
+        "scheme": "iso_3166_1",
+        "value": "RU"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "iso_3166_2",
+        "value": "RU-KLU"
+      },
+      "to": {
+        "scheme": "iso_3166_1",
+        "value": "RU"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "iso_3166_2",
+        "value": "RU-KEM"
+      },
+      "to": {
+        "scheme": "iso_3166_1",
+        "value": "RU"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "iso_3166_2",
+        "value": "RU-KIR"
+      },
+      "to": {
+        "scheme": "iso_3166_1",
+        "value": "RU"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "iso_3166_2",
+        "value": "RU-KOS"
+      },
+      "to": {
+        "scheme": "iso_3166_1",
+        "value": "RU"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "iso_3166_2",
+        "value": "RU-KGN"
+      },
+      "to": {
+        "scheme": "iso_3166_1",
+        "value": "RU"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "iso_3166_2",
+        "value": "RU-KRS"
+      },
+      "to": {
+        "scheme": "iso_3166_1",
+        "value": "RU"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "iso_3166_2",
+        "value": "RU-LEN"
+      },
+      "to": {
+        "scheme": "iso_3166_1",
+        "value": "RU"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "iso_3166_2",
+        "value": "RU-LIP"
+      },
+      "to": {
+        "scheme": "iso_3166_1",
+        "value": "RU"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "iso_3166_2",
+        "value": "RU-MAG"
+      },
+      "to": {
+        "scheme": "iso_3166_1",
+        "value": "RU"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "iso_3166_2",
+        "value": "RU-MOS"
+      },
+      "to": {
+        "scheme": "iso_3166_1",
+        "value": "RU"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "iso_3166_2",
+        "value": "RU-MUR"
+      },
+      "to": {
+        "scheme": "iso_3166_1",
+        "value": "RU"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "iso_3166_2",
+        "value": "RU-NIZ"
+      },
+      "to": {
+        "scheme": "iso_3166_1",
+        "value": "RU"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "iso_3166_2",
+        "value": "RU-NGR"
+      },
+      "to": {
+        "scheme": "iso_3166_1",
+        "value": "RU"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "iso_3166_2",
+        "value": "RU-NVS"
+      },
+      "to": {
+        "scheme": "iso_3166_1",
+        "value": "RU"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "iso_3166_2",
+        "value": "RU-OMS"
+      },
+      "to": {
+        "scheme": "iso_3166_1",
+        "value": "RU"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "iso_3166_2",
+        "value": "RU-ORE"
+      },
+      "to": {
+        "scheme": "iso_3166_1",
+        "value": "RU"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "iso_3166_2",
+        "value": "RU-ORL"
+      },
+      "to": {
+        "scheme": "iso_3166_1",
+        "value": "RU"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "iso_3166_2",
+        "value": "RU-PNZ"
+      },
+      "to": {
+        "scheme": "iso_3166_1",
+        "value": "RU"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "iso_3166_2",
+        "value": "RU-PSK"
+      },
+      "to": {
+        "scheme": "iso_3166_1",
+        "value": "RU"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "iso_3166_2",
+        "value": "RU-ROS"
+      },
+      "to": {
+        "scheme": "iso_3166_1",
+        "value": "RU"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "iso_3166_2",
+        "value": "RU-RYA"
+      },
+      "to": {
+        "scheme": "iso_3166_1",
+        "value": "RU"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "iso_3166_2",
+        "value": "RU-SAM"
+      },
+      "to": {
+        "scheme": "iso_3166_1",
+        "value": "RU"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "iso_3166_2",
+        "value": "RU-SAR"
+      },
+      "to": {
+        "scheme": "iso_3166_1",
+        "value": "RU"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "iso_3166_2",
+        "value": "RU-SAK"
+      },
+      "to": {
+        "scheme": "iso_3166_1",
+        "value": "RU"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "iso_3166_2",
+        "value": "RU-SVE"
+      },
+      "to": {
+        "scheme": "iso_3166_1",
+        "value": "RU"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "iso_3166_2",
+        "value": "RU-SMO"
+      },
+      "to": {
+        "scheme": "iso_3166_1",
+        "value": "RU"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "iso_3166_2",
+        "value": "RU-TAM"
+      },
+      "to": {
+        "scheme": "iso_3166_1",
+        "value": "RU"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "iso_3166_2",
+        "value": "RU-TVE"
+      },
+      "to": {
+        "scheme": "iso_3166_1",
+        "value": "RU"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "iso_3166_2",
+        "value": "RU-TOM"
+      },
+      "to": {
+        "scheme": "iso_3166_1",
+        "value": "RU"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "iso_3166_2",
+        "value": "RU-TUL"
+      },
+      "to": {
+        "scheme": "iso_3166_1",
+        "value": "RU"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "iso_3166_2",
+        "value": "RU-TYU"
+      },
+      "to": {
+        "scheme": "iso_3166_1",
+        "value": "RU"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "iso_3166_2",
+        "value": "RU-ULY"
+      },
+      "to": {
+        "scheme": "iso_3166_1",
+        "value": "RU"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "ru_subject_code",
+        "value": "95"
+      },
+      "to": {
+        "scheme": "iso_3166_1",
+        "value": "RU"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "iso_3166_2",
+        "value": "RU-CHE"
+      },
+      "to": {
+        "scheme": "iso_3166_1",
+        "value": "RU"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "iso_3166_2",
+        "value": "RU-YAR"
+      },
+      "to": {
+        "scheme": "iso_3166_1",
+        "value": "RU"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "iso_3166_2",
+        "value": "RU-MOW"
+      },
+      "to": {
+        "scheme": "iso_3166_1",
+        "value": "RU"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "iso_3166_2",
+        "value": "RU-SPE"
+      },
+      "to": {
+        "scheme": "iso_3166_1",
+        "value": "RU"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "ru_subject_code",
+        "value": "92"
+      },
+      "to": {
+        "scheme": "iso_3166_1",
+        "value": "RU"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "iso_3166_2",
+        "value": "RU-YEV"
+      },
+      "to": {
+        "scheme": "iso_3166_1",
+        "value": "RU"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "iso_3166_2",
+        "value": "RU-NEN"
+      },
+      "to": {
+        "scheme": "iso_3166_1",
+        "value": "RU"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "iso_3166_2",
+        "value": "RU-KHM"
+      },
+      "to": {
+        "scheme": "iso_3166_1",
+        "value": "RU"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "iso_3166_2",
+        "value": "RU-CHU"
+      },
+      "to": {
+        "scheme": "iso_3166_1",
+        "value": "RU"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "iso_3166_2",
+        "value": "RU-YAN"
+      },
+      "to": {
+        "scheme": "iso_3166_1",
+        "value": "RU"
+      },
+      "relation": "part_of"
+    }
+  ]
+}

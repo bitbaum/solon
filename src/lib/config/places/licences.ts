@@ -105,6 +105,39 @@ export const LICENCES = [
   // проекти та офіційні переклади" (Law No. 2811-IX "On Copyright and Related Rights", Art. 8(1)(3)).
   // Read 2026-11-10 from WIPO Lex's copy: https://www.wipo.int/wipolex/en/legislation/details/23798
   { spdx: "LicenseRef-ua-official-act", requiresAttribution: false, shareAlike: false },
+  // The Federal Tax Service of Russia's site: "Все материалы Интернет-сайта Федеральной налоговой
+  // службы Российской Федерации, за исключением информации предоставляемой через Интернет - сервисы,
+  // могут быть воспроизведены … на условиях ее свободного (бесплатного) использования. Обязательным
+  // условием перепечатки и ретрансляции является ссылка на первоисточник". Read 2026-12-01.
+  // https://www.nalog.gov.ru/rn77/copyright/
+  { spdx: "LicenseRef-ru-fns-reuse", requiresAttribution: true, shareAlike: false },
+  // Lithuania's administrative units as Statistics Lithuania's code lists state them. Its terms of
+  // use could not be read (osp.stat.gov.lt answered 403 on 2026-12-01), so, like South Ossetia's
+  // entry above, this admits only what the lists state as fact (the units, their names and codes),
+  // attributed; a Register decision on Statistics Lithuania's own licence replaces it.
+  { spdx: "LicenseRef-lt-official-facts", requiresAttribution: true, shareAlike: false },
+  // The Republic of Korea's legal-dong code register: the public data portal's page for the same
+  // list states its permitted use as "이용허락범위 제한 없음" (no restriction). Read 2026-12-01.
+  // https://www.data.go.kr/data/15077871/openapi.do
+  { spdx: "LicenseRef-kr-public-data-unrestricted", requiresAttribution: false, shareAlike: false },
+  // Belgium's municipalities, arrondissements, provinces and regions as Statistics Belgium (Statbel)
+  // nests them on be.STAT. Statbel's own terms of use could not be read (statbel.fgov.be answered
+  // Solon's reader with a CAPTCHA on 2026-12-01), so, like Lithuania's entry above, this admits
+  // only what is stated as fact (the units, their names, codes and nesting), attributed; a Register
+  // decision on Statbel's licence replaces it.
+  { spdx: "LicenseRef-be-official-facts", requiresAttribution: true, shareAlike: false },
+  // Brazil's states and municipalities as IBGE's localities API lists them. IBGE's own terms of use
+  // could not be read (www.ibge.gov.br and servicodados.ibge.gov.br/api/docs answered 403 on
+  // 2026-12-01). Brazilian law leaves outside copyright "as informações de uso comum tais como
+  // calendários, agendas, cadastros ou legendas" and "os nomes e títulos isolados" (Lei 9.610/1998,
+  // Art. 8, V and VI, planalto.gov.br, read 2026-12-01), so, like Lithuania's entry above, this
+  // admits only what the list states as fact (the units, their names and codes), attributed.
+  { spdx: "LicenseRef-br-official-facts", requiresAttribution: true, shareAlike: false },
+  // The Library of the National Congress of Chile's vector maps: "Las personas o instituciones
+  // pueden usar libremente esta información, señalando como fuente a la Biblioteca del Congreso
+  // Nacional de Chile" (www.bcn.cl/siit/mapas_vectoriales, read 2026-12-01). CC BY's obligation,
+  // in BCN's own words.
+  { spdx: "LicenseRef-cl-bcn-free-use", requiresAttribution: true, shareAlike: false },
   // The words of a country's law, wherever its own provision is not recorded yet. Laws are
   // published for everyone to be bound by them; the Berne Convention (Art. 2(4)) leaves official
   // texts to each country, and countries put them outside copyright. Decided by the owner on

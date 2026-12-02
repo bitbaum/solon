@@ -7,16 +7,19 @@
  */
 import { describe, expect, it } from "vitest";
 import { locales, type Locale } from "../routing";
-import { AMEND_LOCALES } from "../../lib/site-config";
+import { pendingFor } from "../pending";
 import en from "../../../messages/en.json";
 import de from "../../../messages/de.json";
 import fr from "../../../messages/fr.json";
 import it_ from "../../../messages/it.json";
 import ru from "../../../messages/ru.json";
+import zh from "../../../messages/zh.json";
+import ja from "../../../messages/ja.json";
+import ko from "../../../messages/ko.json";
 
 type Tree = { [key: string]: string | Tree };
 
-const CATALOGS: Record<string, Tree> = { en, de, fr, it: it_, ru };
+const CATALOGS: Record<string, Tree> = { en, de, fr, it: it_, ru, zh, ja, ko };
 
 function leaves(tree: Tree, prefix = ""): Map<string, string> {
   const out = new Map<string, string>();
@@ -29,23 +32,6 @@ function leaves(tree: Tree, prefix = ""): Map<string, string> {
 }
 
 const placeholders = (s: string) => [...s.matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort();
-
-/**
- * Namespaces written in English first and not yet translated. Their pages
- * stay out of TRANSLATED_ROUTES, so a reader in another language sees the
- * English text with a notice saying so. The essays wait for a native review
- * of their terms of art (AGENTS.md, "Language"). Removing a name here is how
- * a translation becomes required.
- */
-const PENDING_TRANSLATION = ["Capabilities", "UseCases", "Ideas", "NewEra", "Platform"];
-
-/**
- * `Amend` (proposing a change to the law) is translated per language: it is
- * pending in every language not listed in AMEND_LOCALES (src/lib/site-config.ts),
- * which is also what takes its pages off the translation notice.
- */
-const pendingFor = (locale: Locale) =>
-  AMEND_LOCALES.includes(locale) ? PENDING_TRANSLATION : [...PENDING_TRANSLATION, "Amend"];
 
 const isPending = (locale: Locale, key: string) =>
   pendingFor(locale).some((ns) => key.startsWith(`${ns}.`));

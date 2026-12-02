@@ -1,3 +1,4 @@
+import { locales } from "@/i18n/routing";
 import { complete, completeStream, type ChatMessage } from "@bitbaum/ai-kit";
 import { sseResponse } from "@bitbaum/ai-kit/sse";
 import { z } from "zod";
@@ -54,7 +55,7 @@ const Body = z.object({
   /** Text files attached to the last question; read as context. */
   attachments: attachmentsSchema,
   /** The reader's language, for the places' names on a survey's map. */
-  locale: z.enum(["en", "de", "fr", "it", "ru"]).default("en"),
+  locale: z.enum(locales).default("en"),
   ...modelChoiceFields,
 });
 

@@ -298,7 +298,7 @@ pnpm exec tsx scripts/agent-vote.ts
 vendored-drift check, the governance-ratification warning on PRs, and the build):
 
 ```bash
-pnpm run verify   # format:check && lint && typecheck && design:check && check:places-literals && check:cycles && test:coverage
+pnpm run verify   # format:check && lint && typecheck && design:check && check:messages && check:places-literals && places:world-countries --check && check:cycles && test:coverage
 ```
 
 ```bash

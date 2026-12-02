@@ -104,7 +104,9 @@ substance; it never says which side is right (design:
 - [ ] Georgia's law in the register (matsne.gov.ge refuses automated readers; a dated archive copy read from the box), the statutes each constitution defers to on both sides, and the compulsion and exit rubrics coded for both with a second reader {#contested-statutes}
 - [ ] What each side's law says about acts, documents and property made under the other's, as its own question {#contested-recognition}
 - [ ] Abkhazia, Transnistria, Northern Cyprus, Somaliland and Kosovo read the same way: config and readers, no new code {#contested-more}
-- [ ] Land one state administers and another claims (the areas disputed by Russia and Ukraine): sourced `claims` and `administers` rows, both countries' registers, the area hatched on the atlas {#contested-areas}
+- [x] Land two states each count as their own, held as data with no country named in code: a contest may be an area whose sides are two packs' units, every side claiming it in a quoted text of its own, listed alphabetically in the reader's language. Crimea, Sevastopol and the Donetsk, Luhansk, Zaporizhzhia and Kherson regions compared on five of the six questions, Ukraine's side from its Constitution on the Verkhovna Rada's site (Art. 2, 73, 133, 134; 4 and 25; 33; 65; 93), the Russian Federation's from its Constitution (Art. 65, 67; 6; 27; 59; 104) and each federal constitutional law's Art. 3 in Garant's consolidated copy; each side's unit page names the other claimant and links the comparison {#contested-areas}
+- [ ] Who administers which part of that land, as `administers` rows from a source that reports it (the extent differs by area and has changed), the area hatched on the atlas, and the Russian Federation's texts read from the official publication portal once it answers Solon's reader {#contested-areas-administers}
+- [ ] Taxes on both sides of those areas: Ukraine's Tax Code from the Rada's open data and the Russian Federation's from a copy that publishes it openly, the same three rates the other comparisons ask {#contested-areas-taxes}
 - [x] Layered regimes, where law applies by zone and by who a person is (shape C, design §5.2): a side names its own place or its own names, the zones it governs and the quoted words its role rests on; a contest names the zones a source draws and how others (UN Security Council resolutions) describe the place, attributed. The West Bank (Areas A, B and C and each side's jurisdiction from the Interim Agreement of 1995), East Jerusalem, the Gaza Strip (the Board of Peace as resolution 2803 (2025) names it) and the Golan Heights, each against the State of Palestine's Amended Basic Law, Israel's Basic Laws and Syria's Constitutional Declaration of 2025, every page re-read weekly (PDFs by their text layer) {#contested-layers}
 - [x] Israel's localities as places, from its Central Bureau of Statistics' locality file on data.gov.il (`pnpm run places:il-cbs-localities`): 7 districts and 1,267 localities, 127 of them in the file's Judea and Samaria Area {#contested-il-localities}
 - [ ] A second reader for the shape C comparisons (design §6 step 5 asks for two before they are shown; they shipped at the owner's request of 2026-12-01 with one) {#contested-layers-review}
@@ -181,6 +183,56 @@ use.
 - [x] The globe names the world: countries, first-level subdivisions (Natural Earth 1:10m, public domain) and every place of 1,000 people or more (GeoNames, CC BY 4.0), placed without overlap and revealed by zoom, loaded a country at a time; zoom where you point; built by `pnpm run geography:world` {#places-globe}
 - [ ] Second-level subdivisions (districts, counties) from geoBoundaries, loaded a country at a time like the first level, and villages under 1,000 people (GeoNames cities500). geoBoundaries carries a licence per country (Public Domain for the United States, swisstopo's terms for Switzerland, "Data license Germany – Attribution – Version 2.0" for Germany, read from its API on 2026-11-09), so each country's licence is read against the policy before its file is built, not the set loaded in bulk {#places-globe-more}
 - [ ] Every state's counties, and each state's own income tax beside the federal one {#places-us-states}
+
+### Ukraine, Russia, Belarus, the Baltic states, the Koreas and Singapore {#places-east}
+
+Each country as a pack of its own, from its own register where one could be read, taking its
+country and the ISO 3166-2 places over from the world pack (same rows, old paths redirecting).
+Read on 2026-12-01; every source is named on the source in `src/lib/config/places/sources.ts`.
+
+- [x] Ukraine: its 27 regions (the Autonomous Republic of Crimea, 24 oblasts, Kyiv and Sevastopol), 136 raions and 1,772 territorial communities from the KATOTTH codifier, as changed by order No. 1321 of 7 July 2026 {#places-ua}
+- [x] Russia: the 89 subjects Art. 65 of the Constitution lists, each with the Federal Tax Service's subject code (the Nenets Autonomous Okrug has none there) {#places-ru}
+- [ ] Russia's municipal level and its OKATO/OKTMO codes from Rosstat, and Art. 65 from the official publication portal; neither rosstat.gov.ru nor publication.pravo.gov.ru answered Solon's reader, and the codes were found only on an unofficial mirror, so none are used {#places-ru-oktmo}
+- [x] Latvia: its 7 state cities and 35 municipalities, and their towns and parishes, from the Central Statistical Bureau's ATVK (CC0), changes to 22 August 2026 {#places-lv}
+- [x] Lithuania: its 60 municipalities and 10 counties by Statistics Lithuania's codes {#places-lt}
+- [ ] Lithuania: each municipality in its county, from a source that states it (the Register of Addresses, which refused Solon's reader), and Statistics Lithuania's own terms of use in place of the facts-only licence entry (its site answered 403) {#places-lt-nesting}
+- [x] Belarus: its 6 regions, the city of Minsk and 118 districts, from Wikidata {#places-by}
+- [ ] Belarus from its own register: SOATO codes from Belstat or the National Cadastral Agency's register of administrative-territorial units, none of which answered Solon's reader {#places-by-register}
+- [x] South Korea: its 16 provinces and metropolitan cities (as the register stands since 전남광주통합특별시 began on 1 July 2026), 229 cities, counties and districts, and 39 districts of cities, from the Ministry of the Interior and Safety's legal-dong code register {#places-kr}
+- [x] North Korea: its 9 provinces and 4 cities with an ISO 3166-2 code, from Wikidata, with their Korean names {#places-kp}
+- [ ] North Korea from a register of its own, or from the Ministry of Unification's description of it; neither naenara.com.kp, kcna.kp nor nkinfo.unikorea.go.kr answered Solon's reader {#places-kp-register}
+- [x] Singapore: its 5 Community Development Council districts, from Wikidata, named as the People's Association names them {#places-sg}
+- [ ] Singapore: the Act and the order that define the districts, and the 55 planning areas of the URA Master Plan (data.gov.sg, Singapore Open Data Licence) as places of their own; Singapore Statutes Online refused Solon's reader (403) {#places-sg-law}
+- [ ] The Republic of Korea's Constitution and laws from law.go.kr's open API (it needs a registered key), the DPRK's from any faithful copy, Singapore's from Singapore Statutes Online once it answers; and their routes {#law-kr-kp-sg}
+- [x] Ukraine's and Russia's constitutions held, with their routes: Ukraine's from the Constitutional Court's copy (to the 2019 amendments; routes `ua-bill`, `ua-constitution`, `ua-referendum`: Art. 93, 154 to 157, 72 and 74), Russia's from ru.wikisource.org's copy (routes `ru-bill`, `ru-constitution`, the Russian Public Initiative) {#law-ua-ru-held}
+- [ ] Latvia's, Lithuania's and Belarus's constitutions loaded from their official publishers, chosen in the plan: likumi.lv (Latvijas Vēstnesis), the Seimas's own page, and pravo.by (with the amendments of 27 February 2022). Local dry runs cut them into 117, 155 and 177 provisions; the production load is by hand, like every publisher's (`law-text.yml`, source `plan-constitutions`) {#law-lv-lt-by-constitutions}
+- [ ] Their official routes read from those constitutions with the provision cited, as for Ukraine and Russia {#law-lv-lt-by-routes}
+- [ ] Each of the eight countries' national registers, in the plan's order (`law-national-registers`)
+
+### The Netherlands and Belgium {#places-benelux}
+
+Each country as a pack of its own, taking its country and the ISO 3166-2 places over from the
+world pack. Read on 2026-12-01; every source is named on the source in
+`src/lib/config/places/sources.ts`.
+
+- [x] The Netherlands: its 12 provinces and 342 municipalities of 2026 from Statistics Netherlands' "Gebieden in Nederland 2026" (CC BY 4.0), and Bonaire, Sint Eustatius and Saba as public bodies {#places-nl}
+- [ ] The Netherlands' municipalities of 1 January 2027 from "Gebieden in Nederland 2027" (86438NED), on that day {#places-nl-2027}
+- [ ] Amsterdam's stadsdelen as places within it: the city's register of areas (api.data.amsterdam.nl, `gebieden/stadsdelen`) answers and lists nine, but states no licence there, so they wait for the city's terms of use {#places-nl-stadsdelen}
+- [x] Belgium: its 3 regions, 10 provinces, 43 administrative arrondissements and 565 municipalities (after the mergers of 1 January 2025) as Statbel's be.STAT nests them, with the NIS codes of Eurostat's LAU 2026 list; the Flemish, French and German-speaking Communities overlapping the municipalities of their language areas {#places-be}
+- [ ] Belgium from Statbel's own REFNIS file and terms of use, in place of be.STAT, Eurostat and the facts-only licence entry: statbel.fgov.be answered Solon's reader with a CAPTCHA {#places-be-refnis}
+
+### Brazil, Argentina and Chile {#places-south-america}
+
+Each country as a pack of its own, taking its country and the ISO 3166-2 places over from the
+world pack. Read on 2026-12-01; every source is named on the source in
+`src/lib/config/places/sources.ts`.
+
+- [x] Brazil: its 26 states, the Federal District, 5,569 municipalities and the state district of Fernando de Noronha, from IBGE's localities API {#places-br}
+- [ ] Brazil: IBGE's own terms of use in place of the facts-only licence entry; www.ibge.gov.br answered Solon's reader with 403 {#places-br-terms}
+- [x] Argentina: its 23 provinces and the Autonomous City, 512 departments and partidos, the City's 15 comunas and 1,877 local governments, from IGN's units in the Georef API (CC BY 4.0) {#places-ar}
+- [ ] Argentina: the local governments of Santa Cruz and Santiago del Estero, which IGN's list does not hold, from each province's own register; and each local government nested in its department where the province's law says which {#places-ar-local}
+- [x] Chile: its 16 regions, 56 provinces and 345 communes by CUT code, from the Library of the National Congress's vector maps {#places-cl}
+- [ ] Chile: SUBDERE's own CUT list, for the spelling BCN leaves without accents ("Los Angeles", "Los Alamos"); www.subdere.gov.cl answered 418 {#places-cl-subdere}
 
 ### Scope and order: what we load, where, and why {#law-scope}
 
@@ -306,8 +358,8 @@ Changing the law
 
 Statistics
 - [ ] A named list of series for Liechtenstein, each with its publisher and date. The World Bank's
-      API answers the box HTTP 403, so its series are read daily from a GitHub runner instead
-      (`fetchFrom: "runner"`, 2026-11-12); loaded once that run has applied them
+      series are read by the box's hourly worker again since 2026-12-01 (its API refused the box
+      from 2026-11-10, and the GitHub runner that read it instead stopped on 2026-11-15)
 - [ ] The tax model's rates read against the published tariff, with the article
 
 Keeping it true

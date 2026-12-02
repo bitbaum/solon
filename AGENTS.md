@@ -67,7 +67,7 @@ Read `README.md` for what the product is. This file is how to work in the repo.
 ```bash
 pnpm run dev          # next dev (localhost:3000)
 pnpm run build        # next build (standalone) — no codegen step, Drizzle types come from the schema
-pnpm run verify       # format:check + lint + typecheck + design:check + check:places-literals + check:cycles + test:coverage — run before every commit
+pnpm run verify       # format:check + lint + typecheck + design:check + check:messages + check:places-literals + places:world-countries --check + check:cycles + test:coverage — run before every commit
 pnpm run test         # the same tests without the coverage report, for a quick loop
 ```
 
@@ -300,8 +300,11 @@ that can hold value is the thing a vote is about.
 
 ## Language
 
-**Five languages: English, German, French, Italian, Russian** — `next-intl`, the
-fleet's choice for i18n (fleet `STACK.md`; evig, hirnli and four others use it).
+**Eight languages: English, German, French, Italian, Russian, Chinese
+(Simplified), Japanese, Korean** — `next-intl`, the fleet's choice for i18n
+(fleet `STACK.md`; evig, hirnli and four others use it). Chinese, Japanese and
+Korean were translated by a model on 2026-12-01 and have not yet been read by
+a native speaker; their essays stay pending, as for every language.
 
 - `src/i18n/routing.ts` is the one list of locales. English is the source and
   the default: unprefixed (`/hire`); the others are prefixed (`/de/hire`). The
@@ -310,6 +313,14 @@ fleet's choice for i18n (fleet `STACK.md`; evig, hirnli and four others use it).
   `t()` keys against `en.json`, so a misspelt or missing key fails typecheck.
 - `src/i18n/__tests__/parity.test.ts` fails if a language lacks a key English
   has, has one English lacks, drops a `{placeholder}`, or leaves a string empty.
+- `pnpm run check:messages` (`@bitbaum/langkit`, in `verify`) reads every
+  message as ICU and fails on what the parity test cannot see: a `<tag>` or
+  argument English has and a language drops, and a plural without the forms
+  its language needs (Russian: `one`, `few`, `many`, `other`). It and the
+  parity test leave out the same pending namespaces, per language
+  (`src/i18n/pending.ts`; `Amend` outside `AMEND_LOCALES`). An
+  ASCII apostrophe directly before `<` or `{` opens an ICU quote and the tag
+  renders as text (`L'<a>…` shows `L<a>…`): write the typographic `’`.
 - Pages move under `src/app/[locale]/`; API routes stay outside it. Link with
   `Link` / `useRouter` / `redirect` from `@/i18n/navigation`, never `next/link`,
   or a German reader clicks into English.
@@ -329,6 +340,10 @@ fleet's choice for i18n (fleet `STACK.md`; evig, hirnli and four others use it).
   skeleton to fill), and `src/lib/i18n/__tests__/config-texts.test.ts` fails
   while any text a translated page shows lacks a language.
 - German uses Swiss spelling (ss, never ß).
+- `NEUTRAL_COPY_TERMS` (`src/lib/config/places/neutral-terms.ts`) lists, per
+  language, the words that take a side about a place; Chinese, Japanese and
+  Korean terms match anywhere in a text (`MATCHES_ANYWHERE`), since those
+  languages run words together. A new language needs its list before it ships.
 
 **The one habit that matters:** never assemble a sentence by concatenation.
 `"You have " + n + " votes"` cannot be translated; `You have {n} votes` can.

@@ -238,7 +238,8 @@ export const metricSchema = z.object({
           /**
            * The adapter that reads this series for every country it covers. The World Bank's and
            * the OECD's sources are built from the metrics that name them (sources.ts), so a new
-           * statistic there is its metric alone; Eurostat's are built from the budget taxonomies.
+           * statistic there is its metric alone; Eurostat's are built from the budget taxonomies
+           * and, for a place's population, area and output, from regional-metrics.ts.
            * A figure is credited to this series where this adapter read it, else to the source
            * that supplied it (a country's own statistics office).
            */

@@ -789,6 +789,7 @@
       "kicker": "Pays ou territoire",
       "claimed": "S'administre lui-même et n'est pas membre des Nations unies. <link>{claimant}</link> le considère comme une partie de son territoire.",
       "claimedBy": "<link>{claimant}</link> le considère comme une partie de son territoire.",
+      "alsoClaimed": "<link>{claimant}</link> compte aussi cette terre dans son territoire, dans son propre texte.",
       "notYet": "Solon ne tient pas encore les lieux de {place}.",
       "coverage": "Ce que Solon couvre jusqu'ici",
       "metaDescription": "{place} sur Solon : le droit que Solon y tient et les lieux qu'il contient.",
@@ -832,8 +833,9 @@
       "kicker": "Droit contesté",
       "title": "{place} : deux ordres juridiques",
       "intro": "{place} se gouverne lui-même ; {claimant} le considère comme une partie de son territoire. Voici ce que dit le texte de chaque côté sur les mêmes questions, cité et sourcé. Solon ne dit pas qui a raison.",
+      "introArea": "{claimants} comptent chacun {place} dans leur propre territoire, chacun dans son propre texte. Voici ce que dit le texte de chaque partie sur les mêmes questions, cité et sourcé. Solon ne dit pas qui a raison.",
       "indexTitle": "Lieux contestés : comparer le droit",
-      "indexIntro": "Des lieux qui se gouvernent eux-mêmes tandis qu'un autre État les considère comme une partie de son territoire. Chacun ouvre les deux ordres juridiques côte à côte, question par question, dans les mots de chaque côté.",
+      "indexIntro": "Des lieux qui se gouvernent eux-mêmes tandis qu'un autre État les considère comme partie de son territoire, et des terres que deux États comptent chacun comme les leurs. Chacun met les droits côte à côte, question par question, dans les mots de chaque partie.",
       "claimedBy": "Revendiqué par {claimant}",
       "compare": "Comparer son droit avec celui de {claimant}, question par question",
       "progress": "Pour l'instant, {compared} questions sur {topics} ont des mots des deux côtés.",
@@ -852,7 +854,7 @@
       "actTitle": "Proposer une modification",
       "actIntro": "Vous trouvez la règle d'un côté meilleure, ou voulez changer une loi ? Ouvrez la loi dans Solon, choisissez l'article et écrivez les mots que vous voulez : ils apparaissent en modification du texte publié, d'autres peuvent les soutenir, et la page dit comment cette loi est officiellement modifiée. Le soutien ici est une preuve, jamais une loi.",
       "methodTitle": "Comment cette comparaison est faite",
-      "method": "Chaque ligne est une citation d'une page que quelqu'un a ouverte, avec le jour de lecture ; l'original figure à côté de toute traduction, et un programme relit chaque page chaque semaine et signale les mots disparus. Les questions sont les mêmes pour chaque lieu. Le côté qui gouverne vient toujours en premier, puis celui qui revendique. Là où rien n'a été lu, la page le dit.",
+      "method": "Chaque ligne est une citation d'une page que quelqu'un a ouverte, avec le jour de sa lecture ; l'original figure à côté de toute traduction, et un programme relit chaque page chaque semaine et signale les mots disparus. Les questions sont les mêmes pour chaque lieu. La partie qui gouverne vient toujours en premier, puis celle qui revendique ; là où deux États revendiquent chacun la terre, ils sont classés par ordre alphabétique. Là où rien n'a encore été lu, la page le dit.",
       "all": "Tous les lieux contestés",
       "proposeChange": "Proposer une modification de cet article",
       "money": {
@@ -917,10 +919,12 @@
     "figures": {
       "title": "Mesuré",
       "intro": "Où se situe {place} sur des chiffres publiés pour presque chaque pays. Chacun ouvre sa série et sa source.",
+      "introPart": "{place} dans les statistiques officielles. Chaque chiffre ouvre sa série, à côté des autres lieux qui l'ont, et sa source.",
       "groups": {
         "state": "Ce que l'État prélève et dépense",
         "governance": "Comment il est gouverné, mesuré",
-        "safety": "Sécurité"
+        "safety": "Sécurité",
+        "size": "Population, superficie et production"
       },
       "position": "Plus élevé que dans {percent} % de {count} autres pays en {year}",
       "trend": "{label} depuis {from}",
@@ -930,7 +934,11 @@
     },
     "change": {
       "title": "Comment son droit est modifié",
-      "intro": "Les voies officielles par lesquelles les personnes auxquelles il s'applique, et pas seulement le législateur, peuvent modifier le droit ici, d'après les dispositions qui les fixent."
+      "intro": "Les voies officielles par lesquelles les personnes auxquelles il s'applique, et pas seulement le législateur, peuvent modifier le droit ici, d'après les dispositions qui les fixent.",
+      "localTitle": "Comment une partie de {place} obtient davantage de voix",
+      "localIntro": "Les voies par lesquelles un État fédéré, une région, une île ou une commune obtient davantage de compétences propres, un statut ou un vote qui lui est propre, selon le droit du pays lui-même.",
+      "examplesTitle": "Lieux qui en ont pris une",
+      "exampleSource": "le texte"
     },
     "recent": {
       "title": "Ce qui a changé récemment",
@@ -1076,6 +1084,19 @@
       "noSplit": "Pas encore assez de personnes de {place} se sont prononcées.",
       "declare": "Dire comment vous répartiriez la vôtre",
       "caveat": "Une répartition ou un don ne change jamais ce que la loi prélève ni où cela va."
+    },
+    "tasks": {
+      "title": "Ce dont les habitants de {place} ont le plus souvent besoin",
+      "lead": "Chaque fois avec l’office qui s’en charge, comment faire, ce que cela coûte et par où commencer, d’après la page officielle que chacune cite.",
+      "fee": "Coût",
+      "time": "Quand",
+      "source": "D’après les pages officielles que cite chaque démarche, lues le {date}. Autre chose ? Demandez ci-dessous."
+    },
+    "administration": {
+      "title": "Qui dirige {place}",
+      "lead": "Les départements de la ville, qui les dirige et les offices qui en dépendent, tels que la ville les présente.",
+      "offices": "{count, plural, one {# office} other {# offices}}",
+      "source": "Tels que la ville les présente, lu le {date}."
     }
   },
   "AuthError": {
@@ -2319,7 +2340,7 @@
         "title": "Ossétie du Sud",
         "status": "L'Ossétie du Sud s'administre elle-même et n'est pas membre des Nations unies. La Géorgie la considère comme une partie de son territoire. Solon enregistre les deux et ne dit pas qui a raison.",
         "why": "Peu d'éditeurs extérieurs la couvrent ; l'essentiel de ce qu'on peut savoir vient de ses propres autorités, et Solon l'enregistre comme leur version. Elle montre ce que fait Solon là où les sources sont rares : garder ce qui est publié, dire de qui cela vient et signaler ce qui manque.",
-        "sources": "L'<geostat>office statistique</geostat> de la Géorgie indique qu'à partir de 1994 ses chiffres ne couvrent pas le territoire, qu'il appelle la région de Tskhinvali. Le propre <ugosstat>office statistique</ugosstat> de l'Ossétie du Sud publie un recueil chaque année et chaque trimestre ; l'édition 2025 a été mise en ligne le 24 juin 2026.",
+        "sources": "L’<geostat>office statistique</geostat> de la Géorgie indique qu’à partir de 1994 ses chiffres ne couvrent pas le territoire, qu’il appelle la région de Tskhinvali. Le propre <ugosstat>office statistique</ugosstat> de l’Ossétie du Sud publie un recueil chaque année et chaque trimestre ; l’édition 2025 a été mise en ligne le 24 juin 2026.",
         "items": {
           "law": {
             "name": "Son droit",
@@ -2709,5 +2730,42 @@
         "link": "Engager Solon"
       }
     }
+  },
+  "StartBusiness": {
+    "metaTitle": "Se mettre à son compte ou fonder une société — Solon",
+    "metaDescription": "Les étapes dans l’ordre, pour la forme choisie : ce que chacune coûte et prend, la loi sur laquelle elle repose, où elle se fait, et comment la même chose se compare ailleurs.",
+    "kicker": "Créer une entreprise · {place}",
+    "title": "Se mettre à son compte ou fonder une société",
+    "lead": "Chaque office publie sa propre partie sur son propre site. Voici les étapes dans l’ordre, pour la forme que vous choisissez : ce que chacune coûte et prend, la loi sur laquelle elle repose, et où elle se fait.",
+    "countries": "Pays",
+    "ways": "Formes possibles",
+    "capital": "Capital",
+    "liability": "Qui répond des dettes",
+    "register": "Inscription",
+    "stepsOffices": "Étapes · offices",
+    "knownFees": "Frais connus",
+    "thisForm": "Les étapes ci-dessous concernent cette forme.",
+    "showSteps": "Voir ses étapes",
+    "stepsTitle": "Les étapes : {form}, {place}",
+    "summary": "{steps, plural, one {# étape} other {# étapes}} avec {offices, plural, one {# office} other {# offices}} ; frais connus {fees}.",
+    "summaryUnknown": "{steps, plural, one {# étape} other {# étapes}} avec {offices, plural, one {# office} other {# offices}} ; frais connus {fees}, et {unknown, plural, one {# frais qu’aucune page officielle n’indique} other {# frais qu’aucune page officielle n’indique}}.",
+    "fee": "Frais : {fee}",
+    "time": "Délai : {time}",
+    "routes": "Trouver les voies qui vous sont ouvertes, avec Causius",
+    "law": "La loi sur laquelle cela repose",
+    "helpTitle": "Le faire avec de l’aide",
+    "helpBody": "Causius, l’agent juridique de la flotte, ouvre un dossier ({place}) : il lit ces règles pour votre situation, tient les délais et rédige les formulaires. Vous décidez de ce qui est envoyé ; l’acte du notaire et l’inscription au registre restent de leur ressort.",
+    "helpOpen": "Ouvrir un dossier dans Causius",
+    "officialHelp": "Aide officielle : <link>{name} ↗</link>. {note}",
+    "compareTitle": "La même chose ailleurs",
+    "compareLead": "Ce que la création demande à chaque fondateur, compté de la même façon partout où Solon a un guide : les étapes, les offices concernés et les frais que les offices publient. Une étape d’autorisation, que seuls certains fondateurs franchissent, n’est pas comptée.",
+    "colPlace": "Lieu",
+    "colForm": "Forme",
+    "colSteps": "Étapes",
+    "colOffices": "Offices",
+    "colFees": "Frais connus",
+    "unpublished": "{fees} + {count} non publiés",
+    "asOf": "Offices, frais et délais tels que la page de chaque office les indiquait le {date} ; la loi telle que Solon en détient le texte publié aujourd’hui. Information juridique, pas un conseil juridique.",
+    "noRegion": "Les offices d’une région de {country} ne figurent pas encore sur cette page : les étapes nationales s’appliquent partout."
   }
 }

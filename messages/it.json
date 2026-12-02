@@ -789,6 +789,7 @@
       "kicker": "Paese o territorio",
       "claimed": "Si amministra da sé e non è membro delle Nazioni Unite. <link>{claimant}</link> lo considera parte del proprio territorio.",
       "claimedBy": "<link>{claimant}</link> lo considera parte del proprio territorio.",
+      "alsoClaimed": "<link>{claimant}</link> conta anche questa terra come parte del proprio territorio, nel proprio testo.",
       "notYet": "Solon non raccoglie ancora i luoghi di {place}.",
       "coverage": "Che cosa copre Solon finora",
       "metaDescription": "{place} su Solon: il diritto che Solon vi raccoglie e i luoghi al suo interno.",
@@ -832,8 +833,9 @@
       "kicker": "Diritto conteso",
       "title": "{place}: due ordinamenti",
       "intro": "{place} si governa da sé; {claimant} lo considera parte del suo territorio. Ecco cosa dice il testo di ciascuna parte sulle stesse domande, citato e con le fonti. Solon non dice chi ha ragione.",
+      "introArea": "{claimants} contano ciascuno {place} come parte del proprio territorio, ciascuno nel proprio testo. Ecco che cosa dice il testo di ciascuna parte sulle stesse domande, citato e con le fonti. Solon non dice chi ha ragione.",
       "indexTitle": "Luoghi contesi: confrontare il diritto",
-      "indexIntro": "Luoghi che si governano da sé mentre un altro Stato li considera parte del suo territorio. Ciascuno apre i due ordinamenti fianco a fianco, domanda per domanda, con le parole di ciascuna parte.",
+      "indexIntro": "Luoghi che si governano da sé mentre un altro Stato li considera parte del proprio territorio, e terre che due Stati contano ciascuno come proprie. Ognuno mette i diritti fianco a fianco, domanda per domanda, nelle parole di ciascuna parte.",
       "claimedBy": "Rivendicato da {claimant}",
       "compare": "Confrontare il suo diritto con quello di {claimant}, domanda per domanda",
       "progress": "Finora {compared} domande su {topics} hanno parole di entrambe le parti.",
@@ -852,7 +854,7 @@
       "actTitle": "Proporre una modifica",
       "actIntro": "Pensi che la regola di una parte sia migliore, o vuoi cambiare una legge? Apri la legge in Solon, scegli l'articolo e scrivi le parole che vuoi: sono mostrate come modifica rispetto al testo pubblicato, altri possono sostenerle, e la pagina dice come quella legge viene modificata ufficialmente. Il sostegno qui è una prova, mai una legge.",
       "methodTitle": "Come è fatto questo confronto",
-      "method": "Ogni riga è una citazione da una pagina che qualcuno ha aperto, con il giorno della lettura; l'originale sta accanto a ogni traduzione, e un programma rilegge ogni pagina ogni settimana e segnala le parole scomparse. Le domande sono le stesse per ogni luogo. La parte che governa viene sempre per prima, poi quella che rivendica. Dove non è stato letto nulla, la pagina lo dice.",
+      "method": "Ogni riga è una citazione da una pagina che qualcuno ha aperto, con il giorno in cui è stata letta; l'originale è accanto a ogni traduzione, e un programma rilegge ogni pagina ogni settimana e segnala le parole scomparse. Le domande sono le stesse per ogni luogo. La parte che governa viene sempre prima, poi quella che rivendica; dove due Stati rivendicano ciascuno la terra, sono elencati in ordine alfabetico. Dove non è stato ancora letto nulla, la pagina lo dice.",
       "all": "Tutti i luoghi contesi",
       "proposeChange": "Proporre una modifica di questo articolo",
       "money": {
@@ -910,17 +912,19 @@
       "noConstitution": "Solon non ha ancora la sua costituzione.",
       "allLaw": "Tutto il suo diritto in Solon",
       "routes": "{count, plural, =0 {Solon non sa ancora come il suo diritto viene modificato ufficialmente.} one {# via ufficiale per modificare il suo diritto, con la fonte.} other {# vie ufficiali per modificare il suo diritto, con le fonti.}}",
-      "source": "Dati da <wikidata>Wikidata</wikidata>, letti il {date}; appartenenza dall'<un>elenco delle Nazioni Unite</un>. Ogni tipo di luogo dice cosa fa, non se la sua rivendicazione è fondata.",
+      "source": "Dati da <wikidata>Wikidata</wikidata>, letti il {date}; appartenenza dall’<un>elenco delle Nazioni Unite</un>. Ogni tipo di luogo dice cosa fa, non se la sua rivendicazione è fondata.",
       "rule": "Gli Stati proclamati sono elencati secondo un'unica regola: Wikidata li classifica come micronazioni, non disciolte, con una voce in almeno 30 Wikipedie."
     },
     "photoCredit": "Foto: {author} · {license}",
     "figures": {
       "title": "Misurato",
       "intro": "Dove si colloca {place} su dati pubblicati per quasi ogni paese. Ognuno apre la sua serie e la sua fonte.",
+      "introPart": "{place} nelle statistiche ufficiali. Ogni dato apre la sua serie, accanto agli altri luoghi che lo hanno, e la sua fonte.",
       "groups": {
         "state": "Cosa preleva e spende lo Stato",
         "governance": "Come è governato, misurato",
-        "safety": "Sicurezza"
+        "safety": "Sicurezza",
+        "size": "Popolazione, superficie e produzione"
       },
       "position": "Più alto che in {percent}% di {count} altri paesi nel {year}",
       "trend": "{label} dal {from}",
@@ -930,7 +934,11 @@
     },
     "change": {
       "title": "Come si cambia il suo diritto",
-      "intro": "Le vie ufficiali con cui le persone a cui si applica, non solo il legislatore, possono cambiare il diritto qui, secondo le disposizioni che le stabiliscono."
+      "intro": "Le vie ufficiali con cui le persone a cui si applica, non solo il legislatore, possono cambiare il diritto qui, secondo le disposizioni che le stabiliscono.",
+      "localTitle": "Come una parte di {place} ottiene più voce in capitolo",
+      "localIntro": "Le vie per cui uno Stato federato, una regione, un'isola o un comune ottiene più competenze proprie, uno statuto o un voto proprio, secondo il diritto del Paese stesso.",
+      "examplesTitle": "Luoghi che ne hanno percorsa una",
+      "exampleSource": "il testo"
     },
     "recent": {
       "title": "Cosa è cambiato di recente",
@@ -1076,6 +1084,19 @@
       "noSplit": "Non abbastanza persone di {place} si sono ancora espresse.",
       "declare": "Dire come suddividereste la vostra parte",
       "caveat": "Una suddivisione o un dono non cambiano mai ciò che preleva la legge né dove va."
+    },
+    "tasks": {
+      "title": "Ciò di cui gli abitanti di {place} hanno più spesso bisogno",
+      "lead": "Ognuna con l’ufficio che se ne occupa, come fare, quanto costa e da dove iniziare, secondo la pagina ufficiale che ciascuna cita.",
+      "fee": "Costo",
+      "time": "Quando",
+      "source": "Secondo le pagine ufficiali che ogni pratica cita, lette il {date}. Altro? Chiedi qui sotto."
+    },
+    "administration": {
+      "title": "Chi guida {place}",
+      "lead": "I dipartimenti della città, chi li dirige e gli uffici che ne fanno parte, come li elenca la città.",
+      "offices": "{count, plural, one {# ufficio} other {# uffici}}",
+      "source": "Come li elenca la città, letto il {date}."
     }
   },
   "AuthError": {
@@ -2319,7 +2340,7 @@
         "title": "Ossezia del Sud",
         "status": "L'Ossezia del Sud si amministra da sé e non è membro delle Nazioni Unite. La Georgia la considera parte del proprio territorio. Solon registra entrambe le cose e non dice chi ha ragione.",
         "why": "Pochi editori esterni se ne occupano, quindi gran parte di ciò che si può sapere viene dalle sue stesse autorità, e Solon lo registra come la loro versione. Mostra cosa fa Solon dove le fonti sono scarse: conservare ciò che è pubblicato, dire di chi è e segnalare ciò che manca.",
-        "sources": "L'<geostat>ufficio statistico</geostat> della Georgia dichiara che, dal 1994, i suoi dati non coprono il territorio, che chiama regione di Tskhinvali. L'<ugosstat>ufficio statistico</ugosstat> dell'Ossezia del Sud pubblica una raccolta ogni anno e ogni trimestre; l'edizione 2025 è stata pubblicata il 24 giugno 2026.",
+        "sources": "L’<geostat>ufficio statistico</geostat> della Georgia dichiara che, dal 1994, i suoi dati non coprono il territorio, che chiama regione di Tskhinvali. L’<ugosstat>ufficio statistico</ugosstat> dell’Ossezia del Sud pubblica una raccolta ogni anno e ogni trimestre; l’edizione 2025 è stata pubblicata il 24 giugno 2026.",
         "items": {
           "law": {
             "name": "Il suo diritto",
@@ -2709,5 +2730,42 @@
         "link": "Incaricare Solon"
       }
     }
+  },
+  "StartBusiness": {
+    "metaTitle": "Mettersi in proprio o fondare una società — Solon",
+    "metaDescription": "I passi in ordine, per la forma scelta: quanto costa e quanto dura ciascuno, la legge su cui si fonda, dove si svolge e come la stessa cosa si confronta altrove.",
+    "kicker": "Avviare un’impresa · {place}",
+    "title": "Mettersi in proprio o fondare una società",
+    "lead": "Ogni ufficio pubblica la propria parte sul proprio sito. Ecco i passi in ordine, per la forma che sceglie: quanto costa e quanto dura ciascuno, la legge su cui si fonda e dove si svolge.",
+    "countries": "Paese",
+    "ways": "Forme possibili",
+    "capital": "Capitale",
+    "liability": "Chi risponde dei debiti",
+    "register": "Iscrizione",
+    "stepsOffices": "Passi · uffici",
+    "knownFees": "Emolumenti noti",
+    "thisForm": "I passi qui sotto valgono per questa forma.",
+    "showSteps": "Mostra i suoi passi",
+    "stepsTitle": "I passi: {form}, {place}",
+    "summary": "{steps, plural, one {# passo} other {# passi}} con {offices, plural, one {# ufficio} other {# uffici}}; emolumenti noti {fees}.",
+    "summaryUnknown": "{steps, plural, one {# passo} other {# passi}} con {offices, plural, one {# ufficio} other {# uffici}}; emolumenti noti {fees}, e {unknown, plural, one {# emolumento che nessuna pagina ufficiale indica} other {# emolumenti che nessuna pagina ufficiale indica}}.",
+    "fee": "Emolumento: {fee}",
+    "time": "Durata: {time}",
+    "routes": "Trovare le vie aperte a lei, con Causius",
+    "law": "La legge su cui si fonda",
+    "helpTitle": "Farlo con un aiuto",
+    "helpBody": "Causius, l’agente giuridico della flotta, apre un caso ({place}): legge queste regole per la sua situazione, rispetta le scadenze e redige i moduli. Decide lei che cosa viene inviato; l’atto del notaio e l’iscrizione nel registro restano di loro competenza.",
+    "helpOpen": "Aprire un caso in Causius",
+    "officialHelp": "Aiuto ufficiale: <link>{name} ↗</link>. {note}",
+    "compareTitle": "La stessa cosa altrove",
+    "compareLead": "Che cosa chiede l’avvio a ogni fondatore, contato allo stesso modo in ogni luogo per cui Solon ha una guida: passi, uffici con cui trattare e gli emolumenti che gli uffici pubblicano. Un passo di permesso, che solo alcuni fondatori compiono, non è contato.",
+    "colPlace": "Luogo",
+    "colForm": "Forma",
+    "colSteps": "Passi",
+    "colOffices": "Uffici",
+    "colFees": "Emolumenti noti",
+    "unpublished": "{fees} + {count} non pubblicati",
+    "asOf": "Uffici, emolumenti e tempi come la pagina di ciascun ufficio li indicava il {date}; la legge come Solon ne detiene oggi il testo pubblicato. Informazione giuridica, non consulenza legale.",
+    "noRegion": "Gli uffici di una regione di {country} non sono ancora su questa pagina: i passi nazionali valgono ovunque."
   }
 }

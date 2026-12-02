@@ -84,6 +84,15 @@ export const contestSideSchema = z.object({
   /** The zones the side's role is stated for; left out, the whole place. */
   zones: z.array(keySchema).default([]),
   /**
+   * For land two packs each hold a unit for (an `area` contest): the side's own unit, by one of
+   * its identifiers, and the country (ISO 3166-1) it is a unit of.
+   */
+  unit: z.object({ scheme: keySchema, value: z.string().min(1) }).optional(),
+  country: z
+    .string()
+    .regex(/^[A-Z]{2}$/)
+    .optional(),
+  /**
    * The words the side's role rests on, quoted with the page: where a source says who
    * governs which part and over whom, or what a side regards as its territory. Required for
    * any side the world list does not state by itself.
@@ -97,8 +106,16 @@ export const contestDescriptionSchema = contestQuoteSchema;
 export type ContestDescription = ContestQuote;
 
 export const contestSchema = z.object({
-  /** The place's slug in the world list (`src/lib/config/world.ts`). */
+  /**
+   * The page's slug: a place's slug in the world list (`src/lib/config/world.ts`), or, for an
+   * `area`, the area's own.
+   */
   place: z.string().min(1),
+  /**
+   * Land two packs each hold a unit for, and each side claims (design §4.1, shape B, §5.1): its
+   * name in Solon's words, the same for every side. Absent for a place of the world list.
+   */
+  area: z.object({ names: localizedTextSchema }).optional(),
   /** The parts of the place that sides' roles are stated for, when a source draws any. */
   zones: z.array(contestZoneSchema).default([]),
   /** Who governs, administers and claims it; the order is the order on the page, by role. */
@@ -138,7 +155,21 @@ export function contestProblems(
       problems.push(`contest "${c.place}": a side is declared twice`);
     }
     const ruling = c.sides.filter((s) => s.role !== "claims");
-    if (ruling.length === 0) {
+    if (c.area) {
+      // Every side claims the land in a text of its own; who administers which part is a row
+      // from a source that reports it, not a role.
+      if (ruling.length > 0) {
+        problems.push(`contest "${c.place}": an area's sides claim it; none is said to govern`);
+      }
+      for (const side of c.sides) {
+        if (!side.unit || !side.country) {
+          problems.push(`contest "${c.place}": side "${side.key}" names no unit or country`);
+        }
+        if (!c.provisions.some((p) => p.side === side.key && p.topic === "territory")) {
+          problems.push(`contest "${c.place}": side "${side.key}" states no claim in its own text`);
+        }
+      }
+    } else if (ruling.length === 0) {
       problems.push(`contest "${c.place}": a side governs or administers the place`);
     }
     // Where more than one side governs, each says where or over whom, in a source's words.

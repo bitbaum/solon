@@ -129,11 +129,11 @@ const SECONDARY_WORDS = ["Section", "§"];
 const NUMBER =
   "(\\d+(?:[.-]\\d+)?|premier|première|primo|[IVXLC]+)(?:\\s?(?:º|°|ª|er|ᵉʳ|bis|ter))?";
 const ARTICLE = new RegExp(
-  `^(?:(?:${ARTICLE_WORDS.join("|")})\\s*\\(?${NUMBER}\\)?|(\\d+(?:[.-]\\d+)?)\\.\\s*(?:cikk|straipsnis|pants))(?=[\\s.:)*—–-]|$)`,
+  `^(?:(?:${ARTICLE_WORDS.join("|")})\\s*\\(?${NUMBER}\\)?|(\\d+(?:[.-]\\d+)?)(?:\\.\\s*|\\s+)(?:cikk|straipsnis|pants))(?=[\\s.:)*—–-]|$)`,
   "iu",
 );
 const SECONDARY = new RegExp(
-  `^(?:(?:${SECONDARY_WORDS.join("|")})\\s*\\(?${NUMBER}\\)?|(\\d+(?:[.-]\\d+)?)\\.\\s*(?:cikk|straipsnis|pants))(?=[\\s.:)*—–-]|$)`,
+  `^(?:(?:${SECONDARY_WORDS.join("|")})\\s*\\(?${NUMBER}\\)?|(\\d+(?:[.-]\\d+)?)(?:\\.\\s*|\\s+)(?:cikk|straipsnis|pants))(?=[\\s.:)*—–-]|$)`,
   "iu",
 );
 /** 第一条, 第十二條, 第3条: the CJK article, its number in figures or in kanji. */

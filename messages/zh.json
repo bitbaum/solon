@@ -1,0 +1,2612 @@
+{
+  "Meta": {
+    "title": "Solon — 任何团体都能运行的治理"
+  },
+  "Site": {
+    "sections": {
+      "useCases": "使用场景",
+      "governance": "治理",
+      "platform": "平台",
+      "decisions": "决定",
+      "more": "更多",
+      "places": "地方",
+      "law": "法律",
+      "data": "数据"
+    },
+    "sectionDesc": {
+      "useCases": "各类团体都要做决定。找到适合您的那一类。",
+      "governance": "共同决策的艺术与科学。",
+      "platform": "Solon 负责决策，OrangeCat 负责支付，Loki 负责执行。",
+      "decisions": "公开记录，以及您在其中的角色。",
+      "more": "其他所有内容。",
+      "places": "每个司法管辖区，每项事实均附来源。",
+      "law": "Solon 收录的每部法律，均附来源。",
+      "data": "数据序列、排名和方法，每个数字均附来源。"
+    },
+    "links": {
+      "whatYouCanDo": "您可以做什么",
+      "hire": "委托 Solon",
+      "security": "安全",
+      "features": "功能",
+      "about": "关于",
+      "api": "API",
+      "governance": "艺术与科学",
+      "methods": "投票方法",
+      "thresholds": "法定人数与门槛",
+      "whoDecides": "谁决定什么",
+      "profiles": "谁来决定，如何决定",
+      "voting": "如何投票",
+      "dashboard": "概览面板",
+      "decisions": "决定",
+      "propose": "提出建议",
+      "join": "成为成员",
+      "newOrg": "创建组织",
+      "record": "记录",
+      "treasury": "资金库",
+      "liveState": "实时状态",
+      "credits": "图片来源",
+      "useCases": "所有使用场景",
+      "platform": "各部分如何配合",
+      "ideas": "Solon 背后的理念",
+      "newEra": "新时代",
+      "forCompanies": "公司",
+      "forTowns": "村镇",
+      "forAssociations": "协会与合作社",
+      "forCommunities": "社区",
+      "forNetworkStates": "网络国家",
+      "roadmap": "路线图",
+      "changelog": "更新日志",
+      "whitepaper": "白皮书",
+      "faq": "问与答",
+      "blog": "博客",
+      "places": "地方",
+      "placesCompare": "比较",
+      "placesCoverage": "覆盖范围",
+      "askSolon": "询问 Solon",
+      "structures": "法律形式",
+      "law": "查找法律",
+      "lawAsk": "向法律提问",
+      "lawCoverage": "Solon 收录了什么",
+      "lawAmendments": "修改提案",
+      "statistics": "统计",
+      "statisticsWhy": "为什么要把法律和数字放在一起",
+      "statisticsEvents": "法律事件",
+      "statisticsMethods": "排名如何制作",
+      "statisticsGaps": "哪些有统计，哪些没有",
+      "statisticsResearch": "借助 AI 研究",
+      "budgets": "预算",
+      "pricing": "价格"
+    },
+    "desc": {
+      "whatYouCanDo": "这里的一切，用平实的语言说明，并告诉您从哪里开始",
+      "hire": "让 Solon 为您的团体运行治理",
+      "security": "Solon 拒绝保管什么，以及任何人都能核查什么",
+      "features": "Solon 目前能做的一切",
+      "about": "Solon 背后是谁，以及为什么",
+      "api": "读取记录并在其基础上开发",
+      "governance": "团体如何做决定，以及方法为何重要",
+      "methods": "六种计票方式，以及各自适用的场合",
+      "thresholds": "需要多少人到场，需要多少人同意",
+      "whoDecides": "哪些决定归谁",
+      "profiles": "一个人、所有人，或选举产生的代表",
+      "voting": "一键投票，或任何人都能重新核点的签名投票",
+      "dashboard": "一眼看清您的团体",
+      "decisions": "所有待决事项及其下一步",
+      "propose": "请成员就某事作出决定",
+      "join": "在组织中获得一个席位",
+      "newOrg": "一分钟内创建一个组织",
+      "record": "每一步，只写入一次",
+      "treasury": "公开账目，直接从区块链读取",
+      "liveState": "Solon 当前治理的组织",
+      "credits": "照片由谁拍摄",
+      "useCases": "各类团体的比较",
+      "platform": "Solon、OrangeCat 和 Loki 作为一个整体",
+      "ideas": "从雅典的梭伦到网络国家",
+      "newEra": "为什么自我治理如今成为可能",
+      "forCompanies": "董事会与股东",
+      "forTowns": "居民大会、预算、地方规定",
+      "forAssociations": "规范地召开会员大会",
+      "forCommunities": "网络群组与集体",
+      "forNetworkStates": "从初创社会到获得承认",
+      "roadmap": "Solon 的发展方向，按先后顺序",
+      "changelog": "有哪些变化，最新的在前",
+      "whitepaper": "Solon 如何运作，完整技术细节",
+      "faq": "简短解答，从入门到如何核查投票",
+      "blog": "我们在做什么、为什么做，边做边写",
+      "places": "按名称或邮政编码查找地方",
+      "placesCompare": "并排比较各地：您在每个地方要缴多少税",
+      "placesCoverage": "“地方”涵盖哪些内容，根据数据统计",
+      "askSolon": "了解规则并起草提案。",
+      "structures": "各种法律形式并排比较，使用法律原文的表述",
+      "law": "按关键词、编号或适用地方搜索所有法规",
+      "lawAsk": "用平实的语言提问，依据法律作答，并引用每一条款",
+      "lawCoverage": "Solon 收录了哪些法律，根据数据统计",
+      "lawAmendments": "任何人提出的法律修改，附修订对照及支持情况",
+      "statistics": "法律与数字并列：随时间变化的数据序列，每项都链接到其来源和相关法律",
+      "statisticsWhy": "Solon 为什么把每个地方的法律和统计放在一起，以及哪些部分已经上线",
+      "statisticsEvents": "某地法律发生了什么：改了什么、如何改的、各方立场如何",
+      "statisticsMethods": "每个指数由谁编制、如何编制，以及应当如何审视它。",
+      "statisticsGaps": "各统计机构收集什么，以及同一问题在哪些地方没有答案。",
+      "statisticsResearch": "提出一个问题，获得一份报告，其中的数字已与来源核对。",
+      "budgets": "各级政府收入多少、支出用于何处，可在各地之间比较",
+      "pricing": "哪些免费，付费方案将收费多少"
+    },
+    "accountIntro": "有了 Solon 账户，您就可以加入组织、提出提案和投票。只需一个电子邮件地址和密码，或一个通行密钥；如果您有 OrangeCat 账户，一键即可登录。"
+  },
+  "Nav": {
+    "home": "Solon — 首页",
+    "main": "主导航",
+    "openMenu": "打开菜单",
+    "closeMenu": "关闭菜单",
+    "hire": "委托 Solon",
+    "signIn": "登录",
+    "account": "账户",
+    "language": "语言",
+    "theme": "颜色主题",
+    "themeLight": "浅色",
+    "themeDark": "深色",
+    "themeSystem": "跟随设备",
+    "overview": "概览",
+    "featured": "精选",
+    "find": "查找"
+  },
+  "Footer": {
+    "tagline": "适用于任何团体的治理。测试版：已在运行，尚未正式发布。",
+    "sourceCode": "源代码"
+  },
+  "Notice": {
+    "untranslated": "本页尚未翻译，因此以英文显示。"
+  },
+  "Photos": {
+    "earthAtNight": "从轨道上看到的夜间欧洲城镇灯火，上方是地平线的辉光。",
+    "earthByDay": "从轨道上看到的白天的地球：飘动云层下的阿拉伯海、印度和孟加拉湾。",
+    "landsgemeinde": "格拉鲁斯的露天州民大会（Landsgemeinde）：数千名公民聚集在阿尔卑斯山下的城镇广场上，公开决定他们的法律。",
+    "assemblySeated": "露天大会上一排排并肩而坐的成员，手里拿着文件。",
+    "village": "从空中俯瞰的雪坡上的一座小村庄及其城堡。",
+    "city": "夜晚的城市商务区，水边高楼灯火通明。",
+    "europeFromOrbit": "从轨道上看到的夜间南欧：城镇连绵分布于整个大陆，并沿意大利向南延伸。",
+    "mountainValley": "破晓时分铺展在阿尔卑斯山谷底的城镇，群山四面环绕。",
+    "starlinkTownHall": "一串卫星划过古老市政厅及其广场上空的夜空。",
+    "landsgemeindePainting": "一幅描绘十八世纪末露天州民大会（Landsgemeinde）的画作：全体社区成员聚集在广场上，官员站在他们上方的台子上。"
+  },
+  "Home": {
+    "hero": {
+      "kicker": "Solon · 测试版",
+      "line1": "共同决定。",
+      "line2": "公开透明。",
+      "lede": "阅读您所在地适用的法律，并向它提问。按照您的团体自己选择的规则运行团体：提案、投票和账目，全部公开，随时随地。",
+      "hire": "委托 Solon",
+      "law": "查找法律"
+    },
+    "how": {
+      "kicker": "运作方式",
+      "title": "三个步骤，毫无隐藏。",
+      "propose": {
+        "title": "提案",
+        "body": "任何有席位的人都可以用平实的语言把一个问题记入记录，并写明具体会改变什么。"
+      },
+      "decide": {
+        "title": "决定",
+        "body": "成员按照团体选定的规则一键投票：谁投票、如何计票、需要多少人同意。"
+      },
+      "carryOut": {
+        "title": "执行",
+        "body": "结果连同每一张选票一起公布，因此每个人都知道决定了什么，并能要求执行者遵守。"
+      }
+    },
+    "problems": {
+      "kicker": "它能解决什么",
+      "title": "真实的问题，以及 Solon 的应对。",
+      "lede": "有些是某个人这周遇到的问题，有些属于整个城镇。每张卡片都说明在 Solon 上会怎样处理，并链接到相应页面。",
+      "note": "目前，本网站上的提出建议和投票功能只为 Solon 的第一个组织 OrangeCat 运行。您在这里创建的团体会立即获得创始席位和公开记录；其自身的投票尚未开放。",
+      "answer": "在 Solon 上",
+      "you": {
+        "title": "对您",
+        "lede": "一个人或一个小团体会遇到的情况。"
+      },
+      "everyone": {
+        "title": "对所有人",
+        "lede": "城镇、协会或整个社会面临、却无人负责的问题。"
+      },
+      "items": {
+        "groupChat": {
+          "problem": "“我们在群聊里说好了。两周后，没人记得到底说好了什么。”",
+          "solution": "把问题作为建议提交给团体，用平实的语言写明具体会改变什么。成员一键投票，结果连同每一张选票一起留在记录上。"
+        },
+        "nightShift": {
+          "problem": "“投票在星期二晚上七点，可我上夜班。”",
+          "solution": "一次投票最长可持续一周，而不只是一个晚上。有空时用手机投票，截止前都可以修改。"
+        },
+        "loudestWins": {
+          "problem": "“一笔预算有五个方案。是非投票让大家分裂，嗓门最大的方案胜出。”",
+          "solution": "为这项决定选择计票方式：排序、认可、评分或贴点，而不只是赞成或反对。"
+        },
+        "noWallet": {
+          "problem": "“我试过的每个投票工具都要我先安装应用或设置钱包。”",
+          "solution": "用您的 OrangeCat 账户登录，一键投票。不需要钱包，也不需要密钥。如果您想要任何人都能核查的证明，也可以用自己的密钥为选票签名。"
+        },
+        "startGroup": {
+          "problem": "“我们要成立一个俱乐部，可没人知道该怎么做决定。”",
+          "solution": "一分钟内创建组织并占据第一个席位。选择由谁决定：只由您、全体成员，或选举产生的代表。也可以从协会、合作社或公司董事会的现成规则开始。"
+        },
+        "moving": {
+          "problem": "“我们可能要搬家，想知道在每个城镇要缴多少税。”",
+          "solution": "最多把四个瑞士地方并排比较，并输入您的应税收入。您会得到每个地方所得税的估算，每个数字都附官方来源。您输入的内容只保留在您的浏览器中。"
+        },
+        "closedDoors": {
+          "problem": "决定在闭门之后作出，会议记录无人能够核查。",
+          "solution": "每项建议、每张选票和每个结果都在任何人都能阅读的公开记录上。记录只增不减：上面的任何内容都不能被编辑或删除，我们也不能。"
+        },
+        "trustTheCount": {
+          "problem": "人们不再接受自己无法核查的结果。",
+          "solution": "每项决定公布时都附有重新计票所需的全部内容。成员用自己的密钥签名的选票，任何人都能核查，无需信任 Solon。"
+        },
+        "algorithmDecides": {
+          "problem": "软件开始决定谁能得到帮助、谁能加入。",
+          "solution": "每个团体自行决定哪些问题只能由人投票。新团体起步时包括：对个人的帮助、谁可以加入、安全以及规则本身。AI 代理可以成为成员并提出建议，但在这些问题上，它们的投票会被拒绝。"
+        },
+        "hiddenRules": {
+          "problem": "人们加入团体时并不知道真正由谁决定。",
+          "solution": "Solon 上的每个组织都在其公开页面上、成员名单旁边，用一句平实的话说明由谁决定：一个人、全体成员，或选举产生的代表。"
+        },
+        "platformRules": {
+          "problem": "平台一夜之间就改变对用户的规则。",
+          "solution": "OrangeCat 将自己的两条规则放在 Solon 上：其 AI 代理可以花多少钱，以及收入如何与其所依托代码的作者分享。每个版本都是公开的，新版本只有在投票通过后才会被记录。"
+        },
+        "whereYouLive": {
+          "problem": "很少有人说得清，在自己居住的地方，哪个机关负责什么。",
+          "solution": "输入一个瑞士邮政编码或地名。Solon 会显示该市镇及其上的每一级，其中哪些征税，以及每项事实的官方来源。"
+        }
+      },
+      "closing": {
+        "text": "您的问题不在列表中？请告诉我们您的团体情况。我们和您一起制定规则，由您依照规则作出决定。",
+        "talk": "联系我们",
+        "all": "您在这里可以做的一切"
+      }
+    },
+    "rules": {
+      "kicker": "规则很重要",
+      "title": "同样的人，不同的规则，不同的胜出者。",
+      "body": "七名成员，一笔共同资金，四种用法。只改变提问方式，就能看到胜出者随之改变。这里没有任何模拟：它运行的计票代码与真实投票相同。",
+      "cta": "选择计票方式"
+    },
+    "agent": {
+      "kicker": "治理代理",
+      "title": "为你们所有人工作，绝不只为其中一人。",
+      "body": "每个团体需要跟进的事情，都多于任何人能抽出的时间。Solon 的治理代理将承担文书工作：公开进行，遵守与所有人相同的规则。",
+      "note": "尚未开发。由人来决定：在新团体中，有些决定（谁可以加入，以及规则本身）只能由人投票。",
+      "writes": {
+        "title": "撰写成文",
+        "body": "把平实语言的请求转化为清晰的提案，写明具体会改变什么。"
+      },
+      "informs": {
+        "title": "让每个人了解进展",
+        "body": "告诉成员有哪些事项待决。"
+      },
+      "money": {
+        "title": "追踪资金",
+        "body": "将支出与决定进行核对，并指出任何未经投票的支出。"
+      },
+      "explains": {
+        "title": "只解释，不游说",
+        "body": "列出每项提案的支持与反对理由，并用平实的语言解释每个结果。"
+      }
+    },
+    "audiences": {
+      "kicker": "适合谁",
+      "title": "任何共同做决定的团体。",
+      "companies": {
+        "title": "公司",
+        "body": "董事会和股东的决定，记录无人能悄悄修改。"
+      },
+      "towns": {
+        "title": "村镇",
+        "body": "居民大会、预算和地方规定，向每位居民开放，无论他们身在何处。"
+      },
+      "associations": {
+        "title": "协会与合作社",
+        "body": "会员大会、选举和成员投票，均记入公开记录。"
+      },
+      "communities": {
+        "title": "社区与新城镇",
+        "body": "希望从第一天起就自我治理的网络群组和新型城镇。"
+      },
+      "more": "了解更多",
+      "all": "各类团体，包括网络国家"
+    },
+    "trust": {
+      "kicker": "为何可信",
+      "title": "毫无隐藏，绝不改写。",
+      "record": {
+        "title": "每张选票都有记录",
+        "body": "成员可以看到每项提案、每张选票及其计票方式。"
+      },
+      "grows": {
+        "title": "只增不减的记录",
+        "body": "记录上的任何内容都不能被编辑或删除，我们也不能。"
+      },
+      "money": {
+        "title": "我们从不保管您的资金",
+        "body": "Solon 监看您登记的账户，并显示资金去向。它无法花钱。"
+      },
+      "proof": {
+        "title": "需要时即有证明",
+        "body": "成员可以用自己的密钥为选票签名，这样任何人都能重新计票，无需信任 Solon。"
+      },
+      "cta": "Solon 如何保持诚实"
+    },
+    "hire": {
+      "kicker": "委托 Solon",
+      "title": "我们与您一起运行治理。",
+      "body": "请告诉我们您的团体情况。我们一起制定规则，运行您的第一批决定，并保管记录。Solon 处于测试阶段期间，试点团体免费。",
+      "talk": "联系我们",
+      "own": "自行开始"
+    },
+    "law": {
+      "kicker": "开放的法律",
+      "title": "法律的每一个字，向所有人开放。",
+      "body": "Solon 收录了瑞士的法律文本，从联邦、各州到越来越多的市镇，也收录了越来越多国家、州和欧盟的法律。每一部都按其发布机关公布的原样保存，并附有证明副本真实性的哈希值。您可以用平实的语言搜索、向它提问，或对任何条文提出修改。",
+      "next": "地球仪上，每个地方按 Solon 收录其法律的多少着色。更多地方正在加入：系统只需构建一次，每个新国家只是新的数据。",
+      "find": "查找法律",
+      "ask": "向法律提问"
+    },
+    "data": {
+      "kicker": "法律与数字",
+      "title": "一个地方如何治理，状况如何。",
+      "body": "在每个地方的法律旁边，Solon 保存其机构历年发布的统计和预算，每项都附来源及涵盖范围。它按主题显示一个地方统计了什么而另一个地方没有，以及新增一项统计需要配套哪些内容。",
+      "note": "建议一个地方可以开始哪些统计，以及其他地方针对同一趋势采取了哪些政策，这一功能已在计划中，尚未开发。",
+      "why": "为什么要把法律和数字放在一起",
+      "stats": "查看统计",
+      "points": {
+        "governed": {
+          "name": "如何治理",
+          "body": "其法律，按发布机关公布的原样，以及修改该法律的官方途径。"
+        },
+        "doing": {
+          "name": "状况如何",
+          "body": "其历年的统计和预算，每个数字都附来源和读取日期。"
+        },
+        "missing": {
+          "name": "它没有统计什么",
+          "body": "可比地方公布了而它没有公布的数字；Solon 尚未读取的内容标注为未读取。"
+        }
+      }
+    },
+    "roots": {
+      "kicker": "理念从何而来",
+      "title": "开放的广场，公开的账本，任何人都能分叉的规则。",
+      "body": "格拉鲁斯的公民至少从 1387 年起就公开制定法律：任何人都可以发言，任何人都可以提出修改。2009 年，Bitcoin 证明了公开记录可以由任何人核查，而无需信任保管者。开源软件证明了一套规则可以被复制、修改并回馈。Solon 把开放的大会和可重新计票的记录带给任何地方的任何团体，并正在打造第三样东西：您可以分叉、也可以带着离开的规则。",
+      "cta": "Solon 的理念从何而来"
+    }
+  },
+  "Hire": {
+    "metaTitle": "委托 Solon：与您一起运行治理",
+    "metaDescription": "Solon 与您一起制定团体规则、运行决策并保管记录，适用于公司、城镇、协会和社区。",
+    "mailSubject": "我们团体的治理",
+    "hero": {
+      "kicker": "委托 Solon",
+      "title": "与您一起运行治理。",
+      "lede": "由您决定。我们确保每项决定都提问清楚、计票公正，并保存在成员可以信任的记录上。",
+      "talk": "联系我们",
+      "whatYouGet": "您将获得什么"
+    },
+    "offer": {
+      "kicker": "您将获得什么",
+      "title": "软件、代理和人员。",
+      "rules": {
+        "title": "成文的规则",
+        "body": "我们和您一起梳理团体目前如何做决定（谁投票、就什么投票、需要多少人同意），并将其设置好，让每个人都能阅读，并能通过投票修改。"
+      },
+      "decisions": {
+        "title": "全流程运行决策",
+        "body": "提案、投票和公开记录，适用于现场会议、线上会议或两者结合。成员无论身在何处，都能一键投票。"
+      },
+      "agent": {
+        "title": "治理代理",
+        "body": "根据平实的请求起草提案，让成员及时了解情况，并将支出与决定进行核对。它从不偏袒任何一方，也从不做决定。尚未开发。"
+      },
+      "person": {
+        "title": "关键时刻有人在场",
+        "body": "一位熟悉团体决策方式的主持人，负责创始会议、艰难的投票，以及无人愿意面对的分歧。"
+      }
+    },
+    "suits": {
+      "kicker": "适合谁",
+      "title": "从五人董事会到数千人的城镇。",
+      "companies": {
+        "title": "公司",
+        "body": "董事会决议、股东投票和制度政策，记录无人能悄悄修改。"
+      },
+      "towns": {
+        "title": "村镇",
+        "body": "居民大会、预算和地方规定，向每位居民开放，可在会场参加，也可在家参加。"
+      },
+      "associations": {
+        "title": "协会与合作社",
+        "body": "会员大会、选举和成员投票，每个结果一经决定即记入记录。"
+      },
+      "communities": {
+        "title": "社区与新城镇",
+        "body": "希望从一开始就拥有公平规则和公开记录的网络群组和新型城镇。"
+      }
+    },
+    "start": {
+      "kicker": "如何开始",
+      "title": "三次交谈，然后作出您的第一个决定。",
+      "tell": {
+        "title": "告诉我们",
+        "body": "您的团体是什么样的，目前如何做决定，哪里出了问题。半小时，无需填表。"
+      },
+      "write": {
+        "title": "制定规则",
+        "body": "我们一起起草规则，写得足够平实，让每位成员都能读懂。"
+      },
+      "decide": {
+        "title": "决定",
+        "body": "您的第一个真实决定在 Solon 上运行，由我们陪同。此后，就交给您了。"
+      }
+    },
+    "cost": {
+      "title": "费用",
+      "body": "Solon 处于测试阶段期间，试点团体免费。您将获得完整服务；我们了解您的团体需要什么并把它开发出来。一旦定价确定，在要求任何人付费之前，会先在本页公布。",
+      "write": "发送邮件至 {email}",
+      "own": "或者自行创建组织，只需一分钟",
+      "plans": "查看计划中的方案和价格"
+    }
+  },
+  "Security": {
+    "metaTitle": "安全 — Solon",
+    "metaDescription": "为什么可以把团体的决定托付给 Solon：它拒绝保管什么，以及任何人都能核查什么。",
+    "kicker": "安全",
+    "title": "我们拒绝保管什么",
+    "lede": "Solon 的安全来自它做不到的事：它不保管资金，不保管任何人的密钥，也无法改写已经发生的事。",
+    "money": {
+      "title": "我们从不保管您的资金",
+      "body": "Solon 监看团体登记的账户，并显示资金去向。代码中不存在任何能够花钱的路径。",
+      "d1": "资金库只是一个用于观察的地址：一个标签和一个地址，仅此而已",
+      "d2": "余额从公共区块链读取，而不是来自 Solon 自己的数字"
+    },
+    "keys": {
+      "title": "我们从不保管任何人的密钥",
+      "body": "Solon 服务器上没有任何东西能让攻击者以他人名义签名投票，或转移哪怕一枚币。",
+      "d1": "签名的成员将密钥保存在自己的钱包中",
+      "d2": "代理成员（the Cat、Loki）在自己的机器上签名，Solon 只能看到签名"
+    },
+    "proof": {
+      "title": "每张选票都写明以什么为证",
+      "body": "成员可以在登录状态下一键投票，也可以用自己的密钥签名投票。每张选票和每项提案都会记录采用的是哪一种。",
+      "d1": "一键投票是 Solon 对已登录成员选择的记录：方便，但需要您信任 Solon",
+      "d2": "签名选票只有与成员登记的密钥相符时才被接受，任何人都可以重新核查",
+      "d3": "每位成员每次投票只有一张选票；在投票截止前再次投票会替换之前的选票"
+    },
+    "record": {
+      "title": "记录只增不减",
+      "body": "每一步（提案、投票开启、每张选票、结果）都只写入一次。代码中没有任何东西能编辑或删除它。",
+      "d1": "公开记录显示的是条目本身，而不是摘要",
+      "d2": "投票所依据的规则在投票开启时即被冻结，因此后来的修改无法改写过去的决定",
+      "d3": "每项决定都作为一份文件公布，包含重新计票所需的一切"
+    },
+    "buys": {
+      "title": "这为您带来什么",
+      "seize": {
+        "title": "无物可夺",
+        "body": "入侵 Solon 的服务器既得不到密钥也得不到资金，只能得到本已公开的记录。"
+      },
+      "forge": {
+        "title": "无从伪造",
+        "body": "签名选票任何人都无法伪造，Solon 也不例外。希望某项决定获得这种保证的团体，可以要求成员签名。"
+      },
+      "rewrite": {
+        "title": "无法改写",
+        "body": "决定与其证据一同流转。任何依赖它的人都可以自己重新计票：Solon 的说法是证据，而不是权威。"
+      }
+    },
+    "links": {
+      "voting": "如何投票",
+      "record": "实时记录",
+      "source": "源代码"
+    }
+  },
+  "NotFound": {
+    "kicker": "未找到",
+    "title": "找不到该页面",
+    "lede": "地址可能拼写有误，或者其中提到的法律、地方或统计在 Solon 中（暂时）不存在。以下内容或许有帮助。"
+  },
+  "Credits": {
+    "metaTitle": "图片来源 — Solon",
+    "metaDescription": "本网站照片的作者，以及所适用的许可证。",
+    "kicker": "图片来源",
+    "title": "本网站的照片",
+    "lede": "所有照片均来自 Wikimedia Commons，按下列许可证使用。它们均未展示 Solon 的客户，也不暗示任何客户关系。",
+    "placesTitle": "地方的照片",
+    "placesLede": "每个国家、领土和司法管辖区的照片均来自 Wikimedia Commons，各自按其自由许可证使用，未作改动。作者和许可证也标注在照片上。",
+    "placesPages": "地方照片页面"
+  },
+  "Development": {
+    "roadmapTitle": "路线图 — Solon",
+    "changelogTitle": "更新日志 — Solon",
+    "roadmapDescription": "Solon 的发展方向，按其推进顺序排列，读取自团队的权威记录。",
+    "changelogDescription": "Solon 对用户而言有哪些变化，最新的在前，读取自团队的权威记录。"
+  },
+  "Status": {
+    "available": "现已可用",
+    "inDevelopment": "开发中",
+    "planned": "已计划",
+    "researched": "已调研，尚未载入"
+  },
+  "Places": {
+    "kicker": "{level} · {pack}",
+    "metaTitle": "{name} · {level}，{pack}",
+    "metaDescription": "{name}（{level}，{pack}）：它隶属于哪里、是否征税，以及每项事实的来源。",
+    "official": "官方",
+    "officialNote": "按其来源公布的内容记录。",
+    "partOf": "隶属于",
+    "alsoServedBy": "同时由以下机构服务",
+    "tax": {
+      "title": "税收",
+      "levies": "征税：此处设定的税率纳入 {pack} 的税收模型。",
+      "none": "不征收自己的税。此处的税收为其所属各地的税收。",
+      "noModel": "{pack} 尚无税收模型。",
+      "dependsOn": "税率取决于您居住在 {place} 的哪个地点。",
+      "open": "计算您在 {pack} 各地的税"
+    },
+    "otherNames": "其他名称",
+    "identifiers": "标识符",
+    "sources": {
+      "title": "来源",
+      "retrieved": "获取于 {date}",
+      "licence": "许可证：{licence}"
+    },
+    "coverage": {
+      "metaTitle": "覆盖范围 · 地方",
+      "metaDescription": "Solon 的“地方”涵盖哪些国家、层级、事实和来源，以及每个来源的更新程度，根据数据统计。",
+      "kicker": "地方",
+      "title": "覆盖范围",
+      "intro": "根据 {date} 的数据统计，而非手工填写。某一层级地方较少或某项事实缺失时，本页会如实说明。",
+      "empty": "尚未覆盖任何国家。",
+      "levels": "层级",
+      "places": "{count, plural, one {#个地方} other {#个地方}}",
+      "partial": "只有部分地方划分到这一层级",
+      "overlapping": "位于层级体系之外",
+      "facts": "事实",
+      "factsNote": "目前每个层级有多少地方具备每项事实。",
+      "factsOf": "{places}/{of}",
+      "inTaxModel": "税收模型",
+      "noTaxModel": "尚无税收模型。",
+      "sources": "来源",
+      "neverRetrieved": "尚未获取",
+      "lastRun": {
+        "applied": "最近一次导入于 {date} 完成",
+        "failed": "最近一次导入于 {date} 失败",
+        "running": "导入自 {date} 起正在进行"
+      }
+    },
+    "index": {
+      "title": "地方",
+      "kicker": "官方地方以及在 Solon 上成立的社区",
+      "metaTitle": "地方 · 查找地方",
+      "metaDescription": "按名称或邮政编码查找地方：它隶属于哪里、是否征税，以及每项事实的来源。",
+      "intro": "Solon 记录的每个地方，均按其官方来源公布的内容。在地球仪上打开一个国家，再打开其中的地方：每个地方都有可分享的独立页面。",
+      "searchLabel": "名称或邮政编码",
+      "searchPlaceholder": "名称或邮政编码",
+      "searchButton": "搜索",
+      "noHits": "未找到与“{query}”相关的结果。",
+      "postcodeOne": "邮政编码 {postcode} 位于此地：",
+      "postcodeMany": "邮政编码 {postcode} 涵盖 {count} 个地方。请选择您所在的地方：",
+      "nameHits": "找到 {count, plural, one {#个地方} other {#个地方}}",
+      "hitIn": "{parent}的{level}",
+      "localityShare": "{locality}：占其地址的 {share, number, ::percent .##}",
+      "levelTitle": "{level}：{count, plural, one {#个地方} other {#个地方}}",
+      "levelLink": "{level}（{count}）",
+      "coverageLink": "“地方”涵盖哪些内容，以及每个来源的更新程度 →",
+      "worldLink": "所有国家和领土 →",
+      "taxLink": "在各地分别要缴多少税 →",
+      "exploreLink": "瑞士每个市镇的数据：一张表格，以及任意两项数据的散点图 →",
+      "votesLink": "2015 年以来每个市镇在每次联邦全民投票中的投票结果 →"
+    },
+    "compareLink": "与其他地方比较 →",
+    "compare": {
+      "title": "比较地方",
+      "kicker": "并排比较各地",
+      "metaTitle": "比较地方 · 地方",
+      "metaDescription": "最多并排比较四个地方：您在每个地方要缴多少税，以及决定税额的官方数字。",
+      "intro": "最多并排比较 {limit} 个地方。每个主题显示法律将各地放在同一标尺上的位置；展开即可查看相关条文，以及单独列出的法律执行情况。",
+      "empty": "还没有可比较的内容。从您所在的地方开始，或在上方添加一个地方。",
+      "notFound": "{count, plural, one {此链接中有一个地方未被记录，因此已略去。} other {此链接中有#个地方未被记录，因此已略去。}}",
+      "yourSituation": "您的情况",
+      "yourSituationIn": "您在 {pack} 的情况",
+      "household": "家庭",
+      "amountPlaceholder": "例如 85000",
+      "privacy": "您输入的内容只保留在此浏览器标签页中：Solon 不会收到，关闭标签页后即消失。",
+      "cheapest": "税负最低：{place}，每年 {amount}。",
+      "caption": "所选地方的并排比较",
+      "placeIn": "{parent}的{level}",
+      "money": "税收，{year} 年",
+      "moneyEarlier": "税收，{year} 年：数据已全部公布的最近一年",
+      "moneyNoYear": "税收",
+      "total": "每年税额",
+      "rate": "占您收入的 {rate, number, ::percent .0}",
+      "lowest": "最低",
+      "more": "多 {amount}",
+      "enterAmount": "请在上方输入您的收入",
+      "noModel": "{pack} 尚无税收模型",
+      "needsLowerPlace": "在更低层级设定（{levels}）：请改为比较其中之一",
+      "notRecordedFor": "尚未记录（{levels}）",
+      "error": "这些数字无法合并计算",
+      "doesNotApply": "不适用",
+      "multiplier": "{metric}（{level}）",
+      "notRecorded": "尚未记录",
+      "taxedBy": "征税方",
+      "taxedByPlace": "{name} <small>（{level}）</small>",
+      "later": "尚未比较",
+      "laterText": "参与方式、离开所涉事项、地位和规模，将在相关数据导入后提供。",
+      "coverageLink": "“地方”涵盖哪些内容 →",
+      "disclaimer": "根据公布的税率表估算，并非税务核定。",
+      "act": "您可以做什么",
+      "perMonth": "每月需预留 {amount}",
+      "taxTitle": "您要缴多少税",
+      "picker": {
+        "label": "比较的地方",
+        "add": "添加地方",
+        "addFirst": "添加第一个地方",
+        "addShort": "添加",
+        "addNamed": "将 {place} 加入比较",
+        "added": "已添加",
+        "remove": "从比较中移除 {place}",
+        "levels": "{place} 的其他层级",
+        "here": "从我所在的地方开始",
+        "locating": "正在确定您的位置…",
+        "locateFailed": "无法读取您的位置。请改为从下方选择一个地方。",
+        "privacy": "您的位置保留在此设备上：只会向 Solon 查询您所在的国家。",
+        "guessed": "根据您浏览器的语言推测。",
+        "useLocation": "使用我的位置",
+        "searchLabel": "查找地方",
+        "searchPlaceholder": "城镇、州、国家或邮政编码",
+        "noHits": "未找到与“{query}”相关的结果。",
+        "hitIn": "{parent}的{level}",
+        "nearby": "您附近",
+        "recent": "以前比较过",
+        "suggested": "推荐",
+        "full": "一次比较最多包含 {limit} 个地方。请先移除一个再添加。"
+      },
+      "law": {
+        "title": "法律怎么说",
+        "intro": "每个主题一个问题，按书面标尺作答。越靠左，留给您自己选择的空间越大。这既不是评分，也不是对优劣的评判。",
+        "enforced": "如何执行",
+        "enforcedIntro": "警方及其他机构报告的执行情况，与法律分开列出。",
+        "freerEnd": "留给您的空间最大",
+        "lessFreeEnd": "留给您的空间最小",
+        "freest": "留给您的空间最大：{place}。",
+        "same": "所比较的地方在这一标尺上处于同一位置。",
+        "freerNote": "此处“更自由”指法律把更多选择留给个人。这是上述书面标尺的顺序，而不是评分：每个地方的位置由其自身条文决定，换一个标尺，顺序可能不同。",
+        "via": "{place} 的法律",
+        "about": "关于 {place}",
+        "words": "法律原文",
+        "open": "尚未明确：",
+        "atPublisher": "（发布机关网站）",
+        "settled": "由 {by} 编码，并经第二位审阅者核查。",
+        "awaiting": "由 {by} 编码；尚无第二位审阅者核查。",
+        "noEnforcement": "尚未找到有关执行情况的说明。",
+        "period": "{from} 至 {to}",
+        "since": "自 {from} 起",
+        "read": "读取于 {on}",
+        "wanted": "怎样才能更确定：{wanted}",
+        "confidence": {
+          "high": "可信度：高。",
+          "medium": "可信度：中。",
+          "low": "可信度：低。"
+        },
+        "noEnforcementAny": "尚未找到这些地方有关执行情况的说明。",
+        "fewTitle": "目前只为其中一个地方完成了编码",
+        "notCodedShort": "尚未编码",
+        "whyTitle": "依据：相关条文及其原文",
+        "whyHint": "{count, plural, one {#个地方背后的法律，以及标尺} other {#个地方各自背后的法律，以及标尺}}",
+        "scaleTitle": "标尺",
+        "enforcedHint": "{count, plural, one {#份报告，与法律分开列出} other {#份报告，与法律分开列出}}",
+        "whySure": "{count, plural, one {可信程度，以及来源} other {可信程度，以及#个来源}}",
+        "trust": {
+          "high": "高可信度",
+          "medium": "中等可信度",
+          "low": "低可信度"
+        }
+      },
+      "taxHint": "输入您的收入，即可获得每个地方的估算",
+      "sourcesHint": "{count, plural, one {#个来源，附日期和许可证} other {#个来源，均附日期和许可证}}"
+    },
+    "map": {
+      "searchLabel": "查找地址、地方或邮政编码",
+      "searchLabelNoAddress": "查找地方或邮政编码",
+      "searchPlaceholder": "例如 Bahnhofstrasse 1, Zürich · Bern · 8001",
+      "searchPlaceholderNoAddress": "例如 {example}",
+      "searchNote": "地址会从您的浏览器直接发送到 {provider}，以便在地图上定位。Solon 不会看到它。",
+      "searchResults": "建议",
+      "searchNothing": "未找到结果",
+      "searching": "正在搜索…",
+      "searchPlaces": "地方",
+      "searchAddresses": "地址",
+      "postcodeIn": "邮政编码 {postcode} · {localities}",
+      "viewLabel": "显示方式",
+      "viewMap": "地图",
+      "viewList": "列表",
+      "mapLabel": "地图：{level}",
+      "zoomIn": "放大",
+      "zoomOut": "缩小",
+      "loading": "正在加载地图…",
+      "loadError": "无法加载地图。下方的搜索和浏览功能仍可使用。",
+      "mapUnavailable": "此浏览器无法绘制地图，因此改为以列表显示各地方。",
+      "legend": "按您的情况计算的 {year} 年每年税额",
+      "legendEarlier": "按您的情况计算的 {year} 年（数据已全部公布的最近一年）每年税额",
+      "legendExample": "以示例收入 {amount} 计算的 {year} 年每年税额。输入您自己的收入，即可查看您需要缴纳多少。",
+      "legendRange": "{from} – {to}",
+      "notYet": "尚未记录",
+      "rateExample": "占示例收入 {amount} 的 {rate, number, ::percent .0}",
+      "rank": "从低到高第 {rank, number} 位，共 {count, number} 个：比最低的地方多 {amount}",
+      "cheapest": "地图上 {count, number} 个地方中最低",
+      "open": "打开该地方",
+      "openPlace": "打开 {place}",
+      "close": "关闭",
+      "addCompare": "加入比较",
+      "inCompare": "已在比较中",
+      "compareFull": "比较已满",
+      "addressOutside": "{address} 不在此地图上的任何地方内。",
+      "listTitle": "{level}：{count, plural, one {#个地方} other {#个地方}}",
+      "sortLabel": "排序",
+      "sortCheapest": "税负最低的在前",
+      "sortDearest": "税负最高的在前",
+      "sortName": "按名称",
+      "showOnMap": "在地图上显示",
+      "showOnMapNamed": "在地图上显示 {place}",
+      "showAll": "显示全部 {count, number} 个",
+      "trayLabel": "待比较：{places}",
+      "trayClear": "清除",
+      "trayCompare": "比较 {count, plural, one {#个地方} other {#个地方}}"
+    },
+    "actions": {
+      "title": "您可以做什么",
+      "intro": "每个链接都会打开相关机关自己的页面。",
+      "due": "通常截止日期为 {date, date, ::dMMMM}",
+      "dueSource": "来源",
+      "calendar": "将截止日期添加到您的日历",
+      "calendarEvent": "{action}：{place}",
+      "calendarSource": "该日期的出处"
+    },
+    "ask": {
+      "title": "询问 {place}",
+      "starters": {
+        "one": "在这里养狐狸需要许可证吗？",
+        "two": "在这里，租户需要提前多久通知？",
+        "three": "在这里，收入如何征税？"
+      },
+      "placeholder": "关于这里的法律，什么都可以问：租房、工作、税收、动物、建筑、经营"
+    },
+    "summaryIn": "{place}的{level}",
+    "share": {
+      "button": "分享",
+      "copied": "链接已复制"
+    },
+    "world": {
+      "title": "世界",
+      "kicker": "国家或领土",
+      "claimed": "自行治理，不是联合国会员国。<link>{claimant}</link>视其为本国领土的一部分。",
+      "claimedBy": "<link>{claimant}</link>视其为本国领土的一部分。",
+      "alsoClaimed": "<link>{claimant}</link>在其本国文本中也将这片土地视为本国领土的一部分。",
+      "notYet": "Solon 尚未收录 {place} 的地方。",
+      "coverage": "Solon 目前的覆盖范围",
+      "metaDescription": "Solon 上的 {place}：Solon 收录的当地法律，以及其中的地方。",
+      "indexIntro": "所有国家和领土，各有独立页面。打开其中一个，即可查看 Solon 收录的当地法律以及其中的地方。",
+      "heldPlaces": "{count, plural, =0 {仅有地方（暂无法律）} one {地方 · #部法律} other {地方 · #部法律}}",
+      "groups": {
+        "state": "联合国会员国",
+        "observer": "观察员国",
+        "self_governing": "在联合国之外自行治理",
+        "territory": "领土",
+        "proclaimed": "宣布建立的国家",
+        "special": "特别司法管辖区",
+        "project": "新司法管辖区项目"
+      }
+    },
+    "law": {
+      "title": "法律",
+      "intro": "适用于 {place} 的法律，由近及远排列。打开其中一部即可阅读并提出修改。",
+      "none": "Solon 尚未收录 {place} 的法律。",
+      "count": "{count, plural, one {#部现行法律} other {#部现行法律}}",
+      "registered": "{count, plural, one {已登记#部法规} other {已登记#部法规}}",
+      "nothing": "尚未收录任何法律",
+      "textsNotHeld": "尚未收录文本。",
+      "moreRegistered": "另有{count, plural, one {#部已登记法规} other {#部已登记法规}}，尚未收录文本。",
+      "below": "下级（{count}）"
+    },
+    "parts": {
+      "title": "{place} 的地方",
+      "level": "{level}（{count}）"
+    },
+    "record": {
+      "title": "名称、标识符和来源",
+      "hint": "{count, plural, one {#个来源} other {#个来源}}，其他名称，官方标识符"
+    },
+    "taxMap": {
+      "title": "各地税负",
+      "intro": "选择一个国家并输入您的收入：其中每个地方都会按您在当地要缴的税额着色。您输入的内容只保留在此浏览器标签页中。",
+      "back": "所有地方"
+    },
+    "contested": {
+      "kicker": "有争议的法律",
+      "title": "{place}：两套法律",
+      "intro": "{place} 自行治理；{claimant} 视其为本国领土的一部分。以下是双方各自的文本在相同问题上的规定，均为引文并附来源。Solon 不评判哪一方正确。",
+      "introArea": "{claimants} 各自在本国文本中将 {place} 视为本国领土的一部分。以下是各方文本在相同问题上的规定，均为引文并附来源。Solon 不评判哪一方正确。",
+      "indexTitle": "有争议的地方：比较法律",
+      "indexIntro": "自行治理、而另一国家视其为本国领土一部分的地方，以及两个国家都视为本国领土的土地。每一项都会逐个问题、用各方自己的原文，并排展示几套法律。",
+      "claimedBy": "{claimant} 主张拥有",
+      "compare": "逐个问题比较其法律与 {claimant} 的法律",
+      "progress": "目前 {topics} 个问题中，已有 {compared} 个具备双方的原文。",
+      "progressShort": "已比较 {compared}/{topics}",
+      "role": {
+        "governs": "治理该地",
+        "claims": "视其为本国领土的一部分",
+        "administers": "按下方来源所述，对其进行管理"
+      },
+      "readLaw": "在 Solon 中阅读 {side} 的法律",
+      "lawNotHeld": "Solon 尚未收录 {side} 的法律；以下原文引自各条下方注明的页面。",
+      "gap": "关于这个问题，尚未读取 {side} 的任何内容。",
+      "translation": "译文：",
+      "translatedBy": "由 {translator} 翻译",
+      "read": "读取于 {date}",
+      "actTitle": "提出修改",
+      "actIntro": "认为某一方的规定更好，或希望修改某部法律？在 Solon 中打开该法律，选择条文并写下您想要的表述：它会以修订对照的形式与已公布文本并列显示，其他人可以表示支持，页面也会说明该法律的官方修改途径。这里的支持只是证据，绝不是法律。",
+      "methodTitle": "本比较如何制作",
+      "method": "每一行都是引自某人打开过的页面的原文，并附读取日期；任何译文旁都显示原文，程序每周重新读取每个页面，并标出已消失的文字。每个地方的问题都相同。始终先列出实施治理的一方，再列出主张方；两个国家都主张拥有该土地时，按字母顺序排列。尚未读取任何内容时，页面会如实说明。",
+      "all": "所有有争议的地方",
+      "proposeChange": "对此条文提出修改",
+      "money": {
+        "title": "公共预算依靠什么",
+        "notRead": "尚未读取 {side} 的任何预算。",
+        "open": "{side} 的完整预算"
+      },
+      "proposeLaw": "对 {side} 的法律提出修改",
+      "introLayered": "谁治理 {place}、谁管理它、谁视其为本国领土的一部分，每种角色都附其所依据的原文；随后是各方自己的文本在相同问题上的规定，均为引文并附来源。Solon 不评判哪一方正确。",
+      "forZones": "适用于：{zones}",
+      "basisTitle": "依据",
+      "zonesTitle": "来源所划分的各部分",
+      "zonesIntro": "上文各方的角色均针对这些部分而言，按所引协议的定义。",
+      "describedTitle": "其他方如何描述",
+      "describedIntro": "引用的是每段引文上方所注明机构的原话：这些是该机构的表述，而非 Solon 的表述。",
+      "compareLayered": "谁治理、谁主张拥有，以及双方法律的并排比较",
+      "listsPlaces": "{side} 在此列出的地点"
+    },
+    "profile": {
+      "title": "概况",
+      "kinds": {
+        "state": "自 {date} 起为联合国会员国。",
+        "observer": "联合国非会员观察员国。",
+        "self_governing": "自行治理，不是联合国会员国。",
+        "territory": "不是联合国会员国。",
+        "territoryOf": "不是联合国会员国；Wikidata 将其列于 {country} 之下。",
+        "proclaimed": "由其创建者宣布为国家。不是联合国会员国。",
+        "special": "{country} 境内拥有自己法律的司法管辖区。",
+        "specialNoCountry": "某一国家境内拥有自己法律的司法管辖区。",
+        "project": "新司法管辖区项目。"
+      },
+      "kicker": {
+        "state": "国家",
+        "observer": "观察员国",
+        "self_governing": "自行治理",
+        "territory": "领土",
+        "proclaimed": "宣布建立的国家",
+        "special": "特别司法管辖区",
+        "project": "新司法管辖区项目"
+      },
+      "facts": {
+        "capital": "首都",
+        "population": "人口",
+        "area": "面积",
+        "languages": "官方语言",
+        "currency": "货币",
+        "government": "政体",
+        "headOfState": "国家元首",
+        "headOfGovernment": "政府首脑",
+        "founded": "成立或宣布时间",
+        "unSince": "加入联合国时间",
+        "website": "网站"
+      },
+      "constitution": "阅读其宪法",
+      "noConstitution": "Solon 尚未收录其宪法。",
+      "allLaw": "Solon 中收录的其全部法律",
+      "routes": "{count, plural, =0 {Solon 尚不知道其法律的官方修改途径。} one {#种官方修改其法律的途径，附来源说明。} other {#种官方修改其法律的途径，均附来源说明。}}",
+      "source": "事实来自 <wikidata>Wikidata</wikidata>，读取于 {date}；会员资格来自<un>联合国名单</un>。每类地方只说明它的实际情况，而不评判其主张是否正确。",
+      "rule": "宣布建立的国家按同一规则列出：Wikidata 将其归类为微型国家、未解散，且至少有 30 个语言版本的维基百科收录其条目。"
+    },
+    "photoCredit": "照片：{author} · {license}",
+    "figures": {
+      "title": "测量数据",
+      "intro": "{place} 在几乎所有国家都有公布的数据上所处的位置。每项都可打开查看其数据序列和来源。",
+      "introPart": "官方统计中的 {place}。每项数据都可打开其数据序列（与具有该数据的其他地方并列）及来源。",
+      "groups": {
+        "state": "国家收取和支出多少",
+        "governance": "治理状况的测量结果",
+        "safety": "安全",
+        "size": "人口、面积和经济产出"
+      },
+      "position": "{year} 年高于其他 {count} 个国家中的 {percent}%",
+      "trend": "自 {from} 起{label}",
+      "source": "{publisher}，{year}",
+      "highest": "{year} 年在 {count} 个国家中最高",
+      "lowest": "{year} 年在 {count} 个国家中最低"
+    },
+    "change": {
+      "title": "其法律如何修改",
+      "intro": "法律适用对象（而不只是立法机关）在此修改法律的官方途径，依据规定这些途径的条款。",
+      "localTitle": "{place}的一部分如何获得更多自主权",
+      "localIntro": "州、地区、岛屿或市镇依照本国法律获得更多自身权限、自身章程或自身投票的途径。",
+      "examplesTitle": "已经走过其中一条途径的地方",
+      "exampleSource": "原文"
+    },
+    "recent": {
+      "title": "近期变化",
+      "intro": "{place} 及其上级地方有{count, plural, one {#部法律} other {#部法律}}在过去十二个月内生效。最新的：",
+      "new": "新法，自 {date} 起生效",
+      "amended": "已修订，自 {date} 起生效",
+      "more": "{count, plural, one {另有#部} other {另有#部}}"
+    },
+    "explore": {
+      "title": "瑞士市镇数据",
+      "intro": "瑞士的每个市镇，以及联邦统计局为其公布的数据：居民构成、就业岗位数量、建设规模、投票倾向。可按任意一列对表格排序，或将任意两项数据绘制成图，查看各市镇的分布。",
+      "xLabel": "横轴",
+      "yLabel": "纵轴",
+      "show": "显示",
+      "empty": "尚无同时具备这两项数据的市镇。",
+      "logScale": "对数刻度",
+      "plotLabel": "{count} 个市镇：{y} 对比 {x}",
+      "caption": "每个同时具备两项数据的市镇对应一个点（{count} 个）。将鼠标悬停在点上可查看名称；在表格中选择一个市镇即可将其标出。",
+      "correlation": "它们之间的相关系数：r = {r}。相关性表示两项数据一同变化，而不表示其中一项导致另一项。",
+      "tableCaption": "{count} 个市镇中的 {shown} 个",
+      "commune": "市镇",
+      "onPlot": "在图上",
+      "showAll": "显示全部 {count} 个市镇",
+      "source": "来源：{publisher}，读取于 {date}。",
+      "sourceLink": "发布机构的表格",
+      "back": "所有地方",
+      "columns": {
+        "population": "居民",
+        "growth": "2020 年以来的变化",
+        "foreign": "外国公民",
+        "aged65": "65 岁及以上",
+        "jobs": "每 100 名居民的就业岗位",
+        "housing": "每 1,000 名居民每年新建住房",
+        "party-svp": "SVP",
+        "party-sp": "SP",
+        "party-mitte": "中间党",
+        "party-fdp": "FDP",
+        "party-gruene": "绿党",
+        "party-glp": "绿色自由党",
+        "tax": "应税收入 {amount} 的所得税"
+      },
+      "voteColumn": "{date}：{title}",
+      "figures": "数据",
+      "votes": "联邦全民投票",
+      "voteAccepted": "于 {date} 投票：获得通过，全国赞成票占 {yes}%。",
+      "voteRejected": "于 {date} 投票：遭到否决，全国赞成票占 {yes}%。",
+      "allVotes": "所有联邦投票 →",
+      "voteAxis": "赞成票，{date} 投票",
+      "parties": "2023 年国民院选举：政党得票率",
+      "partyColumn": "{party}，国民院选举",
+      "taxNote": "税收一列是 Solon 根据各州和各市镇公布的税率，对无教会税的单身人士所缴联邦、州和市镇所得税的自行估算。请在税收地图上输入您自己的收入。",
+      "taxMap": "税收地图 →"
+    },
+    "votes": {
+      "title": "联邦全民投票",
+      "intro": "2015 年以来的每次联邦全民投票，包括民众赞成率、需要双重多数时的各州结果，以及每个市镇的投票情况。打开一项提案，即可查看每个市镇的结果及其相关数据。",
+      "summary": "{days} 个投票日共 {count} 项提案；{accepted} 项获得通过。",
+      "accepted": "通过",
+      "rejected": "否决",
+      "yes": "赞成 {yes}",
+      "cantons": "州：{yes} 比 {no}",
+      "turnout": "投票率 {turnout}",
+      "provisional": "临时结果",
+      "next": "下一个投票日：{date}",
+      "source": "结果：联邦统计局（FSO），联邦全民投票，按当前市镇划分。境外投票按州统计，不按市镇显示。",
+      "explore": "每个市镇的数据",
+      "deciding": "决胜问题：{share} 倾向于倡议",
+      "event": "各方立场，以及相关数据"
+    },
+    "communeData": {
+      "title": "{place} 数据",
+      "rank": "第 {rank} 位，共 {of} 个，从高到低（{year} 年）",
+      "votesTitle": "{place} 的投票情况",
+      "along": "在 {count} 次联邦投票中，有 {along} 次 {place} 的多数与全国民众的投票方向一致。",
+      "date": "日期",
+      "proposal": "提案",
+      "here": "本地赞成",
+      "country": "全国赞成",
+      "moreVotes": "更早的 {count} 次投票",
+      "explore": "与所有市镇比较",
+      "allVotes": "所有联邦投票"
+    },
+    "glance": {
+      "label": "本地数据一览",
+      "laws": "{count, plural, one {部法律，在此生效} other {部法律，在此生效}}",
+      "changed": "{count, plural, one {部在过去 12 个月内生效} other {部在过去 12 个月内生效}}",
+      "routes": "{count, plural, one {种官方途径，可修改这些法律} other {种官方途径，可修改这些法律}}",
+      "places": "{count, plural, one {个地方，位于其内} other {个地方，位于其内}}"
+    },
+    "people": {
+      "title": "谁在这里组织起来",
+      "lead": "为 {place} 或其下辖地方成立的团体。每个团体按自己的规则决策，保存公开记录，代表其成员发声，而不代表治理 {place} 的机关。",
+      "empty": "还没有人为 {place} 成立团体。团体共同决策，保存任何人都能核查的公开记录，并可以把决定提交给有关机关。",
+      "members": "{n, plural, one {#名成员} other {#名成员}}",
+      "open": "{n, plural, one {#项待决提案} other {#项待决提案}}",
+      "within": "位于 {place}",
+      "more": "{n, plural, one {另有#个} other {另有#个}}",
+      "startTown": "为 {place} 创建公民团体",
+      "startFund": "为 {place} 创建地方基金",
+      "fundNote": "地方基金：人们自愿投向本地的资金，由他们自己决定用途，独立于法律规定的税负之外。",
+      "kinds": {
+        "circle": "小组",
+        "family": "家庭",
+        "association": "协会",
+        "cooperative": "合作社",
+        "collective": "集体",
+        "company": "公司",
+        "guild": "行会",
+        "dao": "DAO",
+        "town": "公民团体",
+        "charter_city": "特许城市",
+        "network_state": "网络国家",
+        "local_fund": "地方基金"
+      }
+    },
+    "needs": {
+      "title": "您需要办什么事？",
+      "lead": "选择您正在处理的事项。我们的法律代理 Causius 会为 {place} 开立一个案件：查找适用的规则，跟踪您的截止日期，并起草需要发送的文件。发送什么由您决定。",
+      "causius": "在 causius.orangecat.ch 上。提供法律信息，而非法律意见；需要律师时会告诉您。",
+      "ask": "询问这里的法律",
+      "organise": "与 {place} 的其他人一起组织起来",
+      "items": {
+        "own-account": "自雇工作，无论您持何种许可",
+        "rent-increase": "房租上涨",
+        "debt-collection": "催收通知",
+        "dismissal": "被解雇",
+        "tax-assessment": "税务核定",
+        "insurance-refusal": "保险被拒",
+        "association": "成立协会"
+      },
+      "start": "开始自雇或创办公司",
+      "startHint": "按顺序列出的步骤，附费用、时间和相关法律"
+    },
+    "fund": {
+      "title": "选择您向谁付款",
+      "lead": "自愿向 {place} 或其所属地方的民众基金捐款。每个基金的成员在公开记录上决定资金用途。这是在法律规定的税负之外，绝不能替代税负。",
+      "noFund": "尚无基金",
+      "start": "为 {place} 创建基金",
+      "give": "向 {fund} 捐款",
+      "noWallet": "{fund}：尚无钱包",
+      "splitTitle": "{place} 的人们会如何选择",
+      "split": "本地 {locality}%，地区 {region}%，全国 {nation}% · {count, plural, one {#人} other {#人}}",
+      "noSplit": "{place} 表态的人数还不够。",
+      "declare": "说说您会如何分配您的那一份",
+      "caveat": "分配意向和捐款永远不会改变法律规定的税负及其去向。"
+    },
+    "tasks": {
+      "title": "{place}居民最常需要办理的事务",
+      "lead": "每项都列明负责机构、办理方式、费用和入口，均取自各项所引用的官方页面。",
+      "fee": "费用",
+      "time": "时间",
+      "source": "取自各项事务所引用的官方页面，读取于{date}。还有其他事情？请在下方提问。"
+    },
+    "administration": {
+      "title": "谁在管理{place}",
+      "lead": "按该市自己的列表：各部门、各部门负责人及其下属机构。",
+      "offices": "{count, plural, one {#个机构} other {#个机构}}",
+      "source": "依据该市自己的列表，读取于{date}。"
+    }
+  },
+  "AuthError": {
+    "metaTitle": "登录未完成",
+    "kicker": "您的账户",
+    "deniedTitle": "您的 OrangeCat 账户需要电子邮件地址",
+    "deniedLede": "Solon 会显示谁决定了什么，因此这里的每个账户都需要电子邮件地址。请在您的 OrangeCat 账户中添加一个，然后回来继续。您在那里已经做过的一切都会保留。",
+    "addEmail": "在 OrangeCat 上添加电子邮件地址",
+    "failedTitle": "登录未完成",
+    "failedLede": "Solon 与 OrangeCat 之间出了问题。通常再试一次就好了。",
+    "tryAgain": "重试",
+    "back": "返回 Solon",
+    "readFreely": "在 Solon 上阅读任何内容都不需要账户。"
+  },
+  "Law": {
+    "coverage": {
+      "metaTitle": "法律覆盖范围",
+      "metaDescription": "Solon 收录了哪些法律，按机关划分，根据数据统计。",
+      "kicker": "法律",
+      "title": "Solon 收录了什么",
+      "intro": "根据 {date} 从发布机关读取的数据统计：每个机关的法规，以及 Solon 收录了其中多少部的文本。",
+      "neverRetrieved": "尚未读取该登记册。",
+      "totals": "部法规现行有效。另有 {notInForce} 部列为已失效。已收录 {withText} 部的文本。",
+      "authorities": "机关",
+      "row": "{inForce} 部有效 · {notInForce} 部失效",
+      "rowNotStated": "{inForce} 部有效 · {notInForce} 部失效 · {notStated} 部发布机关未说明状态",
+      "totalsNotStated": "另有 {notStated} {count, plural, one {部法规的发布机关未说明其是否有效。} other {部法规的发布机关未说明其是否有效。}}",
+      "note": "市镇按批次逐一添加；目前已收录的市镇见上方列表。",
+      "readLink": "查找并阅读法规 →"
+    },
+    "index": {
+      "metaTitle": "查找法律",
+      "metaDescription": "在 Solon 收录其法律的任何地方，按标题或编号查找法规，并按发布机关撰写的原样阅读。",
+      "kicker": "法律",
+      "title": "查找法律",
+      "intro": "搜索 Solon 收录的所有法律，包括联邦、各州和各市镇的法律。用平实的语言输入您要找的内容，或从您居住的地方开始。",
+      "searchPlaceholder": "例如：房租上涨、养狗税、建筑许可",
+      "authorityLabel": "哪里的法律",
+      "anyAuthority": "搜索全部",
+      "searchButton": "搜索",
+      "noHits": "未找到结果。",
+      "hits": "找到 {count, plural, one {#部法规} other {#部法规}}",
+      "notInForce": "已失效",
+      "statusNotStated": "发布机关未说明状态",
+      "coverageLink": "登记册列出了什么，根据数据统计 →",
+      "askLink": "向法律提问 →",
+      "searchLabel": "您在找什么？",
+      "onlyIn": "仅在 {place} 中搜索。",
+      "examplesTitle": "试试：",
+      "examples": {
+        "one": "房租上涨",
+        "two": "养狗税",
+        "three": "建筑许可"
+      },
+      "titleHits": "{count, plural, one {#部同名法律} other {#部同名法律}}",
+      "textHits": "法律文本中提到的地方",
+      "browseTitle": "或从一个地方开始",
+      "browseHint": "从您居住的地方开始。您所在州和联邦的法律同样适用于那里。",
+      "placeActs": "{count, plural, one {#部法规} other {#部法规}}",
+      "communes": "{count, plural, one {#个市镇} other {#个市镇}}",
+      "didYouMean": "您是不是要找：",
+      "held": "来自 {places} 个地方的 {acts} 部法律，每部都可用平实的语言搜索。",
+      "allPlaces": "{count, plural, one {另有#个地方} other {另有#个地方}}",
+      "regionsTitle": "州、邦和市镇",
+      "regionsHint": "{count, plural, one {国家以下的#个地方} other {国家以下的#个地方}}"
+    },
+    "act": {
+      "kicker": "法律",
+      "atPublisher": "在发布机关网站打开 →",
+      "inForceSince": "据发布机关说明，自 {date} 起生效。",
+      "readOn": "发布机关未说明此版本自何时起适用。读取于 {date}。",
+      "copy": "副本读取于 {date}。",
+      "copyKeptBy": "此为 {keeper} 保存的文本，而非发布机关自己的副本。",
+      "copyFrom": "读取该文本的页面",
+      "copyArchived": "副本于 {date} 读取自 Internet Archive 在 {captured} 保存的副本，因为发布机关的网站拒绝了 Solon 的读取程序。它不是发布机关自己的副本。",
+      "copyArchivedFrom": "读取该文本的存档副本",
+      "noText": "尚未收录此法规的文本。",
+      "provisions": "条款",
+      "provisionCount": "{count, plural, one {#条条款} other {#条条款}}",
+      "pages": "页面",
+      "previous": "← 上一页",
+      "next": "下一页 →",
+      "pageOf": "第 {page} 页，共 {pages} 页",
+      "back": "← 查找其他法律",
+      "trail": "您的位置",
+      "askAbout": "就此向法律提问",
+      "morePlace": "{place} 的更多法律",
+      "asMarkdown": "供机器读取：Markdown",
+      "titleDerived": "此标题由 Solon 根据法规的结尾部分生成。发布机关除法规类型外未给出标题。",
+      "contents": "{count, plural, one {目录：#条条款} other {目录：#条条款}}",
+      "translatedNote": "供阅读的机器翻译（{from} → {to}）。只有正式文本才具有法律效力。",
+      "originalNote": "正式文本（{from}）。",
+      "showOriginal": "显示正式文本（{from}）",
+      "showTranslation": "显示译文（{to}）",
+      "translate": "翻译此页",
+      "translating": "正在翻译此页…",
+      "translationFailed": "此页暂时无法翻译；现显示正式文本。"
+    },
+    "kinds": {
+      "constitution": "宪法",
+      "statute": "法律",
+      "ordinance": "条例",
+      "decree": "法令",
+      "notice": "公告",
+      "regulation": "规章",
+      "directive": "指令",
+      "treaty": "条约",
+      "intercantonal_agreement": "州际协议",
+      "communal_act": "市镇法规",
+      "other": "其他"
+    },
+    "ask": {
+      "metaTitle": "向法律提问",
+      "title": "向法律提问",
+      "description": "用平实的语言提问，任何语言均可，打字或语音皆可。答案来自 Solon 收录的已公布法律文本（瑞士及其各州、列支敦士登、奥地利、德国、英国、欧盟、卢森堡、爱沙尼亚等；详见覆盖范围），并列出所依据的条款。如果问的是某事在哪些地方允许，答案会是一张地图。",
+      "placeholder": "在 Graubünden 养狐狸合法吗？",
+      "new": "新对话",
+      "footnote": "依据已公布文本提供的法律信息，并非针对您个案的建议。请核查来源。",
+      "startersTitle": "法律怎么说？",
+      "starters": {
+        "one": "在 Graubünden 养狐狸合法吗？",
+        "two": "在 Bern，租户需要提前多久通知？",
+        "three": "在 Zürich，房东可以在租期内涨房租吗？"
+      },
+      "steps": {
+        "plan": "正在确定适用哪部法律",
+        "search": "正在搜索条款",
+        "write": "正在撰写答案",
+        "check": "正在核查适用哪些条款",
+        "research": "进一步查找：网络及所引条款"
+      },
+      "failed": "Solon 无法作答。请重试，或直接搜索法律。",
+      "findLaw": "查找法律",
+      "coverage": "登记册收录了什么",
+      "activity": {
+        "web": "已搜索网络：{detail}",
+        "read": "已阅读 {detail}",
+        "law": "已阅读 {detail}",
+        "search": "再次搜索法律：{detail}"
+      },
+      "survey": {
+        "title": "法律在哪些地方允许",
+        "caption": "各地法律的规定，依据 Solon 读取的条款",
+        "open": "阅读条款",
+        "from": "依据 {place} 法律：未找到本地自己的规定",
+        "none": "在 Solon 收录的法律中，以下地方未找到相关内容：{places}。这并不构成对这些地方的回答。",
+        "verdict": {
+          "allowed": "允许",
+          "permit": "持许可证允许",
+          "unclear": "所找到的文本未作明确规定",
+          "forbidden": "禁止",
+          "none": "未找到"
+        }
+      }
+    },
+    "place": {
+      "metaTitle": "{place} 的法律",
+      "metaDescription": "Solon 收录的 {place} 所有现行法规，以及法律同样适用于当地的其他地方。",
+      "title": "{place} 的法律",
+      "alsoApplies": "以下地方的法律同样适用于此：",
+      "filterLabel": "在标题中查找关键词",
+      "filterPlaceholder": "例如：狗、建筑、税",
+      "empty": "没有匹配的法规。",
+      "askTitle": "询问 {place}",
+      "askPlaceholder": "关于这里的法律，什么都可以问：租房、工作、税收、动物、建筑、经营",
+      "askStarters": {
+        "one": "在这里养狐狸需要许可证吗？",
+        "two": "在这里，租户需要提前多久通知？",
+        "three": "在这里，收入如何征税？"
+      }
+    },
+    "globe": {
+      "label": "地球仪：Solon 收录其法律的每个地方，按收录多少着色",
+      "held": "{name}：{count, number} 部现行法规",
+      "none": "{name}：此处尚无法律",
+      "zoomIn": "放大",
+      "zoomOut": "缩小",
+      "home": "返回整个地球",
+      "credit": "轮廓和名称：Natural Earth 和美国人口普查局，公有领域；城镇：GeoNames，CC BY 4.0。点按一个地方进入下一级，点“返回”回到上一级。横向拖动可旋转，双指捏合或使用 + 和 − 缩放。",
+      "title": "每个地方及其法律",
+      "body": "着色的地方是 Solon 收录了其法律的地方，收录越多颜色越深。转动地球仪，点按一个地方，逐条阅读其法律。"
+    },
+    "authority": {
+      "intercantonal": "各州共同",
+      "eu": "欧盟"
+    }
+  },
+  "LostPassword": {
+    "title": "忘记密码了？",
+    "lede": "此 Solon 暂时无法发送电子邮件，因此无法通过链接重置密码。",
+    "passkey": "如果您为账户添加了通行密钥，请在上方用它登录。",
+    "orangecat": "如果您的账户已关联 OrangeCat，请在上方选择通过 OrangeCat 继续。",
+    "contact": "否则，请用您账户上的电子邮件地址写信至 <mail>{email}</mail>。"
+  },
+  "Structures": {
+    "metaTitle": "法律形式并排比较",
+    "kicker": "法律形式",
+    "title": "法律形式，并排比较",
+    "description": "列支敦士登的基金会、机构和股份公司，以及瑞士的股份公司：法律对每一种的规定，逐行比较。每项事实都引用其条款，并在每次打开本页时与 Solon 收录的法律核对。",
+    "notAdvice": "本页说明法律的规定，并非建议：哪种形式适合您，需由持牌受托人、律师或税务顾问判断。",
+    "kindsTitle": "比较的形式",
+    "readAct": "阅读法规",
+    "ask": "就法律提问",
+    "missing": "此处尚未说明",
+    "source": "{count, plural, one {#条相关条款} other {#条相关条款}}",
+    "amended": "此条款自读取以来已有修改；这些文字仍保留在其中。",
+    "kinds": {
+      "liFoundation": "基金会（Stiftung）",
+      "liEstablishment": "机构（Anstalt）",
+      "liCompany": "股份有限公司（AG）",
+      "chCompany": "股份有限公司（AG）"
+    },
+    "places": {
+      "liechtenstein": "列支敦士登",
+      "switzerland": "瑞士"
+    },
+    "rows": {
+      "founders": "谁可以设立",
+      "minimumCapital": "最低资本",
+      "register": "公共登记",
+      "qualifiedMember": "董事会中须有持牌成员",
+      "supervision": "监管",
+      "liability": "谁对其债务负责",
+      "profitTax": "利润税",
+      "minimumTax": "每年最低税额",
+      "privateWealth": "如果仅持有私人财富",
+      "taxReturn": "纳税申报截止时间",
+      "annualAccounts": "年度账目"
+    },
+    "scopes": {
+      "federal": "联邦 {rate}"
+    },
+    "values": {
+      "naturalOrLegalPersons": "一个或多个自然人或法人",
+      "oneOrMoreFounders": "一名或多名创始人",
+      "oneOrMorePersonsOrCompanies": "一个或多个人或商业公司",
+      "registeredOrNoticeDeposited": "法律要求时登记于商业登记册；否则须提交设立通知",
+      "registered": "登记于商业登记册",
+      "existsOnceRegistered": "登记于商业登记册，并自登记之日起才存在",
+      "charitableOrByChoice": "属于公益性质或其设立文件有此规定时，受监管",
+      "ownAssetsOnly": "仅以其自有资产",
+      "minimumTaxOnly": "如符合私人资产结构的条件，仅缴纳最低税额",
+      "licensedTrusteeOnBoard": "至少一名管理成员须持有依据《受托人法》颁发的执照",
+      "byDateSetYearly": "在税务管理机关每年规定的日期前；可经书面申请延期",
+      "withinSixMonths": "在财政年度结束后六个月内，由年度股东大会批准"
+    }
+  },
+  "AskSolon": {
+    "title": "询问 Solon",
+    "description": "了解规则、比较不同的决策方式，或把一个想法变成提案草稿。",
+    "status": "正在阅读治理规则",
+    "starters": {
+      "one": "谁可以决定什么？",
+      "two": "比较各种治理模式",
+      "three": "帮我起草一份提案"
+    },
+    "startersTitle": "让下一个决定更清楚。",
+    "placeholder": "询问某项决定，或起草一份提案…",
+    "draftsNote": "草稿不是决定。",
+    "signInLink": "登录后询问 Solon",
+    "methods": "阅读投票规则",
+    "record": "阅读决定记录",
+    "errors": {
+      "failed": "Solon 未能作答。请重试。",
+      "signIn": "请登录后询问 Solon。登录后会回到此处。",
+      "tooLong": "此对话过长。请开始新的对话。",
+      "rateLimited": "请等待几分钟后再提问。",
+      "unavailable": "Solon 的 AI 暂时无法使用。您仍可在下方阅读规则或起草提案。",
+      "noAnswer": "未收到回答。请重试。",
+      "interrupted": "回答被中断。请重试。"
+    }
+  },
+  "Chat": {
+    "copy": "复制",
+    "copied": "已复制",
+    "listen": "收听",
+    "share": "分享",
+    "retry": "重试",
+    "stop": "停止",
+    "working": "请稍候…",
+    "stopped": "已停止。请重新发送消息。",
+    "jump": "跳到最新消息",
+    "failed": "发送未成功。",
+    "loading": "正在加载对话",
+    "replies": "建议回复",
+    "thoughtFor": "思考了{time}",
+    "thought": "处理过程",
+    "thinking": "正在思考",
+    "send": "发送",
+    "voice": "用语音代替打字",
+    "voiceStop": "停止录音",
+    "cancelRecording": "取消录音",
+    "confirmRecording": "完成——使用我说的内容",
+    "listening": "正在聆听…",
+    "transcribing": "正在转写…",
+    "attach": "附加文本文件",
+    "attachRemove": "移除{name}",
+    "attachMenu": {
+      "title": "添加到消息",
+      "close": "关闭",
+      "files": "文本文件"
+    },
+    "attachNotes": {
+      "wrongType": "{name}：请附加文本文件（txt、md、csv 或 json）。此处不读取图片和 PDF。",
+      "textTooLarge": "{name}过长（最多{k}千个字符）。",
+      "unreadable": "无法读取{name}。",
+      "tooMany": "最多{max}个文件。"
+    },
+    "queue": "排队发送一条消息…",
+    "dismiss": "关闭",
+    "retryTake": "重试",
+    "dictation": {
+      "mic": "麦克风被阻止。请允许本网站使用麦克风后重试。",
+      "silence": "没有听到声音。请靠近麦克风一点再试。",
+      "unavailable": "语音输入暂时无法使用。请改为打字，或稍后再试。",
+      "fileTooLarge": "该录音过大，无法在此转写。",
+      "signIn": "请登录后使用语音输入。",
+      "busy": "语音输入当前繁忙。请稍后再试。"
+    },
+    "app": {
+      "chats": "对话",
+      "openChats": "打开您的对话",
+      "closeChats": "关闭对话列表",
+      "newChat": "新对话",
+      "untitled": "新对话",
+      "more": "此对话的更多操作",
+      "temporary": "临时对话",
+      "temporaryNote": "不会保存。离开后即消失。",
+      "share": "分享此对话",
+      "rename": "重命名",
+      "renameField": "此对话的名称",
+      "delete": "删除",
+      "deleteAsk": "删除“{title}”？",
+      "save": "保存",
+      "cancel": "取消",
+      "search": "搜索对话",
+      "today": "今天",
+      "yesterday": "昨天",
+      "earlier": "更早",
+      "noChats": "还没有对话。您提出的问题会保存在这里。",
+      "noMatch": "没有名为“{query}”的对话。",
+      "loadingChats": "正在加载您的对话…",
+      "listFailed": "您的对话未能加载。",
+      "tryAgain": "重试",
+      "answering": "正在回答…",
+      "chatActions": "重命名或删除“{title}”",
+      "queued": "本次回答完成后发送",
+      "unqueue": "不发送“{text}”",
+      "dismiss": "关闭",
+      "expand": "全屏",
+      "collapse": "返回页面",
+      "problems": {
+        "load": "您的对话未能加载。",
+        "save": "未能保存。请检查网络连接后重试。",
+        "open": "该对话未能打开。请重试。"
+      }
+    },
+    "model": {
+      "chip": "模型",
+      "title": "由哪个模型回答",
+      "lead": "默认由免费模型回答。如使用您自己的密钥，则改由您选择的更强模型回答。",
+      "close": "关闭",
+      "pickTitle": "免费模型",
+      "pickHint": "优先询问您选择的模型。如无法连接，则由下一个模型回答。",
+      "auto": "自动",
+      "autoHint": "使用可用的最佳免费模型；如某个模型失败，则由下一个回答。",
+      "freeNote": "免费模型不如最强的模型。遇到重要问题时，请阅读所引用的条文，或使用更强的模型。",
+      "answeredBy": "上一个回答来自：",
+      "ownTitle": "您自己的密钥",
+      "vendor": "提供商",
+      "getKey": "获取密钥",
+      "key": "API 密钥",
+      "pasteHint": "粘贴密钥。系统会立即检查，并列出该密钥可使用的模型。",
+      "checking": "正在检查…",
+      "model": "模型",
+      "strongest": "最强",
+      "use": "使用此模型",
+      "connected": "已连接",
+      "connectedWith": "已连接：",
+      "failed": "操作未成功",
+      "unreachable": "暂时无法连接提供商。您的密钥很可能没有问题；请稍后再试。",
+      "vendorSaid": "提供商返回：",
+      "remove": "移除密钥",
+      "safetyTitle": "您的密钥去向",
+      "safetyBody": "密钥仅保存在此浏览器中。它随您自己的问题发送给 Solon，Solon 在这些调用中将其转交给您的提供商，且不会存储。一个问题会产生多次调用；费用由您的提供商收取。",
+      "nudge": "此回答由免费模型撰写。对于重要问题，值得使用更强的模型。",
+      "nudgeAction": "选择模型",
+      "planTitle": "无需密钥的更强模型",
+      "planBody": "计划以订阅方式提供。查看费用，并申请在开放时收到通知。",
+      "planAction": "查看方案"
+    }
+  },
+  "Atlas": {
+    "world": "世界",
+    "worldTitle": "世界各地的法律，逐一呈现",
+    "worldIntro": "Solon 收录的每个国家都按其法律在此收录的多少着色。点按任一国家即可打开。",
+    "lawCount": "{count, plural, =0 {暂无法律，仅有地点} one {#部法律} other {#部法律}}",
+    "lawTitle": "法律",
+    "lawHeld": "{count, plural, one {#部现行法律} other {#部现行法律}}，来自官方来源。",
+    "lawNation": "国家层面：现行{count, plural, one {#部法律} other {#部法律}}，来自官方来源。",
+    "lawBelow": "地区和市镇：现行{count, plural, one {#部法律} other {#部法律}}，单独计算。",
+    "lawNone": "Solon 尚未收录{country}的法律。",
+    "lawOpen": "阅读并提出修改",
+    "placesTitle": "地点",
+    "placesDrawn": "地图显示：{level}。点按某个形状可打开其页面，也可按名称搜索。",
+    "placesList": "地图上的地点（{count}）",
+    "placesNotDrawn": "其地点已列出，但尚未在地图上绘制。",
+    "mapLabelCountry": "{country}及其各地点的地图",
+    "unavailable": "此浏览器无法绘制地图。",
+    "sources": "资料来源（{count, plural, one {#个来源} other {#个来源}}）",
+    "taxSameEverywhere": "此处各地税负相同：按此收入每年{amount}。没有任何地点自行征税。",
+    "pageOpen": "打开{country}的页面",
+    "taxOpen": "在{country}各地您需缴纳多少税",
+    "taxNone": "{country}暂无税负地图。",
+    "taxWorldTitle": "各地税负一览",
+    "taxWorldIntro": "选择一个国家，按您在其各地需缴纳的税额为地点着色。",
+    "everyCountry": "所有国家和地区",
+    "showLabel": "地图显示内容",
+    "showAll": "所有地点",
+    "showBeyond": "联合国以外",
+    "beyondIntro": "包括：不是联合国成员但实行自治的地方、由其创立者宣布成立的国家、在某国境内拥有自己法律的司法管辖区，以及建立新司法管辖区的计划。每一项都按其实际情况命名，而不按其主张是否正确命名。",
+    "back": "返回{place}",
+    "tapCountry": "点按一个国家即可打开。",
+    "tapInside": "点按{place}内的地点，进入下一层级。",
+    "loadingInside": "正在加载{place}内的地点…",
+    "notHeld": "Solon 尚未将{place}作为单独的地点收录。",
+    "population": "{count, number}人",
+    "inside": "{place}内（{count, number}）",
+    "legendTitle": "Solon 在当地收录的法律：现行法令，包括本级及下级",
+    "legendRange": "{from, number}–{to, number}",
+    "legendFrom": "{from, number}或以上",
+    "legendNone": "暂无"
+  },
+  "Statistics": {
+    "kicker": "统计",
+    "units": {
+      "ratio": "%",
+      "per_100k": "每10万人"
+    },
+    "index": {
+      "metaTitle": "统计：法律与数字并列",
+      "metaDescription": "来自世界银行和经合组织的时间序列，每个数值都链接到其来源，每个序列都链接到其所涉及的法律。",
+      "title": "法律与数字并列",
+      "intro": "每个序列每月从其发布机构读取，按发布原样保存并注明读取日期；如有人核实过链接，则链接到其所涉及的法律。打开一个序列，即可查看其随时间的变化，并标出法律的修改。",
+      "latestCaption": "{metric}：各地的最新数值，单位：{unit}。来源：{publisher}。",
+      "latestNote": "{year}",
+      "open": "打开序列",
+      "empty": "此序列尚未加载任何数据。数据每月从{publisher}读取；在此之前，请查看发布机构自己的页面：",
+      "axesTitle": "多项指标，同一方向",
+      "axesIntro": "一条轴把多个序列合在一起读取。它是有作者的定义，而不是结论：Solon 不评判哪一端更好，所有权重都由您设定。",
+      "axisAuthor": "定义者：{author}",
+      "axisCaption": "{axis}：各地在所显示地点中的位置，从0到100。{direction}",
+      "axisMissing": "缺少数值：{metrics}",
+      "weightsLegend": "权重",
+      "weightOf": "{metric}的权重",
+      "applyWeights": "按这些权重显示",
+      "resetWeights": "等权重",
+      "proposeWeights": "向您的团体提议这些权重",
+      "proposeWeightsTitle": "采用“{axis}”的权重",
+      "proposeWeightsBody": "轴“{axis}”（版本{version}）的权重，如此处所示：{url}\n\n具有约束力的版本通过 API 以政策“{policy}”提交，内容如下：\n\n{json}\n",
+      "parallelTitle": "同时查看所有指标",
+      "parallelCaption": "{axis}：每个地点一条线，贯穿上述各项指标，每项指标按其在各地点中的最低值和最高值缩放。缺口表示该地点没有此项指标的数据。",
+      "parallelNone": "无数据",
+      "saveAxis": "保存此轴",
+      "buildTitle": "构建您自己的轴",
+      "buildIntro": "选择指标，说明每项指标应使得分向哪个方向变化以及其所占比重。您的选择保存在链接中，因此该轴可以分享、保存或向团体提议；不会存储任何关于您的信息。",
+      "buildMoves": "数值越高，得分",
+      "buildHigher": "越高",
+      "buildLower": "越低",
+      "buildWeight": "权重",
+      "buildShow": "绘制我的轴",
+      "customLabel": "您的轴",
+      "customDirection": "越高：您所选的加权指标合计越高，每项指标均按您设定的方向计算。",
+      "customAuthor": "您本人，保存在上面的链接中。这不是指数，在您保存之前也不会被保存。",
+      "compareLink": "将两项指标相互比较",
+      "dimensionsTitle": "法律、实践与结果",
+      "dimensionsIntro": "一个维度把法律的规定、实践中的情况和产生的结果作为独立的层次保存，从不合并为一个分数，以便看出它们之间的差距。没有序列的层次会说明需要什么数据来填补。",
+      "dimensionOpen": "打开三个层次",
+      "placeLabel": "地点",
+      "placeShow": "显示",
+      "placeCoverage": "{total}项指标中有{covered}项有数据。打开一项指标可查看各地的数据。",
+      "placeAbove": "高于其他{others}个地点中的{above}%",
+      "placeNoFigure": "{place}暂无数据",
+      "axesOpen": "打开计算器",
+      "placeHighest": "{of}个地点中最高",
+      "placeLowest": "{of}个地点中最低"
+    },
+    "metric": {
+      "metaTitle": "{metric} · 统计",
+      "metaDescription": "{metric}：各地随时间变化的序列、其来源及其所涉及的法律。",
+      "sourceSeries": "显示来源序列",
+      "publisher": "由{publisher}发布，序列{code}。",
+      "placesLegend": "地点",
+      "fromLabel": "从",
+      "toLabel": "到",
+      "apply": "显示",
+      "chartCaption": "{metric}，{unit}，按年份。来源：{publisher}。",
+      "noSeries": "所选地点没有数据。",
+      "searchTitle": "未找到{place}的数据",
+      "searchIntro": "读取于{date}。以下来源均没有{place}此序列的数据，Solon 也未加载任何数据。",
+      "searchOpen": "打开所读取的内容",
+      "searchResult": {
+        "series_empty": "有此序列，但没有数值：",
+        "not_published": "未发布此数据：",
+        "not_covered": "未涵盖{place}：",
+        "related": "改为发布了相近的数据："
+      },
+      "timelineCaption": "同一时期的法律和事件。标记表示某项关联法令的某个版本生效的日期，或一项有记录的事件。",
+      "versionInForce": "{act}：新版本生效",
+      "caveat": "法律修改后曲线发生变化，并不表明是法律导致了这一变化。在推断原因之前，请比较各地、阅读相关事件和定义。",
+      "lawTitle": "所涉及的法律",
+      "lawWhy": "原因",
+      "lawArticle": "{act}，{article}",
+      "lawWhole": "{act}",
+      "lawFor": "适用于{place}",
+      "lawEverywhere": "适用于读取此序列的所有地点",
+      "readArticle": "阅读",
+      "proposeChange": "提议修改",
+      "notHeld": "尚未收入 Solon 的法律库。发布机构的页面：",
+      "checked": "已于{date}对照{publisher}核实。",
+      "noLaw": "这些地点的此序列尚未关联任何法律。",
+      "suggestLaw": "建议关联一项法律",
+      "suggestLawTitle": "为序列“{metric}”关联一项法律",
+      "suggestLawBody": "序列：{url}\n地点：\n法令及条款：\n此序列为何与之相关：\n在何处核实（您打开过的页面）：\n",
+      "enforcementTitle": "执行情况",
+      "enforcementNone": "这些地点尚未记录有关执行情况的说明。法规的规定与其执行方式可能不同；此处的记录会将二者分开，并注明说法出自谁。",
+      "enforcementSuggest": "建议一个关于执行情况的来源",
+      "enforcementSuggestTitle": "记录“{metric}”背后的法律如何执行",
+      "enforcementSuggestBody": "序列：{url}\n地点：\n法令及条款：\n执行的内容及方式（比率或做法）：\n说法出自谁、在何处（您打开过的页面）：\n",
+      "statedBy": "{source}的说明，{from}至{to}。",
+      "statedSince": "{source}的说明，自{from}起。",
+      "sourcesTitle": "每个数字的来源",
+      "sourceRow": "{place}：{publisher}，读取于{date}",
+      "sourceLink": "发布机构的数据",
+      "rawLink": "获取的文件",
+      "saveTitle": "保留此视图",
+      "saveHint": "保存的视图会把这些地点和年份原样保存在一个永不改变的地址下，以便提案引用。",
+      "save": "保存此视图",
+      "eventDecided": "{title}：已决定",
+      "eventEffective": "{title}：生效",
+      "eventsTitle": "这些年间法律发生了什么",
+      "eventsIntro": "每个事件都有自己的页面：法律有何改变、如何产生、各方立场如何，以及数字有何变化。",
+      "eventOpen": "打开",
+      "eventsAll": "所有法律事件",
+      "scopeLabel": "涵盖范围：",
+      "mapTitle": "地图",
+      "mapLabel": "{metric}世界地图",
+      "mapLow": "最低",
+      "mapHigh": "最高",
+      "mapNone": "Solon 中无数据",
+      "mapCaption": "{metric}：Solon 收录的每个地点的最新数值，从最低到最高着色。灰色地点在此尚无数据。点按地点可查看其数值和年份。",
+      "mapOpen": "打开该地点的序列",
+      "mapColYear": "年份",
+      "preliminary": "初步、估计或预测数据",
+      "pickLabel": "地点",
+      "pickAll": "所有地点",
+      "headlineWhere": "{place} · {year}",
+      "rank": "{of}个地点中排第{rank}位，从高到低",
+      "change": "{direction, select, up {较{year}年的{value}有所上升。} down {较{year}年的{value}有所下降。} other {与{year}年相同。}}",
+      "figureSource": "来源：{publisher}，读取于{date}。",
+      "checkFigure": "到来源处核实此数据",
+      "quality": {
+        "estimated": "估计值，以发布机构自己的说法为准。",
+        "provisional": "初步数据：发布机构可能仍会修订。",
+        "forecast": "预测值，尚未实际测量。"
+      },
+      "spreadIntro": "{count}个地点有数据。其最新数据：",
+      "spread": {
+        "highest": "最高",
+        "middle": "居中",
+        "lowest": "最低"
+      },
+      "spreadPick": "在上方选择一个地点，查看其数据、所处位置及变化情况。",
+      "compareTitle": "{place}的比较情况",
+      "compareTitleAll": "各地的比较情况",
+      "rankHow": "各地的最新数据，从高到低。点按名称可打开该地点；点按数据可打开读取该数据的发布机构页面。",
+      "rankAll": "全部{count}个地点",
+      "overTimeTitle": "逐年数据",
+      "compareMore": "比较多个地点或其他年份",
+      "compareMoreHint": "勾选地点，设定年份",
+      "sourcesEach": "其他各地的数据可从上方排名中打开其发布机构的页面。",
+      "moreTitle": "关于这些数据的更多信息",
+      "moreHint": "序列涵盖范围、数据核查、法律和解释",
+      "dataCsv": "下载数据（CSV）",
+      "dataJson": "相同内容（JSON 格式）",
+      "dataIntro": "本页的所有数据，附发布机构及来源页面：",
+      "exploreSeries": "地点",
+      "exploreFrom": "从",
+      "exploreTo": "到",
+      "exploreMode": "显示",
+      "exploreValue": "数据",
+      "exploreChange": "自{period}以来的变化",
+      "exploreReset": "重新显示全部",
+      "exploreLast": "图表上至少保留一个地点",
+      "numbers": "显示数字，每个均附来源",
+      "plainTitle": "这意味着什么",
+      "carefulTitle": "需注意",
+      "eventsAllCount": "此指标的全部{count}个事件"
+    },
+    "view": {
+      "metaTitle": "已保存的视图 · {metric}",
+      "kicker": "已保存的视图",
+      "saved": "保存于{date}。其地址是所显示内容的哈希值（{hash}），因此不会改变。",
+      "propose": "以此视图为证据提议一项决定",
+      "proposeTitle": "{metric}：基于证据的决定",
+      "proposeBody": "证据：{url}\n\n",
+      "live": "用今天的数据打开",
+      "notFound": "此地址下没有保存的视图。",
+      "evidenceOf": "作为{count, plural, one {#项提案} other {#项提案}}的证据",
+      "axisTitle": "已保存的轴",
+      "axisProposeTitle": "基于已保存轴的证据作出的决定"
+    },
+    "event": {
+      "metaTitle": "{title} · 法律事件",
+      "metaDescription": "{title}：法律有何改变、如何产生、各方立场如何，以及数字有何变化。",
+      "kicker": "法律事件",
+      "categories": {
+        "statute": "法规",
+        "referendum": "全民公投",
+        "ordinance": "地方条例"
+      },
+      "facts": {
+        "place": "适用于",
+        "decided": "决定日期",
+        "effective": "生效日期",
+        "noneEffective": "无任何改变",
+        "effectiveUnknown": "未记录日期"
+      },
+      "englishOnly": "此事件的记录以英文撰写；名称和引用的法律保留原文。",
+      "summaryTitle": "发生了什么",
+      "changeTitle": "法律有何改变",
+      "changeLaw": "{law}，{provision}",
+      "before": "修改前",
+      "after": "修改后",
+      "beforeUnknown": "此记录不包含原先的措辞。",
+      "translationLabel": "英文：",
+      "readLaw": "在 Solon 的法律库中阅读",
+      "proposeChange": "提议修改",
+      "notInRegister": "此法令尚未收入 Solon 的法律库；发布机构的页面列在下方来源中。",
+      "processTitle": "如何产生",
+      "votesTitle": "投票情况",
+      "outcome": {
+        "adopted": "通过",
+        "rejected": "否决"
+      },
+      "voteCounts": "{for}票赞成，{against}票反对",
+      "voteAbsent": "{count}人未投票",
+      "voteForPercent": "{percent}%赞成",
+      "voteTurnout": "投票率{percent}%",
+      "breakdown": "各团体的投票情况",
+      "group": "团体",
+      "voteFor": "赞成",
+      "voteAgainst": "反对",
+      "voteAbsentShort": "缺席",
+      "actorsTitle": "各方立场",
+      "roles": {
+        "initiator": "发起",
+        "sponsor": "提出",
+        "responsible": "负责",
+        "voted_for": "投赞成票",
+        "voted_against": "投反对票",
+        "recommends_yes": "建议赞成",
+        "recommends_no": "建议反对",
+        "supports": "支持",
+        "opposes": "反对",
+        "comments": "发表意见"
+      },
+      "numbersTitle": "数字有何变化",
+      "chartBefore": "{place}，{year}年之前",
+      "chartFrom": "{place}，自{year}年起",
+      "numbersCaption": "{metric}，{unit}，{from}至{to}。曲线分两段绘制：{year}年之前，以及自修改适用之年起。其刻度按自身数值设定。",
+      "tableCaption": "{year}年前后的{metric}",
+      "colPlace": "地点",
+      "colChange": "变化 {from}→{to}",
+      "focal": "本事件",
+      "noNumbers": "Solon 没有可检验这一点的序列。下方列出了相关报道，并注明每种说法出自谁。",
+      "reportedTitle": "相关报道",
+      "reportedIntro": "这些是具名个人和机构的陈述，与实际发生的事情分开保存。Solon 不为其担保。",
+      "reportedKinds": {
+        "claim": "主张",
+        "critique": "批评",
+        "context": "背景"
+      },
+      "caveatTitle": "请注意",
+      "sourcesTitle": "来源",
+      "read": "读取于{date}",
+      "related": "相关事件",
+      "allEvents": "所有法律事件",
+      "propose": "就此提议一项决定",
+      "proposeTitle": "{title}：一项决定",
+      "proposeBody": "关于：{url}\n\n",
+      "suggest": "建议更正或其他来源",
+      "suggestTitle": "对“{title}”的更正",
+      "suggestBody": "事件：{url}\n需要更正或补充的内容：\n在何处读到（您打开过的页面）：\n",
+      "peersCaption": "{metric}，{unit}，{from}至{to}，Solon 收录的其他地点，各自使用自己的刻度。",
+      "communeResults": "各市镇的投票情况",
+      "noNumbersPlain": "Solon 没有衡量这一点的序列。您可以在下方建议一个。"
+    },
+    "events": {
+      "metaTitle": "法律事件",
+      "metaDescription": "某地法律的修改及相关投票：改变了什么、如何产生、各方立场如何，以及数字有何变化。",
+      "title": "法律发生了什么",
+      "intro": "每个事件是某地法律的一次修改，或对修改的一次投票。每一行都附有读取来源页面，人们的主张与实际发生的事情分开保存。",
+      "filterPlace": "地点",
+      "filterKind": "类型",
+      "all": "全部",
+      "apply": "显示",
+      "empty": "没有符合条件的事件。",
+      "decided": "决定于{date}",
+      "effective": "生效于{date}",
+      "counts": "{steps, plural, one {#个步骤} other {#个步骤}}，{votes, plural, one {#次投票} other {#次投票}}，{actors, plural, one {#个人或机构} other {#个人和机构}}",
+      "filterDecade": "年份",
+      "decade": "{from}–{to}",
+      "total": "{count, plural, one {#个事件} other {#个事件}}",
+      "totalSeries": "{count, plural, one {#个事件标注于} other {#个事件标注于}}“{series}”。",
+      "clearSeries": "显示所有事件",
+      "pagesLabel": "事件分页",
+      "newer": "较新",
+      "older": "较早",
+      "pageOf": "第{page}页，共{pages}页"
+    },
+    "compare": {
+      "metaTitle": "比较两项指标",
+      "metaDescription": "任意两项统计相互比较，每个地点一个点，取两者都有数据的最近年份。",
+      "title": "两项指标相互比较",
+      "intro": "每个点代表一个地点，取其两项指标都有数据的最近年份。每个点都可打开该地点的序列，具体数字列在下方表格中。",
+      "xLabel": "横轴",
+      "yLabel": "纵轴",
+      "show": "显示",
+      "caption": "横轴为{x}，纵轴为{y}，每个地点一个点。",
+      "empty": "尚无地点同时具有这两项指标。",
+      "caveat": "位置相近的地点仅在这两项指标上相似。少数几个地点呈现的规律，并不能证明一件事导致了另一件事。",
+      "back": "返回全部统计"
+    },
+    "quality": {
+      "title": "此序列是否适合解读？",
+      "range": "{count}个年度数据，{from}–{to}。",
+      "none": "未发现异常。",
+      "gap": "中间缺少的年份：{years}。",
+      "jump": "{years}出现大幅跳变，远大于该序列通常的变化幅度：值得对照法律或发布机构的说明加以确认。",
+      "stale": "最新数据为{year}年，距今{count}年。",
+      "provisional": "被发布机构标为初步、估计或预测的数据：{years}。",
+      "short": "仅有{count}个数据：太少，无法判断跳变。",
+      "how": "由程序根据数据本身计算得出。只作标记，从不删除：被标记的数据仍会显示，并附上标记。"
+    },
+    "dimension": {
+      "metaTitle": "{label} · 法律、实践、结果",
+      "metaDescription": "{label}：法律的规定、实践中的情况和产生的结果，作为独立的层次呈现，并显示其间的差距。",
+      "kicker": "维度",
+      "author": "版本{version}。定义者：{author}",
+      "layers": {
+        "de_jure": "法律的规定",
+        "de_facto": "实践中的情况",
+        "outcome": "产生的结果"
+      },
+      "layerMeaning": {
+        "de_jure": "法规本身的条款，包括其在典型情况下的实际效果。",
+        "de_facto": "执法、起诉、遵守和容忍：实际的做法，可能与书面规定不同。",
+        "outcome": "对人们和社会产生的后果：收入、价格、可得性，以及人们认为自己有多自由。"
+      },
+      "noSeries": "暂无序列。",
+      "rankedTitle": "每项指标，逐地呈现",
+      "gapTitle": "一项指标与另一项指标比较",
+      "gapCaption": "横轴为{x}，纵轴为{y}，每个地点一个点，取两者都有数据的最近年份。下表列出每个地点的差距。",
+      "gapTable": "{y}减去{x}，按各指标自身的单位",
+      "gap": "差距",
+      "gapNote": "正的差距表示第二项指标高于第一项。这是两个回答不同问题的数字之间的差（最高税率适用于最高收入，税楔适用于平均工资），并不是对其中任何一项的评判。",
+      "timeTitle": "一个地点随时间的变化",
+      "timeCaption": "{place}：此维度中单位相同的各项指标，按年份。",
+      "timeNote": "其他单位的指标在上方各自的图表中；此处没有任何图表使用第二条轴。",
+      "caveat": "一个层次的质量取决于其中的序列。某个层次没有序列时，该维度对此保持沉默，而不作猜测。"
+    },
+    "coded": {
+      "title": "依据法律编码",
+      "intro": "每项特征都从法规本身读取，并按书面量表定级。编码是一种判断，可能出错，因此会显示其依据的条文、编码者的把握程度及理由、尚未明确的问题、编码者是谁，以及是否已有第二人核查。",
+      "edgeCases": "已裁定的情形",
+      "rubricAuthor": "量表版本{version}。{author}",
+      "none": "尚无编码。",
+      "confidence": {
+        "high": "把握程度高。",
+        "medium": "把握程度中等。",
+        "low": "把握程度低。"
+      },
+      "settled": "已确定：由{by}核查。",
+      "awaiting": "等待第二位阅读者。在编码者以外的人核查之前，请将其视为一位阅读者的判断。",
+      "open": "尚未明确的问题：",
+      "codedBy": "由{by}编码；自{from}起适用。",
+      "review": "核查此编码",
+      "reviewTitle": "核查编码：{title}",
+      "reviewBody": "页面：{url}\n编码：{key}\n我已阅读所引用的条款，我同意或不同意，理由是：\n我所依据的页面或文字：\n"
+    },
+    "sanity": {
+      "title": "在依赖此图表之前",
+      "none": "此处没有任何内容会使图表产生误导。",
+      "how": "由程序根据本页数据计算得出。不可能真实的数据会被剔除并列出；其他情况仅附警告。",
+      "withheld": {
+        "non_finite": "因不是数字而被剔除（{places}，{years}）。",
+        "implausible": "因超出此指标的可能范围（{min}至{max}）而被剔除：{places}，{years}。可能是来源或读取方式有误。",
+        "likely_error": "作为来源处可能的错误而暂不显示（经我们核查，可能性为{likelihood}%）：{places}，{years}。该数据与其所在序列的其他所有年份相差甚远，最常见的原因是空白单元格被当作数字发布。保留最后一个通过核查的数据。"
+      },
+      "warn": {
+        "year_spread": "各地的读取时间不同：其最新数据从{from}到{to}，相差{spread}年。比较时请谨慎；最早的是{places}。",
+        "short_series": "{places}：仅有{points}个数据。太少，无法判断趋势。",
+        "constant_series": "{places}：从{from}到{to}连续{run}年数值相同。这可能是规则没有改变，也可能是数据为填充而非实测；请核查来源。",
+        "few_places": "仅有{places}个地点可供比较。如此少的地点所作的排名或地图说明不了多少问题。",
+        "thin_scatter": "仅有{points}个点。太少，无法看出任何规律。",
+        "scatter_years": "这些点来自不同年份，从{from}到{to}（相差{spread}年）；最早的是{places}。",
+        "doubted": "与其所在序列相比不寻常，按发布原样显示：{places}，{years}。值得到来源处核实。"
+      }
+    },
+    "explain": {
+      "title": "借助说明解读这些数据",
+      "intro": "以下事实由程序根据本页数据计算得出，未使用 AI。如您请求说明，则由 AI 仅根据这些事实撰写，并在您看到之前对照这些事实进行核查。",
+      "factsTitle": "用通俗语言说明事实",
+      "ask": "用 AI 解释",
+      "asking": "正在阅读事实…",
+      "questionLabel": "就这些数据提问（可选）",
+      "questionPlaceholder": "例如：为什么某个地点看起来差别这么大？",
+      "again": "重新解释",
+      "aiLabel": "由 AI 根据上述事实撰写。每个数字和每处引用都已对照事实核查；推理过程未经核查。请对照来源核实。",
+      "cited": "依据",
+      "rateLimited": "请等待几分钟后再提问。",
+      "unavailable": "说明暂时无法提供。上述事实仍可查看。",
+      "failed": "说明无法对照数据核查，因此不予显示。上述事实仍可查看。",
+      "pp": "个百分点",
+      "facts": {
+        "definition": "{metric}：{definition}来源：{publisher}。",
+        "latest": "{place}，{year}：{value}",
+        "latestMetric": "{metric}（{layer}），{place}，{year}：{value}",
+        "flagged": "被发布机构标为{flag}",
+        "change": "{place}：{fromYear}年为{fromValue}，{toYear}年为{toValue}（{direction}{delta}）。",
+        "up": "上升",
+        "down": "下降",
+        "same": "不变",
+        "rank": "从高到低：{order}。",
+        "event": "{date}，{place}：{title}（{category}）。",
+        "quality": "{place}：{note}{years}",
+        "caution": "注意：{note}{places}{years}",
+        "coded": "{place}，{rubric}：第{value}级（{label}），把握程度{confidence}，{status}。{reading}",
+        "gap": "{place}，{year}：{xName}{x}；{yName}{y}{difference}",
+        "difference": "；差距{gap}",
+        "empty": "{layer}尚无序列。可用以下数据填补：{wanted}"
+      },
+      "layers": {
+        "de_jure": "法律的规定",
+        "de_facto": "实践中的情况",
+        "outcome": "产生的结果"
+      },
+      "status": {
+        "settled": "已由第二位阅读者核查",
+        "awaiting": "尚未由第二位阅读者核查"
+      },
+      "notes": {
+        "gap": "中间缺少年份",
+        "jump": "跳变远大于通常幅度",
+        "stale": "最新数据已陈旧",
+        "provisional": "初步、估计或预测数据",
+        "short": "数据过少",
+        "non_finite": "一个不是数字的数据已被剔除",
+        "implausible": "一个不可能的数据已被剔除",
+        "year_spread": "各地读取年份相差两年以上",
+        "short_series": "数据过少，无法判断趋势",
+        "constant_series": "多年数值相同",
+        "few_places": "地点过少，无法排名",
+        "thin_scatter": "点过少，无法看出规律",
+        "scatter_years": "各点年份相差较远"
+      }
+    },
+    "methods": {
+      "metaTitle": "排名是如何制定的",
+      "metaDescription": "治理与自由的排名和评级：由谁制定、衡量什么、如何衡量，以及其数据是否可以展示。",
+      "kicker": "方法",
+      "title": "排名是如何制定的",
+      "intro": "每一项自由或治理指数，都是某人对统计什么以及如何加权的选择。此处以同样的方式描述每一项指数：由谁制定、它声称衡量什么、如何衡量、由什么构成、其数据是否可以在此展示，并列出值得追问的问题。关于发布机构方法的任何内容都不凭记忆填写：尚未阅读的内容会列为未读。",
+      "colName": "指数",
+      "colPublisher": "发布机构",
+      "colKind": "方式",
+      "colLicence": "其数据在此",
+      "kinds": {
+        "expert_scoring": "专家为各国评分",
+        "composite": "综合其他来源",
+        "perception": "认知调查",
+        "official_statistics": "官方统计",
+        "coded_from_law": "依据法律编码"
+      },
+      "layers": {
+        "de_jure": "法律的规定",
+        "de_facto": "实际情况",
+        "outcome": "产生的结果",
+        "perception": "人们的看法"
+      },
+      "verdicts": {
+        "loadable": "可以展示",
+        "unclear": "许可不明确",
+        "permission": "需要许可",
+        "not_loadable": "不可展示"
+      },
+      "claims": "它声称衡量什么",
+      "about": "它考察什么",
+      "components": "它由什么构成",
+      "noComponents": "其组成部分尚未阅读。",
+      "coverage": "覆盖范围",
+      "drawsOn": "其输入来自",
+      "licenceTitle": "其数据可以在此展示吗？",
+      "terms": "发布机构的条款原文",
+      "unreadTitle": "尚未阅读",
+      "unreadIntro": "这些内容保持空缺，而不凭记忆填写。",
+      "questionsTitle": "值得追问的问题",
+      "questions": {
+        "experts": "专家是谁，每个国家由多少人评分，他们的分歧有多大？少数几个人给出的分数，只是一个带数字的意见。",
+        "composite": "它综合了哪些来源，其中是否有重复计算（同一项调查同时用于两个部分）？",
+        "weights": "权重是经过论证的，还是随意选定的？如果权重一变排名就变，那么它更多反映的是权重而不是国家；在 Solon 上，您可以设定自己的权重。",
+        "perception": "是谁的看法：商界人士、居民，还是境外专家？看法可能滞后于或领先于实际发生的情况。",
+        "official": "各国的统计方式是否相同？统计数据的定义和范围比小数位更重要。",
+        "coded": "量表是否有书面规定，第二位阅读者对同一文本是否会作出同样的编码？",
+        "layer": "它是否把法律的规定与实际情况混在一起？Solon 将二者分开，以便显示其间的差距，而不是被平均掉。",
+        "inputs": "其输入本身带有各自的选择和许可，已在上方列出。",
+        "licence": "其数据不能在此展示。请到发布机构处阅读，并用上述问题加以衡量。",
+        "unread": "其运作方式的部分内容尚未阅读；在阅读之前，请依据已列出的内容加以判断。"
+      },
+      "sources": "此描述的来源",
+      "checked": "由程序核查",
+      "forPeople": "由人工阅读；程序无法读取此页面",
+      "homepage": "发布机构的页面",
+      "ownTitle": "Solon 自己的指标",
+      "ownIntro": "Solon 的维度将法律、实践和结果分开，并按书面量表对法律特征进行编码，每项编码都显示其条款、把握程度以及是否已有第二人核查。",
+      "back": "所有方法",
+      "open": "打开"
+    },
+    "research": {
+      "metaTitle": "用 AI 进行研究",
+      "metaDescription": "就治理、自由或统计提出问题：AI 阅读 Solon 的序列、维度、方法说明和法律，撰写一份报告，其中每个数字和每处引用都对照其所读内容进行核查。",
+      "kicker": "研究",
+      "title": "用 AI 进行研究",
+      "intro": "就治理、自由、统计或法律提出问题。AI 会阅读 Solon 收录的内容（附有定义和质量说明的序列、将法律、实践和结果分开的维度、已发布排名的制定方式，以及法律本身），并撰写一份简短报告。在您看到之前，报告中的每个数字和每处引用都会对照其所读的来源进行核查；推理过程不经核查，因此请阅读来源。它只了解 Solon 收录的内容：Solon 没有某地的数据时，它也没有。",
+      "questionLabel": "您的问题",
+      "placeholder": "例如：爱沙尼亚的税负与瑞士相比如何，法律对最高税率有何规定？",
+      "ask": "研究这个问题",
+      "asking": "正在研究…",
+      "steps": {
+        "search": "阅读",
+        "write": "撰写报告"
+      },
+      "tools": {
+        "search_catalog": "在目录中查找",
+        "read_series": "阅读序列",
+        "read_dimension": "阅读维度",
+        "read_method": "阅读制定方式",
+        "search_law": "在法律中搜索",
+        "web_search": "在网上搜索",
+        "web_read": "阅读页面"
+      },
+      "sourcesTitle": "找到的来源",
+      "reportTitle": "报告",
+      "aiLabel": "由 AI 根据所列来源撰写。每个数字和每处引用都已对照来源核查；推理过程未经核查。请对照来源核实。",
+      "cited": "依据",
+      "rateLimited": "请等待几分钟后再提问。",
+      "unavailable": "研究功能暂时无法使用。",
+      "failed": "研究未能完成，或报告无法对照其来源核查，因此不予显示。已找到的来源均已列出。",
+      "examplesTitle": "或者试试",
+      "examples": {
+        "a": "爱沙尼亚和瑞士在税收方面，从法律规定和实际征收来看有何异同？",
+        "b": "在 Solon 已编码的地点，依法离开一个国家需要付出什么代价？",
+        "c": "世界银行的法治得分是如何制定的，我应该对它提出哪些问题？"
+      }
+    },
+    "gaps": {
+      "metaTitle": "衡量了什么，以及哪里没有衡量",
+      "metaDescription": "各地统计机构收集和发布了什么；同一个问题为何在一国可以回答而在另一国不能；以及新指标需要配套什么。",
+      "kicker": "空白",
+      "title": "衡量了什么，以及哪里没有衡量",
+      "intro": "统计机构出于法律、历史、实际或政治原因，决定收集什么、发布什么，因此同一个问题可能在一国可以回答，而在另一国不能。此处以同样的方式呈现每个主题：已阅读的来源称收集了什么、与什么交叉分类、依据什么法律、哪里缺少答案，以及新指标需要配套什么以免被误读。Solon 只作描述和提议；不评价统计机构，也不对人群作定性。",
+      "open": "打开",
+      "back": "所有主题",
+      "soFar": "{count, plural, one {目前共#个主题。} other {目前共#个主题。}}下一步计划：税收缺口、持有毒品法律的执行情况，以及按罪行分类的破案率。",
+      "why": "Solon 为何标出未被衡量的内容",
+      "stance": "Solon 陈述各统计机构自己页面上的内容，以及尚未阅读的内容。空白可能是一个国家选择的法律；表格中的差异本身并不是解释。此处没有任何内容是在描述某个机构或某个人群。",
+      "purposesTitle": "回答这个问题有何用途",
+      "matrixTitle": "各地发布了什么",
+      "matrixIntro": "每个地点和分类一行，依据已阅读的页面。“未读”表示 Solon 尚未查看，而不是没有发布任何内容。",
+      "colPlace": "地点",
+      "status": {
+        "published": "已发布",
+        "restricted": "向研究人员提供",
+        "not_collected": "未收集",
+        "barred_by_law": "法律禁止"
+      },
+      "crossedWith": "交叉分类",
+      "crossing": {
+        "age": "年龄",
+        "sex": "性别",
+        "region": "地区",
+        "income": "收入",
+        "education": "教育程度",
+        "offence_type": "罪行类型"
+      },
+      "notRead": "未读",
+      "detailsTitle": "详细内容及其阅读出处",
+      "frame": "相关法律或政策：",
+      "unread": "未读：",
+      "byPerson": "由人工阅读",
+      "byProgram": "由程序每周核查",
+      "gapsTitle": "答案在哪里不同",
+      "gapLine": "{place}对“{variant}”的状态为“{status}”，而{others}发布了此项。",
+      "gapNote": "地点之间的差异是一个问题，而不是一个过错。如果某项法律禁止某一类别，修改它是该国立法者的决定；Solon 能做的是说明可能获得什么、可能面临什么风险，以及需要配套什么。",
+      "companionsTitle": "需要配套什么",
+      "companionsIntro": "缺少这些内容的分类容易引起误读。有了它们，才能检验一种解释，而不仅仅是显示一个差异。",
+      "cautionsTitle": "解读时的注意事项",
+      "risksTitle": "反对意见及其回应",
+      "risksIntro": "收集和发布确实存在风险，而如今发布这些数据的机构对此有相应的回应；二者都在此列出。",
+      "risk": "风险：",
+      "safeguard": "保障措施：",
+      "decidesTitle": "由谁决定",
+      "decides": "一个国家是否收集或发布某项指标，由其立法者和统计机构在宪法框架内决定。Solon 上的团体可以通过提案采取立场，或请求统计机构提供某项指标。",
+      "propose": "提议一个立场",
+      "proposeTitle": "关于衡量内容的立场：{topic}",
+      "proposeBody": "我们请求本国统计机构考虑{url}所述的指标，以及该处列出的配套内容和保障措施。"
+    },
+    "why": {
+      "metaTitle": "为何为每个地点提供法律和数字",
+      "metaDescription": "Solon 为何把每个地点的法律与其统计数据并列、标出未被衡量的内容并展示每个来源，以便人们共同作出决定。",
+      "kicker": "统计",
+      "title": "每个地点的法律和数字",
+      "intro": "一个地方的法律说明它如何被治理。它的统计数据说明它的状况如何。对于能够读取的每个地点，Solon 将二者并列，并标出该地未衡量的内容。Solon 正在努力展示其他地方针对同一问题采用了哪些指标和政策，以便人们共同决定要改变什么。",
+      "why": {
+        "title": "为何二者兼备",
+        "body": "只有法律，只能看到意图；只有数字，只能看到结果而看不到原因。二者结合，就可以把法律的修改与随后发生的事情并列，把一个地方的选择与另一个地方的选择并列。每一项都按发布机构的发布原样保存，来源一键可达。"
+      },
+      "gaps": {
+        "title": "衡量了什么，没有衡量什么",
+        "body": "统计机构出于法律、历史、实际或政治原因选择收集什么，因此一个国家能用自己的数据回答的问题，另一个国家可能无法回答。Solon 列出谁发布了什么、与什么交叉分类、依据什么法律，以及新指标需要配套什么以免被误读。它不评价统计机构，也不描述人群。",
+        "sources": "例如，<denmark>丹麦统计局</denmark>按原籍国、性别和年龄发布被判有罪的人数，数据涵盖2000年至2025年；法国<france>宪法委员会</france>已裁定，研究不得以族裔出身或种族为依据。"
+      },
+      "trends": {
+        "title": "趋势，以及其他地方的做法",
+        "body": "序列显示一个数据多年来的变化。法律的修改作为事件记录：改变了什么、如何产生、谁如何投票、对此有哪些主张，并与实际发生的事情分开保存。将二者跨地点并列，团体就能看到其他地方尝试过什么。"
+      },
+      "items": {
+        "lawByPlace": {
+          "name": "每个地点的法律",
+          "body": "法令按发布机构的发布原样收录，附读取日期和用于证明副本的哈希值，涵盖 Solon 迄今已读取的地点。"
+        },
+        "statisticsSeries": {
+          "name": "随时间变化的统计数据",
+          "body": "来自世界银行、经合组织和欧盟统计局的序列，每个序列都附有定义、涵盖范围和读取日期。"
+        },
+        "publicBudgets": {
+          "name": "公共预算",
+          "body": "政府的收入及其支出用途，来自预算法和统计机构，按同一国际分类整理，以便各地进行比较。"
+        },
+        "measurementGaps": {
+          "name": "衡量了什么，以及哪里没有衡量",
+          "body": "逐个主题呈现：哪些机构发布了某项指标、与什么交叉分类、依据什么法律，以及新指标需要配套什么。目前有一个主题：按个人背景划分的犯罪情况。"
+        },
+        "placeGapReport": {
+          "name": "一个地点缺少的指标，以及如何着手",
+          "body": "针对一个地点：它没有衡量什么、哪些可比地点有衡量、负责的机构，以及人们可以采纳以提出请求的提案。"
+        },
+        "lawEvents": {
+          "name": "法律的修改及其产生过程",
+          "body": "改变了什么、步骤和投票，以及对此有哪些主张，与实际发生的事情分开保存。"
+        },
+        "trendMarkers": {
+          "name": "曲线上的法律修改",
+          "body": "每项法律修改都标注在其所涉及的序列上，位于其适用的年份。"
+        },
+        "policyByTrend": {
+          "name": "其他地方针对某一趋势采取了什么措施",
+          "body": "在序列旁列出其他地方在数据出现同样变化时对法律所作的修改以及随后的情况，而不评判哪一种是正确的。"
+        },
+        "aiResearch": {
+          "name": "用 AI 进行研究",
+          "body": "提出一个问题：AI 阅读 Solon 收录的内容并撰写报告，其中每个数字和每处引用都对照其所读内容进行核查。它只了解 Solon 收录的内容。"
+        },
+        "groupMeasures": {
+          "name": "团体通过投票确定自己的指标",
+          "body": "团体选择哪些指标计入以及各占多少比重，作为一项由成员投票决定的政策。"
+        }
+      },
+      "example": {
+        "kicker": "实例",
+        "title": "南奥塞梯",
+        "status": "南奥塞梯实行自治，不是联合国成员。格鲁吉亚视其为本国领土的一部分。Solon 记录双方的立场，不评判哪一方正确。",
+        "why": "当地以外很少有发布机构涵盖它，因此能够了解的大部分信息来自其本地当局，Solon 将其作为这些当局的陈述加以记录。这表明了在记录稀少的地方 Solon 的做法：保存已发布的内容，说明出自谁，并标出缺失的内容。",
+        "sources": "格鲁吉亚<geostat>统计局</geostat>表示，自1994年起，其数据不涵盖该地区，格鲁吉亚称之为茨欣瓦利地区。南奥塞梯本地的<ugosstat>统计机构</ugosstat>每年和每季度发布一份统计汇编；2025年版于2026年6月24日发布。",
+        "items": {
+          "law": {
+            "name": "其法律",
+            "body": "其议会和总统发布的法令，各附发布机构标注的日期。发布机构未说明法令是否仍然有效，Solon 会如实注明。"
+          },
+          "budget": {
+            "name": "其国家预算",
+            "body": "2023年预算，以关于其执行情况的法律所载数据为准，按国际分类整理以便比较：约五分之四的收入来自俄罗斯联邦。"
+          },
+          "statistics": {
+            "name": "其统计机构的数据",
+            "body": "人口、登记在案的犯罪、国内生产总值和国家预算，读取自2025年统计汇编，并附该机构自己的说明：人口是根据其2015年人口普查推算的估计值，国内生产总值是近似值，因为该机构表示缺乏完整计算所需的数据。"
+          },
+          "gaps": {
+            "name": "它没有衡量什么",
+            "body": "在2025年统计汇编中，被认定犯有罪行的人按性别、年龄和职业统计，而不按丹麦所发布的国籍、出生地或原籍分类统计。格鲁吉亚统计局未发布该地区的人口数，也未找到来自该地区以外的其他人口统计。"
+          },
+          "next": {
+            "name": "下一步",
+            "body": "为南奥塞梯建立一个页面，列出这些空白、有相关衡量的可比地点、负责的机构，以及新指标需要配套什么（始终按年龄和性别分类，剔除小数目），作为当地人们可以采纳的提案。"
+          }
+        },
+        "note": "已研究，尚未加载：上述数据和空白已从发布机构读取并记录在 Solon 的<note>研究笔记</note>中，附有每个地址和日期。它们尚未出现在 Solon 的页面上。"
+      },
+      "honest": {
+        "title": "Solon 如何保持诚实",
+        "body": "数据按发布原样保存，并注明读取日期；修订会另行添加，从不覆盖原数据。“未读”表示 Solon 尚未查看，而不是不存在。他人制定的排名会被加以描述，而不作为定论使用。AI 可以解释页面，但只能依据页面上列出的事实，且其回答在您看到之前会对照这些事实进行核查。",
+        "link": "排名是如何制定的"
+      },
+      "decide": {
+        "title": "以便人们共同作出决定",
+        "body": "这些内容都不会告诉任何人该怎么做。在 Solon 上，团体可以通过投票选择自己的指标和权重，通过提案请求统计机构提供某项指标，并在促使修改的数字旁提议修改法律。",
+        "cta": "提出提议",
+        "secondary": "打开统计"
+      }
+    },
+    "checks": {
+      "title": "数据如何核查",
+      "intro": "来自统计机构或国际数据库的数据是其发布机构的一种陈述，而发布机构也会出错。这些页面上的每个数据在显示之前都会经过核查。本页说明核查方法，列出目前被暂不显示或被标记的数据，并展示在故意植入错误时核查的表现。",
+      "count": {
+        "figures": "已核查的数据",
+        "series": "序列",
+        "held": "暂不显示",
+        "marked": "已标记"
+      },
+      "workedOut": "于{on}由程序根据本网站的{metrics}项统计计算得出。此处没有任何内容经过人工编辑。",
+      "how": {
+        "title": "核查项目",
+        "intro": "每项核查都会给出一个数据出错的可能性。达到{hold}或以上时，该数据暂不显示：它不会出现在网站的任何地方，保留最后一个通过核查的数据。从{mark}起，数据按发布原样显示，并标记为需到来源处核实。这些可能性是写在每条规则旁代码中的判断，而不是实测的频率。",
+        "band": {
+          "name": "它是否可能存在？",
+          "text": "占比不能低于0或高于100%；税率为零就不是税率。超出其指标可能范围的数据会被暂不显示。"
+        },
+        "zero": {
+          "name": "在没有任何数值接近零的地方出现零。",
+          "text": "在一个通常远离零的序列中出现恰好为0的数值，通常是空白单元格被当作数字发布。时有时无的零、跨越零的序列，以及小到四舍五入后为零的占比，均不作处理。"
+        },
+        "sign": {
+          "name": "单独一个符号相反的数据。",
+          "text": "在一组大小相近的正数中出现一个负数，说明符号在传递过程中丢失了。"
+        },
+        "spike": {
+          "name": "出现后又回落的尖峰。",
+          "text": "某个数据与其前后年份相差很大，而前后年份彼此一致。此类数据只作标记，不暂停显示：迄今发现的此类尖峰大多是真实事件。"
+        },
+        "newest": {
+          "name": "最新数据与此前所有数据相差很大。",
+          "text": "由于没有更晚的年份加以确认，该数据会被标记，直至发布机构下一次发布。"
+        },
+        "sum": {
+          "name": "各部分加起来是否等于总数？",
+          "text": "如发布机构的表格中有总数及其组成部分，各部分之和必须在四舍五入范围内等于总数。"
+        },
+        "second": {
+          "name": "另一家发布机构是否一致？",
+          "text": "如两家发布机构陈述同一事项，则逐年比较其数据。"
+        },
+        "limits": "核查无法发现的情况：一个错误但与相邻数据相比仍属合理的数据，例如两位数字对调，除非总数或另一家发布机构与之矛盾。下方的得分说明这种情况发生的频率。"
+      },
+      "held": {
+        "title": "目前暂不显示：{count}",
+        "intro": "不在任何页面或任何下载中显示。数值为发布机构所发布的原样。",
+        "none": "目前没有暂不显示的数据。"
+      },
+      "marked": {
+        "title": "已标记待核实：{count}",
+        "intro": "按发布原样显示，并在该统计的页面上附注说明。",
+        "none": "目前没有被标记的数据。"
+      },
+      "entry": {
+        "published": "发布值为{value}。",
+        "likelihood": "经我们核查，出错的可能性为{likelihood}%。",
+        "source": "{publisher}的序列"
+      },
+      "kind": {
+        "implausible": "超出此指标的可能范围。",
+        "non_finite": "不是数字。",
+        "likely_error": "与其所在序列的其他所有年份相差甚远。",
+        "doubted": "与其所在序列相比不寻常。"
+      },
+      "sum": {
+        "title": "必须相加吻合的表格",
+        "intro": "每一行都是发布机构自己的表格，凡发布了总数及其全部组成部分的国家和年份均会核查。",
+        "expenditure": "政府支出：十项职能与总支出对照。",
+        "revenue": "政府收入：八类收入与总收入对照。",
+        "result": "比较了{places}个国家的{compared}张表；{gaps, plural, =0 {全部相符，没有差额} one {#张不相符} other {#张不相符}}。"
+      },
+      "pairs": {
+        "title": "两家发布机构，同一数据",
+        "intro": "发布机构之间的一致，只有在它们各自独立收集数据时才能作为证据。",
+        "government_expenditure": "政府总支出占国内生产总值的比例：经合组织与欧盟统计局对照。",
+        "result": "比较了{places}个国家的{compared}个国家年度；其中{agreed}个在{within}范围内一致。",
+        "independent": "两者各自独立收集该数据。",
+        "related": "两者并非相互独立：对于欧盟成员国，两者都基于同一套国民账户，因此一致只能说明双方都没有抄错数据。"
+      },
+      "known": {
+        "title": "迄今发现的发布机构错误",
+        "intro": "每一个都作为测试保留：如果对核查的修改让它再次通过，该修改就不能发布。",
+        "row": "发布值为{published}；发现于{found}",
+        "byReader": "由读者发现。",
+        "byCheck": "由核查发现。",
+        "caught": "目前暂不显示。",
+        "notCaught": "目前未暂停显示。"
+      },
+      "score": {
+        "title": "核查的效果如何？",
+        "intro": "将本网站上的序列视为真实数据，每次向其中植入七类错误中的一种，其中一半植入在最新数据上。下表统计核查发现了多少。",
+        "mistake": "植入的错误",
+        "planted": "植入数",
+        "held": "暂不显示",
+        "caught": "暂不显示或已标记",
+        "kinds": {
+          "zero": "空白单元格记为0",
+          "times10": "放大十倍",
+          "tenth": "缩小为十分之一",
+          "times100": "放大一百倍",
+          "times1000": "放大一千倍",
+          "signFlip": "符号丢失或多出",
+          "digitSwap": "前两位数字对调"
+        },
+        "clean": "在{figures}个真实数据中，核查暂不显示{held}个，标记{marked}个。",
+        "weak": "最薄弱的几行，是那些与相邻数据相比仍属合理的错误。只有不再相加吻合的总数或另一家发布机构才能发现它们，而目前只有部分数据具备其中之一。"
+      },
+      "report": "看到看起来有误的数据？请通过“反馈”按钮告诉我们。经确认的错误会加入上方列表，并成为一项测试。"
+    }
+  },
+  "Find": {
+    "button": "查找",
+    "title": "查找任何内容",
+    "placeholder": "查找页面、数据、国家、城镇、法律…",
+    "none": "没有匹配结果。请减少输入的字数，或询问 Solon。",
+    "hint": "↑ ↓ 移动，Enter 打开，Esc 关闭",
+    "groups": {
+      "pages": "页面",
+      "series": "数据",
+      "dimension": "维度",
+      "method": "排名是如何制定的",
+      "gaps": "衡量了什么",
+      "places": "地点",
+      "law": "法律"
+    }
+  },
+  "Budgets": {
+    "kicker": "公共预算",
+    "indexTitle": "公共预算：政府的收入及其支出用途",
+    "indexIntro": "Solon 收录了预算的每个地点：收入多少、来自何处、用于何处，以及收支是否平衡。每个数据都链接到读取它的法律或统计机构，每份预算都可以按同一分类与任何其他预算进行比较。",
+    "indexEmpty": "Solon 尚未收录任何预算。",
+    "columns": {
+      "place": "地点",
+      "year": "年份",
+      "spending": "支出",
+      "revenue": "收入",
+      "balance": "收支差额",
+      "largest": "支出中占比最大的项目"
+    },
+    "title": "{place}：公共预算",
+    "intro": "{place}政府的收入及其支出用途，依据其本地预算法或统计机构发布的数据。Solon 把每个数据都归入同一国际分类，以便与任何其他地点进行比较。",
+    "basis": {
+      "executed": "决算：实际收入和支出",
+      "enacted": "预算：批准的拨款"
+    },
+    "scopeYear": "{scope}，{year}",
+    "years": "其他年份",
+    "figures": {
+      "revenue": "收入",
+      "spending": "支出",
+      "balance": "盈余（+）或赤字（−）",
+      "ofGdp": "占国内生产总值",
+      "withGdp": "{value} · 占国内生产总值{share}"
+    },
+    "spending": {
+      "title": "钱用在哪里",
+      "caption": "{place}，{year}：按职能划分的支出，占全部支出的比例"
+    },
+    "income": {
+      "title": "钱从哪里来",
+      "caption": "{place}，{year}：按类别划分的收入，占全部收入的比例"
+    },
+    "rest": "未细分，或不属于任何类别",
+    "noBreakdown": "发布机构给出了此总数，但没有细分。",
+    "detailCaption": "{category}的明细，占该项的比例",
+    "reliance": {
+      "title": "由谁出资",
+      "question": "政府自身筹集了多少，从谁那里获得了多少，支出了多少？",
+      "own": "自身筹集",
+      "caption": "{holder}{year}年的收入，共计{total}，按提供方划分",
+      "ownCovered": "由自身收入覆盖的支出",
+      "receivedShare": "从其他方获得的收入",
+      "withoutTitle": "如没有所获得的收入，维持同样的支出",
+      "without": "若{holder}仅靠自身收入维持同样的支出，其收入须达到实际的{multiple}倍；或者支出须减少{cut}；或者二者兼而有之。",
+      "notForecast": "这是基于预算本身数据的算术，而不是预测：它不说明在其他规则下经济能筹集多少，也不说明支出会改用于何处。"
+    },
+    "history": {
+      "title": "历年情况",
+      "caption": "{place}：收入和支出，{from}–{to}",
+      "revenue": "收入",
+      "spending": "支出",
+      "millions": "百万{currency}"
+    },
+    "sources": {
+      "title": "这些数据的来源",
+      "lines": "发布机构自己的条目（{count}）",
+      "code": "代码",
+      "line": "条目",
+      "amount": "金额",
+      "category": "计入",
+      "notPlaced": "不属于任何类别",
+      "placement": "条目的归类方式",
+      "facts": "序列于{date}从{publisher}读取。",
+      "translation": "译文：",
+      "read": "读取于{date}",
+      "translatedBy": "由{translator}翻译"
+    },
+    "act": {
+      "title": "提出修改",
+      "intro": "认为这笔钱应以不同方式筹集或支出？请将其起草为提案：提案是支持的证据，提交给作决定的人，而绝不是法律。",
+      "propose": "提议修改此预算",
+      "proposeTitle": "{place}：{year}年预算",
+      "proposeBody": "{place}的预算应作哪些修改，理由是什么：哪项收入、哪项支出、修改多少。数据：{url}",
+      "compare": "跨国比较某一职能"
+    },
+    "notHeld": "Solon 尚未收录{place}的预算。",
+    "placeCard": {
+      "title": "公共预算",
+      "text": "{place}政府的收入及其支出用途。",
+      "open": "打开预算"
+    },
+    "currency": {
+      "label": "货币显示为",
+      "converted": "金额以{to}表示，按{year}年平均汇率从{from}换算（{sources}）。",
+      "notConverted": "金额以{from}表示：Solon 没有{year}年的汇率，无法换算为{to}。"
+    },
+    "chartTitle": "各国政府最近一年的支出，以{currency}表示"
+  },
+  "MethodLab": {
+    "tablist": "如何计算同样的偏好",
+    "caption": "各组成员对每个选项的评分，从0到5",
+    "members": "{count}名成员",
+    "asks": "选票的问题：",
+    "floor": "评分达到{floor}或以上即视为可接受；其余在上方变暗显示。",
+    "firstChoices": "首选",
+    "rating": "{value}分（满分5分）",
+    "ratingApproved": "{value}分（满分5分）——认可",
+    "ratingNotApproved": "{value}分（满分5分）——不认可",
+    "pluralityWins": "{winner}以{total}票中的{count}票胜出。",
+    "pluralityNote": "七名成员中有四名给它打了零分。计票并没有出错——这正是“只选一个”的作用，也是为什么大多数人都能接受的选项，可能输给一个为数不少的少数人热爱的选项。",
+    "otherWins": "{winner}胜出。",
+    "otherNote": "同样的七名成员，同样的偏好，不同的问题——得出不同的答案。",
+    "tabs": {
+      "plurality": {
+        "label": "只选一个",
+        "asks": "您最想要哪一个选项？"
+      },
+      "approval": {
+        "label": "认可投票",
+        "asks": "您能接受哪些选项？"
+      },
+      "dot": {
+        "label": "圆点投票",
+        "asks": "您会如何把五个圆点分配给这些选项？"
+      },
+      "score": {
+        "label": "评分投票",
+        "asks": "为每个选项打0到5分。"
+      },
+      "ranked": {
+        "label": "排序投票",
+        "asks": "按您的偏好顺序排列。"
+      }
+    },
+    "units": {
+      "approvals": "票认可",
+      "dots": "个圆点",
+      "avg": "平均",
+      "points": "分"
+    },
+    "options": {
+      "roof": "修缮屋顶",
+      "apprenticeship": "资助学徒培训",
+      "tooling": "购买工具设备",
+      "reserve": "留作储备"
+    },
+    "camps": {
+      "daily": "三名每天使用该建筑的成员",
+      "train": "两名培训新人的成员",
+      "work": "两名亲自做工的成员"
+    }
+  },
+  "Pricing": {
+    "metaTitle": "价格 — Solon",
+    "metaDescription": "Solon 免费提供什么，付费方案将增加什么、收费多少，以及开放前的候补名单。",
+    "kicker": "价格",
+    "title": "什么免费，什么将收费。",
+    "lede": "阅读法律、就法律提问以及管理团体的决定都是免费的。付费方案将提供更强的模型，以及为团体负责人节省时间的功能。付费方案尚未开售：所列价格是我们计划收取的价格，您可以申请在开放时收到通知。",
+    "perMonth": "每月",
+    "perOrganization": "每个组织每月",
+    "planned": "计划中",
+    "notOnSale": "尚未开售。这是我们计划收取的价格。",
+    "joinWaitlist": "加入候补名单",
+    "byAgreement": "协商定价",
+    "tiers": {
+      "free": {
+        "name": "免费版",
+        "tagline": "面向所有人。",
+        "features": {
+          "1": "阅读和搜索 Solon 收录的所有法令",
+          "2": "使用免费模型或您自己的密钥询问法律",
+          "3": "法律旁的统计数据和地点信息",
+          "4": "创建团体、提出提案、投票并保存公开记录"
+        },
+        "action": "询问法律"
+      },
+      "plus": {
+        "name": "Plus",
+        "tagline": "适合经常提问的人。",
+        "features": {
+          "1": "包含免费版的全部功能",
+          "2": "由更强的模型回答，无需设置密钥",
+          "3": "每月可用其提问{answers}次；超出后由免费模型回答"
+        }
+      },
+      "pro": {
+        "name": "专业版",
+        "tagline": "适合以法律为业的人。",
+        "features": {
+          "1": "包含 Plus 的全部功能",
+          "2": "每月可用更强的模型提问{answers}次",
+          "3": "通过 API 和 MCP 在您自己的工具中使用法律，享有更高限额",
+          "4": "为您的事务所或办公室开具发票"
+        }
+      },
+      "organization": {
+        "name": "组织版",
+        "tagline": "适合在 Solon 上作决定的团体。",
+        "features": {
+          "1": "提案、投票和记录仍然免费",
+          "2": "治理助手（开发中）：起草提案、向成员通报情况、对照决定核查支出",
+          "3": "成员就您的规则提问时使用更强的模型",
+          "4": "协助制定您的规则"
+        }
+      }
+    },
+    "form": {
+      "email": "电子邮件",
+      "emailPlaceholder": "you@example.com",
+      "join": "开放时通知我",
+      "joining": "正在发送…",
+      "joined": "您已加入名单。开放时我们会写信通知您。",
+      "already": "您已在名单中。",
+      "failed": "操作未成功。请重试。",
+      "invalid": "请输入电子邮件地址。",
+      "privacy": "仅用于在开放时通知您。",
+      "cancel": "取消"
+    },
+    "notes": {
+      "free": {
+        "title": "哪些保持免费",
+        "body": "阅读和搜索法律、使用免费模型或您自己的密钥提问，以及团体的提案、投票和公开记录。付费方案开放后，这一点不会改变。"
+      },
+      "waitlist": {
+        "title": "为什么设候补名单",
+        "body": "Solon 目前还不能收款。请留下地址，方案开放时我们会给您写一次信。加入名单不会让您承担任何义务。"
+      },
+      "larger": {
+        "title": "城镇和大型组织",
+        "body": "市镇、联合会或拥有众多成员的公司，将与我们共同设置，价格协商确定。Solon 处于测试阶段期间，试点团体无需付费。",
+        "link": "聘请 Solon"
+      }
+    }
+  },
+  "StartBusiness": {
+    "metaTitle": "自主创业或创办公司 — Solon",
+    "metaDescription": "按顺序列出所选组织形式的步骤：每一步的费用和所需时间、所依据的法律、在哪里办理，以及与其他地方的比较。",
+    "kicker": "创办企业 · {place}",
+    "title": "自主创业或创办公司",
+    "lead": "每个机关都在自己的网站上公布自己负责的部分。这里按顺序列出您所选组织形式的步骤：每一步的费用和所需时间、所依据的法律，以及在哪里办理。",
+    "countries": "国家",
+    "ways": "创业形式",
+    "capital": "资本",
+    "liability": "谁承担债务",
+    "register": "登记",
+    "stepsOffices": "步骤 · 机关",
+    "knownFees": "已知费用",
+    "thisForm": "下面的步骤适用于这种形式。",
+    "showSteps": "查看其步骤",
+    "stepsTitle": "步骤：{form}，{place}",
+    "summary": "{steps, plural, one {# 个步骤} other {# 个步骤}}，涉及 {offices, plural, one {# 个机关} other {# 个机关}}；已知费用 {fees}。",
+    "summaryUnknown": "{steps, plural, one {# 个步骤} other {# 个步骤}}，涉及 {offices, plural, one {# 个机关} other {# 个机关}}；已知费用 {fees}，另有 {unknown, plural, one {# 项费用没有官方页面说明} other {# 项费用没有官方页面说明}}。",
+    "fee": "费用：{fee}",
+    "time": "所需时间：{time}",
+    "routes": "借助 Causius 找到您可走的途径",
+    "law": "所依据的法律",
+    "helpTitle": "在帮助下办理",
+    "helpBody": "Causius 是本系列产品的法律助手，会为 {place} 开立一个案件：它根据您的情况解读这些规定、跟踪期限并起草表格。发送什么由您决定；公证文书和登记事项仍由相关机构负责。",
+    "helpOpen": "在 Causius 中开立案件",
+    "officialHelp": "官方帮助：<link>{name} ↗</link>。{note}",
+    "compareTitle": "其他地方的情况",
+    "compareLead": "创业对每位创办人的要求，在 Solon 有指南的每个地方都以同样方式统计：步骤、需要打交道的机关，以及机关公布的费用。只有部分创办人需要的许可步骤不计入。",
+    "colPlace": "地方",
+    "colForm": "形式",
+    "colSteps": "步骤",
+    "colOffices": "机关",
+    "colFees": "已知费用",
+    "unpublished": "{fees} + {count} 项未公布",
+    "asOf": "机关、费用和时间以各机关网页在 {date} 所载为准；法律以 Solon 当前所存的公布文本为准。法律信息，非法律意见。",
+    "noRegion": "{country} 各地区的机关尚未列入本页：各地均适用全国性步骤。"
+  }
+}

@@ -24,6 +24,9 @@ export const CONTEST_TOPICS = defineContestTopics([
       fr: "Le territoire",
       it: "Il territorio",
       ru: "Территория",
+      zh: "领土",
+      ja: "領域",
+      ko: "영토",
     },
     question: {
       en: "What territory does the text say the state consists of, and can it be changed?",
@@ -31,6 +34,9 @@ export const CONTEST_TOPICS = defineContestTopics([
       fr: "De quel territoire le texte dit-il que l'État se compose, et peut-il être modifié ?",
       it: "Di quale territorio il testo dice che lo Stato è composto, e può essere modificato?",
       ru: "Из какой территории, согласно тексту, состоит государство и может ли она быть изменена?",
+      zh: "文本规定国家由哪些领土组成？领土能否变更？",
+      ja: "条文は国家がどの領域から成ると定めていますか。それは変更できますか。",
+      ko: "이 문서는 국가가 어떤 영토로 이루어진다고 규정하며, 그것은 변경될 수 있습니까?",
     },
   },
   {
@@ -41,6 +47,9 @@ export const CONTEST_TOPICS = defineContestTopics([
       fr: "Qui peut proposer une loi",
       it: "Chi può proporre una legge",
       ru: "Кто может предложить закон",
+      zh: "谁可以提出法律",
+      ja: "誰が法律を提案できるか",
+      ko: "누가 법률을 제안할 수 있는가",
     },
     question: {
       en: "Who has the right to put a bill before the legislature, and can citizens do it themselves?",
@@ -48,6 +57,9 @@ export const CONTEST_TOPICS = defineContestTopics([
       fr: "Qui a le droit de soumettre un projet de loi au parlement, et les citoyens peuvent-ils le faire eux-mêmes ?",
       it: "Chi ha il diritto di presentare un progetto di legge al parlamento, e i cittadini possono farlo da sé?",
       ru: "Кто вправе внести законопроект в парламент и могут ли граждане сделать это сами?",
+      zh: "谁有权向立法机关提出法律草案？公民能否自己提出？",
+      ja: "誰が立法機関に法案を提出する権利を持ちますか。市民が自ら提出できますか。",
+      ko: "누가 입법기관에 법안을 제출할 권리를 가지며, 시민이 직접 제출할 수 있습니까?",
     },
   },
   {
@@ -58,6 +70,9 @@ export const CONTEST_TOPICS = defineContestTopics([
       fr: "Impôts",
       it: "Imposte",
       ru: "Налоги",
+      zh: "税收",
+      ja: "税金",
+      ko: "세금",
     },
     question: {
       en: "At what rates are a person's income, a company's profit and a sale taxed?",
@@ -65,6 +80,9 @@ export const CONTEST_TOPICS = defineContestTopics([
       fr: "À quels taux sont imposés le revenu d'une personne, le bénéfice d'une entreprise et une vente ?",
       it: "Con quali aliquote sono tassati il reddito di una persona, l'utile di un'impresa e una vendita?",
       ru: "По каким ставкам облагаются доход человека, прибыль компании и продажа?",
+      zh: "个人所得、公司利润和销售分别按什么税率征税？",
+      ja: "個人の所得、会社の利益、販売にはそれぞれどの税率で課税されますか。",
+      ko: "개인의 소득, 회사의 이윤, 판매에는 각각 어떤 세율로 과세됩니까?",
     },
   },
   {
@@ -75,6 +93,9 @@ export const CONTEST_TOPICS = defineContestTopics([
       fr: "Citoyenneté",
       it: "Cittadinanza",
       ru: "Гражданство",
+      zh: "国籍",
+      ja: "国籍",
+      ko: "국적",
     },
     question: {
       en: "May a citizen hold another citizenship, and can citizenship be taken away?",
@@ -82,6 +103,9 @@ export const CONTEST_TOPICS = defineContestTopics([
       fr: "Un citoyen peut-il avoir une autre citoyenneté, et peut-on lui retirer la sienne ?",
       it: "Un cittadino può avere un'altra cittadinanza, e la cittadinanza può essere tolta?",
       ru: "Может ли гражданин иметь другое гражданство и может ли он быть лишён гражданства?",
+      zh: "公民能否拥有另一国籍？国籍能否被剥夺？",
+      ja: "市民は他の国籍を持つことができますか。国籍を剥奪されることはありますか。",
+      ko: "시민이 다른 국적을 보유할 수 있으며, 국적이 박탈될 수 있습니까?",
     },
   },
   {
@@ -92,6 +116,9 @@ export const CONTEST_TOPICS = defineContestTopics([
       fr: "Circuler et partir",
       it: "Circolare e partire",
       ru: "Передвижение и выезд",
+      zh: "迁徙与出境",
+      ja: "移動と出国",
+      ko: "이주와 출국",
     },
     question: {
       en: "May a person move freely, leave the country and come back?",
@@ -99,6 +126,9 @@ export const CONTEST_TOPICS = defineContestTopics([
       fr: "Peut-on circuler librement, quitter le pays et y revenir ?",
       it: "Si può circolare liberamente, lasciare il paese e tornare?",
       ru: "Можно ли свободно передвигаться, выезжать из страны и возвращаться?",
+      zh: "一个人能否自由迁徙、出境并返回？",
+      ja: "人は自由に移動し、出国し、戻ってくることができますか。",
+      ko: "사람이 자유롭게 이주하고, 출국했다가 돌아올 수 있습니까?",
     },
   },
   {
@@ -109,6 +139,9 @@ export const CONTEST_TOPICS = defineContestTopics([
       fr: "Défense et service",
       it: "Difesa e servizio",
       ru: "Защита и служба",
+      zh: "国防与服役",
+      ja: "防衛と役務",
+      ko: "국방과 복무",
     },
     question: {
       en: "Does the text make defence a duty, and who decides how service is done?",
@@ -116,6 +149,9 @@ export const CONTEST_TOPICS = defineContestTopics([
       fr: "Le texte fait-il de la défense un devoir, et qui décide comment le service est accompli ?",
       it: "Il testo fa della difesa un dovere, e chi decide come si presta servizio?",
       ru: "Делает ли текст защиту обязанностью и кто определяет порядок прохождения службы?",
+      zh: "文本是否规定国防为义务？由谁决定如何服役？",
+      ja: "条文は防衛を義務としていますか。役務の方法は誰が決めますか。",
+      ko: "이 문서는 국방을 의무로 규정합니까? 복무 방식은 누가 결정합니까?",
     },
   },
 ]);
@@ -207,6 +243,439 @@ const soAct = { authority: "rso", scheme: "publisher_ref", value: "parliamentrso
 /** The Tax Code, Part Two, as Solon's register holds it: the Parliament's node 5469. */
 const soTaxCode = { authority: "rso", scheme: "publisher_ref", value: "parliamentrso:5469" };
 const GE_TRANSLATOR = "Constitute Project (English translation; the authentic text is in Georgian)";
+
+const READ_AREAS = "2026-12-01";
+
+/**
+ * The Constitution of Ukraine on the Verkhovna Rada's site (zakon.rada.gov.ua), the edition of
+ * 1 January 2020 that the site marks in force on the day read. Solon holds the same constitution
+ * from the Constitutional Court's copy (`plan:UA:constitution`), so each quote opens its article.
+ */
+const UA_CONSTITUTION = {
+  publisher:
+    "Verkhovna Rada of Ukraine: the Constitution of Ukraine, edition of 1 January 2020, in force, as read",
+  url: "https://zakon.rada.gov.ua/laws/show/254%D0%BA/96-%D0%B2%D1%80",
+  read: READ_AREAS,
+  expect: [
+    "Суверенітет України поширюється на всю її територію",
+    "Територія України в межах існуючого кордону є цілісною і недоторканною",
+    "Виключно всеукраїнським референдумом вирішуються питання про зміну території України",
+    "До складу України входять: Автономна Республіка Крим",
+    "Автономна Республіка Крим є невід'ємною складовою частиною України",
+  ],
+};
+const uaAct = { authority: "ua", scheme: "publisher_ref", value: "plan:UA:constitution" };
+
+/**
+ * The Constitution of the Russian Federation in Garant's consolidated copy, one page an article,
+ * which Garant states follows the official publication of 6 October 2022; the official portals
+ * did not answer Solon's reader on the day read. Solon holds the constitution from
+ * ru.wikisource.org's copy (`plan:RU:constitution`), so each quote opens its article.
+ */
+const garant = (article: string, path: string, expect: string[]) => ({
+  publisher: `Garant: the Constitution of the Russian Federation, Art. ${article}, consolidated copy (not the official publication), as read`,
+  url: `https://base.garant.ru/10103000/${path}/`,
+  read: READ_AREAS,
+  expect,
+});
+const RU_ART_65 = garant("65", "d4d1c020f5ac1ff694cd399cf1a90fc2", [
+  "В составе Российской Федерации находятся субъекты Российской Федерации",
+]);
+const RU_ART_67 = garant("67", "c7672a3a2e519cd7f61a089671f759ae", [
+  "Российская Федерация обеспечивает защиту своего суверенитета и территориальной целостности",
+]);
+const ruAct = { authority: "ru", scheme: "publisher_ref", value: "plan:RU:constitution" };
+
+/** A federal constitutional law admitting a subject, its Art. 3 on Garant (a copy, as above). */
+const fkz = (doc: string, title: string, expect: string[]) => ({
+  publisher: `Garant: ${title}, Art. 3, consolidated copy (not the official publication), as read`,
+  url: `https://base.garant.ru/${doc}/5ac206a89ea76855804609cd950fcaf7/`,
+  read: READ_AREAS,
+  expect,
+});
+
+type Side = "ukraine" | "russia";
+const provision = (
+  topic: string,
+  side: Side,
+  label: string,
+  article: string | null,
+  text: string,
+  en: string,
+  evidence: ReturnType<typeof garant>,
+) => ({
+  topic,
+  side,
+  label,
+  act: article ? (side === "ukraine" ? uaAct : ruAct) : null,
+  provision: article,
+  quote: {
+    text,
+    lang: side === "ukraine" ? "uk" : "ru",
+    translation: { en },
+    evidence: [evidence],
+  },
+});
+
+/** What each constitution says on the questions every contest asks, the same for every area. */
+const SHARED_PROVISIONS = [
+  provision(
+    "territory",
+    "ukraine",
+    "Constitution, Art. 2",
+    "art_2",
+    "Суверенітет України поширюється на всю її територію. Україна є унітарною державою.\nТериторія України в межах існуючого кордону є цілісною і недоторканною.",
+    "The sovereignty of Ukraine extends throughout its entire territory. Ukraine is a unitary state.\nThe territory of Ukraine within its present border is indivisible and inviolable.",
+    UA_CONSTITUTION,
+  ),
+  provision(
+    "territory",
+    "ukraine",
+    "Constitution, Art. 73",
+    "art_73",
+    "Виключно всеукраїнським референдумом вирішуються питання про зміну території України.",
+    "Issues of altering the territory of Ukraine are resolved exclusively by an all-Ukrainian referendum.",
+    UA_CONSTITUTION,
+  ),
+  provision(
+    "territory",
+    "russia",
+    "Constitution, Art. 67 part 2.1",
+    "art_67",
+    "2.1. Российская Федерация обеспечивает защиту своего суверенитета и территориальной целостности. Действия (за исключением делимитации, демаркации, редемаркации государственной границы Российской Федерации с сопредельными государствами), направленные на отчуждение части территории Российской Федерации, а также призывы к таким действиям не допускаются.",
+    "2.1. The Russian Federation ensures the protection of its sovereignty and territorial integrity. Actions (except the delimitation, demarcation and redemarcation of the state border of the Russian Federation with neighbouring states) aimed at alienating part of the territory of the Russian Federation, and calls for such actions, are not permitted.",
+    RU_ART_67,
+  ),
+  provision(
+    "lawmaking",
+    "ukraine",
+    "Constitution, Art. 93",
+    "art_93",
+    "Право законодавчої ініціативи у Верховній Раді України належить Президентові України, народним депутатам України та Кабінету Міністрів України.",
+    "The right of legislative initiative in the Verkhovna Rada of Ukraine belongs to the President of Ukraine, the People's Deputies of Ukraine and the Cabinet of Ministers of Ukraine.",
+    { ...UA_CONSTITUTION, expect: ["Право законодавчої ініціативи у Верховній Раді"] },
+  ),
+  provision(
+    "lawmaking",
+    "russia",
+    "Constitution, Art. 104 part 1",
+    "art_104",
+    "1. Право законодательной инициативы принадлежит Президенту Российской Федерации, Совету Федерации, сенаторам Российской Федерации, депутатам Государственной Думы, Правительству Российской Федерации, законодательным (представительным) органам субъектов Российской Федерации. Право законодательной инициативы принадлежит также Конституционному Суду Российской Федерации и Верховному Суду Российской Федерации по вопросам их ведения.",
+    "1. The right of legislative initiative belongs to the President of the Russian Federation, the Federation Council, the senators of the Russian Federation, the deputies of the State Duma, the Government of the Russian Federation and the legislative (representative) bodies of the subjects of the Russian Federation. It also belongs to the Constitutional Court and the Supreme Court of the Russian Federation on matters within their competence.",
+    garant("104", "f0919a1a5b9327ff53d0b0cd9f3489ec", [
+      "Право законодательной инициативы принадлежит Президенту Российской Федерации",
+    ]),
+  ),
+  provision(
+    "citizenship",
+    "ukraine",
+    "Constitution, Art. 4 and 25",
+    "art_25",
+    "В Україні існує єдине громадянство. Підстави набуття і припинення громадянства України визначаються законом. […]\nГромадянин України не може бути позбавлений громадянства і права змінити громадянство.",
+    "There is a single citizenship in Ukraine. The grounds for acquiring and terminating Ukrainian citizenship are determined by law. […]\nA citizen of Ukraine may not be deprived of citizenship or of the right to change citizenship.",
+    { ...UA_CONSTITUTION, expect: ["Громадянин України не може бути позбавлений громадянства"] },
+  ),
+  provision(
+    "citizenship",
+    "russia",
+    "Constitution, Art. 6",
+    "art_6",
+    "1. Гражданство Российской Федерации приобретается и прекращается в соответствии с федеральным законом, является единым и равным независимо от оснований приобретения. […]\n3. Гражданин Российской Федерации не может быть лишен своего гражданства или права изменить его.",
+    "1. Citizenship of the Russian Federation is acquired and terminated in accordance with federal law, and is single and equal whatever the grounds on which it was acquired. […]\n3. A citizen of the Russian Federation may not be deprived of their citizenship or of the right to change it.",
+    garant("6", "8b7b3c1c76e91f88d33c08b3736aa67a", [
+      "Гражданин Российской Федерации не может быть лишен своего гражданства или права изменить его",
+    ]),
+  ),
+  provision(
+    "movement",
+    "ukraine",
+    "Constitution, Art. 33",
+    "art_33",
+    "Кожному, хто на законних підставах перебуває на території України, гарантується свобода пересування, вільний вибір місця проживання, право вільно залишати територію України, за винятком обмежень, які встановлюються законом.\nГромадянин України не може бути позбавлений права в будь-який час повернутися в Україну.",
+    "Everyone lawfully present on the territory of Ukraine is guaranteed freedom of movement, free choice of place of residence and the right to leave the territory of Ukraine freely, except for restrictions established by law.\nA citizen of Ukraine may not be deprived of the right to return to Ukraine at any time.",
+    { ...UA_CONSTITUTION, expect: ["право вільно залишати територію України"] },
+  ),
+  provision(
+    "movement",
+    "russia",
+    "Constitution, Art. 27",
+    "art_27",
+    "1. Каждый, кто законно находится на территории Российской Федерации, имеет право свободно передвигаться, выбирать место пребывания и жительства.\n2. Каждый может свободно выезжать за пределы Российской Федерации. Гражданин Российской Федерации имеет право беспрепятственно возвращаться в Российскую Федерацию.",
+    "1. Everyone lawfully present on the territory of the Russian Federation has the right to move freely and to choose a place to stay and to live.\n2. Everyone may freely leave the Russian Federation. A citizen of the Russian Federation has the right to return to the Russian Federation without hindrance.",
+    garant("27", "3e01a7fa47957b2f627d012fe630f5c6", [
+      "Каждый может свободно выезжать за пределы Российской Федерации",
+    ]),
+  ),
+  provision(
+    "defence",
+    "ukraine",
+    "Constitution, Art. 65",
+    "art_65",
+    "Захист Вітчизни, незалежності та територіальної цілісності України, шанування її державних символів є обов'язком громадян України.\nГромадяни відбувають військову службу відповідно до закону.",
+    "Defence of the Motherland, of the independence and territorial integrity of Ukraine, and respect for its state symbols are the duty of the citizens of Ukraine.\nCitizens perform military service in accordance with the law.",
+    { ...UA_CONSTITUTION, expect: ["Громадяни відбувають військову службу відповідно до закону"] },
+  ),
+  provision(
+    "defence",
+    "russia",
+    "Constitution, Art. 59",
+    "art_59",
+    "1. Защита Отечества является долгом и обязанностью гражданина Российской Федерации.\n2. Гражданин Российской Федерации несет военную службу в соответствии с федеральным законом.\n3. Гражданин Российской Федерации в случае, если его убеждениям или вероисповеданию противоречит несение военной службы, а также в иных установленных федеральным законом случаях имеет право на замену ее альтернативной гражданской службой.",
+    "1. Defence of the Fatherland is the duty and obligation of a citizen of the Russian Federation.\n2. A citizen of the Russian Federation performs military service in accordance with federal law.\n3. A citizen of the Russian Federation whose convictions or religion are contrary to military service, and in other cases federal law sets, has the right to replace it with alternative civilian service.",
+    garant("59", "cfd6802f4ab1cd4e025322c20eb55836", [
+      "Защита Отечества является долгом и обязанностью гражданина Российской Федерации",
+    ]),
+  ),
+];
+
+/** Constitution of Ukraine, Art. 133 part 2: the units of Ukraine, the same quote for every area. */
+const UA_ART_133 = provision(
+  "territory",
+  "ukraine",
+  "Constitution, Art. 133",
+  "art_133",
+  "До складу України входять: Автономна Республіка Крим, Вінницька, Волинська, Дніпропетровська, Донецька, Житомирська, Закарпатська, Запорізька, Івано-Франківська, Київська, Кіровоградська, Луганська, Львівська, Миколаївська, Одеська, Полтавська, Рівненська, Сумська, Тернопільська, Харківська, Херсонська, Хмельницька, Черкаська, Чернівецька, Чернігівська області, міста Київ та Севастополь.",
+  "Ukraine is composed of: the Autonomous Republic of Crimea; Vinnytsia, Volyn, Dnipropetrovsk, Donetsk, Zhytomyr, Zakarpattia, Zaporizhzhia, Ivano-Frankivsk, Kyiv, Kirovohrad, Luhansk, Lviv, Mykolaiv, Odesa, Poltava, Rivne, Sumy, Ternopil, Kharkiv, Kherson, Khmelnytskyi, Cherkasy, Chernivtsi and Chernihiv oblasts; and the cities of Kyiv and Sevastopol.",
+  UA_CONSTITUTION,
+);
+
+/** Constitution of the Russian Federation, Art. 65 part 1, the words naming one subject. */
+const ruArt65 = (subject: string, en: string) =>
+  provision(
+    "territory",
+    "russia",
+    "Constitution, Art. 65 part 1",
+    "art_65",
+    `1. В составе Российской Федерации находятся субъекты Российской Федерации: […] ${subject} […]`,
+    `1. The Russian Federation includes the subjects of the Russian Federation: […] ${en} […]`,
+    { ...RU_ART_65, expect: [...RU_ART_65.expect, subject] },
+  );
+
+/** A federal constitutional law's Art. 3 on the subject's territory, quoted whole. */
+const ruFkz = (
+  label: string,
+  doc: string,
+  title: string,
+  text: string,
+  en: string,
+  words: string,
+) => provision("territory", "russia", label, null, text, en, fkz(doc, title, [words]));
+
+const FKZ_2014 =
+  "Federal Constitutional Law No. 6-FKZ of 21 March 2014 on admitting the Republic of Crimea to the Russian Federation and forming the new subjects the Republic of Crimea and the city of federal significance Sevastopol";
+const FKZ_2014_ART_3 =
+  "Статья 3. Пределы территории Республики Крым и территории города федерального значения Севастополя\n1. Пределы территории Республики Крым и территории города федерального значения Севастополя определяются границами территории Республики Крым и территории города федерального значения Севастополя, существовавшими на день принятия в Российскую Федерацию Республики Крым и образования в составе Российской Федерации новых субъектов.";
+const FKZ_2014_ART_3_EN =
+  "Article 3. The limits of the territory of the Republic of Crimea and of the territory of the city of federal significance Sevastopol\n1. The limits of the territory of the Republic of Crimea and of the territory of the city of federal significance Sevastopol are determined by the boundaries of the territory of the Republic of Crimea and of the territory of the city of federal significance Sevastopol that existed on the day of the admission of the Republic of Crimea to the Russian Federation and the formation of the new subjects within the Russian Federation.";
+
+/** Each area: its name in Solon's words, each side's unit, and the lines that name it. */
+const AREAS = [
+  {
+    place: "crimea",
+    names: {
+      en: "Crimea",
+      de: "Krim",
+      fr: "Crimée",
+      it: "Crimea",
+      ru: "Крым",
+      zh: "克里米亚",
+      ja: "クリミア",
+      ko: "크림",
+    },
+    ukraine: "UA-43",
+    russia: "91",
+    lines: [
+      UA_ART_133,
+      provision(
+        "territory",
+        "ukraine",
+        "Constitution, Art. 134",
+        "art_134",
+        "Автономна Республіка Крим є невід'ємною складовою частиною України і в межах повноважень, визначених Конституцією України, вирішує питання, віднесені до її відання.",
+        "The Autonomous Republic of Crimea is an inseparable constituent part of Ukraine and, within the powers determined by the Constitution of Ukraine, decides the issues within its competence.",
+        UA_CONSTITUTION,
+      ),
+      ruArt65("Республика Крым", "the Republic of Crimea"),
+      ruFkz(
+        "Federal Constitutional Law No. 6-FKZ of 21 March 2014, Art. 3",
+        "70618342",
+        FKZ_2014,
+        FKZ_2014_ART_3,
+        FKZ_2014_ART_3_EN,
+        "Пределы территории Республики Крым",
+      ),
+    ],
+  },
+  {
+    place: "sevastopol",
+    names: {
+      en: "Sevastopol",
+      de: "Sewastopol",
+      fr: "Sébastopol",
+      it: "Sebastopoli",
+      ru: "Севастополь",
+      zh: "塞瓦斯托波尔",
+      ja: "セヴァストポリ",
+      ko: "세바스토폴",
+    },
+    ukraine: "UA-40",
+    russia: "92",
+    lines: [
+      UA_ART_133,
+      ruArt65(
+        "Москва, Санкт-Петербург, Севастополь - города федерального значения",
+        "Moscow, Saint Petersburg, Sevastopol: cities of federal significance",
+      ),
+      ruFkz(
+        "Federal Constitutional Law No. 6-FKZ of 21 March 2014, Art. 3",
+        "70618342",
+        FKZ_2014,
+        FKZ_2014_ART_3,
+        FKZ_2014_ART_3_EN,
+        "территории города федерального значения Севастополя",
+      ),
+    ],
+  },
+  {
+    place: "donetsk-region",
+    names: {
+      en: "Donetsk region",
+      de: "Region Donezk",
+      fr: "région de Donetsk",
+      it: "regione di Donec'k",
+      ru: "Донецкий регион",
+      zh: "顿涅茨克地区",
+      ja: "ドネツク地域",
+      ko: "도네츠크 지역",
+    },
+    ukraine: "UA-14",
+    russia: "93",
+    lines: [
+      UA_ART_133,
+      ruArt65("Донецкая Народная Республика", "the Donetsk People's Republic"),
+      ruFkz(
+        "Federal Constitutional Law No. 5-FKZ of 4 October 2022, Art. 3",
+        "405381303",
+        "Federal Constitutional Law No. 5-FKZ of 4 October 2022 on admitting the Donetsk People's Republic to the Russian Federation",
+        "Статья 3. Пределы территории Донецкой Народной Республики\n1. Пределы территории Донецкой Народной Республики определяются границами территории Донецкой Народной Республики, установленными Конституцией Донецкой Народной Республики на день ее образования и на день принятия в Российскую Федерацию Донецкой Народной Республики и образования в составе Российской Федерации нового субъекта.",
+        "Article 3. The limits of the territory of the Donetsk People's Republic\n1. The limits of the territory of the Donetsk People's Republic are determined by the boundaries of the territory of the Donetsk People's Republic established by the Constitution of the Donetsk People's Republic on the day of its formation and on the day of the admission of the Donetsk People's Republic to the Russian Federation and the formation of a new subject within the Russian Federation.",
+        "Пределы территории Донецкой Народной Республики",
+      ),
+    ],
+  },
+  {
+    place: "luhansk-region",
+    names: {
+      en: "Luhansk region",
+      de: "Region Luhansk",
+      fr: "région de Louhansk",
+      it: "regione di Luhans'k",
+      ru: "Луганский регион",
+      zh: "卢甘斯克地区",
+      ja: "ルハンスク地域",
+      ko: "루한스크 지역",
+    },
+    ukraine: "UA-09",
+    russia: "94",
+    lines: [
+      UA_ART_133,
+      ruArt65("Луганская Народная Республика", "the Luhansk People's Republic"),
+      ruFkz(
+        "Federal Constitutional Law No. 6-FKZ of 4 October 2022, Art. 3",
+        "405381307",
+        "Federal Constitutional Law No. 6-FKZ of 4 October 2022 on admitting the Luhansk People's Republic to the Russian Federation",
+        "Статья 3. Пределы территории Луганской Народной Республики\n1. Пределы территории Луганской Народной Республики определяются границами территории Луганской Народной Республики, установленными Конституцией Луганской Народной Республики на день ее образования и на день принятия в Российскую Федерацию Луганской Народной Республики и образования в составе Российской Федерации нового субъекта.",
+        "Article 3. The limits of the territory of the Luhansk People's Republic\n1. The limits of the territory of the Luhansk People's Republic are determined by the boundaries of the territory of the Luhansk People's Republic established by the Constitution of the Luhansk People's Republic on the day of its formation and on the day of the admission of the Luhansk People's Republic to the Russian Federation and the formation of a new subject within the Russian Federation.",
+        "Пределы территории Луганской Народной Республики",
+      ),
+    ],
+  },
+  {
+    place: "zaporizhzhia-region",
+    names: {
+      en: "Zaporizhzhia region",
+      de: "Region Saporischschja",
+      fr: "région de Zaporijjia",
+      it: "regione di Zaporižžja",
+      ru: "Запорожский регион",
+      zh: "扎波罗热地区",
+      ja: "ザポリージャ地域",
+      ko: "자포리자 지역",
+    },
+    ukraine: "UA-23",
+    russia: "90",
+    lines: [
+      UA_ART_133,
+      ruArt65("Запорожская область", "Zaporozhye oblast"),
+      ruFkz(
+        "Federal Constitutional Law No. 7-FKZ of 4 October 2022, Art. 3",
+        "405381317",
+        "Federal Constitutional Law No. 7-FKZ of 4 October 2022 on admitting Zaporozhye oblast to the Russian Federation",
+        "Статья 3. Пределы территории Запорожской области\n1. Пределы территории Запорожской области определяются границами территории Запорожской области, существовавшими на день ее принятия в Российскую Федерацию и образования в составе Российской Федерации нового субъекта.",
+        "Article 3. The limits of the territory of Zaporozhye oblast\n1. The limits of the territory of Zaporozhye oblast are determined by the boundaries of the territory of Zaporozhye oblast that existed on the day of its admission to the Russian Federation and the formation of a new subject within the Russian Federation.",
+        "Пределы территории Запорожской области",
+      ),
+    ],
+  },
+  {
+    place: "kherson-region",
+    names: {
+      en: "Kherson region",
+      de: "Region Cherson",
+      fr: "région de Kherson",
+      it: "regione di Cherson",
+      ru: "Херсонский регион",
+      zh: "赫尔松地区",
+      ja: "ヘルソン地域",
+      ko: "헤르손 지역",
+    },
+    ukraine: "UA-65",
+    russia: "95",
+    lines: [
+      UA_ART_133,
+      ruArt65("Херсонская область", "Kherson oblast"),
+      ruFkz(
+        "Federal Constitutional Law No. 8-FKZ of 4 October 2022, Art. 3",
+        "405381321",
+        "Federal Constitutional Law No. 8-FKZ of 4 October 2022 on admitting Kherson oblast to the Russian Federation",
+        "Статья 3. Пределы территории Херсонской области\n1. Пределы территории Херсонской области определяются границами территории Херсонской области, существовавшими на день ее принятия в Российскую Федерацию и образования в составе Российской Федерации нового субъекта.",
+        "Article 3. The limits of the territory of Kherson oblast\n1. The limits of the territory of Kherson oblast are determined by the boundaries of the territory of Kherson oblast that existed on the day of its admission to the Russian Federation and the formation of a new subject within the Russian Federation.",
+        "Пределы территории Херсонской области",
+      ),
+    ],
+  },
+];
+
+const AREA_OPEN = {
+  en: "Each side is quoted from its own texts: Ukraine from its Constitution as the Verkhovna Rada publishes it; the Russian Federation from its Constitution and the federal constitutional law that admitted the subject, in Garant's consolidated copy, because the official portals did not answer Solon's reader on the day these were read. Each text describes the extent of what it claims in its own terms, quoted above; Solon draws no line. Not read yet: who administers which part of the land, by a source that reports it; the statutes each constitution leaves the detail to; taxes on each side; and what each side's law says about documents and property made under the other's.",
+  de: "Jede Seite wird aus ihren eigenen Texten zitiert: die Ukraine aus ihrer Verfassung, wie die Werchowna Rada sie veröffentlicht; die Russische Föderation aus ihrer Verfassung und dem föderalen Verfassungsgesetz, das das Subjekt aufnahm, in der konsolidierten Kopie von Garant, weil die amtlichen Portale Solons Leseprogramm am Tag der Lektüre nicht antworteten. Jeder Text beschreibt den Umfang dessen, was er beansprucht, mit eigenen Worten, oben zitiert; Solon zieht keine Linie. Noch nicht gelesen: wer welchen Teil des Landes verwaltet, nach einer Quelle, die darüber berichtet; die Gesetze, denen jede Verfassung die Einzelheiten überlässt; die Steuern auf jeder Seite; und was das Recht jeder Seite über Dokumente und Eigentum sagt, die nach dem Recht der anderen entstanden sind.",
+  fr: "Chaque partie est citée d'après ses propres textes : l'Ukraine d'après sa Constitution telle que la Verkhovna Rada la publie ; la Fédération de Russie d'après sa Constitution et la loi constitutionnelle fédérale qui a admis le sujet, dans la copie consolidée de Garant, car les portails officiels n'ont pas répondu au lecteur de Solon le jour de la lecture. Chaque texte décrit l'étendue de ce qu'il revendique dans ses propres termes, cités ci-dessus ; Solon ne trace aucune ligne. Pas encore lus : qui administre quelle partie de la terre, d'après une source qui le rapporte ; les lois auxquelles chaque constitution renvoie le détail ; les impôts de chaque côté ; et ce que le droit de chaque partie dit des documents et biens établis sous le droit de l'autre.",
+  it: "Ciascuna parte è citata dai propri testi: l'Ucraina dalla sua Costituzione come la pubblica la Verchovna Rada; la Federazione Russa dalla sua Costituzione e dalla legge costituzionale federale che ha ammesso il soggetto, nella copia consolidata di Garant, perché i portali ufficiali non hanno risposto al lettore di Solon il giorno della lettura. Ogni testo descrive l'estensione di ciò che rivendica con parole proprie, citate sopra; Solon non traccia alcuna linea. Non ancora letti: chi amministra quale parte della terra, secondo una fonte che lo riporti; le leggi a cui ciascuna costituzione rinvia i dettagli; le imposte di ciascuna parte; e ciò che il diritto di ciascuna parte dice di documenti e beni nati sotto il diritto dell'altra.",
+  ru: "Каждая сторона процитирована по её собственным текстам: Украина — по её Конституции так, как её публикует Верховная Рада; Российская Федерация — по её Конституции и федеральному конституционному закону о принятии субъекта, в консолидированной копии «Гарант», потому что официальные порталы в день чтения не ответили программе Solon. Каждый текст описывает пределы того, на что претендует, своими словами, процитированными выше; Solon никаких линий не проводит. Пока не прочитаны: кто управляет какой частью земли — по источнику, который об этом сообщает; законы, которым каждая конституция оставляет подробности; налоги на каждой стороне; а также что право каждой стороны говорит о документах и собственности, оформленных по праву другой.",
+};
+
+const AREA_CONTESTS = AREAS.map((a) => ({
+  place: a.place,
+  area: { names: a.names },
+  sides: [
+    {
+      key: "ukraine",
+      role: "claims" as const,
+      lawAuthority: "ua",
+      country: "UA",
+      unit: { scheme: "iso_3166_2", value: a.ukraine },
+    },
+    {
+      key: "russia",
+      role: "claims" as const,
+      lawAuthority: "ru",
+      country: "RU",
+      unit: { scheme: "ru_subject_code", value: a.russia },
+    },
+  ],
+  provisions: [...a.lines, ...SHARED_PROVISIONS],
+  open: AREA_OPEN,
+}));
 
 export const CONTESTS = defineContests(CONTEST_TOPICS, [
   {
@@ -460,4 +929,5 @@ export const CONTESTS = defineContests(CONTEST_TOPICS, [
     },
   },
   ...LEVANT_CONTESTS,
+  ...AREA_CONTESTS,
 ]);

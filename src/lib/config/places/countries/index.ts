@@ -1,9 +1,22 @@
 import type { CountryPackInput } from "../schema";
+import { argentina } from "./argentina";
+import { belarus } from "./belarus";
+import { belgium } from "./belgium";
+import { brazil } from "./brazil";
+import { chile } from "./chile";
 import { estonia } from "./estonia";
 import { israel } from "./israel";
+import { latvia } from "./latvia";
 import { liechtenstein } from "./liechtenstein";
+import { lithuania } from "./lithuania";
+import { netherlands } from "./netherlands";
+import { northKorea } from "./north_korea";
+import { russia } from "./russia";
+import { singapore } from "./singapore";
+import { southKorea } from "./south_korea";
 import { southOssetia } from "./south_ossetia";
 import { switzerland } from "./switzerland";
+import { ukraine } from "./ukraine";
 import { unitedStates } from "./united_states";
 import { worldPack } from "./world";
 
@@ -19,6 +32,19 @@ const DEPTH: readonly CountryPackInput[] = [
   unitedStates,
   southOssetia,
   israel,
+  ukraine,
+  russia,
+  belarus,
+  latvia,
+  lithuania,
+  southKorea,
+  northKorea,
+  singapore,
+  netherlands,
+  belgium,
+  brazil,
+  argentina,
+  chile,
 ];
 
 export const COUNTRY_PACKS: readonly CountryPackInput[] = [
