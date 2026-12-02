@@ -1,8 +1,9 @@
 /**
- * Yearly national series from Eurostat's dissemination API, as JSON-stat 2.0
+ * Yearly series from Eurostat's dissemination API, as JSON-stat 2.0
  * (`format=JSON`): one request per dataset, every series of that dataset in
- * it, one value per series, country and year. A source reads one country
- * (`place`, `geo`) or many (`geos`, each sent as its own `geo` parameter). Format only: which
+ * it, one value per series, place and year. A source reads one country
+ * (`place`, `geo`) or many places (`geos`, each sent as its own `geo` parameter): countries,
+ * or regions by their NUTS codes (BE2, BE336). Format only: which
  * dataset, which dimension holds the series, which filters fix the others
  * and which metric each series becomes are the source's `options`.
  *
@@ -39,14 +40,15 @@ const cube = z
 type Cube = z.infer<typeof cube>;
 
 const placeRef = z.object({ scheme: z.string().min(1), value: z.string().min(1) });
-const geoCode = z.string().regex(/^[A-Z]{2}$/);
+/** A country (CH, EL for Greece) or a NUTS region of one, levels 1 to 3 (BE2, BE33, BE336). */
+const geoCode = z.string().regex(/^[A-Z]{2}[0-9A-Z]{0,3}$/);
 const eurostatOptions = z
   .object({
     /** One country: the place the figures are about, by an identifier Places holds. */
     place: placeRef.optional(),
     /** One country: Eurostat's code for it (ISO 3166-1 alpha-2, except EL for Greece). */
     geo: geoCode.optional(),
-    /** Many countries in one request a dataset: each by Eurostat's code, and its place. */
+    /** Many places in one request a dataset: each by Eurostat's code, and its place. */
     geos: z
       .array(z.object({ code: geoCode, place: placeRef }))
       .min(1)

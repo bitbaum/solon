@@ -919,10 +919,12 @@
     "figures": {
       "title": "Mesuré",
       "intro": "Où se situe {place} sur des chiffres publiés pour presque chaque pays. Chacun ouvre sa série et sa source.",
+      "introPart": "{place} dans les statistiques officielles. Chaque chiffre ouvre sa série, à côté des autres lieux qui l'ont, et sa source.",
       "groups": {
         "state": "Ce que l'État prélève et dépense",
         "governance": "Comment il est gouverné, mesuré",
-        "safety": "Sécurité"
+        "safety": "Sécurité",
+        "size": "Population, superficie et production"
       },
       "position": "Plus élevé que dans {percent} % de {count} autres pays en {year}",
       "trend": "{label} depuis {from}",

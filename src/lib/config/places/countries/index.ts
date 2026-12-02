@@ -1,6 +1,7 @@
 import type { CountryPackInput } from "../schema";
 import { argentina } from "./argentina";
 import { belarus } from "./belarus";
+import { belgium } from "./belgium";
 import { brazil } from "./brazil";
 import { chile } from "./chile";
 import { estonia } from "./estonia";
@@ -8,6 +9,7 @@ import { israel } from "./israel";
 import { latvia } from "./latvia";
 import { liechtenstein } from "./liechtenstein";
 import { lithuania } from "./lithuania";
+import { netherlands } from "./netherlands";
 import { northKorea } from "./north_korea";
 import { russia } from "./russia";
 import { singapore } from "./singapore";
@@ -38,6 +40,8 @@ const DEPTH: readonly CountryPackInput[] = [
   southKorea,
   northKorea,
   singapore,
+  netherlands,
+  belgium,
   brazil,
   argentina,
   chile,

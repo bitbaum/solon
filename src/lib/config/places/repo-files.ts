@@ -38,6 +38,8 @@ export const PLACES_REPO_FILES: readonly { source: string; file: string }[] = [
   { source: "kr-legal-dong-units", file: "data/places/south-korea/administrative-units.json" },
   { source: "kp-wikidata-units", file: "data/places/north-korea/administrative-units.json" },
   { source: "sg-wikidata-units", file: "data/places/singapore/administrative-units.json" },
+  { source: "nl-cbs-units", file: "data/places/netherlands/administrative-units.json" },
+  { source: "be-statbel-units", file: "data/places/belgium/administrative-units.json" },
   { source: "br-ibge-units", file: "data/places/brazil/administrative-units.json" },
   { source: "ar-ign-units", file: "data/places/argentina/administrative-units.json" },
   { source: "cl-bcn-units", file: "data/places/chile/administrative-units.json" },

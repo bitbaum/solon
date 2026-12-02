@@ -86,6 +86,17 @@ export const STATISTIC_THEMES: readonly StatisticTheme[] = [
     },
     prefixes: ["crime."],
   },
+  {
+    key: "people",
+    label: {
+      en: "Population, area and output",
+      de: "Bevölkerung, Fläche und Wirtschaftsleistung",
+      fr: "Population, superficie et production",
+      it: "Popolazione, superficie e produzione",
+      ru: "Население, площадь и экономика",
+    },
+    prefixes: ["population.on_1_january", "geography.", "economy.gdp"],
+  },
 ];
 
 /** The theme a metric belongs to: the first whose prefix its key starts with. */

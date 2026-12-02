@@ -192,6 +192,26 @@ export const IDENTIFIER_SCHEMES: readonly IdentifierSchemeInput[] = [
     reserved: true,
   },
   {
+    // The Netherlands' municipalities and provinces by the code Statistics Netherlands (CBS) gives
+    // them: GM and four digits for a municipality (GM0363 Amsterdam; GM9001 to GM9003 for the
+    // Caribbean public bodies), PV and two for a province (PV27 Noord-Holland). Wikidata's CBS
+    // municipality code (P382) holds the four digits without "GM", so no property is named here.
+    key: "nl_cbs_code",
+    label: { en: "Dutch CBS region code", nl: "CBS-gebiedscode" },
+    pattern: "GM[0-9]{4}|PV[0-9]{2}",
+    reserved: true,
+  },
+  {
+    // Belgium's regions, provinces, arrondissements and municipalities by their NIS (REFNIS) code,
+    // five digits, as Statistics Belgium numbers them: 02000 Flemish Region, 10000 Antwerp
+    // province, 11000 arrondissement of Antwerp, 11002 Antwerp.
+    key: "be_nis_code",
+    label: { en: "Belgian NIS code", nl: "NIS-code", fr: "code INS", de: "NIS-Kode" },
+    pattern: "[0-9]{5}",
+    wikidataProperty: "P1567",
+    reserved: true,
+  },
+  {
     // Brazil's states and municipalities by IBGE's code: two digits for a federative unit (42
     // Santa Catarina, 53 the Federal District), seven for a municipality, the first two its state's
     // (4205407 Florianópolis), as IBGE's localities API gives them. Wikidata's IBGE municipality

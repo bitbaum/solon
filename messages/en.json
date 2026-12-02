@@ -1500,10 +1500,12 @@
     "figures": {
       "title": "Measured",
       "intro": "Where {place} stands on figures published for nearly every country. Each opens its series and its source.",
+      "introPart": "{place} in official statistics. Each figure opens its series, beside the other places that have it, and its source.",
       "groups": {
         "state": "What the state takes and spends",
         "governance": "How it is governed, as measured",
-        "safety": "Safety"
+        "safety": "Safety",
+        "size": "Population, area and output"
       },
       "position": "Higher than {percent}% of {count} other countries in {year}",
       "trend": "{label} since {from}",

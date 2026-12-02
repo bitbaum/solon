@@ -919,10 +919,12 @@
     "figures": {
       "title": "测量数据",
       "intro": "{place} 在几乎所有国家都有公布的数据上所处的位置。每项都可打开查看其数据序列和来源。",
+      "introPart": "官方统计中的 {place}。每项数据都可打开其数据序列（与具有该数据的其他地方并列）及来源。",
       "groups": {
         "state": "国家收取和支出多少",
         "governance": "治理状况的测量结果",
-        "safety": "安全"
+        "safety": "安全",
+        "size": "人口、面积和经济产出"
       },
       "position": "{year} 年高于其他 {count} 个国家中的 {percent}%",
       "trend": "自 {from} 起{label}",

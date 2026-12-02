@@ -1,4 +1,5 @@
 import { BUDGET_METRICS } from "@/lib/config/budgets/metrics";
+import { REGIONAL_METRICS } from "./regional-metrics";
 import type { MetricInput } from "./schema";
 import { ALL_LEVELS_SCOPE, wgiMetric } from "./statistic-templates";
 
@@ -1063,6 +1064,10 @@ export const METRICS: readonly MetricInput[] = [
     unit: "ratio",
     plausible: { min: 0, max: 1 },
   },
+
+  // A place's population, area and output from Eurostat, for countries and their regions alike
+  // (src/lib/config/places/regional-metrics.ts).
+  ...REGIONAL_METRICS,
 
   // Budgets: generated from the taxonomies (src/lib/config/budgets/metrics.ts).
   ...BUDGET_METRICS,

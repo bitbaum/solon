@@ -231,17 +231,6 @@
       ]
     },
     {
-      "ref": { "scheme": "iso_3166_1", "value": "BE" },
-      "levelKey": "nation",
-      "names": [
-        { "locale": "en", "name": "Belgium", "nameType": "common" },
-        { "locale": "de", "name": "Belgien", "nameType": "common" },
-        { "locale": "fr", "name": "Belgique", "nameType": "common" },
-        { "locale": "it", "name": "Belgio", "nameType": "common" },
-        { "locale": "ru", "name": "Бельгия", "nameType": "common" }
-      ]
-    },
-    {
       "ref": { "scheme": "iso_3166_1", "value": "BF" },
       "levelKey": "nation",
       "names": [
@@ -1783,17 +1772,6 @@
       ]
     },
     {
-      "ref": { "scheme": "iso_3166_1", "value": "NL" },
-      "levelKey": "nation",
-      "names": [
-        { "locale": "en", "name": "Netherlands", "nameType": "common" },
-        { "locale": "de", "name": "Niederlande", "nameType": "common" },
-        { "locale": "fr", "name": "Pays-Bas", "nameType": "common" },
-        { "locale": "it", "name": "Paesi Bassi", "nameType": "common" },
-        { "locale": "ru", "name": "Нидерланды", "nameType": "common" }
-      ]
-    },
-    {
       "ref": { "scheme": "iso_3166_1", "value": "NO" },
       "levelKey": "nation",
       "names": [
@@ -2902,11 +2880,6 @@
       "relation": "part_of"
     },
     {
-      "from": { "scheme": "iso_3166_1", "value": "BE" },
-      "to": { "scheme": "world_root", "value": "earth" },
-      "relation": "part_of"
-    },
-    {
       "from": { "scheme": "iso_3166_1", "value": "BF" },
       "to": { "scheme": "world_root", "value": "earth" },
       "relation": "part_of"
@@ -3538,11 +3511,6 @@
     },
     {
       "from": { "scheme": "iso_3166_1", "value": "NI" },
-      "to": { "scheme": "world_root", "value": "earth" },
-      "relation": "part_of"
-    },
-    {
-      "from": { "scheme": "iso_3166_1", "value": "NL" },
       "to": { "scheme": "world_root", "value": "earth" },
       "relation": "part_of"
     },

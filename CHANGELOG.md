@@ -8,6 +8,13 @@ one to read for the detail. Fixes get the same weight as features.
 
 ### Added
 
+- **The Netherlands and Belgium have places of their own.** The Netherlands' 12 provinces and 342
+  municipalities come from Statistics Netherlands' list for 2026, with Bonaire, Sint Eustatius and
+  Saba as the public bodies they are. Belgium's 3 regions, 10 provinces, 43 arrondissements and
+  565 municipalities, as they stand since the mergers of 1 January 2025, come from Statistics
+  Belgium's own nesting with their NIS codes; the Flemish, French and German-speaking Communities
+  are there too, each over the municipalities of its language area, the German-speaking one over
+  its nine. Every place the world list held keeps its page. {#places-nl} {#places-be}
 - **Brazil, Argentina and Chile have places of their own.** Brazil's 26 states, the Federal
   District and its 5,569 municipalities come from IBGE, with Fernando de Noronha as the state
   district Pernambuco's Constitution makes it. Argentina's 23 provinces and the Autonomous City of
