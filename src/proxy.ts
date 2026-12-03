@@ -15,6 +15,13 @@ import {
   statusOf,
 } from "@/lib/load-shed";
 import { countRequest, requestCounts } from "@/lib/load-count";
+import {
+  HEAVY_RETRY_AFTER_S,
+  addressOf,
+  crawlerName,
+  heavyKind,
+  heavyMayServe,
+} from "@/lib/heavy-limit";
 import { PASS_COOKIE, issue, passScript, validPass } from "@/lib/reader-pass";
 
 const intl = createMiddleware(routing);
@@ -39,6 +46,9 @@ export function crawlerRedirect(
   if (!search || search === "?" || !EXPLORE.test(pathname)) return null;
   return CRAWLER.test(userAgent) ? pathname : null;
 }
+/** The open API and the image optimizer are limited here but never given a language. */
+const pageRoute = (pathname: string) =>
+  !pathname.startsWith("/api/") && pathname !== "/_next/image";
 const SLUG_REDIRECTS = worldSlugRedirects(COUNTRY_PACKS, WORLD);
 
 /**
@@ -50,6 +60,20 @@ const SLUG_REDIRECTS = worldSlugRedirects(COUNTRY_PACKS, WORLD);
  */
 export default function proxy(request: NextRequest) {
   const userAgent = request.headers.get("user-agent") ?? "";
+  // Heavy routes have a bucket per address and per named crawler (heavy-limit.ts); the box's own
+  // checks (loopback) have none. The open API and the image optimizer are matched only for this.
+  const kind = heavyKind(request.nextUrl.pathname);
+  if (kind) {
+    const forwarded = request.headers.get("x-forwarded-for");
+    const address = cameThroughWebServer(forwarded) ? addressOf(forwarded) : "";
+    if (!heavyMayServe(kind, address, crawlerName(userAgent, CRAWLER))) {
+      return new NextResponse("Too many requests; please slow down.", {
+        status: 429,
+        headers: { "Retry-After": String(HEAVY_RETRY_AFTER_S), "Cache-Control": "no-store" },
+      });
+    }
+  }
+  if (!pageRoute(request.nextUrl.pathname)) return NextResponse.next();
   // Crawlers share one budget of pages a second; people are never limited
   // (src/lib/crawler-budget.ts). robots.txt, sitemaps and assets are outside
   // this matcher, so a refused crawler can still read where to come back.
@@ -113,5 +137,5 @@ export default function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/((?!api|_next|_vercel|.*\\..*).*)"],
+  matcher: ["/((?!api|_next|_vercel|.*\\..*).*)", "/api/v1/:path*", "/_next/image"],
 };
