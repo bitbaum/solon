@@ -12,5 +12,5 @@ export async function register() {
   const { startStatisticsSync, warmStatistics } = await import("./lib/statistics/startup-sync");
   startStatisticsSync();
   const { routing } = await import("./i18n/routing");
-  warmStatistics(routing.locales);
+  warmStatistics([routing.defaultLocale]);
 }

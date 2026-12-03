@@ -28,6 +28,7 @@ export function exampleTax(data: MapData): ExampleTax | null {
 }
 
 /** A day's estimates, kept: the figures behind them change a few times a year. */
+const MAX_KEPT = 12;
 const kept = new Map<string, Promise<ExampleTax | null>>();
 
 export function loadExampleTax(
@@ -47,6 +48,8 @@ export function loadExampleTax(
     held.catch(() => kept.delete(key));
     for (const k of kept.keys()) if (!k.includes(`:${on}:`)) kept.delete(k);
     kept.set(key, held);
+    // A pack's estimates for every place are large; keep the few asked for last.
+    while (kept.size > MAX_KEPT) kept.delete(kept.keys().next().value!);
   }
   return held;
 }

@@ -20,6 +20,17 @@ export const dynamic = "force-dynamic";
  * last minute and the last five: served (with a reader's pass, by a named
  * crawler), asked to earn a pass, told to try again.
  */
+/** The process's memory in MB, from the runtime: what a crawler-driven leak shows first. */
+export function memoryMb(usage: NodeJS.MemoryUsage = process.memoryUsage()) {
+  const mb = (n: number) => Math.round((n / 1024 / 1024) * 10) / 10;
+  return {
+    heapUsed: mb(usage.heapUsed),
+    heapTotal: mb(usage.heapTotal),
+    rss: mb(usage.rss),
+    external: mb(usage.external),
+  };
+}
+
 export async function GET() {
   const placePhotos = { drain: drainStatus(), inBucket: bucketIndexSize() };
   // How busy the process is and what it was asked for (load-shed.ts, load-count.ts): from memory.
@@ -35,7 +46,14 @@ export async function GET() {
     const warnings = foundingGaps(await unfoundedOrganizations(), founderRule()).map(
       (gap) => gap.problem,
     );
-    return NextResponse.json({ status: "ok", build: BUILD_SHA, warnings, placePhotos, load });
+    return NextResponse.json({
+      status: "ok",
+      build: BUILD_SHA,
+      warnings,
+      placePhotos,
+      load,
+      memory: memoryMb(),
+    });
   } catch (error) {
     console.error("health: founding check failed", error);
     return NextResponse.json({
@@ -44,6 +62,7 @@ export async function GET() {
       warnings: ["founding check failed; see logs"],
       placePhotos,
       load,
+      memory: memoryMb(),
     });
   }
 }

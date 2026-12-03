@@ -28,6 +28,7 @@ export default function SupportButton(props: SupportButtonProps) {
     return (
       <a
         href={props.signInHref}
+        rel="nofollow"
         className="btn-primary inline-flex w-full justify-center sm:w-auto"
       >
         {t("signInToSupport")}

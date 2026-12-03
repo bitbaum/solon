@@ -48,31 +48,29 @@ export function startStatisticsSync(): void {
 
 /**
  * The statistics overview reads a log that takes seconds to build and holds the
- * process while it does (quality-log.ts). Built here, once per language and a
- * few seconds apart, it is ready before the first reader asks, and a deploy no
- * longer makes the first visitors of /statistics wait (and the busy page appear
- * for everyone else meanwhile).
+ * process while it does (quality-log.ts). Built here, for the first language
+ * given only, it is ready before the first reader asks in the default language.
+ * Not one per language: the logs are large, and eight of them held at once
+ * were most of the memory the process ran out of on 2026-12-03. Another
+ * language's log is built when someone asks for it, and at most two are kept.
  */
 export function warmStatistics(locales: readonly string[]): void {
   if (process.env.NODE_ENV !== "production") return;
-  locales.forEach((locale, i) => {
-    const timer = setTimeout(
-      () => {
-        void (async () => {
-          try {
-            const [{ db }, { placesConfig }, { loadQualityLog }] = await Promise.all([
-              import("@/lib/db/client"),
-              import("@/lib/config/places"),
-              import("./quality-log"),
-            ]);
-            await loadQualityLog(db, placesConfig, locale);
-          } catch (error) {
-            console.error(`statistics: log not warmed for ${locale}`, error);
-          }
-        })();
-      },
-      START_DELAY_MS + 10_000 + i * 8_000,
-    );
-    timer.unref();
-  });
+  const locale = locales[0];
+  if (!locale) return;
+  const timer = setTimeout(() => {
+    void (async () => {
+      try {
+        const [{ db }, { placesConfig }, { loadQualityLog }] = await Promise.all([
+          import("@/lib/db/client"),
+          import("@/lib/config/places"),
+          import("./quality-log"),
+        ]);
+        await loadQualityLog(db, placesConfig, locale);
+      } catch (error) {
+        console.error(`statistics: log not warmed for ${locale}`, error);
+      }
+    })();
+  }, START_DELAY_MS + 10_000);
+  timer.unref();
 }

@@ -78,7 +78,7 @@ export function SolonSignUp(props: {
       next={props.next}
       signUpPath={props.signUpPath}
       signInLink={
-        <a href={props.signInHref} className={textLink}>
+        <a href={props.signInHref} rel="nofollow" className={textLink}>
           {props.labels.signIn}
         </a>
       }

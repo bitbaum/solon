@@ -50,6 +50,7 @@ export default function AuthControl({ compact = false }: { compact?: boolean }) 
   return (
     <a
       href={entryHref("sign-in", locale, pathname)}
+      rel="nofollow"
       className={`${className} ${corner === "pending" ? "invisible" : ""}`}
       aria-hidden={corner === "pending" || undefined}
       tabIndex={corner === "pending" ? -1 : undefined}

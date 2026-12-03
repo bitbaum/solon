@@ -12,11 +12,12 @@ export default async function EntryLinks({ from }: { from: string }) {
   const locale = await getLocale();
   return (
     <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
-      <a href={entryHref("sign-up", locale, from)} className="btn-primary">
+      <a href={entryHref("sign-up", locale, from)} rel="nofollow" className="btn-primary">
         Create an account
       </a>
       <a
         href={entryHref("sign-in", locale, from)}
+        rel="nofollow"
         className="text-sm font-semibold text-fg-secondary underline-offset-4 transition-colors hover:text-fg-primary hover:underline"
       >
         I already have an account

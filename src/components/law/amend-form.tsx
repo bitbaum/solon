@@ -396,6 +396,7 @@ export default function AmendForm(props: AmendFormProps) {
           <p className="text-sm text-fg-secondary">{t("signInFirst")}</p>
           <a
             href={props.signInHref}
+            rel="nofollow"
             className="btn-primary inline-flex w-full justify-center sm:w-auto"
           >
             {t("signIn")}
