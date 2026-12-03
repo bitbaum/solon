@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { toLocale } from "@/i18n/routing";
+import { lawCanonical } from "@/lib/law/canonical";
 import ActViewPage from "@/components/law/act-view";
 import { db } from "@/lib/db/client";
 import { listAmendments } from "@/lib/law/amend/store";
@@ -15,13 +16,29 @@ type SearchParams = Promise<{ page?: string; at?: string; original?: string }>;
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 
-export async function generateMetadata({ params }: { params: Params }) {
+export async function generateMetadata({
+  params,
+  searchParams,
+}: {
+  params: Params;
+  searchParams: SearchParams;
+}) {
   const { locale: raw, id } = await params;
+  const { at } = await searchParams;
   const locale = toLocale(raw);
   const t = await getTranslations({ locale, namespace: "Law" });
   if (!UUID.test(id)) return { title: t("act.kicker") };
   const act = await loadActView(db, { id, lang: "de", page: 1 });
-  return { title: act?.title ?? t("act.kicker") };
+  // `?at=` opens the page at one provision: the same act, so it is listed once, at the plain address.
+  return {
+    title: act?.title ?? t("act.kicker"),
+    ...(at
+      ? {
+          alternates: { canonical: lawCanonical(locale, id) },
+          robots: { index: false, follow: true },
+        }
+      : {}),
+  };
 }
 
 /** One act: its links, and the provisions of the version in force (design: docs/design/2026-10-law-as-data.md). */

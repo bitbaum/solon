@@ -12,14 +12,26 @@ export default async function robots(): Promise<MetadataRoute.Robots> {
       {
         userAgent: "*",
         allow: "/",
-        // The explorer's columns, sort and marked commune make over 200,000 addresses of one page.
+        // The explorer's columns, sort and marked commune make over 200,000 addresses of one page;
+        // sign-in and sign-up with any ?from= are one page each; ?at= is the plain law page opened
+        // at a provision (2026-12-03: 6,500 of 22,000 requests in under three hours); the image
+        // optimizer is not a page.
         disallow: [
           "/dashboard",
           "/api/auth",
           "/api/chat",
+          "/sign-in",
+          "/sign-up",
+          "/*/sign-in",
+          "/*/sign-up",
           "/places/explore?",
           "/*/places/explore?",
+          "/_next/image",
+          "/*?at=",
+          "/*&at=",
         ],
+        // Honoured by Bing, Yandex and others; Google ignores it, the server's own limits do not.
+        crawlDelay: 10,
       },
     ],
     sitemap: sitemaps.map(({ id }) => `${SITE}/sitemap/${id}.xml`),

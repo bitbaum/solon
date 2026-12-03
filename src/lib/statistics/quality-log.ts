@@ -199,13 +199,47 @@ export function buildQualityLog(
 }
 
 /**
- * How long a log is fresh: the figures change when a source is imported, a few times a day at
- * most. Past that it is still served, at once, while one new log is built behind it: a reader
- * never waits for the build (it takes seconds and holds the process while it runs), and the
- * pages that read it are the same for everyone meanwhile.
+ * How long a log is kept. The figures change when a source is imported, a few times a day at
+ * most. The log of every statistic is large (every series of every place, in one language), so
+ * it is held for at most MAX_LOGS languages, the least recently asked for going first, and past
+ * KEEP_MS it is dropped and built anew: never held twice (old and new) at once. A reader who
+ * asks while one is being built waits for that one build (single flight), as the first reader
+ * after a start does. 2026-12-03: eight languages held for good, refreshed beside the old
+ * ones, were most of the 1.7 GB the process reached before it ran out of memory.
  */
-const KEEP_MS = 10 * 60_000;
-const kept = new Map<string, { at: number; log: Promise<QualityLog>; refreshing: boolean }>();
+export const KEEP_MS = 30 * 60_000;
+export const MAX_LOGS = 2;
+
+/** A small keeper of logs: expiry, least-recently-used eviction, and a build per key at a time. Pure but for the clock. */
+export function logKeeper<T>(maxEntries: number, keepMs: number) {
+  const entries = new Map<string, { at: number; value: Promise<T> }>();
+  return {
+    get(key: string, build: () => Promise<T>, now = Date.now()): Promise<T> {
+      const held = entries.get(key);
+      if (held && now - held.at < keepMs) {
+        // Most recently used goes last: a Map keeps insertion order.
+        entries.delete(key);
+        entries.set(key, held);
+        return held.value;
+      }
+      entries.delete(key); // an expired one is dropped before the new one is built
+      const value = build();
+      entries.set(key, { at: now, value });
+      value.catch(() => {
+        if (entries.get(key)?.value === value) entries.delete(key);
+      });
+      while (entries.size > maxEntries) entries.delete(entries.keys().next().value!);
+      return value;
+    },
+    size: () => entries.size,
+    clear: () => entries.clear(),
+  };
+}
+
+const kept = logKeeper<QualityLog>(MAX_LOGS, KEEP_MS);
+
+/** Drops every log held (tests, and a memory emergency). */
+export const dropQualityLogs = () => kept.clear();
 
 function build(db: Database, config: PlacesConfig, locale: string): Promise<QualityLog> {
   return loadSeriesFor(
@@ -221,24 +255,7 @@ export function loadQualityLog(
   config: PlacesConfig,
   locale: string,
 ): Promise<QualityLog> {
-  const held = kept.get(locale);
-  if (held) {
-    if (Date.now() - held.at >= KEEP_MS && !held.refreshing) {
-      held.refreshing = true;
-      build(db, config, locale).then(
-        (fresh) =>
-          kept.set(locale, { at: Date.now(), log: Promise.resolve(fresh), refreshing: false }),
-        () => {
-          held.refreshing = false; // keep serving what is held; try again on a later request
-        },
-      );
-    }
-    return held.log;
-  }
-  const log = build(db, config, locale);
-  kept.set(locale, { at: Date.now(), log, refreshing: false });
-  log.catch(() => kept.delete(locale));
-  return log;
+  return kept.get(locale, () => build(db, config, locale));
 }
 
 /**

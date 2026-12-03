@@ -44,6 +44,8 @@ interface FileFacts {
   bbox: GeographyBounds | undefined;
 }
 
+/** Facts of the most recently asked files only: a crawler walking every sha must not grow it for good. */
+const MAX_FACTS = 256;
 const fileFacts = new Map<string, Promise<FileFacts | null>>();
 
 async function readFileFacts(store: GeometryStore, sha: string): Promise<FileFacts | null> {
@@ -73,7 +75,9 @@ async function readFileFacts(store: GeometryStore, sha: string): Promise<FileFac
 /** A file's facts, read once; a missing or unreadable file is asked again next time. */
 async function factsOf(store: GeometryStore, sha: string): Promise<FileFacts | null> {
   const known = fileFacts.get(sha) ?? readFileFacts(store, sha);
+  fileFacts.delete(sha); // most recently used goes last
   fileFacts.set(sha, known);
+  while (fileFacts.size > MAX_FACTS) fileFacts.delete(fileFacts.keys().next().value!);
   const facts = await known.catch(() => null);
   if (!facts) {
     fileFacts.delete(sha);
