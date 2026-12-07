@@ -128,7 +128,14 @@ version and provision:
 ```
 
 plus a small **read-only JSON cite/lookup API**: `GET /api/v1/law/cite?ref=Art.%2040a%20OR&on=2020-01-01` →
-`{ actId, version, provision, officialUrl, validFrom, validTo, coverage: "held" | "partial" | "not_held" }`. User-side
+`{ actId, version, provision, officialUrl, validFrom, validTo, coverage: "held" | "partial" | "not_held" }`.
+**Built (2026-12-07)** for Swiss federal and Liechtenstein law: `GET /api/v1/law/cite` and `POST /api/v1/law/cite/batch`
+(`src/lib/law/cite/`). It reads `OR 31`, `Art. 31a Abs. 2 OR`, `SR 220 Art. 31`, `LR 216.0 Art. 1` and `§ 1 ABGB` through
+a reviewed alias table (`aliases.ts`); an abbreviation both jurisdictions use answers `partial` with candidates; a day
+no held version covers answers `not_held`, never the newer text. Each answer carries the article's `contentHash` (also
+the ETag) and curated deadlines, each quoting the held German text literally (`deadlines.ts`; what was verified and
+what was skipped: `docs/design/cite-deadlines.md`; re-checked by `scripts/verify-cite-deadlines.ts`). The permalinks
+above are not built; the cite answers with today's `/law/<id>?at=<anchor>`. User-side
 coverage-gap reports (from a user bot) are filed as `coverage_gaps` rows, tracked to done and listed publicly.
 
 ## 7. Next lane: bugs and the refund-case backlog

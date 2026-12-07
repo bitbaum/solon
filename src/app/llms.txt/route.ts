@@ -46,6 +46,12 @@ export function GET() {
     "",
     "Cite the act's title and number, the anchor, and the sha256 from the response. If a version's date_basis is `retrieved`, the publisher did not state when it applies from; say it was read on that date.",
     "",
+    "## Cite lookup (Swiss federal and Liechtenstein law)",
+    "",
+    `- ${SITE}/api/v1/law/cite?ref=Art.%2031%20OR : a citation as a lawyer writes it (OR 31, Art. 31a Abs. 2 OR, SR 220 Art. 31, LR 216.0 Art. 1, § 1 ABGB) or ?act={act id}&path=art_31. Optional jurisdiction=CH|LI (ZPO and StGB exist in both), on=YYYY-MM-DD, lang=de|fr|it.`,
+    "- The answer: coverage `held` (the article in force on that day), `partial` (ambiguous, with candidates; or the act without that article) or `not_held` (not held, or no held version covers the day: never the newer text). With the article: the version and its dates, langFallback when German stands in for the language asked, officialUrl (Fedlex), sourceUrl, pageContentSha256, contentHash (sha256 of the article's words; also the ETag) and curated deadlines (ISO 8601 period, trigger, an exact German quote, computation rules).",
+    `- POST ${SITE}/api/v1/law/cite/batch with {"refs": [...]}: up to 20 citations, answers in order.`,
+    "",
   ];
   return new Response(lines.join("\n"), {
     headers: { "Content-Type": "text/plain; charset=utf-8" },
