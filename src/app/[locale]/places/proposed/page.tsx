@@ -5,12 +5,13 @@ import PlaceHero from "@/components/places/place-hero";
 import ProfileFrame from "@/components/places/profile-frame";
 import ShareButton from "@/components/places/share-button";
 import ProposalMap from "@/components/places/proposal-map";
-import { PROPOSALS, type Proposal } from "@/lib/config/world/proposals";
+import { PROPOSALS, PROPOSAL_OVERVIEW, type Proposal } from "@/lib/config/world/proposals";
 
 type Params = Promise<{ locale: string }>;
 
-/** Countries drawn on the overview: Europe's, where most of the proposals are. */
-const EUROPE = new Set(["IT", "ES", "FR", "GB", "BE", "DE", "AT", "CH", "DK", "GL", "FO"]);
+/** Countries drawn on the overview: Europe's, where most of the proposals are (config). */
+const EUROPE = new Set<string>(PROPOSAL_OVERVIEW.countries);
+const LEAVE_OUT = new Set<string>(PROPOSAL_OVERVIEW.leaveOut);
 
 export async function generateMetadata({ params }: { params: Params }) {
   const locale = toLocale((await params).locale);
@@ -31,10 +32,10 @@ export default async function ProposalsPage({ params }: { params: Params }) {
   const achieved = PROPOSALS.filter((p) => p.status === "achieved");
   // One map of every European claim: the divisions of each country, merged per country.
   const europe = new Map<string, Set<string>>();
-  let wholeCountries = new Set<string>();
+  const wholeCountries = new Set<string>();
   for (const p of PROPOSALS.filter((x) => x.states.some((s) => EUROPE.has(s)))) {
     for (const o of p.outlines) {
-      if (!EUROPE.has(o.country)) continue;
+      if (!EUROPE.has(o.country) || LEAVE_OUT.has(o.country)) continue;
       if (o.ids === "all") wholeCountries.add(o.country);
       else {
         const ids = europe.get(o.country) ?? new Set<string>();
@@ -43,7 +44,6 @@ export default async function ProposalsPage({ params }: { params: Params }) {
       }
     }
   }
-  wholeCountries = new Set([...wholeCountries].filter((c) => c !== "GL"));
   const overview = [
     ...[...europe].map(([country, ids]) => ({ country, ids: [...ids] })),
     ...[...wholeCountries].map((country) => ({ country, ids: "all" as const })),

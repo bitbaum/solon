@@ -742,6 +742,16 @@ export const PROPOSALS: readonly Proposal[] = [
   },
 ];
 
+/**
+ * The overview map on the proposals' index: the countries it draws, and the
+ * ones it leaves out because they would stretch the frame (Greenland lies
+ * across the Atlantic from every other European claim).
+ */
+export const PROPOSAL_OVERVIEW = {
+  countries: ["IT", "ES", "FR", "GB", "BE", "DE", "AT", "CH", "DK", "FO"],
+  leaveOut: ["GL"],
+} as const;
+
 /** One proposal by its slug. */
 export const proposalBySlug = (slug: string): Proposal | undefined =>
   PROPOSALS.find((p) => p.slug === slug);
