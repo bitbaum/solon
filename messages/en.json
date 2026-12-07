@@ -3411,5 +3411,21 @@
       "title": "Proposed for this place",
       "intro": "People have proposed that this place govern itself differently. Where proposals compete, each is shown under its own name; none is the place’s own."
     }
+  },
+  "Lineage": {
+    "title": "And before that?",
+    "intro": "Who governed the land of {name}, newest first: {changes, plural, one {# change} other {# changes}}, {peaceful} of them without a war.",
+    "span": "{from} to {to}",
+    "since": "Since {from}",
+    "how": {
+      "vote": "By vote",
+      "act": "By an act of parliament",
+      "treaty": "By treaty",
+      "agreement": "By agreement",
+      "declaration": "By declaration",
+      "arbitration": "By arbitration",
+      "occupation": "By occupation",
+      "war": "By war"
+    }
   }
 }

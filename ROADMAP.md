@@ -432,6 +432,23 @@ the one their device uses, or the one they pick.
 
 ## Next
 
+### Peaceful change: borders move, by vote {#peaceful}
+
+Maps have always changed; Slovakia and Slovenia were born in the same years
+from the same kind of federation, one by an act of parliament and one by war.
+Solon's work is to make the peaceful route the easy one: every place shows
+what governed it before and how each change happened, the routes a change can
+take today, and what a separation must settle (design:
+`docs/design/2026-12-peaceful-change.md`).
+
+- [x] "And before that?": who governed a place's land, period by period, and how each period ended (vote, act, treaty, agreement, declaration, arbitration, occupation, war), every period with its source, on the place's page; first for Slovakia, Slovenia, Estonia, South Tyrol and the canton of Jura {#lineage-first}
+- [ ] The register for every state born in Europe since 1990 and every place with a proposal, loaded as `administers` assertions with valid time {#lineage-register}
+- [ ] The whole world back to 1886 from CShapes 2.0, once ETH Zürich permits its use (its licence is non-commercial) {#lineage-cshapes}
+- [ ] The map through time: a year control and a play button on the atlas, every change a dot with how it happened and its source {#time-map}
+- [ ] How states were born since 1900: each one's route (referendum, act, treaty, agreement, declaration, war) coded against a rubric with a second reader, and a page answering when separations stay peaceful {#state-births}
+- [ ] The divorce papers: for a proposal, what a separation must settle (debt, assets, currency, citizenship, the border, minorities' rights), clause by clause, each beside how real cases settled it {#divorce-papers}
+- [ ] The account page around what a person came to do: their groups and votes first, settings behind one link, every item saying why it is there {#account-simple}
+
 ### Planned places and parallel governance {#planned}
 
 A place that wants to govern itself differently (a free Liguria, one Tyrol, the

@@ -16,6 +16,7 @@ export const PENDING_TRANSLATION = [
   "NewEra",
   "Platform",
   "Proposed",
+  "Lineage",
 ];
 
 /**

@@ -8,6 +8,12 @@ one to read for the detail. Fixes get the same weight as features.
 
 ### Added
 
+- **"And before that?"** A place's page shows who governed its land, newest first, each period
+  with how it ended (by vote, act of parliament, treaty, agreement, declaration, arbitration,
+  occupation or war) and where that was read: Slovakia back through Czechoslovakia, the Slovak State
+  and the Kingdom of Hungary; Slovenia through Yugoslavia and the Habsburg lands; Estonia; South
+  Tyrol; the canton of Jura. The plan it starts, how Solon makes the peaceful route the easy one, is
+  `docs/design/2026-12-peaceful-change.md`. {#lineage-first}
 - **Proposed places.** Twenty proposals for a place to govern itself differently, each with what
   is proposed, where, what has happened (every event with the page it was read from) and the
   official route a step could take: Veneto, Padania, Lombardy's autonomy, South Tyrol, one Tyrol,
