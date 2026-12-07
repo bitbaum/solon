@@ -90,8 +90,9 @@ export default async function ProposalMap({
   // divisions, so a region is never shown floating alone.
   const [west, north] = projection.invert?.([0, 0]) ?? [-180, 90];
   const [east, south] = projection.invert?.([WIDTH, HEIGHT]) ?? [180, -90];
-  // A continent-wide frame takes the 1:110m outlines; a region keeps 1:50m coasts.
-  const neighbours = (await countries(projection.scale() > 1200)).filter((f) => {
+  // An overview (no divisions) takes the 1:110m outlines; a place keeps 1:50m coasts, which line
+  // up with its divisions (1:110m around Scotland drew a halo and a crude Ireland).
+  const neighbours = (await countries(showDivisions)).filter((f) => {
     const [[w, s], [e, n]] = geoBounds(f as GeoPermissibleObjects);
     return e >= west && w <= east && n >= south && s <= north;
   });
