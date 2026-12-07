@@ -61,6 +61,7 @@
       "blog": "Blog",
       "places": "Places",
       "placesCompare": "Compare",
+      "placesProposed": "Proposed places",
       "placesCoverage": "Coverage",
       "askSolon": "Ask Solon",
       "structures": "Structures",
@@ -115,6 +116,7 @@
       "blog": "What we build, and why, as we build it",
       "places": "Find a place by name or postcode",
       "placesCompare": "Places side by side: what tax costs you in each",
+      "placesProposed": "Places that propose to govern themselves differently, with their record and route",
       "placesCoverage": "What Places covers, counted from the data",
       "askSolon": "Understand the rules and draft a proposal.",
       "structures": "Legal forms side by side, in the words of the law",
@@ -3361,5 +3363,53 @@
     "body": "Solon stays free to read: the law, the statistics, and Ask the law. Keeping every act, every amendment, and the numbers beside them is not free. If this is useful, please support Solon. Today that is a Bitcoin donation, not a subscription. Francs and cards aren't available yet.",
     "footer": "Solon stays free to read. If it is useful, please support it with a Bitcoin donation through OrangeCat.",
     "button": "Support Solon on OrangeCat"
+  },
+  "Proposed": {
+    "index": {
+      "kicker": "Places",
+      "title": "Proposed places",
+      "intro": "Proposals for a place to govern itself differently: as a state of its own, a new state inside its country, across a moved border, or with more powers. What is proposed, what has happened and the official route, each with its source.",
+      "world": "Every place",
+      "mapTitle": "Where, in Europe",
+      "mapLabel": "Map of Europe with the areas of every proposed place in it",
+      "mapNote": "Drawn from the outlines Solon's globe serves (Natural Earth 1:10m). Proposals that overlap, such as Veneto and Padania, are drawn on top of each other.",
+      "trail": "Where you are"
+    },
+    "aim": {
+      "independence": "Independence",
+      "new_state": "A new state inside its country",
+      "join_state": "Leaving one state for another",
+      "move_border": "A border moved",
+      "autonomy": "More powers inside its country",
+      "cross_border_region": "One region across a border"
+    },
+    "status": {
+      "open": "Proposed",
+      "achieved": "Achieved"
+    },
+    "page": {
+      "metaTitle": "{name}, a proposed place — Solon",
+      "status": "Status",
+      "latest": "Latest event",
+      "events": "Events on record",
+      "where": "Where",
+      "mapLabel": "Map of {name} within the country it lies in",
+      "record": "What has happened",
+      "routes": "Official routes a step could take",
+      "related": "Overlapping proposals",
+      "partOf": "Part of a larger proposal:",
+      "contains": "Contains:",
+      "alternative": "Competes with:",
+      "ranked": "Where proposals compete for the same place, Solon asks the people who live there to rank them, and counts supporters from elsewhere apart.",
+      "parallelTitle": "Build it now, in parallel",
+      "parallelBody": "A group founded on Solon for this place can do, for those who take part, what a state does: a constitution and laws, a statistics office, registers, documents in its own name, taxes its members agree to, a budget voted line by line. Nobody has to take part, and whoever chooses to, may.",
+      "startGroup": "Start a group for this place",
+      "groupDescription": "A group organising for the proposal: {name}.",
+      "places": "The places it covers"
+    },
+    "onPlace": {
+      "title": "Proposed for this place",
+      "intro": "People have proposed that this place govern itself differently. Where proposals compete, each is shown under its own name; none is the place’s own."
+    }
   }
 }
