@@ -113,6 +113,19 @@ export const API_ENDPOINTS: ApiEndpoint[] = [
   },
   {
     method: "GET",
+    path: "/api/v1/law/cite?ref=",
+    description:
+      "a citation as a lawyer writes it (OR 31, Art. 31a Abs. 2 OR, SR 220 Art. 31, LR 216.0 Art. 1), read: held, partial or not held on a day, the article in de, fr or it, its version and dates, the publisher's page, a hash of the words (also the ETag) and curated deadlines",
+    sample: () => "/api/v1/law/cite?ref=Art.%2074%20SchKG",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/law/cite/batch",
+    description:
+      'up to 20 citations at once, {"refs": ["OR 31", {"ref": "ZPO 311", "jurisdiction": "CH", "on": "2026-12-01"}]}; results in order, each the shape of the GET',
+  },
+  {
+    method: "GET",
     path: "/api/v1/law/changes?since=",
     description: "what changed in the law Solon holds since a day: new, amended and repealed acts",
     sample: () => "/api/v1/law/changes",
