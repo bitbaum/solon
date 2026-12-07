@@ -13,10 +13,12 @@ export const metadata = { title: "Account — Solon" };
 export const dynamic = "force-dynamic";
 
 /**
- * The one personal page. It answers exactly two questions — who is this
- * account, and where does it hold a seat — and is honest about the boundary
- * between them: a seat comes from proof (the founding seat, or founding your
- * own organization) or from a vote, never from signing up.
+ * The one personal page, around what a person came to do (design
+ * 2026-12-peaceful-change.md §5 G): their groups first, each saying in a
+ * sentence how they vote there and whether others see how; then one way in
+ * for someone in no group (join, start one, or see the proposed places);
+ * settings behind one disclosure. A seat still comes from proof (the founding
+ * seat, or founding your own organization) or from a vote, never from signing up.
  *
  * The account half is the fleet's shared panel (@bitbaum/accountkit): name,
  * ways to sign in (OrangeCat among them), passkeys, two-step codes, signing
@@ -45,119 +47,124 @@ export default async function AccountPage() {
   const accountLabels = { ...labels, account: { ...labels.account, noEmail: te("none") } };
 
   return (
-    <main className="max-w-xl mx-auto py-16">
-      <h1 className="headline text-display-3 text-fg-primary mb-8">Account</h1>
+    <main className="max-w-xl mx-auto px-5 py-16">
+      <h1 className="headline text-display-3 text-fg-primary">Your groups</h1>
+      <p className="mt-2 mb-8 text-sm text-fg-secondary">
+        Where you take part, and how you vote there.
+      </p>
 
-      <section className="bg-surface-base border border-default rounded-surface p-6 mb-8">
-        <h2 className="text-sm font-semibold text-fg-secondary uppercase tracking-wide mb-4">
-          Governance membership
-        </h2>
-        {memberships.length > 0 ? (
-          <ul className="space-y-6">
-            {memberships.map((member) => (
-              <li key={member.id}>
-                <dl className="space-y-2 text-sm">
-                  <div className="flex justify-between gap-4">
-                    <dt className="text-fg-secondary">Organization</dt>
-                    <dd>
-                      <Link
-                        href={`/orgs/${member.organization.slug}`}
-                        className="text-fg-primary font-medium underline"
-                      >
-                        {member.organization.name}
-                      </Link>
-                    </dd>
-                  </div>
-                  <div className="flex justify-between gap-4">
-                    <dt className="text-fg-secondary">Member</dt>
-                    <dd className="text-fg-primary">{member.displayName}</dd>
-                  </div>
-                  <div className="flex justify-between gap-4">
-                    <dt className="text-fg-secondary">Voting weight</dt>
-                    <dd className="text-fg-primary">{member.votingWeight.toString()}</dd>
-                  </div>
-                  <div className="flex justify-between gap-4">
-                    <dt className="text-fg-secondary">How you vote</dt>
-                    <dd className="text-fg-primary font-mono text-xs break-all">
-                      {member.bitcoinAddress ?? "one click, with this account"}
-                    </dd>
-                  </div>
-                </dl>
-                <form action={setShowBallots} className="mt-4 border-t border-default pt-4">
-                  <input type="hidden" name="memberId" value={member.id} />
-                  <input type="hidden" name="show" value={member.showBallots ? "0" : "1"} />
-                  <p className="text-sm leading-relaxed text-fg-secondary">
-                    {member.showBallots
-                      ? "Your member page lists how you voted in closed decisions."
-                      : "Your member page shows how many votes you cast, not how you voted."}
-                  </p>
-                  <div className="mt-3 flex flex-wrap items-center gap-4">
-                    <button type="submit" className="btn-secondary">
-                      {member.showBallots ? "Stop listing my ballots" : "List how I voted"}
-                    </button>
-                    <Link
-                      href={`/orgs/${member.organization.slug}/members/${member.id}`}
-                      className="text-sm text-fg-secondary underline"
-                    >
-                      View your member page
-                    </Link>
-                  </div>
-                </form>
-              </li>
-            ))}
-          </ul>
-        ) : (
-          <>
-            <p className="text-sm leading-relaxed text-fg-secondary">
-              You are recognized but not on a roster, so you can read everything and vote on nothing
-              yet.
-            </p>
-            <Link href="/join" className="btn-primary mt-5 inline-flex">
-              Become a member
+      {memberships.length > 0 ? (
+        <ul className="space-y-4">
+          {memberships.map((member) => (
+            <li
+              key={member.id}
+              className="bg-surface-base border border-default rounded-surface p-5"
+            >
+              <Link
+                href={`/orgs/${member.organization.slug}`}
+                className="text-lg font-semibold text-fg-primary hover:underline"
+              >
+                {member.organization.name}
+              </Link>
+              <p className="mt-1 text-sm text-fg-secondary">
+                You are {member.displayName} there.{" "}
+                {member.bitcoinAddress
+                  ? "You vote by signing with your Bitcoin key."
+                  : "You vote with one click."}
+                {member.votingWeight.toString() !== "1"
+                  ? ` Your vote counts ${member.votingWeight.toString()} times.`
+                  : ""}
+              </p>
+              <form
+                action={setShowBallots}
+                className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-default pt-4"
+              >
+                <input type="hidden" name="memberId" value={member.id} />
+                <input type="hidden" name="show" value={member.showBallots ? "0" : "1"} />
+                <p className="text-sm text-fg-secondary">
+                  {member.showBallots
+                    ? "Others can see how you voted."
+                    : "Others see that you voted, not how."}
+                </p>
+                <button type="submit" className="text-sm text-fg-primary underline">
+                  {member.showBallots ? "Keep my votes private" : "Show how I voted"}
+                </button>
+                <Link
+                  href={`/orgs/${member.organization.slug}/members/${member.id}`}
+                  className="text-sm text-fg-secondary underline"
+                >
+                  Your page in this group
+                </Link>
+              </form>
+              {member.bitcoinAddress && (
+                <p className="mt-3 break-all font-mono text-xs text-fg-tertiary">
+                  {member.bitcoinAddress}
+                </p>
+              )}
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <div className="bg-surface-base border border-default rounded-surface p-6">
+          <p className="text-base text-fg-primary">You are not in a group yet.</p>
+          <p className="mt-1 text-sm text-fg-secondary">
+            You can read everything on Solon. To vote, join a group or start one.
+          </p>
+          <div className="mt-5 flex flex-wrap gap-3">
+            <Link href="/join" className="btn-primary">
+              Join a group
             </Link>
-          </>
-        )}
-        <p className="mt-5 text-xs text-fg-tertiary">
-          Account id <span className="font-mono break-all">{user.actorId}</span>
-        </p>
-        <Link
-          href="/orgs/new"
-          className="mt-5 block text-sm text-fg-secondary transition-colors hover:text-fg-primary"
-        >
-          Found an organization →
-        </Link>
-      </section>
-
-      <section className="bg-surface-base border border-default rounded-surface p-6 mb-8">
-        {!hasEmail && (
-          <div className="mb-6 flex flex-col gap-3 rounded-control border border-default px-4 py-3">
-            <p className="text-sm leading-relaxed text-fg-secondary">{te("why")}</p>
-            <a href="#acct-methods" className="btn-primary min-h-12 self-start">
-              {te("add")}
-            </a>
+            <Link href="/orgs/new" className="btn-secondary">
+              Start a group
+            </Link>
           </div>
-        )}
-        <SolonAccount
-          labels={accountLabels}
-          methods={signInMethods(process.env, mailConfigured())}
-          user={{
-            name: user.name ?? "",
-            email: isDeliverable(user.email) ? user.email : null,
-            emailVerified: Boolean(user.emailVerified),
-            role: user.role ?? "customer",
-            twoFactorEnabled: Boolean(user.twoFactorEnabled),
-          }}
-          linked={accounts.map((a) => a.providerId)}
-          accountPath={getPathname({ href: "/account", locale })}
-          homePath={getPathname({ href: "/", locale })}
-        />
-      </section>
+          <Link
+            href="/places/proposed"
+            className="mt-4 inline-block text-sm text-fg-secondary underline"
+          >
+            Or see the places people propose to govern differently
+          </Link>
+        </div>
+      )}
 
-      <div className="flex items-center gap-4">
-        <Link href="/proposals" className="text-sm text-fg-primary underline">
-          Go to proposals
+      {memberships.length > 0 && (
+        <Link href="/orgs/new" className="mt-4 inline-block text-sm text-fg-secondary underline">
+          Start another group
         </Link>
-      </div>
+      )}
+
+      <details className="mt-10 bg-surface-base border border-default rounded-surface">
+        <summary className="cursor-pointer list-none p-5 text-base font-semibold text-fg-primary">
+          Settings
+          <span className="block text-sm font-normal text-fg-secondary">
+            {hasEmail
+              ? "Your name, your email and the ways you sign in."
+              : "Add an email, so you can get back in if you lose this device."}
+          </span>
+        </summary>
+        <div className="border-t border-default p-5">
+          {!hasEmail && (
+            <p className="mb-5 text-sm leading-relaxed text-fg-secondary">{te("why")}</p>
+          )}
+          <SolonAccount
+            labels={accountLabels}
+            methods={signInMethods(process.env, mailConfigured())}
+            user={{
+              name: user.name ?? "",
+              email: isDeliverable(user.email) ? user.email : null,
+              emailVerified: Boolean(user.emailVerified),
+              role: user.role ?? "customer",
+              twoFactorEnabled: Boolean(user.twoFactorEnabled),
+            }}
+            linked={accounts.map((a) => a.providerId)}
+            accountPath={getPathname({ href: "/account", locale })}
+            homePath={getPathname({ href: "/", locale })}
+          />
+          <p className="mt-6 text-xs text-fg-tertiary">
+            Account id <span className="font-mono break-all">{user.actorId}</span>
+          </p>
+        </div>
+      </details>
     </main>
   );
 }

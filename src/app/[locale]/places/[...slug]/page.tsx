@@ -1,4 +1,6 @@
 import PlaceProposals, { proposalsCovering } from "@/components/places/place-proposals";
+import PlaceLineage from "@/components/places/place-lineage";
+import { lineageFor } from "@/lib/config/world/lineage";
 import { cache } from "react";
 import { notFound, permanentRedirect } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -231,6 +233,7 @@ export default async function PlacePage({ params }: { params: Params }) {
           ) : null;
         })()}
         funds={<PlaceFunds place={view.name} chain={chainFunds} split={split} t={t} />}
+        history={<PlaceLineage lineage={lineageFor(view.refs)} locale={locale} />}
         proposals={<PlaceProposals proposals={proposalsCovering(view.refs)} locale={locale} />}
         people={
           <PlacePeople

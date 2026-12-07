@@ -49,6 +49,8 @@ interface PlaceProfileProps {
   people?: React.ReactNode;
   /** Proposals for this place to govern itself differently, each opening its page. */
   proposals?: React.ReactNode;
+  /** "And before that?": who governed this land, and how each period ended. */
+  history?: React.ReactNode;
   /** What a person can get done here: a case in Causius, the law chat, organising. */
   needs?: React.ReactNode;
   /** What people here most often need from the authorities, office by office. */
@@ -93,6 +95,7 @@ export default function PlaceProfile({
   local = null,
   people = null,
   proposals = null,
+  history = null,
   needs = null,
   tasks = null,
   administration = null,
@@ -133,6 +136,8 @@ export default function PlaceProfile({
         {people}
 
         {proposals}
+
+        {history}
 
         {funds}
 
