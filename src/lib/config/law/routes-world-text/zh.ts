@@ -1671,6 +1671,13 @@ export const ROUTES: Readonly<Record<string, RouteText>> = {
     outcome: "就涉及市镇或郡事务的提案举行咨询性公投。",
     concerns: "任何市镇或郡",
   },
+  "us-local-new-state": {
+    name: "如何从现有州的一部分组建新州",
+    whoMaySign: "每个相关州的立法机构以及国会",
+    alsoRequired: ["每个将失去领土的州的立法机构的同意", "国会接纳新州的法案"],
+    outcome: "经每个相关州的立法机构和国会同意，可组建新州并接纳其加入联邦。",
+    concerns: "任何州的一部分（例如加利福尼亚州北部和俄勒冈州南部）",
+  },
 };
 
 export const EXAMPLES: Readonly<Record<string, LocalSayText>> = {

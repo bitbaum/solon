@@ -67,6 +67,7 @@ export const MENU: MenuSection[] = [
     children: [
       { key: "places", href: "/places" },
       { key: "placesCompare", href: "/compare" },
+      { key: "placesProposed", href: "/places/proposed" },
       { key: "structures", href: "/structures" },
       { key: "placesCoverage", href: "/places/coverage" },
     ],
@@ -116,6 +117,7 @@ export const SITE_SECTIONS: { key: SectionKey; children: NavLink[] }[] = [
     children: [
       { key: "places", href: "/places" },
       { key: "placesCompare", href: "/compare" },
+      { key: "placesProposed", href: "/places/proposed" },
       { key: "placesCoverage", href: "/places/coverage" },
       { key: "structures", href: "/structures" },
     ],

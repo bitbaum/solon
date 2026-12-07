@@ -1916,6 +1916,17 @@ export const ROUTES: Readonly<Record<string, RouteText>> = {
       "Un référendum consultatif est organisé sur des propositions concernant les affaires de la commune ou du comté.",
     concerns: "toute commune ou tout comté",
   },
+  "us-local-new-state": {
+    name: "Comment un nouvel État peut être formé à partir d’une partie d’un État existant",
+    whoMaySign: "la législature de chaque État concerné et le Congrès",
+    alsoRequired: [
+      "le consentement de la législature de chaque État qui perdrait du territoire",
+      "une loi du Congrès admettant le nouvel État",
+    ],
+    outcome:
+      "Avec le consentement de la législature de chaque État concerné et du Congrès, un nouvel État peut être formé et admis dans l’Union.",
+    concerns: "toute partie d’un État (p. ex. le nord de la Californie et le sud de l’Oregon)",
+  },
 };
 
 export const EXAMPLES: Readonly<Record<string, LocalSayText>> = {

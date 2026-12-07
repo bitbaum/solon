@@ -432,6 +432,25 @@ the one their device uses, or the one they pick.
 
 ## Next
 
+### Planned places and parallel governance {#planned}
+
+A place that wants to govern itself differently (a free Liguria, one Tyrol, the
+State of Jefferson as a US state, a quarter with a fund of its own) is founded
+on Solon as a planned place, and builds what it can lawfully run today beside
+the state's systems: a charter, a fund, a voted budget, services on mandates,
+its own laws drafted against the real ones, and results shown beside the
+state's; for those who take part, a planned place may do anything a state does, in its own name: statistics, registers, documents, taxes (design:
+`docs/design/2026-12-parallel-governance.md`).
+
+- [ ] Found a planned place: one form making the organization, the jurisdiction (origin `proposed`), its claim as a set of existing areas, its aim (closed list) and its route {#planned-found}
+- [ ] The area page lists every planned place that claims any part of it, under each group's own name, with support counted per electorate and supporters from elsewhere apart {#planned-area}
+- [ ] Competing and nested aims for one area (Veneto alone, Padania, more autonomy, today's status) asked as one ranked question per electorate, with the ranked method Solon already counts {#planned-ranked}
+- [x] The routes register gains the United States' new-state route (Art. IV § 3); Italy's Art. 132 was already held (`it-local-new-region`, `it-local-move-province-commune`) {#planned-routes}
+- [ ] A route shows its steps and a planned place's progress on each, every step sourced {#planned-progress}
+- [ ] A planned place's own state functions for those who opt in, each in its own name and identifier scheme: a statistics office (its own series beside the state's), registers, documents it issues (passports, certificates) with the states that accept them recorded as sourced facts, and taxes its members agreed to {#planned-state-functions}
+- [x] Proposed places on Solon: an index with one map of Europe, a page for each (its map with the neighbouring countries, what has happened, the official routes, the proposals it contains or competes with, a way to start a group), listed on a region's page and in the Places menu {#planned-pages}
+- [x] Proposed places as sourced data: twenty proposals with what happened and the official route, the US new-state route (Art. IV, Sec. 3) in eight languages {#planned-data}
+
 ### The charter: rules as data, amended by the rules
 
 Today an organization's rules are a profile chosen at founding, read from

@@ -12,6 +12,10 @@ import { hyphenated } from "./world-slug-redirects";
 /** The page of the place whose canonical path is `canonicalPath`. */
 export const placeHref = (canonicalPath: string) => `/places/${canonicalPath}`;
 
+/** A place by a code it carries (`/places/by/iso_3166_2/IT-34`): its page, wherever the code leads. */
+export const byIdentifierHref = (scheme: string, value: string) =>
+  `/places/by/${scheme}/${encodeURIComponent(value)}`;
+
 /** The page of a pack's root: the pack's key written the way `place_paths` writes it. */
 export const packHref = (packKey: string) => placeHref(hyphenated(packKey));
 

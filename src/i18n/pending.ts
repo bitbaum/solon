@@ -9,7 +9,14 @@
 import { AMEND_LOCALES } from "../lib/site-config";
 import type { Locale } from "./routing";
 
-export const PENDING_TRANSLATION = ["Capabilities", "UseCases", "Ideas", "NewEra", "Platform"];
+export const PENDING_TRANSLATION = [
+  "Capabilities",
+  "UseCases",
+  "Ideas",
+  "NewEra",
+  "Platform",
+  "Proposed",
+];
 
 /**
  * `Amend` (proposing a change to the law) is translated per language: it is

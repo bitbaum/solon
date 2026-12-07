@@ -1768,6 +1768,14 @@ export const ROUTES: Readonly<Record<string, RouteText>> = {
     outcome: "기초자치단체나 주의 사무에 관한 제안에 대해 자문 주민투표가 실시된다.",
     concerns: "모든 기초자치단체나 주",
   },
+  "us-local-new-state": {
+    name: "기존 주의 일부로 새로운 주를 구성하는 방법",
+    whoMaySign: "관련된 각 주의 의회와 연방 의회",
+    alsoRequired: ["영토를 잃게 되는 모든 주 의회의 동의", "새로운 주를 승인하는 연방 의회의 법률"],
+    outcome:
+      "관련된 각 주의 의회와 연방 의회의 동의가 있으면 새로운 주를 구성하여 연방에 가입시킬 수 있다.",
+    concerns: "주의 일부 지역(예: 캘리포니아 북부와 오리건 남부)",
+  },
 };
 
 export const EXAMPLES: Readonly<Record<string, LocalSayText>> = {

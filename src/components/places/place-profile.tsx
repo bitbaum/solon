@@ -47,6 +47,8 @@ interface PlaceProfileProps {
   local?: React.ReactNode;
   /** Who is organising here: the groups founded for it, and the way to start one. */
   people?: React.ReactNode;
+  /** Proposals for this place to govern itself differently, each opening its page. */
+  proposals?: React.ReactNode;
   /** What a person can get done here: a case in Causius, the law chat, organising. */
   needs?: React.ReactNode;
   /** What people here most often need from the authorities, office by office. */
@@ -90,6 +92,7 @@ export default function PlaceProfile({
   recent = null,
   local = null,
   people = null,
+  proposals = null,
   needs = null,
   tasks = null,
   administration = null,
@@ -128,6 +131,8 @@ export default function PlaceProfile({
         {needs}
 
         {people}
+
+        {proposals}
 
         {funds}
 
