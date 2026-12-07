@@ -465,6 +465,7 @@ state's; for those who take part, a planned place may do anything a state does, 
 - [x] The routes register gains the United States' new-state route (Art. IV § 3); Italy's Art. 132 was already held (`it-local-new-region`, `it-local-move-province-commune`) {#planned-routes}
 - [ ] A route shows its steps and a planned place's progress on each, every step sourced {#planned-progress}
 - [ ] A planned place's own state functions for those who opt in, each in its own name and identifier scheme: a statistics office (its own series beside the state's), registers, documents it issues (passports, certificates) with the states that accept them recorded as sourced facts, and taxes its members agreed to {#planned-state-functions}
+- [x] Groups for a proposal: starting a group from a proposal's page links the two (`organization_proposals`), the proposal's page lists every group working for it, none as the proposal itself {#planned-groups}
 - [x] Proposed places on Solon: an index with one map of Europe, a page for each (its map with the neighbouring countries, what has happened, the official routes, the proposals it contains or competes with, a way to start a group), listed on a region's page and in the Places menu {#planned-pages}
 - [x] Proposed places as sourced data: twenty proposals with what happened and the official route, the US new-state route (Art. IV, Sec. 3) in eight languages {#planned-data}
 

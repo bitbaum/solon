@@ -8,6 +8,7 @@ import { isCollectiveKindId } from "@/lib/collective-kinds";
 import { placesConfig } from "@/lib/config/places";
 import { db } from "@/lib/db/client";
 import { placeForGroup } from "@/lib/places/groups";
+import { proposalBySlug } from "@/lib/config/world/proposals";
 
 export const metadata = { title: "Found an organization — Solon" };
 export const dynamic = "force-dynamic";
@@ -38,6 +39,9 @@ export default async function NewOrganizationPage({
   // Solon does not hold is dropped, never shown as the place.
   const placePath = one(q.place).slice(0, 300);
   const forPlace = placePath ? await placeForGroup(db, placesConfig, placePath, "en") : null;
+  // From a proposed place's page: `proposal` is its slug. One Solon does not hold is dropped.
+  const asked = proposalBySlug(one(q.proposal).slice(0, 60));
+  const forProposal = asked ? { slug: asked.slug, name: asked.name } : null;
   const askedKind = one(q.kind);
   const defaultKind = isCollectiveKindId(askedKind) ? askedKind : null;
   const exp = Number(one(q.exp));
@@ -127,6 +131,7 @@ export default async function NewOrganizationPage({
           prefill={prefill}
           grant={verdict?.valid ? grant : null}
           forPlace={forPlace}
+          forProposal={forProposal}
           defaultKind={defaultKind}
         />
       </div>

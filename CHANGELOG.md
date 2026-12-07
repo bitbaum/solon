@@ -4,6 +4,14 @@ What changed for the people who use Solon, newest first. Every entry comes
 from a merged pull request in this repository; the number in brackets is the
 one to read for the detail. Fixes get the same weight as features.
 
+## 2026-12-08
+
+### Added
+
+- **Groups for a proposal.** "Start a group for this place" on a proposal's page now founds a group
+  linked to that proposal, and the proposal's page lists every group working for it, with members
+  and open votes. Several groups may work for one proposal; none is the proposal itself. {#planned-groups}
+
 ## 2026-12-07
 
 ### Added

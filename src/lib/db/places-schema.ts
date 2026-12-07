@@ -806,3 +806,27 @@ export const organizationPlaces = pgTable(
     check("organization_places_role_check", sql`${t.role} IN ('home')`),
   ],
 );
+
+/**
+ * A group founded for a proposed place (design 2026-12-parallel-governance.md
+ * §5, 2026-12-peaceful-change.md §5 D.1). The proposal is a fact about the
+ * world, held in config by its slug (`src/lib/config/world/proposals.ts`);
+ * the group is one of possibly many working for it, never the proposal
+ * itself. Written when the group is founded from the proposal's page, never
+ * inferred from a name.
+ */
+export const organizationProposals = pgTable(
+  "organization_proposals",
+  {
+    organizationId: text("organization_id")
+      .notNull()
+      .references(() => organizations.id, { onDelete: "cascade" }),
+    /** A slug of PROPOSALS; checked by the founding route, not by a foreign key (config is not a table). */
+    proposalSlug: text("proposal_slug").notNull(),
+    createdAt: timestamp("created_at", { precision: 3, mode: "date" }).notNull().defaultNow(),
+  },
+  (t) => [
+    primaryKey({ columns: [t.organizationId, t.proposalSlug] }),
+    index("organization_proposals_slug_idx").on(t.proposalSlug),
+  ],
+);
