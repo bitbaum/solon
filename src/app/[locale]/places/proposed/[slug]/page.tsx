@@ -11,6 +11,7 @@ import { placesConfig } from "@/lib/config/places";
 import { db } from "@/lib/db/client";
 import { checkIdentifier, findPlaceByIdentifier } from "@/lib/places/by-identifier";
 import { placeForGroup } from "@/lib/places/groups";
+import { byIdentifierHref, placeHref } from "@/lib/places/place-href";
 import {
   PROPOSALS,
   alternativesOf,
@@ -53,7 +54,7 @@ async function placeLinks(refs: readonly string[], locale: string) {
       return {
         ref,
         name: place?.name || value,
-        href: place ? `/places/${place.path}` : `/places/by/${scheme}/${encodeURIComponent(value)}`,
+        href: place ? placeHref(place.path) : byIdentifierHref(scheme, value),
       };
     }),
   );

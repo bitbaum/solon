@@ -4,6 +4,25 @@ What changed for the people who use Solon, newest first. Every entry comes
 from a merged pull request in this repository; the number in brackets is the
 one to read for the detail. Fixes get the same weight as features.
 
+## 2026-12-07
+
+### Added
+
+- **Proposed places.** Twenty proposals for a place to govern itself differently, each with what
+  is proposed, where, what has happened (every event with the page it was read from) and the
+  official route a step could take: Veneto, Padania, Lombardy's autonomy, South Tyrol, one Tyrol,
+  Sardinia, Catalonia, the Basque Country, Scotland, Flanders, Bavaria, Corsica, Greenland, the
+  Faroe Islands, Quebec, the State of Jefferson, Greater Idaho, Texas, and two that were achieved,
+  the canton of Jura and Moutier's move to it. {#planned-data}
+- **A page for each, with its map.** `/places/proposed` draws every European proposal on one map;
+  each proposal's page draws where it lies with the countries around it, lists the proposals it
+  contains or competes with (Veneto inside Padania, and against it), and leads to starting a group
+  for it. A region's page lists the proposals that cover it, side by side, none as the place's
+  own. In the Places menu. {#planned-pages}
+- **The United States' route for a new state.** Article IV, Section 3 of the Constitution: a new
+  state formed from part of another needs the consent of every state concerned and of Congress, in
+  eight languages. {#planned-routes}
+
 ## 2026-12-02
 
 ### Added
