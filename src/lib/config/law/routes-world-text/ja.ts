@@ -1763,6 +1763,14 @@ export const ROUTES: Readonly<Record<string, RouteText>> = {
     outcome: "市町村または県の事務に関する提案について助言的住民投票が行われる。",
     concerns: "すべての市町村または県",
   },
+  "us-local-new-state": {
+    name: "既存の州の一部から新しい州を形成する方法",
+    whoMaySign: "関係する各州の議会および連邦議会",
+    alsoRequired: ["領土を失うすべての州の議会の同意", "新しい州を承認する連邦議会の法律"],
+    outcome:
+      "関係する各州の議会と連邦議会の同意があれば、新しい州を形成し、連邦に加入させることができる。",
+    concerns: "州の任意の一部（例：カリフォルニア州北部とオレゴン州南部）",
+  },
 };
 
 export const EXAMPLES: Readonly<Record<string, LocalSayText>> = {

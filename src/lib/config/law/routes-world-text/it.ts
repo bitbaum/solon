@@ -1897,6 +1897,18 @@ export const ROUTES: Readonly<Record<string, RouteText>> = {
       "Si tiene un referendum consultivo su proposte riguardanti gli affari del comune o della contea.",
     concerns: "qualsiasi comune o contea",
   },
+  "us-local-new-state": {
+    name: "Come si può formare un nuovo Stato da una parte di uno Stato esistente",
+    whoMaySign: "il legislativo di ciascuno Stato interessato e il Congresso",
+    alsoRequired: [
+      "il consenso del legislativo di ogni Stato che perderebbe territorio",
+      "una legge del Congresso che ammette il nuovo Stato",
+    ],
+    outcome:
+      "Con il consenso del legislativo di ciascuno Stato interessato e del Congresso, un nuovo Stato può essere formato e ammesso nell’Unione.",
+    concerns:
+      "qualsiasi parte di uno Stato (ad es. la California settentrionale e l’Oregon meridionale)",
+  },
 };
 
 export const EXAMPLES: Readonly<Record<string, LocalSayText>> = {

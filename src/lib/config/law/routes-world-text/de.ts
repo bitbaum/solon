@@ -1921,6 +1921,17 @@ export const ROUTES: Readonly<Record<string, RouteText>> = {
       "Über Vorschläge zu Angelegenheiten der Gemeinde oder des Fylke wird ein beratendes Referendum durchgeführt.",
     concerns: "jede Gemeinde oder jedes Fylke",
   },
+  "us-local-new-state": {
+    name: "Wie aus einem Teil eines bestehenden Staates ein neuer Staat gebildet werden kann",
+    whoMaySign: "das Parlament jedes betroffenen Staates und der Kongress",
+    alsoRequired: [
+      "die Zustimmung des Parlaments jedes Staates, der Gebiet verlieren würde",
+      "ein Gesetz des Kongresses, das den neuen Staat aufnimmt",
+    ],
+    outcome:
+      "Mit Zustimmung des Parlaments jedes betroffenen Staates und des Kongresses kann ein neuer Staat gebildet und in die Union aufgenommen werden.",
+    concerns: "jeder Teil eines Staates (z. B. Nordkalifornien und Südoregon)",
+  },
 };
 
 export const EXAMPLES: Readonly<Record<string, LocalSayText>> = {

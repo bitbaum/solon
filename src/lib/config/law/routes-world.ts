@@ -5729,6 +5729,34 @@ const ROUTES_IN_ENGLISH: readonly OfficialRoute[] = [
         "Kommunestyret eller fylkestinget kan selv bestemme at det skal holdes rådgivende folkeavstemninger om forslag som gjelder henholdsvis kommunens eller fylkeskommunens virksomhet.",
     },
   },
+  {
+    key: "us-local-new-state",
+    authority: "us",
+    name: "How a new State may be formed from part of an existing State",
+    appliesTo: ["constitution", "statute"],
+    venue: "legislature",
+    openTo: "members",
+    whoMaySign: "the legislature of each State concerned, and Congress",
+    signatures: null,
+    window: null,
+    outcome:
+      "With the consent of the legislature of each State concerned and of Congress, a new State may be formed and admitted into the Union.",
+    source: {
+      title: "Constitution of the United States (National Archives transcript)",
+      provision: "Art. IV, Sec. 3, cl. 1",
+      url: "https://www.archives.gov/founding-docs/constitution-transcript",
+      readOn: "2026-12-07",
+    },
+    alsoRequired: [
+      "the consent of the legislature of every State that would lose territory",
+      "an act of Congress admitting the new State",
+    ],
+    local: true,
+    concerns: "any part of a State (e.g. northern California and southern Oregon)",
+    quote: {
+      text: "New States may be admitted by the Congress into this Union; but no new State shall be formed or erected within the Jurisdiction of any other State; nor any State be formed by the Junction of two or more States, or Parts of States, without the Consent of the Legislatures of the States concerned as well as of the Congress.",
+    },
+  },
 ];
 
 export const WORLD_ROUTES: readonly OfficialRoute[] = ROUTES_IN_ENGLISH.map((route) => ({
