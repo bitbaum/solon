@@ -27,29 +27,46 @@ The principle already written at the top of the routes register holds here
 unchanged: _"Doing the legit things the legit way. Helping people organize and
 support each other and govern together."_
 
-## 2. The line: parallel, never pretend
+## 2. The line: everything a state does, by consent, in its own name
 
-A parallel system does what any group of people may lawfully do together today.
-It never claims a power that only the state holds. This is not caution for its
-own sake: the parallel system's whole argument is that it works by consent, and
-it loses that argument the moment it compels anyone.
+Owner, 2026-12-07, in substance: a planned place should be able to do on Solon
+anything a state does — its own statistics office, its own registers, passports
+and other documents it issues, its own taxes — and the only condition is that it
+is voluntary. Nobody who lives there has to take part; whoever chooses to, may,
+and Solon provides the means.
 
-| A planned place may | A planned place may not |
+So the line is not between what states do and what groups do. It is between
+**consent** and **compulsion**, and between **its own name** and **someone
+else's**.
+
+| A planned place may, for those who take part | Never |
 | --- | --- |
-| Hold members, who join and leave freely | Count anyone as a member who did not join |
-| Write a charter and change it by its own rules | Call its charter law, or its officers officials |
-| Keep a common fund from voluntary contributions | Levy anything called a tax, or anything compulsory |
-| Vote a budget and spend it in the open | Spend on anything a member could not lawfully pay for |
-| Hire people and firms on mandates with measures | Grant anyone authority over non-members |
-| Run services members choose to use | Issue identity papers, passports or plates |
-| Settle disputes by arbitration its members agree to | Judge anyone who did not agree to it |
-| Draft its own laws beside the real ones and campaign for them | Claim those drafts are in force |
-| Use every official instrument (petition, initiative, referendum) | Run an official vote, or one that pretends to be |
-| Report its results beside the state's, sourced | Wear a state's codes, flag-as-seal or name as its own |
+| Hold members, citizens or residents who join and leave freely | Count anyone who did not join |
+| Write a constitution and laws, and amend them by its own rules | Apply them to anyone who did not agree |
+| Levy taxes its members have agreed to, and spend them by a voted budget | Collect from anyone who did not agree |
+| Run a statistics office: its own series, its own methods, published and sourced | Publish its figures as another state's office |
+| Keep registers: people, land claims, companies, associations, marriages | Present an entry as the state's register |
+| Issue passports, identity cards, certificates, licences, plates, in its own name | Make them look like another state's, or present them as valid where they are not |
+| Hold courts and arbitration that its members submit to | Judge anyone who did not submit |
+| Run services: schools, insurance, security by contract, infrastructure | Grant anyone authority over non-members |
+| Use every official instrument of the state it is in | Run an official vote, or one that pretends to be |
+| Report its results beside the state's | Wear another state's codes, seals or name |
 
-The last row is already enforced: a reserved identifier (ISO 3166, a federal
-statistics number) on a place whose origin is not `state` is refused by the
-database **[built]**.
+**Its own identifiers, never another's.** The database refuses a reserved
+identifier (an ISO 3166 code, a state statistics office's number) on a place
+whose origin is not `state` **[built]**. That rule does not stop a planned
+place from numbering its own world: it gets identifier schemes of its own
+(`veneto-libero:register`, its statistics office's codes), as many as it wants.
+What it stops is a planned place taking the code another authority assigned to
+something else: `IT-34` is the code ISO assigned to Italy's region of Veneto,
+and a group cannot make it theirs by typing it. The day an authority assigns a
+planned place a code of its own (as Kosovo received `XK`), the place's origin
+changes and the code is its own.
+
+**Documents.** A passport issued by a planned place states who issued it and
+under which constitution, and is designed as its own document. Whether another
+state accepts it is that state's decision; Solon records which states do, as
+facts with sources, the way it records recognition.
 
 Groups that advocate violence, or that target people for who they are, are not
 hosted. That rule belongs in the platform's terms and in the founding form, not
