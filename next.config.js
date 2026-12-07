@@ -34,6 +34,12 @@ const nextConfig = {
   // (scripts/hetzner/deploy.sh stages the standalone build, same as every
   // sibling app on the box).
   output: "standalone",
+  // The type check is the forge's, not the build's. Every merge has passed
+  // `verify` (tsc --noEmit) before it reaches main, and `next build` checking
+  // again on the 3.8 GB Nürnberg deploy runner ran out of heap at ~1.4 GB
+  // ("Failed to type check"), so nothing deployed from 2026-12-04 to
+  // 2026-12-07 (forge-ops run 6356). Building without it changes no output.
+  typescript: { ignoreBuildErrors: true },
   env: { SOLON_BUILD_SHA: buildSha() },
   // Member pictures come from OrangeCat's storage (the identity root keeps
   // the profile; Solon only shows it). Places' photographs come from
