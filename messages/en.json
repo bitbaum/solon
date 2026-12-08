@@ -3411,7 +3411,12 @@
       "noGroups": "No group has been started for it yet. The first one can be yours.",
       "groupCounts": "{members, plural, one {# member} other {# members}} · {open, plural, =0 {no open votes} one {# open vote} other {# open votes}}",
       "papersTitle": "What it would have to settle",
-      "papersBody": "Every separation that stayed peaceful answered the same questions, usually before the vote. Each opens beside the cases that answered it."
+      "papersBody": "Every separation that stayed peaceful answered the same questions, usually before the vote. Each opens beside the cases that answered it.",
+      "rankIntro": "These proposals compete for the same place: {options}. A group can put them to its members as one ranked vote.",
+      "rankIn": "Rank them in {group}",
+      "rankNoChange": "No change",
+      "rankTitle": "Rank the futures proposed for {name}",
+      "rankBody": "Put these in your order of preference: {options}. Leave out any you do not support; they tie for last. The count is a Borda count, and the option that beats every other head to head is shown beside it."
     },
     "onPlace": {
       "title": "Proposed for this place",

@@ -2,7 +2,7 @@ import { Link } from "@/i18n/navigation";
 import { auth, authEnabled } from "@/lib/auth";
 import EntryLinks, { ENTRY_COST } from "@/components/auth/entry-links";
 import { memberForActor } from "@/lib/auth/recognition";
-import { primaryOrg } from "@/lib/domain/org";
+import { orgBySlug, primaryOrg } from "@/lib/domain/org";
 import FileProposal from "@/components/governance/file-proposal";
 import PageLayout from "@/components/ui/page-layout";
 import { draftFromQuery, rawQueryString, type Query } from "@/lib/domain/proposal-draft";
@@ -17,12 +17,19 @@ export const dynamic = "force-dynamic";
  * who pressed a button about a specific thing must never arrive at a blank
  * form that has forgotten it.
  */
+const one = (v: string | string[] | undefined): string => (Array.isArray(v) ? v[0] : v) ?? "";
+
 export default async function ProposePage({ searchParams }: { searchParams: Promise<Query> }) {
   const q = await searchParams;
   const draft = draftFromQuery(q);
   const query = rawQueryString(q);
   const here = query ? `/propose?${query}` : "/propose";
-  const org = await primaryOrg();
+  // `org` names the group to propose in (a group's own page, a proposed place's ranked vote);
+  // without it, or for a slug Solon does not hold, the form is Solon's own organization's.
+  const asked = one(q.org).slice(0, 100);
+  const primary = await primaryOrg();
+  const org = (asked ? await orgBySlug(asked) : null) ?? primary;
+  const isPrimary = Boolean(org && primary && org.id === primary.id);
   const session = await auth();
   const member = session?.actorId && org ? await memberForActor(session.actorId, org.id) : null;
 
@@ -59,7 +66,12 @@ export default async function ProposePage({ searchParams }: { searchParams: Prom
           member of {org.name} yet.
         </p>
         <div className="mt-6 flex flex-wrap items-center gap-4">
-          {session?.actorId || !authEnabled ? (
+          {!isPrimary ? (
+            // A group's members are its own: joining Solon's organization would not let them in.
+            <Link href={`/orgs/${org.slug}`} className="btn-primary">
+              See {org.name} and how to join
+            </Link>
+          ) : session?.actorId || !authEnabled ? (
             <Link href={`/join?next=${encodeURIComponent(here)}`} className="btn-primary">
               Become a member
             </Link>

@@ -88,6 +88,21 @@ export default async function ProposalPage({ params }: { params: Params }) {
     proposal: proposal.slug,
     description: t("page.groupDescription", { name: proposal.name }),
   }).toString()}`;
+  // Where proposals compete for one place, a group ranks them (Borda, with the Condorcet
+  // winner shown beside it): the options are the competing proposals and no change.
+  const rankOptions = [
+    proposal.name,
+    ...alternativesOf(proposal).map((p) => p.name),
+    t("page.rankNoChange"),
+  ];
+  const rankHref = (org: string) =>
+    `/propose?${new URLSearchParams({
+      org,
+      method: "ranked",
+      title: t("page.rankTitle", { name: proposal.name }),
+      body: t("page.rankBody", { options: rankOptions.join(", ") }),
+      options: rankOptions.join("|"),
+    }).toString()}`;
   // The groups working for it: none is the proposal, and a database that does not answer shows none.
   const groups = await loadProposalGroups(db, proposal.slug).catch(() => ({
     groups: [],
@@ -288,6 +303,22 @@ export default async function ProposalPage({ params }: { params: Params }) {
             </ul>
           ) : (
             <p className="text-sm text-fg-secondary">{t("page.noGroups")}</p>
+          )}
+          {alternatives.length > 0 && groups.groups.length > 0 && (
+            <div className="space-y-2 rounded-surface border border-default p-4">
+              <p className="text-sm text-fg-secondary">
+                {t("page.rankIntro", { options: rankOptions.join(", ") })}
+              </p>
+              <ul className="flex flex-wrap gap-2">
+                {groups.groups.map((g) => (
+                  <li key={g.slug}>
+                    <Link href={rankHref(g.slug)} className="btn-secondary">
+                      {t("page.rankIn", { group: g.name })}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
           )}
         </section>
 
