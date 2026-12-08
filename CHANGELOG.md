@@ -19,6 +19,10 @@ one to read for the detail. Fixes get the same weight as features.
   options already in. {#planned-ranked-groups}
 - **A strip through time** opens each place's history: 1900 to today, each change marked peaceful
   or by war. {#time-strip}
+- **A back office, and a blog written in Solon.** `/manage`, for the human members of Solon's own
+  organization and a 404 for anyone else: Overview, Inbox, People, Health, Money, and Blog, where
+  posts are written in the fleet's composer and published beside the ones kept in the code. Adding
+  or removing a person opens a membership proposal: a seat comes from a vote. {#back-office}
 - **The home page** says what Solon is for: borders move, by vote. {#home-change}
 - **The account page** leads with a person's groups and keeps settings behind one disclosure
   (shipped 2026-12-07). {#account-simple}

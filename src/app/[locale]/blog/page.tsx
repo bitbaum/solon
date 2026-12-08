@@ -3,20 +3,26 @@ import { Link } from "@/i18n/navigation";
 import PageLayout from "@/components/ui/page-layout";
 import { toLocale } from "@/i18n/routing";
 import { blogPosts } from "@/lib/content/reading";
+import { publishedPosts, viewOf } from "@/lib/blog/store";
 
 type Params = { params: Promise<{ locale: string }> };
-
-export const dynamic = "force-static";
 
 export const metadata = {
   title: "Blog — Solon",
   description: "What we build, and why, as we build it.",
 };
 
-/** Posts from content/blog/, newest first. */
+/** Read per request: a post published in the back office shows at once, and the build never needs the database. */
+export const dynamic = "force-dynamic";
+
+/** Posts from content/blog/ and from the back office, newest first. */
 export default async function BlogPage({ params }: Params) {
   setRequestLocale(toLocale((await params).locale));
-  const posts = blogPosts();
+  // The files reviewed like code, and the posts written in the back office, newest first.
+  const written = (await publishedPosts()).map(viewOf);
+  const posts = [...blogPosts(), ...written].sort((a, b) =>
+    String(b.date ?? "").localeCompare(String(a.date ?? "")),
+  );
 
   return (
     <PageLayout

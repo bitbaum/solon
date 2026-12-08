@@ -7,19 +7,29 @@ import { Link } from "@/i18n/navigation";
 import PageLayout from "@/components/ui/page-layout";
 import { toLocale } from "@/i18n/routing";
 import { blogPost, blogPosts } from "@/lib/content/reading";
+import { publishedPost, viewOf } from "@/lib/blog/store";
+
+/** A post from content/blog/, else one published in the back office. */
+async function findPost(slug: string) {
+  const file = blogPost(slug);
+  if (file) return file;
+  const row = await publishedPost(slug);
+  return row ? viewOf(row) : undefined;
+}
 import { postOnOrangeCatUrl, postUrl } from "@/lib/content/cross-post";
 
 type Params = { params: Promise<{ locale: string; slug: string }> };
 
-export const dynamic = "force-static";
-export const dynamicParams = false;
+// Files are built ahead; a post written in the back office is rendered on its first visit and
+// re-read a minute after it changes.
+export const revalidate = 60;
 
 export function generateStaticParams() {
   return blogPosts().map((post) => ({ slug: post.slug }));
 }
 
 export async function generateMetadata({ params }: Params) {
-  const post = blogPost((await params).slug);
+  const post = await findPost((await params).slug);
   if (!post) return {};
   // A shared link previews as this post, not as "Solon" from the layout.
   const url = postUrl(post.slug);
@@ -43,7 +53,7 @@ export async function generateMetadata({ params }: Params) {
 export default async function BlogPostPage({ params }: Params) {
   const { locale, slug } = await params;
   setRequestLocale(toLocale(locale));
-  const post = blogPost(slug);
+  const post = await findPost(slug);
   if (!post) notFound();
 
   return (

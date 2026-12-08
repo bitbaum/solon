@@ -295,6 +295,13 @@
       "when": 1796685973175,
       "tag": "0041_organization_proposals",
       "breakpoints": true
+    },
+    {
+      "idx": 42,
+      "version": "7",
+      "when": 1796695346074,
+      "tag": "0042_blog_posts",
+      "breakpoints": true
     }
   ]
 }
