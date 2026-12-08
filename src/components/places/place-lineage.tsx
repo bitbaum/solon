@@ -1,4 +1,5 @@
 import { getTranslations } from "next-intl/server";
+import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
 import { PEACEFUL, type Lineage } from "@/lib/config/world/lineage";
 
@@ -61,6 +62,9 @@ export default async function PlaceLineage({
           </li>
         ))}
       </ol>
+      <Link href="/places/births" className="inline-block text-sm text-fg-secondary underline">
+        {t("births")}
+      </Link>
     </section>
   );
 }

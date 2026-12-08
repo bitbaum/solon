@@ -3373,7 +3373,8 @@
       "mapTitle": "Where, in Europe",
       "mapLabel": "Map of Europe with the areas of every proposed place in it",
       "mapNote": "Drawn from the outlines Solon's globe serves (Natural Earth 1:10m). Proposals that overlap, such as Veneto and Padania, are drawn on top of each other.",
-      "trail": "Where you are"
+      "trail": "Where you are",
+      "births": "How every state since 1990 was born, and when it stayed peaceful →"
     },
     "aim": {
       "independence": "Independence",
@@ -3429,6 +3430,7 @@
       "arbitration": "By arbitration",
       "occupation": "By occupation",
       "war": "By war"
-    }
+    },
+    "births": "How every state since 1990 was born, and when it stayed peaceful →"
   }
 }

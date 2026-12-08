@@ -108,6 +108,9 @@ export default async function ProposalsPage({ params }: { params: Params }) {
           </h2>
           <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{achieved.map(card)}</ul>
         </section>
+        <Link href="/places/births" className="inline-block text-base text-fg-primary underline">
+          {t("index.births")}
+        </Link>
       </>
     </ProfileFrame>
   );
