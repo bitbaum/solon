@@ -5,6 +5,7 @@ import { isSameOrigin } from "@/lib/auth/actor";
 import { placesConfig } from "@/lib/config/places";
 import { db } from "@/lib/db/client";
 import { findPlace } from "@/lib/places/paths";
+import { proposalBySlug } from "@/lib/config/world/proposals";
 import { COLLECTIVE_KIND_IDS, GOVERNANCE_PROFILE_IDS, LEGAL_STATUSES } from "@/lib/db/enums";
 import {
   createOrganization,
@@ -49,6 +50,8 @@ const BodySchema = z.object({
   orangecatGroup: z.string().max(80).nullish(),
   /** The Solon place it is founded for, by its path (`switzerland/…/witikon`), from that place's page. */
   placePath: z.string().max(300).nullish(),
+  /** The proposed place it is founded for, by its slug, from that proposal's page. */
+  proposal: z.string().max(60).nullish(),
   address: z.string().min(20).max(90).optional(),
   signature: z.string().min(1).max(200).optional(),
   grant: z
@@ -123,6 +126,14 @@ export async function POST(req: Request) {
     placeId = place.id;
   }
 
+  // A proposal named by its slug must be one Solon holds.
+  const proposalSlug = parsed.data.proposal ?? null;
+  if (proposalSlug && !proposalBySlug(proposalSlug))
+    return NextResponse.json(
+      { created: false, verified: false, reason: "that proposal is not one Solon holds" },
+      { status: 400 },
+    );
+
   const result = await createOrganization({
     slug: parsed.data.slug,
     name: parsed.data.name,
@@ -135,6 +146,7 @@ export async function POST(req: Request) {
     kind: parsed.data.kind ?? null,
     place: parsed.data.place ?? null,
     placeId,
+    proposalSlug,
     legal: parsed.data.legal ?? null,
     orangecatGroup: parsed.data.orangecatGroup ?? null,
   });

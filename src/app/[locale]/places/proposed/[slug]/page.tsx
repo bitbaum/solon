@@ -11,6 +11,7 @@ import { placesConfig } from "@/lib/config/places";
 import { db } from "@/lib/db/client";
 import { checkIdentifier, findPlaceByIdentifier } from "@/lib/places/by-identifier";
 import { placeForGroup } from "@/lib/places/groups";
+import { loadProposalGroups } from "@/lib/places/proposal-groups";
 import { byIdentifierHref, placeHref } from "@/lib/places/place-href";
 import {
   PROPOSALS,
@@ -83,8 +84,14 @@ export default async function ProposalPage({ params }: { params: Params }) {
   // The founding form, pre-filled: a group is never the proposal, so its name is left to the founders.
   const foundHref = `/orgs/new?${new URLSearchParams({
     kind: "association",
+    proposal: proposal.slug,
     description: t("page.groupDescription", { name: proposal.name }),
   }).toString()}`;
+  // The groups working for it: none is the proposal, and a database that does not answer shows none.
+  const groups = await loadProposalGroups(db, proposal.slug).catch(() => ({
+    groups: [],
+    total: 0,
+  }));
 
   return (
     <ProfileFrame
@@ -232,6 +239,35 @@ export default async function ProposalPage({ params }: { params: Params }) {
             )}
           </section>
         )}
+
+        <section aria-labelledby="groups" className="space-y-3">
+          <h2 id="groups" className="headline text-2xl text-fg-primary">
+            {t("page.groupsTitle")}{" "}
+            {groups.total > 0 && <span className="text-fg-tertiary">{groups.total}</span>}
+          </h2>
+          {groups.groups.length > 0 ? (
+            <ul className="grid gap-3 sm:grid-cols-2">
+              {groups.groups.map((g) => (
+                <li key={g.slug} className="min-w-0">
+                  <Link
+                    href={`/orgs/${g.slug}`}
+                    className="flex h-full flex-col gap-1 rounded-surface border border-default p-4 hover:bg-surface-hover"
+                  >
+                    <span className="font-semibold text-fg-primary">{g.name}</span>
+                    {g.description && (
+                      <span className="text-sm text-fg-secondary">{g.description}</span>
+                    )}
+                    <span className="text-xs text-fg-tertiary">
+                      {t("page.groupCounts", { members: g.members, open: g.open })}
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p className="text-sm text-fg-secondary">{t("page.noGroups")}</p>
+          )}
+        </section>
 
         <section aria-labelledby="parallel" className="space-y-3">
           <h2 id="parallel" className="headline text-2xl text-fg-primary">

@@ -1,6 +1,6 @@
 import { and, asc, count, eq } from "drizzle-orm";
 import { db } from "@/lib/db/client";
-import { organizationPlaces } from "@/lib/db/places-schema";
+import { organizationPlaces, organizationProposals } from "@/lib/db/places-schema";
 import {
   AuditEventType,
   KeyCustody,
@@ -99,6 +99,12 @@ export interface CreateOrganizationInput {
    * so the place's page lists the group from its first moment.
    */
   placeId?: string | null;
+  /**
+   * The proposed place the group is founded for (a slug of PROPOSALS), when it
+   * is founded from that proposal's page. The caller checks the slug; it is
+   * stored with the group in the same transaction.
+   */
+  proposalSlug?: string | null;
   legal?: Partial<LegalRecord> | null;
   /**
    * The slug of an OrangeCat organisation to bind this body to. Accepted only
@@ -284,6 +290,11 @@ export async function createOrganization(
         await tx
           .insert(organizationPlaces)
           .values({ organizationId: org.id, jurisdictionId: input.placeId });
+
+      if (input.proposalSlug)
+        await tx
+          .insert(organizationProposals)
+          .values({ organizationId: org.id, proposalSlug: input.proposalSlug });
 
       const [founder] = await tx
         .insert(members)

@@ -71,8 +71,9 @@ export default async function AccountPage() {
                 {member.bitcoinAddress
                   ? "You vote by signing with your Bitcoin key."
                   : "You vote with one click."}
-                {member.votingWeight.toString() !== "1"
-                  ? ` Your vote counts ${member.votingWeight.toString()} times.`
+                {/* The weight is a decimal ("1.00"): compared as a number, written without trailing zeros. */}
+                {Number(member.votingWeight.toString()) !== 1
+                  ? ` Your vote counts ${Number(member.votingWeight.toString())} times.`
                   : ""}
               </p>
               <form

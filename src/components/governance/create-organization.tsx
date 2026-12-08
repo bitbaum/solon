@@ -42,6 +42,7 @@ export default function CreateOrganization({
   prefill,
   grant,
   forPlace = null,
+  forProposal = null,
   defaultKind = null,
 }: {
   actorId: string;
@@ -50,6 +51,8 @@ export default function CreateOrganization({
   grant: LokiGrant | null;
   /** Founded from a place's page: the group is for that place and is listed there. */
   forPlace?: PlaceForGroup | null;
+  /** Founded from a proposed place's page: the group works for that proposal and is listed on it. */
+  forProposal?: { slug: string; name: string } | null;
   /** The kind the link from the place's page proposes (a civic body, a local fund). */
   defaultKind?: CollectiveKindId | null;
 }) {
@@ -127,6 +130,7 @@ export default function CreateOrganization({
           place: place.locality || place.region || place.country_code ? place : null,
           orangecatGroup: orangecatGroup.trim() || null,
           placePath: forPlace?.path ?? null,
+          proposal: forProposal?.slug ?? null,
           ...(withKey ? { address, signature } : {}),
           grant,
         }),
@@ -201,6 +205,17 @@ export default function CreateOrganization({
           {forPlace.where ? ` (${forPlace.where})` : ""}. It will be listed on {forPlace.name}
           &rsquo;s page, so the people who live there find it. It speaks for its members, not for
           the authority that governs {forPlace.name}.
+        </p>
+      )}
+
+      {forProposal && (
+        <p
+          className="rounded-surface border border-default bg-surface-raised p-4 text-sm leading-relaxed text-fg-secondary"
+          data-for-proposal={forProposal.slug}
+        >
+          For the proposal <span className="font-semibold text-fg-primary">{forProposal.name}</span>
+          . It will be listed on the proposal&rsquo;s page beside any other group working for it. It
+          is one group for the proposal, not the proposal itself, and speaks for its members only.
         </p>
       )}
 
