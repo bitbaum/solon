@@ -8,6 +8,21 @@ one to read for the detail. Fixes get the same weight as features.
 
 ### Added
 
+- **How states are born.** Every state born since 1990, with how it came about, whether the state
+  it left agreed, the referendum where the source states it, and whether people died; a page that
+  counts agreement against violence and lists each with its source. {#state-births-1990}
+- **The divorce papers.** What a peaceful separation has to settle in eight clauses, each beside
+  how real cases settled it; every proposal for independence, a new state or a moved border links
+  its papers. {#divorce-papers}
+- **A group can propose, and rank competing futures.** A group's page now has "Propose something";
+  where proposals compete for one place, each group working for one opens a ranked vote with the
+  options already in. {#planned-ranked-groups}
+- **A strip through time** opens each place's history: 1900 to today, each change marked peaceful
+  or by war. {#time-strip}
+- **The home page** says what Solon is for: borders move, by vote. {#home-change}
+- **The account page** leads with a person's groups and keeps settings behind one disclosure
+  (shipped 2026-12-07). {#account-simple}
+
 - **Groups for a proposal.** "Start a group for this place" on a proposal's page now founds a group
   linked to that proposal, and the proposal's page lists every group working for it, with members
   and open votes. Several groups may work for one proposal; none is the proposal itself. {#planned-groups}

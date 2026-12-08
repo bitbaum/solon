@@ -3440,5 +3440,26 @@
     },
     "births": "How every state since 1990 was born, and when it stayed peaceful →",
     "band": "Who governed it since 1900, as a strip through time: a coloured edge marks a change without a war, a red edge a change by war or occupation."
+  },
+  "HomeChange": {
+    "kicker": "Peaceful change",
+    "title": "Borders move. By vote.",
+    "body": "Slovakia and Slovenia were born in the same years from the same kind of federation: one by an act of parliament, without a death, one by war. Maps have always changed. Solon is where the people of a place agree how they are governed, and change it without force.",
+    "proposed": "See the places proposing to change",
+    "births": "How every state since 1990 was born",
+    "points": {
+      "history": {
+        "name": "Every place's history",
+        "body": "Who governed its land before, period by period, and whether each change came by vote, treaty or war, with the source."
+      },
+      "papers": {
+        "name": "The divorce papers",
+        "body": "What a separation has to settle, from debt to citizenship to how a later change would work, each beside the cases that settled it."
+      },
+      "groups": {
+        "name": "Groups that decide",
+        "body": "Start a group for a proposed place, put competing futures to a ranked vote, and keep a record anyone can check."
+      }
+    }
   }
 }
