@@ -12,6 +12,7 @@ import { db } from "@/lib/db/client";
 import { checkIdentifier, findPlaceByIdentifier } from "@/lib/places/by-identifier";
 import { placeForGroup } from "@/lib/places/groups";
 import { loadProposalGroups } from "@/lib/places/proposal-groups";
+import { CLAUSES } from "@/lib/config/world/settlements";
 import { byIdentifierHref, placeHref } from "@/lib/places/place-href";
 import {
   PROPOSALS,
@@ -237,6 +238,27 @@ export default async function ProposalPage({ params }: { params: Params }) {
             {alternatives.length > 0 && (
               <p className="text-sm text-fg-secondary">{t("page.ranked")}</p>
             )}
+          </section>
+        )}
+
+        {proposal.aim !== "autonomy" && proposal.aim !== "cross_border_region" && (
+          <section aria-labelledby="papers" className="space-y-3">
+            <h2 id="papers" className="headline text-2xl text-fg-primary">
+              {t("page.papersTitle")}
+            </h2>
+            <p className="text-base text-fg-secondary">{t("page.papersBody")}</p>
+            <ul className="flex flex-wrap gap-2">
+              {CLAUSES.map((c) => (
+                <li key={c.id}>
+                  <Link
+                    href={`/places/divorce-papers?proposal=${proposal.slug}#${c.id}`}
+                    className="inline-flex rounded-pill border border-default px-3 py-1 text-sm text-fg-secondary hover:bg-surface-hover"
+                  >
+                    {c.title}
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </section>
         )}
 

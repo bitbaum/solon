@@ -3409,7 +3409,9 @@
       "places": "The places it covers",
       "groupsTitle": "Groups working for it",
       "noGroups": "No group has been started for it yet. The first one can be yours.",
-      "groupCounts": "{members, plural, one {# member} other {# members}} · {open, plural, =0 {no open votes} one {# open vote} other {# open votes}}"
+      "groupCounts": "{members, plural, one {# member} other {# members}} · {open, plural, =0 {no open votes} one {# open vote} other {# open votes}}",
+      "papersTitle": "What it would have to settle",
+      "papersBody": "Every separation that stayed peaceful answered the same questions, usually before the vote. Each opens beside the cases that answered it."
     },
     "onPlace": {
       "title": "Proposed for this place",
