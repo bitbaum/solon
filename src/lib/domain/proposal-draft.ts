@@ -91,6 +91,25 @@ export interface ProposalDraft {
   body: string;
   /** Where the draft came from, for the "pre-filled from" line. Null when it was typed here. */
   origin: ProposalOrigin | null;
+  /** A voting method id the link proposes (`ranked` for competing proposals); the form checks it. */
+  method?: string;
+  /** The options, one per line, for a method that needs them. */
+  options?: string;
+}
+
+/** Method and options a link may carry: plain text, bounded, never trusted beyond the form's own check. */
+function methodAndOptions(q: Query): Pick<ProposalDraft, "method" | "options"> {
+  const method = one(q.method).trim().slice(0, 40);
+  const options = one(q.options)
+    .split(/\n|\|/)
+    .map((o) => o.trim().slice(0, 120))
+    .filter(Boolean)
+    .slice(0, 20)
+    .join("\n");
+  return {
+    ...(/^[a-z_-]+$/.test(method) ? { method } : {}),
+    ...(options ? { options } : {}),
+  };
 }
 
 const one = (v: string | string[] | undefined): string => (Array.isArray(v) ? v[0] : v) ?? "";
@@ -147,8 +166,9 @@ export function draftFromQuery(q: Query): ProposalDraft | null {
 
   const title = one(q.title).trim().slice(0, TITLE_MAX);
   const body = one(q.body).trim().slice(0, BODY_MAX);
-  if (!title && !body && !isFileableCategory(requested)) return null;
-  return { category, title, body, origin: null };
+  const extra = methodAndOptions(q);
+  if (!title && !body && !isFileableCategory(requested) && !extra.method) return null;
+  return { category, title, body, origin: null, ...extra };
 }
 
 /**

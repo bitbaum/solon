@@ -672,6 +672,39 @@ export const agentApiKeysRelations = relations(agentApiKeys, ({ one }) => ({
 }));
 
 // ---------------------------------------------------------------------------
+// The blog, written in Solon (design 2026-12-peaceful-change.md §5 G). Posts
+// in content/blog/ stay as they are, reviewed like code; these are the ones
+// written in the back office by the human members of Solon's organization.
+// ---------------------------------------------------------------------------
+
+export const blogPosts = pgTable(
+  "blog_posts",
+  {
+    id: text("id")
+      .primaryKey()
+      .$defaultFn(() => randomUUID()),
+    slug: text("slug").notNull(),
+    title: text("title").notNull(),
+    summary: text("summary"),
+    body: text("body").notNull(),
+    /** `draft` or `published`; a draft is seen only in the back office. */
+    status: text("status").notNull().default("draft"),
+    authorActorId: text("author_actor_id").notNull(),
+    authorName: text("author_name").notNull(),
+    publishedAt: timestamp("published_at", { precision: 3, mode: "date" }),
+    createdAt: timestamp("created_at", { precision: 3, mode: "date" }).notNull().defaultNow(),
+    updatedAt: timestamp("updated_at", { precision: 3, mode: "date" }).notNull().defaultNow(),
+  },
+  (t) => [
+    uniqueIndex("blog_posts_slug_key").on(t.slug),
+    index("blog_posts_published_idx").on(t.status, t.publishedAt),
+    check("blog_posts_status_check", sql`${t.status} IN ('draft', 'published')`),
+  ],
+);
+
+export type BlogPost = typeof blogPosts.$inferSelect;
+
+// ---------------------------------------------------------------------------
 // Row types (what the ORM client used to generate as model types)
 // ---------------------------------------------------------------------------
 

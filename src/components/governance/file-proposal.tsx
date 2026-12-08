@@ -53,8 +53,12 @@ export default function FileProposal({
   initial?: ProposalDraft | null;
 }) {
   const [category, setCategory] = useState<string>(initial?.category ?? DEFAULT_CATEGORY);
-  const [method, setMethod] = useState<string>("");
-  const [optionText, setOptionText] = useState("");
+  // A link may propose a method and its options (a ranked vote between competing proposals);
+  // an id the form does not know is dropped, and both stay editable.
+  const [method, setMethod] = useState<string>(
+    initial?.method && (ALL_METHODS as string[]).includes(initial.method) ? initial.method : "",
+  );
+  const [optionText, setOptionText] = useState(initial?.options ?? "");
   const [title, setTitle] = useState(initial?.title ?? "");
   const [body, setBody] = useState(initial?.body ?? "");
   const [signature, setSignature] = useState("");

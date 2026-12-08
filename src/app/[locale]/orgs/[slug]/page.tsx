@@ -129,6 +129,15 @@ export default async function OrganizationPage({ params }: { params: Params }) {
           </TechnicalDetails>
         </div>
 
+        <div className="flex flex-wrap items-center gap-4">
+          <Link href={`/propose?org=${encodeURIComponent(org.slug)}`} className="btn-primary">
+            Propose something to {org.name}
+          </Link>
+          <span className="text-sm text-fg-secondary">
+            Members vote on it; everyone can read the record.
+          </span>
+        </div>
+
         {/* Said before the members, in the profile's own words, because it is
             what someone deciding whether to join most needs to know — and the
             one thing an organization should never leave to be inferred. */}

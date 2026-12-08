@@ -1,4 +1,5 @@
 import { getTranslations } from "next-intl/server";
+import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
 import { PEACEFUL, type Lineage } from "@/lib/config/world/lineage";
 
@@ -28,6 +29,7 @@ export default async function PlaceLineage({
       <p className="text-sm text-fg-secondary">
         {t("intro", { name: lineage.name, changes, peaceful })}
       </p>
+      <LineageBand lineage={lineage} label={t("band")} />
       <ol className="space-y-5 border-l border-default pl-5">
         {periods.map((p) => (
           <li key={`${p.from}-${p.authority}`} className="space-y-1">
@@ -61,6 +63,72 @@ export default async function PlaceLineage({
           </li>
         ))}
       </ol>
+      <Link href="/places/births" className="inline-block text-sm text-fg-secondary underline">
+        {t("births")}
+      </Link>
     </section>
+  );
+}
+
+/** The window the band draws: the twentieth century onwards, where nearly every change on the register falls. */
+const BAND_FROM = 1900;
+
+/**
+ * The same history as a strip through time (design §5 B, until historical
+ * outlines are licensed): from 1900 to today, each period as wide as it
+ * lasted, each change marked where it happened, in the accent when it took no
+ * war and in the negative colour when it did. Text beside it carries the same
+ * facts, so the strip is decoration for a screen reader.
+ */
+function LineageBand({ lineage, label }: { lineage: Lineage; label: string }) {
+  const now = new Date().getUTCFullYear() + 1;
+  const span = now - BAND_FROM;
+  const segments = lineage.periods
+    .map((p) => ({
+      p,
+      start: Math.max(Number(p.from.slice(0, 4)), BAND_FROM),
+      end: p.to ? Number(p.to.slice(0, 4)) + 1 : now,
+    }))
+    .filter((s) => s.end > BAND_FROM);
+  if (segments.length < 2) return null;
+  const ticks = [1900, 1925, 1950, 1975, 2000, 2025].filter((y) => y < now);
+  return (
+    <figure className="space-y-1" aria-label={label}>
+      <div
+        className="flex h-12 w-full overflow-hidden rounded-control border border-default"
+        aria-hidden
+      >
+        {segments.map(({ p, start, end }, i) => (
+          <div
+            key={`${p.from}-${p.authority}`}
+            title={`${start}–${p.to ? p.to.slice(0, 4) : ""} ${p.authority}`}
+            className={`relative flex min-w-0 items-center px-1 text-xs text-fg-secondary ${
+              i % 2 ? "bg-surface-raised" : "bg-surface-base"
+            }`}
+            style={{ width: `${((end - start) / span) * 100}%` }}
+          >
+            <span className="truncate">{p.authority}</span>
+            {p.ended && (
+              <span
+                className={`absolute inset-y-0 right-0 w-1 ${
+                  PEACEFUL.has(p.ended) ? "bg-accent" : "bg-status-negative"
+                }`}
+              />
+            )}
+          </div>
+        ))}
+      </div>
+      <div className="relative h-4 text-xs text-fg-tertiary" aria-hidden>
+        {ticks.map((y) => (
+          <span
+            key={y}
+            className="absolute -translate-x-1/2 font-mono first:translate-x-0"
+            style={{ left: `${((y - BAND_FROM) / span) * 100}%` }}
+          >
+            {y}
+          </span>
+        ))}
+      </div>
+    </figure>
   );
 }

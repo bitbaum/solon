@@ -445,9 +445,12 @@ take today, and what a separation must settle (design:
 - [ ] The register for every state born in Europe since 1990 and every place with a proposal, loaded as `administers` assertions with valid time {#lineage-register}
 - [ ] The whole world back to 1886 from CShapes 2.0, once ETH Zürich permits its use (its licence is non-commercial) {#lineage-cshapes}
 - [ ] The map through time: a year control and a play button on the atlas, every change a dot with how it happened and its source {#time-map}
+- [x] Until then, each place's history opens with a strip through time from 1900: every period as wide as it lasted, every change marked peaceful or by war {#time-strip}
 - [ ] How states were born since 1900: each one's route (referendum, act, treaty, agreement, declaration, war) coded against a rubric with a second reader, and a page answering when separations stay peaceful {#state-births}
-- [ ] The divorce papers: for a proposal, what a separation must settle (debt, assets, currency, citizenship, the border, minorities' rights), clause by clause, each beside how real cases settled it {#divorce-papers}
-- [ ] The account page around what a person came to do: their groups and votes first, settings behind one link, every item saying why it is there {#account-simple}
+- [x] The states born since 1990 first: 27, each with its route, whether the state it left agreed, the referendum where the source states it, and whether people died; a page counting agreement against violence {#state-births-1990}
+- [x] The divorce papers: for a proposal, what a separation must settle (debt, assets, currency, citizenship, the border, minorities' rights), clause by clause, each beside how real cases settled it {#divorce-papers}
+- [ ] A group drafts its own papers for its proposal, clause by clause, its members voting on each {#divorce-papers-draft}
+- [x] The account page around what a person came to do: their groups and votes first, settings behind one link, every item saying why it is there {#account-simple}
 
 ### Planned places and parallel governance {#planned}
 
@@ -462,6 +465,9 @@ state's; for those who take part, a planned place may do anything a state does, 
 - [ ] Found a planned place: one form making the organization, the jurisdiction (origin `proposed`), its claim as a set of existing areas, its aim (closed list) and its route {#planned-found}
 - [ ] The area page lists every planned place that claims any part of it, under each group's own name, with support counted per electorate and supporters from elsewhere apart {#planned-area}
 - [ ] Competing and nested aims for one area (Veneto alone, Padania, more autonomy, today's status) asked as one ranked question per electorate, with the ranked method Solon already counts {#planned-ranked}
+- [x] A group can propose (its page had no way to), and where proposals compete each group working for one opens a ranked vote with the competing futures and no change already in {#planned-ranked-groups}
+- [x] Solon's home page says what it is for in this light (borders move, by vote) with doors to the proposed places and to how states were born {#home-change}
+- [x] A back office for the people who run Solon (the human members of its own organization): adminkit's five screens, and the blog written in writingkit's composer, published beside the posts kept in the code; adding a person is a membership proposal, never an invitation link {#back-office}
 - [x] The routes register gains the United States' new-state route (Art. IV § 3); Italy's Art. 132 was already held (`it-local-new-region`, `it-local-move-province-commune`) {#planned-routes}
 - [ ] A route shows its steps and a planned place's progress on each, every step sourced {#planned-progress}
 - [ ] A planned place's own state functions for those who opt in, each in its own name and identifier scheme: a statistics office (its own series beside the state's), registers, documents it issues (passports, certificates) with the states that accept them recorded as sourced facts, and taxes its members agreed to {#planned-state-functions}

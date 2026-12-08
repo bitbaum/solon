@@ -11,6 +11,28 @@ import {
   rawQueryString,
 } from "../proposal-draft";
 
+describe("draftFromQuery — a link that proposes a ranked vote", () => {
+  it("carries the method and one option per |, trimmed", () => {
+    const d = draftFromQuery({
+      title: "Rank the futures proposed for Veneto",
+      method: "ranked",
+      options: " Veneto | Padania|No change ",
+    });
+    expect(d?.method).toBe("ranked");
+    expect(d?.options).toBe("Veneto\nPadania\nNo change");
+  });
+
+  it("drops a method that is not a plain id, and keeps at most 20 options", () => {
+    const d = draftFromQuery({
+      title: "x",
+      method: "<script>",
+      options: Array.from({ length: 30 }, (_, i) => `o${i}`).join("|"),
+    });
+    expect(d?.method).toBeUndefined();
+    expect(d?.options?.split("\n")).toHaveLength(20);
+  });
+});
+
 describe("draftFromQuery — the OrangeCat button", () => {
   const query = {
     from: "orangecat",

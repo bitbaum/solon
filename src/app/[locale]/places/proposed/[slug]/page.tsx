@@ -12,6 +12,7 @@ import { db } from "@/lib/db/client";
 import { checkIdentifier, findPlaceByIdentifier } from "@/lib/places/by-identifier";
 import { placeForGroup } from "@/lib/places/groups";
 import { loadProposalGroups } from "@/lib/places/proposal-groups";
+import { CLAUSES } from "@/lib/config/world/settlements";
 import { byIdentifierHref, placeHref } from "@/lib/places/place-href";
 import {
   PROPOSALS,
@@ -87,6 +88,21 @@ export default async function ProposalPage({ params }: { params: Params }) {
     proposal: proposal.slug,
     description: t("page.groupDescription", { name: proposal.name }),
   }).toString()}`;
+  // Where proposals compete for one place, a group ranks them (Borda, with the Condorcet
+  // winner shown beside it): the options are the competing proposals and no change.
+  const rankOptions = [
+    proposal.name,
+    ...alternativesOf(proposal).map((p) => p.name),
+    t("page.rankNoChange"),
+  ];
+  const rankHref = (org: string) =>
+    `/propose?${new URLSearchParams({
+      org,
+      method: "ranked",
+      title: t("page.rankTitle", { name: proposal.name }),
+      body: t("page.rankBody", { options: rankOptions.join(", ") }),
+      options: rankOptions.join("|"),
+    }).toString()}`;
   // The groups working for it: none is the proposal, and a database that does not answer shows none.
   const groups = await loadProposalGroups(db, proposal.slug).catch(() => ({
     groups: [],
@@ -240,6 +256,27 @@ export default async function ProposalPage({ params }: { params: Params }) {
           </section>
         )}
 
+        {proposal.aim !== "autonomy" && proposal.aim !== "cross_border_region" && (
+          <section aria-labelledby="papers" className="space-y-3">
+            <h2 id="papers" className="headline text-2xl text-fg-primary">
+              {t("page.papersTitle")}
+            </h2>
+            <p className="text-base text-fg-secondary">{t("page.papersBody")}</p>
+            <ul className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1 whitespace-nowrap">
+              {CLAUSES.map((c) => (
+                <li key={c.id} className="shrink-0">
+                  <Link
+                    href={`/places/divorce-papers?proposal=${proposal.slug}#${c.id}`}
+                    className="inline-flex rounded-pill border border-default px-3 py-1 text-sm text-fg-secondary hover:bg-surface-hover"
+                  >
+                    {c.title}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
         <section aria-labelledby="groups" className="space-y-3">
           <h2 id="groups" className="headline text-2xl text-fg-primary">
             {t("page.groupsTitle")}{" "}
@@ -266,6 +303,22 @@ export default async function ProposalPage({ params }: { params: Params }) {
             </ul>
           ) : (
             <p className="text-sm text-fg-secondary">{t("page.noGroups")}</p>
+          )}
+          {alternatives.length > 0 && groups.groups.length > 0 && (
+            <div className="space-y-2 rounded-surface border border-default p-4">
+              <p className="text-sm text-fg-secondary">
+                {t("page.rankIntro", { options: rankOptions.join(", ") })}
+              </p>
+              <ul className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1 whitespace-nowrap">
+                {groups.groups.map((g) => (
+                  <li key={g.slug} className="shrink-0">
+                    <Link href={rankHref(g.slug)} className="btn-secondary">
+                      {t("page.rankIn", { group: g.name })}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
           )}
         </section>
 

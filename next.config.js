@@ -34,6 +34,13 @@ const nextConfig = {
   // (scripts/hetzner/deploy.sh stages the standalone build, same as every
   // sibling app on the box).
   output: "standalone",
+  // The blog lists content/blog/ beside the posts written in the back office, at request time:
+  // the files have to travel with the standalone server.
+  outputFileTracingIncludes: {
+    "/[locale]/blog": ["./content/blog/**"],
+    "/[locale]/blog/[slug]": ["./content/blog/**"],
+    "/api/blog": ["./content/blog/**"],
+  },
   // The type check is the forge's, not the build's. Every merge has passed
   // `verify` (tsc --noEmit) before it reaches main, and `next build` checking
   // again on the 3.8 GB Nürnberg deploy runner ran out of heap at ~1.4 GB

@@ -24,6 +24,7 @@ import { HIRE_HREF } from "@/lib/site-config";
 export default function Home({ params }: { params: Promise<{ locale: string }> }) {
   setRequestLocale(toLocale(use(params).locale));
   const t = useTranslations("Home");
+  const tc = useTranslations("HomeChange");
 
   return (
     <main>
@@ -115,6 +116,34 @@ export default function Home({ params }: { params: Promise<{ locale: string }> }
           </div>
         </div>
       </FullBleed>
+
+      <section className="border-t border-subtle py-section">
+        <div className="section-shell">
+          <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
+            <div className="min-w-0">
+              <div className="kicker">{tc("kicker")}</div>
+              <h2 className="headline-caps mt-5 text-4xl sm:text-5xl">{tc("title")}</h2>
+              <p className="mt-6 text-lg text-fg-secondary">{tc("body")}</p>
+              <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+                <Link href="/places/proposed" className="btn-frame">
+                  {tc("proposed")}
+                </Link>
+                <Link href="/places/births" className="btn-frame">
+                  {tc("births")}
+                </Link>
+              </div>
+            </div>
+            <dl className="min-w-0 self-start divide-y divide-subtle border-y border-subtle">
+              {(["history", "papers", "groups"] as const).map((key) => (
+                <div key={key} className="py-6">
+                  <dt className="font-semibold text-fg-primary">{tc(`points.${key}.name`)}</dt>
+                  <dd className="mt-2 text-fg-secondary">{tc(`points.${key}.body`)}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </div>
+      </section>
 
       <section id="how" className="section-shell py-section">
         <div className="kicker">{t("how.kicker")}</div>

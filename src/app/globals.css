@@ -2,6 +2,8 @@
 @import "@bitbaum/chatkit/styles.css";
 @import "@bitbaum/chartkit/styles.css";
 @import "@bitbaum/sitekit/styles.css";
+@import "@bitbaum/adminkit/styles.css";
+@import "@bitbaum/writingkit/styles.css";
 @config "../../tailwind.config.js";
 
 /**
