@@ -38,7 +38,8 @@ const nextConfig = {
   // the files have to travel with the standalone server.
   outputFileTracingIncludes: {
     "/[locale]/blog": ["./content/blog/**"],
-    "/[locale]/blog/[slug]": ["./content/blog/**"], "/api/blog": ["./content/blog/**"],
+    "/[locale]/blog/[slug]": ["./content/blog/**"],
+    "/api/blog": ["./content/blog/**"],
   },
   // The type check is the forge's, not the build's. Every merge has passed
   // `verify` (tsc --noEmit) before it reaches main, and `next build` checking
