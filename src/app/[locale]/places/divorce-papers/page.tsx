@@ -39,12 +39,15 @@ export default async function DivorcePapersPage({
       description={`Every separation that stayed peaceful settled the same ${CLAUSES.length} questions, usually before the vote. Here they are, each beside the cases that answered it.`}
     >
       <div className="mt-10 space-y-12">
-        <nav aria-label="Clauses" className="flex flex-wrap gap-2">
+        <nav
+          aria-label="Clauses"
+          className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1 whitespace-nowrap"
+        >
           {CLAUSES.map((c, i) => (
             <a
               key={c.id}
               href={`#${c.id}`}
-              className="rounded-pill border border-default px-3 py-1 text-sm text-fg-secondary hover:bg-surface-hover"
+              className="shrink-0 rounded-pill border border-default px-3 py-1 text-sm text-fg-secondary hover:bg-surface-hover"
             >
               {i + 1}. {c.title}
             </a>

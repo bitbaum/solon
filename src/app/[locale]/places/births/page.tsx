@@ -46,8 +46,8 @@ export default async function BirthsPage({ params }: { params: Params }) {
   const peaceful = BIRTHS.filter((b) => b.violence === "none").length;
   const agreed = BIRTHS.filter((b) => b.parentAgreed);
   const agreedPeaceful = agreed.filter((b) => b.violence === "none").length;
-  const refusedWar = t.refused[2]!.length;
   const refused = BIRTHS.length - agreed.length;
+  const refusedDied = refused - t.refused[0]!.length;
 
   return (
     <PageLayout
@@ -56,34 +56,38 @@ export default async function BirthsPage({ params }: { params: Params }) {
       description={`${BIRTHS.length} states have come into being since 1990. Here is how each one did it, whether the state it left agreed, and whether people died.`}
     >
       <div className="mt-10 space-y-12">
-        <StatTiles
-          caption="States born since 1990"
-          tiles={[
-            { label: "states born since 1990", value: BIRTHS.length },
-            { label: "with no one killed", value: peaceful },
-            { label: "where the state they left agreed", value: agreed.length },
-            {
-              label: "of those, with no one killed",
-              value: `${agreedPeaceful} of ${agreed.length}`,
-            },
-          ]}
-        />
+        <div>
+          <StatTiles
+            caption="States born since 1990"
+            tiles={[
+              { label: "states born since 1990", value: BIRTHS.length },
+              { label: "with no one killed", value: peaceful },
+              { label: "where the state they left agreed", value: agreed.length },
+              {
+                label: "of those, with no one killed",
+                value: `${agreedPeaceful} of ${agreed.length}`,
+              },
+            ]}
+          />
+        </div>
 
         <section aria-labelledby="table" className="space-y-4">
           <h2 id="table" className="headline text-2xl text-fg-primary">
             Agreement, and what followed
           </h2>
           <p className="max-w-3xl text-base text-fg-secondary">
-            Where the state that was left refused, {refusedWar} of {refused} births came with a war.
-            Agreement is not a guarantee: several of the states born when the Soviet Union dissolved
-            by agreement fought over lines inside them. What agreement removes is the war with the
-            state that was left.
+            Where the state that was left refused, {refusedDied} of {refused} births cost lives.
+            Where it agreed, {agreedPeaceful} of {agreed.length} happened with no one killed. Most
+            of the wars in that row came before the agreement, which ended them (Namibia, Eritrea,
+            Timor-Leste, South Sudan), or were fought over lines inside the new state (Moldova,
+            Armenia, Azerbaijan, Tajikistan). Agreement is not a guarantee; it is the route on which
+            the dying stops.
           </p>
           <div className="overflow-x-auto">
-            <table className="w-full min-w-[32rem] border-collapse text-sm">
+            <table className="w-full min-w-[32rem] table-fixed border-collapse text-sm">
               <thead>
                 <tr className="border-b border-default text-left text-fg-tertiary">
-                  <th className="py-2 pr-4 font-medium">The state they left</th>
+                  <th className="w-32 py-2 pr-4 font-medium">The state they left</th>
                   {(["none", "deaths", "war"] as const).map((v) => (
                     <th key={v} className="py-2 pr-4 font-medium">
                       {VIOLENCE_LABEL[v]}

@@ -262,9 +262,9 @@ export default async function ProposalPage({ params }: { params: Params }) {
               {t("page.papersTitle")}
             </h2>
             <p className="text-base text-fg-secondary">{t("page.papersBody")}</p>
-            <ul className="flex flex-wrap gap-2">
+            <ul className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1 whitespace-nowrap">
               {CLAUSES.map((c) => (
-                <li key={c.id}>
+                <li key={c.id} className="shrink-0">
                   <Link
                     href={`/places/divorce-papers?proposal=${proposal.slug}#${c.id}`}
                     className="inline-flex rounded-pill border border-default px-3 py-1 text-sm text-fg-secondary hover:bg-surface-hover"
@@ -309,9 +309,9 @@ export default async function ProposalPage({ params }: { params: Params }) {
               <p className="text-sm text-fg-secondary">
                 {t("page.rankIntro", { options: rankOptions.join(", ") })}
               </p>
-              <ul className="flex flex-wrap gap-2">
+              <ul className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1 whitespace-nowrap">
                 {groups.groups.map((g) => (
-                  <li key={g.slug}>
+                  <li key={g.slug} className="shrink-0">
                     <Link href={rankHref(g.slug)} className="btn-secondary">
                       {t("page.rankIn", { group: g.name })}
                     </Link>
