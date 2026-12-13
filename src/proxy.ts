@@ -15,6 +15,7 @@ import {
   statusOf,
 } from "@/lib/load-shed";
 import { countRequest, requestCounts } from "@/lib/load-count";
+import { hasFilters, isExplorePath } from "@/lib/explore-gate";
 import {
   HEAVY_RETRY_AFTER_S,
   addressOf,
@@ -35,7 +36,6 @@ const intl = createMiddleware(routing);
  */
 const CRAWLER =
   /bot\b|bot\/|crawl|spider|slurp|bytespider|gptbot|claudebot|claude-web|ccbot|amazonbot|perplexity|petalbot|semrush|ahrefs|mj12|dotbot|yandex|baiduspider|applebot|dataforseo|facebookexternalhit|meta-externalagent|google-extended|bingpreview|seznam|sogou|qwant/i;
-const EXPLORE = /^(\/[a-z]{2})?\/places\/explore\/?$/;
 
 /** Where a crawler's request for an explorer address goes instead, or null to serve it. */
 export function crawlerRedirect(
@@ -43,7 +43,7 @@ export function crawlerRedirect(
   search: string,
   userAgent: string,
 ): string | null {
-  if (!search || search === "?" || !EXPLORE.test(pathname)) return null;
+  if (!search || search === "?" || !isExplorePath(pathname)) return null;
   return CRAWLER.test(userAgent) ? pathname : null;
 }
 /** The open API and the image optimizer are limited here but never given a language. */
@@ -91,7 +91,12 @@ export default function proxy(request: NextRequest) {
     withoutPassLastMinute:
       lastMinute.prove + lastMinute.served - lastMinute.servedWithPass - lastMinute.servedCrawler,
   });
-  const shed = shedFor({ ...load, crawler, proxied, pass, guard });
+  // A filtered explorer address is drawn only with a pass, busy or not (explore-gate.ts). The
+  // small page earns one and loads the same address again, filters and all. Named crawlers are
+  // sent to the plain address further down.
+  const { pathname, search } = request.nextUrl;
+  const gated = proxied && !pass && !crawler && isExplorePath(pathname) && hasFilters(search);
+  const shed = gated ? "prove" : shedFor({ ...load, crawler, proxied, pass, guard });
   const refusedCrawler = shed === "crawler-later" || (crawler && !crawlerMayRender());
   // Counted for the health check (load-count.ts); the box's own checks are not traffic.
   if (proxied)
@@ -109,7 +114,9 @@ export default function proxy(request: NextRequest) {
     // Without a pass the page carries the script that earns one (reader-pass.ts).
     const script = shed === "prove" ? passScript(issue()) : "";
     const status = statusOf(shed, request.headers.get("accept"));
-    return new NextResponse(busyPage(request.nextUrl.pathname, script), {
+    // Without script or cookies the filtered page is out of reach; the plain one is not.
+    const plainHref = gated ? pathname : "";
+    return new NextResponse(busyPage(pathname, script, undefined, plainHref), {
       status,
       headers: {
         "Content-Type": "text/html; charset=utf-8",

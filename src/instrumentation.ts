@@ -7,6 +7,9 @@
 export async function register() {
   if (process.env.NEXT_RUNTIME !== "nodejs") return;
   if (process.env.NEXT_PHASE === "phase-production-build") return;
+  // First: from here on, only a few explorer pages are drawn at once.
+  const { installExploreCap } = await import("./lib/explore-cap");
+  installExploreCap();
   const { startPlacePhotoJobs } = await import("./lib/places/photo-jobs");
   startPlacePhotoJobs();
   const { startStatisticsSync, warmStatistics } = await import("./lib/statistics/startup-sync");

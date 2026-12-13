@@ -37,7 +37,9 @@ const dayOf = (nowMs: number) => Math.floor(nowMs / DAY_MS);
 
 // The secret every signed thing here uses; a process without one makes its own,
 // and its passes end with it (a reader is simply asked once more).
-const fallback = randomBytes(32).toString("hex");
+// Kept on globalThis: the proxy and the server hook (explore-cap.ts) are bundled apart.
+const own = globalThis as unknown as { solonPassSecret?: string };
+const fallback = (own.solonPassSecret ??= randomBytes(32).toString("hex"));
 const secretOf = (env: Env) => env.AUTH_SECRET || fallback;
 
 const seal = (nonce: string, day: number, secret: string) =>
