@@ -726,12 +726,16 @@ describe.skipIf(!RUN)("Switzerland, imported (P1)", () => {
     expect(communal.inTaxModel).toBe(true);
     expect(communal.places).toBeGreaterThanOrEqual(2);
     expect(communal.places).toBeLessThan(communal.of);
-    // Every source that names the pack is listed; the cut holds no Vaud commune, so Vaud's two
-    // hand-kept files are the ones not read here (the pack's own list once left them out).
-    expect(swiss.sources.filter((s) => s.retrievedOn === null).map((s) => s.key)).toEqual([
-      "vd-income-tax-reduction",
-      "vd-income-tax-limit",
-    ]);
+    // Every source that names the pack is listed (the pack's own list once left Vaud's two
+    // hand-kept files out), and exactly the ones this spec reads have a retrieval day. Derived
+    // rather than listed: a hand-kept list of the unread went stale with each new source while
+    // CI did not run this spec (six statistics files arrived after it last ran).
+    const naming = config.sources.filter((s) => s.packs.includes("switzerland")).map((s) => s.key);
+    expect(swiss.sources.map((s) => s.key).sort()).toEqual([...naming].sort());
+    const read = new Set(RETRIEVALS.map(([sourceKey]) => sourceKey));
+    expect(swiss.sources.filter((s) => s.retrievedOn === null).map((s) => s.key)).toEqual(
+      swiss.sources.map((s) => s.key).filter((key) => !read.has(key)),
+    );
 
     const t = createTranslator({ locale: "en", messages: en, namespace: "Places" });
     const html = renderToStaticMarkup(

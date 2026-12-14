@@ -5,6 +5,10 @@ export default defineConfig({
   test: {
     include: ["src/**/__tests__/**/*.test.ts"],
     environment: "node",
+    // The box and CI run in UTC; four law-import specs (dated versions, capture
+    // days) failed on a laptop set to Europe/Zurich and passed everywhere else
+    // (2026-12-14). One clock for every machine that runs the suite.
+    env: { TZ: "UTC" },
     // next-intl's ESM imports `next/navigation` without an extension, which
     // Node cannot resolve on its own; Vite can, when it bundles next-intl.
     server: { deps: { inline: ["next-intl"] } },
