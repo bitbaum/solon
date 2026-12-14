@@ -21,7 +21,9 @@ test("every level opens, names itself and leads back up", async ({ page }) => {
   let path = `/places/${ROOT}`;
   let depth = 0;
   for (; depth < MAX_DEPTH; depth++) {
-    const children = page.locator("section[aria-labelledby='place-parts'] a[href^='/places/']");
+    // The places inside sit in a folded <details> whose summary is #place-parts
+    // (#618); its links are in the page whether or not it is open.
+    const children = page.locator("details:has(> summary#place-parts) a[href^='/places/']");
     if ((await children.count()) === 0) break;
     const next = (await children.first().getAttribute("href"))!;
     const response = await page.goto(next, { waitUntil: "domcontentloaded" });

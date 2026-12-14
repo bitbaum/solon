@@ -93,12 +93,19 @@ const usDetail: CountryDetail = {
     },
     href: (path) => `/places/${path}`,
   },
+  regions: usData.regions.map((r) => ({
+    code: r.code,
+    name: r.name,
+    law: r.law,
+    href: `/places/${r.canonicalPath}`,
+  })),
   towns,
 };
 
 const elsewhereDetail: CountryDetail = {
   admin1: [{ code: "XL-01", name: "Upland", geometry: box([10, 50, 11, 51]) }],
   places: null,
+  regions: [],
   towns: [[10.5, 50.5, "Hilltown", 4_000, 0]],
 };
 
@@ -219,6 +226,23 @@ describe("a country still loading", () => {
   });
 });
 
+describe("a country whose boundary file did not load", () => {
+  // The map data answered, the outlines did not: nothing inside can be drawn,
+  // but every first-level place still opens its page (Wyoming, 2026-12-14).
+  const drill = createDrill(sources({ "countries:840": { ...usDetail, places: null } }));
+
+  it("still gives each subdivision its page", () => {
+    const us = drill.children("countries:840");
+    expect(us.find((n) => n.name === "Wyoming")).toMatchObject({
+      kind: "region",
+      href: "/places/united-states/wyoming",
+    });
+    expect(us.find((n) => n.name === "Texas")).toMatchObject({
+      href: "/places/united-states/texas",
+    });
+  });
+});
+
 describe("a pack with levels between (canton, district, commune)", () => {
   const ch = {
     places: [
@@ -266,6 +290,7 @@ describe("a pack with levels between (canton, district, commune)", () => {
         merge: () => box([0, 0, 1, 1]),
         href: (p) => `/places/${p}`,
       },
+      regions: [],
       towns: [],
     }),
   });
