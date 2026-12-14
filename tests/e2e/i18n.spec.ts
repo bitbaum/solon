@@ -1,17 +1,26 @@
 import { test, expect } from "@playwright/test";
-import { locales } from "../../src/i18n/routing";
+import { htmlLang, locales, type Locale } from "../../src/i18n/routing";
 import en from "../../messages/en.json";
 import de from "../../messages/de.json";
 import fr from "../../messages/fr.json";
 import it_ from "../../messages/it.json";
 import ru from "../../messages/ru.json";
+import zh from "../../messages/zh.json";
+import ja from "../../messages/ja.json";
+import ko from "../../messages/ko.json";
 
-const HERO: Record<string, string> = {
+// Keyed by Locale, so a language added to routing.ts without its line here is
+// a type error, not an `undefined` the browser check trips over (zh/ja/ko,
+// added in #668, went unchecked this way while CI did not run these specs).
+const HERO: Record<Locale, string> = {
   en: en.Home.hero.line1,
   de: de.Home.hero.line1,
   fr: fr.Home.hero.line1,
   it: it_.Home.hero.line1,
   ru: ru.Home.hero.line1,
+  zh: zh.Home.hero.line1,
+  ja: ja.Home.hero.line1,
+  ko: ko.Home.hero.line1,
 };
 
 const prefix = (l: string) => (l === "en" ? "" : `/${l}`);
@@ -20,7 +29,7 @@ test.describe("languages", () => {
   for (const locale of locales) {
     test(`${locale}: the front page speaks it`, async ({ page }) => {
       await page.goto(`${prefix(locale)}/`, { waitUntil: "domcontentloaded" });
-      await expect(page.locator("html")).toHaveAttribute("lang", locale);
+      await expect(page.locator("html")).toHaveAttribute("lang", htmlLang(locale));
       await expect(page.locator("h1")).toContainText(HERO[locale]);
     });
   }

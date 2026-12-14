@@ -10,10 +10,20 @@ import en from "../../messages/en.json";
  * from the list; then Back, one level at a time. Also: a tap on the middle of
  * the United States chooses a state, never a county.
  *
- * Skips where the database holds no drawn places in the United States (CI's
- * holds them only once the US integration spec has imported Wyoming, and no
- * boundary files); runs against the live site with `BASE_URL`.
+ * Skips where the database holds no places in the United States (CI's holds
+ * them only once the US integration spec has imported Wyoming). Where the
+ * counties' boundary file is not served (CI has none), Wyoming still opens
+ * whole with its page, and the check stops before the counties it cannot
+ * draw. Runs against the live site with `BASE_URL`.
  */
+
+/** Whether the outlines of the United States' drawn places are served, so its counties can be drawn. */
+async function countiesDrawn(page: Page): Promise<boolean> {
+  const map = await page.request.get("/api/v1/places/map?pack=united_states");
+  if (!map.ok()) return false;
+  const href = ((await map.json()) as { resource?: { href?: string } }).resource?.href;
+  return href ? (await page.request.head(href)).ok() : false;
+}
 
 const place = (page: Page) => page.getByTestId("globe-place");
 
@@ -72,6 +82,8 @@ test("the globe opens one level per tap and goes back one level at a time", asyn
     .click();
   await expect(place(page)).toHaveText("Wyoming");
   await expect(page.getByTestId("globe-profile")).toHaveAttribute("href", /\/wyoming$/);
+
+  test.skip(!(await countiesDrawn(page)), "the counties' boundary file is not served");
 
   // Wyoming → a county: the tap lands on one of Wyoming's counties.
   await page.waitForTimeout(1_500);

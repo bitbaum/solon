@@ -75,6 +75,12 @@ export interface CountryDetail {
     merge: (features: readonly string[]) => Geometry;
     href: (canonicalPath: string) => string;
   } | null;
+  /**
+   * The pack's places with an ISO 3166-2 code, each with its page: from the
+   * map data, so known even when the boundary file fails to load and nothing
+   * inside can be drawn (Wyoming still opens its page).
+   */
+  regions: readonly { code: string; name: string; law: number; href: string }[];
   towns: readonly Town[];
 }
 
@@ -171,7 +177,7 @@ export function createDrill(sources: DrillSources): Drill {
   /** A country's first level: the places Solon draws there, then the subdivisions it does not. */
   const countryChildren = (country: DrillNode, detail: CountryDetail): DrillNode[] => {
     const places = detail.places;
-    const regions = new Map((places?.data.regions ?? []).map((r) => [r.code, r]));
+    const regions = new Map(detail.regions.map((r) => [r.code, r]));
     const regionNode = (a: CountryDetail["admin1"][number]) => {
       const region = regions.get(a.code);
       return add({
@@ -180,7 +186,7 @@ export function createDrill(sources: DrillSources): Drill {
         name: region?.name ?? a.name,
         parent: country.id,
         country: country.id,
-        href: region && places ? places.href(region.canonicalPath) : null,
+        href: region?.href ?? null,
         law: region?.law ?? 0,
         geometry: a.geometry,
       });

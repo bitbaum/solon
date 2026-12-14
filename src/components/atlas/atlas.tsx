@@ -358,40 +358,50 @@ export default function Atlas({ mode, initial = null, layer = "places", metric }
     const a2 = a2OfFeature.get(countryId);
     const place = byFeature.get(countryId);
     const pack = place?.pack && place.drawn ? place.pack : null;
-    const placesOf = async (): Promise<{ data: MapData; drawn: Drawn } | null> => {
+    const placesOf = async (): Promise<{ data: MapData; drawn: Drawn | null } | null> => {
       if (!pack) return null;
       const res = await fetch(
         `/api/v1/places/map?${new URLSearchParams({ pack, locale, shape: MAP_DATA_SHAPE })}`,
       );
       if (!res.ok) throw new Error(`map data: ${res.status}`);
       const mapData = readMapData((await res.json()) as MapData);
-      return { data: mapData, drawn: await loadDrawn(mapData, new AbortController().signal) };
+      // The boundary file can fail where the map data did not: the places' pages are still known.
+      const drawn = await loadDrawn(mapData, new AbortController().signal).catch(() => null);
+      return { data: mapData, drawn };
     };
     // A country left before it loads still loads: a reader coming back finds it ready.
     void Promise.all([
       a2 ? loadAdmin1(a2, worldIndex).catch(() => []) : Promise.resolve([]),
       a2 ? loadTowns(a2, worldIndex).catch(() => []) : Promise.resolve([]),
       placesOf().then(
-        (p) => ({ p, failed: false }),
+        (p) => ({ p, failed: Boolean(p && !p.drawn) }),
         () => ({ p: null, failed: Boolean(pack) }),
       ),
     ]).then(([admin1, towns, { p, failed }]) => {
+      const drawn = p?.drawn ?? null;
       const detail: CountryDetail = {
         admin1: admin1.map((f) => {
           const code = f.id.slice(f.id.indexOf(":") + 1);
           const label = regionByCode.get(code);
           return { code, name: label?.names[locale] ?? label?.name ?? code, geometry: f.geometry };
         }),
-        places: p
-          ? { data: p.data, areas: p.drawn.areas, merge: p.drawn.merge, href: placeHref }
-          : null,
+        places:
+          p && drawn
+            ? { data: p.data, areas: drawn.areas, merge: drawn.merge, href: placeHref }
+            : null,
+        regions: (p?.data.regions ?? []).map((r) => ({
+          code: r.code,
+          name: r.name,
+          law: r.law,
+          href: placeHref(r.canonicalPath),
+        })),
         towns,
       };
       setLoaded((was) =>
         new Map(was).set(countryId, {
           detail,
-          data: p?.data ?? null,
-          drawn: p?.drawn ?? null,
+          data: p && drawn ? p.data : null,
+          drawn,
           failed,
         }),
       );
@@ -1132,6 +1142,11 @@ export default function Atlas({ mode, initial = null, layer = "places", metric }
   return (
     <div className="space-y-4">
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-start">
+        {/* First in the page, so a phone shows an open country's name and Law card
+            before the map (#481); the grid places it beside the map on a wide screen. */}
+        <div className="space-y-6 lg:col-start-2 lg:row-start-1" aria-live="polite">
+          {head}
+        </div>
         <div className="space-y-3 lg:col-start-1 lg:row-span-2 lg:row-start-1">
           {drawn && data && (
             <div className="flex flex-wrap items-center gap-3">
@@ -1215,9 +1230,6 @@ export default function Atlas({ mode, initial = null, layer = "places", metric }
           <p className="text-xs text-fg-tertiary">{tg("credit")}</p>
         </div>
 
-        <div className="space-y-6 lg:col-start-2 lg:row-start-1" aria-live="polite">
-          {head}
-        </div>
         <div className="space-y-6 lg:col-start-2 lg:row-start-2" aria-live="polite">
           {rest}
         </div>
