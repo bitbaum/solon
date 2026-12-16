@@ -34,7 +34,10 @@ export async function sourceRuns(db: Database): Promise<Map<string, SourceRuns>>
     failures: number | string;
   }>(
     await db.execute(sql`
-      SELECT DISTINCT ON (r.source_key) r.source_key, r.status, r.started_at,
+      SELECT DISTINCT ON (r.source_key) r.source_key, r.status,
+        -- A timestamp without time zone holds UTC (Drizzle writes it so); read raw, the driver
+        -- would take it as local time, an hour off in Zürich.
+        r.started_at AT TIME ZONE 'UTC' AS started_at,
         (SELECT count(*) FROM place_import_runs f
          WHERE f.source_key = r.source_key AND f.status = 'failed'
            AND f.started_at > COALESCE(
