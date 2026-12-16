@@ -208,26 +208,31 @@ export function statusOf(shed: "prove" | "reader-later", accept?: string | null)
   return 503;
 }
 
-const BUSY_WORDS: Record<string, { title: string; text: string }> = {
+const BUSY_WORDS: Record<string, { title: string; text: string; plain: string }> = {
   en: {
     title: "Solon is busy",
     text: "Many pages are being asked for at once. This page loads by itself in a few seconds.",
+    plain: "Open the explorer without filters",
   },
   de: {
     title: "Solon ist gerade ausgelastet",
     text: "Es werden viele Seiten gleichzeitig abgerufen. Diese Seite lädt in wenigen Sekunden von selbst.",
+    plain: "Ohne Filter öffnen",
   },
   fr: {
     title: "Solon est très sollicité",
     text: "Beaucoup de pages sont demandées en même temps. Cette page se charge d'elle-même dans quelques secondes.",
+    plain: "Ouvrir sans les filtres",
   },
   it: {
     title: "Solon è molto richiesto",
     text: "Molte pagine vengono richieste contemporaneamente. Questa pagina si carica da sola tra pochi secondi.",
+    plain: "Apri senza filtri",
   },
   ru: {
     title: "Solon сейчас перегружен",
     text: "Одновременно запрашивается много страниц. Эта страница загрузится сама через несколько секунд.",
+    plain: "Открыть без фильтров",
   },
 };
 
@@ -247,9 +252,12 @@ export function busyPage(
   /** The script that earns a reader's pass (reader-pass.ts `passScript`), for a request without one. */
   script = "",
   retryAfterS = READER_RETRY_AFTER_S,
+  /** A way on for a reader the script cannot let through: the same page without its filters. */
+  plainHref = "",
 ): string {
   const locale = localeOfPath(pathname);
   const words = BUSY_WORDS[locale]!;
   const run = script ? `<script>${script}</script>` : "";
-  return `<!doctype html><html lang="${locale}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="refresh" content="${retryAfterS}"><meta name="robots" content="noindex"><title>${words.title}</title></head><body><main><h1>${words.title}</h1><p>${words.text}</p></main>${run}</body></html>`;
+  const plain = plainHref ? `<p><a href="${plainHref}">${words.plain}</a></p>` : "";
+  return `<!doctype html><html lang="${locale}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="refresh" content="${retryAfterS}"><meta name="robots" content="noindex"><title>${words.title}</title></head><body><main><h1>${words.title}</h1><p>${words.text}</p>${plain}</main>${run}</body></html>`;
 }
