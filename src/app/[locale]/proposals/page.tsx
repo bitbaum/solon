@@ -2,7 +2,8 @@ import { Link } from "@/i18n/navigation";
 import { and, desc, eq } from "drizzle-orm";
 import { db } from "@/lib/db/client";
 import { proposals as proposalsTable } from "@/lib/db/schema";
-import { realProposals } from "@/lib/domain/test-data";
+import { publicProposals } from "@/lib/domain/law-visibility";
+import { proposerName } from "@/lib/domain/law-draft";
 import { primaryOrg } from "@/lib/domain/org";
 import PageLayout from "@/components/ui/page-layout";
 import { CATEGORY_LABEL } from "@/lib/config/governance";
@@ -21,7 +22,7 @@ export default async function ProposalsPage() {
   const org = await primaryOrg();
   const proposals = org
     ? await db.query.proposals.findMany({
-        where: and(eq(proposalsTable.organizationId, org.id), realProposals),
+        where: and(eq(proposalsTable.organizationId, org.id), publicProposals),
         orderBy: desc(proposalsTable.createdAt),
         with: { proposer: true, session: true },
       })
@@ -62,7 +63,7 @@ export default async function ProposalsPage() {
               <div className="min-w-0">
                 <h2 className="headline text-display-3 text-fg-primary">{p.title}</h2>
                 <p className="mt-1 text-sm text-fg-secondary">
-                  {CATEGORY_LABEL[p.category]} · suggested by {p.proposer.displayName}
+                  {CATEGORY_LABEL[p.category]} · suggested by {proposerName(p)}
                 </p>
               </div>
               <span className="shrink-0 rounded-pill border border-default px-3 py-1 text-xs text-fg-secondary">

@@ -6,7 +6,7 @@ import {
   policies as policiesTable,
   proposals as proposalsTable,
 } from "@/lib/db/schema";
-import { realProposals } from "@/lib/domain/test-data";
+import { publicProposals } from "@/lib/domain/law-visibility";
 import { primaryOrg } from "@/lib/domain/org";
 import { agentSuffrage, proposalStanding } from "@/lib/domain/plain-words";
 import { ECOSYSTEM_PILLARS } from "@/lib/config/ecosystem";
@@ -68,7 +68,7 @@ export default async function EcosystemPage() {
           columns: { key: true, version: true, content: true },
         }),
         db.query.proposals.findMany({
-          where: and(eq(proposalsTable.organizationId, org.id), realProposals),
+          where: and(eq(proposalsTable.organizationId, org.id), publicProposals),
           orderBy: desc(proposalsTable.createdAt),
           limit: 10,
           columns: {

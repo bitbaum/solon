@@ -26,6 +26,8 @@ export default async function robots(): Promise<MetadataRoute.Robots> {
           "/*/sign-up",
           "/places/explore?",
           "/*/places/explore?",
+          "/propose/law?",
+          "/*/propose/law?",
           "/_next/image",
           "/*?at=",
           "/*&at=",

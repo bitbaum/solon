@@ -8,7 +8,7 @@ import { and, count, desc, eq, inArray, sql } from "drizzle-orm";
 import type { Database } from "@/lib/db/client";
 import { members, organizations, proposals } from "@/lib/db/schema";
 import { organizationProposals } from "@/lib/db/places-schema";
-import { realProposals } from "@/lib/domain/test-data";
+import { publicProposals } from "@/lib/domain/law-visibility";
 
 export interface ProposalGroup {
   slug: string;
@@ -42,7 +42,7 @@ export async function loadProposalGroups(
     .select({ org: proposals.organizationId, openN: count().as("open_n") })
     .from(proposals)
     .where(
-      and(inArray(proposals.organizationId, orgIds), eq(proposals.status, "OPEN"), realProposals),
+      and(inArray(proposals.organizationId, orgIds), eq(proposals.status, "OPEN"), publicProposals),
     )
     .groupBy(proposals.organizationId)
     .as("p");

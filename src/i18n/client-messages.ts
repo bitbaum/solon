@@ -21,6 +21,7 @@ export const CLIENT_NAMESPACES = [
   "Ideas",
   "Law.ask",
   "Law.globe",
+  "LawDraft",
   "MethodLab",
   "Nav",
   "NewEra",

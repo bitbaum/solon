@@ -239,6 +239,13 @@ const TRANSLATED_PREFIXES = ["/places", "/compare", "/structures", "/statistics"
  */
 export const AMEND_LOCALES: readonly Locale[] = ["de", "fr", "it", "ru"];
 
+/**
+ * The languages the `LawDraft` messages (suggesting a change to a law article,
+ * /propose/law) are written in, besides English.
+ */
+export const LAW_DRAFT_LOCALES: readonly Locale[] = ["de", "fr", "it"];
+const LAW_DRAFT_ROUTE = /^\/propose\/law(\/[^/]+)?$/;
+
 const UUID = "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}";
 
 /** The pages whose words are the `Amend` messages: act, propose, list, one proposal. */
@@ -258,7 +265,8 @@ export const isTranslatedRoute = (pathname: string, locale?: Locale): boolean =>
   TRANSLATED_PREFIXES.some((prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`)) ||
   (locale !== undefined &&
     AMEND_LOCALES.includes(locale) &&
-    AMEND_ROUTES.some((route) => route.test(pathname)));
+    AMEND_ROUTES.some((route) => route.test(pathname))) ||
+  (locale !== undefined && LAW_DRAFT_LOCALES.includes(locale) && LAW_DRAFT_ROUTE.test(pathname));
 
 /**
  * The everyday pages: where members join, suggest, vote and read the history.

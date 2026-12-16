@@ -6,7 +6,7 @@
  * is how a translation becomes required: the parity test and
  * `pnpm run check:messages` both read this list.
  */
-import { AMEND_LOCALES } from "../lib/site-config";
+import { AMEND_LOCALES, LAW_DRAFT_LOCALES } from "../lib/site-config";
 import type { Locale } from "./routing";
 
 export const PENDING_TRANSLATION = [
@@ -27,6 +27,10 @@ export const PENDING_TRANSLATION = [
  * namespace may be filled in part (zh, ja and ko have the labels of an
  * official route, `Amend.amendment.route*`, shown on every country's page):
  * both checks read what is there and only excuse what is missing.
+ * `LawDraft` follows LAW_DRAFT_LOCALES the same way.
  */
-export const pendingFor = (locale: Locale): string[] =>
-  AMEND_LOCALES.includes(locale) ? PENDING_TRANSLATION : [...PENDING_TRANSLATION, "Amend"];
+export const pendingFor = (locale: Locale): string[] => [
+  ...PENDING_TRANSLATION,
+  ...(AMEND_LOCALES.includes(locale) ? [] : ["Amend"]),
+  ...(LAW_DRAFT_LOCALES.includes(locale) ? [] : ["LawDraft"]),
+];

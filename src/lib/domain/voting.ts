@@ -1,5 +1,5 @@
 import { and, count, desc, eq } from "drizzle-orm";
-import { db } from "@/lib/db/client";
+import { db, type Tx } from "@/lib/db/client";
 import {
   AuditEventType,
   DecisionBody,
@@ -35,6 +35,7 @@ import { methodEnum, methodId } from "@/lib/domain/methods/db-enum";
 import { optionsSchema, type Aggregate, type BallotOption } from "@/lib/domain/methods/types";
 import { closeRefusal, decideOutcome, tallyOf, type Tally } from "@/lib/domain/tally";
 import { proofOf, voterRef, type Actor } from "@/lib/domain/proof";
+import { isLawTarget } from "@/lib/domain/law-visibility";
 
 export interface SubmitVoteInput {
   /** Who is voting and how they prove it — see lib/domain/proof. */
@@ -68,14 +69,26 @@ export function readOptions(raw: unknown): BallotOption[] {
  * voting, and a later edit to the profile cannot rewrite a decision already
  * taken under the old one.
  */
-export async function openSession(proposalId: string) {
-  const proposal = await db.query.proposals.findFirst({
+export async function openSession(
+  proposalId: string,
+  opts: {
+    /** Set only by the founder's approval of a law change (or the founder opening one). */
+    approvedByFounder?: boolean;
+    /** Open inside the caller's transaction, so both land or neither does. */
+    tx?: Tx;
+  } = {},
+) {
+  const q = opts.tx ?? db;
+  const proposal = await q.query.proposals.findFirst({
     where: eq(proposals.id, proposalId),
     with: { organization: true },
   });
   if (!proposal) throw new Error("proposal not found");
   if (proposal.status !== ProposalStatus.DRAFT) {
     throw new Error(`proposal is ${proposal.status}, only DRAFT proposals can open`);
+  }
+  if (isLawTarget(proposal.target) && !opts.approvedByFounder) {
+    throw new Error("only the founder can open a law change");
   }
 
   const rule = ruleFor(proposal.organization.governanceProfile, proposal.category);
@@ -94,7 +107,7 @@ export async function openSession(proposalId: string) {
   // Who may vote at all: the organization's own humans-only list, read now and
   // snapshotted below, so a later change to the list never reaches this vote.
   const electorate = electorateFor(proposal.category, proposal.organization.humansOnlyCategories);
-  const inElectorate = await db
+  const inElectorate = await q
     .select({
       id: members.id,
       votingWeight: members.votingWeight,
@@ -129,7 +142,7 @@ export async function openSession(proposalId: string) {
   closesAt.setDate(closesAt.getDate() + VOTING_WINDOW_DAYS);
   const dotBudget = method === VotingMethod.DOT ? DEFAULT_DOT_BUDGET : null;
 
-  const session = await db.transaction(async (tx) => {
+  const session = await q.transaction(async (tx) => {
     const [s] = await tx
       .insert(votingSessions)
       .values({
@@ -458,8 +471,6 @@ export async function closeSession(sessionId: string) {
     return { session: closed, outcome: decision.outcome, aggregate, tally: tallyOf(aggregate) };
   });
 }
-
-type Tx = Parameters<Parameters<typeof db.transaction>[0]>[0];
 
 /**
  * Carry out what an approved proposal says it does — inside the closing

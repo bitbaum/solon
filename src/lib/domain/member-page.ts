@@ -19,6 +19,8 @@ import { db } from "@/lib/db/client";
 import { members, proposals, votes, votingSessions } from "@/lib/db/schema";
 import { canonicalBallot } from "@/lib/domain/methods";
 import { methodId } from "@/lib/domain/methods/db-enum";
+import { LAW_AUTHOR_ACTOR_ID } from "@/lib/domain/law-draft";
+import { isLawTarget } from "@/lib/domain/law-visibility";
 
 type Member = typeof members.$inferSelect;
 type VotingMethod = (typeof votingSessions.$inferSelect)["method"];
@@ -29,6 +31,7 @@ export interface FiledProposal {
   category: string;
   status: string;
   createdAt: Date;
+  target?: string | null;
 }
 
 export interface CastBallot {
@@ -59,7 +62,12 @@ export function shapeMemberPage(input: {
 }): MemberPage {
   return {
     member: input.member,
-    filed: input.proposals.filter((p) => p.status !== "DRAFT"),
+    // Law drafts are filed under one shared seat: it lists none of them as its own.
+    filed: input.proposals.filter(
+      (p) =>
+        p.status !== "DRAFT" &&
+        !(input.member.ocActorId === LAW_AUTHOR_ACTOR_ID && isLawTarget(p.target)),
+    ),
     votesCast: input.closedBallots.length,
     ballots: input.member.showBallots ? input.closedBallots : null,
   };
@@ -82,7 +90,14 @@ export async function loadMemberPage(
         eq(proposals.organizationId, organizationId),
       ),
       orderBy: desc(proposals.createdAt),
-      columns: { id: true, title: true, category: true, status: true, createdAt: true },
+      columns: {
+        id: true,
+        title: true,
+        category: true,
+        status: true,
+        createdAt: true,
+        target: true,
+      },
     }),
     db
       .select({
