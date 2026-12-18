@@ -9,7 +9,7 @@ one to read for the detail. Fixes get the same weight as features.
 ### Fixed
 
 - **Links shared in WhatsApp, Signal, Teams and Mastodon show the page again**, not a "Solon is
-  busy" card: their link previews are now known like Slack's and iMessage's. {#link-previews}
+  busy" card: their link previews are now known like Slack's and iMessage's.
 
 ## 2026-12-08
 
