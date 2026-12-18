@@ -300,6 +300,8 @@ body {
 /* A wrapper that draws no box: the masthead inside stays sticky against the page. */
 .solon-chrome {
   display: contents;
+  /* The phone bar's spacing at 380px and less (below). */
+  --solon-phone-bar-gap: 0.25rem;
   --sk-bg: hsl(var(--surface-page));
   --sk-raised: hsl(var(--surface-hover));
   --sk-focus: hsl(var(--text-primary));
@@ -334,6 +336,15 @@ body {
 .solon-chrome .sk-masthead {
   border-bottom-color: transparent;
   transition: background-color 300ms;
+}
+/* A phone of 380px or less: the bar's controls 4px apart, as Solon's own
+   phone bar had them (measured on the live site at 360px: Find, Theme and
+   the menu 4px apart), so mark, Find, Sign in, Theme and the menu fit. Every
+   control keeps its 44px target. sitekit has no variable for the row's gap. */
+@media (max-width: 380px) {
+  .solon-chrome .sk-masthead-row {
+    gap: var(--solon-phone-bar-gap);
+  }
 }
 /* The controls stand apart as they did (gap-6), Sign in clear of the language. */
 .solon-chrome .sk-account-actions {

@@ -147,7 +147,8 @@ export default function Navigation({
     </>
   );
   // The phone sheet, as Solon's own phone menu was: Hire filled, Sign in
-  // outlined under it, both full width.
+  // outlined under it, both full width, 12px apart; the languages 40px below
+  // (sitekit's sheet puts 8px between its rows, so the rest is added here).
   const sheetActions = (
     <>
       <span>
@@ -156,11 +157,11 @@ export default function Navigation({
         </Link>
       </span>
       {authEnabled && (
-        <span>
+        <span className="mt-1">
           <AuthControl compact />
         </span>
       )}
-      <span>
+      <span className="mt-8">
         <LanguageSwitcher list />
       </span>
       <span>
