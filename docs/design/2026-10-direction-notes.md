@@ -13,11 +13,17 @@ when the checklist is._
 | Product | One line | Where it lives |
 |---|---|---|
 | **Solon** | The way a group governs itself: it legislates, decides, hires, and keeps the record. Law is data here. | this repository |
-| **Causius** | The lawyer: an agent that does legal work on a sealed case file. It does not hold law; it reads it. | `bitbaum/causius` |
+| **Causius** | A private workspace for resolving disputes, from a billing complaint to formal proceedings. | `bitbaum/causius` |
 | **OrangeCat** | Money and entities that can hold it; carries out what Solon decides. | `bitbaum/orangecat` |
 | **Loki** | Work: carries out what Solon decides that needs building or running. | `bitbaum/loki` |
 
-Solon is not a lawyer. Causius is the lawyer, and it reads the law from Solon.
+Causius helps parties and their authorised assistants work on a dispute.
+Qualified people can advise, mediate or decide according to their role.
+Solon can provide versioned rules and governance records for a private forum
+that adopts them. Causius can hold the evidence, drafts and workflow. The forum
+and its appointed decision makers retain authority over decisions.
+This boundary is a product direction for future private mediation and
+arbitration integrations.
 Until Solon holds it, Causius reads the official publishers directly (Fedlex,
 gesetze.li, each canton's collection through LexFind), which is also how it
 will later check what Solon holds.
