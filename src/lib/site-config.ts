@@ -9,6 +9,7 @@
 import type en from "../../messages/en.json";
 import type { PhotoId } from "./content/photos";
 import type { Locale } from "@/i18n/routing";
+import { brand } from "@/lib/brand/brand";
 
 /** Keys must exist in messages (checked by typecheck). */
 export type LinkKey = keyof typeof en.Site.links;
@@ -197,6 +198,44 @@ export const SITE_LINKS: NavLink[] = [
 /** The header's top level: one entry per panel. */
 export const PRIMARY_NAV = MENU.map(({ key, href }) => ({ key, href }));
 
+export interface NavGroup {
+  key: SectionKey;
+  /** A header panel on a wide screen (one of MENU); the others are in the narrow menu only. */
+  panel: boolean;
+  href?: string;
+  children: NavLink[];
+  feature?: MenuSection["feature"];
+}
+
+/**
+ * What the header renders (sitekit's masthead, one list for both widths):
+ * every section of SITE_SECTIONS in its order, each page once. A MENU section
+ * is a panel and leads with MENU's pages, followed by the rest of its
+ * namesake's; a page MENU already placed elsewhere is not repeated. On a wide
+ * screen only the panels show (the other groups are `wide: false`,
+ * navigation.tsx); at 1024px and below the menu lists them all, so a phone
+ * still reaches every page from it.
+ */
+export const NAV_GROUPS: NavGroup[] = (() => {
+  const inMenu = new Set(MENU.flatMap((s) => s.children.map((l) => l.href)));
+  const seen = new Set<string>();
+  const once = (links: NavLink[]) =>
+    links.filter((l) => !seen.has(l.href) && Boolean(seen.add(l.href)));
+  return SITE_SECTIONS.map((section) => {
+    const menu = MENU.find((m) => m.key === section.key);
+    const rest = section.children.filter((l) => !inMenu.has(l.href));
+    return menu
+      ? {
+          key: menu.key,
+          panel: true,
+          href: menu.href,
+          feature: menu.feature,
+          children: once([...menu.children, ...rest]),
+        }
+      : { key: section.key, panel: false, children: once(rest) };
+  }).filter((group) => group.children.length > 0);
+})();
+
 export const HIRE_HREF = "/hire";
 
 /** Solon's own OrangeCat project, at its pay section: support runs through OrangeCat. */
@@ -209,7 +248,7 @@ export const SUPPORT_HREF =
  * present, plausible, and unfetchable by every social scraper. Texts that leave
  * the site (a drafted proposal) link back with it too.
  */
-export const SITE_URL = process.env.NEXT_PUBLIC_APP_URL || "https://solon.orangecat.ch";
+export const SITE_URL = brand.url;
 
 /**
  * Pages whose words have been translated. Every other page still shows its
@@ -305,4 +344,4 @@ export function isHeaderOverPhoto(pathname: string): boolean {
  * Where a message to the people behind Solon arrives. An @orangecat.ch apex
  * address — the only domain on the box that receives mail.
  */
-export const CONTACT_EMAIL = "cato@orangecat.ch";
+export const CONTACT_EMAIL = String(brand.contactEmail);

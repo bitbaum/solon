@@ -223,12 +223,6 @@ body {
   .band.dark {
     background-color: hsl(var(--surface-public));
   }
-
-  /* The header, once the page has scrolled past the first screen. */
-  .header-solid {
-    background-color: hsl(var(--surface-page) / 0.92);
-    backdrop-filter: blur(12px);
-  }
 }
 
 /*
@@ -284,12 +278,146 @@ body {
     visibility: hidden;
   }
 }
-/* The plan cards (/pricing) are sitekit's PlanTable; its --sk-* read Solon's tokens, so it follows the theme. */
-.solon-plans {
+/*
+ * sitekit draws the plan cards (/pricing, PlanTable), the header and the
+ * footer (src/components/ui/navigation.tsx, footer.tsx). Its --sk-* read
+ * Solon's tokens here, so all three follow the theme. Unlayered, like
+ * sitekit's own stylesheet, so these rules outrank it where they must.
+ */
+.solon-plans,
+.solon-chrome {
   --sk-fg: hsl(var(--text-primary));
   --sk-muted: hsl(var(--text-secondary));
   --sk-line: hsl(var(--border-default));
-  --sk-surface: hsl(var(--surface-base));
   --sk-radius: var(--radius-surface);
-  --sk-font: inherit;
+  /* A face, not `inherit`: a custom property set to `inherit` takes its
+     parent's --sk-font (none), so sitekit fell back to system-ui. */
+  --sk-font: var(--font-sans);
+}
+.solon-plans {
+  --sk-surface: hsl(var(--surface-base));
+}
+/* A wrapper that draws no box: the masthead inside stays sticky against the page. */
+.solon-chrome {
+  display: contents;
+  /* The bar's controls stand apart as they did (gap-6), Sign in clear of the
+     language; at 380px and less, they and the bar's other controls 4px
+     apart, as Solon's own phone bar had them (measured on the live site at
+     360px: Find, Theme and the menu 4px apart), so all five fit at 360px. */
+  --sk-actions-gap: 1.5rem;
+  --sk-actions-gap-narrow: 0.25rem;
+  --sk-masthead-gap-narrow: 0.25rem;
+  /* The phone sheet's folded sections are labelled as .kicker: «LAW». */
+  --sk-fold-heading-size: 0.75rem;
+  --sk-fold-heading-weight: 600;
+  --sk-fold-heading-transform: uppercase;
+  --sk-fold-heading-tracking: var(--tracking-caps);
+  --sk-fold-heading-color: hsl(var(--text-secondary));
+  --sk-bg: hsl(var(--surface-page));
+  --sk-raised: hsl(var(--surface-hover));
+  --sk-focus: hsl(var(--text-primary));
+  --sk-width: var(--shell-max);
+  --sk-gutter: 1rem;
+  --sk-brand-size: 1.75rem;
+  --sk-header-height: var(--public-nav-height);
+  --sk-mobile-header-height: var(--public-nav-height);
+  --sk-footer-gap: 0;
+  --sk-footer-heading-size: 0.75rem;
+  --sk-footer-heading-weight: 700;
+  /* Transparent over the page until it scrolls (FullBleed `under` slides a
+     photograph beneath it); navigation.tsx sets .is-solid. */
+  --sk-masthead-bg: transparent;
+}
+/* The gutters of .section-shell, so the header lines up with the page under it. */
+@media (min-width: 640px) {
+  .solon-chrome {
+    --sk-gutter: 1.5rem;
+  }
+}
+@media (min-width: 1024px) {
+  .solon-chrome {
+    --sk-gutter: 2rem;
+  }
+}
+.solon-chrome.is-solid,
+.solon-chrome:has(.sk-masthead details[open]:not(.sk-nav-group--fold)) {
+  --sk-masthead-bg: hsl(var(--surface-page) / 0.92);
+  --sk-masthead-blur: blur(12px);
+}
+.solon-chrome .sk-masthead {
+  border-bottom-color: transparent;
+  transition: background-color 300ms;
+}
+@media (min-width: 600.02px) {
+  .solon-chrome .sk-pinned {
+    margin-inline-end: var(--solon-pinned-end, 1rem);
+  }
+}
+/* 1024–1279px: the bar at the live site's spacing, measured with Playwright
+   at 1024px (2026-12-18): 24px between the brand, the sections, Find, the
+   language and Hire; 12px between the language, the theme and Sign in; 32px
+   between the section labels. */
+@media (min-width: 1024px) and (max-width: 1279.98px) {
+  .solon-chrome {
+    --sk-masthead-gap: 1.5rem;
+    --sk-actions-gap: 0.75rem;
+    --solon-pinned-end: 0;
+    --sk-nav-item-padding: 0.75rem;
+    --sk-nav-item-gap: 0.5rem;
+  }
+}
+/* 1024–1099px: Sign in and Hire wrap to two lines, as on the live site at
+   1024px (Sign in 44px wide, Hire 96px), so the bar fits without folding.
+   Both keep their 44px height and their words as their accessible names. */
+@media (min-width: 1024px) and (max-width: 1099.98px) {
+  .solon-bar-compact > a {
+    max-width: 6rem;
+    text-align: center;
+    line-height: 1.25;
+  }
+  .sk-pinned > .solon-bar-compact > a {
+    max-width: 2.75rem;
+  }
+}
+.solon-chrome .sk-panel-links {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 1.5rem;
+}
+
+/* The footer is a band, a step off the page, as it was. */
+.solon-footer {
+  --sk-bg: hsl(var(--surface-base));
+  --sk-footer-heading-transform: uppercase;
+  --sk-footer-heading-tracking: var(--tracking-caps, 0.12em);
+}
+.dark .solon-footer {
+  --sk-bg: hsl(var(--surface-public));
+}
+.solon-footer .sk-footer-group h2 {
+  color: hsl(var(--text-secondary));
+}
+/* Two columns on a phone are ~136px; «Abstimmungsverfahren» is wider, and one
+   word has no break point of its own. */
+.solon-footer .sk-footer-group a {
+  hyphens: auto;
+  overflow-wrap: anywhere;
+}
+/* The rows of five (footer.tsx `footerColumns`) stand apart, as they did. */
+@media (min-width: 600.02px) {
+  .solon-footer .sk-footer-top--brand-column {
+    row-gap: 2.5rem;
+  }
+}
+.solon-footer-mail {
+  display: inline-block;
+  margin-top: 1rem;
+  font-size: 0.875rem;
+  color: hsl(var(--text-primary));
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.solon-footer-extra {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 1.5rem;
 }

@@ -175,7 +175,7 @@ text uses `max-w-lede` (short intros) or `max-w-copy` (paragraphs).
 | Text box, select, text area | the `.field` class in `src/app/globals.css` (add `py-3` on a text area) |
 | Full-screen section | `src/components/site/full-bleed.tsx` |
 
-Links come from `src/lib/site-config.ts`: `MENU` (the header's mega menu), `SITE_SECTIONS` (footer, mobile menu) and `PRIMARY_NAV` (each `MENU` section's own link, tested to point at known pages). Keep components small, prefer
+Links come from `src/lib/site-config.ts`: `MENU` (the header's section panels), `SITE_SECTIONS` (footer, Find), `NAV_GROUPS` (both, as the header renders them through `@bitbaum/sitekit`'s masthead) and `PRIMARY_NAV` (each `MENU` section's own link, tested to point at known pages). Keep components small, prefer
 semantic HTML, and keep ARIA roles on the menu primitives.
 
 ## What the checker cannot see

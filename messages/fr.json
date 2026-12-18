@@ -136,10 +136,9 @@
     "accountIntro": "Un compte Solon permet de rejoindre une organisation, de proposer et de voter. Une adresse e-mail et un mot de passe, ou une clé d’accès, suffisent ; avec OrangeCat, un clic vous connecte."
   },
   "Nav": {
-    "home": "Solon — accueil",
     "main": "Navigation principale",
-    "openMenu": "Ouvrir le menu",
-    "closeMenu": "Fermer le menu",
+    "menu": "Menu",
+    "close": "Fermer",
     "hire": "Engager Solon",
     "signIn": "Se connecter",
     "account": "Compte",
@@ -148,8 +147,6 @@
     "themeLight": "Clair",
     "themeDark": "Sombre",
     "themeSystem": "Comme l’appareil",
-    "overview": "Vue d'ensemble",
-    "featured": "À la une",
     "find": "Chercher"
   },
   "Footer": {

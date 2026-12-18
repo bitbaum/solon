@@ -136,10 +136,9 @@
     "accountIntro": "A Solon account is how you join an organisation, propose and vote. An email address and a password, or a passkey, is enough; if you have OrangeCat, one click signs you in."
   },
   "Nav": {
-    "home": "Solon — home",
     "main": "Main",
-    "openMenu": "Open menu",
-    "closeMenu": "Close menu",
+    "menu": "Menu",
+    "close": "Close",
     "hire": "Hire Solon",
     "signIn": "Sign in",
     "account": "Account",
@@ -148,8 +147,6 @@
     "themeLight": "Light",
     "themeDark": "Dark",
     "themeSystem": "Device",
-    "overview": "Overview",
-    "featured": "Featured",
     "find": "Find"
   },
   "Footer": {
