@@ -140,7 +140,7 @@ export default function Navigation({
       <span>
         <ThemeToggle labels={themeLabels} />
       </span>
-      <span className="max-sm:hidden">
+      <span className="solon-bar-compact max-sm:hidden">
         <Link href={HIRE_HREF} className="btn-frame min-h-11 w-full px-5">
           {t("hire")}
         </Link>
@@ -191,16 +191,16 @@ export default function Navigation({
         foldGroups
         chevrons="solid"
         sheetClose={false}
-        // At 1024px the four sections, the language, the theme and Hire fill
-        // the row; Sign in leaves first, then Find, so the sections stay.
+        // A fallback only: if the row is still short, Find leaves it before
+        // the sections do.
         search={<SiteAction foldPriority={2}>{search}</SiteAction>}
-        // Sign in is the first thing to leave a short bar (1024px: the four
-        // sections stay, as live); the sheet keeps its own copy.
+        // From 1024 to 1099px Sign in and Hire wrap to two lines, as live
+        // (globals.css, .solon-bar-compact), so the whole bar fits.
         pinned={
           authEnabled ? (
-            <SiteAction foldPriority={1}>
+            <span className="solon-bar-compact">
               <AuthControl />
-            </SiteAction>
+            </span>
           ) : undefined
         }
         collapseAt={1024}
