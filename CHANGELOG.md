@@ -4,6 +4,13 @@ What changed for the people who use Solon, newest first. Every entry comes
 from a merged pull request in this repository; the number in brackets is the
 one to read for the detail. Fixes get the same weight as features.
 
+## 2026-12-18
+
+### Fixed
+
+- **Links shared in WhatsApp, Signal, Teams and Mastodon show the page again**, not a "Solon is
+  busy" card: their link previews are now known like Slack's and iMessage's. {#link-previews}
+
 ## 2026-12-08
 
 ### Added

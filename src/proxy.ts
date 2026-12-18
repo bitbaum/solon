@@ -33,9 +33,16 @@ const intl = createMiddleware(routing);
  * drawing every commune. Crawlers walking them kept the server too busy to answer anyone
  * (2026-11-28). A crawler asking for one is sent to the explorer's plain address, which is the
  * same page for indexing; people keep every address.
+ *
+ * Link previews are fetchers too, and they run no script: while the guard is up
+ * (load-shed.ts) a request without a reader's pass gets the small "busy" page,
+ * so a fetcher named nowhere here made every shared link a "Solon is busy" card
+ * (2026-12-18: WhatsApp, which Signal also names itself, got it while the
+ * process was 6 % busy). Named here, they share the crawlers' budget of pages a
+ * second instead, as Slack, iMessage, X, LinkedIn and Telegram already did.
  */
 const CRAWLER =
-  /bot\b|bot\/|crawl|spider|slurp|bytespider|gptbot|claudebot|claude-web|ccbot|amazonbot|perplexity|petalbot|semrush|ahrefs|mj12|dotbot|yandex|baiduspider|applebot|dataforseo|facebookexternalhit|meta-externalagent|google-extended|bingpreview|seznam|sogou|qwant/i;
+  /bot\b|bot\/|crawl|spider|slurp|bytespider|gptbot|claudebot|claude-web|ccbot|amazonbot|perplexity|petalbot|semrush|ahrefs|mj12|dotbot|yandex|baiduspider|applebot|dataforseo|facebookexternalhit|meta-externalagent|google-extended|bingpreview|seznam|sogou|qwant|whatsapp|skypeuripreview|mastodon\/|iframely|embedly/i;
 
 /** Where a crawler's request for an explorer address goes instead, or null to serve it. */
 export function crawlerRedirect(
