@@ -191,7 +191,9 @@ export default function Navigation({
         foldGroups
         chevrons="solid"
         sheetClose={false}
-        search={search}
+        // At 1024px the four sections, the language, the theme and Hire fill
+        // the row; Sign in leaves first, then Find, so the sections stay.
+        search={<SiteAction foldPriority={2}>{search}</SiteAction>}
         // Sign in is the first thing to leave a short bar (1024px: the four
         // sections stay, as live); the sheet keeps its own copy.
         pinned={

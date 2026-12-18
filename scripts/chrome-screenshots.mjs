@@ -63,6 +63,36 @@ for (const scheme of ["light", "dark"]) {
         );
         writeFileSync(`${out}/head-${slug}.txt`, `${head}\n`);
       }
+      if (scheme === "light" && width === 1024 && slug === "home") {
+        // The bar at 1024px in numbers: each control's box, the gap before it,
+        // and the room left at the row's end.
+        const bar = await page.evaluate(() => {
+          const row = document.querySelector("header .sk-masthead-row");
+          if (!row) return "no .sk-masthead-row";
+          const style = getComputedStyle(row);
+          const end = row.getBoundingClientRect().right - parseFloat(style.paddingRight);
+          const shown = [...row.querySelectorAll("a, button, summary, select, input")].filter(
+            (el) => {
+              const r = el.getBoundingClientRect();
+              return r.width > 0 && r.height > 0 && getComputedStyle(el).visibility !== "hidden";
+            },
+          );
+          let prev = null;
+          const lines = shown.map((el) => {
+            const r = el.getBoundingClientRect();
+            const name = (el.getAttribute("aria-label") || el.textContent || "").trim();
+            const gap = prev === null ? "" : ` gap ${Math.round(r.left - prev)}`;
+            prev = r.right;
+            return `${name.replace(/\s+/g, " ").slice(0, 20).padEnd(20)} ${Math.round(r.left)}–${Math.round(r.right)} w${Math.round(r.width)} h${Math.round(r.height)}${gap}`;
+          });
+          const masthead = document.querySelector("header .sk-masthead, .sk-masthead");
+          const folds = masthead
+            ? [...masthead.attributes].map((a) => a.name).filter((n) => n.startsWith("data-sk"))
+            : [];
+          return `${lines.join("\n")}\nroom at the end: ${Math.round(end - (prev ?? end))}px\nmasthead: ${folds.join(" ")}`;
+        });
+        writeFileSync(`${out}/bar-1024.txt`, `${bar}\n`);
+      }
       const opened = await clickFirstVisible(page, [
         // A phone or tablet: the menu.
         "header .sk-grouped-menu--narrow > summary",
