@@ -18,7 +18,8 @@ const out = process.argv[3] ?? "chrome-screenshots";
 const PAGES = [
   { slug: "home", path: "/", panel: "Governance" },
   { slug: "new-era", path: "/governance/new-era", panel: "Governance" },
-  { slug: "statistics", path: "/statistics", panel: "Data" },
+  // A section page that renders without a database (CI has none).
+  { slug: "governance", path: "/governance", panel: "Data" },
 ];
 const WIDTHS = [360, 390, 1024, 1280, 1440];
 
@@ -60,12 +61,13 @@ for (const scheme of ["light", "dark"]) {
       await page.waitForTimeout(600);
       await page.screenshot({ path: `${out}/${name}-open.png` });
       if (!opened) console.warn(`${name}: nothing to open`);
-      if (slug === "statistics") {
+      if (slug === "governance") {
         // A fresh load, so no open menu covers it.
         await page.goto(base + path, { waitUntil: "networkidle", timeout: 60_000 });
-        await page.locator("footer").scrollIntoViewIfNeeded();
+        const footer = page.locator("footer").first();
+        await footer.scrollIntoViewIfNeeded();
         await page.waitForTimeout(500);
-        await page.locator("footer").screenshot({ path: `${out}/footer-${width}-${scheme}.png` });
+        await footer.screenshot({ path: `${out}/footer-${width}-${scheme}.png` });
       }
       await page.close();
     }
