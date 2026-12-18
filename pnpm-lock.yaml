@@ -21,8 +21,8 @@ importers:
         specifier: ^0.35.1
         version: 0.35.1(6183ca91c12338f9a48a7fe91e75d8aa)
       '@bitbaum/adminkit':
-        specifier: ^0.1.0
-        version: 0.1.0(react@19.3.1)
+        specifier: ^0.5.0
+        version: 0.5.0(react@19.3.1)
       '@bitbaum/ai-kit':
         specifier: ^1.33.0
         version: 1.33.0(react@19.3.1)
@@ -508,8 +508,8 @@ packages:
       next:
         optional: true
 
-  '@bitbaum/adminkit@0.1.0':
-    resolution: {integrity: sha512-NLVEOf8w6cjkW4c/2v40KB+6sgFNcdGLco1Xtyrft9cqeYBfq5TuMYa5Wcq1f3SxgQMIeCNWqRsbpbZrMFSG1g==}
+  '@bitbaum/adminkit@0.5.0':
+    resolution: {integrity: sha512-l9E3taTZyJDtyCWvFVWaEjBo6AsCs93rsp7B4Yb6HdYXsFCiv57S49d2xdS3QNUNzMTETFKQg673m8/YtEI3nA==}
     engines: {node: '>=20'}
     peerDependencies:
       react: '>=18'
@@ -5892,7 +5892,7 @@ snapshots:
       drizzle-orm: 0.45.4(@electric-sql/pglite@0.5.13)(@types/pg@8.23.1)(kysely@0.29.6)(pg@8.23.1)
       next: 16.4.6(@babel/core@7.29.7(supports-color@7.2.0))(@playwright/test@1.64.1)(@types/node@26.6.6)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
 
-  '@bitbaum/adminkit@0.1.0(react@19.3.1)':
+  '@bitbaum/adminkit@0.5.0(react@19.3.1)':
     dependencies:
       react: 19.3.1
 
