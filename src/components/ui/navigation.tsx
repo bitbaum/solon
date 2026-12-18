@@ -3,7 +3,7 @@
 import { getImageProps } from "next/image";
 import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
-import { SiteMasthead, type SiteNavLinkGroup } from "@bitbaum/sitekit/react";
+import { SiteAction, SiteMasthead, type SiteNavLinkGroup } from "@bitbaum/sitekit/react";
 import Logo from "./logo";
 import AuthControl from "./auth-control";
 import { SiteLink, sitePath } from "./site-link";
@@ -192,7 +192,15 @@ export default function Navigation({
         chevrons="solid"
         sheetClose={false}
         search={search}
-        pinned={authEnabled ? <AuthControl /> : undefined}
+        // Sign in is the first thing to leave a short bar (1024px: the four
+        // sections stay, as live); the sheet keeps its own copy.
+        pinned={
+          authEnabled ? (
+            <SiteAction foldPriority={1}>
+              <AuthControl />
+            </SiteAction>
+          ) : undefined
+        }
         collapseAt={1024}
         navLabel={t("main")}
         menuLabel={t("menu")}

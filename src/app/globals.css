@@ -301,15 +301,18 @@ body {
 .solon-chrome {
   display: contents;
   /* The bar's controls stand apart as they did (gap-6), Sign in clear of the
-     language; at 380px and less 4px apart, as Solon's own phone bar had them
-     (measured on the live site at 360px: Find, Theme and the menu 4px apart). */
+     language; at 380px and less, they and the bar's other controls 4px
+     apart, as Solon's own phone bar had them (measured on the live site at
+     360px: Find, Theme and the menu 4px apart), so all five fit at 360px. */
   --sk-actions-gap: 1.5rem;
   --sk-actions-gap-narrow: 0.25rem;
+  --sk-masthead-gap-narrow: 0.25rem;
   /* The phone sheet's folded sections are labelled as .kicker: «LAW». */
   --sk-fold-heading-size: 0.75rem;
   --sk-fold-heading-weight: 600;
   --sk-fold-heading-transform: uppercase;
   --sk-fold-heading-tracking: var(--tracking-caps);
+  --sk-fold-heading-color: hsl(var(--text-secondary));
   --sk-bg: hsl(var(--surface-page));
   --sk-raised: hsl(var(--surface-hover));
   --sk-focus: hsl(var(--text-primary));
@@ -344,15 +347,6 @@ body {
 .solon-chrome .sk-masthead {
   border-bottom-color: transparent;
   transition: background-color 300ms;
-}
-/* sitekit gap: the row's own gap is a fixed 0.5rem at 1100px and below
-   (--sk-masthead-gap reaches only wider rows). At 380px and less it is the
-   actions' narrow gap, so mark, Find, Sign in, Theme and the menu fit at
-   360px, each a 44px target. */
-@media (max-width: 380px) {
-  .solon-chrome .sk-masthead-row {
-    gap: var(--sk-actions-gap-narrow);
-  }
 }
 @media (min-width: 600.02px) {
   .solon-chrome .sk-pinned {
