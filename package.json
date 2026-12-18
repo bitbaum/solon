@@ -62,7 +62,7 @@
   "dependencies": {
     "@aws-sdk/client-s3": "^3.1172.0",
     "@better-auth/passkey": "^1.7.14",
-    "@bitbaum/accountkit": "^0.32.1",
+    "@bitbaum/accountkit": "^0.35.1",
     "@bitbaum/adminkit": "^0.1.0",
     "@bitbaum/ai-kit": "^1.33.0",
     "@bitbaum/bip-kit": "^0.10.0",
@@ -74,7 +74,7 @@
     "@bitbaum/mail-kit": "0.4.0",
     "@bitbaum/paykit": "^0.5.0",
     "@bitbaum/searchkit": "^0.2.3",
-    "@bitbaum/sitekit": "^0.12.0",
+    "@bitbaum/sitekit": "^0.13.0",
     "@bitbaum/writingkit": "^0.5.0",
     "@fleet/design-tokens": "npm:@bitbaum/design-tokens@^1.7.1",
     "@modelcontextprotocol/sdk": "^1.32.2",

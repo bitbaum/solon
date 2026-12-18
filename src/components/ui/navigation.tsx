@@ -62,29 +62,23 @@ export default function Navigation({
 
   useEffect(() => {
     // `toggle` does not bubble; a capturing listener sees every <details>.
+    // A section folded open inside the closed sheet (foldGroups) is not a menu.
     const onToggle = () =>
-      setMenuOpen(document.querySelector(".sk-masthead details[open]") !== null);
+      setMenuOpen(
+        document.querySelector(".sk-masthead details[open]:not(.sk-nav-group--fold)") !== null,
+      );
     document.addEventListener("toggle", onToggle, true);
     return () => document.removeEventListener("toggle", onToggle, true);
   }, []);
-
-  // The section the reader is in opens the phone sheet, large, before the
-  // rest: as the old phone menu opened the reader's own section first. The
-  // page's own link, or failing that the longest one it lies under, decides.
-  const here = sitePath(pathname);
-  const owner = NAV_GROUPS.flatMap((g) =>
-    g.children
-      .map((l) => sitePath(l.href))
-      .filter((path) => path !== "" && (here === path || here.startsWith(`${path}/`)))
-      .map((path) => ({ key: g.key, length: path.length })),
-  ).sort((a, b) => b.length - a.length)[0]?.key;
 
   const groups: SiteNavLinkGroup[] = NAV_GROUPS.map((group) => {
     const feature = group.feature;
     const photo = feature ? PHOTOS[feature.photo].image : null;
     return {
       label: site(`sections.${group.key}`),
-      primary: group.key === owner,
+      // A wide screen shows MENU's four panels; the other sections are in
+      // the phone sheet only.
+      wide: group.panel,
       items: group.children.map((link) => ({
         path: sitePath(link.href),
         label: site(`links.${link.key}`),
@@ -122,9 +116,12 @@ export default function Navigation({
     system: t("themeSystem"),
   };
 
-  // Find is sitekit's search slot (in the bar at every width), Sign in is
-  // pinned (never moved into the phone sheet, as before), and the rest are
-  // actions, which the phone sheet repeats as full-width rows.
+  // Find is sitekit's search slot (in the bar at every width) and Sign in is
+  // pinned (never moved into the phone sheet). The bar's actions are the
+  // language select, the theme and Hire; on a phone only the theme stays in
+  // the bar (`barActionsNarrow="measure"`, while it fits). The phone sheet
+  // has its own list (`sheetActions`, first): Hire, every language as a
+  // button, the theme.
   const search = (
     <FindPalette entries={findEntries}>
       <svg viewBox="0 0 24 24" className="h-5 w-5 lg:hidden" fill="none" aria-hidden="true">
@@ -134,22 +131,30 @@ export default function Navigation({
       <span className="sr-only lg:not-sr-only">{t("find")}</span>
     </FindPalette>
   );
+  const hire = (
+    <Link href={HIRE_HREF} className="btn-frame min-h-11 w-full px-5">
+      {t("hire")}
+    </Link>
+  );
   const actions = (
     <>
-      {/* The bar takes the select, the phone sheet the list (globals.css). */}
-      <span className="solon-lang-select">
+      <span className="max-sm:hidden">
         <LanguageSwitcher />
-      </span>
-      <span className="solon-lang-list">
-        <LanguageSwitcher list />
       </span>
       <span>
         <ThemeToggle labels={themeLabels} />
       </span>
+      <span className="max-sm:hidden">{hire}</span>
+    </>
+  );
+  const sheetActions = (
+    <>
+      <span>{hire}</span>
       <span>
-        <Link href={HIRE_HREF} className="btn-frame min-h-11 w-full px-5">
-          {t("hire")}
-        </Link>
+        <LanguageSwitcher list />
+      </span>
+      <span>
+        <ThemeToggle labels={themeLabels} />
       </span>
     </>
   );
@@ -168,6 +173,11 @@ export default function Navigation({
         currentPath={sitePath(pathname)}
         Link={SiteLink}
         actions={actions}
+        sheetActions={sheetActions}
+        sheetActionsPlacement="top"
+        barActionsNarrow="measure"
+        foldGroups
+        sheetClose={false}
         search={search}
         pinned={authEnabled ? <AuthControl /> : undefined}
         collapseAt={1024}

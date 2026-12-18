@@ -211,9 +211,9 @@ export interface NavGroup {
  * every section of SITE_SECTIONS in its order, each page once. A MENU section
  * is a panel and leads with MENU's pages, followed by the rest of its
  * namesake's; a page MENU already placed elsewhere is not repeated. On a wide
- * screen only the panels show (globals.css hides the groups after MENU's
- * four); at 1100px and below the menu lists them all, so a phone still reaches
- * every page from it.
+ * screen only the panels show (the other groups are `wide: false`,
+ * navigation.tsx); at 1024px and below the menu lists them all, so a phone
+ * still reaches every page from it.
  */
 export const NAV_GROUPS: NavGroup[] = (() => {
   const inMenu = new Set(MENU.flatMap((s) => s.children.map((l) => l.href)));

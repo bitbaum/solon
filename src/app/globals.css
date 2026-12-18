@@ -327,18 +327,13 @@ body {
   }
 }
 .solon-chrome.is-solid,
-.solon-chrome:has(.sk-masthead details[open]) {
+.solon-chrome:has(.sk-masthead details[open]:not(.sk-nav-group--fold)) {
   --sk-masthead-bg: hsl(var(--surface-page) / 0.92);
   --sk-masthead-blur: blur(12px);
 }
 .solon-chrome .sk-masthead {
   border-bottom-color: transparent;
   transition: background-color 300ms;
-}
-/* sitekit gap: with the panels' auto margin and the actions' own, the search
-   slot floated mid-row; it belongs beside the controls, as Find always was. */
-.solon-chrome .sk-masthead-row:has(> .sk-search) > .sk-account-actions {
-  margin-inline-start: 0;
 }
 /* The controls stand apart as they did (gap-6), Sign in clear of the language. */
 .solon-chrome .sk-account-actions {
@@ -349,35 +344,21 @@ body {
     margin-inline-end: 1rem;
   }
 }
-/* sitekit gap: one group list for both widths. The groups after MENU's four
-   (site-config.ts NAV_GROUPS) are for the phone sheet only. */
-.solon-chrome .sk-panel:nth-child(n + 5) {
-  display: none;
-}
 .solon-chrome .sk-panel-links {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   column-gap: 1.5rem;
-}
-/* The language select belongs in the bar; the phone sheet lists every
-   language as a button, as Solon's phone menu always did. */
-.solon-lang-list,
-.solon-chrome .sk-grouped-actions--sheet > .solon-lang-select {
-  display: none;
-}
-.solon-chrome .sk-grouped-actions--sheet > .solon-lang-list {
-  display: block;
 }
 
 /* The footer is a band, a step off the page, as it was. */
 .solon-footer {
   --sk-bg: hsl(var(--surface-base));
+  --sk-footer-heading-transform: uppercase;
+  --sk-footer-heading-tracking: var(--tracking-caps, 0.12em);
 }
 .dark .solon-footer {
   --sk-bg: hsl(var(--surface-public));
 }
 .solon-footer .sk-footer-group h2 {
-  text-transform: uppercase;
-  letter-spacing: var(--tracking-caps, 0.12em);
   color: hsl(var(--text-secondary));
 }
 /* Two columns on a phone are ~136px; «Abstimmungsverfahren» is wider, and one
@@ -386,23 +367,10 @@ body {
   hyphens: auto;
   overflow-wrap: anywhere;
 }
-/* sitekit gap: `brandColumn` makes one column per group (nine). Solon's footer
-   is five: the brand and four groups, then the other four under them. */
+/* The rows of five (footer.tsx `footerColumns`) stand apart, as they did. */
 @media (min-width: 600.02px) {
   .solon-footer .sk-footer-top--brand-column {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
     row-gap: 2.5rem;
-  }
-  .solon-footer .sk-footer-top--brand-column > .sk-footer-about {
-    grid-column: 1 / -1;
-  }
-}
-@media (min-width: 768px) {
-  .solon-footer .sk-footer-top--brand-column {
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-  }
-  .solon-footer .sk-footer-top--brand-column > .sk-footer-about {
-    grid-column: auto;
   }
 }
 .solon-footer-mail {

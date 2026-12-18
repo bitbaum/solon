@@ -25,6 +25,7 @@ export default function Footer() {
         chrome={{ name: "Solon", tagline: t("tagline"), footerNote: t("tagline") }}
         brand={<Logo size="sm" />}
         brandColumn
+        footerColumns={5}
         brandExtra={
           <>
             <a href={`mailto:${CONTACT_EMAIL}`} className="solon-footer-mail">
