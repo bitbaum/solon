@@ -1,0 +1,60 @@
+# The header and footer, photographed on the built app
+# (scripts/chrome-screenshots.mjs): three pages, five widths, light and dark,
+# menu and panel closed and open, plus the footer, uploaded as an artifact.
+# The evidence for a parity ledger when the chrome changes, so it runs only
+# on demand: by hand (workflow_dispatch), or on a pull request that carries
+# the `ledger` label. Never on every push: it is a build and ~70 screenshots.
+# `next build` is hermetic (see ci.yml), so no database is needed; data pages
+# show their fallbacks, which is fine for the chrome around them.
+name: Chrome ledger
+
+on:
+  workflow_dispatch:
+  pull_request:
+    types: [labeled, synchronize]
+
+concurrency:
+  group: chrome-ledger-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  screenshots:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.pull_request.labels.*.name, 'ledger')
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      AUTH_SECRET: ci-render-check-secret-not-a-real-one
+      AUTH_URL: http://localhost:3000
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: pnpm/action-setup@v6
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - name: Install
+        run: pnpm install --frozen-lockfile
+
+      - name: Build
+        run: pnpm run build
+
+      - name: Install Chromium
+        run: |
+          pnpm exec playwright install --with-deps chromium \
+            || { echo "::warning::apt failed; installing Chromium without system deps"; pnpm exec playwright install chromium; }
+
+      - name: Screenshots
+        run: |
+          pnpm exec next start -p 3000 > server.log 2>&1 &
+          for i in $(seq 1 60); do curl -fsS -o /dev/null http://localhost:3000/api/health && break; sleep 1; done
+          node scripts/chrome-screenshots.mjs http://localhost:3000 chrome-screenshots
+
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: chrome-screenshots
+          path: chrome-screenshots
+          retention-days: 14

@@ -24,7 +24,9 @@ const FEATURE_WIDTH = 576;
  * behaves is the package's: one panel per section on a wide screen (the
  * section's name and blurb, its pages with one line each, a featured page with
  * its photograph), opening on click and closing on Escape, a click outside or
- * a navigation; at 1100px and below, the one grouped menu. This file only says
+ * a navigation, or focus leaving it; the arrow keys move between sections.
+ * At 1024px and below (or when the row does not fit) it is the full-screen
+ * phone sheet. This file only says
  * what goes in it (NAV_GROUPS in site-config.ts).
  *
  * What stays here is the one thing a masthead does not know about a page: it
@@ -43,6 +45,8 @@ export default function Navigation({
   findEntries?: readonly FindEntry[];
 }) {
   const [scrolled, setScrolled] = useState(false);
+  // A panel or the phone sheet open: the masthead is solid, in the page's theme.
+  const [menuOpen, setMenuOpen] = useState(false);
   const pathname = usePathname();
   const t = useTranslations("Nav");
   const site = useTranslations("Site");
@@ -54,6 +58,14 @@ export default function Navigation({
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    // `toggle` does not bubble; a capturing listener sees every <details>.
+    const onToggle = () =>
+      setMenuOpen(document.querySelector(".sk-masthead details[open]") !== null);
+    document.addEventListener("toggle", onToggle, true);
+    return () => document.removeEventListener("toggle", onToggle, true);
   }, []);
 
   const groups: SiteNavLinkGroup[] = NAV_GROUPS.map((group) => {
@@ -98,36 +110,31 @@ export default function Navigation({
     system: t("themeSystem"),
   };
 
-  // sitekit renders `actions` twice: in the row, and at the foot of the
-  // narrow menu. Each control says which it is (`.solon-act-*`, globals.css):
-  // on a phone the row keeps Sign in and Find, and the menu holds Hire, the
-  // languages and the theme.
+  // Find is sitekit's search slot (in the bar at every width), Sign in is
+  // pinned (never moved into the phone sheet, as before), and the rest are
+  // actions, which the phone sheet repeats as full-width rows.
+  const search = (
+    <FindPalette entries={findEntries}>
+      <svg viewBox="0 0 24 24" className="h-5 w-5 lg:hidden" fill="none" aria-hidden="true">
+        <circle cx="11" cy="11" r="6" stroke="currentColor" strokeWidth="2" />
+        <path d="M16 16l4 4" stroke="currentColor" strokeWidth="2" />
+      </svg>
+      <span className="sr-only lg:not-sr-only">{t("find")}</span>
+    </FindPalette>
+  );
   const actions = (
     <>
-      <span className="solon-act-find">
-        <FindPalette entries={findEntries}>
-          <svg viewBox="0 0 24 24" className="solon-find-icon" fill="none" aria-hidden="true">
-            <circle cx="11" cy="11" r="6" stroke="currentColor" strokeWidth="2" />
-            <path d="M16 16l4 4" stroke="currentColor" strokeWidth="2" />
-          </svg>
-          <span className="solon-find-label">{t("find")}</span>
-        </FindPalette>
-      </span>
-      <span className="solon-act-lang">
+      {/* The bar takes the select, the phone sheet the list (globals.css). */}
+      <span className="solon-lang-select">
         <LanguageSwitcher />
       </span>
-      <span className="solon-act-lang-list">
+      <span className="solon-lang-list">
         <LanguageSwitcher list />
       </span>
-      <span className="solon-act-theme">
+      <span>
         <ThemeToggle labels={themeLabels} />
       </span>
-      {authEnabled && (
-        <span className="solon-act-auth">
-          <AuthControl />
-        </span>
-      )}
-      <span className="solon-act-hire">
+      <span>
         <Link href={HIRE_HREF} className="btn-frame min-h-11 w-full px-5">
           {t("hire")}
         </Link>
@@ -135,7 +142,7 @@ export default function Navigation({
     </>
   );
 
-  const overPhoto = !scrolled && isHeaderOverPhoto(pathname);
+  const overPhoto = !scrolled && !menuOpen && isHeaderOverPhoto(pathname);
 
   return (
     <div className={`solon-chrome ${scrolled ? "is-solid" : ""} ${overPhoto ? "dark" : ""}`}>
@@ -149,8 +156,12 @@ export default function Navigation({
         currentPath={sitePath(pathname)}
         Link={SiteLink}
         actions={actions}
+        search={search}
+        pinned={authEnabled ? <AuthControl /> : undefined}
+        collapseAt={1024}
         navLabel={t("main")}
         menuLabel={t("menu")}
+        closeLabel={t("close")}
       />
     </div>
   );

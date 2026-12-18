@@ -138,6 +138,7 @@
   "Nav": {
     "main": "Main",
     "menu": "Menu",
+    "close": "Close",
     "hire": "Hire Solon",
     "signIn": "Sign in",
     "account": "Account",

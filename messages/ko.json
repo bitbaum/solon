@@ -138,6 +138,7 @@
   "Nav": {
     "main": "메인",
     "menu": "메뉴",
+    "close": "닫기",
     "hire": "Solon에 맡기기",
     "signIn": "로그인",
     "account": "계정",
