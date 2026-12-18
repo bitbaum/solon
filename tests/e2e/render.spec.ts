@@ -235,8 +235,14 @@ test.describe("phones", () => {
     expect(box?.height ?? 0).toBeGreaterThan(400);
     // Every page of the site map is in it, the explainers and the use cases too,
     // and so are Hire and the languages.
-    await expect(sheet.getByRole("link", { name: /^Security/ })).toBeAttached();
-    await expect(sheet.getByRole("link", { name: /^Network states/ })).toBeAttached();
+    // A section other than the reader's is folded (foldGroups): its links are
+    // in the page but out of the accessibility tree until it is opened.
+    await expect(
+      sheet.getByRole("link", { name: /^Security/, includeHidden: true }),
+    ).toBeAttached();
+    await expect(
+      sheet.getByRole("link", { name: /^Network states/, includeHidden: true }),
+    ).toBeAttached();
     // Hire and the languages are in it, shown, not only in the markup.
     const actions = sheet.locator(".sk-grouped-actions");
     await expect(actions.getByRole("link", { name: "Hire Solon" })).toBeVisible();
