@@ -19,6 +19,7 @@ import { authEnabled } from "@/lib/auth";
 import { CLIENT_NAMESPACES, pickMessages } from "@/i18n/client-messages";
 import { htmlLang, routing, toLocale } from "@/i18n/routing";
 import { SITE_URL } from "@/lib/site-config";
+import { brand } from "@/lib/brand/brand";
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -39,7 +40,9 @@ export async function generateMetadata({
     title: t("title"),
     description,
     other: { "solon-build": BUILD_SHA },
-    openGraph: { title: "Solon", description, url: SITE_URL, siteName: "Solon" },
+    // Not brandMetadata(brand): its title and share card would change what
+    // search and shared links show today; only the name is read from the brand.
+    openGraph: { title: brand.name, description, url: SITE_URL, siteName: brand.name },
     alternates: {
       languages: Object.fromEntries(
         routing.locales.map((l) => [l, l === routing.defaultLocale ? "/" : `/${l}`]),

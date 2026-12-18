@@ -60,8 +60,8 @@ importers:
         specifier: ^0.5.0
         version: 0.5.0(@bitbaum/chartkit@0.10.0(react@19.3.1))(@bitbaum/chatkit@0.48.0(react@19.3.1))(react@19.3.1)
       '@fleet/design-tokens':
-        specifier: npm:@bitbaum/design-tokens@^1.7.1
-        version: '@bitbaum/design-tokens@1.7.1'
+        specifier: npm:@bitbaum/design-tokens@^1.9.1
+        version: '@bitbaum/design-tokens@1.9.1'
       '@modelcontextprotocol/sdk':
         specifier: ^1.32.2
         version: 1.32.2(supports-color@7.2.0)(zod@4.6.7)
@@ -556,8 +556,8 @@ packages:
     resolution: {integrity: sha512-i2SgWfsJwOGffTULfJ1TNFEsWgvhRCe9e8n6OAkmg/vf6dWhFeh5Yu3Jxt24j84reIU6QLLv0rouIHA7HiZkMw==}
     engines: {node: '>=20'}
 
-  '@bitbaum/design-tokens@1.7.1':
-    resolution: {integrity: sha512-ejJOZyaN043LTTXkokpCR8kwU6wBt4SNxepUY0cnFX/1ilZRdZwkxnB+vlSlz75DtrMc1pF3KjyOt8C3o5rIqA==}
+  '@bitbaum/design-tokens@1.9.1':
+    resolution: {integrity: sha512-A+75hdBQG2os6uo9WQBJ6pY2PhBQNQIH2VvJZe3Gbj/R6/Lb1JXDoFyJwMrsmDlzaoZGC5orzx5s63UYrj6vFQ==}
     engines: {node: '>=20'}
     hasBin: true
 
@@ -5925,7 +5925,7 @@ snapshots:
 
   '@bitbaum/datakit@0.1.0': {}
 
-  '@bitbaum/design-tokens@1.7.1': {}
+  '@bitbaum/design-tokens@1.9.1': {}
 
   '@bitbaum/geo-kit@0.8.0(d3-geo@3.1.1)(topojson-client@3.1.0)':
     optionalDependencies:

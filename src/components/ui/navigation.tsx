@@ -14,6 +14,7 @@ import ThemeToggle from "@/components/theme/theme-toggle";
 import { PHOTOS } from "@/lib/content/photos";
 import type { FindEntry } from "@/lib/site/find-index";
 import { HIRE_HREF, NAV_GROUPS, isHeaderOverPhoto } from "@/lib/site-config";
+import { brand } from "@/lib/brand/brand";
 
 /** The width the featured photograph is drawn at (the panel's last column). */
 const FEATURE_WIDTH = 576;
@@ -177,7 +178,7 @@ export default function Navigation({
       <SiteMasthead
         appearance="application"
         menuStyle="panels"
-        chrome={{ name: "Solon", tagline: footer("tagline"), footerNote: footer("tagline") }}
+        chrome={{ name: brand.name, tagline: footer("tagline"), footerNote: footer("tagline") }}
         brand={<Logo size="sm" />}
         navItems={[]}
         navGroups={groups}

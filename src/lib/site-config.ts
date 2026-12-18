@@ -9,6 +9,7 @@
 import type en from "../../messages/en.json";
 import type { PhotoId } from "./content/photos";
 import type { Locale } from "@/i18n/routing";
+import { brand } from "@/lib/brand/brand";
 
 /** Keys must exist in messages (checked by typecheck). */
 export type LinkKey = keyof typeof en.Site.links;
@@ -247,7 +248,7 @@ export const SUPPORT_HREF =
  * present, plausible, and unfetchable by every social scraper. Texts that leave
  * the site (a drafted proposal) link back with it too.
  */
-export const SITE_URL = process.env.NEXT_PUBLIC_APP_URL || "https://solon.orangecat.ch";
+export const SITE_URL = brand.url;
 
 /**
  * Pages whose words have been translated. Every other page still shows its
@@ -343,4 +344,4 @@ export function isHeaderOverPhoto(pathname: string): boolean {
  * Where a message to the people behind Solon arrives. An @orangecat.ch apex
  * address — the only domain on the box that receives mail.
  */
-export const CONTACT_EMAIL = "cato@orangecat.ch";
+export const CONTACT_EMAIL = String(brand.contactEmail);

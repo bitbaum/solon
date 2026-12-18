@@ -5,6 +5,7 @@ import { SiteLink } from "./site-link";
 import SupportSolon from "@/components/site/support-solon";
 import { ECOSYSTEM_PILLARS, SOLON_GITHUB_URL } from "@/lib/config/ecosystem";
 import { CONTACT_EMAIL, SITE_SECTIONS } from "@/lib/site-config";
+import { brand } from "@/lib/brand/brand";
 
 /**
  * The whole site, one scroll away: sitekit's footer (`@bitbaum/sitekit`
@@ -22,7 +23,7 @@ export default function Footer() {
     <div className="solon-chrome solon-footer">
       <SiteFooter
         appearance="application"
-        chrome={{ name: "Solon", tagline: t("tagline"), footerNote: t("tagline") }}
+        chrome={{ name: brand.name, tagline: t("tagline"), footerNote: t("tagline") }}
         brand={<Logo size="sm" />}
         brandColumn
         footerColumns={5}

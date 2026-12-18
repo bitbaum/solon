@@ -3,14 +3,16 @@
  * whose header sits over a dark photograph, a section page) at five widths,
  * light and dark, with the menu or a panel closed and open, plus the footer.
  * CI uploads the folder as an artifact, so a change to the chrome is judged
- * on the real pages, not on a test's assertions alone.
+ * on the real pages, not on a test's assertions alone. Each page's <head>
+ * (title, description, share card, canonical, icons, manifest) is written
+ * beside them as head-<page>.txt, to compare with the live site's.
  *
  *   node scripts/chrome-screenshots.mjs [base-url] [out-dir]
  *
  * It also runs against the live site, for the "before" of a change: the
  * selectors try sitekit's masthead first and the old hand-built header after.
  */
-import { mkdirSync } from "node:fs";
+import { mkdirSync, writeFileSync } from "node:fs";
 import { chromium } from "@playwright/test";
 
 const base = process.argv[2] ?? process.env.BASE_URL ?? "http://localhost:3000";
@@ -50,6 +52,17 @@ for (const scheme of ["light", "dark"]) {
       await page.goto(base + path, { waitUntil: "networkidle", timeout: 60_000 });
       await page.waitForTimeout(500);
       await page.screenshot({ path: `${out}/${name}-closed.png` });
+      if (scheme === "light" && width === WIDTHS[0]) {
+        const head = await page.evaluate(() =>
+          [...document.head.querySelectorAll("title, meta, link")]
+            .map((el) => el.outerHTML)
+            .filter((tag) =>
+              /<title|description|og:|twitter:|canonical|icon|manifest|alternate/.test(tag),
+            )
+            .join("\n"),
+        );
+        writeFileSync(`${out}/head-${slug}.txt`, `${head}\n`);
+      }
       const opened = await clickFirstVisible(page, [
         // A phone or tablet: the menu.
         "header .sk-grouped-menu--narrow > summary",
