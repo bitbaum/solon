@@ -197,6 +197,44 @@ export const SITE_LINKS: NavLink[] = [
 /** The header's top level: one entry per panel. */
 export const PRIMARY_NAV = MENU.map(({ key, href }) => ({ key, href }));
 
+export interface NavGroup {
+  key: SectionKey;
+  /** A header panel on a wide screen (one of MENU); the others are in the narrow menu only. */
+  panel: boolean;
+  href?: string;
+  children: NavLink[];
+  feature?: MenuSection["feature"];
+}
+
+/**
+ * What the header renders (sitekit's masthead, one list for both widths):
+ * every section of SITE_SECTIONS in its order, each page once. A MENU section
+ * is a panel and leads with MENU's pages, followed by the rest of its
+ * namesake's; a page MENU already placed elsewhere is not repeated. On a wide
+ * screen only the panels show (globals.css hides the groups after MENU's
+ * four); at 1100px and below the menu lists them all, so a phone still reaches
+ * every page from it.
+ */
+export const NAV_GROUPS: NavGroup[] = (() => {
+  const inMenu = new Set(MENU.flatMap((s) => s.children.map((l) => l.href)));
+  const seen = new Set<string>();
+  const once = (links: NavLink[]) =>
+    links.filter((l) => !seen.has(l.href) && Boolean(seen.add(l.href)));
+  return SITE_SECTIONS.map((section) => {
+    const menu = MENU.find((m) => m.key === section.key);
+    const rest = section.children.filter((l) => !inMenu.has(l.href));
+    return menu
+      ? {
+          key: menu.key,
+          panel: true,
+          href: menu.href,
+          feature: menu.feature,
+          children: once([...menu.children, ...rest]),
+        }
+      : { key: section.key, panel: false, children: once(rest) };
+  }).filter((group) => group.children.length > 0);
+})();
+
 export const HIRE_HREF = "/hire";
 
 /** Solon's own OrangeCat project, at its pay section: support runs through OrangeCat. */

@@ -156,7 +156,10 @@ test("the header fits on one line at 1440px", async ({ page }) => {
   expect(headerHeight).toBeLessThanOrEqual(navHeight + 1);
   const header = page.locator("header").first();
   for (const item of PRIMARY_NAV) {
-    const trigger = header.getByRole("button", { name: en.Site.sections[item.key] });
+    const trigger = header
+      .locator(".sk-panel > summary")
+      .filter({ hasText: en.Site.sections[item.key] })
+      .first();
     // One line of text. The trigger's own height cannot say so any more: it
     // is a 44px touch target (nav contract rule 3), and two lines of 12px
     // text fit inside that. Count the label's line boxes instead.
@@ -219,22 +222,27 @@ test.describe("phones", () => {
 
   test("the menu opens and lists the site", async ({ page }) => {
     await page.goto("/", { waitUntil: "domcontentloaded" });
-    const menu = page.locator("#site-menu");
-    // The page may not have hydrated yet at domcontentloaded, so a first click
-    // can land on inert HTML. Click only while the menu is still closed.
+    // sitekit's grouped menu, a native <details>. Hydrating closes every menu
+    // (MenuDismiss), so click only while it is still closed.
+    const menu = page.locator("header .sk-grouped-menu");
+    const sheet = menu.locator(".sk-grouped-panel");
     await expect(async () => {
-      if (!(await menu.isVisible())) await page.getByRole("button", { name: "Open menu" }).click();
-      await expect(menu).toBeVisible({ timeout: 1_000 });
+      if (!(await sheet.isVisible())) await menu.locator("summary").click();
+      await expect(sheet).toBeVisible({ timeout: 1_000 });
     }).toPass({ timeout: 20_000 });
-    const box = await menu.boundingBox();
     // It must cover the screen below the header, not collapse inside it.
+    const box = await sheet.boundingBox();
     expect(box?.height ?? 0).toBeGreaterThan(400);
-    await expect(menu.getByRole("link", { name: "Hire Solon" }).first()).toBeVisible();
-    // The rest of the site is folded by section (only the current one opens),
-    // so the menu fits a phone: a section opens, and its pages are there.
-    await expect(menu.getByRole("link", { name: "Security" })).toBeHidden();
-    await menu.locator("summary").filter({ hasText: "Platform" }).first().click();
-    await expect(menu.getByRole("link", { name: "Security" })).toBeVisible();
+    // Every page of the site map is in it, the explainers and the use cases too,
+    // and so are Hire and the languages.
+    await expect(sheet.getByRole("link", { name: /^Security/ })).toBeAttached();
+    await expect(sheet.getByRole("link", { name: /^Network states/ })).toBeAttached();
+    await expect(sheet.getByRole("link", { name: "Hire Solon" })).toBeAttached();
+    await expect(sheet.getByRole("button", { name: "Deutsch" })).toBeAttached();
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth - window.innerWidth,
+    );
+    expect(overflow).toBeLessThanOrEqual(0);
   });
 });
 

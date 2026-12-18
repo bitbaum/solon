@@ -136,10 +136,8 @@
     "accountIntro": "有了 Solon 账户，您就可以加入组织、提出提案和投票。只需一个电子邮件地址和密码，或一个通行密钥；如果您有 OrangeCat 账户，一键即可登录。"
   },
   "Nav": {
-    "home": "Solon — 首页",
     "main": "主导航",
-    "openMenu": "打开菜单",
-    "closeMenu": "关闭菜单",
+    "menu": "菜单",
     "hire": "委托 Solon",
     "signIn": "登录",
     "account": "账户",
@@ -148,8 +146,6 @@
     "themeLight": "浅色",
     "themeDark": "深色",
     "themeSystem": "跟随设备",
-    "overview": "概览",
-    "featured": "精选",
     "find": "查找"
   },
   "Footer": {

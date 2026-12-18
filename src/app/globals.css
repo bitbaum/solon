@@ -223,12 +223,6 @@ body {
   .band.dark {
     background-color: hsl(var(--surface-public));
   }
-
-  /* The header, once the page has scrolled past the first screen. */
-  .header-solid {
-    background-color: hsl(var(--surface-page) / 0.92);
-    backdrop-filter: blur(12px);
-  }
 }
 
 /*
@@ -284,12 +278,194 @@ body {
     visibility: hidden;
   }
 }
-/* The plan cards (/pricing) are sitekit's PlanTable; its --sk-* read Solon's tokens, so it follows the theme. */
-.solon-plans {
+/*
+ * sitekit draws the plan cards (/pricing, PlanTable), the header and the
+ * footer (src/components/ui/navigation.tsx, footer.tsx). Its --sk-* read
+ * Solon's tokens here, so all three follow the theme. Unlayered, like
+ * sitekit's own stylesheet, so these rules outrank it where they must.
+ */
+.solon-plans,
+.solon-chrome {
   --sk-fg: hsl(var(--text-primary));
   --sk-muted: hsl(var(--text-secondary));
   --sk-line: hsl(var(--border-default));
-  --sk-surface: hsl(var(--surface-base));
   --sk-radius: var(--radius-surface);
   --sk-font: inherit;
+}
+.solon-plans {
+  --sk-surface: hsl(var(--surface-base));
+}
+/* A wrapper that draws no box: the masthead inside stays sticky against the page. */
+.solon-chrome {
+  display: contents;
+  --sk-bg: hsl(var(--surface-page));
+  --sk-raised: hsl(var(--surface-hover));
+  --sk-focus: hsl(var(--text-primary));
+  --sk-width: var(--shell-max);
+  --sk-gutter: 1rem;
+  --sk-header-height: var(--public-nav-height);
+  --sk-mobile-header-height: var(--public-nav-height);
+  --sk-footer-gap: 0;
+}
+/* The gutters of .section-shell, so the header lines up with the page under it. */
+@media (min-width: 640px) {
+  .solon-chrome {
+    --sk-gutter: 1.5rem;
+  }
+}
+@media (min-width: 1024px) {
+  .solon-chrome {
+    --sk-gutter: 2rem;
+  }
+}
+
+/*
+ * The masthead is transparent until the reader scrolls (FullBleed `under`
+ * slides a page's photograph beneath it) and solid once they do or a panel or
+ * the menu is open. The solid fill is a pseudo-element: a backdrop-filter on
+ * the header itself would make it the containing block of the Find palette's
+ * fixed overlay, which would then open inside the header.
+ */
+.solon-chrome .sk-masthead {
+  background: transparent;
+  border-bottom-color: transparent;
+}
+.solon-chrome .sk-masthead::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: hsl(var(--surface-page) / 0.92);
+  backdrop-filter: blur(12px);
+  opacity: 0;
+  transition: opacity 300ms;
+  pointer-events: none;
+}
+.solon-chrome.is-solid .sk-masthead::before,
+.solon-chrome .sk-masthead:has(details[open])::before {
+  opacity: 1;
+}
+.solon-chrome .sk-brand svg {
+  width: 1.75rem;
+  height: 1.75rem;
+}
+.solon-chrome .sk-account-actions {
+  gap: 1.5rem;
+}
+/* sitekit gap: one group list for both widths. The groups after MENU's four
+   (site-config.ts NAV_GROUPS) are for the narrow menu only. */
+.solon-chrome .sk-panel:nth-child(n + 5) {
+  display: none;
+}
+@media (min-width: 1100.02px) {
+  .solon-chrome .sk-panel-links {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 1.5rem;
+  }
+}
+
+/* Which control sits where: see `actions` in navigation.tsx. */
+.solon-act-lang-list,
+.solon-find-icon {
+  display: none;
+}
+.solon-find-icon {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+@media (max-width: 1100px) {
+  .solon-find-icon {
+    display: block;
+  }
+  .solon-find-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  /* The menu button at the end of the row, as before the move to sitekit. */
+  .solon-chrome .sk-grouped-menu {
+    order: 3;
+    margin-inline-start: 0.25rem;
+  }
+  .solon-chrome .sk-account-actions {
+    gap: 0.25rem;
+    margin-inline-start: 0;
+  }
+  .solon-chrome .sk-account-actions > :is(.solon-act-lang, .solon-act-theme, .solon-act-hire) {
+    display: none;
+  }
+  /* A name or a long "Sign in" must not push the row off a phone. */
+  .solon-chrome .sk-account-actions > .solon-act-auth {
+    max-width: 6.25rem;
+    overflow: hidden;
+  }
+  /* sitekit gap: the menu repeats the actions at 380px and below only; Solon's
+     phone menu has always held Hire, the languages and the theme. */
+  .solon-chrome .sk-grouped-panel {
+    display: flex;
+    flex-direction: column;
+  }
+  /* First in the menu, as before: Hire and the languages above the sections. */
+  .solon-chrome .sk-grouped-actions {
+    order: -1;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    margin-bottom: 1rem;
+    padding: 0.25rem 0.75rem 1.25rem;
+    border-bottom: 1px solid var(--sk-line);
+  }
+  .solon-chrome .sk-grouped-actions > :is(.solon-act-find, .solon-act-lang, .solon-act-auth) {
+    display: none;
+  }
+  .solon-chrome .sk-grouped-actions > .solon-act-lang-list {
+    display: block;
+  }
+}
+/* sitekit moves the row's controls out at 380px and below: the menu holds them all. */
+@media (max-width: 380px) {
+  .solon-chrome .sk-grouped-actions > :is(.solon-act-find, .solon-act-auth) {
+    display: block;
+  }
+}
+
+/* The footer is a band, a step off the page, as it was. */
+.solon-footer {
+  --sk-bg: hsl(var(--surface-base));
+}
+.dark .solon-footer {
+  --sk-bg: hsl(var(--surface-public));
+}
+/* Two columns on a phone are ~136px; «Abstimmungsverfahren» is wider, and one
+   word has no break point of its own. */
+.solon-footer .sk-footer-group a {
+  hyphens: auto;
+  overflow-wrap: anywhere;
+}
+/* sitekit gap: its footer puts every group in one row beside the note. Eight
+   groups make four columns, under the note, then beside it. */
+@media (min-width: 600.02px) {
+  .solon-footer .sk-footer-top {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .solon-footer .sk-footer nav.sk-footer-groups {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    row-gap: 2.5rem;
+  }
+}
+@media (min-width: 1024px) {
+  .solon-footer .sk-footer-top {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 4fr);
+  }
+}
+.solon-footer-extra {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 1.5rem;
+}
+.solon-footer-extra a:hover {
+  color: var(--sk-fg);
 }

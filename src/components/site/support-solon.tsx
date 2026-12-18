@@ -5,9 +5,10 @@ import { SUPPORT_HREF } from "@/lib/site-config";
  * "Support Solon": support runs THROUGH OrangeCat, so Solon holds no wallet address (and no
  * payment processor). The button opens Solon's OrangeCat project at its pay section.
  * The button is secondary: every page that carries this block already has a primary one.
+ * The footer says the same in its note, with the button in its last line.
  * TODO: switch to the supportkit in @bitbaum/kits once it is published.
  */
-export default function SupportSolon({ variant = "block" }: { variant?: "block" | "footer" }) {
+export default function SupportSolon() {
   const t = useTranslations("Support");
   const button = (
     <a
@@ -19,14 +20,6 @@ export default function SupportSolon({ variant = "block" }: { variant?: "block" 
       {t("button")}
     </a>
   );
-  if (variant === "footer")
-    return (
-      <div className="max-w-xs">
-        <div className="kicker">{t("title")}</div>
-        <p className="mt-4 text-sm text-fg-secondary">{t("footer")}</p>
-        <div className="mt-4">{button}</div>
-      </div>
-    );
   return (
     <aside aria-labelledby="support-solon" className="min-w-0 border-t border-strong pt-6">
       <h2 id="support-solon" className="text-2xl font-semibold text-fg-primary">

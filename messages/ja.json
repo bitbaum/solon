@@ -136,10 +136,8 @@
     "accountIntro": "Solonのアカウントがあれば、組織に参加し、提案し、投票できます。メールアドレスとパスワード、またはパスキーがあれば十分です。OrangeCatのアカウントをお持ちなら、ワンクリックでサインインできます。"
   },
   "Nav": {
-    "home": "Solon — ホーム",
     "main": "メイン",
-    "openMenu": "メニューを開く",
-    "closeMenu": "メニューを閉じる",
+    "menu": "メニュー",
     "hire": "Solonに依頼する",
     "signIn": "サインイン",
     "account": "アカウント",
@@ -148,8 +146,6 @@
     "themeLight": "ライト",
     "themeDark": "ダーク",
     "themeSystem": "端末の設定",
-    "overview": "概要",
-    "featured": "注目",
     "find": "探す"
   },
   "Footer": {

@@ -11,6 +11,7 @@ import path from "node:path";
 import {
   HIRE_HREF,
   MENU,
+  NAV_GROUPS,
   PRIMARY_NAV,
   SITE_LINKS,
   SITE_SECTIONS,
@@ -88,6 +89,32 @@ describe("PRIMARY_NAV", () => {
     // Six mega-menus wrapped the header onto two lines at 1440px. Three links
     // plus sign-in plus one call to action is the budget.
     expect(PRIMARY_NAV.length).toBeLessThanOrEqual(4);
+  });
+});
+
+describe("NAV_GROUPS", () => {
+  it("names every page of the site map once, so the narrow menu reaches all of them", () => {
+    const hrefs = NAV_GROUPS.flatMap((g) => g.children.map((l) => l.href));
+    expect(new Set(hrefs).size).toBe(hrefs.length);
+    expect(new Set(hrefs)).toEqual(new Set(SITE_LINKS.map((l) => l.href)));
+  });
+
+  it("opens with MENU's panels, in MENU's order, each leading with MENU's pages", () => {
+    // globals.css hides every group after the fourth on a wide screen.
+    expect(MENU).toHaveLength(4);
+    const panels = NAV_GROUPS.slice(0, MENU.length);
+    expect(panels.map((g) => g.key)).toEqual(MENU.map((m) => m.key));
+    expect(NAV_GROUPS.slice(MENU.length).every((g) => !g.panel)).toBe(true);
+    MENU.forEach((m, i) => {
+      expect(panels[i].panel).toBe(true);
+      expect(panels[i].href).toBe(m.href);
+      expect(panels[i].children.slice(0, m.children.length)).toEqual(m.children);
+    });
+  });
+
+  it("gives every page in it a one-line description", () => {
+    const links = NAV_GROUPS.flatMap((g) => g.children);
+    expect(links.filter((l) => !en.Site.desc[l.key]?.trim()).map((l) => l.key)).toEqual([]);
   });
 });
 

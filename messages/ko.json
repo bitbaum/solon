@@ -136,10 +136,8 @@
     "accountIntro": "Solon 계정이 있으면 조직에 가입하고, 제안하고, 투표할 수 있습니다. 이메일 주소와 비밀번호, 또는 패스키만 있으면 됩니다. OrangeCat 계정이 있다면 클릭 한 번으로 로그인합니다."
   },
   "Nav": {
-    "home": "Solon — 홈",
     "main": "메인",
-    "openMenu": "메뉴 열기",
-    "closeMenu": "메뉴 닫기",
+    "menu": "메뉴",
     "hire": "Solon에 맡기기",
     "signIn": "로그인",
     "account": "계정",
@@ -148,8 +146,6 @@
     "themeLight": "라이트",
     "themeDark": "다크",
     "themeSystem": "기기 설정",
-    "overview": "개요",
-    "featured": "추천",
     "find": "찾기"
   },
   "Footer": {
