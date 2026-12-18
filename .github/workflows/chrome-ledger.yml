@@ -4,8 +4,9 @@
 # The evidence for a parity ledger when the chrome changes, so it runs only
 # on demand: by hand (workflow_dispatch), or on a pull request that carries
 # the `ledger` label. Never on every push: it is a build and ~70 screenshots.
-# `next build` is hermetic (see ci.yml), so no database is needed; data pages
-# show their fallbacks, which is fine for the chrome around them.
+# A fresh, migrated database, as in ci.yml's integration job: without one the
+# sign-in control is hidden (src/lib/auth authEnabled) and the header would be
+# photographed without it. Data pages show their empty states.
 name: Chrome ledger
 
 on:
@@ -22,7 +23,22 @@ jobs:
     if: github.event_name == 'workflow_dispatch' || contains(github.event.pull_request.labels.*.name, 'ledger')
     runs-on: ubuntu-latest
     timeout-minutes: 25
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: ci
+          POSTGRES_PASSWORD: ci
+          POSTGRES_DB: ci
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U ci"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
     env:
+      DATABASE_URL: postgres://ci:ci@localhost:5432/ci
       AUTH_SECRET: ci-render-check-secret-not-a-real-one
       AUTH_URL: http://localhost:3000
     steps:
@@ -37,6 +53,9 @@ jobs:
 
       - name: Install
         run: pnpm install --frozen-lockfile
+
+      - name: Migrate
+        run: pnpm exec drizzle-kit migrate
 
       - name: Build
         run: pnpm run build

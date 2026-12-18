@@ -71,9 +71,14 @@ export default function FindPalette({
     return () => window.removeEventListener("keydown", onKey);
   }, []);
 
+  // Focus goes to the field on opening and back to the button on closing,
+  // never on the first render: that took the page's focus on every load and
+  // drew the button's focus ring before anyone had touched it.
+  const wasOpen = useRef(false);
   useEffect(() => {
     if (open) input.current?.focus();
-    else opener.current?.focus({ preventScroll: true });
+    else if (wasOpen.current) opener.current?.focus({ preventScroll: true });
+    wasOpen.current = open;
   }, [open]);
 
   const needle = fold(q.trim());
