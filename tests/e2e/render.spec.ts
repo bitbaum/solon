@@ -227,7 +227,7 @@ test.describe("phones", () => {
     const menu = page.locator("header .sk-grouped-menu");
     const sheet = menu.locator(".sk-grouped-panel");
     await expect(async () => {
-      if (!(await sheet.isVisible())) await menu.locator("summary").click();
+      if (!(await sheet.isVisible())) await menu.locator(":scope > summary").click();
       await expect(sheet).toBeVisible({ timeout: 1_000 });
     }).toPass({ timeout: 20_000 });
     // It must cover the screen below the header, not collapse inside it.
