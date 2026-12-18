@@ -9,6 +9,20 @@ const panel = (page: Page, label: string) =>
     .filter({ has: page.locator("summary", { hasText: label }) })
     .first();
 
+/**
+ * Open a panel. Hydrating closes every menu (sitekit's MenuDismiss), so a click
+ * that lands before it is undone: click only while the sheet is still hidden.
+ */
+async function openPanel(page: Page, label: string) {
+  const details = panel(page, label);
+  const sheet = details.locator(".sk-panel-sheet");
+  await expect(async () => {
+    if (!(await sheet.isVisible())) await details.locator("summary").click();
+    await expect(sheet).toBeVisible({ timeout: 1_000 });
+  }).toPass({ timeout: 20_000 });
+  return { details, sheet };
+}
+
 test.describe("Header & Footer", () => {
   test.use({ viewport: { width: 1440, height: 900 } });
 
@@ -19,11 +33,8 @@ test.describe("Header & Footer", () => {
     await expect(page.locator("header").getByRole("link", { name: en.Nav.hire })).toBeVisible();
 
     for (const section of MENU) {
-      const details = panel(page, en.Site.sections[section.key]);
-      const sheet = details.locator(".sk-panel-sheet");
-      await details.locator("summary").click();
+      const { details, sheet } = await openPanel(page, en.Site.sections[section.key]);
       await expect(details).toHaveAttribute("open", "");
-      await expect(sheet).toBeVisible();
       for (const link of section.children) {
         await expect(
           sheet.getByRole("link", { name: new RegExp(`^${en.Site.links[link.key]}`) }).first(),
@@ -46,14 +57,12 @@ test.describe("Header & Footer", () => {
 
   test("a link in a panel navigates and closes the panel", async ({ page }) => {
     await page.goto("/", { waitUntil: "networkidle" });
-    const details = panel(page, en.Site.sections.governance);
-    await details.locator("summary").click();
-    await details
-      .locator(".sk-panel-sheet")
+    const { sheet } = await openPanel(page, en.Site.sections.governance);
+    await sheet
       .getByRole("link", { name: new RegExp(`^${en.Site.links.decisions}`) })
       .first()
       .click();
     await expect(page).toHaveURL(/\/proposals$/);
-    await expect(details.locator(".sk-panel-sheet")).toBeHidden();
+    await expect(sheet).toBeHidden();
   });
 });
