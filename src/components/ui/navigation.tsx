@@ -120,8 +120,8 @@ export default function Navigation({
   // pinned (never moved into the phone sheet). The bar's actions are the
   // language select, the theme and Hire; on a phone only the theme stays in
   // the bar (`barActionsNarrow="measure"`, while it fits). The phone sheet
-  // has its own list (`sheetActions`, first): Hire, every language as a
-  // button, the theme.
+  // has its own list (`sheetActions`, first): Hire, Sign in, every language
+  // as a button, the theme.
   const search = (
     <FindPalette entries={findEntries}>
       <svg viewBox="0 0 24 24" className="h-5 w-5 lg:hidden" fill="none" aria-hidden="true">
@@ -131,11 +131,6 @@ export default function Navigation({
       <span className="sr-only lg:not-sr-only">{t("find")}</span>
     </FindPalette>
   );
-  const hire = (
-    <Link href={HIRE_HREF} className="btn-frame min-h-11 w-full px-5">
-      {t("hire")}
-    </Link>
-  );
   const actions = (
     <>
       <span className="max-sm:hidden">
@@ -144,12 +139,27 @@ export default function Navigation({
       <span>
         <ThemeToggle labels={themeLabels} />
       </span>
-      <span className="max-sm:hidden">{hire}</span>
+      <span className="max-sm:hidden">
+        <Link href={HIRE_HREF} className="btn-frame min-h-11 w-full px-5">
+          {t("hire")}
+        </Link>
+      </span>
     </>
   );
+  // The phone sheet, as Solon's own phone menu was: Hire filled, Sign in
+  // outlined under it, both full width.
   const sheetActions = (
     <>
-      <span>{hire}</span>
+      <span>
+        <Link href={HIRE_HREF} className="btn-frame-accent w-full">
+          {t("hire")}
+        </Link>
+      </span>
+      {authEnabled && (
+        <span>
+          <AuthControl compact />
+        </span>
+      )}
       <span>
         <LanguageSwitcher list />
       </span>
@@ -177,6 +187,7 @@ export default function Navigation({
         sheetActionsPlacement="top"
         barActionsNarrow="measure"
         foldGroups
+        chevrons="solid"
         sheetClose={false}
         search={search}
         pinned={authEnabled ? <AuthControl /> : undefined}
