@@ -237,8 +237,10 @@ test.describe("phones", () => {
     // and so are Hire and the languages.
     await expect(sheet.getByRole("link", { name: /^Security/ })).toBeAttached();
     await expect(sheet.getByRole("link", { name: /^Network states/ })).toBeAttached();
-    await expect(sheet.getByRole("link", { name: "Hire Solon" })).toBeAttached();
-    await expect(sheet.getByRole("button", { name: "Deutsch" })).toBeAttached();
+    // Hire and the languages are in it, shown, not only in the markup.
+    const actions = sheet.locator(".sk-grouped-actions");
+    await expect(actions.getByRole("link", { name: "Hire Solon" })).toBeVisible();
+    await expect(actions.getByRole("button", { name: "Deutsch" })).toBeVisible();
     const overflow = await page.evaluate(
       () => document.documentElement.scrollWidth - window.innerWidth,
     );
