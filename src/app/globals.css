@@ -340,6 +340,15 @@ body {
 .solon-chrome .sk-masthead-row:has(> .sk-search) > .sk-account-actions {
   margin-inline-start: 0;
 }
+/* The controls stand apart as they did (gap-6), Sign in clear of the language. */
+.solon-chrome .sk-account-actions {
+  gap: 1.5rem;
+}
+@media (min-width: 600.02px) {
+  .solon-chrome .sk-pinned {
+    margin-inline-end: 1rem;
+  }
+}
 /* sitekit gap: one group list for both widths. The groups after MENU's four
    (site-config.ts NAV_GROUPS) are for the phone sheet only. */
 .solon-chrome .sk-panel:nth-child(n + 5) {

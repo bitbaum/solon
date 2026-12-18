@@ -68,11 +68,23 @@ export default function Navigation({
     return () => document.removeEventListener("toggle", onToggle, true);
   }, []);
 
+  // The section the reader is in opens the phone sheet, large, before the
+  // rest: as the old phone menu opened the reader's own section first. The
+  // page's own link, or failing that the longest one it lies under, decides.
+  const here = sitePath(pathname);
+  const owner = NAV_GROUPS.flatMap((g) =>
+    g.children
+      .map((l) => sitePath(l.href))
+      .filter((path) => path !== "" && (here === path || here.startsWith(`${path}/`)))
+      .map((path) => ({ key: g.key, length: path.length })),
+  ).sort((a, b) => b.length - a.length)[0]?.key;
+
   const groups: SiteNavLinkGroup[] = NAV_GROUPS.map((group) => {
     const feature = group.feature;
     const photo = feature ? PHOTOS[feature.photo].image : null;
     return {
       label: site(`sections.${group.key}`),
+      primary: group.key === owner,
       items: group.children.map((link) => ({
         path: sitePath(link.href),
         label: site(`links.${link.key}`),
