@@ -74,7 +74,7 @@
     "@bitbaum/mail-kit": "0.4.1",
     "@bitbaum/paykit": "^0.7.0",
     "@bitbaum/searchkit": "^0.2.4",
-    "@bitbaum/sitekit": "^0.13.5",
+    "@bitbaum/sitekit": "^0.13.6",
     "@bitbaum/writingkit": "^0.6.0",
     "@fleet/design-tokens": "npm:@bitbaum/design-tokens@^1.9.1",
     "@modelcontextprotocol/sdk": "^1.32.2",
