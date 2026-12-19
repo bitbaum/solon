@@ -3,11 +3,17 @@ import { ArticleBody } from "@bitbaum/bip-kit/react";
 import { BarChart } from "@bitbaum/chartkit/react";
 import ArticleDiagram from "./article-diagram";
 
-type ChartBlock = Extract<ContentBlock, { type: "chart" }>;
+/** A chart block whose spec parsed. bip-kit >=0.12 keeps an unparseable one with `spec: null`. */
+type ChartBlock = Extract<ContentBlock, { type: "chart" }> & {
+  spec: NonNullable<Extract<ContentBlock, { type: "chart" }>["spec"]>;
+};
 
-/** A one-series bar chart is drawn by Solon's own charts; anything else keeps bip-kit's. */
+/**
+ * A one-series bar chart is drawn by Solon's own charts; anything else keeps
+ * bip-kit's, including a chart whose spec did not parse (bip-kit shows that).
+ */
 const ownChart = (b: ContentBlock): b is ChartBlock =>
-  b.type === "chart" && b.spec.kind === "bar" && b.spec.series.length === 1;
+  b.type === "chart" && b.spec !== null && b.spec.kind === "bar" && b.spec.series.length === 1;
 
 /**
  * A long-form article (the blog, the whitepaper) in Solon's own look: the
