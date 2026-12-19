@@ -46,6 +46,9 @@ export const ACT_ALIASES: readonly ActAlias[] = [
   { jurisdiction: "CH", authority: "ch", number: "822.11", abbreviations: ["ArG", "LTr", "LL"] },
   { jurisdiction: "CH", authority: "ch", number: "173.110", abbreviations: ["BGG", "LTF"] },
   { jurisdiction: "CH", authority: "ch", number: "235.1", abbreviations: ["DSG", "LPD"] },
+  // Added 2026-12-16 for law drafts: its Fedlex title ends "(Betäubungsmittelgesetz, BetmG)",
+  // which the title fallback does not read.
+  { jurisdiction: "CH", authority: "ch", number: "812.121", abbreviations: ["BetmG", "LStup"] },
   // Liechtenstein (LR). ABGB, ZPO and StGB number their provisions in §.
   { jurisdiction: "LI", authority: "li", number: "216.0", abbreviations: ["PGR"] },
   { jurisdiction: "LI", authority: "li", number: "210.0", abbreviations: ["ABGB"] },

@@ -25,6 +25,14 @@ export function founderRule(env: Record<string, string | undefined> = process.en
   return { founderActorId: raw ? raw : null };
 }
 
+/** Is this the founder the deployment names? False when none is named. */
+export function isFounder(
+  actorId: string | null | undefined,
+  rule: FounderRule = founderRule(),
+): boolean {
+  return Boolean(actorId) && rule.founderActorId === actorId;
+}
+
 export type GenesisVerdict =
   /** This identity may claim the seat. */
   | { allowed: true }

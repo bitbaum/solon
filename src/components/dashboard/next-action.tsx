@@ -8,6 +8,7 @@ import { organizations, proposals, votes, votingSessions } from "@/lib/db/schema
 import { genesisOpen } from "@/lib/domain/membership";
 import { founderRule, genesisVerdict } from "@/lib/domain/founder";
 import { orgBySlug } from "@/lib/domain/org";
+import { publicProposals } from "@/lib/domain/law-visibility";
 
 interface NextStep {
   headline: string;
@@ -94,6 +95,7 @@ async function nextStep(orgSlug: string): Promise<NextStep> {
   const draft = await db.query.proposals.findFirst({
     where: and(
       eq(proposals.status, "DRAFT"),
+      publicProposals,
       inArray(
         proposals.organizationId,
         db
