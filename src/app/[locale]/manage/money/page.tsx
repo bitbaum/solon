@@ -2,6 +2,7 @@ import { count } from "drizzle-orm";
 import type { MoneyFigure } from "@bitbaum/adminkit";
 import { Money } from "@bitbaum/adminkit/react";
 import { Link } from "@/i18n/navigation";
+import { brand } from "@/lib/brand/brand";
 import { OfficeFrame, BASE, gate } from "@/components/manage/office";
 import { TIERS } from "@/lib/config/plans";
 import { db } from "@/lib/db/client";
@@ -39,6 +40,11 @@ export default async function ManageMoney() {
             title: "Plans and prices",
             body: "What each tier costs and what it gives; paid tiers open from the waitlist.",
             href: "/pricing",
+          },
+          {
+            title: "Spending safety",
+            body: `Can anything cost ${brand.name} money today? Every way it could run up a bill, and its switch.`,
+            href: "/manage/money/safety",
           },
           {
             title: "The treasury",
