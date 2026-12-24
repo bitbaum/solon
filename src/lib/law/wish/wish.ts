@@ -3,17 +3,16 @@
  * person has: change it here, go where it is already so, or build it with
  * others (design: docs/design/2026-12-three-choices.md).
  *
- * This file is the pure half: the one question the model is asked, and what of
- * its reply is believed. A rule it points at is shown only as the provision
- * read from the law, and only when that text speaks of the subject; a place it
- * names is said to be its general knowledge until a sentence on a page proves
- * it, and is taken away when a page says otherwise.
+ * This file is the pure half: the two questions a model is asked, and what of
+ * its replies is believed. The first says who decides and where to look. The
+ * second only chooses, by number, among provisions read from the law and
+ * sentences read from an encyclopedia. Nothing is told from the model's memory
+ * about another place: asked for that, it said a 2016 law of Bahrain had freed
+ * protests from permission, and nothing says so (2026-12-24).
  */
 import type { ChatMessage } from "@bitbaum/ai-kit";
-import { countryOf } from "@/lib/config/world/countries";
+import { COUNTRIES, countryOf } from "@/lib/config/world/countries";
 import type { ProvisionHit } from "../search";
-
-export const WISH_MAX = 300;
 
 /** An authority whose law applies where the person lives, nearest first. */
 export interface Level {
@@ -38,19 +37,6 @@ export interface WishPlan {
   /** Encyclopedia articles about the subject here, and comparing countries on it. */
   here: string[];
   elsewhere: string[];
-  /** Where the model holds it to be already so. */
-  places: Candidate[];
-}
-
-export interface Candidate {
-  name: string;
-  /** Its English name, to find it on a page. */
-  english: string;
-  country: string;
-  status: (typeof STATUSES)[number];
-  says: string;
-  /** Words a sentence that proves it would use. */
-  proof: string[];
 }
 
 export interface WishRule {
@@ -72,8 +58,8 @@ export const STATUSES = ["legal", "conditions", "tolerated"] as const;
 export interface Elsewhere {
   name: string;
   says: string;
-  /** The sentence that shows it; absent while it is only what the model knows. */
-  source?: Sourced;
+  /** The sentence that shows it. */
+  source: Sourced;
   /** ISO 3166-1 alpha-2, for the place's page. */
   country: string;
   status: (typeof STATUSES)[number];
@@ -83,7 +69,7 @@ export type WishEvent =
   | { type: "step"; step: "who" | "law" }
   | { type: "who"; goal: string; decides: string; name: string; why: string }
   | { type: "rules"; rules: WishRule[]; found: Sourced[] }
-  | { type: "elsewhere"; places: Elsewhere[]; checked: boolean }
+  | { type: "elsewhere"; places: Elsewhere[] }
   | { type: "done" }
   | { type: "error" };
 
@@ -121,23 +107,22 @@ export function planMessages(
   return [
     {
       role: "system",
-      content: `A person who lives in ${place} says what they want to be different. Say who decides it, where the rule is, and where in the world it is already so. ${DATA} Reply with JSON only:
-{"goal":"","decides":"","why":"","refs":[{"act":"","article":""}],"acts":[""],"words":[""],"subject":[""],"here":[""],"elsewhere":[""],"places":[{"name":"","english":"","country":"PT","status":"legal","says":"","proof":[""]}]}
+      content: `A person who lives in ${place} says what they want to be different. Say who decides it and where the rule is. ${DATA} Reply with JSON only:
+{"goal":"","decides":"","why":"","refs":[{"act":"","article":""}],"acts":[""],"words":[""],"subject":[""],"here":[""],"elsewhere":[""]}
 
 Whose law applies there, nearest first:
 ${levels.map((l) => `- ${l.key}: ${l.name}`).join("\n")}
 
 - goal: the wish in 2 to 6 words, in ${language}.
 - decides: the ONE key from the list whose law makes the rule in question. Drugs, crime, marriage and income tax are usually the country's; dogs, parking, parks and opening hours are often the town's or the region's.
-- why: two short sentences in ${language}, in plain words a child understands: what the law says about it there today, and who can change that. If a nearer level can do something about it, say what.
+- why: two short sentences in ${language}, in plain words a child understands: whether it is allowed there today, and who can change that. No dates, hours, numbers or cases: you may misremember them. If a nearer level can do something about it, say what.
 - refs: up to 3 provisions of that authority that hold the rule: the act's official number (Swiss SR number such as 812.121) or official abbreviation, and the article number. Empty if unsure.
 - acts: 1 or 2 distinctive words from the title of the act, in the language that law is written in.
 - words: 2 to 5 stems the rule itself uses, in the language that law is written in, most specific first. Never an abbreviation with a second meaning.
 - subject: 2 to 5 single English words naming the subject, most specific first.
 - here: 1 title of an English Wikipedia article about the subject in that country.
-- elsewhere: 3 titles of English Wikipedia articles comparing countries on the subject ("Legal status of psychedelic drugs", "Sunday shopping", "Hijab by country").
-- places: 4 to 6 places where it is already so, or closest to it, freest first; not where the person lives, nor where it is forbidden or the rule has been reversed. name in ${language}; english: its English name; country: ISO 3166-1 alpha-2; status: "legal" when plainly so, "conditions" when only with a licence, a limit or for some people, "tolerated" when against the law but not punished; says: one short sentence in ${language}, what exactly holds there; proof: 2 or 3 single English words a sentence proving it would use (decriminalized, permitted, abolished).
-- elsewhere and places stay empty if the wish is not about something places decide differently, or if it would let someone harm a child or another person against their will.`,
+- elsewhere: 3 titles of English Wikipedia articles that say how it is in many countries ("Legal status of psychedelic drugs", "Sunday shopping", "Hijab by country").
+- elsewhere stays empty if the wish is not about something places decide differently, or if it would let someone harm a child or another person against their will.`,
     },
     { role: "user", content: `<<<${wish}>>>` },
   ];
@@ -162,18 +147,6 @@ export function planFrom(text: string, levels: readonly Level[]): WishPlan | nul
     subject: list(raw.subject, 5, 40),
     here: list(raw.here, 1, 100),
     elsewhere: list(raw.elsewhere, 3, 100),
-    places: rows(raw.places)
-      .flatMap((r): Candidate[] => {
-        const name = clean(r.name, 80);
-        const english = clean(r.english, 80);
-        const country = countryOf(clean(r.country, 2))?.a2;
-        const status = STATUSES.find((s) => s === r.status);
-        const says = clean(r.says, 300);
-        return name && english.length >= 3 && country && status && says
-          ? [{ name, english, country, status, says, proof: list(r.proof, 3, 30) }]
-          : [];
-      })
-      .slice(0, 6),
   };
 }
 
@@ -183,27 +156,26 @@ const speaks = (text: string, words: readonly string[]) => {
   return words.some((w) => low.includes(stem(w)));
 };
 
-/** The provisions read that speak of the subject: an article number the model misremembered does not. */
-export function rulesFrom(plan: WishPlan, hits: readonly ProvisionHit[]): WishRule[] {
+/** The provisions read that speak of the subject, each once: an article number misremembered does not. */
+export function aboutSubject(plan: WishPlan, hits: readonly ProvisionHit[]): ProvisionHit[] {
   const seen = new Set<string>();
-  return hits
-    .filter((h) => speaks(`${h.heading} ${h.text}`, plan.words))
-    .filter((h) => !seen.has(`${h.actId}#${h.path}`) && !!seen.add(`${h.actId}#${h.path}`))
-    .slice(0, 2)
-    .map((h) => ({
-      title: h.title ?? h.systematicNumber ?? "",
-      heading: h.heading,
-      text: h.text.slice(0, 700),
-      actId: h.actId,
-      path: h.path,
-    }));
+  return hits.filter((h) => {
+    const id = `${h.actId}#${h.path}`;
+    return (
+      speaks(`${h.heading} ${h.text}`, [...plan.words, ...plan.subject]) &&
+      !seen.has(id) &&
+      !!seen.add(id)
+    );
+  });
 }
 
-export interface Page {
-  url: string;
-  title: string;
-  text: string;
-}
+const ruleOf = (h: ProvisionHit): WishRule => ({
+  title: h.title ?? h.systematicNumber ?? "",
+  heading: h.heading,
+  text: h.text.slice(0, 700),
+  actId: h.actId,
+  path: h.path,
+});
 
 const names = (text: string, name: string) =>
   new RegExp(`(?<![A-Za-z])${name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?![A-Za-z])`, "i").test(
@@ -235,117 +207,141 @@ const siteOf = (url: string): string => {
   }
 };
 
-export interface Clue extends Sourced {
-  /** The place's number in the plan. */
-  place: number;
-}
-const CLUES = 3;
+const RULE_WORDS =
+  /\b(law|legal\w*|illegal\w*|allow\w*|permit\w*|prohibit\w*|bann\w*|decriminali\w*|tolerat\w*|requir\w*|mandatory|compulsory|optional|free to|right to|punish\w*|abolish\w*|repeal\w*|lifted|exempt\w*|without|no longer)\b/gi;
 
-/** The sentences that may show how it is in each place: the ones closest to the claim first. */
-export function cluesFor(plan: WishPlan, pages: readonly Page[]): Clue[] {
-  return plan.places.flatMap((p, place) =>
-    pages
-      .flatMap((page) => {
-        const about = speaks(page.title, plan.subject);
-        return sentencesOf(page.text)
-          .filter(
-            (x) =>
-              (names(x.text, p.english) || names(x.heading, p.english)) &&
-              (about || speaks(x.text, plan.subject)),
-          )
-          .map((x) => ({
-            place,
-            quote: x.text,
-            url: page.url,
-            site: siteOf(page.url),
-            weight:
-              p.proof.filter((w) => speaks(x.text, [w])).length * 2 +
-              Number(speaks(x.text, plan.subject)) +
-              new Set(x.text.toLowerCase().match(RULE_WORDS) ?? []).size,
-          }));
-      })
-      .filter((x) => x.weight >= 2)
-      .sort((a, b) => b.weight - a.weight)
-      .slice(0, CLUES)
-      .map(({ weight: _, ...clue }) => clue),
-  );
+/** An article read, as plain text. */
+export interface Page {
+  url: string;
+  title: string;
+  text: string;
 }
 
-export function checkMessages(wish: string, plan: WishPlan, clues: readonly Clue[]): ChatMessage[] {
+/** A sentence a page has, with the heading it stands under. */
+export interface Sentence extends Sourced {
+  heading: string;
+}
+const SENTENCES = 24;
+const PER_COUNTRY = 2;
+
+const COUNTRY = new RegExp(
+  `\\b(?:${COUNTRIES.map((c) => c.name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")})\\b`,
+);
+const placeIn = (text: string) =>
+  COUNTRY.exec(text)?.[0] ?? /\b[Ii]n (?:the )?([A-Z][a-z]+)/.exec(text)?.[1];
+
+/** The sentences that say most about the rule, across as many countries as the pages speak of. */
+export function sentencesAbout(pages: readonly Page[], subject: readonly string[]): Sentence[] {
+  const found = pages.flatMap((page) => {
+    const about = speaks(page.title, subject);
+    return sentencesOf(page.text).flatMap((x) => {
+      const weight = new Set(x.text.toLowerCase().match(RULE_WORDS) ?? []).size;
+      const speaking = speaks(x.text, subject);
+      if (weight === 0 || !(about || speaking)) return [];
+      const where = placeIn(x.heading) ?? placeIn(x.text);
+      return where
+        ? [
+            {
+              where,
+              weight: weight + Number(speaking),
+              heading: x.heading,
+              quote: x.text,
+              url: page.url,
+              site: siteOf(page.url),
+            },
+          ]
+        : [];
+    });
+  });
+  const taken = new Map<string, number>();
+  return found
+    .sort((a, b) => b.weight - a.weight)
+    .filter((x) => {
+      const n = taken.get(x.where) ?? 0;
+      taken.set(x.where, n + 1);
+      return n < PER_COUNTRY;
+    })
+    .slice(0, SENTENCES)
+    .map(({ heading, quote, url, site }) => ({ heading, quote, url, site }));
+}
+
+/** The second question: which of what was read answers the wish. */
+export function chooseMessages(
+  wish: string,
+  place: string,
+  country: string,
+  hits: readonly ProvisionHit[],
+  sentences: readonly Sentence[],
+  language: string,
+): ChatMessage[] {
   return [
     {
       role: "system",
-      content: `You check claims against sentences from an encyclopedia. ${DATA} Reply with JSON only: {"shown":[{"place":1,"by":"S1"}],"wrong":[2]}
-- shown: a place whose sentence plainly shows that what the person wants is so there today, or the claim about it; by: that sentence. A sentence that only shares words, or is about another subject or time, shows nothing.
-- wrong: a place whose sentence says the opposite of the claim.
-- Leave out every other place.`,
+      content: `A person in ${place} (${country}) wants something to be different. Choose, only from the numbered texts below, what answers them. ${DATA} Reply with JSON only:
+{"rules":["R1"],"why":"","places":[{"by":"S1","name":"","english":"","country":"PT","status":"legal","says":""}],"here":["S2"]}
+- rules: up to 2 provisions that stand in the way of the wish or would have to change, the main one first. Never one that only shares a word. Empty when none fits.
+- why: when there is a rule, two short plain sentences in ${language}: what that rule says today, only from its text, and who can change it. Otherwise "".
+- places: up to 6 places outside ${country} where a sentence plainly shows that what the person wants is so there today, or closer to it than in ${country}; the freest first. by: that sentence; name: the country, or the state or city, in ${language}; english: its name as the sentence or its heading writes it; country: ISO 3166-1 alpha-2; status: "legal" when plainly so, "conditions" when only with a limit, a licence or for some people, "tolerated" when against the law but not punished; says: one short sentence in ${language}, what holds there, only from the sentence. Leave out a place where it is forbidden, where the sentence is about something else, or where it says the rule was only proposed or was later reversed.
+- here: up to 2 sentences that say what the rule is in ${country}. Empty when there are none.
+- places stays empty if the wish would let someone harm a child or another person against their will.`,
     },
     {
       role: "user",
-      content: `The person wants: <<<${wish}>>>\n\n${plan.places
-        .map((p, i) => {
-          const own = clues.flatMap((c, n) =>
-            c.place === i ? [`  S${n + 1}: <<<${c.quote.slice(0, 350)}>>>`] : [],
-          );
-          return own.length ? `${i + 1}. ${p.english}: ${p.says}\n${own.join("\n")}` : "";
-        })
-        .filter(Boolean)
-        .join("\n")}`,
+      content: `The wish: <<<${wish}>>>\n\n${[
+        ...hits.map(
+          (h, i) =>
+            `[R${i + 1}] (${h.authority}) ${h.title ?? ""}, ${h.heading} <<<${h.text.slice(0, 450)}>>>`,
+        ),
+        ...sentences.map((x, i) => `[S${i + 1}] ${x.heading} <<<${x.quote.slice(0, 280)}>>>`),
+      ].join("\n")}`,
     },
   ];
 }
 
-/** The places as first said: the model's general knowledge. */
-export const saidPlaces = (plan: WishPlan): Elsewhere[] =>
-  plan.places.map(({ name, country, status, says }) => ({ name, country, status, says }));
-
-/** The places after the check: those shown first, those a page contradicts gone. Null when unusable. */
-export function checkedPlaces(
-  text: string,
-  plan: WishPlan,
-  clues: readonly Clue[],
-): Elsewhere[] | null {
-  const raw = jsonIn(text);
-  if (!raw || !Array.isArray(raw.shown)) return null;
-  const wrong = new Set(Array.isArray(raw.wrong) ? raw.wrong.map(Number) : []);
-  const shown = new Map<number, Sourced>();
-  for (const row of raw.shown as (Loose | null)[]) {
-    const clue = clues[Number(/^S(\d+)$/.exec(String(row?.by))?.[1]) - 1];
-    // The sentence must be one that was given for this very place.
-    if (clue && clue.place === Number(row?.place) - 1)
-      shown.set(clue.place, { quote: clue.quote, url: clue.url, site: clue.site });
-  }
-  return saidPlaces(plan)
-    .flatMap((p, i) => {
-      const source = shown.get(i);
-      return source ? [{ ...p, source }] : wrong.has(i + 1) ? [] : [p];
-    })
-    .sort((a, b) => Number(!!b.source) - Number(!!a.source));
+export interface Choice {
+  rules: WishRule[];
+  /** Whose rule the first one is, and what it says: they correct the first answer. */
+  decides?: string;
+  why?: string;
+  found: Sourced[];
+  places: Elsewhere[];
 }
 
-const RULE_WORDS =
-  /\b(law|act|code|legal\w*|illegal\w*|allow\w*|permit\w*|prohibit\w*|bann\w*|require\w*|mandatory|compulsory|punish\w*|penalt\w*|fine[sd]?)\b/gi;
-
-/** Where the place's own law is not held: the sentences of an article on this very subject there. */
-export function saidAbout(
-  country: string,
-  pages: readonly Page[],
-  subject: readonly string[],
-): Sourced[] {
-  return pages
-    .filter((page) => names(page.title, country) && speaks(page.title, subject))
-    .flatMap((page) =>
-      sentencesOf(page.text)
-        .filter((x) => speaks(x.text, subject))
-        .map((x) => ({
-          quote: x.text,
-          url: page.url,
-          site: siteOf(page.url),
-          weight: new Set(x.text.toLowerCase().match(RULE_WORDS) ?? []).size,
-        })),
-    )
-    .filter((x) => x.weight >= 2)
-    .sort((a, b) => b.weight - a.weight)
-    .slice(0, 2)
-    .map(({ weight: _, ...said }) => said);
+export function choiceFrom(
+  text: string,
+  hits: readonly ProvisionHit[],
+  sentences: readonly Sentence[],
+): Choice | null {
+  const raw = jsonIn(text);
+  if (!raw) return null;
+  const rows = (v: unknown) => (Array.isArray(v) ? v : []);
+  const nth = <T>(id: unknown, letter: string, from: readonly T[]): T | undefined =>
+    from[Number(new RegExp(`^${letter}(\\d+)$`).exec(String(id))?.[1]) - 1];
+  const source = ({ quote, url, site }: Sentence): Sourced => ({ quote, url, site });
+  const rules = [...new Set(rows(raw.rules).flatMap((id) => nth(id, "R", hits) ?? []))].slice(0, 2);
+  const seen = new Set<string>();
+  return {
+    rules: rules.map(ruleOf),
+    ...(rules[0] ? { decides: rules[0].authority, why: clean(raw.why, 600) || undefined } : {}),
+    found: rows(raw.here)
+      .flatMap((id) => nth(id, "S", sentences) ?? [])
+      .slice(0, 2)
+      .map(source),
+    places: rows(raw.places)
+      .flatMap((row): Elsewhere[] => {
+        const r = (row ?? {}) as Loose;
+        const by = nth(r.by, "S", sentences);
+        const name = clean(r.name, 80);
+        const english = clean(r.english, 80);
+        const country = countryOf(clean(r.country, 2))?.a2;
+        const status = STATUSES.find((x) => x === r.status);
+        const says = clean(r.says, 300);
+        // The sentence must be about the very place it is given for.
+        const about = by && english.length >= 3 && names(`${by.heading}. ${by.quote}`, english);
+        if (!about || !name || !country || !status || !says || seen.has(name)) return [];
+        seen.add(name);
+        return [{ name, country, status, says, source: source(by) }];
+      })
+      .slice(0, 6),
+  };
 }

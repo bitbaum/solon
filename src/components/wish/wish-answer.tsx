@@ -23,8 +23,6 @@ interface Answer {
   who: Extract<WishEvent, { type: "who" }> | null;
   law: { rules: WishRule[]; found: Sourced[] } | null;
   places: Elsewhere[] | null;
-  /** The places have been held against a source. */
-  checked: boolean;
   state: "running" | "done" | "failed" | "limited";
 }
 const EMPTY: Answer = {
@@ -32,7 +30,6 @@ const EMPTY: Answer = {
   who: null,
   law: null,
   places: null,
-  checked: false,
   state: "running",
 };
 
@@ -112,8 +109,7 @@ export default function WishAnswer({
           if (event.type === "step") return { ...a, steps: [...a.steps, event.step] };
           if (event.type === "who") return { ...a, who: event };
           if (event.type === "rules") return { ...a, law: event };
-          if (event.type === "elsewhere")
-            return { ...a, places: event.places, checked: event.checked };
+          if (event.type === "elsewhere") return { ...a, places: event.places };
           return { ...a, state: event.type === "done" ? "done" : "failed" };
         }),
       );
@@ -126,7 +122,7 @@ export default function WishAnswer({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [wish, place.path, locale, tries]);
 
-  const { who, law, places, checked, state } = answer;
+  const { who, law, places, state } = answer;
   const over = state !== "running";
   const way = who ? ways[who.decides] : undefined;
   const first = law?.rules[0];
@@ -257,13 +253,7 @@ export default function WishAnswer({
                     <span className="text-sm text-fg-secondary">{t(`move.${p.status}`)}</span>
                   </div>
                   <p className="mt-1 text-fg-secondary">{p.says}</p>
-                  {p.source ? (
-                    <Source of={p.source} />
-                  ) : (
-                    <p className="mt-2 text-sm text-fg-tertiary">
-                      {t(checked ? "move.unproven" : "move.checking")}
-                    </p>
-                  )}
+                  <Source of={p.source} />
                   <Link
                     href={byIdentifierHref("iso_3166_1", p.country)}
                     className="inline-flex min-h-11 items-center text-sm underline"

@@ -25,19 +25,19 @@ with a microphone beside it and a separate button after it.
 
 ## 3. How it works (`src/lib/law/wish`)
 
-A first question to a model: which of the levels over this place decides, where the rule should be, and
-where in the world it is already so. That is shown at once. Then code reads the articles pointed at from
-the law (`readRefs`, then the acts by title). Beside it, the places are held against encyclopedia
-articles: code picks the sentences about each place, and one short second question asks which of them
-shows the claim and which contradicts it.
+A first question to a model: which of the levels over this place probably decides, and where to look. That
+is shown at once. Then code reads, side by side, the law of every level (the articles pointed at, and
+the acts by title) and a few encyclopedia articles, and picks from them the sentences that speak of the
+subject, of a rule and of a place. A second question chooses among the numbered provisions and
+sentences. The rule it chooses also corrects who decides.
+
+**What is believed.** Nothing about another place comes from the model's memory. Asked for that, it said a
+2016 law of Bahrain had freed protests from permission; nothing says so, and a reader could have acted
+on it. A place is shown only by a sentence that was read and names it. Matching words without a model
+was tried too: it took a sentence about "far-right" groups as proof of a right to protest.
 
 Two short calls are the design. The first version asked for each part with long pages, and two readers
-used up what the free models allow in a minute. Matching words without a model was tried too: it took a
-sentence about "far-right" groups as proof of a right to protest.
-
-**What is believed.** The deciding level must be one that applies there. A rule is only ever a provision
-that was read and speaks of the subject. A place is said to be the model's general knowledge until a
-sentence given for that very place shows it; one a page contradicts is taken away.
+used up what the free models allow in a minute.
 
 **What it does not do.** It lists no destinations for a wish that would let someone harm a child or
 another person against their will.

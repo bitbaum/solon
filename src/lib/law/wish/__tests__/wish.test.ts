@@ -1,12 +1,11 @@
 import { describe, expect, it } from "vitest";
 import type { ProvisionHit } from "../../search";
 import {
-  checkedPlaces,
-  cluesFor,
+  aboutSubject,
+  choiceFrom,
   planFrom,
   planMessages,
-  rulesFrom,
-  saidAbout,
+  sentencesAbout,
   sentencesOf,
 } from "../wish";
 
@@ -71,85 +70,78 @@ const plan = (over: object) =>
     levels,
   )!;
 
-describe("the rule in the way", () => {
-  it("is a provision that was read and speaks of the subject, each once", () => {
-    const about = { ...hit("a", "Art. 8"), text: "Verboten sind … Lysergid (LSD-25) …" };
-    const other = { ...hit("a", "Art. 80"), text: "Die Kantone melden dem Bund …" };
-    expect(rulesFrom(plan({}), [other, about, about]).map((r) => r.heading)).toEqual(["Art. 8"]);
-  });
+it("reads as law only provisions about the subject, each once", () => {
+  const about = { ...hit("a", "Art. 8"), text: "Verboten sind … Lysergid (LSD-25) …" };
+  const other = { ...hit("a", "Art. 80"), text: "Die Kantone melden dem Bund …" };
+  expect(aboutSubject(plan({}), [other, about, about]).map((r) => r.heading)).toEqual(["Art. 8"]);
 });
 
-describe("where it is already so", () => {
+describe("what is chosen from what was read", () => {
+  const hits = [{ ...hit("a", "Art. 8"), authority: "ch" }];
+  const sentences = sentencesAbout([page], ["LSD"]);
+  const at = sentences.findIndex((x) => x.quote.startsWith("Mexico")) + 1;
   const mexico = {
+    by: `S${at}`,
     name: "Mexiko",
     english: "Mexico",
     country: "MX",
     status: "tolerated",
     says: "Kleine Mengen werden nicht bestraft.",
-    proof: ["decriminalized"],
   };
-  const two = plan({
-    places: [{ ...mexico, name: "Spanien", english: "Spain", country: "ES" }, mexico],
-  });
-  const clues = cluesFor(two, [page]);
-  const check = (reply: object) => checkedPlaces(JSON.stringify(reply), two, clues);
+  const choose = (reply: object) => choiceFrom(JSON.stringify(reply), hits, sentences)!;
 
-  it("keeps only places that exist, with a status it knows", () => {
-    const places = [mexico, { ...mexico, country: "ZZ" }, { ...mexico, status: "forbidden" }];
-    expect(plan({ places }).places.map((p) => p.country)).toEqual(["MX"]);
+  it("shows a rule by its number, and takes from it who decides", () => {
+    const choice = choose({ rules: ["R1", "R1", "R7"], why: "LSD is banned." });
+    expect(choice.rules.map((r) => r.heading)).toEqual(["Art. 8"]);
+    expect(choice).toMatchObject({ decides: "ch", why: "LSD is banned." });
+    expect(choose({ rules: [], why: "It is banned." }).why).toBeUndefined();
   });
 
-  it("offers for the check only sentences about the place and the subject", () => {
-    expect(clues).toMatchObject([
-      { place: 1, quote: expect.stringMatching(/^Mexico decriminalized/), url: page.url },
+  it("shows a place with the sentence chosen for it", () => {
+    expect(choose({ places: [mexico, mexico] }).places).toEqual([
+      {
+        name: "Mexiko",
+        country: "MX",
+        status: "tolerated",
+        says: "Kleine Mengen werden nicht bestraft.",
+        source: {
+          quote:
+            "Mexico decriminalized the possession of small amounts of drugs, including LSD, for personal use in 2009.",
+          url: page.url,
+          site: "en.wikipedia.org",
+        },
+      },
     ]);
-    const traffic = "Mexico decriminalized several minor traffic offences in the year 2015.";
-    expect(cluesFor(two, [{ ...page, title: "Mexico", text: traffic }])).toEqual([]);
   });
 
-  it("puts first what a sentence shows, and leaves the rest without a source", () => {
-    const places = check({ shown: [{ place: 2, by: "S1" }], wrong: [] })!;
-    expect(places.map((p) => [p.name, p.source?.site])).toEqual([
-      ["Mexiko", "en.wikipedia.org"],
-      ["Spanien", undefined],
-    ]);
+  it.each([
+    ["a place the sentence does not name", { name: "Bahrain", english: "Bahrain", country: "BH" }],
+    ["a sentence that was not read", { by: "S99" }],
+    ["no sentence at all", { by: "" }],
+    ["a country that does not exist", { country: "ZZ" }],
+    ["a status of its own making", { status: "forbidden" }],
+  ])("drops %s", (_, over) => {
+    expect(choose({ places: [{ ...mexico, ...over }] }).places).toEqual([]);
   });
 
-  it("takes away what a page contradicts", () => {
-    expect(check({ shown: [], wrong: [2] })!.map((p) => p.name)).toEqual(["Spanien"]);
-  });
-
-  it("takes no sentence given for another place, and none that was not given", () => {
-    const places = check({
-      shown: [
-        { place: 1, by: "S1" },
-        { place: 2, by: "S9" },
-      ],
-    })!;
-    expect(places.every((p) => !p.source)).toBe(true);
-    expect(checkedPlaces("I could not check that.", two, clues)).toBeNull();
+  it("is nothing when the reply is not what was asked for", () => {
+    expect(choiceFrom("I cannot say.", hits, sentences)).toBeNull();
   });
 });
 
-describe("a place whose law is not held", () => {
-  const text =
-    "The headscarf is worn in many styles there.\n== Law ==\nUnder the law a headscarf is mandatory in public.";
-  const about = (title: string) =>
-    saidAbout("Iran", [{ url: page.url, title, text }], ["headscarf"]).map((x) => x.quote);
-
-  it("shows what an article on this subject there says of the rule", () => {
-    expect(about("Headscarf in Iran")).toEqual([
-      "Under the law a headscarf is mandatory in public.",
-    ]);
+describe("the sentences offered", () => {
+  it("speak of the subject, of a rule and of a place, and no country crowds out the rest", () => {
+    const many = "In Peru the use of LSD is legal and allowed for everyone. ".repeat(5);
+    const text = `LSD was first made in 1938 by a chemist. ${many}LSD is prohibited in Chile by law.`;
+    const found = sentencesAbout([{ ...page, text }], ["LSD"]).map((x) => x.quote);
+    expect(found.filter((q) => q.includes("Peru"))).toHaveLength(2);
+    expect(found).toContain("LSD is prohibited in Chile by law.");
+    expect(found.some((q) => q.includes("1938"))).toBe(false);
   });
-  it("shows nothing from an article about something else", () => {
-    expect(about("Iranian cuisine")).toEqual([]);
-    expect(about("Headscarf")).toEqual([]);
-  });
-});
 
-it("reads a sentence with the heading it stands under", () => {
-  expect(
-    sentencesOf("== Portugal ==\nPossession was decriminalised in 2001. It is not a crime."),
-  ).toEqual([{ heading: "Portugal", text: "Possession was decriminalised in 2001." }]);
+  it("carry the heading they stand under", () => {
+    expect(
+      sentencesOf("== Portugal ==\nPossession was decriminalised in 2001. It is not a crime."),
+    ).toEqual([{ heading: "Portugal", text: "Possession was decriminalised in 2001." }]);
+  });
 });

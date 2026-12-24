@@ -1,11 +1,9 @@
 /**
- * Runs a wish (wish.ts): one question to a model, which answers who decides in
- * seconds and where it is already so; then, side by side, the rule is read from
- * the law and the places are checked against an encyclopedia with one short
- * question more. Each part is sent as soon as it is known, and one that fails
- * or is slow leaves the others standing. Few and short calls are the design:
- * with one per part, two readers used up what the free models allow a minute
- * (measured 2026-12-24).
+ * Runs a wish (wish.ts): who decides, in a second or two; then the law of every
+ * level over the place and a few encyclopedia articles are read side by side,
+ * and one more question chooses among what was read. Few and short calls are
+ * the design: with one per part, two readers used up what the free models
+ * allow a minute (measured 2026-12-24).
  */
 import { z } from "zod";
 import type { Database } from "@/lib/db/client";
@@ -14,14 +12,12 @@ import { RESEARCH_AGENT } from "../ask/research";
 import { readRefs } from "../ask/refs";
 import { searchProvisions, type ProvisionHit } from "../search";
 import {
-  checkedPlaces,
-  checkMessages,
-  cluesFor,
+  aboutSubject,
+  chooseMessages,
+  choiceFrom,
   planFrom,
   planMessages,
-  saidPlaces,
-  rulesFrom,
-  saidAbout,
+  sentencesAbout,
   type Level,
   type Page,
   type WishEvent,
@@ -31,6 +27,9 @@ import {
 /** Looking a rule up may take this long; past it, what was found so far is read. */
 const LAW_MS = 9_000;
 const PAGE_MS = 5_000;
+const LEVELS = 4;
+const READ = 6;
+const titleStem = (word: string) => Math.max(5, Math.round(word.length * 0.7));
 
 const within = <T>(work: Promise<T>, ms: number, otherwise: T): Promise<T> => {
   let timer: ReturnType<typeof setTimeout>;
@@ -42,23 +41,48 @@ const within = <T>(work: Promise<T>, ms: number, otherwise: T): Promise<T> => {
   ]).finally(() => clearTimeout(timer));
 };
 
-/** The articles the plan points at, then what the acts it names say with its words. */
-export async function provisionsFor(db: Database, plan: WishPlan): Promise<ProvisionHit[]> {
-  const authority = plan.decides;
+/**
+ * The deciding level's articles the plan points at, then what acts of that name
+ * say with its words, there and at every other level: which level decides is the
+ * model's guess until a rule is found.
+ */
+export async function provisionsFor(
+  db: Database,
+  plan: WishPlan,
+  levels: readonly Level[],
+): Promise<ProvisionHit[]> {
+  const held = levels.filter((l) => l.acts > 0).map((l) => l.key);
+  if (held.length === 0) return [];
+  const terms = [...plan.words, ...plan.subject];
+  const ordered = [plan.decides, ...held.filter((k) => k !== plan.decides)].slice(0, LEVELS);
   const [pointed, ...named] = await Promise.all([
     within(
       readRefs(
         db,
-        plan.refs.map((r) => ({ ...r, authority })),
+        plan.refs.map((r) => ({ ...r, authority: plan.decides })),
       ),
       LAW_MS,
       [],
     ),
-    ...plan.acts.map((title) =>
-      within(searchProvisions(db, { terms: plan.words, title, authority, limit: 3 }), LAW_MS, []),
-    ),
+    ...ordered
+      .filter((k) => held.includes(k))
+      .flatMap((authority) =>
+        plan.acts.map((act) =>
+          within(
+            // "Betäubungsmittelgesetz" is the act "über die Betäubungsmittel": the end of a word varies.
+            searchProvisions(db, {
+              terms,
+              title: act.slice(0, titleStem(act)),
+              authority,
+              limit: 3,
+            }),
+            LAW_MS,
+            [],
+          ),
+        ),
+      ),
   ]);
-  return [...pointed, ...named.flat()];
+  return aboutSubject(plan, [...pointed, ...named.flat()]).slice(0, READ);
 }
 
 const Found = z.object({
@@ -84,12 +108,20 @@ async function articleFor(words: string): Promise<Page | null> {
     headers: { "User-Agent": RESEARCH_AGENT },
     signal: AbortSignal.timeout(PAGE_MS),
   });
+  if (!answer.ok) throw new Error(`The encyclopedia answered ${answer.status}`);
   const page = Found.safeParse(await answer.json()).data?.query.pages[0];
   return page ? { title: page.title, url: page.fullurl, text: page.extract } : null;
 }
 
 export async function articlesFor(titles: readonly string[]): Promise<Page[]> {
-  const found = await Promise.all(titles.map((t) => articleFor(t).catch(() => null)));
+  const found = await Promise.all(
+    titles.map((t) =>
+      articleFor(t)
+        // Asked too often at once, it refuses; a moment later it answers.
+        .catch(() => new Promise((r) => setTimeout(r, 800)).then(() => articleFor(t)))
+        .catch(() => null),
+    ),
+  );
   const seen = new Set<string>();
   return found.filter((p): p is Page => !!p && !seen.has(p.url) && !!seen.add(p.url));
 }
@@ -119,28 +151,30 @@ export async function runWish(input: {
   const level = levels.find((l) => l.key === found.decides)!;
   emit({ type: "who", goal: found.goal, decides: level.key, name: level.name, why: found.why });
 
-  const law = async () => {
-    emit({ type: "step", step: "law" });
-    const rules = level.acts > 0 ? rulesFrom(found, await provisionsFor(db, found)) : [];
-    const said = rules.length
-      ? []
-      : saidAbout(country, await articlesFor(found.here), found.subject);
-    emit({ type: "rules", rules, found: said });
-  };
-  const world = async () => {
-    // What the model knows is of use at once; what a page shows of it follows.
-    emit({ type: "elsewhere", places: saidPlaces(found), checked: false });
-    const clues = found.places.length
-      ? cluesFor(found, await articlesFor(found.elsewhere.concat(found.here)))
-      : [];
-    const places = clues.length
+  emit({ type: "step", step: "law" });
+  const [hits, pages] = await Promise.all([
+    provisionsFor(db, found, levels),
+    articlesFor([...found.elsewhere, ...found.here]),
+  ]);
+  const sentences = sentencesAbout(pages, found.subject);
+  const choice =
+    hits.length + sentences.length
       ? await input
-          .askFrom(1)({ messages: checkMessages(wish, found, clues), maxTokens: 700 })
-          .then((r) => checkedPlaces(r.text, found, clues))
+          .askFrom(1)({
+            messages: chooseMessages(wish, place, country, hits, sentences, language),
+            maxTokens: 1500,
+          })
+          .then((r) => choiceFrom(r.text, hits, sentences))
           .catch(() => null)
       : null;
-    emit({ type: "elsewhere", places: places ?? saidPlaces(found), checked: true });
-  };
-  await Promise.all([law(), world()]);
+  const ruled = levels.find((l) => l.key === choice?.decides);
+  if (ruled && choice?.why)
+    emit({ type: "who", goal: found.goal, decides: ruled.key, name: ruled.name, why: choice.why });
+  emit({
+    type: "rules",
+    rules: choice?.rules ?? [],
+    found: choice?.rules.length ? [] : (choice?.found ?? []),
+  });
+  emit({ type: "elsewhere", places: choice?.places ?? [] });
   emit({ type: "done" });
 }

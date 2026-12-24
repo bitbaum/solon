@@ -3065,14 +3065,12 @@
     },
     "move": {
       "title": "Aller là où c'est déjà le cas",
-      "none": "Aucun lieu trouvé où c'est le cas.",
+      "none": "Aucun lieu trouvé avec une source qui le montre.",
       "legal": "Déjà le cas",
       "conditions": "Sous conditions",
       "tolerated": "Non puni",
       "check": "Les lois changent. Lisez la source et demandez aux autorités du lieu avant de prévoir un départ.",
-      "place": "Voir le pays",
-      "unproven": "C'est ce que sait l'IA. Aucune source n'a été trouvée : vérifiez avant d'agir.",
-      "checking": "Recherche d'une source …"
+      "place": "Voir le pays"
     },
     "build": {
       "title": "Le bâtir avec d'autres",

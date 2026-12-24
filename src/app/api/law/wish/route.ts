@@ -12,7 +12,8 @@ import { withDeadline } from "@/lib/law/ask/guard";
 import type { Completer } from "@/lib/law/ask/plan";
 import { loadPlaceLaw } from "@/lib/law/place-law";
 import { runWish } from "@/lib/law/wish/run";
-import { WISH_MAX, type WishEvent } from "@/lib/law/wish/wish";
+import { WISH_MAX } from "@/lib/law/wish/limits";
+import type { WishEvent } from "@/lib/law/wish/wish";
 import { loadPlacePage } from "@/lib/places/place-page";
 
 export const maxDuration = 90;
@@ -99,7 +100,7 @@ export async function POST(req: Request) {
         const whole =
           event.type === "done" &&
           events.some((e) => e.type === "rules" && e.rules.length + e.found.length > 0) &&
-          events.some((e) => e.type === "elsewhere" && e.places.some((p) => p.source));
+          events.some((e) => e.type === "elsewhere" && e.places.length > 0);
         if (!whole || own) return;
         if (kept.size >= KEPT_MAX) kept.delete(kept.keys().next().value!);
         kept.set(key, { at: Date.now(), events });
