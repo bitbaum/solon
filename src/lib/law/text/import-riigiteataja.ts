@@ -1,25 +1,35 @@
 /**
- * Loads Estonia's national law from Riigi Teataja (RIIGITEATAJA in
+ * Loads Estonia's national law, or one of its cities' (`municipality`, a row of
+ * RIIGITEATAJA_LOCAL), from Riigi Teataja (RIIGITEATAJA in
  * src/lib/config/law): every consolidated text in force, as acts of the
  * authority `ee` named by the gazette's group id (stable across versions),
  * and each version's text cut into its sections. Safe to rerun and to stop: a
  * version already held is not fetched again, so a run limited to N continues
  * where the last one stopped; a newer version closes the one before it. Each
- * version is dated by the day the publisher says it took effect.
+ * version is dated by the day the publisher says it took effect. An act the
+ * gazette's robots.txt asks readers to leave alone is listed, its text not read.
  */
 import { and, eq, isNull } from "drizzle-orm";
-import { RIIGITEATAJA } from "@/lib/config/law";
+import { RIIGITEATAJA, type RIIGITEATAJA_LOCAL } from "@/lib/config/law";
 import type { Database } from "@/lib/db/client";
 import { legalActIdentifiers, legalActVersions, legalActs } from "@/lib/db/law-schema";
 import type { SnapshotStore } from "@/lib/places/importer/snapshots";
 import { importRegister, type ActRow } from "../register/import";
-import { inForceFromXml, listInForce, parseRiigiTeatajaXml, type RtAct } from "./riigiteataja";
+import {
+  barredIds,
+  inForceFromXml,
+  listInForce,
+  parseRiigiTeatajaXml,
+  type RtAct,
+} from "./riigiteataja";
 import { storeVersion } from "./store";
 
 export const RIIGITEATAJA_IMPORTER_VERSION = "law-text-riigiteataja-1";
 
 export interface RiigiTeatajaOptions {
   snapshots: SnapshotStore;
+  /** One municipality's own regulations instead of the national acts. */
+  municipality?: (typeof RIIGITEATAJA_LOCAL)[number];
   limit?: number;
   dryRun?: boolean;
   today?: string;
@@ -31,6 +41,8 @@ export interface RiigiTeatajaOptions {
 export interface RiigiTeatajaReport {
   status: "applied" | "dry_run";
   acts: number;
+  /** Texts the gazette asks readers to leave alone. */
+  barred: number;
   alreadyHeld: number;
   stored: number;
   provisions: number;
@@ -72,6 +84,7 @@ export async function importRiigiTeataja(
   const report: RiigiTeatajaReport = {
     status: dryRun ? "dry_run" : "applied",
     acts: 0,
+    barred: 0,
     alreadyHeld: 0,
     stored: 0,
     provisions: 0,
@@ -80,16 +93,27 @@ export async function importRiigiTeataja(
     failureReasons: {},
   };
 
-  const acts = await listInForce(today, doFetch, {
-    national: true,
-    pauseMs: Math.min(pauseMs, 400),
-    onPage: (seen, total) => {
-      if (seen % 1500 < 30) say(`register: ${seen} of ${total}`);
-    },
-  });
+  const authority = options.municipality?.authority ?? RIIGITEATAJA.authority;
+  const onPage = (seen: number, total: number) => {
+    if (seen % 1500 < 30) say(`register: ${seen} of ${total}`);
+  };
+  const acts: RtAct[] = [];
+  if (options.municipality) {
+    for (const issuer of options.municipality.issuers) {
+      acts.push(...(await listInForce(today, doFetch, { issuer, pauseMs, onPage })));
+    }
+  } else {
+    acts.push(
+      ...(await listInForce(today, doFetch, {
+        national: true,
+        pauseMs: Math.min(pauseMs, 400),
+        onPage,
+      })),
+    );
+  }
   report.acts = acts.length;
   const rows: ActRow[] = acts.map((act) => ({
-    authority: RIIGITEATAJA.authority,
+    authority,
     kind: RIIGITEATAJA.kinds[act.type] ?? "other",
     inForce: true,
     title: act.title,
@@ -100,7 +124,9 @@ export async function importRiigiTeataja(
   }));
   await importRegister(db, {
     register: {
-      key: `${RIIGITEATAJA.key}-register`,
+      key: options.municipality
+        ? `${RIIGITEATAJA.key}-${authority}-register`
+        : `${RIIGITEATAJA.key}-register`,
       licenceSpdx: RIIGITEATAJA.licenceSpdx,
       identityScheme: "publisher_ref",
     },
@@ -126,7 +152,7 @@ export async function importRiigiTeataja(
             isNull(legalActIdentifiers.supersededAt),
           ),
         )
-        .where(eq(legalActs.authority, RIIGITEATAJA.authority))
+        .where(eq(legalActs.authority, authority))
     ).map((row) => [row.identity, row.actId]),
   );
   const held = new Map(
@@ -137,7 +163,7 @@ export async function importRiigiTeataja(
         .innerJoin(legalActs, eq(legalActs.id, legalActVersions.actId))
         .where(
           and(
-            eq(legalActs.authority, RIIGITEATAJA.authority),
+            eq(legalActs.authority, authority),
             eq(legalActVersions.lang, RIIGITEATAJA.locale),
             isNull(legalActVersions.inForceTo),
           ),
@@ -145,7 +171,15 @@ export async function importRiigiTeataja(
     ).map((row) => [row.actId, String(row.from)]),
   );
 
+  const robots = await doFetch(RIIGITEATAJA.robotsUrl, {
+    headers: { "user-agent": RIIGITEATAJA.userAgent },
+  });
+  const barred = barredIds(robots.ok ? await robots.text() : "");
   const todo = acts.filter((act) => {
+    if (barred.has(act.id)) {
+      report.barred++;
+      return false;
+    }
     const actId = known.get(identityOf(act));
     const current = actId ? held.get(actId) : undefined;
     if (current && current >= act.inForceFrom) {

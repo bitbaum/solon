@@ -37,6 +37,68 @@ const COMMUNE_DE: RouteText = {
   provision: "Art. 41 und Art. 42",
 };
 
+/** KOKS § 32 applies the same way in every Estonian municipality; read at the State Gazette. */
+const ESTONIAN_CITIES: readonly OfficialRoute[] = ["ee0784", "ee0511"].map(
+  (authority): OfficialRoute => ({
+    key: `${authority}-initiative`,
+    authority,
+    name: "Residents' initiative to the city",
+    appliesTo: ["regulation"],
+    venue: "legislature",
+    whoMaySign:
+      "Residents of the city aged 16 or over: citizens of Estonia or of the European Union, and other foreigners holding a long-term resident's permit or a permanent right of residence",
+    signatures: { percent: 1, of: "the city's residents, and never fewer than five people" },
+    alsoRequired: [
+      "In writing to the city government, with reasons, naming who represents the initiators",
+      "With a list of the residents who signed and their personal identification codes",
+      "The address in the population register must be in the city",
+    ],
+    window: null,
+    outcome:
+      "It is taken up within three months, which may be extended by up to three more for good reason. What is for the council to decide, the government passes on within one month with its opinion. The representative may take part in the discussion, and a rejection must give reasons.",
+    source: {
+      title: "Local Government Organisation Act (Kohaliku omavalitsuse korralduse seadus)",
+      provision: "§ 32",
+      url: "https://www.riigiteataja.ee/akt/130062026062#para32",
+      readOn: "2026-12-24",
+    },
+    text: {
+      de: {
+        name: "Initiative der Einwohner an die Stadt",
+        whoMaySign:
+          "Einwohnern der Stadt ab 16 Jahren: Staatsangehörigen Estlands oder der Europäischen Union sowie anderen Ausländern mit langfristiger Aufenthaltserlaubnis oder ständigem Aufenthaltsrecht",
+        signatureBase: "den Einwohnern der Stadt, nie weniger als fünf Personen",
+        alsoRequired: [
+          "Schriftlich und begründet an die Stadtregierung, mit Angabe, wer die Initianten vertritt",
+          "Mit einer Liste der Unterzeichnenden und ihren Personenkennzahlen",
+          "Die Adresse im Bevölkerungsregister muss in der Stadt liegen",
+        ],
+        outcome:
+          "Sie wird innert drei Monaten behandelt; die Frist kann aus wichtigem Grund um bis zu drei Monate verlängert werden. Was der Rat entscheidet, leitet die Stadtregierung innert einem Monat mit ihrer Stellungnahme weiter. Die Vertretung darf an der Beratung teilnehmen, eine Ablehnung muss begründet werden.",
+        sourceTitle:
+          "Gesetz über die Organisation der Gemeinden (Kohaliku omavalitsuse korralduse seadus)",
+        provision: "§ 32",
+      },
+      ru: {
+        name: "Народная инициатива жителей города",
+        whoMaySign:
+          "жители города не моложе 16 лет: граждане Эстонии или Европейского союза и другие иностранцы с видом на жительство долговременного жителя или постоянным правом на жительство",
+        signatureBase: "жителей города, но не менее пяти человек",
+        alsoRequired: [
+          "Письменно в городскую управу, с обоснованием и указанием представителя инициаторов",
+          "Со списком подписавших жителей и их личными кодами",
+          "Адрес в регистре народонаселения должен находиться в этом городе",
+        ],
+        outcome:
+          "Инициатива рассматривается в течение трёх месяцев; срок может быть продлён по уважительной причине не более чем на три месяца. Вопрос, относящийся к компетенции собрания, управа передаёт ему в течение одного месяца со своим мнением. Представитель вправе участвовать в обсуждении, а отказ должен быть обоснован.",
+        sourceTitle:
+          "Закон об организации местного самоуправления (Kohaliku omavalitsuse korralduse seadus)",
+        provision: "§ 32",
+      },
+    },
+  }),
+);
+
 /** The City of Zürich (BFS 261), read 2026-11-24. */
 const ZH_READ = "2026-11-24";
 const ZH_GO_URL =
@@ -858,6 +920,7 @@ export const OFFICIAL_ROUTES: readonly OfficialRoute[] = [
     },
     text: { de: COMMUNE_DE },
   })),
+  ...ESTONIAN_CITIES,
   ...WORLD_ROUTES,
 ];
 

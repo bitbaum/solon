@@ -90,7 +90,7 @@ export async function POST(req: Request) {
           const tools = assistantTools(
             researchTools({ db, config: placesConfig, env: process.env }),
           );
-          const ask = { chain, env, extraHeaders, feature: "assistant", signal };
+          const ask = { chain, env, extraHeaders, signal };
           const run = await gather({
             question,
             context,
@@ -98,7 +98,8 @@ export async function POST(req: Request) {
             tools,
             web: tools.web === true,
             maxRounds: 2,
-            call: (options) => complete({ ...options, ...ask, timeoutMs: 20_000 }),
+            call: (options) =>
+              complete({ ...options, ...ask, feature: "assistant", timeoutMs: 20_000 }),
             onStep: (tool, args) =>
               emit({
                 type: "activity",
@@ -118,7 +119,13 @@ export async function POST(req: Request) {
             language: locale,
             instructions: instructions(locale),
             write: (turns) =>
-              complete({ messages: turns, ...ask, maxTokens: 1200, timeoutMs: 35_000 }),
+              complete({
+                messages: turns,
+                ...ask,
+                feature: "assistant",
+                maxTokens: 1200,
+                timeoutMs: 35_000,
+              }),
           });
           if (answer.ok) {
             emit({ type: "done", text: answer.text, model: answer.model, by });

@@ -204,8 +204,16 @@ export function inForceFromXml(xml: string): string | null {
   return m ? m[1]! : null;
 }
 
-/** The search body Riigi Teataja's own site sends for every consolidated text in force on a day. */
-export function searchBody(day: string, offset: number): string {
+/** The act ids the gazette's robots.txt asks readers to leave alone ("Disallow: …/akt/<id>/*"). */
+export function barredIds(robots: string): Set<string> {
+  return new Set([...robots.matchAll(/^Disallow:\s*\*?\/akt\/(\d+)\//gim)].map((m) => m[1]!));
+}
+
+/**
+ * The search body Riigi Teataja's own site sends for every consolidated text in force on a day;
+ * with `issuer`, only that body's own acts (a city's council, say).
+ */
+export function searchBody(day: string, offset: number, issuer?: string): string {
   return JSON.stringify({
     general: {
       searchInText: false,
@@ -225,6 +233,7 @@ export function searchBody(day: string, offset: number): string {
       status: "KEHTIVAD_KEHTETUTETA",
       validDate: `${day}T00:00:00.000+00:00`,
       excludedFilterList: [],
+      ...(issuer ? { fieldFilterList: [{ name: "valjaandja", value: issuer }] } : {}),
     },
   });
 }
@@ -248,7 +257,7 @@ export function actsOfPage(page: SearchPage): RtAct[] {
   return page.results.map((r) => ({
     id: String(r.id),
     groupId: String(r.groupId),
-    title: r.title,
+    title: r.title.trim(),
     abbreviation: r.abbreviation,
     type: r.reportType,
     issuer: r.reportIssuer,
@@ -267,13 +276,17 @@ const PASSES = 3;
  * among acts of one title (dozens are called "Kaitseväe kasutamine …"), so a
  * pass repeats some acts and skips as many: repeats are dropped by id, and
  * the register is read again, up to three passes, until every act it counts
- * has been seen. `national` leaves out the municipalities' own regulations.
+ * has been seen. `national` leaves out the municipalities' own regulations;
+ * `issuer` asks for one body's acts alone, and an answer holding anyone
+ * else's is refused: the search ignores a filter it does not understand, and
+ * the whole country's law must never be filed under one city.
  */
 export async function listInForce(
   day: string,
   doFetch: typeof fetch,
   options: {
     national?: boolean;
+    issuer?: string;
     pauseMs?: number;
     onPage?: (seen: number, total: number) => void;
   } = {},
@@ -285,12 +298,17 @@ export async function listInForce(
       const res = await doFetch(RIIGITEATAJA.searchUrl, {
         method: "POST",
         headers: { "content-type": "application/json", "user-agent": RIIGITEATAJA.userAgent },
-        body: searchBody(day, offset),
+        body: searchBody(day, offset, options.issuer),
       });
       if (!res.ok) throw new Error(`the register answered ${res.status} at ${offset}`);
       const page = (await res.json()) as SearchPage;
       total = page.kehtivad;
-      for (const act of actsOfPage(page)) if (!seen.has(act.id)) seen.set(act.id, act);
+      for (const act of actsOfPage(page)) {
+        if (options.issuer && act.issuer !== options.issuer) {
+          throw new Error(`asked for ${options.issuer}, the register answered ${act.issuer}`);
+        }
+        if (!seen.has(act.id)) seen.set(act.id, act);
+      }
       offset += page.results.length;
       options.onPage?.(offset, page.kehtivad);
       if (page.results.length === 0 || offset >= page.kehtivad) break;
