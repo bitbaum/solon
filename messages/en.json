@@ -67,6 +67,7 @@
       "structures": "Structures",
       "law": "Find a law",
       "lawAsk": "Ask the law",
+      "lawErrors": "Errors in the law",
       "lawCoverage": "What Solon holds",
       "lawAmendments": "Proposed changes",
       "statistics": "Statistics",
@@ -122,6 +123,7 @@
       "structures": "Legal forms side by side, in the words of the law",
       "law": "Search every act by a word, its number or the place it applies",
       "lawAsk": "A question in plain words, answered from the law, every provision cited",
+      "lawErrors": "References that lead nowhere and language versions that differ, each with a way to propose the fix",
       "lawCoverage": "Which laws Solon holds, counted from the data",
       "lawAmendments": "Changes anyone has proposed to the law, with a redline and their support",
       "statistics": "The law beside the numbers: series over time, each linked to its source and its law",
@@ -1722,6 +1724,7 @@
       "notInForce": "not in force",
       "statusNotStated": "status not stated by the publisher",
       "coverageLink": "What the register lists, counted from the data →",
+      "errorsLink": "Errors found in the law →",
       "askLink": "Ask the law a question →",
       "searchLabel": "What are you looking for?",
       "onlyIn": "Searching only in {place}.",
@@ -1874,6 +1877,41 @@
     "authority": {
       "intercantonal": "The cantons together",
       "eu": "European Union"
+    }
+  },
+  "LawErrors": {
+    "metaTitle": "Errors in the law",
+    "metaDescription": "References to repealed or missing articles and language versions that differ, found in the law of Switzerland, its cantons and Liechtenstein.",
+    "title": "Errors in the law",
+    "intro": "Some laws point to an article that was repealed or never existed, or say different things in German, French and Italian. Each error stands here beside the article it is in, and anyone can propose the fix.",
+    "caution": "These were found by programs and most were reviewed by AI, not by lawyers. Check the official text before you rely on one.",
+    "placeLabel": "Place",
+    "everyPlace": "Every place",
+    "placeOption": "{place} ({count})",
+    "show": "Show",
+    "count": "{count, plural, one {# error} other {# errors}}",
+    "article": "Art. {number}",
+    "withWords": "{kind}: {words}",
+    "proposeFix": "Propose the fix",
+    "foundBy": "Found by {name}",
+    "inAct": "{count, plural, one {# error found in this act} other {# errors found in this act}}",
+    "inArticle": "{article}: {kind}",
+    "allOfPlace": "All errors found: {place}",
+    "sourcesTitle": "Who found them, and how",
+    "lean": "Lean is a programming language with a strict checker, made for mathematics. The law's articles and references are written down as data, and Lean recomputes which references are broken. A list with one entry too many or too few is refused. Lean does not judge what a law means.",
+    "checkedOn": "Text checked: {date}",
+    "kinds": {
+      "repealed-reference": "Points to a provision that has been repealed",
+      "missing-reference": "Points to a provision that does not exist",
+      "languages-differ": "The language versions differ",
+      "numbering": "The numbering is wrong",
+      "wording": "A slip in the wording",
+      "outdated": "Out of date"
+    },
+    "sources": {
+      "solon": "Liechtenstein's own acts: every reference whose act is certain, checked in Lean; each error then read by an AI model with the article it points to.",
+      "lean-ch-law": "Swiss federal acts: only what the project's own review confirmed. Typing slips are left out.",
+      "swiss-law-audit": "Cantonal acts: only what the project calls certain."
     }
   },
   "LostPassword": {

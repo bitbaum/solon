@@ -132,6 +132,13 @@ export const API_ENDPOINTS: ApiEndpoint[] = [
   },
   {
     method: "GET",
+    path: "/api/v1/law/errors?authority=&act=",
+    description:
+      "errors found in the text of the law (references to repealed or missing provisions, language versions that differ), each with who found it",
+    sample: () => "/api/v1/law/errors?authority=li",
+  },
+  {
+    method: "GET",
     path: "/api/v1/law/coverage",
     description: "what the law register holds, per authority, counted from the data",
     sample: () => "/api/v1/law/coverage",

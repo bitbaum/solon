@@ -27,6 +27,7 @@ export default async function sitemap(props: {
     return [
       { url: `${SITE}/law` },
       { url: `${SITE}/law/ask` },
+      { url: `${SITE}/law/errors` },
       { url: `${SITE}/law/coverage` },
       ...LAW_AUTHORITIES.map((a) => ({ url: `${SITE}/law/place/${a.key}` })),
     ];

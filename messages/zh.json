@@ -67,6 +67,7 @@
       "structures": "法律形式",
       "law": "查找法律",
       "lawAsk": "向法律提问",
+      "lawErrors": "法律中的错误",
       "lawCoverage": "Solon 收录了什么",
       "lawAmendments": "修改提案",
       "statistics": "统计",
@@ -122,6 +123,7 @@
       "structures": "各种法律形式并排比较，使用法律原文的表述",
       "law": "按关键词、编号或适用地方搜索所有法规",
       "lawAsk": "用平实的语言提问，依据法律作答，并引用每一条款",
+      "lawErrors": "无处可循的引用和不一致的语言版本，每处都可提出修正建议",
       "lawCoverage": "Solon 收录了哪些法律，根据数据统计",
       "lawAmendments": "任何人提出的法律修改，附修订对照及支持情况",
       "statistics": "法律与数字并列：随时间变化的数据序列，每项都链接到其来源和相关法律",
@@ -1141,6 +1143,7 @@
       "notInForce": "已失效",
       "statusNotStated": "发布机关未说明状态",
       "coverageLink": "登记册列出了什么，根据数据统计 →",
+      "errorsLink": "法律中发现的错误 →",
       "askLink": "向法律提问 →",
       "searchLabel": "您在找什么？",
       "onlyIn": "仅在 {place} 中搜索。",
@@ -1293,6 +1296,41 @@
     "authority": {
       "intercantonal": "各州共同",
       "eu": "欧盟"
+    }
+  },
+  "LawErrors": {
+    "metaTitle": "法律中的错误",
+    "metaDescription": "瑞士联邦、各州及列支敦士登法律中指向已废止或不存在条文的引用，以及各语言版本之间的差异。",
+    "title": "法律中的错误",
+    "intro": "有些法律引用了已废止或从未存在的条文，或者德文、法文和意大利文版本说法不一。每处错误都列在其所在条文旁边，任何人都可以提出修正建议。",
+    "caution": "这些错误由程序发现，多数由人工智能复核，并非由律师复核。引用之前请核对官方文本。",
+    "placeLabel": "地点",
+    "everyPlace": "所有地点",
+    "placeOption": "{place}（{count}）",
+    "show": "显示",
+    "count": "{count, plural, other {# 处错误}}",
+    "article": "第 {number} 条",
+    "withWords": "{kind}：{words}",
+    "proposeFix": "提出修正建议",
+    "foundBy": "发现者：{name}",
+    "inAct": "{count, plural, other {在本法令中发现 # 处错误}}",
+    "inArticle": "{article}：{kind}",
+    "allOfPlace": "发现的全部错误：{place}",
+    "sourcesTitle": "由谁发现，如何发现",
+    "lean": "Lean 是一种为数学而设计、带有严格检查器的编程语言。法律的条文和引用被写成数据，由 Lean 重新计算哪些引用已失效。清单只要多一项或少一项就会被拒绝。Lean 不判断法律的含义。",
+    "checkedOn": "所检查文本的日期：{date}",
+    "kinds": {
+      "repealed-reference": "引用了已废止的规定",
+      "missing-reference": "引用了不存在的规定",
+      "languages-differ": "各语言版本不一致",
+      "numbering": "编号有误",
+      "wording": "措辞有误",
+      "outdated": "已过时"
+    },
+    "sources": {
+      "solon": "列支敦士登本国法令：凡能确定所属法令的引用均用 Lean 检查；每处错误随后由人工智能模型对照所引条文阅读。",
+      "lean-ch-law": "瑞士联邦法令：仅收录该项目自身复核确认的内容，不含打字错误。",
+      "swiss-law-audit": "各州法令：仅收录该项目认定为确定的内容。"
     }
   },
   "LostPassword": {

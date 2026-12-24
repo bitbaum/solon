@@ -1,0 +1,70 @@
+# The errors Solon lists in Liechtenstein's law, recomputed by Lean's kernel.
+#
+# Reads the open copy of the law at one fixed commit, checks that the list in data/law/faults is
+# exactly what the check finds, writes the acts and references as Lean source and builds it. A list
+# with one entry too many or too few fails. Runs only when the check itself changes; no key, no AI.
+name: Law proofs
+
+on:
+  pull_request:
+    paths:
+      - "formal/law/**"
+      - "src/lib/law/faults/**"
+      - "scripts/law-faults.ts"
+      - "data/law/faults/li*.json"
+      - ".github/workflows/law-proofs.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: law-proofs-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Liechtenstein's law, at the commit the list was made from
+        run: |
+          git init -q law
+          git -C law fetch -q --depth 1 https://github.com/lexifina/liechtenstein-law "$(cat formal/law/source-commit)"
+          git -C law checkout -q FETCH_HEAD
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+
+      # Node runs the script through tsx alone: the check uses no other package.
+      - name: The list is what the check finds
+        run: npx --yes tsx@4 scripts/law-faults.ts li --from law --lean proofs
+
+      # From Lean's own release, by its published sum: the organisation allows no Lean action.
+      - name: Lean
+        env:
+          VERSION: "4.35.0"
+          SHA256: 7289597a44543246c9227b8cae501767e095ce17f6d448b95fc4a8dc97268f6d
+        run: |
+          grep -qx "leanprover/lean4:v$VERSION" formal/law/lean-toolchain
+          curl -sSfL -o lean.tar.zst "https://github.com/leanprover/lean4/releases/download/v$VERSION/lean-$VERSION-linux.tar.zst"
+          echo "$SHA256  lean.tar.zst" | sha256sum -c
+          mkdir -p "$RUNNER_TEMP/lean"
+          tar --zstd -xf lean.tar.zst -C "$RUNNER_TEMP/lean" --strip-components 1
+          echo "$RUNNER_TEMP/lean/bin" >> "$GITHUB_PATH"
+
+      - name: Lean's kernel recomputes every list
+        working-directory: proofs
+        run: lake build
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: lean-source
+          path: |
+            proofs/*.lean
+            proofs/lakefile.toml
+            proofs/lean-toolchain
+          retention-days: 90

@@ -171,6 +171,9 @@ export default async function LawIndex({
           <Link href="/law/ask" className="btn-secondary min-h-11">
             {t("index.askLink")}
           </Link>
+          <Link href="/law/errors" className="text-fg-secondary underline">
+            {t("index.errorsLink")}
+          </Link>
           <Link href="/law/coverage" className="text-fg-secondary underline">
             {t("index.coverageLink")}
           </Link>

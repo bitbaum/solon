@@ -67,6 +67,7 @@
       "structures": "법인 형태",
       "law": "법률 찾기",
       "lawAsk": "법률에 묻기",
+      "lawErrors": "법률의 오류",
       "lawCoverage": "Solon이 보유한 법률",
       "lawAmendments": "개정 제안",
       "statistics": "통계",
@@ -122,6 +123,7 @@
       "structures": "법인 형태를 법률의 문구로 나란히 비교",
       "law": "단어, 번호, 적용 지역으로 모든 법령을 검색하세요",
       "lawAsk": "쉬운 말로 한 질문에 법률로 답하고, 모든 조항을 인용합니다",
+      "lawErrors": "이어지지 않는 참조와 서로 다른 언어본, 각각 수정을 제안할 수 있습니다",
       "lawCoverage": "데이터에서 집계한, Solon이 보유한 법률",
       "lawAmendments": "누구나 제안한 법률 개정안을, 수정 대조표와 지지 현황과 함께",
       "statistics": "법률 옆의 숫자: 시간에 따른 시계열을 각각의 출처와 법률에 연결해 보여 줍니다",
@@ -1141,6 +1143,7 @@
       "notInForce": "시행되지 않음",
       "statusNotStated": "발행처가 상태를 밝히지 않음",
       "coverageLink": "데이터에서 집계한 등록부 목록 →",
+      "errorsLink": "법률에서 발견된 오류 →",
       "askLink": "법률에 질문하기 →",
       "searchLabel": "무엇을 찾으세요?",
       "onlyIn": "{place}에서만 검색합니다.",
@@ -1293,6 +1296,41 @@
     "authority": {
       "intercantonal": "칸톤 공동",
       "eu": "유럽연합"
+    }
+  },
+  "LawErrors": {
+    "metaTitle": "법률의 오류",
+    "metaDescription": "스위스 연방과 각 주, 리히텐슈타인의 법률에서 폐지되었거나 존재하지 않는 조문에 대한 참조와 언어본 간의 차이.",
+    "title": "법률의 오류",
+    "intro": "일부 법률은 폐지되었거나 존재한 적이 없는 조문을 참조하거나, 독일어·프랑스어·이탈리아어로 서로 다른 내용을 담고 있습니다. 각 오류는 해당 조문 옆에 표시되며, 누구나 수정을 제안할 수 있습니다.",
+    "caution": "이 오류들은 프로그램이 찾았고 대부분 AI가 검토했으며, 법률가가 검토한 것이 아닙니다. 활용하기 전에 공식 법문을 확인하세요.",
+    "placeLabel": "장소",
+    "everyPlace": "모든 장소",
+    "placeOption": "{place} ({count})",
+    "show": "보기",
+    "count": "{count, plural, other {오류 #건}}",
+    "article": "제{number}조",
+    "withWords": "{kind}: {words}",
+    "proposeFix": "수정 제안하기",
+    "foundBy": "발견: {name}",
+    "inAct": "{count, plural, other {이 법령에서 오류 #건 발견}}",
+    "inArticle": "{article}: {kind}",
+    "allOfPlace": "발견된 모든 오류: {place}",
+    "sourcesTitle": "누가 어떻게 찾았는가",
+    "lean": "Lean은 수학을 위해 만들어진, 엄격한 검사기를 갖춘 프로그래밍 언어입니다. 법률의 조문과 참조를 데이터로 적으면 어떤 참조가 끊겼는지 Lean이 다시 계산합니다. 목록에 한 항목이라도 많거나 적으면 거부됩니다. Lean은 법률의 의미를 판단하지 않습니다.",
+    "checkedOn": "확인한 법문 날짜: {date}",
+    "kinds": {
+      "repealed-reference": "폐지된 규정을 참조합니다",
+      "missing-reference": "존재하지 않는 규정을 참조합니다",
+      "languages-differ": "언어본의 내용이 서로 다릅니다",
+      "numbering": "번호가 잘못되었습니다",
+      "wording": "문구에 실수가 있습니다",
+      "outdated": "시기가 지난 내용입니다"
+    },
+    "sources": {
+      "solon": "리히텐슈타인 고유 법령: 어느 법령인지 확실한 모든 참조를 Lean으로 검사한 뒤, 각 오류를 참조된 조문과 함께 AI 모델이 읽었습니다.",
+      "lean-ch-law": "스위스 연방 법령: 프로젝트 자체 검토에서 확인된 것만 실었으며 오탈자는 제외했습니다.",
+      "swiss-law-audit": "주 법령: 프로젝트가 확실하다고 본 것만 실었습니다."
     }
   },
   "LostPassword": {
