@@ -70,7 +70,7 @@ export const MENU: MenuSection[] = [
     children: [
       { key: "places", href: "/places" },
       { key: "myPlaces", href: "/my-places" },
-      { key: "profiles", href: "/profiles" },
+      { key: "yourProfiles", href: "/profiles" },
       { key: "placesCompare", href: "/compare" },
       { key: "placesProposed", href: "/places/proposed" },
       { key: "structures", href: "/structures" },
@@ -96,6 +96,7 @@ export const MENU: MenuSection[] = [
       { key: "governance", href: "/governance" },
       { key: "decisions", href: "/proposals" },
       { key: "propose", href: "/propose" },
+      { key: "groups", href: "/orgs" },
       { key: "newOrg", href: "/orgs/new" },
       { key: "dashboard", href: "/dashboard" },
     ],
@@ -124,7 +125,7 @@ export const SITE_SECTIONS: { key: SectionKey; children: NavLink[] }[] = [
     children: [
       { key: "places", href: "/places" },
       { key: "myPlaces", href: "/my-places" },
-      { key: "profiles", href: "/profiles" },
+      { key: "yourProfiles", href: "/profiles" },
       { key: "placesCompare", href: "/compare" },
       { key: "placesProposed", href: "/places/proposed" },
       { key: "placesCoverage", href: "/places/coverage" },
@@ -164,6 +165,7 @@ export const SITE_SECTIONS: { key: SectionKey; children: NavLink[] }[] = [
       { key: "askSolon", href: "/ask" },
       { key: "propose", href: "/propose" },
       { key: "join", href: "/join" },
+      { key: "groups", href: "/orgs" },
       { key: "newOrg", href: "/orgs/new" },
       { key: "record", href: "/governance/audit" },
       { key: "treasury", href: "/treasury/bitcoin" },

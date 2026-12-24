@@ -20,6 +20,8 @@ export interface VotingInterfaceProps {
     title?: string;
     rules: string;
     status: SessionStatus;
+    /** Everyone has voted, or the time is up: the votes can be counted. */
+    countable: boolean;
     method: MethodId;
     options: BallotOption[];
     dotBudget: number;
@@ -31,6 +33,8 @@ export interface VotingInterfaceProps {
   viewer: Viewer;
   /** Where "sign in" should bring them back to. */
   here: string;
+  /** The group whose vote this is. */
+  org?: string;
 }
 
 interface VoteVerdict {
@@ -38,6 +42,7 @@ interface VoteVerdict {
   verified: boolean;
   reason?: string;
   aggregate?: Aggregate;
+  countable?: boolean;
 }
 
 /** The ballot a method starts on, so the form is never in an invalid state. */
@@ -75,6 +80,7 @@ export default function VotingInterface({
   tie,
   viewer,
   here,
+  org,
 }: VotingInterfaceProps) {
   const spec = methodSpec(session.method);
   const [ballot, setBallot] = useState<unknown>(() => emptyBallot(session.method));
@@ -82,6 +88,8 @@ export default function VotingInterface({
   const [signature, setSignature] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [verdict, setVerdict] = useState<VoteVerdict | null>(null);
+
+  const [uncounted, setUncounted] = useState<string | null>(null);
 
   const isOpen = session.status === "ACTIVE";
 
@@ -125,6 +133,18 @@ export default function VotingInterface({
     }
   }
 
+  async function countVotes() {
+    setSubmitting(true);
+    try {
+      const res = await fetch(`/api/sessions/${session.id}/close`, { method: "POST" });
+      if (res.ok) return window.location.reload();
+      setUncounted("The votes could not be counted yet. Please try again in a minute.");
+    } catch {
+      setUncounted("The connection dropped. Please try again.");
+    }
+    setSubmitting(false);
+  }
+
   return (
     <section className="space-y-6">
       <header className="flex items-start justify-between gap-4">
@@ -160,12 +180,12 @@ export default function VotingInterface({
           {!viewer.seat && (
             <p className="text-sm text-fg-secondary">
               {viewer.signedIn ? (
-                "You are not a member of this organization, so you can follow this vote but not take part."
+                "You are not a member of this group, so you can follow this vote but not take part."
               ) : (
                 <>
                   Members vote here with one click.{" "}
                   <a
-                    href={`/join?next=${encodeURIComponent(here)}`}
+                    href={`/join?${new URLSearchParams({ ...(org ? { org } : {}), next: here })}`}
                     className="font-semibold text-fg-primary underline underline-offset-2"
                   >
                     Sign in to vote
@@ -229,6 +249,27 @@ export default function VotingInterface({
           {verdict?.stored && (
             <p className="rounded-control border border-status-positive/40 bg-surface-base p-3 text-sm text-fg-primary">
               Your vote is counted. You can change it until voting ends.
+            </p>
+          )}
+        </div>
+      )}
+
+      {isOpen && (session.countable || verdict?.countable) && (
+        <div className="space-y-3 rounded-surface border border-default bg-surface-raised p-4">
+          <p className="text-sm text-fg-secondary">
+            There is nobody left to wait for. Counting ends the vote, and its result takes effect.
+          </p>
+          <button
+            type="button"
+            onClick={() => void countVotes()}
+            disabled={submitting}
+            className="btn-secondary min-h-11"
+          >
+            Count the votes
+          </button>
+          {uncounted && (
+            <p role="alert" className="text-sm font-medium text-fg-primary">
+              {uncounted}
             </p>
           )}
         </div>

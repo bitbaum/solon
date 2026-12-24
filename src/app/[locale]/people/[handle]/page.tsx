@@ -10,6 +10,8 @@ import { editorFor } from "@/lib/blog/editors";
 import { placesConfig } from "@/lib/config/places";
 import { db } from "@/lib/db/client";
 import { loadPerson } from "@/lib/people/store";
+import LawLayers from "@/components/places/law-layers";
+import { loadPlaceLayers } from "@/lib/places/place-brief";
 import { placeHref } from "@/lib/places/place-href";
 import { CONTACT_EMAIL } from "@/lib/site-config";
 
@@ -42,6 +44,15 @@ export default async function PersonPage({ params }: { params: Params }) {
   const t = await getTranslations({ locale, namespace: "Profiles.person" });
   const h2 = "headline text-2xl text-fg-primary";
   const homes = person.places.filter((p) => p.kind === "live");
+  const today = new Date().toISOString().slice(0, 10);
+  const over = new Map(
+    await Promise.all(
+      homes.map(
+        async (p) =>
+          [p.path, await loadPlaceLayers(db, placesConfig, p.path, today, locale)] as const,
+      ),
+    ),
+  );
   const follows = person.places.filter((p) => p.kind === "follow");
   const report = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(`/people/${person.handle}`)}`;
 
@@ -70,6 +81,11 @@ export default async function PersonPage({ params }: { params: Params }) {
                       >
                         {p.name}
                       </Link>
+                      {over.has(p.path) && (
+                        <div className="pb-4 pl-4">
+                          <LawLayers layers={over.get(p.path)!} />
+                        </div>
+                      )}
                     </li>
                   ))}
                 </ul>

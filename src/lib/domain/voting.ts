@@ -51,6 +51,8 @@ export interface SubmitVoteResult {
   aggregate?: Aggregate;
   tally?: Tally | null;
   voteId?: string;
+  /** Whether that was the last vote to wait for. */
+  countable?: boolean;
 }
 
 /** Options as stored on a proposal or session — validated on the way in and out. */
@@ -321,7 +323,14 @@ export async function submitVote(
   });
 
   const aggregate = await sessionAggregate(sessionId);
-  return { stored: true, verified: true, aggregate, tally: tallyOf(aggregate), voteId: vote.id };
+  return {
+    stored: true,
+    verified: true,
+    aggregate,
+    tally: tallyOf(aggregate),
+    voteId: vote.id,
+    countable: await countable(session),
+  };
 }
 
 /** Weighted aggregate over stored (already-verified) ballots in a session. */
@@ -346,6 +355,22 @@ export async function sessionAggregate(sessionId: string): Promise<Aggregate> {
 /** Backwards-compatible yes/no/abstain view. Null for ranking methods. */
 export async function sessionTally(sessionId: string): Promise<Tally | null> {
   return tallyOf(await sessionAggregate(sessionId));
+}
+
+/** Whether the votes of an open session can be counted now: its time is up, or everyone has voted. */
+export async function countable(session: {
+  id: string;
+  status: SessionStatus;
+  closesAt: Date;
+  eligibleCount: number;
+}): Promise<boolean> {
+  if (session.status !== SessionStatus.ACTIVE) return false;
+  const [{ votesCast }] = await db
+    .select({ votesCast: count() })
+    .from(votes)
+    .where(eq(votes.sessionId, session.id));
+  const { closesAt, eligibleCount } = session;
+  return closeRefusal({ now: new Date(), closesAt, votesCast, eligibleCount }) === null;
 }
 
 /**
@@ -532,6 +557,10 @@ async function applyEffect(
     });
     return;
   }
+
+  // An offered seat waits for the person to take it (belonging.ts): belonging is chosen twice,
+  // by the members and by whoever joins them.
+  if (effect.kind === "admit") return;
 
   const member = await tx.query.members.findFirst({
     where: and(eq(members.id, effect.memberId), eq(members.organizationId, organizationId)),

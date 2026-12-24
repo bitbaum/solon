@@ -1,3 +1,4 @@
+import { notFound } from "next/navigation";
 import { Link } from "@/i18n/navigation";
 import PageLayout from "@/components/ui/page-layout";
 import { auth, authEnabled } from "@/lib/auth";
@@ -5,8 +6,11 @@ import EntryLinks, { ENTRY_COST } from "@/components/auth/entry-links";
 import { memberForActor } from "@/lib/auth/recognition";
 import { genesisOpen } from "@/lib/domain/membership";
 import { founderRule, genesisRefusalCopy, genesisVerdict } from "@/lib/domain/founder";
-import { primaryOrg } from "@/lib/domain/org";
+import { orgBySlug, primaryOrg } from "@/lib/domain/org";
+import { REFUSAL_COPY, readInvite, standingIn } from "@/lib/domain/belonging";
+import { AskToJoin, TakeSeat } from "@/components/governance/belonging";
 import ClaimSeat from "@/components/governance/claim-seat";
+import { profileFor } from "@/lib/config/governance-profiles";
 import { isSafePath, type Query } from "@/lib/domain/proposal-draft";
 
 export const metadata = { title: "Join — Solon" };
@@ -28,8 +32,17 @@ const one = (v: string | string[] | undefined): string => (Array.isArray(v) ? v[
 export default async function JoinPage({ searchParams }: { searchParams: Promise<Query> }) {
   const q = await searchParams;
   const next = isSafePath(one(q.next)) ? one(q.next) : null;
-  const here = next ? `/join?next=${encodeURIComponent(next)}` : "/join";
-  const org = await primaryOrg();
+  // `org` names the group; `invite` is a member's invitation to it (lib/domain/belonging).
+  const asked = one(q.org).slice(0, 100);
+  const token = one(q.invite).slice(0, 600);
+  const kept = new URLSearchParams({
+    ...(asked ? { org: asked } : {}),
+    ...(token ? { invite: token } : {}),
+    ...(next ? { next } : {}),
+  }).toString();
+  const here = kept ? `/join?${kept}` : "/join";
+  const org = asked ? await orgBySlug(asked) : await primaryOrg();
+  if (!org && asked) notFound();
   if (!org) {
     return (
       <Page title="Nothing to join yet">
@@ -45,12 +58,16 @@ export default async function JoinPage({ searchParams }: { searchParams: Promise
 
   const session = await auth();
   const record = (
-    <Secondary href="/governance/audit">See everything {org.name} has decided</Secondary>
+    <Secondary href={`/orgs/${org.slug}`}>See everything {org.name} has decided</Secondary>
   );
+
+  const invitation = token ? await readInvite(token) : null;
+  const invited = invitation?.organizationId === org.id ? invitation : null;
 
   if (!session?.actorId) {
     return (
       <Page title={`Join ${org.name}`}>
+        {invited && <p className="mb-4">{invited.inviter.displayName} invites you.</p>}
         <p>Sign in so the other members know it is you. Voting is then one click. {ENTRY_COST}</p>
         <Actions>
           {authEnabled ? (
@@ -65,7 +82,7 @@ export default async function JoinPage({ searchParams }: { searchParams: Promise
   }
 
   const member = await memberForActor(session.actorId, org.id);
-  if (member) {
+  if (member?.status === "ACTIVE") {
     return (
       <Page title={`You're a member of ${org.name}`}>
         <dl className="space-y-3">
@@ -86,17 +103,61 @@ export default async function JoinPage({ searchParams }: { searchParams: Promise
               <Link href={next} className="btn-primary">
                 Continue where you left off
               </Link>
-              <Secondary href="/dashboard/voting">See what is being decided</Secondary>
+              <Secondary href={`/orgs/${org.slug}`}>See what is being decided</Secondary>
             </>
           ) : (
             <>
-              <Link href="/dashboard/voting" className="btn-primary">
+              <Link href={`/orgs/${org.slug}`} className="btn-primary">
                 See what is being decided
               </Link>
-              <Secondary href="/propose">Suggest something</Secondary>
+              <Secondary href={`/propose?org=${org.slug}`}>Suggest something</Secondary>
             </>
           )}
         </Actions>
+      </Page>
+    );
+  }
+
+  const standing = await standingIn(org.id, session.actorId);
+  if (standing.state === "offered") {
+    return (
+      <Page title={`${org.name} said yes`}>
+        <p className="mb-6">
+          The members agreed that you join, as {standing.name}. The seat is yours if you still want
+          it. You can leave again at any time, without asking anyone.
+        </p>
+        <TakeSeat org={org.slug} />
+      </Page>
+    );
+  }
+  if (standing.state === "asked") {
+    return (
+      <Page title={`You asked to join ${org.name}`}>
+        <p>{REFUSAL_COPY.asked}</p>
+        <Actions>
+          <Link href={`/proposals/${standing.proposalId}`} className="btn-primary">
+            See how it goes
+          </Link>
+        </Actions>
+      </Page>
+    );
+  }
+  if (standing.state === "suspended") {
+    return (
+      <Page title={`Your seat in ${org.name}`}>
+        <p>{REFUSAL_COPY.suspended}</p>
+        <Actions>{record}</Actions>
+      </Page>
+    );
+  }
+  if (invited) {
+    return (
+      <Page title={`Join ${org.name}`}>
+        <p className="mb-6">
+          {invited.inviter.displayName} invites you. {profileFor(org.governanceProfile).whoDecides}{" "}
+          They vote on your request, and you can leave again at any time.
+        </p>
+        <AskToJoin invite={token} name={session.user?.name ?? ""} />
       </Page>
     );
   }
@@ -106,12 +167,12 @@ export default async function JoinPage({ searchParams }: { searchParams: Promise
     return (
       <Page title={`Join ${org.name}`}>
         <p>
-          New members join {org.name} when a member suggests it and the members vote yes. Ask
-          someone in {org.name} to suggest you. Meanwhile you can read everything: who the members
-          are, every decision, and where the money goes.
+          {token ? `${REFUSAL_COPY.badInvite} ` : ""}You join {org.name} with an invitation: any
+          member can make one, and the members then vote on it. Meanwhile you can read everything:
+          who the members are, every decision, and where the money goes.
         </p>
         <Actions>
-          <Link href="/governance/audit" className="btn-primary">
+          <Link href={`/orgs/${org.slug}`} className="btn-primary">
             See everything {org.name} has decided
           </Link>
           <Secondary href="/orgs/new">Or start your own organization</Secondary>

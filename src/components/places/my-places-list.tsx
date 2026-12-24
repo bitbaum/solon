@@ -1,5 +1,8 @@
 "use client";
 
+import Disclosure from "@/components/ui/disclosure";
+import HomeSearch from "./home-search";
+import LawLayers from "./law-layers";
 import { placeHref } from "@/lib/places/place-href";
 import { useEffect, useMemo, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
@@ -21,9 +24,7 @@ export default function MyPlacesList() {
     return (
       <div className="space-y-5">
         <p className="text-fg-secondary">{t("empty")}</p>
-        <Link href="/places" className="btn-primary">
-          {t("find")}
-        </Link>
+        <HomeSearch />
       </div>
     );
   }
@@ -32,9 +33,9 @@ export default function MyPlacesList() {
       {places.map((p) => (
         <PlaceCard key={p.path} place={p} />
       ))}
-      <Link href="/places" className="btn-secondary">
-        {t("add")}
-      </Link>
+      <Disclosure title={t("add")}>
+        <HomeSearch />
+      </Disclosure>
     </div>
   );
 }
@@ -81,6 +82,10 @@ function PlaceCard({ place }: { place: MyPlace }) {
       {brief === "failed" && <p className="text-sm text-fg-secondary">{t("failed")}</p>}
       {held && (
         <>
+          <div className="space-y-2">
+            <h3 className={label}>{t("layers.title")}</h3>
+            <LawLayers layers={held.layers} />
+          </div>
           {held.figures.length > 0 && (
             <div className="space-y-3">
               {held.figuresOf !== held.name && <h3 className={label}>{held.figuresOf}</h3>}

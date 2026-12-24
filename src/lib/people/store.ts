@@ -5,7 +5,7 @@
  * account; no function here answers "who else is this person", and none takes
  * two profiles at once.
  */
-import { and, asc, eq, inArray } from "drizzle-orm";
+import { and, asc, desc, eq, inArray } from "drizzle-orm";
 import type { Actor } from "@/lib/domain/proof";
 import type { Database, Tx } from "@/lib/db/client";
 import {
@@ -17,7 +17,7 @@ import { profilePlaces, profileVoices, profiles } from "@/lib/db/people-schema";
 import { jurisdictions } from "@/lib/db/places-schema";
 import type { PlacesConfig } from "@/lib/config/places/schema";
 import { listAmendments, type AmendmentSummary } from "@/lib/law/amend/store";
-import { pseudonym } from "@/lib/law/amend/pseudonym";
+import { namesOn, pseudonym } from "@/lib/law/amend/pseudonym";
 import { canonicalPathSql, findPlace } from "@/lib/places/paths";
 import type { MyPlaceKind } from "@/lib/places/my-places";
 import { placeLabels } from "@/lib/statistics/read";
@@ -398,6 +398,63 @@ export async function hideName(db: Database, actorId: string, amendmentId: strin
         eq(profileVoices.voice, pseudonym(actorId, amendmentId)),
       ),
     );
+}
+
+/** How many proposals are looked through for a person's own: each costs one keyed hash. */
+const OWN_LOOKED_AT = 20_000;
+
+export interface OwnPart {
+  proposal: AmendmentSummary;
+  /** They filed it; otherwise they support it. */
+  filed: boolean;
+}
+
+/**
+ * What the signed-in person filed or supports, newest first, for their own page only. The record
+ * names them differently on every proposal, so theirs are found by computing the name they
+ * would carry on each: nothing stored lists them.
+ */
+export async function ownParts(db: Database, actorId: string): Promise<OwnPart[]> {
+  const all = await db
+    .select({ id: lawAmendments.id, author: lawAmendments.author })
+    .from(lawAmendments)
+    .orderBy(desc(lawAmendments.recordedAt))
+    .limit(OWN_LOOKED_AT);
+  const names = new Map(
+    all.map(({ id }) => [id, new Set<string>(namesOn({ via: "account", actorId }, id))]),
+  );
+  const filed = new Set(all.filter((a) => names.get(a.id)!.has(a.author)).map((a) => a.id));
+  const supported = new Set<string>();
+  const voices = [...names.values()].flatMap((n) => [...n]);
+  // In parts: a query holds a bounded number of values.
+  for (let at = 0; at < voices.length; at += 5000) {
+    const rows = await db
+      .select({
+        amendmentId: lawAmendmentRevisions.amendmentId,
+        revisionId: lawAmendmentSupports.revisionId,
+        voice: lawAmendmentSupports.supporter,
+        kind: lawAmendmentSupports.kind,
+      })
+      .from(lawAmendmentSupports)
+      .innerJoin(
+        lawAmendmentRevisions,
+        eq(lawAmendmentRevisions.id, lawAmendmentSupports.revisionId),
+      )
+      .where(inArray(lawAmendmentSupports.supporter, [...new Set(voices.slice(at, at + 5000))]))
+      .orderBy(asc(lawAmendmentSupports.recordedAt));
+    const latest = new Map(
+      rows
+        .filter((r) => names.get(r.amendmentId)?.has(r.voice))
+        .map((r) => [`${r.revisionId}#${r.voice}`, r]),
+    );
+    for (const r of latest.values()) if (r.kind === "support") supported.add(r.amendmentId);
+  }
+  const ids = all.map((a) => a.id).filter((id) => filed.has(id) || supported.has(id));
+  if (ids.length === 0) return [];
+  return (await listAmendments(db, { ids, limit: 200 })).map((proposal) => ({
+    proposal,
+    filed: filed.has(proposal.id),
+  }));
 }
 
 export interface PersonPage extends PersonName {

@@ -4,7 +4,8 @@ import { startTransition, useActionState, useId, useMemo } from "react";
 import { useTranslations } from "next-intl";
 import { removeProfile, saveProfile, type ProfileState } from "@/lib/people/actions";
 import { TextBox } from "@/components/chat/text-box";
-import { Link } from "@/i18n/navigation";
+import HomeSearch from "@/components/places/home-search";
+import Disclosure from "@/components/ui/disclosure";
 import { BIO_MAX, HANDLE_MAX, NAME_MAX } from "@/lib/people/rules";
 import type { OwnProfile } from "@/lib/people/store";
 import { readPlaces, useMyPlacesText } from "@/lib/places/my-places";
@@ -78,7 +79,7 @@ export default function ProfileForm({ profile }: { profile?: OwnProfile }) {
           <input
             id={`${id}-handle`}
             name="handle"
-            className="field mt-2"
+            className="field mt-2 bg-surface-base"
             maxLength={HANDLE_MAX}
             autoCapitalize="none"
             autoComplete="off"
@@ -117,9 +118,9 @@ export default function ProfileForm({ profile }: { profile?: OwnProfile }) {
         <p className="text-sm text-fg-tertiary">
           {places.length > 0 ? t("placesHint") : t("placesNone")}
         </p>
-        <Link href="/places" className="inline-block text-sm text-fg-primary underline">
-          {t("findPlace")}
-        </Link>
+        <Disclosure title={t("findPlace")} open={places.length === 0}>
+          <HomeSearch nested />
+        </Disclosure>
       </fieldset>
       <Outcome state={state} />
       <button type="submit" disabled={busy} className="btn-primary w-full sm:w-auto">

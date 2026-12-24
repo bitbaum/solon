@@ -34,7 +34,7 @@
       "methods": "Metodi di voto",
       "thresholds": "Quorum e maggioranza",
       "whoDecides": "Chi decide cosa",
-      "profiles": "I Suoi profili",
+      "profiles": "Chi decide, e come",
       "voting": "Come si esprime un voto",
       "dashboard": "Panoramica",
       "decisions": "Decisioni",
@@ -79,7 +79,9 @@
       "budgets": "Bilanci",
       "pricing": "Prezzi",
       "changeRule": "Cambiare una regola",
-      "myPlaces": "I miei luoghi"
+      "myPlaces": "I miei luoghi",
+      "yourProfiles": "I Suoi profili",
+      "groups": "Gruppi"
     },
     "desc": {
       "whatYouCanDo": "Tutto ciò che c'è qui, in parole semplici, con un punto di partenza",
@@ -92,7 +94,7 @@
       "methods": "Sei modi di contare, e quando usarli",
       "thresholds": "Quanti devono esserci, e quanti devono approvare",
       "whoDecides": "Quali decisioni spettano a chi",
-      "profiles": "I nomi con cui parla in pubblico, uno o più",
+      "profiles": "Una persona, tutti o delegati eletti",
       "voting": "Un clic, o una firma che chiunque può ricontare",
       "dashboard": "Il vostro gruppo in un colpo d'occhio",
       "decisions": "Tutto ciò che è in decisione, e il passo successivo",
@@ -137,7 +139,9 @@
       "budgets": "Cosa incassano gli Stati e per cosa lo spendono, confrontabile tra luoghi",
       "pricing": "Che cosa è gratis e che cosa costeranno le offerte a pagamento",
       "changeRule": "Dire dove si abita e che cosa dovrebbe cambiare; vedere chi decide e come",
-      "myPlaces": "Le novità dove abita e nei luoghi che segue"
+      "myPlaces": "Le novità dove abita e nei luoghi che segue",
+      "yourProfiles": "I nomi con cui parla in pubblico, uno o più",
+      "groups": "Comunità scelte, ognuna con le sue regole"
     },
     "accountIntro": "Con un account Solon si entra in un’organizzazione, si propone e si vota. Bastano un indirizzo e-mail e una password, o una passkey; con OrangeCat basta un clic."
   },
@@ -203,7 +207,7 @@
       "kicker": "Cosa risolve",
       "title": "Problemi reali. Cosa fa Solon.",
       "lede": "Alcuni sono il problema di una sola persona questa settimana. Altri appartengono a un intero comune. Ogni scheda dice cosa succede su Solon e porta alla pagina dove succede.",
-      "note": "Oggi proporre e votare su questo sito funzionano per OrangeCat, la prima organizzazione di Solon. Un gruppo che fondate qui riceve subito il suo seggio fondatore e il suo registro pubblico; le sue votazioni non sono ancora aperte.",
+      "note": "Un gruppo che Lei fonda qui decide come ogni altro: invitare, proporre, votare, e chiunque può uscire in ogni momento.",
       "answer": "Su Solon",
       "you": {
         "title": "Per voi",
@@ -2921,8 +2925,7 @@
       "follow": "Lei segue questo luogo"
     },
     "open": "Vedere i miei luoghi",
-    "empty": "Apra la pagina del luogo in cui abita e prema «Abito qui». Le sue novità appariranno in questa pagina.",
-    "find": "Trovare un luogo",
+    "empty": "Cerchi il luogo in cui abita e prema «Abito qui». Qui compaiono allora le sue leggi, le novità e le cifre.",
     "add": "Aggiungere un altro luogo",
     "remove": "Rimuovere",
     "loading": "Caricamento …",
@@ -2932,7 +2935,19 @@
     "proposed": "Che cosa si propone",
     "noProposals": "Nessuno ha ancora proposto una modifica.",
     "supporters": "{count, plural, =0 {ancora nessun sostegno} one {# persona la sostiene} other {# persone la sostengono}}",
-    "change": "Cambiare una regola qui"
+    "change": "Cambiare una regola qui",
+    "where": "Dove abita?",
+    "whereExample": "Un comune, un codice postale o un Paese",
+    "search": "Cercare",
+    "notFound": "Qui non c'è ancora un luogo con questo nome. Provi con la regione o il Paese.",
+    "layers": {
+      "title": "Le leggi sotto cui vive, le più vicine per prime",
+      "acts": "{count, plural, =0 {non ancora lette} one {# atto in vigore} other {# atti in vigore}}",
+      "ways": "Può cambiarle con: {ways}",
+      "indirect": "Solo i parlamentari possono avviare una modifica. La Sua proposta passa da uno di loro.",
+      "unknown": "Come cambiarle non è ancora noto qui.",
+      "none": "Per questo luogo non è ancora nota alcuna legge."
+    }
   },
   "Profiles": {
     "title": "I Suoi profili",
@@ -2949,7 +2964,7 @@
     "bio": "Su di Lei",
     "places": "Luoghi da mostrare",
     "placesHint": "Si mostrano solo i luoghi selezionati, a tutti.",
-    "placesNone": "Nessuno dei Suoi luoghi è mostrato. Per proporne uno qui, apra la sua pagina e prema «Abito qui» o «Seguire».",
+    "placesNone": "Selezioni un luogo per mostrarlo. Per proporne uno qui, lo cerchi qui sotto.",
     "findPlace": "Trovare un luogo",
     "open": "Vedere la pagina pubblica",
     "hidden": "Questo profilo è stato tolto dal sito da chi lo gestisce.",

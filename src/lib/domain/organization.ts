@@ -418,6 +418,7 @@ export async function createOrganization(
 export function listPublicOrganizations() {
   return db
     .select({
+      id: organizations.id,
       slug: organizations.slug,
       name: organizations.name,
       claimedProject: organizations.claimedProject,

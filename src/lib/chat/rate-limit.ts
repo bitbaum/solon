@@ -46,6 +46,8 @@ export const ASSISTANT_LIMITS = {
   waitlist: 10,
   /** Making and changing one's public profiles. */
   profiles: 30,
+  /** Inviting, asking to join, taking a seat and leaving. */
+  belonging: 30,
 } as const;
 export const ASSISTANT_WINDOW_MS = 600_000;
 export type AssistantBucket = keyof typeof ASSISTANT_LIMITS;

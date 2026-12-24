@@ -34,12 +34,13 @@ export interface RegisterMemberResult {
   memberId?: string;
 }
 
-const activeHumansOf = (organizationId: string | typeof organizations.id) =>
-  and(
-    eq(members.organizationId, organizationId),
-    eq(members.memberType, MemberType.HUMAN),
-    eq(members.status, MemberStatus.ACTIVE),
-  );
+/**
+ * Every person who ever held a seat, those who left included. A founding seat is for a group
+ * that never had a member: one that everybody left stays theirs, and is not handed to whoever
+ * the deployment names as founder.
+ */
+const everyHumanOf = (organizationId: string | typeof organizations.id) =>
+  and(eq(members.organizationId, organizationId), eq(members.memberType, MemberType.HUMAN));
 
 /**
  * Why this exists at all: `MEMBERSHIP` is humans-only by default, and
@@ -127,12 +128,12 @@ export async function registerMember(input: RegisterMemberInput): Promise<Regist
   const [{ humanCount }] = await db
     .select({ humanCount: count() })
     .from(members)
-    .where(activeHumansOf(org.id));
+    .where(everyHumanOf(org.id));
   if (humanCount > 0) {
     return {
       registered: false,
       verified: true,
-      reason: `${org.name} already has members, so new members join by a vote of the members.`,
+      reason: `${org.name} has had members, so new members join by a vote of the members.`,
     };
   }
 
@@ -151,7 +152,7 @@ export async function registerMember(input: RegisterMemberInput): Promise<Regist
       const [{ stillEmpty }] = await tx
         .select({ stillEmpty: count() })
         .from(members)
-        .where(activeHumansOf(org.id));
+        .where(everyHumanOf(org.id));
       if (stillEmpty > 0) throw new Error("GENESIS_TAKEN");
 
       const [created] = await tx
@@ -213,18 +214,18 @@ export async function genesisOpen(orgSlug: string): Promise<boolean> {
   const [{ humanCount }] = await db
     .select({ humanCount: count() })
     .from(members)
-    .where(activeHumansOf(org.id));
+    .where(everyHumanOf(org.id));
   return humanCount === 0;
 }
 
-/** Organizations with no active human member — each one needs a founder to be joinable at all. */
+/** Organizations no person has ever joined — each one needs a founder to be joinable at all. */
 export async function unfoundedOrganizations(): Promise<{ slug: string }[]> {
   return db
     .select({ slug: organizations.slug })
     .from(organizations)
     .where(
       not(
-        exists(db.select({ id: members.id }).from(members).where(activeHumansOf(organizations.id))),
+        exists(db.select({ id: members.id }).from(members).where(everyHumanOf(organizations.id))),
       ),
     );
 }

@@ -22,6 +22,7 @@ import {
   hideName,
   loadPerson,
   namesOnProposal,
+  ownParts,
   ownProfiles,
   setHidden,
   showName,
@@ -186,6 +187,25 @@ describe.skipIf(!RUN)("profiles", () => {
     await recordSupport(db, { ...support, kind: "withdraw" });
     expect((await namesOnProposal(db, proposal, "en")).supporters).toEqual([]);
     expect((await loadPerson(db, placesConfig, address, "en"))!.supports).toEqual([]);
+  });
+
+  it("finds what a person filed and supports, for them and nobody else", async () => {
+    const who = person();
+    const filed = await aProposal(who);
+    const other = await aProposal(person());
+    const support = { actor: who.actor, amendmentId: other.id, revision: 1 };
+    await recordSupport(db, { ...support, kind: "support" });
+    const mine = async () =>
+      new Map((await ownParts(db, who.actor.actorId)).map((p) => [p.proposal.id, p.filed]));
+    expect(await mine()).toEqual(
+      new Map([
+        [other.id, false],
+        [filed.id, true],
+      ]),
+    );
+    expect(await ownParts(db, person().actor.actorId)).toEqual([]);
+    await recordSupport(db, { ...support, kind: "withdraw" });
+    expect(await mine()).toEqual(new Map([[filed.id, true]]));
   });
 
   it("never writes a profile into the public record", async () => {
