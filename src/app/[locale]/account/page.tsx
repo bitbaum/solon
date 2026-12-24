@@ -71,7 +71,7 @@ export default async function AccountPage() {
   return (
     <PageLayout title={t("title")}>
       <div className="max-w-3xl space-y-14">
-        <WishBox title={tw("label")} />
+        <WishBox title={tw("label")} placeAsked />
 
         {waiting.length > 0 && (
           <section aria-labelledby="waiting" className="space-y-4">

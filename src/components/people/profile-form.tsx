@@ -61,16 +61,22 @@ export default function ProfileForm({ profile }: { profile?: OwnProfile }) {
       className="space-y-5"
     >
       {profile && <input type="hidden" name="id" value={profile.id} />}
-      <TextBox
-        id={`${id}-name`}
-        name="name"
-        label={t("name")}
-        multiline={false}
-        defaultValue={profile?.name ?? ""}
-        required
-        maxLength={NAME_MAX}
-        placeholder={t("nameExample")}
-      />
+      <div>
+        <label htmlFor={`${id}-name`} className="text-sm font-medium text-fg-primary">
+          {t("name")}
+        </label>
+        {/* A plain field: a name is typed, not dictated. */}
+        <input
+          id={`${id}-name`}
+          name="name"
+          className="field mt-2 bg-surface-base"
+          defaultValue={profile?.name ?? ""}
+          required
+          maxLength={NAME_MAX}
+          autoComplete="off"
+          placeholder={t("nameExample")}
+        />
+      </div>
       {!profile && (
         <div>
           <label htmlFor={`${id}-handle`} className="text-sm font-medium text-fg-primary">
