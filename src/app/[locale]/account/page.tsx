@@ -44,7 +44,7 @@ export default async function AccountPage() {
     membershipsForActor(user.actorId),
     waitingFor(user.actorId),
     ownParts(db, user.actorId),
-    ownProfiles(db, placesConfig, session.accountId, locale),
+    ownProfiles(db, placesConfig, user.id, locale),
     getTranslations({ locale, namespace: "MyPlaces" }),
   ]);
   const memberships = seats.filter((seat) => seat.status !== "RETIRED");
