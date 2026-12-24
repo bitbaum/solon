@@ -24,7 +24,8 @@ one to read for the detail. Fixes get the same weight as features.
 
 ### Fixed
 
-- The assistant leaves a model that does not answer sooner; a vote's title is quoted once.
+- The assistant answers or shows its sources within about a minute, never a bare error; asked about a
+  place by name, it always has that place's official ways in hand. A vote's title is quoted once.
 - **"How can I change a law in Zürich?" gets the real answer**: the assistant reads the official ways
   Solon records for a place, with who signs, how many and by which provision. Where no answer passes
   the check, it shows the sources nearest the question.

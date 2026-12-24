@@ -1575,7 +1575,7 @@
     "failed": "Gerade kam keine Antwort zustande. Ihre Frage bleibt erhalten: Versuchen Sie es erneut.",
     "rateLimited": "Das waren viele Fragen auf einmal. Bitte warten Sie einige Minuten.",
     "unavailable": "Die kostenlosen KI-Modelle sind gerade nicht verfügbar. Mit Ihrem eigenen Schlüssel können Sie sofort fragen.",
-    "unverified": "Ich habe eine Antwort geschrieben, konnte sie aber nicht an den Quellen prüfen und zeige sie deshalb nicht. Das sagen die Quellen:"
+    "unverified": "Ich habe keine Antwort, die der Prüfung anhand der Quellen standhält. Das sagen die Quellen:"
   },
   "Chat": {
     "copy": "Kopieren",

@@ -51,6 +51,22 @@ describe("the assistant's route", () => {
     expect(body).toContain('"type":"unverified"');
   });
 
+  it("shows what it found, not an error, when no model writes an answer", async () => {
+    mocks.complete.mockRejectedValue(new Error("every model failed"));
+    const body = await (await POST(post(ask()))).text();
+    expect(body).toContain('"type":"unverified"');
+    expect(body).not.toContain('"type":"error"');
+  });
+
+  it("has the official ways of a place the question names, though no model looked them up", async () => {
+    mocks.complete
+      .mockResolvedValueOnce(reply("DONE"))
+      .mockResolvedValue(reply("An initiative needs 2000 signatures [F4]."));
+    const body = await (await POST(post(ask("How many signatures in Zug?")))).text();
+    expect(body).toContain("Signatures: 2000.");
+    expect(body).toContain('"type":"done"');
+  });
+
   it("refuses another site's page, an empty question, and says when no model is there", async () => {
     expect((await POST(post(ask(), "https://evil.example"))).status).toBe(403);
     expect((await POST(post({ messages: [], page: { path: "/" } }))).status).toBe(400);

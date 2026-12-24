@@ -1426,7 +1426,7 @@
     "failed": "Aucune réponse n'a pu être donnée. Votre question est conservée : réessayez.",
     "rateLimited": "Cela fait beaucoup de questions à la fois. Veuillez patienter quelques minutes.",
     "unavailable": "Les modèles d'IA gratuits ne sont pas disponibles pour le moment. Avec votre propre clé, vous pouvez demander tout de suite.",
-    "unverified": "J'ai rédigé une réponse, mais je n'ai pas pu la vérifier avec les sources ; je ne la montre donc pas. Voici ce que disent les sources :"
+    "unverified": "Je n'ai pas de réponse qui ait passé la vérification avec les sources. Voici ce que disent les sources :"
   },
   "Chat": {
     "copy": "Copier",

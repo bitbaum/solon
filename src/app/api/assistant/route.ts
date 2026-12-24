@@ -6,7 +6,7 @@ import { ABOUT, conversation, instructions } from "@/lib/assistant/answer";
 import type { AssistantEvent } from "@/lib/assistant/events";
 import { PAGE_TEXT_CHARS, textPieces } from "@/lib/assistant/page";
 import { pageSources, siteHref } from "@/lib/assistant/page-facts";
-import { assistantTools, nearest } from "@/lib/assistant/tools";
+import { assistantTools, changeRoutes, nearest } from "@/lib/assistant/tools";
 import { selfOriginOf } from "@/lib/auth/actor";
 import { ATTACHMENT_BODY_BYTES, attachmentsSchema } from "@/lib/chat/attachments";
 import { readJsonBounded } from "@/lib/chat/body";
@@ -21,6 +21,9 @@ import { researchTools } from "@/lib/statistics/research-tools";
 export const dynamic = "force-dynamic";
 export const maxDuration = 120;
 const DEADLINE_MS = (maxDuration - 8) * 1000;
+/** All the models together may take this long to look up, and to write. */
+const LOOK_UP_MS = 20_000;
+const WRITE_MS = 40_000;
 /** Sources shown when no answer passed the check. */
 const SHOWN_UNVERIFIED = 5;
 
@@ -86,12 +89,17 @@ export async function POST(req: Request) {
               textPieces(f.content).map((text) => ({ text: `In the reader's file: ${text}` })),
             ),
             ABOUT,
+            // The official ways to change the law of a place the question names: in hand from the
+            // start, so the answer does not hang on a model thinking to look.
+            ...changeRoutes(question, locale),
           ];
           const tools = assistantTools(
             researchTools({ db, config: placesConfig, env: process.env }),
             locale,
           );
-          const ask = { chain, env, extraHeaders, signal };
+          const ask = { chain, env, extraHeaders };
+          const within = (ms: number) => AbortSignal.any([signal, AbortSignal.timeout(ms)]);
+          const lookUp = within(LOOK_UP_MS);
           const run = await gather({
             question,
             context,
@@ -100,7 +108,13 @@ export async function POST(req: Request) {
             web: tools.web === true,
             maxRounds: 2,
             call: (options) =>
-              complete({ ...options, ...ask, feature: "assistant", timeoutMs: 10_000 }),
+              complete({
+                ...options,
+                ...ask,
+                signal: lookUp,
+                feature: "assistant",
+                timeoutMs: 10_000,
+              }),
             onStep: (tool, args) =>
               emit({
                 type: "activity",
@@ -115,6 +129,7 @@ export async function POST(req: Request) {
             sources: run.sources.map((s) => (s.href ? { ...s, href: siteHref(s.href) } : s)),
           });
           emit({ type: "step", step: "write" });
+          const writing = within(WRITE_MS);
           const answer = await writeReport({
             question,
             context,
@@ -125,10 +140,17 @@ export async function POST(req: Request) {
               complete({
                 messages: turns,
                 ...ask,
+                signal: writing,
                 feature: "assistant",
                 maxTokens: 1200,
                 timeoutMs: 15_000,
               }),
+          }).catch((error: unknown) => {
+            // The reader left: nobody to show anything to.
+            if (signal.aborted) throw error;
+            // No model wrote: what was found is still an answer worth showing.
+            const why = error instanceof Error ? error.message : "no model answered";
+            return { ok: false as const, problems: [why] };
           });
           if (answer.ok) {
             emit({ type: "done", text: answer.text, model: answer.model, by });

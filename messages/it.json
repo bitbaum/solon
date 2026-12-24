@@ -1426,7 +1426,7 @@
     "failed": "Non è stato possibile rispondere. La Sua domanda è conservata: riprovi.",
     "rateLimited": "Sono molte domande in una volta. Attenda qualche minuto.",
     "unavailable": "I modelli di IA gratuiti non sono disponibili in questo momento. Con la Sua chiave può chiedere subito.",
-    "unverified": "Ho scritto una risposta, ma non ho potuto verificarla con le fonti, quindi non la mostro. Ecco che cosa dicono le fonti:"
+    "unverified": "Non ho una risposta che abbia superato il controllo con le fonti. Ecco che cosa dicono le fonti:"
   },
   "Chat": {
     "copy": "Copia",
