@@ -67,6 +67,7 @@
       "structures": "法人形態",
       "law": "法令を探す",
       "lawAsk": "法令に質問する",
+      "lawErrors": "法律の誤り",
       "lawCoverage": "Solonが保有する法令",
       "lawAmendments": "改正の提案",
       "statistics": "統計",
@@ -122,6 +123,7 @@
       "structures": "法人形態を並べて、法令の文言のとおりに比較",
       "law": "語句、番号、適用される地域で、すべての法令を検索",
       "lawAsk": "わかりやすい言葉の質問に、すべての条項を引用して法令から回答",
+      "lawErrors": "行き先のない参照と食い違う言語版。それぞれ修正を提案できます",
       "lawCoverage": "Solonが保有する法令を、データから集計",
       "lawAmendments": "誰かが提案した法令の改正を、修正箇所と支持の状況とともに",
       "statistics": "法令と数値を並べて：時系列データを、それぞれの出典と法令にリンクして",
@@ -1141,6 +1143,7 @@
       "notInForce": "失効",
       "statusNotStated": "発行者が施行状況を記載していません",
       "coverageLink": "登録簿の掲載内容を、データから集計 →",
+      "errorsLink": "法律で見つかった誤り →",
       "askLink": "法令に質問する →",
       "searchLabel": "何をお探しですか？",
       "onlyIn": "{place}のみを検索しています。",
@@ -1293,6 +1296,41 @@
     "authority": {
       "intercantonal": "州の共同",
       "eu": "欧州連合"
+    }
+  },
+  "LawErrors": {
+    "metaTitle": "法律の誤り",
+    "metaDescription": "スイス連邦、各州、リヒテンシュタインの法律にある、廃止された条文や存在しない条文への参照と、言語版の食い違い。",
+    "title": "法律の誤り",
+    "intro": "廃止された条文や存在したことのない条文を参照している法律や、ドイツ語・フランス語・イタリア語で内容が異なる法律があります。それぞれの誤りを該当する条文とともに示し、誰でも修正を提案できます。",
+    "caution": "これらはプログラムが見つけたもので、多くはAIが確認しており、法律家によるものではありません。利用する前に公式の条文をご確認ください。",
+    "placeLabel": "場所",
+    "everyPlace": "すべての場所",
+    "placeOption": "{place}（{count}）",
+    "show": "表示",
+    "count": "{count, plural, other {#件の誤り}}",
+    "article": "第{number}条",
+    "withWords": "{kind}：{words}",
+    "proposeFix": "修正を提案する",
+    "foundBy": "発見：{name}",
+    "inAct": "{count, plural, other {この法令で#件の誤りが見つかりました}}",
+    "inArticle": "{article}：{kind}",
+    "allOfPlace": "見つかったすべての誤り：{place}",
+    "sourcesTitle": "誰がどのように見つけたか",
+    "lean": "Leanは数学のために作られた、厳密な検査機能を持つプログラミング言語です。法律の条文と参照をデータとして書き、どの参照が切れているかをLeanが計算し直します。一覧に一件でも過不足があれば受け付けません。法律の意味は判断しません。",
+    "checkedOn": "確認した条文の日付：{date}",
+    "kinds": {
+      "repealed-reference": "廃止された規定を参照しています",
+      "missing-reference": "存在しない規定を参照しています",
+      "languages-differ": "言語版の内容が異なります",
+      "numbering": "番号に誤りがあります",
+      "wording": "文言に誤りがあります",
+      "outdated": "内容が古くなっています"
+    },
+    "sources": {
+      "solon": "リヒテンシュタイン独自の法令：参照先の法令が確実なものをすべてLeanで検査し、その後、それぞれの誤りを参照先の条文とともにAIモデルが確認しました。",
+      "lean-ch-law": "スイス連邦の法令：プロジェクト自身の確認で認められたもののみ。誤字は除いています。",
+      "swiss-law-audit": "州の法令：プロジェクトが確実とするもののみ。"
     }
   },
   "LostPassword": {

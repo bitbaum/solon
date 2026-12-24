@@ -8,6 +8,11 @@ one to read for the detail. Fixes get the same weight as features.
 
 ### Added
 
+- **Errors in the law, beside the article they stand in.** 529 references to repealed or missing
+  articles, language versions that differ and slips in the wording, in Swiss federal and cantonal
+  law and in Liechtenstein's, each with who found it and a way to propose the fix, at `/law/errors`.
+  The Swiss ones come from two open projects; the 26 in Liechtenstein's law are Solon's own, and
+  the check behind them is recomputed in Lean. {#law-errors}
 - **Ask about any page.** A speech bubble in the header opens an assistant beside the page you are
   on, typed or spoken, in eight languages. It reads the page, Solon's statistics and the law, names
   the source of every statement, and is shown only when every number in it is one its sources hold;

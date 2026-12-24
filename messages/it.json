@@ -67,6 +67,7 @@
       "structures": "Strutture",
       "law": "Trovare una legge",
       "lawAsk": "Interrogare il diritto",
+      "lawErrors": "Errori nella legge",
       "lawCoverage": "Che cosa conserva Solon",
       "lawAmendments": "Modifiche proposte",
       "statistics": "Statistiche",
@@ -122,6 +123,7 @@
       "structures": "Forme giuridiche a confronto, con le parole della legge",
       "law": "Cercare ogni atto per parola, numero o luogo in cui si applica",
       "lawAsk": "Una domanda in parole semplici, risposta tratta dal diritto, ogni disposizione citata",
+      "lawErrors": "Rinvii che non portano a nulla e versioni linguistiche divergenti, ciascuno con un modo per proporre la correzione",
       "lawCoverage": "Quali atti conserva Solon, contati dai dati",
       "lawAmendments": "Le modifiche proposte al diritto, con la redline e i sostegni",
       "statistics": "Il diritto accanto ai numeri: serie nel tempo, ognuna con la sua fonte e la sua legge",
@@ -1141,6 +1143,7 @@
       "notInForce": "non in vigore",
       "statusNotStated": "stato non indicato dall'editore",
       "coverageLink": "Che cosa elenca il registro, contato dai dati →",
+      "errorsLink": "Errori trovati nella legge →",
       "askLink": "Fare una domanda al diritto →",
       "searchLabel": "Che cosa cerca?",
       "onlyIn": "Ricerca limitata a {place}.",
@@ -1293,6 +1296,41 @@
     "authority": {
       "intercantonal": "I cantoni insieme",
       "eu": "Unione europea"
+    }
+  },
+  "LawErrors": {
+    "metaTitle": "Errori nella legge",
+    "metaDescription": "Rinvii ad articoli abrogati o inesistenti e versioni linguistiche divergenti nel diritto della Svizzera, dei suoi Cantoni e del Liechtenstein.",
+    "title": "Errori nella legge",
+    "intro": "Alcune leggi rinviano a un articolo abrogato o mai esistito, oppure non dicono la stessa cosa in tedesco, francese e italiano. Ogni errore figura qui accanto all’articolo in cui si trova, e chiunque può proporre la correzione.",
+    "caution": "Sono stati trovati da programmi e per lo più verificati da un’IA, non da giuristi. Consulti il testo ufficiale prima di farvi affidamento.",
+    "placeLabel": "Luogo",
+    "everyPlace": "Tutti i luoghi",
+    "placeOption": "{place} ({count})",
+    "show": "Mostra",
+    "count": "{count, plural, one {# errore} other {# errori}}",
+    "article": "Art. {number}",
+    "withWords": "{kind}: {words}",
+    "proposeFix": "Proporre la correzione",
+    "foundBy": "Trovato da {name}",
+    "inAct": "{count, plural, one {# errore trovato in questo atto} other {# errori trovati in questo atto}}",
+    "inArticle": "{article}: {kind}",
+    "allOfPlace": "Tutti gli errori trovati: {place}",
+    "sourcesTitle": "Chi li ha trovati, e come",
+    "lean": "Lean è un linguaggio di programmazione con un verificatore rigoroso, creato per la matematica. Gli articoli e i rinvii delle leggi sono scritti come dati e Lean ricalcola quali rinvii sono interrotti. Un elenco con una voce in più o in meno viene rifiutato. Lean non giudica che cosa significhi una legge.",
+    "checkedOn": "Testo verificato: {date}",
+    "kinds": {
+      "repealed-reference": "Rinvia a una disposizione abrogata",
+      "missing-reference": "Rinvia a una disposizione che non esiste",
+      "languages-differ": "Le versioni linguistiche divergono",
+      "numbering": "La numerazione è sbagliata",
+      "wording": "Una svista nel testo",
+      "outdated": "Superato"
+    },
+    "sources": {
+      "solon": "Gli atti propri del Liechtenstein: ogni rinvio il cui atto è certo, verificato in Lean; ogni errore è stato poi letto da un modello di IA insieme all’articolo cui rinvia.",
+      "lean-ch-law": "Atti federali svizzeri: solo ciò che la verifica del progetto ha confermato. I refusi sono omessi.",
+      "swiss-law-audit": "Atti cantonali: solo ciò che il progetto definisce certo."
     }
   },
   "LostPassword": {

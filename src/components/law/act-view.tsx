@@ -11,7 +11,10 @@ import { headingsAbove } from "@/lib/law/heading-path";
 import { PROVISIONS_PER_PAGE, type ActView } from "@/lib/law/view";
 import type { LawTranslator } from "./coverage-report";
 import type { AmendmentSummary } from "@/lib/law/amend/store";
+import { faultsAt, faultsOfAct } from "@/lib/law/faults";
+import { getTranslations } from "next-intl/server";
 import AmendmentList from "./amendment-list";
+import FaultNote from "./fault-note";
 import OfficialRoutes from "./official-routes";
 import PlaceTrail from "./place-trail";
 import TranslationLoader from "./translation-loader";
@@ -64,6 +67,8 @@ export default async function ActViewPage({
   const here = `/law/${act.id}?page=${page}`;
   const names = await readerAuthorityNames();
   const { version } = act;
+  const faults = faultsOfAct(act.authority, act.systematicNumber);
+  const errors = await getTranslations("LawErrors");
   const day = (iso: string) => formatDay(iso, locale);
   // A text read from the Internet Archive's copy says so, and when the copy was captured.
   const archived = archiveCopyOf(version?.sourceUrl);
@@ -183,6 +188,42 @@ export default async function ActViewPage({
           )}
         </div>
 
+        {faults.length > 0 && (
+          <section className={`${cardClass} space-y-3`} aria-labelledby="errors">
+            <h2 id="errors" className="font-semibold text-fg-primary">
+              {errors("inAct", { count: faults.length })}
+            </h2>
+            <ul className="space-y-2 text-sm">
+              {faults.map((fault) => {
+                const path = contents.find((c) => faultsAt([fault], c.path).length > 0)?.path;
+                const label = errors("inArticle", {
+                  article: errors("article", { number: fault.article }),
+                  kind: errors(`kinds.${fault.kind}`),
+                });
+                return (
+                  <li key={fault.id}>
+                    {path ? (
+                      <Link
+                        href={`/law/${act.id}?at=${encodeURIComponent(path)}#${path}`}
+                        className="text-fg-secondary underline"
+                      >
+                        {label}
+                      </Link>
+                    ) : (
+                      <span className="text-fg-secondary">{label}</span>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+            <p className="text-sm">
+              <Link href={`/law/errors?place=${act.authority}`} className="underline">
+                {errors("allOfPlace", { place: authorityName(names, act.authority) })}
+              </Link>
+            </p>
+          </section>
+        )}
+
         {contents.length > 1 && (
           <details className={cardClass}>
             <summary className="cursor-pointer font-medium text-fg-primary">
@@ -234,6 +275,11 @@ export default async function ActViewPage({
                 ))}
                 <h3 className="font-medium text-fg-primary">{provision.heading}</h3>
                 <p className="whitespace-pre-line text-fg-secondary">{provision.text}</p>
+                {faultsAt(faults, act.provisions[i]!.path).map((fault) => (
+                  <div key={fault.id} className="border-l-2 border-strong pl-4">
+                    <FaultNote fault={fault} />
+                  </div>
+                ))}
                 <Link
                   href={`/law/${act.id}/amend?at=${encodeURIComponent(provision.path)}`}
                   className="inline-flex min-h-11 items-center text-sm text-fg-secondary underline"

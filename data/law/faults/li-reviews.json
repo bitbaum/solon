@@ -1,0 +1,32 @@
+{
+  "about": "References the check lists as broken that are not errors, each read on 2026-12-24 with the act and the text it cites. Key: act:article>act:article. A broken reference that is neither here nor in li.json stops the script, so nothing is shown unread.",
+  "notErrors": {
+    "173.10:3b>173.10:25a": "Cites the Richterdienstgesetz, named earlier in the sentence.",
+    "173.10:3b>173.10:29b": "Cites the Richterdienstgesetz, named earlier in the sentence.",
+    "281.001:3>283.0:54": "The article lists what it repeals.",
+    "281.001:3>283.0:121": "The article lists what it repeals.",
+    "330:14>314.0:33": "The article gives a repealed act its new wording; that act's repeal came later.",
+    "411.451:2a>411.451:21": "Cites the ordinance on admission to lower secondary school, named after both references.",
+    "412.014.136:15>412.014.136:46": "Cites the BBG; \"abs.\" is written in lower case.",
+    "730.21:15>730.21:17": "Cites the Gesetz the ordinance carries out, named after both references.",
+    "733.21:4>733.21:16": "Most likely cites the Gesetz the ordinance carries out, without naming it.",
+    "784.111:19>784.111:20": "Cites the eIDAS regulation.",
+    "811.121.1:10a>811.121.1:18g": "Cites the Sozialhilfegesetz, named after the reference.",
+    "814.062.1:2>814.062.1:9": "Cites the standard ISO 4259.",
+    "814.063.1:2>814.063.1:9": "Cites the standard ISO 4259.",
+    "831.303:11>831.303:25": "Cites the ordinance to the invalidity insurance act, named before the reference.",
+    "840.11:1>840.11:19": "Cites the Wohnbauförderungsgesetz, named at the start of the sentence.",
+    "840.11:1>840.11:35": "Cites the Wohnbauförderungsgesetz, named at the start of the sentence.",
+    "840.11:2>840.11:21": "Cites the Wohnbauförderungsgesetz, named at the start of the sentence.",
+    "916.41:12>631.112.1:82": "The article is what repeals them.",
+    "916.41:12>631.112.1:83": "The article is what repeals them.",
+    "941.201.1:8>941.201.1:24": "Cites the Swiss Messmittelverordnung, named after the reference.",
+    "950.11:8>950.11:16": "Cites the Banken-Rechnungslegungsverordnung, named before the reference.",
+    "950.11:8>950.11:18": "Cites the Banken-Rechnungslegungsverordnung, named before the reference.",
+    "950.11:8>950.11:73": "Cites the Banken-Rechnungslegungsverordnung, named before the reference.",
+    "950.11:8>950.11:103": "Cites the Banken-Rechnungslegungsverordnung, named before the reference.",
+    "950.11:8>950.11:106": "Cites the Banken-Rechnungslegungsverordnung, named before the reference.",
+    "950.11:8>950.11:108": "Cites the Banken-Rechnungslegungsverordnung, named before the reference.",
+    "954.4:32>954.4:26b": "Cites the FMAG, named after the reference."
+  }
+}

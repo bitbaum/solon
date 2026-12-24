@@ -67,6 +67,7 @@
       "structures": "Strukturen",
       "law": "Einen Erlass finden",
       "lawAsk": "Das Recht fragen",
+      "lawErrors": "Fehler im Gesetz",
       "lawCoverage": "Was Solon führt",
       "lawAmendments": "Änderungsvorschläge",
       "statistics": "Statistik",
@@ -122,6 +123,7 @@
       "structures": "Rechtsformen im Vergleich, in den Worten des Gesetzes",
       "law": "Jeden Erlass suchen: nach einem Wort, seiner Nummer oder dem Ort, wo er gilt",
       "lawAsk": "Eine Frage in einfachen Worten, beantwortet aus dem Recht, jede Bestimmung zitiert",
+      "lawErrors": "Verweise ins Leere und abweichende Sprachfassungen, jeweils mit einem Weg, die Korrektur vorzuschlagen",
       "lawCoverage": "Welche Erlasse Solon führt, aus den Daten gezählt",
       "lawAmendments": "Änderungen, die jemand am Recht vorgeschlagen hat, mit Redline und Unterstützung",
       "statistics": "Das Recht neben den Zahlen: Reihen über die Zeit, jede mit ihrer Quelle und ihrem Gesetz",
@@ -1141,6 +1143,7 @@
       "notInForce": "nicht in Kraft",
       "statusNotStated": "Status vom Herausgeber nicht angegeben",
       "coverageLink": "Was das Register führt, aus den Daten gezählt →",
+      "errorsLink": "Im Recht gefundene Fehler →",
       "askLink": "Dem Recht eine Frage stellen →",
       "searchLabel": "Was suchen Sie?",
       "onlyIn": "Es wird nur in {place} gesucht.",
@@ -1293,6 +1296,41 @@
     "authority": {
       "intercantonal": "Die Kantone gemeinsam",
       "eu": "Europäische Union"
+    }
+  },
+  "LawErrors": {
+    "metaTitle": "Fehler im Gesetz",
+    "metaDescription": "Verweise auf aufgehobene oder fehlende Artikel und abweichende Sprachfassungen im Recht der Schweiz, ihrer Kantone und Liechtensteins.",
+    "title": "Fehler im Gesetz",
+    "intro": "Manche Gesetze verweisen auf einen Artikel, der aufgehoben wurde oder nie bestand, oder sagen auf Deutsch, Französisch und Italienisch nicht dasselbe. Jeder Fehler steht hier beim Artikel, in dem er vorkommt, und alle können die Korrektur vorschlagen.",
+    "caution": "Gefunden haben sie Programme, und die meisten hat eine KI geprüft, keine Juristinnen oder Juristen. Prüfen Sie den amtlichen Text, bevor Sie sich darauf stützen.",
+    "placeLabel": "Ort",
+    "everyPlace": "Alle Orte",
+    "placeOption": "{place} ({count})",
+    "show": "Anzeigen",
+    "count": "{count, plural, one {# Fehler} other {# Fehler}}",
+    "article": "Art. {number}",
+    "withWords": "{kind}: {words}",
+    "proposeFix": "Korrektur vorschlagen",
+    "foundBy": "Gefunden von {name}",
+    "inAct": "{count, plural, one {# Fehler in diesem Erlass gefunden} other {# Fehler in diesem Erlass gefunden}}",
+    "inArticle": "{article}: {kind}",
+    "allOfPlace": "Alle gefundenen Fehler: {place}",
+    "sourcesTitle": "Wer sie gefunden hat, und wie",
+    "lean": "Lean ist eine Programmiersprache mit strenger Prüfung, gemacht für die Mathematik. Die Artikel und Verweise der Gesetze werden als Daten aufgeschrieben, und Lean rechnet nach, welche Verweise ins Leere führen. Eine Liste mit einem Eintrag zu viel oder zu wenig wird abgelehnt. Was ein Gesetz bedeutet, beurteilt Lean nicht.",
+    "checkedOn": "Geprüfter Text: {date}",
+    "kinds": {
+      "repealed-reference": "Verweist auf eine aufgehobene Bestimmung",
+      "missing-reference": "Verweist auf eine Bestimmung, die es nicht gibt",
+      "languages-differ": "Die Sprachfassungen weichen voneinander ab",
+      "numbering": "Die Nummerierung stimmt nicht",
+      "wording": "Versehen im Wortlaut",
+      "outdated": "Überholt"
+    },
+    "sources": {
+      "solon": "Liechtensteins eigene Erlasse: jeder Verweis, dessen Erlass feststeht, in Lean geprüft; jeden Fehler hat danach ein KI-Modell mit dem Artikel gelesen, auf den er verweist.",
+      "lean-ch-law": "Erlasse des Bundes: nur was die Prüfung des Projekts bestätigt hat. Tippfehler sind weggelassen.",
+      "swiss-law-audit": "Erlasse der Kantone: nur was das Projekt als sicher bezeichnet."
     }
   },
   "Amend": {
