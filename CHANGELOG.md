@@ -11,16 +11,19 @@ one to read for the detail. Fixes get the same weight as features.
 - **Ask about any page.** A speech bubble in the header opens an assistant beside the page you are
   on, typed or spoken, in eight languages. It reads the page, Solon's statistics and the law, names
   the source of every statement, and is shown only when every number in it is one its sources hold;
-  otherwise you see the sources. It never reads your own pages or drafts. {#assistant}
+  otherwise you see the sources. It never reads your own pages or drafts. {#stats-assistant}
 - **Population, area, GDP, unemployment and life expectancy for every country** the World Bank
-  covers, in its own definitions.
+  covers, in its own definitions. {#stats-country-facts}
+- **Tallinn's and Narva's own regulations** can be read from Estonia's State Gazette, and each city
+  shows how its residents change them: one per cent of those aged 16 or over, by § 32 of the Local
+  Government Organisation Act. The texts appear once the first load has run. {#law-ee-local}
 
 ### Fixed
 
 - **Each year of a statistic names the publisher it was read from**, on the page and in downloads,
   where one source was credited for all of them before.
 - **Every statistics page holds back impossible figures by the same rule** and says so at the top;
-  a figure far from every other place's is marked to look at twice.
+  a figure far from every other place's is marked to look at twice. {#stats-checkable}
 - **Statistics pages can be read with 200 places on them**: a place picker you can type in, short
   rankings with the full one a tap away, and comparison charts whose names no longer overlap.
 - "Total (share of GDP)" says what it is: total government expenditure.
