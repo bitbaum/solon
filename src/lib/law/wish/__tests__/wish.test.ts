@@ -1,14 +1,13 @@
 import { describe, expect, it } from "vitest";
 import type { ProvisionHit } from "../../search";
 import {
-  elsewhereFrom,
-  hereFrom,
-  partsAbout,
-  plainPage,
+  checkedPlaces,
+  cluesFor,
   planFrom,
   planMessages,
   rulesFrom,
-  saidOn,
+  saidAbout,
+  sentencesOf,
 } from "../wish";
 
 const levels = [
@@ -59,88 +58,98 @@ describe("who decides a wish", () => {
   });
 });
 
+const plan = (over: object) =>
+  planFrom(
+    JSON.stringify({
+      goal: "make LSD legal",
+      decides: "ch",
+      why: "Federal law bans it.",
+      words: ["Lysergid"],
+      subject: ["LSD"],
+      ...over,
+    }),
+    levels,
+  )!;
+
 describe("the rule in the way", () => {
-  it("is a provision that was read, each once, and none the model names itself", () => {
-    const hits = [hit("a", "Art. 8"), hit("b", "Art. 19")];
-    const rules = rulesFrom(
-      JSON.stringify({
-        rules: [
-          { id: "L2", says: "Possession is punished." },
-          { id: "L2", says: "again" },
-          { id: "L9", says: "made up" },
-          { id: "L1", says: "It is banned." },
-        ],
-      }),
-      hits,
-    );
-    expect(rules.map((r) => [r.heading, r.says])).toEqual([
-      ["Art. 19", "Possession is punished."],
-      ["Art. 8", "It is banned."],
-    ]);
+  it("is a provision that was read and speaks of the subject, each once", () => {
+    const about = { ...hit("a", "Art. 8"), text: "Verboten sind … Lysergid (LSD-25) …" };
+    const other = { ...hit("a", "Art. 80"), text: "Die Kantone melden dem Bund …" };
+    expect(rulesFrom(plan({}), [other, about, about]).map((r) => r.heading)).toEqual(["Art. 8"]);
   });
 });
 
 describe("where it is already so", () => {
-  const row = (over: object) =>
-    JSON.stringify({
-      places: [
-        {
-          name: "Mexico",
-          country: "MX",
-          status: "tolerated",
-          says: "Small amounts are not punished.",
-          page: "W1",
-          quote: "Mexico decriminalized the possession of small amounts of drugs, including LSD",
-          ...over,
-        },
-      ],
-    });
+  const mexico = {
+    name: "Mexiko",
+    english: "Mexico",
+    country: "MX",
+    status: "tolerated",
+    says: "Kleine Mengen werden nicht bestraft.",
+    proof: ["decriminalized"],
+  };
+  const two = plan({
+    places: [{ ...mexico, name: "Spanien", english: "Spain", country: "ES" }, mexico],
+  });
+  const clues = cluesFor(two, [page]);
+  const check = (reply: object) => checkedPlaces(JSON.stringify(reply), two, clues);
 
-  it("is shown with a sentence the page really says", () => {
-    expect(elsewhereFrom(row({}), [page])).toMatchObject([
-      { name: "Mexico", country: "MX", url: page.url, site: "en.wikipedia.org" },
+  it("keeps only places that exist, with a status it knows", () => {
+    const places = [mexico, { ...mexico, country: "ZZ" }, { ...mexico, status: "forbidden" }];
+    expect(plan({ places }).places.map((p) => p.country)).toEqual(["MX"]);
+  });
+
+  it("offers for the check only sentences about the place and the subject", () => {
+    expect(clues).toMatchObject([
+      { place: 1, quote: expect.stringMatching(/^Mexico decriminalized/), url: page.url },
+    ]);
+    const traffic = "Mexico decriminalized several minor traffic offences in the year 2015.";
+    expect(cluesFor(two, [{ ...page, title: "Mexico", text: traffic }])).toEqual([]);
+  });
+
+  it("puts first what a sentence shows, and leaves the rest without a source", () => {
+    const places = check({ shown: [{ place: 2, by: "S1" }], wrong: [] })!;
+    expect(places.map((p) => [p.name, p.source?.site])).toEqual([
+      ["Mexiko", "en.wikipedia.org"],
+      ["Spanien", undefined],
     ]);
   });
 
-  it.each([
-    [
-      "a quote the page does not hold",
-      { quote: "Mexico made LSD fully legal for everyone in 2009" },
-    ],
-    ["a quote too short to prove anything", { quote: "Mexico" }],
-    ["a page that was not read", { page: "W2" }],
-    ["a country that does not exist", { country: "ZZ" }],
-    ["a status of its own making", { status: "forbidden" }],
-  ])("drops %s", (_, over) => {
-    expect(elsewhereFrom(row(over), [page])).toEqual([]);
+  it("takes away what a page contradicts", () => {
+    expect(check({ shown: [], wrong: [2] })!.map((p) => p.name)).toEqual(["Spanien"]);
   });
 
-  it("holds what is said about here to the same proof", () => {
-    const found = (quote: string) =>
-      hereFrom(JSON.stringify({ found: [{ says: "x", page: "W1", quote }] }), [page]);
-    expect(found("Oregon decriminalized personal possession of small amounts")).toHaveLength(1);
-    expect(found("Oregon legalized personal possession of all amounts")).toEqual([]);
+  it("takes no sentence given for another place, and none that was not given", () => {
+    const places = check({
+      shown: [
+        { place: 1, by: "S1" },
+        { place: 2, by: "S9" },
+      ],
+    })!;
+    expect(places.every((p) => !p.source)).toBe(true);
+    expect(checkedPlaces("I could not check that.", two, clues)).toBeNull();
   });
 });
 
-describe("reading a page", () => {
-  it("leaves out link addresses and footnote marks, so a sentence can be quoted", () => {
-    const text = plainPage(
-      "Mexico (https://en.wikipedia.org/wiki/Mexico_(country)) decriminalized it. [ 320 ] Next.",
-    );
-    expect(text).toBe("Mexico decriminalized it. Next.");
-    expect(saidOn("mexico  decriminalized it. next.", text)).toBe(true);
-  });
+describe("a place whose law is not held", () => {
+  const text =
+    "The headscarf is worn in many styles there.\n== Law ==\nUnder the law a headscarf is mandatory in public.";
+  const about = (title: string) =>
+    saidAbout("Iran", [{ url: page.url, title, text }], ["headscarf"]).map((x) => x.quote);
 
-  it("keeps the parts about the subject and what is allowed, in order, within its budget", () => {
-    const filler = "The compound was first made in a laboratory in Basel by a chemist. ".repeat(80);
-    const parts = partsAbout(
-      `${filler} LSD is legal nowhere but tolerated in some places. ${filler} In Mexico LSD was decriminalized and is permitted in small amounts.`,
-      ["LSD"],
-      1200,
-    );
-    expect(parts.length).toBeLessThanOrEqual(1200);
-    expect(parts.indexOf("tolerated")).toBeLessThan(parts.indexOf("Mexico"));
-    expect(parts).toContain("Mexico");
+  it("shows what an article on this subject there says of the rule", () => {
+    expect(about("Headscarf in Iran")).toEqual([
+      "Under the law a headscarf is mandatory in public.",
+    ]);
   });
+  it("shows nothing from an article about something else", () => {
+    expect(about("Iranian cuisine")).toEqual([]);
+    expect(about("Headscarf")).toEqual([]);
+  });
+});
+
+it("reads a sentence with the heading it stands under", () => {
+  expect(
+    sentencesOf("== Portugal ==\nPossession was decriminalised in 2001. It is not a crime."),
+  ).toEqual([{ heading: "Portugal", text: "Possession was decriminalised in 2001." }]);
 });

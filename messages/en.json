@@ -3713,7 +3713,7 @@
     "source": "Source: {site}",
     "read": "Open the page",
     "facts": "See the figures and the law of {place}",
-    "ai": "Written by AI from the sources shown. It is information, not legal advice.",
+    "ai": "Written by AI. What has a source says so. It is information, not legal advice.",
     "failed": "The answer did not come through.",
     "limited": "That was a lot at once. Please ask again in a few minutes.",
     "again": "Try again",
@@ -3744,12 +3744,14 @@
     },
     "move": {
       "title": "Go where it is already so",
-      "none": "No place was found with a source that shows it.",
+      "none": "No place was found where it is so.",
       "legal": "Already so",
       "conditions": "With conditions",
       "tolerated": "Not punished",
       "check": "Laws change. Read the source, and ask that place's authorities before you plan a move.",
-      "place": "Look at the country"
+      "place": "Look at the country",
+      "unproven": "This is what the AI knows. No source was found for it: check before you act.",
+      "checking": "Looking for a source …"
     },
     "build": {
       "title": "Build it with others",

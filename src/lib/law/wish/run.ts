@@ -1,31 +1,27 @@
 /**
- * Runs a wish (wish.ts): who decides first, in seconds; then, side by side,
- * the rule read from the law and the places where it is already so. Each part
- * is sent as soon as it is known, and one that fails or is slow leaves the
- * others standing.
+ * Runs a wish (wish.ts): one question to a model, which answers who decides in
+ * seconds and where it is already so; then, side by side, the rule is read from
+ * the law and the places are checked against an encyclopedia with one short
+ * question more. Each part is sent as soon as it is known, and one that fails
+ * or is slow leaves the others standing. Few and short calls are the design:
+ * with one per part, two readers used up what the free models allow a minute
+ * (measured 2026-12-24).
  */
-import {
-  defaultProviders,
-  readPage,
-  webSearch,
-  wikipediaProvider,
-  type WebEnv,
-} from "@bitbaum/ai-kit/web";
+import { z } from "zod";
 import type { Database } from "@/lib/db/client";
 import type { Completer } from "../ask/plan";
 import { RESEARCH_AGENT } from "../ask/research";
 import { readRefs } from "../ask/refs";
 import { searchProvisions, type ProvisionHit } from "../search";
 import {
-  elsewhereFrom,
-  elsewhereMessages,
-  hereFrom,
-  hereMessages,
-  plainPage,
+  checkedPlaces,
+  checkMessages,
+  cluesFor,
   planFrom,
   planMessages,
-  ruleMessages,
+  saidPlaces,
   rulesFrom,
+  saidAbout,
   type Level,
   type Page,
   type WishEvent,
@@ -34,8 +30,7 @@ import {
 
 /** Looking a rule up may take this long; past it, what was found so far is read. */
 const LAW_MS = 9_000;
-const PAGES = 3;
-const READ = 6;
+const PAGE_MS = 5_000;
 
 const within = <T>(work: Promise<T>, ms: number, otherwise: T): Promise<T> => {
   let timer: ReturnType<typeof setTimeout>;
@@ -47,7 +42,7 @@ const within = <T>(work: Promise<T>, ms: number, otherwise: T): Promise<T> => {
   ]).finally(() => clearTimeout(timer));
 };
 
-/** The articles the plan points at, then the acts it names, then any rule with its words. */
+/** The articles the plan points at, then what the acts it names say with its words. */
 export async function provisionsFor(db: Database, plan: WishPlan): Promise<ProvisionHit[]> {
   const authority = plan.decides;
   const [pointed, ...named] = await Promise.all([
@@ -60,48 +55,43 @@ export async function provisionsFor(db: Database, plan: WishPlan): Promise<Provi
       [],
     ),
     ...plan.acts.map((title) =>
-      within(searchProvisions(db, { terms: plan.words, title, authority, limit: 5 }), LAW_MS, []),
+      within(searchProvisions(db, { terms: plan.words, title, authority, limit: 3 }), LAW_MS, []),
     ),
   ]);
-  let hits = [...pointed, ...named.flat()];
-  if (hits.length < 2 && plan.words.length > 0)
-    hits = [
-      ...hits,
-      ...(await within(
-        searchProvisions(db, { terms: plan.words, authority, limit: 6 }),
-        LAW_MS,
-        [],
-      )),
-    ];
-  const seen = new Set<string>();
-  return hits
-    .filter((h) => {
-      const id = `${h.actId}#${h.path}`;
-      return !seen.has(id) && !!seen.add(id);
-    })
-    .slice(0, READ);
+  return [...pointed, ...named.flat()];
 }
 
-/** The pages an encyclopedia, or the search engines when set up, gives for these words. */
-export async function pagesFor(queries: readonly string[], env: WebEnv): Promise<Page[]> {
-  const providers = [...defaultProviders(env), wikipediaProvider({ userAgent: RESEARCH_AGENT })];
-  const found = await Promise.all(
-    queries.map((q) =>
-      webSearch(q, { limit: 4, timeoutMs: 5_000 }, { env, providers })
-        .then((r) => (r.status === "found" ? r.results : []))
-        .catch(() => []),
-    ),
-  );
-  // The best of each search before the second of any.
-  const urls = [0, 1, 2, 3].flatMap((i) => found.flatMap((r) => (r[i] ? [r[i].url] : [])));
-  const pages = await Promise.all(
-    [...new Set(urls)].slice(0, PAGES).map((url) =>
-      readPage(url, { maxChars: 150_000, timeoutMs: 8_000 })
-        .then((p) => (p.ok ? { url: p.url, title: p.title, text: plainPage(p.text) } : null))
-        .catch(() => null),
-    ),
-  );
-  return pages.filter((p): p is Page => !!p && p.text.length > 200);
+const Found = z.object({
+  query: z.object({
+    pages: z.array(z.object({ title: z.string(), extract: z.string(), fullurl: z.string() })),
+  }),
+});
+
+/** The article an encyclopedia has for these words, as plain text: one request, no page to take apart. */
+async function articleFor(words: string): Promise<Page | null> {
+  const query = new URLSearchParams({
+    action: "query",
+    format: "json",
+    formatversion: "2",
+    generator: "search",
+    gsrsearch: words,
+    gsrlimit: "1",
+    prop: "extracts|info",
+    explaintext: "1",
+    inprop: "url",
+  });
+  const answer = await fetch(`https://en.wikipedia.org/w/api.php?${query}`, {
+    headers: { "User-Agent": RESEARCH_AGENT },
+    signal: AbortSignal.timeout(PAGE_MS),
+  });
+  const page = Found.safeParse(await answer.json()).data?.query.pages[0];
+  return page ? { title: page.title, url: page.fullurl, text: page.extract } : null;
+}
+
+export async function articlesFor(titles: readonly string[]): Promise<Page[]> {
+  const found = await Promise.all(titles.map((t) => articleFor(t).catch(() => null)));
+  const seen = new Set<string>();
+  return found.filter((p): p is Page => !!p && !seen.has(p.url) && !!seen.add(p.url));
 }
 
 export async function runWish(input: {
@@ -113,78 +103,43 @@ export async function runWish(input: {
   language: string;
   /** Asks the models, the nth of them first. */
   askFrom: (start: number) => Completer;
-  env: WebEnv;
   emit: (event: WishEvent) => void;
 }): Promise<void> {
-  const { db, wish, place, country, levels, language, env, emit } = input;
-  /** One question to the model, once more to another when the reply is not what was asked for. */
-  const asked = async <T>(
-    messages: Parameters<Completer>[0]["messages"],
-    maxTokens: number,
-    read: (text: string) => T | null,
-    first: number,
-  ): Promise<T | null> => {
-    for (const ask of [input.askFrom(first), input.askFrom(first + 1)]) {
-      const got = await ask({ messages, maxTokens })
-        .then((r) => read(r.text))
-        .catch(() => null);
-      if (got) return got;
-    }
-    return null;
-  };
-
+  const { db, wish, place, country, levels, language, emit } = input;
   emit({ type: "step", step: "who" });
-  const plan = await asked(
-    planMessages(wish, place, levels, language),
-    900,
-    (t) => planFrom(t, levels),
-    0,
-  );
+  let plan: WishPlan | null = null;
+  // Once more, from another model, when the reply is not what was asked for.
+  for (const start of [0, 1])
+    plan ??= await input
+      .askFrom(start)({ messages: planMessages(wish, place, levels, language), maxTokens: 1800 })
+      .then((r) => planFrom(r.text, levels))
+      .catch(() => null);
   if (!plan) return emit({ type: "error" });
-  const level = levels.find((l) => l.key === plan.decides)!;
-  emit({ type: "who", goal: plan.goal, decides: level.key, name: level.name, why: plan.why });
+  const found = plan;
+  const level = levels.find((l) => l.key === found.decides)!;
+  emit({ type: "who", goal: found.goal, decides: level.key, name: level.name, why: found.why });
 
   const law = async () => {
     emit({ type: "step", step: "law" });
-    const hits = level.acts > 0 ? await provisionsFor(db, plan) : [];
-    const rules = hits.length
-      ? await asked(
-          ruleMessages(wish, hits, language),
-          600,
-          (t) => {
-            const read = rulesFrom(t, hits);
-            return read.length ? read : null;
-          },
-          1,
-        )
-      : null;
-    if (rules) return emit({ type: "rules", rules, found: [] });
-    const pages = await pagesFor(plan.here, env);
-    const found = pages.length
-      ? await asked(
-          hereMessages(wish, place, country, pages, plan.subject, language),
-          700,
-          (t) => hereFrom(t, pages),
-          1,
-        )
-      : null;
-    emit({ type: "rules", rules: [], found: found ?? [] });
+    const rules = level.acts > 0 ? rulesFrom(found, await provisionsFor(db, found)) : [];
+    const said = rules.length
+      ? []
+      : saidAbout(country, await articlesFor(found.here), found.subject);
+    emit({ type: "rules", rules, found: said });
   };
   const world = async () => {
-    emit({ type: "step", step: "world" });
-    const pages = await pagesFor(plan.elsewhere, env);
-    const places = pages.length
-      ? await asked(
-          elsewhereMessages(wish, place, pages, plan.subject, language),
-          1400,
-          (t) => {
-            const read = elsewhereFrom(t, pages);
-            return read.length ? read : null;
-          },
-          2,
-        )
+    // What the model knows is of use at once; what a page shows of it follows.
+    emit({ type: "elsewhere", places: saidPlaces(found), checked: false });
+    const clues = found.places.length
+      ? cluesFor(found, await articlesFor(found.elsewhere.concat(found.here)))
+      : [];
+    const places = clues.length
+      ? await input
+          .askFrom(1)({ messages: checkMessages(wish, found, clues), maxTokens: 700 })
+          .then((r) => checkedPlaces(r.text, found, clues))
+          .catch(() => null)
       : null;
-    emit({ type: "elsewhere", places: places ?? [] });
+    emit({ type: "elsewhere", places: places ?? saidPlaces(found), checked: true });
   };
   await Promise.all([law(), world()]);
   emit({ type: "done" });

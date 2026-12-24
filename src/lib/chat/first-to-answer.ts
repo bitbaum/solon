@@ -6,11 +6,12 @@
  * two or three queues in a row. Here the next model is asked as soon as one
  * refuses, or has said nothing for a few seconds, and the first answer wins;
  * the others are cancelled. A model that said it is spent is left out until
- * the time it named.
+ * the time it named; when nobody answers and that time is near, it is waited for.
  */
 import {
   complete,
   createLinkCooldown,
+  linkId,
   type CompleteOptions,
   type CompleteResult,
   type Link,
@@ -19,12 +20,35 @@ import {
 const cooldown = createLinkCooldown();
 /** A model that answers at all has usually done so by now. */
 const HEAD_START_MS = 5_000;
+/** The free models' limits are by the minute; a wait longer than this is a used-up day. */
+const WORTH_WAITING_MS = 25_000;
+
+type Options = Omit<CompleteOptions, "chain"> & { chain: Link[] };
 
 export async function firstToAnswer(
-  options: Omit<CompleteOptions, "chain"> & { chain: Link[] },
+  options: Options,
   headStartMs = HEAD_START_MS,
 ): Promise<CompleteResult> {
-  const links = cooldown.filter(options.chain);
+  try {
+    return await race(options, cooldown.filter(options.chain), headStartMs);
+  } catch (error) {
+    const ids = new Set(options.chain.map(linkId));
+    const [soonest] = cooldown
+      .cooling()
+      .filter((c) => ids.has(c.link))
+      .sort((a, b) => a.until - b.until);
+    const wait = soonest ? Math.max(soonest.until - Date.now(), 0) + 500 : Infinity;
+    if (!soonest || wait > WORTH_WAITING_MS || options.signal?.aborted) throw error;
+    await new Promise((resolve) => setTimeout(resolve, wait));
+    return race(
+      options,
+      options.chain.filter((l) => linkId(l) === soonest.link),
+      headStartMs,
+    );
+  }
+}
+
+async function race(options: Options, links: Link[], headStartMs: number): Promise<CompleteResult> {
   const rest = new AbortController();
   const signal = options.signal ? AbortSignal.any([options.signal, rest.signal]) : rest.signal;
   try {

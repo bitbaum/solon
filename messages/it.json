@@ -3034,7 +3034,7 @@
     "source": "Fonte: {site}",
     "read": "Aprire la pagina",
     "facts": "Vedere le cifre e il diritto: {place}",
-    "ai": "Scritto da un'IA in base alle fonti indicate. È un'informazione, non una consulenza legale.",
+    "ai": "Scritto da un'IA. Dove c'è una fonte, è indicata. È un'informazione, non una consulenza legale.",
     "failed": "La risposta non è arrivata.",
     "limited": "Troppe domande in una volta. Riprovi tra qualche minuto.",
     "again": "Riprovare",
@@ -3065,12 +3065,14 @@
     },
     "move": {
       "title": "Andare dove è già così",
-      "none": "Nessun luogo trovato con una fonte che lo dimostri.",
+      "none": "Nessun luogo trovato in cui sia così.",
       "legal": "Già così",
       "conditions": "A certe condizioni",
       "tolerated": "Non punito",
       "check": "Le leggi cambiano. Legga la fonte e chieda alle autorità del luogo prima di pianificare un trasferimento.",
-      "place": "Vedere il Paese"
+      "place": "Vedere il Paese",
+      "unproven": "È ciò che sa l'IA. Non è stata trovata una fonte: verifichi prima di agire.",
+      "checking": "Ricerca di una fonte …"
     },
     "build": {
       "title": "Costruirlo con altri",

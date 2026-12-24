@@ -31,6 +31,9 @@ const KEPT_MS = 12 * 60 * 60 * 1000;
 const KEPT_MAX = 300;
 const kept = new Map<string, { at: number; events: WishEvent[] }>();
 
+const findPlaceName = (path: string, on: string) =>
+  loadPlacePage(db, placesConfig, path, on, "en").then((v) => v?.name ?? null);
+
 /** What a person wants changed, answered with the three choices they have (wish.ts). */
 export async function POST(req: Request) {
   if (req.headers.get("origin") !== selfOriginOf(req))
@@ -64,12 +67,17 @@ export async function POST(req: Request) {
   const levels = law.length
     ? law.map(({ key: k, name, acts }) => ({ key: k, name, acts }))
     : [{ key: "here", name: view.name, acts: 0 }];
-  const country = view.partOf[0]?.name ?? view.name;
+  // Pages are searched in English, whatever the reader's language.
+  const state = view.partOf[0]?.canonicalPath ?? place;
+  const country =
+    (locale === "en" ? null : await findPlaceName(state, today)) ??
+    view.partOf[0]?.name ??
+    view.name;
   const language = new Intl.DisplayNames(["en"], { type: "language" }).of(locale) ?? "English";
 
   return sseResponse<WishEvent>(
     (send, signal) => {
-      // Each model has a minute's allowance of its own, so each part of an answer starts at another.
+      // Each model has a minute's allowance of its own: a second try starts at another.
       const askFrom =
         (start: number): Completer =>
         (options) =>
@@ -91,7 +99,7 @@ export async function POST(req: Request) {
         const whole =
           event.type === "done" &&
           events.some((e) => e.type === "rules" && e.rules.length + e.found.length > 0) &&
-          events.some((e) => e.type === "elsewhere" && e.places.length > 0);
+          events.some((e) => e.type === "elsewhere" && e.places.some((p) => p.source));
         if (!whole || own) return;
         if (kept.size >= KEPT_MAX) kept.delete(kept.keys().next().value!);
         kept.set(key, { at: Date.now(), events });
@@ -105,7 +113,6 @@ export async function POST(req: Request) {
           levels,
           language,
           askFrom,
-          env: process.env,
           emit,
         }),
         DEADLINE_MS,
