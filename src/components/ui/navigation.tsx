@@ -121,7 +121,7 @@ export default function Navigation({
   // Find is sitekit's search slot (in the bar at every width) and Sign in is
   // pinned (never moved into the phone sheet). The bar's actions are the
   // language select, the theme, the assistant and Hire; on a phone only the
-  // assistant stays in the bar (`barActionsNarrow="measure"`, while it fits). The phone sheet
+  // assistant stays in the bar (`barActionsNarrow="measure"`, while it fits; from 360px). The phone sheet
   // has its own list (`sheetActions`, first): Hire, Sign in, every language
   // as a button, the theme.
   const search = (
@@ -141,7 +141,7 @@ export default function Navigation({
       <span className="max-sm:hidden">
         <ThemeToggle labels={themeLabels} />
       </span>
-      <span>
+      <span className="max-[359.98px]:hidden">
         <AssistantButton />
       </span>
       <span className="solon-bar-compact max-sm:hidden">
@@ -160,6 +160,9 @@ export default function Navigation({
         <Link href={HIRE_HREF} className="btn-frame-accent w-full">
           {t("hire")}
         </Link>
+      </span>
+      <span className="mt-1">
+        <AssistantButton named />
       </span>
       {authEnabled && (
         <span className="mt-1">
@@ -198,7 +201,7 @@ export default function Navigation({
         // A fallback only: if the row is still short, Find leaves it before
         // the sections do.
         search={<SiteAction foldPriority={2}>{search}</SiteAction>}
-        // From 1024 to 1099px Sign in and Hire wrap to two lines, as live
+        // Where the bar is short, Sign in and Hire wrap to two lines
         // (globals.css, .solon-bar-compact), so the whole bar fits.
         pinned={
           authEnabled ? (

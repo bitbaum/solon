@@ -1963,11 +1963,10 @@
   },
   "Assistant": {
     "open": "Ask about this page",
-    "short": "Ask",
     "title": "Ask about this page",
     "name": "Solon",
     "close": "Close",
-    "placeholder": "Is this number right? What does it mean?",
+    "placeholder": "Ask, or check a number…",
     "startersTitle": "What would you like to check?",
     "starters": {
       "data": {

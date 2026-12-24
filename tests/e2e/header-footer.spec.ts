@@ -66,3 +66,34 @@ test.describe("Header & Footer", () => {
     await expect(sheet).toBeHidden();
   });
 });
+
+test.describe("the assistant, on every page", () => {
+  for (const [path, width] of [
+    ["/about", 1280],
+    ["/about", 390],
+    ["/statistics/why", 390],
+  ] as const) {
+    test(`opens beside ${path} at ${width}px and closes on Escape`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 844 });
+      await page.goto(path, { waitUntil: "networkidle" });
+      await page.locator("header").getByRole("button", { name: en.Assistant.open }).first().click();
+      const panel = page.getByRole("dialog", { name: en.Assistant.title });
+      await expect(panel.getByRole("textbox").first()).toBeVisible();
+      await expect(panel.getByRole("button", { name: en.Chat.voice })).toBeVisible();
+      await page.keyboard.press("Escape");
+      await expect(panel).toBeHidden();
+    });
+  }
+
+  test("is in the phone menu where the bar has no room for it", async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 720 });
+    await page.goto("/about", { waitUntil: "networkidle" });
+    await page.locator("header .sk-grouped-menu summary").first().click();
+    await page
+      .locator("header")
+      .getByRole("button", { name: en.Assistant.open })
+      .filter({ visible: true })
+      .click();
+    await expect(page.getByRole("dialog", { name: en.Assistant.title })).toBeVisible();
+  });
+});

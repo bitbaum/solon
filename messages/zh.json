@@ -1382,11 +1382,10 @@
   },
   "Assistant": {
     "open": "就此页面提问",
-    "short": "提问",
     "title": "就此页面提问",
     "name": "Solon",
     "close": "关闭",
-    "placeholder": "这个数字对吗？它是什么意思？",
+    "placeholder": "提问或核对数字…",
     "startersTitle": "您想核实什么？",
     "starters": {
       "data": {

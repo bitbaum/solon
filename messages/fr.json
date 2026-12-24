@@ -1382,11 +1382,10 @@
   },
   "Assistant": {
     "open": "Poser une question sur cette page",
-    "short": "Demander",
     "title": "Poser une question sur cette page",
     "name": "Solon",
     "close": "Fermer",
-    "placeholder": "Ce chiffre est-il juste ? Que signifie-t-il ?",
+    "placeholder": "Posez une question…",
     "startersTitle": "Que voulez-vous vérifier ?",
     "starters": {
       "data": {

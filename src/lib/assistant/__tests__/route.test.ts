@@ -10,7 +10,7 @@ vi.mock("@/lib/chat/model-choice", async (original) => ({
   chainFor: mocks.chain,
 }));
 vi.mock("@/lib/db/client", () => ({ db: {} }));
-import { POST } from "@/app/api/assistant/route";
+import { POST } from "../../../app/api/assistant/route";
 
 const post = (body: unknown, origin = "http://localhost") =>
   new Request("http://localhost/api/assistant", {

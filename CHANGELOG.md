@@ -4,6 +4,29 @@ What changed for the people who use Solon, newest first. Every entry comes
 from a merged pull request in this repository; the number in brackets is the
 one to read for the detail. Fixes get the same weight as features.
 
+## 2026-12-24
+
+### Added
+
+- **Ask about any page.** A speech bubble in the header opens an assistant beside the page you are
+  on, typed or spoken, in eight languages. It reads the page, Solon's statistics and the law, names
+  the source of every statement, and is shown only when every number in it is one its sources hold;
+  otherwise you see the sources. It never reads your own pages or drafts. {#assistant}
+- **Population, area, GDP, unemployment and life expectancy for every country** the World Bank
+  covers, in its own definitions.
+
+### Fixed
+
+- **Each year of a statistic names the publisher it was read from**, on the page and in downloads,
+  where one source was credited for all of them before.
+- **Every statistics page holds back impossible figures by the same rule** and says so at the top;
+  a figure far from every other place's is marked to look at twice.
+- **Statistics pages can be read with 200 places on them**: a place picker you can type in, short
+  rankings with the full one a tap away, and comparison charts whose names no longer overlap.
+- "Total (share of GDP)" says what it is: total government expenditure.
+- North Ossetia's law is found from the republic's own page.
+- The header stays on one line in French.
+
 ## 2026-12-18
 
 ### Fixed

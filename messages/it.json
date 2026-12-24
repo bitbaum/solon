@@ -1382,11 +1382,10 @@
   },
   "Assistant": {
     "open": "Chiedi su questa pagina",
-    "short": "Chiedi",
     "title": "Chiedi su questa pagina",
     "name": "Solon",
     "close": "Chiudi",
-    "placeholder": "Questo dato è giusto? Che cosa significa?",
+    "placeholder": "Faccia una domanda…",
     "startersTitle": "Che cosa vuole verificare?",
     "starters": {
       "data": {

@@ -1531,11 +1531,10 @@
   },
   "Assistant": {
     "open": "Zu dieser Seite fragen",
-    "short": "Fragen",
     "title": "Zu dieser Seite fragen",
     "name": "Solon",
     "close": "Schliessen",
-    "placeholder": "Stimmt diese Zahl? Was bedeutet sie?",
+    "placeholder": "Fragen oder Zahl prüfen…",
     "startersTitle": "Was möchten Sie prüfen?",
     "starters": {
       "data": {

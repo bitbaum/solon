@@ -1382,11 +1382,10 @@
   },
   "Assistant": {
     "open": "このページについて質問する",
-    "short": "質問",
     "title": "このページについて質問する",
     "name": "Solon",
     "close": "閉じる",
-    "placeholder": "この数字は正しい？どういう意味？",
+    "placeholder": "質問や数字の確認…",
     "startersTitle": "何を確かめますか？",
     "starters": {
       "data": {

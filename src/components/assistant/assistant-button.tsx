@@ -3,8 +3,11 @@
 import { useTranslations } from "next-intl";
 import { openAssistant } from "./open-assistant";
 
-/** The header's way to the assistant, on every page: a speech bubble, named in words where they fit. */
-export default function AssistantButton() {
+/**
+ * The header's way to the assistant, on every page: a speech bubble in the bar,
+ * and in words (`named`) in the phone menu, where the bar has no room for it.
+ */
+export default function AssistantButton({ named = false }: { named?: boolean }) {
   const t = useTranslations("Assistant");
   return (
     <button
@@ -13,7 +16,11 @@ export default function AssistantButton() {
       aria-haspopup="dialog"
       aria-label={t("open")}
       title={t("open")}
-      className="inline-flex min-h-11 min-w-11 items-center justify-center gap-2 text-fg-primary"
+      className={
+        named
+          ? "btn-frame w-full gap-2"
+          : "inline-flex h-11 w-11 items-center justify-center text-fg-primary transition-opacity hover:opacity-70"
+      }
     >
       <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" aria-hidden="true">
         <path
@@ -23,7 +30,7 @@ export default function AssistantButton() {
           strokeLinejoin="round"
         />
       </svg>
-      <span className="hidden whitespace-nowrap xl:inline">{t("short")}</span>
+      {named && <span>{t("open")}</span>}
     </button>
   );
 }
