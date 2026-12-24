@@ -6,7 +6,7 @@
  */
 import { UNITS } from "@/lib/config/places/units";
 import type { Metric } from "@/lib/config/places/schema";
-import { chartValue } from "./present";
+import { chartValue, pointSource } from "./present";
 import type { PlaceSeries } from "./read";
 
 export interface DataRow {
@@ -35,16 +35,17 @@ export function dataRows(
           (years.from === null || p.year >= years.from) &&
           (years.to === null || p.year <= years.to),
       )
-      .map((p) => ({
+      .map((p) => ({ p, source: pointSource(s, p) }))
+      .map(({ p, source }) => ({
         place: s.code,
         name: s.name,
         year: p.year,
         value: chartValue(metric, p.value),
         published: p.value,
         quality: p.quality,
-        publisher: s.source.publisher,
-        source: s.source.page,
-        retrieved: s.source.retrievedAt.slice(0, 10),
+        publisher: source.publisher,
+        source: source.page,
+        retrieved: source.retrievedAt.slice(0, 10),
       })),
   );
 }

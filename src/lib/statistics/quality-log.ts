@@ -16,9 +16,9 @@ import {
 import { checkIdentity, compareSources, type Observation } from "@bitbaum/datakit";
 import { runBenchmark, type BenchmarkScore } from "@bitbaum/datakit";
 import type { Database } from "@/lib/db/client";
-import { statisticMetrics } from "./present";
+import { keepPoints, pointSource, statisticMetrics } from "./present";
 import { loadSeriesFor, type PlaceSeries } from "./read";
-import { screenSeries, type SanityFinding } from "./sanity";
+import { screenMetric, type SanityFinding } from "./sanity";
 
 export interface QualityEntry {
   metric: Metric;
@@ -85,9 +85,7 @@ export function buildQualityLog(
     const all = loaded.get(metric.key) ?? [];
     series += all.length;
     figures += all.reduce((n, s) => n + s.points.length, 0);
-    const result = screenSeries(metric.plausible, all, {
-      fixedByLaw: metric.statistic?.fixedByLaw === true,
-    });
+    const result = screenMetric(metric, all);
     screened.set(metric.key, result.series);
     const byName = new Map(all.map((s) => [s.name, s]));
     for (const f of result.findings) {
@@ -98,6 +96,7 @@ export function buildQualityLog(
         for (const year of f.years) {
           const point = s.points.find((p) => p.year === year);
           if (!point) continue;
+          const source = pointSource(s, point);
           (f.severity === "withheld" ? held : marked).push({
             metric,
             place: s.name,
@@ -107,8 +106,8 @@ export function buildQualityLog(
             kind: f.kind,
             severity: f.severity,
             likelihood: typeof f.detail.likelihood === "number" ? f.detail.likelihood : null,
-            page: s.source.page,
-            publisher: s.source.publisher,
+            page: source.page,
+            publisher: source.publisher,
           });
         }
       }
@@ -274,7 +273,7 @@ export async function loadLatestChecked(
       key,
       (log.screened.get(key) ?? [])
         .filter((s) => s.points.length > 0)
-        .map((s) => ({ ...s, points: [s.points.at(-1)!] })),
+        .map((s) => keepPoints(s, (p) => p === s.points.at(-1))),
     ]),
   );
 }

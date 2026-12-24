@@ -16,6 +16,7 @@ import { gapPlaceName } from "@/lib/statistics/gap-places";
 import { buildGapsBrief } from "@/lib/statistics/gaps-brief";
 import { METHODOLOGIES } from "@/lib/config/statistics/methodologies";
 import { buildMethodBrief } from "@/lib/statistics/method-brief";
+import { MAX_PLACES } from "@/lib/statistics/views";
 
 export const dynamic = "force-dynamic";
 export const maxDuration = 90;
@@ -26,7 +27,7 @@ const Subject = z.discriminatedUnion("kind", [
     metric: z.string().min(1).max(80),
     places: z
       .array(z.string().regex(/^[A-Za-z0-9_-]{1,40}$/))
-      .max(40)
+      .max(MAX_PLACES)
       .default([]),
     from: z.string().max(4).optional(),
     to: z.string().max(4).optional(),

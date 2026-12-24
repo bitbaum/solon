@@ -1739,10 +1739,15 @@
       "placeShow": "Anzeigen",
       "placeCoverage": "Zahlen zu {covered} von {total} Grössen. Eine Grösse öffnen zeigt die Zahl jedes Ortes.",
       "placeAbove": "Höher als {above} % der {others} anderen Orte",
-      "placeNoFigure": "Noch keine Zahl für {place}",
+      "placeNoFigure": "Noch keine Zahl für {place}:",
       "axesOpen": "Rechner öffnen",
       "placeHighest": "Höchster Wert von {of} Orten",
-      "placeLowest": "Tiefster Wert von {of} Orten"
+      "placeLowest": "Tiefster Wert von {of} Orten",
+      "placeNoFigureShort": "Noch keine Zahl für {place}",
+      "placeSearch": "Name eines Ortes eingeben",
+      "placeNone": "Kein Ort dieses Namens hat hier Zahlen.",
+      "placeFar": "Weit weg von allen anderen Orten. Prüfen Sie, was die Zahl zählt, bevor Sie sie vergleichen.",
+      "placeFarOpen": "Was sie zählt"
     },
     "metric": {
       "metaTitle": "{metric} · Statistik",
@@ -1753,7 +1758,7 @@
       "fromLabel": "Von",
       "toLabel": "Bis",
       "apply": "Zeigen",
-      "chartCaption": "{metric}, {unit}, nach Jahr. Quelle: {publisher}.",
+      "chartCaption": "{metric}, nach Jahr. Quelle: {publisher}.",
       "noSeries": "Keine Zahlen für die gewählten Orte.",
       "searchTitle": "Kein Wert für {place} gefunden",
       "searchIntro": "Gelesen am {date}. Keine dieser Quellen hat für diese Reihe einen Wert für {place}, und Solon hat keinen geladen.",
@@ -1764,7 +1769,6 @@
         "not_covered": "Erfasst {place} nicht:",
         "related": "Veröffentlicht stattdessen einen nahen Wert:"
       },
-      "timelineCaption": "Das Recht und Ereignisse über dieselben Jahre. Eine Marke ist der Tag, an dem eine Fassung eines verknüpften Erlasses in Kraft trat, oder ein erfasstes Ereignis.",
       "versionInForce": "{act}: neue Fassung in Kraft",
       "caveat": "Eine Linie, die sich nach einer Rechtsänderung bewegt, zeigt nicht, dass das Gesetz sie bewegt hat. Vergleichen Sie die Orte, lesen Sie die Ereignisse und die Definitionen, bevor Sie eine Ursache hineinlesen.",
       "lawTitle": "Das Gesetz, um das es geht",
@@ -1795,8 +1799,6 @@
       "saveTitle": "Diese Ansicht behalten",
       "saveHint": "Eine gespeicherte Ansicht behält genau diese Orte und Jahre unter einer Adresse, die sich nie ändert, damit ein Antrag sie zitieren kann.",
       "save": "Ansicht speichern",
-      "eventDecided": "{title}: beschlossen",
-      "eventEffective": "{title}: tritt in Kraft",
       "eventsTitle": "Was in diesen Jahren mit dem Recht geschah",
       "eventsIntro": "Jedes Ereignis hat eine eigene Seite: was sich im Recht änderte, wie es dazu kam, wer wo stand und was die Zahlen taten.",
       "eventOpen": "Öffnen",
@@ -1854,7 +1856,8 @@
       "numbers": "Die Zahlen zeigen, jede mit ihrer Quelle",
       "plainTitle": "Was das heisst",
       "carefulTitle": "Vorsicht bei",
-      "eventsAllCount": "Alle {count} Ereignisse zu dieser Kennzahl"
+      "eventsAllCount": "Alle {count} Ereignisse zu dieser Kennzahl",
+      "versionsTitle": "{count, plural, one {# neue Fassung des Gesetzes in diesen Jahren} other {# neue Fassungen des Gesetzes in diesen Jahren}}"
     },
     "view": {
       "metaTitle": "Gespeicherte Ansicht · {metric}",
@@ -1927,7 +1930,7 @@
       "numbersTitle": "Was die Zahlen taten",
       "chartBefore": "{place}, vor {year}",
       "chartFrom": "{place}, ab {year}",
-      "numbersCaption": "{metric}, {unit}, {from} bis {to}. Die Linie ist zweiteilig gezeichnet: vor {year} und ab dem Jahr, in dem die Änderung gilt. Die Skala passt zu ihren eigenen Werten.",
+      "numbersCaption": "{metric}, {from} bis {to}. Die Linie ist zweiteilig gezeichnet: vor {year} und ab dem Jahr, in dem die Änderung gilt. Die Skala passt zu ihren eigenen Werten.",
       "tableCaption": "{metric} um {year}",
       "colPlace": "Ort",
       "colChange": "Änderung {from}→{to}",
@@ -1951,7 +1954,7 @@
       "suggest": "Eine Korrektur oder weitere Quelle vorschlagen",
       "suggestTitle": "Korrektur zu «{title}»",
       "suggestBody": "Ereignis: {url}\nWas zu korrigieren oder zu ergänzen ist: \nWo es gelesen wurde (eine Seite, die Sie geöffnet haben): \n",
-      "peersCaption": "{metric}, {unit}, {from} bis {to}, für die anderen Orte, die Solon hält, auf eigener Skala.",
+      "peersCaption": "{metric}, {from} bis {to}, für die Orte, deren Zahl vor der Änderung jener von {place} am nächsten lag.",
       "communeResults": "Wie jede Gemeinde stimmte",
       "noNumbersPlain": "Solon führt keine Reihe, die das misst. Unten können Sie eine vorschlagen."
     },
@@ -1989,7 +1992,8 @@
       "caption": "{x} waagrecht, {y} senkrecht, ein Punkt pro Ort.",
       "empty": "Noch kein Ort hat beide Messgrössen.",
       "caveat": "Orte, die beieinander liegen, gleichen sich nur in diesen beiden Messgrössen. Ein Muster über eine Handvoll Orte ist kein Beleg dafür, dass das eine das andere verursacht.",
-      "back": "Zurück zu allen Statistiken"
+      "back": "Zurück zu allen Statistiken",
+      "tableTitle": "Die Zahlen, Ort für Ort"
     },
     "quality": {
       "title": "Taugt diese Reihe zum Lesen?",
@@ -2027,7 +2031,8 @@
       "timeTitle": "Ein Ort über die Zeit",
       "timeCaption": "{place}: die Messgrössen dieser Dimension mit gleicher Einheit, nach Jahr.",
       "timeNote": "Messgrössen in anderen Einheiten stehen oben auf eigenen Diagrammen; kein Diagramm hier hat eine zweite Achse.",
-      "caveat": "Eine Schicht ist nur so gut wie die Reihen darin. Wo sie keine hat, schweigt die Dimension dazu, statt zu raten."
+      "caveat": "Eine Schicht ist nur so gut wie die Reihen darin. Wo sie keine hat, schweigt die Dimension dazu, statt zu raten.",
+      "gapOpen": "Der Abstand, Ort für Ort"
     },
     "coded": {
       "title": "Aus dem Gesetz kodiert",
@@ -2207,7 +2212,8 @@
         "read_method": "Lese, wie sie entsteht",
         "search_law": "Suche im Recht nach",
         "web_search": "Suche im Web nach",
-        "web_read": "Lese die Seite"
+        "web_read": "Lese die Seite",
+        "read_gaps": "Lese, was nicht gemessen wird"
       },
       "sourcesTitle": "Gefundene Quellen",
       "reportTitle": "Bericht",
@@ -2447,7 +2453,8 @@
         "intro": "Jede Zeile ist die eigene Tabelle eines Herausgebers, geprüft für jedes Land und Jahr, in dem das Total und alle Teile veröffentlicht sind.",
         "expenditure": "Staatsausgaben: die zehn Aufgabenbereiche gegen die Gesamtausgaben.",
         "revenue": "Staatseinnahmen: die acht Arten gegen die Gesamteinnahmen.",
-        "result": "{compared} Tabellen aus {places} Ländern verglichen; {gaps, plural, =0 {alle gehen auf} one {# geht nicht auf} other {# gehen nicht auf}}."
+        "result": "{compared} Tabellen aus {places} Ländern verglichen; {gaps, plural, =0 {alle gehen auf} one {# geht nicht auf} other {# gehen nicht auf}}.",
+        "gap": "{place}, {year}: Das Total beträgt {total}, die Teile ergeben {sum}"
       },
       "pairs": {
         "title": "Zwei Herausgeber, eine Zahl",
@@ -2455,7 +2462,8 @@
         "government_expenditure": "Gesamte Staatsausgaben als Anteil am BIP: OECD gegen Eurostat.",
         "result": "{compared} Länderjahre aus {places} Ländern verglichen; {agreed} stimmen innerhalb von {within} überein.",
         "independent": "Die beiden erheben die Zahl getrennt.",
-        "related": "Die beiden sind nicht unabhängig: Für EU-Mitglieder beruhen beide auf denselben volkswirtschaftlichen Gesamtrechnungen; die Übereinstimmung zeigt nur, dass keiner die Zahl falsch übernommen hat."
+        "related": "Die beiden sind nicht unabhängig: Für EU-Mitglieder beruhen beide auf denselben volkswirtschaftlichen Gesamtrechnungen; die Übereinstimmung zeigt nur, dass keiner die Zahl falsch übernommen hat.",
+        "gap": "{place}, {year}: {a} gegenüber {b}"
       },
       "known": {
         "title": "Bisher gefundene Fehler von Herausgebern",

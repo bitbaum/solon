@@ -2320,10 +2320,15 @@
       "placeShow": "Show",
       "placeCoverage": "Figures on {covered} of {total} measures. Open a measure to see every place's figure.",
       "placeAbove": "Higher than {above}% of the {others} other places",
-      "placeNoFigure": "No figure for {place} yet",
+      "placeNoFigure": "No figure for {place} yet:",
       "axesOpen": "Open the calculator",
       "placeHighest": "Highest of {of} places",
-      "placeLowest": "Lowest of {of} places"
+      "placeLowest": "Lowest of {of} places",
+      "placeNoFigureShort": "No figure for {place} yet",
+      "placeSearch": "Type a place’s name",
+      "placeNone": "No place by that name has figures here.",
+      "placeFar": "Far from every other place. Check what the figure counts before you compare it.",
+      "placeFarOpen": "What it counts"
     },
     "metric": {
       "metaTitle": "{metric} · Statistics",
@@ -2334,7 +2339,7 @@
       "fromLabel": "From",
       "toLabel": "To",
       "apply": "Show",
-      "chartCaption": "{metric}, {unit}, by year. Source: {publisher}.",
+      "chartCaption": "{metric}, by year. Source: {publisher}.",
       "noSeries": "No figures for the places chosen.",
       "searchTitle": "No figure found for {place}",
       "searchIntro": "Read on {date}. None of these holds a figure for this series for {place}, and Solon has loaded none.",
@@ -2345,7 +2350,6 @@
         "not_covered": "Does not cover {place}:",
         "related": "Publishes a nearby figure instead:"
       },
-      "timelineCaption": "The law and events over the same years. A mark is the day a version of a linked act took effect, or a recorded event.",
       "versionInForce": "{act}: a new version in force",
       "caveat": "A line that moves after a law changed does not show that the law moved it. Compare the places, read the events and the definitions before reading a cause into it.",
       "lawTitle": "The law it is about",
@@ -2376,8 +2380,6 @@
       "saveTitle": "Keep this view",
       "saveHint": "A saved view keeps exactly these places and years under one address that never changes, so a proposal can cite it.",
       "save": "Save this view",
-      "eventDecided": "{title}: decided",
-      "eventEffective": "{title}: takes effect",
       "eventsTitle": "What happened to the law in these years",
       "eventsIntro": "Each event opens its own page: what changed in the law, how it came about, who stood where, and what the numbers did.",
       "eventOpen": "Open",
@@ -2435,7 +2437,8 @@
       "numbers": "Show the numbers, each with its source",
       "plainTitle": "What this means",
       "carefulTitle": "Careful with",
-      "eventsAllCount": "All {count} events for this measure"
+      "eventsAllCount": "All {count} events for this measure",
+      "versionsTitle": "{count, plural, one {# new version of the law in these years} other {# new versions of the law in these years}}"
     },
     "view": {
       "metaTitle": "Saved view · {metric}",
@@ -2508,7 +2511,7 @@
       "numbersTitle": "What the numbers did",
       "chartBefore": "{place}, before {year}",
       "chartFrom": "{place}, from {year}",
-      "numbersCaption": "{metric}, {unit}, {from} to {to}. The line is drawn in two parts: before {year}, and from the year the change applies. Its scale fits its own values.",
+      "numbersCaption": "{metric}, {from} to {to}. The line is drawn in two parts: before {year}, and from the year the change applies. Its scale fits its own values.",
       "tableCaption": "{metric} around {year}",
       "colPlace": "Place",
       "colChange": "Change {from}→{to}",
@@ -2532,7 +2535,7 @@
       "suggest": "Suggest a correction or another source",
       "suggestTitle": "Correction to “{title}”",
       "suggestBody": "Event: {url}\nWhat to correct or add: \nWhere it was read (a page you opened): \n",
-      "peersCaption": "{metric}, {unit}, {from} to {to}, for the other places Solon holds, on a scale of their own.",
+      "peersCaption": "{metric}, {from} to {to}, for the places whose figure was closest to {place}’s before the change.",
       "communeResults": "How each commune voted",
       "noNumbersPlain": "Solon holds no series that measures this. You can suggest one below."
     },
@@ -2570,7 +2573,8 @@
       "caption": "{x} across, {y} up, one point per place.",
       "empty": "No place has both of these measures yet.",
       "caveat": "Places that sit together are alike on these two measures only. A pattern across a handful of places is not evidence that one thing causes the other.",
-      "back": "Back to all statistics"
+      "back": "Back to all statistics",
+      "tableTitle": "The figures, place by place"
     },
     "quality": {
       "title": "Is this series fit to read?",
@@ -2608,7 +2612,8 @@
       "timeTitle": "One place over time",
       "timeCaption": "{place}: the measures of this dimension that share a unit, by year.",
       "timeNote": "Measures in other units are on their own charts above; no chart here has a second axis.",
-      "caveat": "A layer is only as good as the series in it. Where a layer has none, the dimension is silent about it rather than guessing."
+      "caveat": "A layer is only as good as the series in it. Where a layer has none, the dimension is silent about it rather than guessing.",
+      "gapOpen": "The gap, place by place"
     },
     "coded": {
       "title": "Coded from the law",
@@ -2788,7 +2793,8 @@
         "read_method": "Reading how it is made",
         "search_law": "Searching the law for",
         "web_search": "Searching the web for",
-        "web_read": "Reading the page"
+        "web_read": "Reading the page",
+        "read_gaps": "Reading what is not measured"
       },
       "sourcesTitle": "Sources found",
       "reportTitle": "Report",
@@ -3028,7 +3034,8 @@
         "intro": "Each row is a publisher's own table, checked for every country and year where the total and all its parts are published.",
         "expenditure": "Government spending: the ten functions against total spending.",
         "revenue": "Government revenue: the eight kinds against total revenue.",
-        "result": "{compared} tables of {places} countries compared; {gaps, plural, =0 {all add up} one {# does not add up} other {# do not add up}}."
+        "result": "{compared} tables of {places} countries compared; {gaps, plural, =0 {all add up} one {# does not add up} other {# do not add up}}.",
+        "gap": "{place}, {year}: the total is {total}, the parts add up to {sum}"
       },
       "pairs": {
         "title": "Two publishers, one figure",
@@ -3036,7 +3043,8 @@
         "government_expenditure": "Total government spending as a share of GDP: OECD against Eurostat.",
         "result": "{compared} country-years of {places} countries compared; {agreed} agree within {within}.",
         "independent": "The two gather the figure separately.",
-        "related": "The two are not independent: for EU members both rest on the same national accounts, so agreement shows only that neither copied the figure wrongly."
+        "related": "The two are not independent: for EU members both rest on the same national accounts, so agreement shows only that neither copied the figure wrongly.",
+        "gap": "{place}, {year}: {a} against {b}"
       },
       "known": {
         "title": "Publishers' mistakes found so far",

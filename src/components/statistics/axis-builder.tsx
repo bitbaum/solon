@@ -13,11 +13,14 @@ import type { StatisticsTranslator } from "./shared";
 export default function AxisBuilder({
   metrics,
   chosen,
+  hidden = [],
   locale,
   t,
 }: {
   metrics: Metric[];
   chosen: Axis | null;
+  /** Parameters the form carries along (whose axes, which place). */
+  hidden?: [string, string][];
   locale: Locale;
   t: StatisticsTranslator;
 }) {
@@ -26,6 +29,9 @@ export default function AxisBuilder({
       method="get"
       className="space-y-4 rounded-surface border border-default bg-surface-base p-6"
     >
+      {hidden.map(([k, v]) => (
+        <input key={k} type="hidden" name={k} value={v} />
+      ))}
       <h3 className="text-xl font-semibold text-fg-primary">{t("index.buildTitle")}</h3>
       <p className="mb-0 max-w-3xl text-sm text-fg-secondary">{t("index.buildIntro")}</p>
       <ul className="space-y-2">

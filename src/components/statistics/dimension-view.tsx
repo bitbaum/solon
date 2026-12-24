@@ -6,8 +6,17 @@ import { cite } from "@/lib/i18n/config-catalog";
 import { localized } from "@/lib/places/place-view";
 import { DIMENSION_LAYERS } from "@/lib/statistics/dimensions";
 import type { loadDimensionPage } from "@/lib/statistics/dimension-page";
-import { chartValue, latestPoint, metricPath } from "@/lib/statistics/present";
-import { unitLabel, type StatisticsTranslator } from "./shared";
+import {
+  chartValue,
+  digitsFor,
+  latestPoint,
+  metricPath,
+  pointSource,
+} from "@/lib/statistics/present";
+import Disclosure from "./disclosure";
+import { excerpt, rankRows } from "./metric-ranking";
+import PlaceChooser from "./place-chooser";
+import { formatFigure, unitLabel, withUnit, type StatisticsTranslator } from "./shared";
 import AssessmentSection from "./assessment-section";
 import { buildDimensionBrief } from "@/lib/statistics/dimension-brief";
 import ExplainPanel from "./explain-panel";
@@ -53,7 +62,38 @@ export default function DimensionView({
     return `${localized(m.metric.label, locale)}${unit ? `, ${unit}` : ""}`;
   };
   const fmt = (m: Page["measures"][number], v: number) =>
-    chartValue(m.metric, v).toLocaleString(locale);
+    formatFigure(chartValue(m.metric, v), locale, digitsFor(m.metric, m.series));
+  const placeName = places.find((p) => p.code === place)?.name ?? "";
+  const pair: [string, string][] = [
+    ...(x ? ([["x", x.metric.key]] as [string, string][]) : []),
+    ...(y ? ([["y", y.metric.key]] as [string, string][]) : []),
+  ];
+  /** The chosen place's latest figure, opening the publisher's page, or that there is none. */
+  const figureOf = (m: Page["measures"][number]) => {
+    const s = m.series.find((z) => z.code === place);
+    const p = s ? latestPoint(s) : null;
+    if (!s || !p) return t("index.placeNoFigureShort", { place: placeName });
+    return (
+      <a
+        href={pointSource(s, p).page}
+        rel="noopener"
+        title={t("metric.checkFigure")}
+        className="inline-flex min-h-11 items-center gap-2 tabular-nums underline decoration-dotted underline-offset-4"
+      >
+        <span className="text-lg font-semibold text-fg-primary">
+          {withUnit(
+            chartValue(m.metric, p.value),
+            unitLabel(m.metric, t),
+            locale,
+            digitsFor(m.metric, m.series),
+          )}
+        </span>
+        <span className="text-xs text-fg-tertiary">
+          {placeName}, {p.year}
+        </span>
+      </a>
+    );
+  };
   return (
     <PageLayout
       title={localized(dimension.label, locale)}
@@ -69,6 +109,24 @@ export default function DimensionView({
         </p>
 
         <SanityPanel findings={sanity} t={t} />
+
+        {place && (
+          <PlaceChooser
+            options={places.map((p) => ({
+              ...p,
+              href: `/statistics/dimension/${dimension.key}?${new URLSearchParams([...pair, ["p", p.code]])}`,
+            }))}
+            chosen={place}
+            name="p"
+            keep={pair}
+            texts={{
+              label: t("metric.pickLabel"),
+              show: t("metric.apply"),
+              placeholder: t("index.placeSearch"),
+              none: t("index.placeNone"),
+            }}
+          />
+        )}
 
         <section className="grid gap-4 md:grid-cols-3">
           {DIMENSION_LAYERS.map((layer) => {
@@ -116,15 +174,7 @@ export default function DimensionView({
                         >
                           {localized(m.metric.label, locale)}
                         </Link>
-                        <p className="mb-0 text-sm text-fg-secondary">
-                          {m.series
-                            .map((s) => {
-                              const p = latestPoint(s);
-                              return p ? `${s.name} ${fmt(m, p.value)} (${p.year})` : null;
-                            })
-                            .filter(Boolean)
-                            .join(" · ")}
-                        </p>
+                        <p className="mb-0 text-sm text-fg-secondary">{figureOf(m)}</p>
                       </li>
                     ))}
                   </ul>
@@ -140,26 +190,35 @@ export default function DimensionView({
           <section className="space-y-4">
             <h2 className="text-xl font-semibold text-fg-primary">{t("dimension.rankedTitle")}</h2>
             <div className="grid gap-6 md:grid-cols-2">
-              {measures.map((m) => (
-                <BarChart
-                  key={m.metric.key}
-                  rows={m.series.flatMap((s) => {
-                    const p = latestPoint(s);
-                    return p
-                      ? [
-                          {
-                            label: s.name,
-                            value: chartValue(m.metric, p.value),
-                            note: String(p.year),
-                          },
-                        ]
-                      : [];
-                  })}
-                  unit={unitLabel(m.metric, t)}
-                  locale={locale}
-                  caption={`${localized(m.metric.label, locale)} · ${t(`dimension.layers.${m.layer}`)}`}
-                />
-              ))}
+              {measures.map((m) => {
+                const rows = rankRows(m.metric, m.series);
+                return (
+                  <div key={m.metric.key} className="min-w-0 space-y-2">
+                    <BarChart
+                      rows={excerpt(rows, new Set(place ? [place] : [])).flatMap((r) =>
+                        r
+                          ? [
+                              {
+                                label: `${r.rank}. ${r.name}`,
+                                value: r.value,
+                                note: String(r.year),
+                              },
+                            ]
+                          : [],
+                      )}
+                      unit={unitLabel(m.metric, t)}
+                      locale={locale}
+                      caption={`${localized(m.metric.label, locale)} · ${t(`dimension.layers.${m.layer}`)}`}
+                    />
+                    <Link
+                      href={`${metricPath(m.metric.key)}#ranking`}
+                      className="inline-flex min-h-11 items-center text-sm text-fg-primary underline"
+                    >
+                      {t("metric.rankAll", { count: rows.length })}
+                    </Link>
+                  </div>
+                );
+              })}
             </div>
           </section>
         )}
@@ -190,6 +249,7 @@ export default function DimensionView({
                   </select>
                 </label>
               ))}
+              {place && <input type="hidden" name="p" value={place} />}
               <button type="submit" className="btn-secondary min-h-11">
                 {t("compare.show")}
               </button>
@@ -201,6 +261,8 @@ export default function DimensionView({
                 yLabel={name(y)}
                 fx={(v) => fmt(x, v)}
                 fy={(v) => fmt(y, v)}
+                focus={place}
+                tableTitle={t("compare.tableTitle")}
                 hrefOf={(p) => `${metricPath(x.metric.key)}?p=${p.code}`}
                 caption={t("dimension.gapCaption", {
                   x: localized(x.metric.label, locale),
@@ -214,46 +276,46 @@ export default function DimensionView({
               </p>
             )}
             {sameUnit && gaps.length > 0 && (
-              <div className="overflow-x-auto">
-                <table className="w-full text-sm">
-                  <caption className="mb-2 text-left text-fg-secondary">
-                    {t("dimension.gapTable", {
-                      y: localized(y.metric.label, locale),
-                      x: localized(x.metric.label, locale),
-                    })}
-                  </caption>
-                  <thead>
-                    <tr className="text-left text-fg-tertiary">
-                      <th className="py-1 pr-4 font-normal">{t("event.colPlace")}</th>
-                      <th className="py-1 pr-4 text-right font-normal">{t("dimension.gap")}</th>
-                      <th className="py-1 text-right font-normal">{t("metric.mapColYear")}</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {[...gaps]
-                      .sort((a, b) => Math.abs(b.gap ?? 0) - Math.abs(a.gap ?? 0))
-                      .map((g) => (
-                        <tr key={g.code} className="border-t border-subtle">
-                          <th
-                            scope="row"
-                            className="py-1 pr-4 text-left font-normal text-fg-primary"
-                          >
-                            {g.name}
-                          </th>
-                          <td className="py-1 pr-4 text-right tabular-nums">
-                            {g.gap === null
-                              ? "—"
-                              : `${g.gap > 0 ? "+" : ""}${chartValue(x.metric, g.gap).toLocaleString(locale)}`}
-                          </td>
-                          <td className="py-1 text-right tabular-nums text-fg-tertiary">
-                            {g.year}
-                          </td>
-                        </tr>
-                      ))}
-                  </tbody>
-                </table>
-                <p className="mb-0 pt-2 text-xs text-fg-tertiary">{t("dimension.gapNote")}</p>
-              </div>
+              <Disclosure title={t("dimension.gapOpen")}>
+                <div className="overflow-x-auto">
+                  <table className="w-full text-sm">
+                    <caption className="mb-2 text-left text-fg-secondary">
+                      {t("dimension.gapTable", {
+                        y: localized(y.metric.label, locale),
+                        x: localized(x.metric.label, locale),
+                      })}
+                    </caption>
+                    <thead>
+                      <tr className="text-left text-fg-tertiary">
+                        <th className="py-1 pr-4 font-normal">{t("event.colPlace")}</th>
+                        <th className="py-1 pr-4 text-right font-normal">{t("dimension.gap")}</th>
+                        <th className="py-1 text-right font-normal">{t("metric.mapColYear")}</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {[...gaps]
+                        .sort((a, b) => Math.abs(b.gap ?? 0) - Math.abs(a.gap ?? 0))
+                        .map((g) => (
+                          <tr key={g.code} className="border-t border-subtle">
+                            <th
+                              scope="row"
+                              className="py-1 pr-4 text-left font-normal text-fg-primary"
+                            >
+                              {g.name}
+                            </th>
+                            <td className="py-1 pr-4 text-right tabular-nums">
+                              {g.gap === null ? "—" : `${g.gap > 0 ? "+" : ""}${fmt(x, g.gap)}`}
+                            </td>
+                            <td className="py-1 text-right tabular-nums text-fg-tertiary">
+                              {g.year}
+                            </td>
+                          </tr>
+                        ))}
+                    </tbody>
+                  </table>
+                  <p className="mb-0 pt-2 text-xs text-fg-tertiary">{t("dimension.gapNote")}</p>
+                </div>
+              </Disclosure>
             )}
           </section>
         )}
@@ -261,26 +323,9 @@ export default function DimensionView({
         {place && timeMeasures.length > 0 && (
           <section className="space-y-4">
             <h2 className="text-xl font-semibold text-fg-primary">{t("dimension.timeTitle")}</h2>
-            <form method="get" className="flex flex-wrap items-end gap-4">
-              <label className="flex flex-col gap-1 text-sm text-fg-secondary">
-                {t("event.colPlace")}
-                <select name="p" defaultValue={place} className="field min-w-48">
-                  {places.map((p) => (
-                    <option key={p.code} value={p.code}>
-                      {p.name}
-                    </option>
-                  ))}
-                </select>
-              </label>
-              {x && <input type="hidden" name="x" value={x.metric.key} />}
-              {y && <input type="hidden" name="y" value={y.metric.key} />}
-              <button type="submit" className="btn-secondary min-h-11">
-                {t("compare.show")}
-              </button>
-            </form>
             <LineChart
               locale={locale}
-              yFrom="zero"
+              numbers={t("metric.numbers")}
               unit={x ? unitLabel(x.metric, t) : ""}
               preliminaryLabel={t("metric.preliminary")}
               series={timeMeasures.flatMap((m) => {
@@ -293,6 +338,7 @@ export default function DimensionView({
                         points: s.points.map((p) => ({
                           x: String(p.year),
                           y: chartValue(m.metric, p.value),
+                          href: pointSource(s, p).page,
                           preliminary: p.quality !== "normal",
                         })),
                       },
@@ -300,7 +346,7 @@ export default function DimensionView({
                   : [];
               })}
               caption={t("dimension.timeCaption", {
-                place: places.find((p) => p.code === place)?.name ?? place,
+                place: placeName,
               })}
             />
             <p className="mb-0 text-sm text-fg-tertiary">{t("dimension.timeNote")}</p>

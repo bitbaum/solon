@@ -7,17 +7,18 @@ import type { PlacesConfig } from "@/lib/config/places/schema";
 import type { Database } from "@/lib/db/client";
 import { numericOf } from "@/lib/config/statistics/world";
 import {
-  chartValue,
+  byCode,
   findStatistic,
   latestPoint,
   metricPath,
   pickPlaces,
   eventsForSeries,
   pickYears,
+  withinYears,
 } from "./present";
 import { currentRecords, linkedActs, loadEvents, loadSeries, placeLabels } from "./read";
 import type { EnforcementBody } from "./records";
-import { checkSeries, screenSeries, type SanityFinding } from "./sanity";
+import { checkSeries, screenMetric, type SanityFinding } from "./sanity";
 import type { ViewSpec } from "./views";
 
 export interface MetricPageQuery {
@@ -50,12 +51,10 @@ export async function loadMetricPage(
   const metric = findStatistic(config, metricKey);
   if (!metric) return null;
   // A figure that cannot be real never reaches a chart; the page says what was left out.
-  const screened = screenSeries(
-    metric.plausible,
-    await loadSeries(db, config, metric.key, locale),
-    { fixedByLaw: metric.statistic?.fixedByLaw === true },
-  );
-  const all = screened.series;
+  // What the checks find is listed by place code, so the facts an explanation cites are numbered
+  // the same in every language (brief.ts); the places themselves are listed by name.
+  const screened = screenMetric(metric, byCode(await loadSeries(db, config, metric.key, locale)));
+  const all = [...screened.series].sort((a, b) => a.name.localeCompare(b.name, locale));
   const shown = pickPlaces(all, query.places.join(","));
   const years = pickYears(shown, query.from, query.to);
   const shownIds = new Set(shown.map((s) => s.jurisdictionId));
@@ -86,9 +85,9 @@ export async function loadMetricPage(
     to: query.to ? years.to : null,
     axis: null,
   };
-  // The latest value of every place with a series, whichever the chart shows:
-  // a map that left a place out because it was unticked would misreport.
-  const mapValues = all.flatMap((s) => {
+  // The latest value of every place with a series in the years asked for, whichever places the
+  // chart shows: a map that left a place out because it was unticked would misreport.
+  const mapValues = withinYears(all, spec).flatMap((s) => {
     const numeric = numericOf(s.code);
     const p = latestPoint(s);
     if (!numeric || !p) return [];
@@ -97,7 +96,6 @@ export async function loadMetricPage(
         feature: `countries:${numeric}`,
         name: s.name,
         value: p.value,
-        text: chartValue(metric, p.value).toLocaleString(locale),
         year: p.year,
         href: `${metricPath(metric.key)}?p=${s.code}`,
       },
@@ -105,7 +103,7 @@ export async function loadMetricPage(
   });
   const sanity: SanityFinding[] = [
     ...screened.findings.filter((f) => f.places.some((n) => shown.some((s) => s.name === n))),
-    ...checkSeries(shown, {
+    ...checkSeries(byCode(shown), {
       fixedByLaw: metric.statistic?.fixedByLaw === true,
       ranked: all.filter((s) => s.points.length > 0).length,
     }),

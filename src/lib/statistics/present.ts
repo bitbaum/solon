@@ -5,7 +5,7 @@
  */
 import type { Metric, PlacesConfig } from "@/lib/config/places/schema";
 import { scaled } from "@/lib/config/places/units";
-import type { PlaceSeries } from "./read";
+import type { FigureOrigin, PlaceSeries, SeriesPoint } from "./read";
 
 /** The metrics a reader can chart, in catalog order. */
 export const statisticMetrics = (config: PlacesConfig): Metric[] =>
@@ -18,11 +18,81 @@ export const findStatistic = (config: PlacesConfig, key: string): Metric | undef
 export const chartValue = (metric: Pick<Metric, "unit">, value: number): number =>
   scaled(metric.unit, value);
 
+/** Where one year's value was read: its own retrieval, or the one the latest value came from. */
+export const pointSource = (series: PlaceSeries, point: SeriesPoint): FigureOrigin =>
+  point.source ?? series.source;
+
+/** Each retrieval a series' values came from, the latest value's first, with the years it supplied. */
+export function sourcesOf(series: PlaceSeries): { source: FigureOrigin; years: number[] }[] {
+  const out = new Map<FigureOrigin, number[]>([[series.source, []]]);
+  for (const p of series.points) {
+    const source = pointSource(series, p);
+    out.set(source, [...(out.get(source) ?? []), p.year]);
+  }
+  return [...out].map(([source, years]) => ({ source, years }));
+}
+
+/** A series with some of its years left out; `source` stays the latest remaining value's. */
+export function keepPoints(series: PlaceSeries, keep: (p: SeriesPoint) => boolean): PlaceSeries {
+  const kept = series.points.filter(keep);
+  if (kept.length === series.points.length) return series;
+  const last = kept.at(-1);
+  const source = last ? pointSource(series, last) : series.source;
+  return {
+    ...series,
+    source,
+    points: kept.map((p) => {
+      const own = pointSource(series, p);
+      const point = { year: p.year, value: p.value, quality: p.quality };
+      return own === source ? point : { ...point, source: own };
+    }),
+  };
+}
+
+/** Every series within a range of years, those with nothing in it left out; as they are without one. */
+export const withinYears = (
+  series: readonly PlaceSeries[],
+  years: { from: number | null; to: number | null },
+): PlaceSeries[] =>
+  years.from === null && years.to === null
+    ? [...series]
+    : series
+        .map((s) =>
+          keepPoints(
+            s,
+            (p) =>
+              (years.from === null || p.year >= years.from) &&
+              (years.to === null || p.year <= years.to),
+          ),
+        )
+        .filter((s) => s.points.length > 0);
+
+/** Places in an order no language changes, for anything numbered: a citation names one fact. */
+export const byCode = <T extends { code: string }>(series: readonly T[]): T[] =>
+  [...series].sort((a, b) => (a.code < b.code ? -1 : a.code > b.code ? 1 : 0));
+
+/**
+ * How many decimals every figure of a statistic is written with, on every page: none for whole
+ * numbers and for figures in the thousands, two where the typical figure is below ten (0.59 per
+ * 100,000 keeps its meaning), one between. Read from each place's latest value.
+ */
+export function digitsFor(metric: Pick<Metric, "unit">, series: readonly PlaceSeries[]): number {
+  if (metric.unit === "count") return 0;
+  const values = series.flatMap((s) => {
+    const p = s.points.at(-1);
+    return p ? [Math.abs(chartValue(metric, p.value))] : [];
+  });
+  if (values.length === 0) return 1;
+  if (values.every(Number.isInteger)) return 0;
+  const middle = values.sort((a, b) => a - b)[Math.floor(values.length / 2)]!;
+  return middle >= 1000 ? 0 : middle < 10 ? 2 : 1;
+}
+
 /** The publishers of the series shown, each once: the metric's own when nothing is shown. */
 export const publishersOf = (metric: Metric, shown: readonly PlaceSeries[]): string[] =>
   shown.length === 0
     ? [metric.statistic!.series.publisher]
-    : [...new Set(shown.map((s) => s.source.publisher))];
+    : [...new Set(shown.flatMap((s) => sourcesOf(s).map((o) => o.source.publisher)))];
 
 /** The places a query names (`places=CH,EE`), kept only where the metric has a series. */
 export function pickPlaces(
@@ -118,6 +188,29 @@ export function compareAround(
       };
     })
     .sort((a, b) => Number(b.focal) - Number(a.focal) || a.name.localeCompare(b.name));
+}
+
+/** How many places a chart of an event draws beside its own. */
+export const PEERS_DRAWN = 5;
+
+/**
+ * The places whose figure was closest to the focal place's just before the change (or in its
+ * year, where there is none before): the only comparison that says something of a line, chosen
+ * by the numbers and not by hand. By code, so ties fall the same way in every language.
+ */
+export function nearestPlaces(rows: readonly ComparisonRow[], cap = PEERS_DRAWN): string[] {
+  const focal = rows.find((r) => r.focal);
+  const side = focal?.before ? "before" : "at";
+  const own = focal?.[side];
+  if (!own) return [];
+  return byCode(rows)
+    .flatMap((r) => {
+      const v = r[side];
+      return r.focal || !v ? [] : [{ code: r.code, distance: Math.abs(v.value - own.value) }];
+    })
+    .sort((a, b) => a.distance - b.distance)
+    .slice(0, cap)
+    .map((r) => r.code);
 }
 
 /**

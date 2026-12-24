@@ -138,7 +138,7 @@ export default function AxisPanel({
             <button
               type="submit"
               formMethod="post"
-              formAction="/api/v1/statistics/views"
+              formAction={`/api/v1/statistics/views?locale=${locale}`}
               name="spec"
               value={saveSpec}
               className="btn-primary min-h-11"

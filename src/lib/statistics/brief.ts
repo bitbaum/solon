@@ -9,7 +9,7 @@
 import { UNITS } from "@/lib/config/places/units";
 import type { Metric } from "@/lib/config/places/schema";
 import { localized } from "@/lib/places/place-view";
-import { chartValue, eventPath, metricPath } from "./present";
+import { byCode, chartValue, eventPath, metricPath } from "./present";
 import { assessSeries } from "./quality";
 import type { EventRow, PlaceSeries } from "./read";
 import type { SanityFinding } from "./sanity";
@@ -76,7 +76,10 @@ export function deltaOf(
 }
 
 export function buildBrief(input: BriefInput, locale: string): BriefFact[] {
-  const { metric, shown, years, events, sanity, thisYear, per100k } = input;
+  const { metric, years, events, sanity, thisYear, per100k } = input;
+  // Numbered in an order no language changes: the page shows these facts in the reader's language
+  // and the server rebuilds them in English, and `F3` must be the same fact in both.
+  const shown = byCode(input.shown);
   const facts: Omit<BriefFact, "id">[] = [];
   const statistic = metric.statistic!;
   facts.push({
@@ -140,7 +143,7 @@ export function buildBrief(input: BriefInput, locale: string): BriefFact[] {
 
   const shownEvents = events
     .filter((e) => inRange(Number(e.body.on.slice(0, 4))))
-    .sort((a, b) => a.body.on.localeCompare(b.body.on));
+    .sort((a, b) => a.body.on.localeCompare(b.body.on) || (a.body.slug < b.body.slug ? -1 : 1));
   for (const e of shownEvents) {
     facts.push({
       kind: "event",

@@ -8,7 +8,9 @@
  * tests read one answer.
  */
 import { assessSeries, stateOf, type SeriesContext } from "@bitbaum/datakit";
+import type { Metric } from "@/lib/config/places/schema";
 import type { ScatterPoint } from "./compare";
+import { keepPoints } from "./present";
 import type { PlaceSeries } from "./read";
 
 export type SanityKind =
@@ -92,10 +94,16 @@ export function screenSeries(
         },
       });
     }
-    return held.size === 0 ? s : { ...s, points: s.points.filter((p) => !held.has(p.year)) };
+    return keepPoints(s, (p) => !held.has(p.year));
   });
   return { series: kept, findings };
 }
+
+/** The screen every page puts a statistic's series through before it shows a figure of them. */
+export const screenMetric = (metric: Metric, series: readonly PlaceSeries[]) =>
+  screenSeries(metric.plausible, series, {
+    fixedByLaw: metric.statistic?.fixedByLaw === true,
+  });
 
 function screenBand(
   plausible: Band | undefined,
@@ -104,7 +112,7 @@ function screenBand(
 ): PlaceSeries[] {
   return series.map((s) => {
     const bad = { non_finite: [] as number[], implausible: [] as number[] };
-    const points = s.points.filter((p) => {
+    const kept = keepPoints(s, (p) => {
       if (!Number.isFinite(p.value)) {
         bad.non_finite.push(p.year);
         return false;
@@ -127,7 +135,7 @@ function screenBand(
         });
       }
     }
-    return points.length === s.points.length ? s : { ...s, points };
+    return kept;
   });
 }
 

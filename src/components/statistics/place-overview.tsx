@@ -1,13 +1,17 @@
+import { Meter } from "@bitbaum/chartkit/react";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
 import type { PlaceOption, PlaceStanding } from "@/lib/statistics/place-summary";
-import { formatFigure, standingText, type StatisticsTranslator } from "./shared";
+import PlaceChooser from "./place-chooser";
+import { standingText, withUnit, type StatisticsTranslator } from "./shared";
 
 export interface OverviewRow {
   key: string;
   label: string;
   href: string;
   unit: string;
+  /** Decimals its figures are written with (`digitsFor`). */
+  digits: number;
   standing: PlaceStanding | null;
 }
 
@@ -16,6 +20,10 @@ export interface OverviewTheme {
   label: string;
   rows: OverviewRow[];
 }
+
+/** The address of the overview for a place, keeping what the link already carries. */
+const placeHref = (code: string, keep: [string, string][]) =>
+  `/statistics?${new URLSearchParams([...keep, ["place", code]])}`;
 
 interface PlaceOverviewProps {
   place: PlaceOption;
@@ -45,24 +53,18 @@ export default function PlaceOverview({
   const covered = themes.reduce((n, theme) => n + theme.rows.filter((r) => r.standing).length, 0);
   return (
     <section aria-labelledby="place-overview" className="space-y-8">
-      <form method="get" className="flex flex-wrap items-end gap-3">
-        {keep.map(([name, value]) => (
-          <input key={name} type="hidden" name={name} value={value} />
-        ))}
-        <label className="flex flex-col gap-1 text-sm text-fg-secondary">
-          {t("index.placeLabel")}
-          <select name="place" defaultValue={place.code} className="field min-w-64">
-            {options.map((o) => (
-              <option key={o.code} value={o.code}>
-                {o.name}
-              </option>
-            ))}
-          </select>
-        </label>
-        <button type="submit" className="btn-secondary min-h-11">
-          {t("index.placeShow")}
-        </button>
-      </form>
+      <PlaceChooser
+        options={options.map((o) => ({ ...o, href: placeHref(o.code, keep) }))}
+        chosen={place.code}
+        name="place"
+        keep={keep}
+        texts={{
+          label: t("index.placeLabel"),
+          show: t("index.placeShow"),
+          placeholder: t("index.placeSearch"),
+          none: t("index.placeNone"),
+        }}
+      />
 
       <div className="space-y-1">
         <h2 id="place-overview" className="text-2xl font-semibold text-fg-primary">
@@ -76,44 +78,78 @@ export default function PlaceOverview({
           <h3 id={`theme-${theme.key}`} className="text-lg font-semibold text-fg-primary">
             {theme.label}
           </h3>
-          <ul className="divide-y divide-default rounded-surface border border-default bg-surface-base">
-            {theme.rows.map((row) => (
-              <li
-                key={row.key}
-                className="grid grid-cols-[1fr_auto] gap-x-4 gap-y-2 px-4 py-3 md:grid-cols-[minmax(0,1fr)_9rem_21rem] md:items-center"
-              >
-                <Link
-                  href={row.href}
-                  className="min-w-0 text-fg-primary underline-offset-2 hover:underline"
-                >
-                  {row.label}
-                </Link>
-                {row.standing ? (
-                  <>
+          {theme.rows.some((r) => r.standing) && (
+            <ul className="divide-y divide-default rounded-surface border border-default bg-surface-base">
+              {theme.rows.map((row) =>
+                row.standing ? (
+                  <li
+                    key={row.key}
+                    className="grid grid-cols-[minmax(0,1fr)_auto] gap-x-4 px-4 py-2 md:grid-cols-[minmax(0,1fr)_auto_18rem] md:items-center"
+                  >
+                    <Link
+                      href={row.href}
+                      className="flex min-h-11 min-w-0 items-center text-fg-primary underline-offset-2 hover:underline"
+                    >
+                      {row.label}
+                    </Link>
                     <a
                       href={row.standing.source}
                       rel="noopener"
                       title={t("metric.checkFigure")}
-                      className="inline-flex min-h-11 items-center justify-end gap-1 text-right font-semibold tabular-nums text-fg-primary underline decoration-dotted underline-offset-4"
+                      className="inline-flex min-h-11 items-center justify-end gap-2 whitespace-nowrap font-semibold tabular-nums text-fg-primary underline decoration-dotted underline-offset-4"
                     >
-                      {formatFigure(row.standing.value, locale)}
-                      {row.unit ? ` ${row.unit}` : ""}{" "}
+                      {/* A rate's unit is in the measure's name beside it; per cent is part of the number. */}
+                      {withUnit(
+                        row.standing.value,
+                        row.unit === "%" ? row.unit : "",
+                        locale,
+                        row.digits,
+                      )}
                       <span className="text-xs font-normal text-fg-tertiary">
                         {row.standing.year}
                       </span>
                     </a>
-                    <span className="col-span-2 text-sm text-fg-secondary md:col-span-1 md:text-right">
-                      {standingText(row.standing, t)}
-                    </span>
-                  </>
-                ) : (
-                  <span className="col-span-2 text-sm text-fg-tertiary md:col-span-2 md:text-right">
-                    {t("index.placeNoFigure", { place: place.name })}
+                    <div className="col-span-2 flex items-center gap-3 pb-1 text-sm text-fg-secondary md:col-span-1 md:pb-0">
+                      {/* The words beside it say the same, so the bar is for the eye alone. */}
+                      <span aria-hidden className="inline-flex">
+                        <Meter
+                          value={row.standing.above}
+                          max={100}
+                          label={standingText(row.standing, t)}
+                          tone="neutral"
+                          showValue={false}
+                        />
+                      </span>
+                      <span>{standingText(row.standing, t)}</span>
+                    </div>
+                    {row.standing.far && (
+                      <p className="col-span-full mb-1 text-sm text-fg-primary">
+                        {t("index.placeFar")}{" "}
+                        <Link href={`${row.href}#careful`} className="underline">
+                          {t("index.placeFarOpen")}
+                        </Link>
+                      </p>
+                    )}
+                  </li>
+                ) : null,
+              )}
+            </ul>
+          )}
+          {theme.rows.some((r) => !r.standing) && (
+            <p className="mb-0 text-sm text-fg-tertiary">
+              {t("index.placeNoFigure", { place: place.name })}{" "}
+              {theme.rows
+                .filter((r) => !r.standing)
+                .map((row, i) => (
+                  <span key={row.key}>
+                    {i > 0 && " · "}
+                    <Link href={row.href} className="text-fg-secondary underline">
+                      {row.label}
+                    </Link>
                   </span>
-                )}
-              </li>
-            ))}
-          </ul>
+                ))}
+            </p>
+          )}
         </section>
       ))}
     </section>

@@ -1739,10 +1739,15 @@
       "placeShow": "Afficher",
       "placeCoverage": "Des chiffres pour {covered} mesures sur {total}. Ouvrez une mesure pour voir le chiffre de chaque lieu.",
       "placeAbove": "Plus élevé que {above} % des {others} autres lieux",
-      "placeNoFigure": "Pas encore de chiffre pour {place}",
+      "placeNoFigure": "Pas encore de chiffre pour {place} :",
       "axesOpen": "Ouvrir le calculateur",
       "placeHighest": "Le plus élevé de {of} lieux",
-      "placeLowest": "Le plus bas de {of} lieux"
+      "placeLowest": "Le plus bas de {of} lieux",
+      "placeNoFigureShort": "Pas encore de chiffre pour {place}",
+      "placeSearch": "Saisissez le nom d’un lieu",
+      "placeNone": "Aucun lieu de ce nom n’a de chiffres ici.",
+      "placeFar": "Loin de tous les autres lieux. Vérifiez ce que compte ce chiffre avant de le comparer.",
+      "placeFarOpen": "Ce qu’il compte"
     },
     "metric": {
       "metaTitle": "{metric} · Statistiques",
@@ -1753,7 +1758,7 @@
       "fromLabel": "De",
       "toLabel": "À",
       "apply": "Afficher",
-      "chartCaption": "{metric}, {unit}, par année. Source : {publisher}.",
+      "chartCaption": "{metric}, par année. Source : {publisher}.",
       "noSeries": "Aucun chiffre pour les lieux choisis.",
       "searchTitle": "Aucune valeur trouvée pour {place}",
       "searchIntro": "Consulté le {date}. Aucune de ces sources ne détient de valeur de cette série pour {place}, et Solon n’en a chargé aucune.",
@@ -1764,7 +1769,6 @@
         "not_covered": "Ne couvre pas {place} :",
         "related": "Publie à la place une valeur voisine :"
       },
-      "timelineCaption": "Le droit et les événements sur les mêmes années. Une marque est le jour où une version d'un acte lié est entrée en vigueur, ou un événement enregistré.",
       "versionInForce": "{act} : nouvelle version en vigueur",
       "caveat": "Une courbe qui bouge après un changement de loi ne montre pas que la loi l'a fait bouger. Comparez les lieux, lisez les événements et les définitions avant d'y lire une cause.",
       "lawTitle": "La loi dont elle parle",
@@ -1795,8 +1799,6 @@
       "saveTitle": "Garder cette vue",
       "saveHint": "Une vue enregistrée garde exactement ces lieux et ces années sous une adresse qui ne change jamais, pour qu'une proposition puisse la citer.",
       "save": "Enregistrer cette vue",
-      "eventDecided": "{title} : décidé",
-      "eventEffective": "{title} : entre en vigueur",
       "eventsTitle": "Ce qui est arrivé au droit ces années-là",
       "eventsIntro": "Chaque événement a sa propre page : ce qui a changé dans le droit, comment on y est arrivé, qui était où, et ce que les chiffres ont fait.",
       "eventOpen": "Ouvrir",
@@ -1854,7 +1856,8 @@
       "numbers": "Afficher les chiffres, chacun avec sa source",
       "plainTitle": "Ce que cela veut dire",
       "carefulTitle": "Attention à",
-      "eventsAllCount": "Les {count} événements pour cette mesure"
+      "eventsAllCount": "Les {count} événements pour cette mesure",
+      "versionsTitle": "{count, plural, one {# nouvelle version de la loi dans ces années} other {# nouvelles versions de la loi dans ces années}}"
     },
     "view": {
       "metaTitle": "Vue enregistrée · {metric}",
@@ -1927,7 +1930,7 @@
       "numbersTitle": "Ce que les chiffres ont fait",
       "chartBefore": "{place}, avant {year}",
       "chartFrom": "{place}, dès {year}",
-      "numbersCaption": "{metric}, {unit}, de {from} à {to}. La courbe est tracée en deux parties : avant {year}, puis dès l'année où le changement s'applique. Son échelle s'ajuste à ses propres valeurs.",
+      "numbersCaption": "{metric}, de {from} à {to}. La courbe est tracée en deux parties : avant {year}, puis dès l'année où le changement s'applique. Son échelle s'ajuste à ses propres valeurs.",
       "tableCaption": "{metric} autour de {year}",
       "colPlace": "Lieu",
       "colChange": "Variation {from}→{to}",
@@ -1951,7 +1954,7 @@
       "suggest": "Suggérer une correction ou une autre source",
       "suggestTitle": "Correction de « {title} »",
       "suggestBody": "Événement : {url}\nCe qu'il faut corriger ou ajouter : \nOù cela a été lu (une page que vous avez ouverte) : \n",
-      "peersCaption": "{metric}, {unit}, de {from} à {to}, pour les autres lieux que Solon détient, sur leur propre échelle.",
+      "peersCaption": "{metric}, de {from} à {to}, pour les lieux dont le chiffre était le plus proche avant le changement. Lieu de référence : {place}.",
       "communeResults": "Comment chaque commune a voté",
       "noNumbersPlain": "Solon ne tient aucune série qui mesure cela. Vous pouvez en proposer une ci-dessous."
     },
@@ -1989,7 +1992,8 @@
       "caption": "{x} en abscisse, {y} en ordonnée, un point par lieu.",
       "empty": "Aucun lieu n'a encore ces deux mesures.",
       "caveat": "Des lieux voisins sur le graphique ne se ressemblent que sur ces deux mesures. Une tendance sur une poignée de lieux ne prouve pas que l'une cause l'autre.",
-      "back": "Retour à toutes les statistiques"
+      "back": "Retour à toutes les statistiques",
+      "tableTitle": "Les chiffres, lieu par lieu"
     },
     "quality": {
       "title": "Cette série est-elle lisible ?",
@@ -2027,7 +2031,8 @@
       "timeTitle": "Un lieu dans le temps",
       "timeCaption": "{place} : les mesures de cette dimension qui partagent une unité, par année.",
       "timeNote": "Les mesures dans d'autres unités figurent plus haut sur leurs propres graphiques ; aucun graphique ici n'a de second axe.",
-      "caveat": "Une couche ne vaut que par les séries qu'elle contient. Là où elle n'en a pas, la dimension se tait au lieu de deviner."
+      "caveat": "Une couche ne vaut que par les séries qu'elle contient. Là où elle n'en a pas, la dimension se tait au lieu de deviner.",
+      "gapOpen": "L’écart, lieu par lieu"
     },
     "coded": {
       "title": "Codé d'après la loi",
@@ -2207,7 +2212,8 @@
         "read_method": "Lecture de sa méthode",
         "search_law": "Recherche dans le droit de",
         "web_search": "Recherche sur le web de",
-        "web_read": "Lecture de la page"
+        "web_read": "Lecture de la page",
+        "read_gaps": "Lecture de ce qui n’est pas mesuré"
       },
       "sourcesTitle": "Sources trouvées",
       "reportTitle": "Rapport",
@@ -2447,7 +2453,8 @@
         "intro": "Chaque ligne est le tableau d’un éditeur, vérifié pour chaque pays et chaque année où le total et toutes ses parties sont publiés.",
         "expenditure": "Dépenses publiques : les dix fonctions face au total des dépenses.",
         "revenue": "Recettes publiques : les huit catégories face au total des recettes.",
-        "result": "{compared} tableaux de {places} pays comparés ; {gaps, plural, =0 {tous tombent juste} one {# ne tombe pas juste} other {# ne tombent pas juste}}."
+        "result": "{compared} tableaux de {places} pays comparés ; {gaps, plural, =0 {tous tombent juste} one {# ne tombe pas juste} other {# ne tombent pas juste}}.",
+        "gap": "{place}, {year} : le total est de {total}, la somme des parties de {sum}"
       },
       "pairs": {
         "title": "Deux éditeurs, un chiffre",
@@ -2455,7 +2462,8 @@
         "government_expenditure": "Dépenses publiques totales en part du PIB : OCDE face à Eurostat.",
         "result": "{compared} pays-années de {places} pays comparés ; {agreed} concordent à {within} près.",
         "independent": "Les deux recueillent le chiffre séparément.",
-        "related": "Les deux ne sont pas indépendants : pour les membres de l’UE, tous deux reposent sur les mêmes comptes nationaux ; l’accord montre seulement qu’aucun n’a mal recopié le chiffre."
+        "related": "Les deux ne sont pas indépendants : pour les membres de l’UE, tous deux reposent sur les mêmes comptes nationaux ; l’accord montre seulement qu’aucun n’a mal recopié le chiffre.",
+        "gap": "{place}, {year} : {a} contre {b}"
       },
       "known": {
         "title": "Erreurs d’éditeurs trouvées à ce jour",

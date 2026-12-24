@@ -103,6 +103,14 @@ export default function MetricHeadline({
                 </a>
               </p>
             )}
+            {standing?.far && (
+              <p className="mb-0 text-fg-primary">
+                {t("index.placeFar")}{" "}
+                <a href="#careful" className="underline">
+                  {t("index.placeFarOpen")}
+                </a>
+              </p>
+            )}
             {first.year < latest.year && (
               <p className="mb-0 text-fg-secondary">
                 {t("metric.change", {

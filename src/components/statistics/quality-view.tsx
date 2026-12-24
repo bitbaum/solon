@@ -27,6 +27,9 @@ export default function QualityView({ log, locale, t }: QualityViewProps) {
     b === 0
       ? "–"
       : `${((a / b) * 100).toLocaleString(locale, { maximumFractionDigits: 1, minimumFractionDigits: 1 })} %`;
+  // The tables and pairs compared are all shares of GDP (config/statistics/quality.ts).
+  const pct2 = (v: number) =>
+    `${(v * 100).toLocaleString(locale, { maximumFractionDigits: 2, minimumFractionDigits: 2 })} %`;
   const pctOf = (v: number) => `${Math.round(v * 100)} %`;
 
   const entries = (list: readonly QualityEntry[], empty: string) =>
@@ -146,7 +149,12 @@ export default function QualityView({ log, locale, t }: QualityViewProps) {
                 </span>
                 {row.gaps.slice(0, 20).map((g) => (
                   <span key={`${g.place}${g.year}`} className="block text-fg-secondary">
-                    {g.place}, {g.year}
+                    {t("checks.sum.gap", {
+                      place: g.place,
+                      year: String(g.year),
+                      total: pct2(g.total),
+                      sum: pct2(g.sum),
+                    })}
                   </span>
                 ))}
               </li>
@@ -174,7 +182,12 @@ export default function QualityView({ log, locale, t }: QualityViewProps) {
                 </span>
                 {row.disagreements.slice(0, 20).map((d) => (
                   <span key={`${d.place}${d.year}`} className="block text-fg-secondary">
-                    {d.place}, {d.year}
+                    {t("checks.pairs.gap", {
+                      place: d.place,
+                      year: String(d.year),
+                      a: pct2(d.a),
+                      b: pct2(d.b),
+                    })}
                   </span>
                 ))}
               </li>

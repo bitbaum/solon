@@ -1,6 +1,7 @@
 import { valueScale } from "@bitbaum/chartkit";
 import { Link } from "@/i18n/navigation";
-import type { ScatterPoint } from "@/lib/statistics/compare";
+import { labelledPoints, type ScatterPoint } from "@/lib/statistics/compare";
+import Disclosure from "./disclosure";
 
 interface ScatterPlotProps {
   points: ScatterPoint[];
@@ -14,6 +15,10 @@ interface ScatterPlotProps {
   caption: string;
   /** Table headings. */
   columns: { place: string; year: string };
+  /** What opens the table of every point. */
+  tableTitle: string;
+  /** The place the page is read for: drawn in the accent and always named. */
+  focus?: string | null;
 }
 
 const pct = (v: number, min: number, max: number) =>
@@ -22,8 +27,10 @@ const pct = (v: number, min: number, max: number) =>
 /**
  * Two measures against each other, one point per place. Server-drawn like
  * chartkit's charts: the plot is HTML laid out in per cent, so its type is
- * the page's and never shrinks; colours come from the chart tokens; every
- * point is a link, and the same numbers are a table beneath.
+ * the page's and never shrinks; colours come from the chart tokens. Every
+ * point is a link that names itself when pointed at or tabbed to; only the
+ * points at the edges, where names do not run into each other, are named at
+ * rest. The same numbers are a table beneath.
  */
 export default function ScatterPlot({
   points,
@@ -34,6 +41,8 @@ export default function ScatterPlot({
   hrefOf,
   caption,
   columns,
+  tableTitle,
+  focus = null,
 }: ScatterPlotProps) {
   const sx = valueScale(
     points.map((p) => p.x),
@@ -42,6 +51,15 @@ export default function ScatterPlot({
   const sy = valueScale(
     points.map((p) => p.y),
     "data",
+  );
+  const named = labelledPoints(
+    points.map((p) => ({
+      code: p.code,
+      name: p.name,
+      left: pct(p.x, sx.min, sx.max),
+      top: 100 - pct(p.y, sy.min, sy.max),
+    })),
+    focus,
   );
   return (
     <figure className="ck-chart space-y-3">
@@ -71,22 +89,25 @@ export default function ScatterPlot({
                 {fx(t)}
               </span>
             ))}
-            {points.map((p, i) => {
+            {points.map((p) => {
               const left = pct(p.x, sx.min, sx.max);
               return (
                 <Link
                   key={p.code}
                   href={hrefOf(p)}
-                  className="absolute flex min-h-11 min-w-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center"
+                  className="group absolute flex h-6 w-6 -translate-x-1/2 -translate-y-1/2 items-center justify-center hover:z-10 focus-visible:z-10"
                   style={{ left: `${left}%`, top: `${100 - pct(p.y, sy.min, sy.max)}%` }}
+                  aria-label={`${p.name}: ${fx(p.x)} · ${fy(p.y)} (${p.year})`}
                   title={`${p.name}: ${fx(p.x)} · ${fy(p.y)} (${p.year})`}
                 >
                   <span
-                    className="block h-3.5 w-3.5 rounded-pill border border-default"
-                    style={{ background: `var(--ck-series-${(i % 6) + 1})` }}
+                    className={`block rounded-pill border border-surface-base ${p.code === focus ? "h-4 w-4" : "h-3 w-3"}`}
+                    style={{
+                      background: p.code === focus ? "var(--ck-accent)" : "var(--ck-series-1)",
+                    }}
                   />
                   <span
-                    className={`absolute top-1/2 -translate-y-1/2 whitespace-nowrap text-sm text-fg-primary ${left > 70 ? "right-full pr-1" : "left-full pl-1"}`}
+                    className={`absolute top-1/2 -translate-y-1/2 whitespace-nowrap rounded-control text-sm text-fg-primary group-hover:block group-hover:bg-surface-overlay group-focus-visible:block group-focus-visible:bg-surface-overlay ${left > 70 ? "right-full px-1" : "left-full px-1"} ${named.has(p.code) ? "" : "hidden"}`}
                   >
                     {p.name}
                   </span>
@@ -98,30 +119,34 @@ export default function ScatterPlot({
         </div>
       </div>
       <figcaption className="text-sm text-fg-tertiary">{caption}</figcaption>
-      <div className="overflow-x-auto">
-        <table className="w-full text-sm">
-          <thead>
-            <tr className="text-left text-fg-tertiary">
-              <th className="py-1 pr-4 font-normal">{columns.place}</th>
-              <th className="py-1 pr-4 text-right font-normal">{xLabel}</th>
-              <th className="py-1 pr-4 text-right font-normal">{yLabel}</th>
-              <th className="py-1 text-right font-normal">{columns.year}</th>
-            </tr>
-          </thead>
-          <tbody>
-            {points.map((p) => (
-              <tr key={p.code} className="border-t border-subtle">
-                <th scope="row" className="py-1 pr-4 text-left font-normal text-fg-primary">
-                  {p.name}
-                </th>
-                <td className="py-1 pr-4 text-right tabular-nums">{fx(p.x)}</td>
-                <td className="py-1 pr-4 text-right tabular-nums">{fy(p.y)}</td>
-                <td className="py-1 text-right tabular-nums text-fg-tertiary">{p.year}</td>
+      <Disclosure title={tableTitle}>
+        <div className="overflow-x-auto">
+          <table className="w-full text-sm">
+            <thead>
+              <tr className="text-left text-fg-tertiary">
+                <th className="py-1 pr-4 font-normal">{columns.place}</th>
+                <th className="py-1 pr-4 text-right font-normal">{xLabel}</th>
+                <th className="py-1 pr-4 text-right font-normal">{yLabel}</th>
+                <th className="py-1 text-right font-normal">{columns.year}</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+            </thead>
+            <tbody>
+              {points.map((p) => (
+                <tr key={p.code} className="border-t border-subtle">
+                  <th scope="row" className="py-1 pr-4 text-left font-normal text-fg-primary">
+                    <Link href={hrefOf(p)} className="underline underline-offset-2">
+                      {p.name}
+                    </Link>
+                  </th>
+                  <td className="py-1 pr-4 text-right tabular-nums">{fx(p.x)}</td>
+                  <td className="py-1 pr-4 text-right tabular-nums">{fy(p.y)}</td>
+                  <td className="py-1 text-right tabular-nums text-fg-tertiary">{p.year}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </Disclosure>
     </figure>
   );
 }

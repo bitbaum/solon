@@ -36,7 +36,7 @@ export interface MetricViewProps {
   enforcement: { body: EnforcementBody; placeName: string }[];
   placeNames: Map<string, string>;
   /** The latest value per place, for the map. */
-  mapValues: MapValue[];
+  mapValues: Omit<MapValue, "text">[];
   /** The spec of what is on screen, for "save this view". */
   spec: ViewSpec;
   /** What the checks on the figures found: warnings, and figures left out. */
@@ -74,18 +74,7 @@ export function publishersText(
   );
 }
 
-/**
- * How many decimals one page writes every figure with, so a column reads
- * evenly: two where the typical figure is below ten (an index score of 1.62
- * keeps its meaning), one above (60.6 %).
- */
-export function figureDigits(values: readonly number[]): number {
-  if (values.length === 0) return 1;
-  const sorted = values.map(Math.abs).sort((a, b) => a - b);
-  return sorted[Math.floor(sorted.length / 2)]! < 10 ? 2 : 1;
-}
-
-/** A figure as the reader's language writes it, with a fixed number of decimals. */
+/** A figure as the reader's language writes it, with its statistic's decimals (`digitsFor`). */
 export function formatFigure(value: number, locale: string, digits = 1): string {
   return new Intl.NumberFormat(locale, {
     minimumFractionDigits: digits,

@@ -22,12 +22,23 @@ import {
 } from "./records";
 import type { StatisticRecordKind } from "./vocabulary";
 
+/** One retrieval of figures: who published them, and the page a reader checks them on (`figureSource`). */
+export interface FigureOrigin {
+  key: string;
+  url: string | null;
+  retrievedAt: string;
+  publisher: string;
+  page: string;
+}
+
 export interface SeriesPoint {
   /** The calendar year the value describes. */
   year: number;
   value: number;
   /** What the publisher says about the figure; ordinary unless it says otherwise. */
   quality: "normal" | "estimated" | "provisional" | "forecast";
+  /** Where this year's value was read, when that is not where the latest one was (`pointSource`). */
+  source?: FigureOrigin;
 }
 
 export interface PlaceSeries {
@@ -39,9 +50,10 @@ export interface PlaceSeries {
   points: SeriesPoint[];
   /**
    * The retrieval the latest value came from, who published it and the page a reader checks it
-   * on (`figureSource`): a place a country's own office reports is credited to that office.
+   * on: a place a country's own office reports is credited to that office. An older value read
+   * elsewhere carries its own (`SeriesPoint.source`).
    */
-  source: { key: string; url: string | null; retrievedAt: string; publisher: string; page: string };
+  source: FigureOrigin;
 }
 
 export interface CurrentRecord {
@@ -204,16 +216,24 @@ export async function loadSeriesFor(
     locale,
   );
   const byKey = new Map<string, PlaceSeries>();
+  // One object per retrieval of a place's series, shared by the years it supplied.
+  const origins = new Map<string, FigureOrigin>();
   for (const f of facts) {
     const place = places.get(f.jurisdiction_id)!;
     const metric = metrics.get(f.metric_key)!;
-    const source: PlaceSeries["source"] = {
-      key: f.source_key,
-      url: f.url,
-      retrievedAt: new Date(f.retrieved_at).toISOString().slice(0, 10),
-      ...figureSource(config, metric, f.source_key, place.code),
-    };
     const id = `${f.metric_key} ${f.jurisdiction_id}`;
+    const retrievedAt = new Date(f.retrieved_at).toISOString().slice(0, 10);
+    const originId = `${id} ${f.source_key} ${retrievedAt} ${f.url ?? ""}`;
+    let source = origins.get(originId);
+    if (!source) {
+      source = {
+        key: f.source_key,
+        url: f.url,
+        retrievedAt,
+        ...figureSource(config, metric, f.source_key, place.code),
+      };
+      origins.set(originId, source);
+    }
     let series = byKey.get(id);
     if (!series) {
       series = { jurisdictionId: f.jurisdiction_id, ...place, points: [], source };
@@ -224,8 +244,13 @@ export async function loadSeriesFor(
       year: Number(f.valid_from.slice(0, 4)),
       value: Number(f.value),
       quality: f.quality,
+      source,
     });
     series.source = source; // ordered by period, so the last is the latest value's
+  }
+  // A year read where the latest was says nothing of its own.
+  for (const series of byKey.values()) {
+    for (const p of series.points) if (p.source === series.source) delete p.source;
   }
   for (const list of out.values()) list.sort((a, b) => a.name.localeCompare(b.name, locale));
   return out;

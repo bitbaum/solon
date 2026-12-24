@@ -1,4 +1,4 @@
-import { LineChart, Timeline, type TimelineEvent } from "@bitbaum/chartkit/react";
+import { LineChart } from "@bitbaum/chartkit/react";
 import type { useTranslations } from "next-intl";
 import { getPathname, Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
@@ -10,13 +10,23 @@ import { PLAIN } from "@/lib/config/statistics/plain";
 import { cite } from "@/lib/i18n/config-catalog";
 import { localized } from "@/lib/places/place-view";
 import { eventsHref } from "@/lib/statistics/event-page";
-import { chartValue, eventPath, latestPoint, metricSlug } from "@/lib/statistics/present";
+import {
+  chartValue,
+  digitsFor,
+  eventPath,
+  metricPath,
+  metricSlug,
+  pointSource,
+  sourcesOf,
+  withinYears,
+} from "@/lib/statistics/present";
 import type { EventRow, LinkedAct, PlaceSeries } from "@/lib/statistics/read";
 import type { EnforcementBody } from "@/lib/statistics/records";
 import type { ViewSpec } from "@/lib/statistics/views";
 import EnforcementList from "./enforcement-list";
 import MetricMap from "./metric-map";
 import MetricHeadline from "./metric-headline";
+import PlaceChooser from "./place-chooser";
 import MetricRanking, { rankRows } from "./metric-ranking";
 import Disclosure from "./disclosure";
 import QualityPanel from "./quality-panel";
@@ -27,16 +37,27 @@ import { buildBrief } from "@/lib/statistics/brief";
 import type { SanityFinding } from "@/lib/statistics/sanity";
 import LawLinks from "./law-links";
 import {
-  figureDigits,
   formatDay,
   publishersText,
   unitLabel,
+  withUnit,
   type MetricViewProps,
   type StatisticsTranslator,
 } from "./shared";
 
 const inYears = (year: number, years: MetricViewProps["years"]) =>
   (years.from === null || year >= years.from) && (years.to === null || year <= years.to);
+
+/** Years as a reader writes them: runs joined ("1995–2019, 2021"). */
+function yearsText(list: readonly number[]): string {
+  const runs: [number, number][] = [];
+  for (const y of list) {
+    const last = runs.at(-1);
+    if (last && y === last[1] + 1) last[1] = y;
+    else runs.push([y, y]);
+  }
+  return runs.map(([a, b]) => (a === b ? String(a) : `${a}–${b}`)).join(", ");
+}
 
 /**
  * One statistic (/statistics/[metric]), as one question: what is the figure
@@ -61,44 +82,24 @@ export default function MetricView(props: MetricViewProps) {
       .map((p) => ({
         x: String(p.year),
         y: chartValue(metric, p.value),
-        href: s.source.page,
+        href: pointSource(s, p).page,
         // The publisher's own word that the figure will be revised or is not an observation.
         preliminary: p.quality !== "normal",
       })),
   }));
   const actName = (a: LinkedAct) => a.title ?? `${a.link.act.authority} ${a.link.act.value}`;
-  const timeline: TimelineEvent[] = [
-    ...acts.flatMap((a) =>
-      a.versions
-        .filter((day) => inYears(Number(day.slice(0, 4)), years))
-        .map((day) => ({
-          date: day,
-          label: t("metric.versionInForce", { act: actName(a) }),
-          href: a.actId
-            ? getPathname({ href: `/law/${a.actId}`, locale })
-            : a.link.evidence[0]!.url,
-          kind: "law",
-        })),
-    ),
-    // An event is two marks when its change begins later than its decision, and
-    // each opens the event's own page: what changed, how, and who stood where.
-    ...events.flatMap((e) => {
-      const href = getPathname({ href: eventPath(e.body.slug), locale });
-      const title = localized(e.body.title, locale);
-      const marks: TimelineEvent[] = [
-        { date: e.body.on, label: t("metric.eventDecided", { title }), href, kind: "event" },
-      ];
-      if (e.body.effective && e.body.effective !== e.body.on) {
-        marks.push({
-          date: e.body.effective,
-          label: t("metric.eventEffective", { title }),
-          href,
-          kind: "event",
-        });
-      }
-      return marks.filter((m) => inYears(Number(m.date.slice(0, 4)), years));
-    }),
-  ];
+  // The days a linked act changed, in the years drawn; events are listed on their own below.
+  const timeline = acts.flatMap((a) =>
+    a.versions
+      .filter((day) => inYears(Number(day.slice(0, 4)), years))
+      .map((day) => ({
+        date: day,
+        key: `${a.recordKey} ${day}`,
+        label: t("metric.versionInForce", { act: actName(a) }),
+        href: a.actId ? getPathname({ href: `/law/${a.actId}`, locale }) : a.link.evidence[0]!.url,
+      })),
+  );
+  timeline.sort((a, b) => a.date.localeCompare(b.date));
   const facts = buildBrief(
     {
       metric,
@@ -112,9 +113,11 @@ export default function MetricView(props: MetricViewProps) {
     locale,
   );
 
-  const focus = spec.places.length > 0 ? shown : [];
+  // The headline, the ranking and the map speak of the years asked for, like the line does.
+  const inRange = withinYears(all, spec);
+  const focus = spec.places.length > 0 ? withinYears(shown, spec) : [];
   const focusCodes = new Set(focus.map((s) => s.code));
-  const rows = rankRows(metric, all);
+  const rows = rankRows(metric, inRange);
   // The figures behind every number on this page, for the places chosen (or all) and years shown.
   const dataHref = (format: "csv" | "json") => {
     const q = new URLSearchParams({ format, locale });
@@ -123,11 +126,23 @@ export default function MetricView(props: MetricViewProps) {
     if (spec.to !== null) q.set("to", String(spec.to));
     return `/api/v1/statistics/data/${metricSlug(metric.key)}?${q}`;
   };
-  const digits = figureDigits(rows.map((r) => r.value));
-  const withheld = props.sanity.filter((f) => f.severity === "withheld");
-  const warnings = props.sanity.filter((f) => f.severity !== "withheld");
+  const digits = digitsFor(metric, all);
+  // With a place chosen every doubt is about what is drawn and stands above it; with none, a line
+  // for each of 200 places' short series would bury the page, so those wait in "More".
+  const perPlace = (f: SanityFinding) => f.kind === "short_series" || f.kind === "constant_series";
+  const upFront = props.sanity.filter((f) => focus.length > 0 || !perPlace(f));
+  const later = props.sanity.filter((f) => focus.length === 0 && perPlace(f));
   const searches = props.searches ?? [];
   const placeOptions = [...all].sort((a, b) => a.name.localeCompare(b.name, locale));
+  const yearsKept: [string, string][] = [
+    ...(spec.from !== null ? ([["from", String(spec.from)]] as [string, string][]) : []),
+    ...(spec.to !== null ? ([["to", String(spec.to)]] as [string, string][]) : []),
+  ];
+  /** This page for one place, or for all of them, over the same years. */
+  const placeHref = (code: string | null) => {
+    const q = new URLSearchParams([...(code ? [["p", code]] : []), ...yearsKept]);
+    return `${metricPath(metric.key)}${q.size > 0 ? `?${q}` : ""}`;
+  };
   const lawFound = acts.length > 0;
   const enforcementFound = props.enforcement.length > 0;
   const h2 = "text-xl font-semibold text-fg-primary";
@@ -141,35 +156,42 @@ export default function MetricView(props: MetricViewProps) {
       <div className="max-w-5xl space-y-12">
         {props.banner}
 
-        <SanityPanel findings={withheld} t={t} />
+        <SanityPanel findings={upFront} t={t} />
 
         <div className="space-y-4">
-          <form method="get" className="flex flex-wrap items-end gap-3">
-            <label className="flex min-w-0 flex-1 flex-col gap-1 text-sm text-fg-secondary sm:flex-none">
-              {t("metric.pickLabel")}
-              <select
-                name="p"
-                defaultValue={focus[0]?.code ?? ""}
-                className="field min-h-11 sm:min-w-64"
-              >
-                <option value="">{t("metric.pickAll")}</option>
-                {placeOptions.map((s) => (
-                  <option key={s.code} value={s.code}>
-                    {s.name}
-                  </option>
-                ))}
-              </select>
-            </label>
-            <button type="submit" className="btn-secondary min-h-11">
-              {t("metric.apply")}
-            </button>
-          </form>
+          <PlaceChooser
+            options={[
+              { code: "", name: t("metric.pickAll"), href: placeHref(null) },
+              ...placeOptions.map((s) => ({
+                code: s.code,
+                name: s.name,
+                href: placeHref(s.code),
+              })),
+            ]}
+            chosen={focus.length === 1 ? focus[0]!.code : focus.length === 0 ? "" : null}
+            name="p"
+            keep={yearsKept}
+            texts={{
+              label: t("metric.pickLabel"),
+              show: t("metric.apply"),
+              placeholder: t("index.placeSearch"),
+              none: t("index.placeNone"),
+            }}
+          />
+          {focus.length > 0 && (
+            <Link
+              href={placeHref(null)}
+              className="inline-flex min-h-11 items-center text-sm text-fg-secondary underline"
+            >
+              {t("metric.pickAll")}
+            </Link>
+          )}
 
           <MetricHeadline
             data={dataHref("csv")}
             metric={metric}
             focus={focus}
-            all={all}
+            all={inRange}
             rows={rows}
             unit={unit}
             digits={digits}
@@ -188,7 +210,7 @@ export default function MetricView(props: MetricViewProps) {
                 </h2>
                 <p className="mb-0 text-fg-secondary">{localized(plain.plain, locale)}</p>
               </div>
-              <div>
+              <div id="careful" className="scroll-mt-24">
                 <h2 className="mb-1 text-sm font-semibold text-fg-primary">
                   {t("metric.carefulTitle")}
                 </h2>
@@ -249,7 +271,10 @@ export default function MetricView(props: MetricViewProps) {
               />
               {mapValues.length > 0 && (
                 <MetricMap
-                  values={mapValues}
+                  values={mapValues.map((v) => ({
+                    ...v,
+                    text: withUnit(chartValue(metric, v.value), unit, locale, digits),
+                  }))}
                   label={t("metric.mapLabel", { metric: label })}
                   legend={{
                     low: t("metric.mapLow"),
@@ -271,25 +296,32 @@ export default function MetricView(props: MetricViewProps) {
               series={series}
               unit={unit}
               locale={locale}
-              yFrom="zero"
+              numbers={t("metric.numbers")}
               preliminaryLabel={t("metric.preliminary")}
               caption={t("metric.chartCaption", {
-                metric: label,
-                unit,
+                metric: unit ? `${label}, ${unit}` : label,
                 publisher: publishersText(metric, shown, locale),
               })}
             />
-            {timeline.length > 0 && years.from !== null && years.to !== null && (
-              <>
-                <Timeline
-                  events={timeline}
-                  locale={locale}
-                  from={`${years.from}-01-01`}
-                  to={`${years.to}-12-31`}
-                  caption={t("metric.timelineCaption")}
-                />
-                <p className="mb-0 text-sm text-fg-tertiary">{t("metric.caveat")}</p>
-              </>
+            <p className="mb-0 text-sm text-fg-tertiary">{t("metric.caveat")}</p>
+            {timeline.length > 0 && (
+              <Disclosure title={t("metric.versionsTitle", { count: timeline.length })}>
+                <ul className="divide-y divide-subtle">
+                  {timeline.map((v) => (
+                    <li key={v.key}>
+                      <a
+                        href={v.href}
+                        className="flex min-h-11 flex-wrap items-center gap-x-3 py-1 text-fg-primary hover:underline"
+                      >
+                        <span className="tabular-nums text-fg-tertiary">
+                          {formatDay(v.date, locale)}
+                        </span>
+                        {v.label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </Disclosure>
             )}
           </section>
         )}
@@ -389,31 +421,30 @@ export default function MetricView(props: MetricViewProps) {
         <section className="space-y-3">
           <h2 className={h2}>{t("metric.sourcesTitle")}</h2>
           <ul className="divide-y divide-subtle rounded-surface border border-default bg-surface-base text-sm">
-            {focus.map((s) => {
-              const latest = latestPoint(s);
-              return (
+            {focus.flatMap((s) =>
+              sourcesOf(s).map(({ source, years: supplied }) => (
                 <li
-                  key={s.code}
+                  key={`${s.code} ${source.key} ${source.retrievedAt} ${source.url ?? ""}`}
                   className="flex flex-wrap items-center gap-x-3 px-4 py-2 text-fg-secondary"
                 >
                   <span>
                     {t("metric.sourceRow", {
                       place: s.name,
-                      publisher: cite(s.source.publisher, locale),
-                      date: formatDay(s.source.retrievedAt.slice(0, 10), locale),
-                    })}
-                    {latest ? ` (${latest.year})` : ""}
+                      publisher: cite(source.publisher, locale),
+                      date: formatDay(source.retrievedAt, locale),
+                    })}{" "}
+                    ({yearsText(supplied)})
                   </span>
                   <a
-                    href={s.source.page}
+                    href={source.page}
                     className="inline-flex min-h-11 items-center font-medium text-fg-primary underline"
                     rel="noopener"
                   >
                     {t("metric.sourceLink")}
                   </a>
-                  {s.source.url && (
+                  {source.url && (
                     <a
-                      href={s.source.url}
+                      href={source.url}
                       className="inline-flex min-h-11 items-center underline"
                       rel="noopener"
                     >
@@ -421,8 +452,8 @@ export default function MetricView(props: MetricViewProps) {
                     </a>
                   )}
                 </li>
-              );
-            })}
+              )),
+            )}
             <li className="flex flex-wrap items-center gap-x-3 px-4 py-2 text-fg-secondary">
               <span className="wrap-anywhere">
                 {t("metric.publisher", {
@@ -467,11 +498,11 @@ export default function MetricView(props: MetricViewProps) {
               {localized(statistic.scope, locale)}
             </p>
           )}
-          <SanityPanel findings={warnings} t={t} />
+          <SanityPanel findings={later} t={t} />
           {focus.length > 0 && <QualityPanel shown={focus} t={t} />}
           {!lawFound && <LawLinks {...props} label={label} />}
           {!enforcementFound && <EnforcementList {...props} label={label} />}
-          {timeline.length === 0 && <p className="mb-0 text-fg-tertiary">{t("metric.caveat")}</p>}
+          {focus.length === 0 && <p className="mb-0 text-fg-tertiary">{t("metric.caveat")}</p>}
           <ExplainPanel
             facts={facts}
             locale={locale}

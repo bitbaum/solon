@@ -11,11 +11,14 @@ import { proposalEvidence, statisticViews } from "@/lib/db/statistics-schema";
 import { canonicalJson, sha256Hex } from "@/lib/domain/canonical";
 import { axisSchema } from "./axes";
 
+/** More places than any statistic has: a page that can show them can be saved and explained. */
+export const MAX_PLACES = 400;
+
 export const viewSpecSchema = z.object({
   version: z.literal(1),
   metric: z.string().min(1).max(100),
   /** The places shown, by the code the page uses (ISO 3166-1 for a country); empty: every place. */
-  places: z.array(z.string().regex(/^[A-Za-z0-9_-]{1,40}$/)).max(50),
+  places: z.array(z.string().regex(/^[A-Za-z0-9_-]{1,40}$/)).max(MAX_PLACES),
   from: z.number().int().min(1900).max(2200).nullable(),
   to: z.number().int().min(1900).max(2200).nullable(),
   /** An axis read with weights, when the view is of one. */
