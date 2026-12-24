@@ -16,7 +16,10 @@ import { waitingFor } from "@/lib/domain/belonging";
 import { ownParts, ownProfiles } from "@/lib/people/store";
 import { setShowBallots } from "./actions";
 
-export const metadata = { title: "Account — Solon" };
+export async function generateMetadata() {
+  const t = await getTranslations("Communities");
+  return { title: t("title") };
+}
 export const dynamic = "force-dynamic";
 
 /**
@@ -40,14 +43,17 @@ export default async function AccountPage() {
   }
 
   const { user } = session;
-  const [seats, waiting, parts, names, tp] = await Promise.all([
+  const [seats, waiting, parts, names, tp, t] = await Promise.all([
     membershipsForActor(user.actorId),
     waitingFor(user.actorId),
     ownParts(db, user.actorId),
     ownProfiles(db, placesConfig, user.id, locale),
     getTranslations({ locale, namespace: "MyPlaces" }),
+    getTranslations({ locale, namespace: "Communities" }),
   ]);
   const memberships = seats.filter((seat) => seat.status !== "RETIRED");
+  const day = (iso: string) =>
+    new Intl.DateTimeFormat(locale, { dateStyle: "medium", timeZone: "UTC" }).format(new Date(iso));
   const h2 = "headline text-2xl text-fg-primary";
   const accounts = (await getAuth()
     .api.listUserAccounts({ headers: await headers() })
@@ -61,15 +67,12 @@ export default async function AccountPage() {
   const accountLabels = { ...labels, account: { ...labels.account, noEmail: te("none") } };
 
   return (
-    <PageLayout
-      title="Your communities"
-      description="The places you live under and the groups you chose: what binds you there, what is being decided, how you change it, and how you leave."
-    >
+    <PageLayout title={t("title")} description={t("lead")}>
       <div className="max-w-3xl space-y-14">
         {waiting.length > 0 && (
           <section aria-labelledby="waiting" className="space-y-4">
             <h2 id="waiting" className={h2}>
-              Waiting for you
+              {t("waiting")}
             </h2>
             <ul className="divide-y divide-subtle border-y border-subtle">
               {waiting.map((w) => (
@@ -79,13 +82,15 @@ export default async function AccountPage() {
                     className="flex min-h-11 flex-wrap items-baseline justify-between gap-x-6 gap-y-1 py-4 hover:underline"
                   >
                     <span className="min-w-0 [overflow-wrap:anywhere]">
-                      <span className="block font-medium text-fg-primary">{w.title}</span>
+                      <span className="block font-medium text-fg-primary">
+                        {w.kind === "seat" ? t("saidYes", { group: w.group.name }) : w.title}
+                      </span>
                       <span className="block text-sm text-fg-tertiary">{w.group.name}</span>
                     </span>
                     <span className="text-sm text-fg-secondary">
                       {w.kind === "seat"
-                        ? "Take your seat"
-                        : `Vote until ${w.closesAt?.slice(0, 10)}`}
+                        ? t("takeSeat")
+                        : t("voteUntil", { date: day(w.closesAt!) })}
                     </span>
                   </Link>
                 </li>
@@ -96,7 +101,7 @@ export default async function AccountPage() {
 
         <section aria-labelledby="live" className="space-y-4">
           <h2 id="live" className={h2}>
-            Where you live
+            {t("live")}
           </h2>
           <MyPlacesList />
           <p className="text-sm text-fg-tertiary">{tp("private")}</p>
@@ -104,7 +109,7 @@ export default async function AccountPage() {
 
         <section aria-labelledby="groups" className="space-y-4">
           <h2 id="groups" className={h2}>
-            Your groups
+            {t("groups")}
           </h2>
           {memberships.length > 0 ? (
             <ul className="space-y-4">
@@ -120,13 +125,11 @@ export default async function AccountPage() {
                     {member.organization.name}
                   </Link>
                   <p className="mt-1 text-sm text-fg-secondary">
-                    You are {member.displayName} there.{" "}
-                    {member.bitcoinAddress
-                      ? "You vote by signing with your Bitcoin key."
-                      : "You vote with one click."}
+                    {t("you", { name: member.displayName })}{" "}
+                    {member.bitcoinAddress ? t("byKey") : t("byClick")}
                     {/* The weight is a decimal ("1.00"): compared as a number, written without trailing zeros. */}
                     {Number(member.votingWeight.toString()) !== 1
-                      ? ` Your vote counts ${Number(member.votingWeight.toString())} times.`
+                      ? ` ${t("weight", { n: Number(member.votingWeight.toString()) })}`
                       : ""}
                   </p>
                   <form
@@ -136,18 +139,16 @@ export default async function AccountPage() {
                     <input type="hidden" name="memberId" value={member.id} />
                     <input type="hidden" name="show" value={member.showBallots ? "0" : "1"} />
                     <p className="text-sm text-fg-secondary">
-                      {member.showBallots
-                        ? "Others can see how you voted."
-                        : "Others see that you voted, not how."}
+                      {member.showBallots ? t("shown") : t("hidden")}
                     </p>
                     <button type="submit" className="text-sm text-fg-primary underline">
-                      {member.showBallots ? "Keep my votes private" : "Show how I voted"}
+                      {member.showBallots ? t("hide") : t("show")}
                     </button>
                     <Link
                       href={`/orgs/${member.organization.slug}/members/${member.id}`}
                       className="text-sm text-fg-secondary underline"
                     >
-                      Your page in this group
+                      {t("memberPage")}
                     </Link>
                   </form>
                   {member.bitcoinAddress && (
@@ -159,24 +160,21 @@ export default async function AccountPage() {
               ))}
             </ul>
           ) : (
-            <p className="text-fg-secondary">
-              You are in no group yet. You can start one, or join one with an invitation from a
-              member.
-            </p>
+            <p className="text-fg-secondary">{t("noGroups")}</p>
           )}
           <div className="flex flex-wrap gap-3">
             <Link href="/orgs/new" className="btn-secondary">
-              Start a group
+              {t("start")}
             </Link>
             <Link href="/orgs" className="btn-secondary">
-              See all groups
+              {t("allGroups")}
             </Link>
           </div>
         </section>
 
         <section aria-labelledby="voice" className="space-y-4">
           <h2 id="voice" className={h2}>
-            The laws you want changed
+            {t("voice")}
           </h2>
           {parts.length > 0 ? (
             <ul className="divide-y divide-subtle border-y border-subtle">
@@ -191,48 +189,41 @@ export default async function AccountPage() {
                       <span className="block text-sm text-fg-tertiary">{proposal.actTitle}</span>
                     </span>
                     <span className="text-sm text-fg-secondary">
-                      {filed ? "You proposed this" : "You support this"} · {proposal.support.total}{" "}
-                      in support
+                      {t(filed ? "filed" : "backed")} ·{" "}
+                      {t("support", { count: proposal.support.total })}
                     </span>
                   </Link>
                 </li>
               ))}
             </ul>
           ) : (
-            <p className="text-fg-secondary">You have not proposed or supported a change yet.</p>
+            <p className="text-fg-secondary">{t("noVoice")}</p>
           )}
-          <p className="text-sm text-fg-tertiary">
-            Only you see this list. The public record does not say these are yours.
-          </p>
+          <p className="text-sm text-fg-tertiary">{t("onlyYou")}</p>
           <Link href="/change" className="btn-secondary">
-            Change a rule
+            {t("change")}
           </Link>
         </section>
 
         <section aria-labelledby="names" className="space-y-4">
           <h2 id="names" className={h2}>
-            The names you speak under
+            {t("names")}
           </h2>
           {names.length > 0 ? (
             <PersonLinks people={names} />
           ) : (
-            <p className="text-fg-secondary">
-              You speak without a name. If you want to be known, make a public profile. You can have
-              several, and nobody else sees that they are yours.
-            </p>
+            <p className="text-fg-secondary">{t("noNames")}</p>
           )}
           <Link href="/profiles" className="btn-secondary">
-            {names.length > 0 ? "Change your profiles" : "Make a profile"}
+            {names.length > 0 ? t("changeProfiles") : t("makeProfile")}
           </Link>
         </section>
 
         <details className="bg-surface-base border border-default rounded-surface">
           <summary className="cursor-pointer list-none p-5 text-base font-semibold text-fg-primary">
-            Settings
+            {t("settings")}
             <span className="block text-sm font-normal text-fg-secondary">
-              {hasEmail
-                ? "Your name, your email and the ways you sign in."
-                : "Add an email, so you can get back in if you lose this device."}
+              {hasEmail ? t("settingsHint") : t("addEmail")}
             </span>
           </summary>
           <div className="border-t border-default p-5">
@@ -254,7 +245,7 @@ export default async function AccountPage() {
               homePath={getPathname({ href: "/", locale })}
             />
             <p className="mt-6 text-xs text-fg-tertiary">
-              Account id <span className="font-mono break-all">{user.actorId}</span>
+              {t("accountId")} <span className="font-mono break-all">{user.actorId}</span>
             </p>
           </div>
         </details>

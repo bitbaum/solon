@@ -15,6 +15,7 @@ describe("the ways open to a person, nearest to them first", () => {
     expect(keys("li")[0]).toBe("li-petition");
     expect(keys("zh")[0]).toBe("zh-petition");
     expect(keys("ch")[0]).toBe("ch-petition");
+    expect(keys("eu")).toEqual(["eu-petition", "eu-citizens-initiative"]);
   });
 
   it("does not say no number is needed where the city sets one", () => {

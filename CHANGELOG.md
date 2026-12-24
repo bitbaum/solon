@@ -35,6 +35,9 @@ one to read for the detail. Fixes get the same weight as features.
 
 ### Added
 
+- **How to change European Union law**: a petition to the Parliament and a citizens' initiative, each
+  with who may start it and what follows, wherever a place's laws are shown. Your own page now
+  speaks all eight languages, and searching for a place answers without a wait. {#eu-routes}
 - **Belong to any community, and leave it** (`/account`, `/orgs`). Invite someone to your group with a
   link; they ask, the members vote, and they take the seat if they still want it. Anyone can leave
   at any time, without asking. Every group now suggests, votes and counts its votes on its own

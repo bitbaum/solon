@@ -1,8 +1,10 @@
 import { describe, expect, it } from "vitest";
 import { localizeRoute } from "@/lib/config/law/routes";
 import type { RouteText } from "@/lib/config/law/route-types";
+import { EU_ROUTES } from "@/lib/config/law/routes-eu";
 import { LOCAL_SAY_EXAMPLES, WORLD_ROUTES } from "@/lib/config/law/routes-world";
 
+const ALL = [...EU_ROUTES, ...WORLD_ROUTES];
 const LOCALES = ["de", "fr", "it", "ru", "zh", "ja", "ko"] as const;
 
 /** The words of a route a reader sees, in one string. */
@@ -35,7 +37,7 @@ function numbersIn(text: string): Set<string> {
 
 describe("world routes in every language", () => {
   it("give every route its words in every other language, field for field", () => {
-    for (const route of WORLD_ROUTES) {
+    for (const route of ALL) {
       for (const locale of LOCALES) {
         const text = route.text?.[locale];
         const at = `${route.key} ${locale}`;
@@ -55,7 +57,7 @@ describe("world routes in every language", () => {
 
   it("keep every number the English states", () => {
     const lost: string[] = [];
-    for (const route of WORLD_ROUTES) {
+    for (const route of ALL) {
       const english = numbersIn(wordsOf(route));
       for (const locale of LOCALES) {
         const translated = numbersIn(wordsOf(route.text![locale]!));
@@ -66,8 +68,7 @@ describe("world routes in every language", () => {
   });
 
   it("write German the Swiss way, without ß", () => {
-    for (const route of WORLD_ROUTES)
-      expect(wordsOf(route.text!.de!), route.key).not.toContain("ß");
+    for (const route of ALL) expect(wordsOf(route.text!.de!), route.key).not.toContain("ß");
     for (const e of LOCAL_SAY_EXAMPLES) expect(e.text?.de?.what, e.place).not.toContain("ß");
   });
 
