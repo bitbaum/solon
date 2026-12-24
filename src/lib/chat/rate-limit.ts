@@ -34,6 +34,8 @@ export const ASSISTANT_LIMITS = {
   chat: 20,
   dictation: 40,
   law: 12,
+  /** A wish answered with its three choices: two or three short model calls each. */
+  wish: 15,
   mcp: 300,
   stats: 12,
   research: 4,

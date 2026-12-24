@@ -10,6 +10,7 @@ import { membershipsForActor } from "@/lib/auth/recognition";
 import PersonLinks from "@/components/people/person-links";
 import MyPlacesList from "@/components/places/my-places-list";
 import PageLayout from "@/components/ui/page-layout";
+import WishBox from "@/components/wish/wish-box";
 import { placesConfig } from "@/lib/config/places";
 import { db } from "@/lib/db/client";
 import { waitingFor } from "@/lib/domain/belonging";
@@ -43,13 +44,14 @@ export default async function AccountPage() {
   }
 
   const { user } = session;
-  const [seats, waiting, parts, names, tp, t] = await Promise.all([
+  const [seats, waiting, parts, names, tp, t, tw] = await Promise.all([
     membershipsForActor(user.actorId),
     waitingFor(user.actorId),
     ownParts(db, user.actorId),
     ownProfiles(db, placesConfig, user.id, locale),
     getTranslations({ locale, namespace: "MyPlaces" }),
     getTranslations({ locale, namespace: "Communities" }),
+    getTranslations({ locale, namespace: "Wish" }),
   ]);
   const memberships = seats.filter((seat) => seat.status !== "RETIRED");
   const day = (iso: string) =>
@@ -67,8 +69,10 @@ export default async function AccountPage() {
   const accountLabels = { ...labels, account: { ...labels.account, noEmail: te("none") } };
 
   return (
-    <PageLayout title={t("title")} description={t("lead")}>
+    <PageLayout title={t("title")}>
       <div className="max-w-3xl space-y-14">
+        <WishBox title={tw("label")} />
+
         {waiting.length > 0 && (
           <section aria-labelledby="waiting" className="space-y-4">
             <h2 id="waiting" className={h2}>
@@ -200,9 +204,6 @@ export default async function AccountPage() {
             <p className="text-fg-secondary">{t("noVoice")}</p>
           )}
           <p className="text-sm text-fg-tertiary">{t("onlyYou")}</p>
-          <Link href="/change" className="btn-secondary">
-            {t("change")}
-          </Link>
         </section>
 
         <section aria-labelledby="names" className="space-y-4">

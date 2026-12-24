@@ -2885,33 +2885,6 @@
     "footer": "Solon resta gratuito da leggere. Se ti è utile, sostienilo con una donazione in Bitcoin tramite OrangeCat.",
     "button": "Sostieni Solon su OrangeCat"
   },
-  "Change": {
-    "title": "Cambiare una regola",
-    "titleIn": "Cambiare una regola a {place}",
-    "intro": "Dica dove abita e che cosa dovrebbe cambiare. Vedrà chi decide, quali vie ufficiali Le sono aperte e che cosa fare dopo.",
-    "where": "Dove abita?",
-    "whereExample": "Una città, un cantone o un Paese",
-    "search": "Cerca",
-    "noPlace": "Qui non c'è ancora un luogo con questo nome. Provi con la regione o il Paese.",
-    "otherPlace": "Un altro luogo",
-    "what": "Che cosa dovrebbe cambiare?",
-    "whatExample": "Tassa sui cani, parcheggi, orari …",
-    "whatHint": "La ricerca avviene nella lingua in cui le leggi sono pubblicate. In un'altra lingua, chieda all'assistente qui sotto.",
-    "propose": "Proporre una modifica",
-    "noRule": "Nessuna regola trovata con queste parole. Chieda all'assistente, che legge il diritto in ogni lingua.",
-    "ask": "Chiedere con parole proprie",
-    "who": "Chi decide, e come arrivarci",
-    "whoIntro": "Prima il livello più vicino. Ciò che è aperto a tutti viene prima di ciò che possono avviare solo gli aventi diritto di voto o i membri eletti.",
-    "noWay": "La via ufficiale per cambiare il diritto di {place} non è ancora nota qui.",
-    "then": "Poi",
-    "facts": "Vedere le cifre e il diritto di {place}",
-    "steps": {
-      "write": "Apra la regola e la scriva come dovrebbe essere. La modifica appare accanto al testo pubblicato.",
-      "support": "La condivida. Altri la sostengono con un tocco, e il numero è pubblico.",
-      "send": "Segua la via ufficiale. Per alcuni luoghi la lettera è già scritta, pronta da firmare."
-    },
-    "searching": "Ricerca nel diritto …"
-  },
   "MyPlaces": {
     "title": "I miei luoghi",
     "intro": "Le novità dove abita e nei luoghi che segue.",
@@ -2925,7 +2898,6 @@
       "follow": "Lei segue questo luogo"
     },
     "open": "Vedere i miei luoghi",
-    "empty": "Cerchi il luogo in cui abita e prema «Abito qui». Qui compaiono allora le sue leggi, le novità e le cifre.",
     "add": "Aggiungere un altro luogo",
     "remove": "Rimuovere",
     "loading": "Caricamento …",
@@ -2936,10 +2908,6 @@
     "noProposals": "Nessuno ha ancora proposto una modifica.",
     "supporters": "{count, plural, =0 {ancora nessun sostegno} one {# persona la sostiene} other {# persone la sostengono}}",
     "change": "Cambiare una regola qui",
-    "where": "Dove abita?",
-    "whereExample": "Un comune, un codice postale o un Paese",
-    "search": "Cercare",
-    "notFound": "Qui non c'è ancora un luogo con questo nome. Provi con la regione o il Paese.",
     "layers": {
       "title": "Le leggi sotto cui vive, le più vicine per prime",
       "acts": "{count, plural, =0 {non ancora lette} one {# atto in vigore} other {# atti in vigore}}",
@@ -3024,7 +2992,6 @@
   },
   "Communities": {
     "title": "Le Sue comunità",
-    "lead": "I luoghi sotto il cui diritto vive e i gruppi che ha scelto: che cosa La vincola, che cosa si decide, come cambiarlo e come andarsene.",
     "waiting": "In attesa di Lei",
     "saidYes": "{group} ha detto sì",
     "takeSeat": "Prenda il Suo posto",
@@ -3049,7 +3016,6 @@
     "support": "{count, plural, one {# persona a favore} other {# persone a favore}}",
     "noVoice": "Non ha ancora proposto né sostenuto alcuna modifica.",
     "onlyYou": "Solo Lei vede questo elenco. Il registro pubblico non dice che sono Sue.",
-    "change": "Cambiare una regola",
     "names": "I nomi con cui parla",
     "noNames": "Parla senza nome. Se vuole farsi conoscere, crei un profilo pubblico. Può averne più d'uno, e nessun altro vede che sono Suoi.",
     "changeProfiles": "Modificare i Suoi profili",
@@ -3058,5 +3024,65 @@
     "settingsHint": "Il Suo nome, la Sua e-mail e i modi per accedere.",
     "addEmail": "Aggiunga un'e-mail, per poter rientrare se perde questo dispositivo.",
     "accountId": "ID dell'account"
+  },
+  "Wish": {
+    "label": "Che cosa vuole cambiare?",
+    "lead": "Lo dica con parole Sue. Vede chi decide e il Suo primo passo, dove è già così e come costruirlo con altri.",
+    "example": "Legalizzare l'LSD. Aprire i negozi la domenica. Non pagare l'imposta sul reddito.",
+    "in": "A {place}",
+    "privacy": "Un modello di IA legge le Sue parole per rispondere. Non vengono pubblicate.",
+    "source": "Fonte: {site}",
+    "read": "Aprire la pagina",
+    "facts": "Vedere le cifre e il diritto: {place}",
+    "ai": "Scritto da un'IA in base alle fonti indicate. È un'informazione, non una consulenza legale.",
+    "failed": "La risposta non è arrivata.",
+    "limited": "Troppe domande in una volta. Riprovi tra qualche minuto.",
+    "again": "Riprovare",
+    "careful": "Attenzione: chiedere in pubblico un cambiamento qui può essere pericoloso. Per la libertà di esprimersi e partecipare, la Banca mondiale dà a {place} {score} punti su 100.",
+    "place": {
+      "label": "Dove abita?",
+      "example": "Comune, codice postale o Paese",
+      "here": "Usare la mia posizione",
+      "looking": "Ricerca della posizione …",
+      "noPosition": "Il browser non ha indicato la posizione. Scriva il nome.",
+      "notFound": "Nessun luogo con questo nome per ora. Provi con la regione o il Paese.",
+      "failed": "La ricerca non è riuscita. Riprovi."
+    },
+    "steps": {
+      "who": "Chi decide questo a {place}? Un momento …",
+      "law": "Lettura del diritto: {name} …",
+      "world": "Ricerca dei luoghi in cui è già così …"
+    },
+    "change": {
+      "title": "Cambiarlo qui",
+      "decides": "Chi decide: {name}",
+      "rule": "La regola che lo impedisce",
+      "noRule": "La regola esatta non è ancora nota qui.",
+      "write": "Scrivere come dovrebbe essere",
+      "way": "Il Suo primo passo ufficiale",
+      "ways": "Tutte le vie ufficiali: {name}",
+      "noWay": "La via ufficiale per chiedere un cambiamento non è ancora registrata qui: {place}."
+    },
+    "move": {
+      "title": "Andare dove è già così",
+      "none": "Nessun luogo trovato con una fonte che lo dimostri.",
+      "legal": "Già così",
+      "conditions": "A certe condizioni",
+      "tolerated": "Non punito",
+      "check": "Le leggi cambiano. Legga la fonte e chieda alle autorità del luogo prima di pianificare un trasferimento.",
+      "place": "Vedere il Paese"
+    },
+    "build": {
+      "title": "Costruirlo con altri",
+      "body": "Fondi una comunità con regole proprie. Si entra e si esce liberamente, e i membri votano. Non annulla la legge dello Stato, ma può agire, risparmiare e parlare insieme.",
+      "start": "Fondare una comunità",
+      "find": "Trovarne una a cui unirsi",
+      "planned": "Nuovi luoghi in progetto"
+    },
+    "twice": {
+      "fact": "Due Stati dicono che questo luogo è loro. {controls}: lo controlla e vi applica il suo diritto. {claims}: sostiene che valga ancora il proprio.",
+      "other": "Chiedere secondo l'altro diritto: {state}",
+      "compare": "Confrontare i due diritti"
+    }
   }
 }

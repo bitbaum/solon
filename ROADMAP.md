@@ -64,6 +64,8 @@ authority that decides, and the record says so.
 - [x] The ways and letters that were missing for Estonia, Liechtenstein, the Canton of Zürich, the Confederation and Vladikavkaz {#more-ways}
 - [ ] A letter for every place whose authority takes one, and a way online wherever the authority runs one {#more-letters}
 - [x] Join any group by invitation and vote, and leave it at will; every group votes on its own page; one page for all of a person's communities (design: `docs/design/2026-12-belonging.md`) {#belonging}
+- [x] A wish in plain words answered with three choices, in any place: change it here, go where it is so, build it with others (design: `docs/design/2026-12-three-choices.md`) {#three-choices}
+- [ ] What it takes to move to a place: residence and visa rules from each state's own page {#moving}
 - [x] The ways to change European Union law, on every place it applies to {#eu-routes}
 - [ ] Ask to join a group without an invitation, and each group's own choice of who may join (`docs/design/2026-12-belonging.md` §4) {#open-joining}
 - [x] Public profiles, several to a person like heteronyms, and nothing that shows they are one person's: the places they live under, what they proposed and support, each shown only when they say so (`/profiles`; design: `docs/design/2026-12-profiles-and-heteronyms.md`) {#public-profile}

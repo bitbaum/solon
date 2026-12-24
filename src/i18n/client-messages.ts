@@ -41,6 +41,7 @@ export const CLIENT_NAMESPACES = [
   "Site",
   "Status",
   "UseCases",
+  "Wish",
 ] as const;
 
 type Tree = Record<string, unknown>;

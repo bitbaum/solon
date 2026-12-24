@@ -1,7 +1,7 @@
 "use client";
 
 import Disclosure from "@/components/ui/disclosure";
-import HomeSearch from "./home-search";
+import PlacePicker, { type PickedPlace } from "./place-picker";
 import LawLayers from "./law-layers";
 import { placeHref } from "@/lib/places/place-href";
 import { useEffect, useMemo, useState } from "react";
@@ -20,21 +20,26 @@ export default function MyPlacesList() {
   const text = useMyPlacesText();
   const places = useMemo(() => readPlaces(text), [text]);
   if (text === null) return <p className="text-fg-secondary">{t("loading")}</p>;
-  if (places.length === 0) {
-    return (
-      <div className="space-y-5">
-        <p className="text-fg-secondary">{t("empty")}</p>
-        <HomeSearch />
-      </div>
-    );
-  }
+  // Picking a place a second time leaves it marked: this list only ever adds.
+  const add = (kind: MyPlace["kind"]) => (picked: PickedPlace) => {
+    if (places.find((p) => p.path === picked.path)?.kind !== kind)
+      toggleMyPlace({ ...picked, kind });
+  };
+  if (places.length === 0) return <PlacePicker onPick={add("live")} />;
   return (
     <div className="space-y-6">
       {places.map((p) => (
         <PlaceCard key={p.path} place={p} />
       ))}
       <Disclosure title={t("add")}>
-        <HomeSearch />
+        <div className="space-y-3">
+          <p className="font-medium text-fg-primary">{t("mark.live")}</p>
+          <PlacePicker label={t("mark.live")} onPick={add("live")} />
+        </div>
+        <div className="space-y-3">
+          <p className="font-medium text-fg-primary">{t("mark.follow")}</p>
+          <PlacePicker label={t("mark.follow")} onPick={add("follow")} />
+        </div>
       </Disclosure>
     </div>
   );

@@ -2885,33 +2885,6 @@
     "footer": "Solon bleibt kostenlos lesbar. Wenn es Ihnen nützt, unterstützen Sie es bitte mit einer Bitcoin-Spende über OrangeCat.",
     "button": "Solon auf OrangeCat unterstützen"
   },
-  "Change": {
-    "title": "Eine Regel ändern",
-    "titleIn": "Eine Regel ändern in {place}",
-    "intro": "Sagen Sie, wo Sie wohnen und was anders sein soll. Sie sehen, wer darüber entscheidet, welche amtlichen Wege Ihnen offenstehen und was als Nächstes zu tun ist.",
-    "where": "Wo wohnen Sie?",
-    "whereExample": "Ein Ort, ein Kanton oder ein Land",
-    "search": "Suchen",
-    "noPlace": "Einen Ort mit diesem Namen gibt es hier noch nicht. Versuchen Sie es mit der Region oder dem Land.",
-    "otherPlace": "Ein anderer Ort",
-    "what": "Was soll anders sein?",
-    "whatExample": "Hundesteuer, Parkieren, Öffnungszeiten …",
-    "whatHint": "Gesucht wird in der Sprache, in der die Gesetze veröffentlicht sind. In jeder anderen Sprache fragen Sie den Assistenten weiter unten.",
-    "propose": "Hierzu eine Änderung vorschlagen",
-    "noRule": "Mit diesen Worten wurde keine Regel gefunden. Fragen Sie den Assistenten, er liest das Recht in jeder Sprache.",
-    "ask": "In eigenen Worten danach fragen",
-    "who": "Wer entscheidet, und wie Sie dorthin gelangen",
-    "whoIntro": "Die nächste Ebene zuerst. Was allen offensteht, kommt vor dem, was nur Stimmberechtigte oder Ratsmitglieder tun können.",
-    "noWay": "Der amtliche Weg, das Recht von {place} zu ändern, ist hier noch nicht bekannt.",
-    "then": "Danach",
-    "facts": "Zahlen und Recht von {place} ansehen",
-    "steps": {
-      "write": "Öffnen Sie die Regel und schreiben Sie sie so, wie sie lauten soll. Ihre Änderung erscheint neben dem veröffentlichten Text.",
-      "support": "Teilen Sie den Vorschlag. Andere unterstützen ihn mit einem Tippen, und die Zahl ist öffentlich.",
-      "send": "Gehen Sie den amtlichen Weg. Für manche Orte ist der Brief schon geschrieben und muss nur noch unterschrieben werden."
-    },
-    "searching": "Das Recht wird durchsucht …"
-  },
   "MyPlaces": {
     "title": "Meine Orte",
     "intro": "Was es Neues gibt, wo Sie wohnen und an den Orten, denen Sie folgen.",
@@ -2925,7 +2898,6 @@
       "follow": "Sie folgen diesem Ort"
     },
     "open": "Meine Orte ansehen",
-    "empty": "Suchen Sie den Ort, an dem Sie wohnen, und tippen Sie auf «Ich wohne hier». Dann erscheinen hier seine Gesetze, Neuigkeiten und Zahlen.",
     "add": "Weiteren Ort hinzufügen",
     "remove": "Entfernen",
     "loading": "Wird geladen …",
@@ -2936,10 +2908,6 @@
     "noProposals": "Noch niemand hat eine Änderung vorgeschlagen.",
     "supporters": "{count, plural, =0 {noch keine Unterstützung} one {# Person unterstützt es} other {# Personen unterstützen es}}",
     "change": "Hier eine Regel ändern",
-    "where": "Wo wohnen Sie?",
-    "whereExample": "Ein Ort, eine Postleitzahl oder ein Land",
-    "search": "Suchen",
-    "notFound": "Einen Ort mit diesem Namen gibt es hier noch nicht. Versuchen Sie es mit der Region oder dem Land.",
     "layers": {
       "title": "Die Gesetze, unter denen Sie leben, die nächsten zuerst",
       "acts": "{count, plural, =0 {noch nicht eingelesen} one {# geltender Erlass} other {# geltende Erlasse}}",
@@ -3024,7 +2992,6 @@
   },
   "Communities": {
     "title": "Ihre Gemeinschaften",
-    "lead": "Die Orte, unter deren Recht Sie leben, und die Gruppen, die Sie gewählt haben: was dort für Sie gilt, was entschieden wird, wie Sie es ändern und wie Sie gehen.",
     "waiting": "Wartet auf Sie",
     "saidYes": "{group} hat Ja gesagt",
     "takeSeat": "Nehmen Sie Ihren Platz ein",
@@ -3049,7 +3016,6 @@
     "support": "{count, plural, one {# Person dafür} other {# Personen dafür}}",
     "noVoice": "Sie haben noch keine Änderung vorgeschlagen oder unterstützt.",
     "onlyYou": "Nur Sie sehen diese Liste. Im öffentlichen Verzeichnis steht nicht, dass sie von Ihnen sind.",
-    "change": "Eine Regel ändern",
     "names": "Die Namen, unter denen Sie sprechen",
     "noNames": "Sie sprechen ohne Namen. Wenn man Sie kennen soll, legen Sie ein öffentliches Profil an. Sie können mehrere haben, und niemand sonst sieht, dass sie Ihnen gehören.",
     "changeProfiles": "Ihre Profile ändern",
@@ -3058,5 +3024,65 @@
     "settingsHint": "Ihr Name, Ihre E-Mail und wie Sie sich anmelden.",
     "addEmail": "Fügen Sie eine E-Mail hinzu, damit Sie wieder hineinkommen, wenn Sie dieses Gerät verlieren.",
     "accountId": "Konto-ID"
+  },
+  "Wish": {
+    "label": "Was möchten Sie ändern?",
+    "lead": "Sagen Sie es in Ihren Worten. Sie sehen, wer entscheidet und was Ihr erster Schritt ist, wo es schon so ist und wie Sie es mit anderen aufbauen.",
+    "example": "LSD legalisieren. Läden am Sonntag öffnen. Keine Einkommenssteuer zahlen.",
+    "in": "In {place}",
+    "privacy": "Ein KI-Modell liest Ihre Worte, um zu antworten. Sie werden nicht veröffentlicht.",
+    "source": "Quelle: {site}",
+    "read": "Seite öffnen",
+    "facts": "Zahlen und Recht ansehen: {place}",
+    "ai": "Von KI aus den gezeigten Quellen geschrieben. Das ist Information, keine Rechtsberatung.",
+    "failed": "Die Antwort ist nicht angekommen.",
+    "limited": "Das war viel auf einmal. Bitte fragen Sie in ein paar Minuten noch einmal.",
+    "again": "Noch einmal versuchen",
+    "careful": "Vorsicht: Öffentlich eine Änderung zu verlangen, kann hier gefährlich sein. Für die Freiheit, sich zu äussern und mitzuwirken, gibt die Weltbank {place} {score} von 100 Punkten.",
+    "place": {
+      "label": "Wo wohnen Sie?",
+      "example": "Ort, Postleitzahl oder Land",
+      "here": "Meinen Standort verwenden",
+      "looking": "Ihr Standort wird gesucht …",
+      "noPosition": "Ihr Browser hat keinen Standort genannt. Tippen Sie den Namen ein.",
+      "notFound": "Noch kein Ort mit diesem Namen. Versuchen Sie die Region oder das Land.",
+      "failed": "Die Suche hat nicht geklappt. Bitte versuchen Sie es noch einmal."
+    },
+    "steps": {
+      "who": "Wer entscheidet das in {place}? Einen Moment …",
+      "law": "Das Recht wird gelesen: {name} …",
+      "world": "Orte werden gesucht, wo es schon so ist …"
+    },
+    "change": {
+      "title": "Hier ändern",
+      "decides": "Es entscheidet: {name}",
+      "rule": "Die Regel, die im Weg steht",
+      "noRule": "Die genaue Regel ist hier noch nicht bekannt.",
+      "write": "Schreiben, wie es lauten soll",
+      "way": "Ihr erster offizieller Schritt",
+      "ways": "Alle offiziellen Wege: {name}",
+      "noWay": "Der offizielle Weg zu einer Änderung ist hier noch nicht erfasst: {place}."
+    },
+    "move": {
+      "title": "Dorthin gehen, wo es schon so ist",
+      "none": "Es wurde kein Ort mit einer Quelle gefunden, die es belegt.",
+      "legal": "Schon so",
+      "conditions": "Mit Bedingungen",
+      "tolerated": "Nicht bestraft",
+      "check": "Gesetze ändern sich. Lesen Sie die Quelle und fragen Sie die Behörden dort, bevor Sie einen Umzug planen.",
+      "place": "Das Land ansehen"
+    },
+    "build": {
+      "title": "Mit anderen aufbauen",
+      "body": "Gründen Sie eine Gemeinschaft mit eigenen Regeln. Man tritt frei ein und aus, und die Mitglieder stimmen ab. Sie hebt das Recht des Staates nicht auf, kann aber gemeinsam handeln, sparen und sprechen.",
+      "start": "Gemeinschaft gründen",
+      "find": "Eine zum Beitreten finden",
+      "planned": "Neue Orte in Planung"
+    },
+    "twice": {
+      "fact": "Zwei Staaten beanspruchen diesen Ort. {controls} kontrolliert ihn und wendet sein Recht an. Nach dem Recht des anderen Staates ({claims}) gilt dessen Recht weiter.",
+      "other": "Nach dem anderen Recht fragen: {state}",
+      "compare": "Beide Rechte vergleichen"
+    }
   }
 }

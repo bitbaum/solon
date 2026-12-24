@@ -13,6 +13,7 @@ import type { LetterTemplate } from "@/lib/law/amend/letter";
 import type { ActKind } from "./index";
 import { CANTON_ROUTES } from "./routes-cantons";
 import { EU_ROUTES } from "./routes-eu";
+import { SAUDI_ROUTES } from "./routes-sa";
 import { WORLD_ROUTES } from "./routes-world";
 
 export type { OfficialRoute, RouteOpenTo, RouteText, RouteVenue } from "./route-types";
@@ -1142,6 +1143,7 @@ export const OFFICIAL_ROUTES: readonly OfficialRoute[] = [
   LI_PETITION,
   VLADIKAVKAZ,
   ...EU_ROUTES,
+  ...SAUDI_ROUTES,
   ...WORLD_ROUTES,
 ];
 

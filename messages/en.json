@@ -3564,33 +3564,6 @@
       }
     }
   },
-  "Change": {
-    "title": "Change a rule",
-    "titleIn": "Change a rule in {place}",
-    "intro": "Say where you live and what should be different. You see who decides it, which official ways are open to you, and what to do next.",
-    "where": "Where do you live?",
-    "whereExample": "A town, a canton or a country",
-    "search": "Search",
-    "noPlace": "No place by that name is here yet. Try the region or the country around it.",
-    "otherPlace": "Another place",
-    "what": "What should be different?",
-    "whatExample": "Dog tax, parking, opening hours …",
-    "whatHint": "The laws are searched in the language they were published in. In any other language, ask the assistant below.",
-    "propose": "Propose a change to this",
-    "noRule": "No rule was found with these words. Ask the assistant, which reads the law in any language.",
-    "ask": "Ask about it in your own words",
-    "who": "Who decides, and how you reach them",
-    "whoIntro": "The nearest level first. What anyone may do comes before what only voters or members may start.",
-    "noWay": "The official way to change the law of {place} is not known here yet.",
-    "then": "Then",
-    "facts": "See the figures and the law of {place}",
-    "steps": {
-      "write": "Open the rule and write it the way it should read. Your change is shown against the published text.",
-      "support": "Share it. People support it with one tap, and the count is public.",
-      "send": "Take it the official way. For some places the letter is written for you, ready to sign."
-    },
-    "searching": "Searching the law …"
-  },
   "MyPlaces": {
     "title": "My places",
     "intro": "What is new where you live and in the places you follow.",
@@ -3604,7 +3577,6 @@
       "follow": "You follow this"
     },
     "open": "See my places",
-    "empty": "Search for the place where you live and press “I live here”. The laws over it, its news and its figures then appear here.",
     "add": "Add another place",
     "remove": "Remove",
     "loading": "Loading …",
@@ -3615,10 +3587,6 @@
     "noProposals": "Nobody has proposed a change yet.",
     "supporters": "{count, plural, =0 {no supporters yet} one {# supporter} other {# supporters}}",
     "change": "Change a rule here",
-    "where": "Where do you live?",
-    "whereExample": "A town, a postcode or a country",
-    "search": "Search",
-    "notFound": "No place by that name is here yet. Try the region or the country around it.",
     "layers": {
       "title": "The laws you live under, nearest first",
       "acts": "{count, plural, =0 {not read yet} one {# act in force} other {# acts in force}}",
@@ -3703,7 +3671,6 @@
   },
   "Communities": {
     "title": "Your communities",
-    "lead": "The places you live under and the groups you chose: what binds you there, what is being decided, how you change it, and how you leave.",
     "waiting": "Waiting for you",
     "saidYes": "{group} said yes",
     "takeSeat": "Take your seat",
@@ -3728,7 +3695,6 @@
     "support": "{count, plural, one {# person in support} other {# people in support}}",
     "noVoice": "You have not proposed or supported a change yet.",
     "onlyYou": "Only you see this list. The public record does not say these are yours.",
-    "change": "Change a rule",
     "names": "The names you speak under",
     "noNames": "You speak without a name. If you want to be known, make a public profile. You can have several, and nobody else sees that they are yours.",
     "changeProfiles": "Change your profiles",
@@ -3737,5 +3703,65 @@
     "settingsHint": "Your name, your email and the ways you sign in.",
     "addEmail": "Add an email, so you can get back in if you lose this device.",
     "accountId": "Account id"
+  },
+  "Wish": {
+    "label": "What do you want to change?",
+    "lead": "Say it in your own words. You see who decides it and your first step, where it is already so, and how to build it with others.",
+    "example": "Make LSD legal. Let shops open on Sunday. Pay no income tax.",
+    "in": "In {place}",
+    "privacy": "An AI model reads your words to answer. They are not published.",
+    "source": "Source: {site}",
+    "read": "Open the page",
+    "facts": "See the figures and the law of {place}",
+    "ai": "Written by AI from the sources shown. It is information, not legal advice.",
+    "failed": "The answer did not come through.",
+    "limited": "That was a lot at once. Please ask again in a few minutes.",
+    "again": "Try again",
+    "careful": "Take care: asking for change in public can be dangerous here. For people's freedom to speak and take part, the World Bank gives {place} {score} of 100.",
+    "place": {
+      "label": "Where do you live?",
+      "example": "Town, postcode or country",
+      "here": "Use where I am now",
+      "looking": "Finding where you are …",
+      "noPosition": "Your browser did not say where you are. Type the name instead.",
+      "notFound": "No place by that name yet. Try the region or the country around it.",
+      "failed": "The search did not work. Please try again."
+    },
+    "steps": {
+      "who": "Working out who decides this in {place} …",
+      "law": "Reading the law: {name} …",
+      "world": "Looking for places where it is already so …"
+    },
+    "change": {
+      "title": "Change it here",
+      "decides": "Who decides: {name}",
+      "rule": "The rule in the way",
+      "noRule": "The exact rule is not known here yet.",
+      "write": "Write how it should read",
+      "way": "Your first official step",
+      "ways": "Every official way: {name}",
+      "noWay": "The official way to ask for a change in {place} is not on record here yet."
+    },
+    "move": {
+      "title": "Go where it is already so",
+      "none": "No place was found with a source that shows it.",
+      "legal": "Already so",
+      "conditions": "With conditions",
+      "tolerated": "Not punished",
+      "check": "Laws change. Read the source, and ask that place's authorities before you plan a move.",
+      "place": "Look at the country"
+    },
+    "build": {
+      "title": "Build it with others",
+      "body": "Start a community with rules of its own. People join and leave freely, and members decide by vote. It does not lift the law of the state around it, but it can act, save and speak together.",
+      "start": "Start a community",
+      "find": "Find one to join",
+      "planned": "New places being planned"
+    },
+    "twice": {
+      "fact": "Two states say this place is theirs. {controls} controls it and applies its law. {claims} says its own law still holds.",
+      "other": "Ask under the other law: {state}",
+      "compare": "Compare both laws"
+    }
   }
 }

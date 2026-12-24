@@ -2,9 +2,10 @@ import { describe, expect, it } from "vitest";
 import { localizeRoute } from "@/lib/config/law/routes";
 import type { RouteText } from "@/lib/config/law/route-types";
 import { EU_ROUTES } from "@/lib/config/law/routes-eu";
+import { SAUDI_ROUTES } from "@/lib/config/law/routes-sa";
 import { LOCAL_SAY_EXAMPLES, WORLD_ROUTES } from "@/lib/config/law/routes-world";
 
-const ALL = [...EU_ROUTES, ...WORLD_ROUTES];
+const ALL = [...EU_ROUTES, ...SAUDI_ROUTES, ...WORLD_ROUTES];
 const LOCALES = ["de", "fr", "it", "ru", "zh", "ja", "ko"] as const;
 
 /** The words of a route a reader sees, in one string. */
