@@ -129,6 +129,16 @@ export default async function AccountPage() {
       )}
 
       <section className="mt-10 rounded-surface border border-default bg-surface-base p-5">
+        <h2 className="text-lg font-semibold text-fg-primary">Your public profiles</h2>
+        <p className="mt-1 text-sm text-fg-secondary">
+          The names you speak under. You can have several, and nobody else can see they are yours.
+        </p>
+        <Link href="/profiles" className="mt-3 inline-block text-sm text-fg-primary underline">
+          Open your profiles
+        </Link>
+      </section>
+
+      <section className="mt-4 rounded-surface border border-default bg-surface-base p-5">
         <h2 className="text-lg font-semibold text-fg-primary">Your places</h2>
         <p className="mt-1 text-sm text-fg-secondary">
           What is new where you live and in the places you follow.

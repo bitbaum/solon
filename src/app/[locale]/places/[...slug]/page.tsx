@@ -41,6 +41,8 @@ import { loadPlacePage } from "@/lib/places/place-page";
 import { findPlace } from "@/lib/places/paths";
 import { countryOfPlace } from "@/lib/places/place-country";
 import { hyphenated } from "@/lib/places/world-slug-redirects";
+import PlaceResidents from "@/components/people/place-residents";
+import { peopleOfPlace } from "@/lib/people/store";
 import { countryPlaceId, loadProfileFigures } from "@/lib/places/profile-figures";
 import { recentChanges } from "@/lib/law/recent";
 import { WORLD_PACK } from "@/lib/config/places/countries/world";
@@ -97,6 +99,9 @@ async function figuresOfRegion(code: string | null | undefined, locale: Locale) 
 /** A country or territory Solon holds no places for, by its one-segment path. */
 const regionOf = (slug: string[]) =>
   slug.length === 1 ? worldRegion(slugPathOf(slug)) : undefined;
+
+/** Profiles listed on a place's page. */
+const RESIDENTS_SHOWN = 24;
 
 export async function generateMetadata({ params }: { params: Params }) {
   const { locale: raw, slug } = await params;
@@ -179,6 +184,8 @@ export default async function PlacePage({ params }: { params: Params }) {
       loadChainFunds(db, view.id, locale, pack),
       placeForGroup(db, placesConfig, view.canonicalPath, locale),
     ]);
+    // Where two sides claim the land, a list of who lives there could be used against them.
+    const residents = contest ? [] : await peopleOfPlace(db, view.id, RESIDENTS_SHOWN);
     // What the people here would choose: OrangeCat names places by country, region and locality.
     const split = forGroup ? await loadPlaceSplit(forGroup) : null;
     const code =
@@ -236,13 +243,16 @@ export default async function PlacePage({ params }: { params: Params }) {
         history={<PlaceLineage lineage={lineageFor(view.refs)} locale={locale} />}
         proposals={<PlaceProposals proposals={proposalsCovering(view.refs)} locale={locale} />}
         people={
-          <PlacePeople
-            place={view.name}
-            path={view.canonicalPath}
-            groups={people.groups}
-            total={people.total}
-            t={t}
-          />
+          <>
+            <PlacePeople
+              place={view.name}
+              path={view.canonicalPath}
+              groups={people.groups}
+              total={people.total}
+              t={t}
+            />
+            <PlaceResidents place={view.name} people={residents} />
+          </>
         }
         locale={locale}
         t={t}

@@ -36,6 +36,7 @@ export const CLIENT_NAMESPACES = [
   "Places.share",
   "Platform",
   "Pricing",
+  "Profiles",
   "Security",
   "Site",
   "Status",

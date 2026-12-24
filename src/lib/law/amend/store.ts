@@ -549,11 +549,12 @@ export interface AmendmentSummary {
 /** The amendments to an act or an authority's law, newest first, with their latest revision's support. */
 export async function listAmendments(
   db: Reader,
-  filter: { authority?: string; actId?: string; limit?: number },
+  filter: { authority?: string; actId?: string; ids?: readonly string[]; limit?: number },
 ): Promise<AmendmentSummary[]> {
   const conditions = [
     filter.authority ? eq(lawAmendments.authority, filter.authority) : undefined,
     filter.actId ? eq(lawAmendments.actId, filter.actId) : undefined,
+    filter.ids ? inArray(lawAmendments.id, [...filter.ids]) : undefined,
   ].filter(Boolean);
   const amendments = await db
     .select()

@@ -35,6 +35,11 @@ one to read for the detail. Fixes get the same weight as features.
 
 ### Added
 
+- **Public profiles, and more than one to a person** (`/profiles`). A profile is a name you speak
+  under, with its own words and places. You may hold several, like a writer's heteronyms: no page, no
+  public record and no copy of the database shows that two are yours. A proposal carries a name only
+  when you put one there, each person counts once however many names they have, and a name can be
+  taken off again. A place's page lists those who say they live there. {#public-profile}
 - **Change a rule, starting from where you live** (`/change`). Say the place and what should be
   different: the rules that match, who decides them, the official ways open to you (what anyone may
   do first), and what comes next. On the front page, in the Law menu and on every place's page. {#change-a-rule}

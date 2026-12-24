@@ -70,6 +70,7 @@ export const MENU: MenuSection[] = [
     children: [
       { key: "places", href: "/places" },
       { key: "myPlaces", href: "/my-places" },
+      { key: "profiles", href: "/profiles" },
       { key: "placesCompare", href: "/compare" },
       { key: "placesProposed", href: "/places/proposed" },
       { key: "structures", href: "/structures" },
@@ -123,6 +124,7 @@ export const SITE_SECTIONS: { key: SectionKey; children: NavLink[] }[] = [
     children: [
       { key: "places", href: "/places" },
       { key: "myPlaces", href: "/my-places" },
+      { key: "profiles", href: "/profiles" },
       { key: "placesCompare", href: "/compare" },
       { key: "placesProposed", href: "/places/proposed" },
       { key: "placesCoverage", href: "/places/coverage" },
@@ -271,10 +273,18 @@ export const TRANSLATED_ROUTES = new Set<string>([
   "/do/start-a-business",
   "/change",
   "/my-places",
+  "/profiles",
 ]);
 
 /** Sections translated as a whole: every page under the prefix. */
-const TRANSLATED_PREFIXES = ["/places", "/compare", "/structures", "/statistics", "/budgets"];
+const TRANSLATED_PREFIXES = [
+  "/people",
+  "/places",
+  "/compare",
+  "/structures",
+  "/statistics",
+  "/budgets",
+];
 
 /**
  * The languages in which the `Amend` messages (proposing a change to the law)
