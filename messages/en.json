@@ -3714,7 +3714,6 @@
     "read": "Open the page",
     "facts": "See the figures and the law of {place}",
     "ai": "Written by AI. What has a source says so. It is information, not legal advice.",
-    "failed": "The answer did not come through.",
     "limited": "That was a lot at once. Please ask again in a few minutes.",
     "again": "Try again",
     "careful": "Take care: asking for change in public can be dangerous here. For people's freedom to speak and take part, the World Bank gives {place} {score} of 100.",
@@ -3749,7 +3748,8 @@
       "conditions": "With conditions",
       "tolerated": "Not punished",
       "check": "Laws change. Read the source, and ask that place's authorities before you plan a move.",
-      "place": "Look at the country"
+      "place": "Look at the country",
+      "unread": "No AI was free to read the sources, so no places are shown."
     },
     "build": {
       "title": "Build it with others",
@@ -3764,6 +3764,7 @@
       "other": "Ask under the other law: {state}",
       "compare": "Read what each side says",
       "shared": "More than one authority governs or claims this place. Which law applies to you can depend on where exactly you are and which papers you hold."
-    }
+    },
+    "busy": "The free AI is busy just now. The official ways are below. Try again in a minute, or use your own AI key."
   }
 }

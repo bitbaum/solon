@@ -49,6 +49,11 @@ export async function firstToAnswer(
 }
 
 async function race(options: Options, links: Link[], headStartMs: number): Promise<CompleteResult> {
+  const failed = (link: Link, error: Error) => {
+    cooldown.record(link, error);
+    // Cancelled because another answered is no failure of its own.
+    if (!rest.signal.aborted) options.onLinkFailure?.(link, error);
+  };
   const rest = new AbortController();
   const signal = options.signal ? AbortSignal.any([options.signal, rest.signal]) : rest.signal;
   try {
@@ -65,13 +70,10 @@ async function race(options: Options, links: Link[], headStartMs: number): Promi
         }
         running++;
         if (next < links.length) timer = setTimeout(ask, headStartMs);
-        complete({ ...options, chain: [link], signal, onLinkFailure: cooldown.record }).then(
-          resolve,
-          () => {
-            running--;
-            ask();
-          },
-        );
+        complete({ ...options, chain: [link], signal, onLinkFailure: failed }).then(resolve, () => {
+          running--;
+          ask();
+        });
       };
       ask();
       rest.signal.addEventListener("abort", () => clearTimeout(timer), { once: true });

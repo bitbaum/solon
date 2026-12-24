@@ -17,7 +17,9 @@ import {
   choiceFrom,
   planFrom,
   planMessages,
+  ruleOf,
   sentencesAbout,
+  type Choice,
   type Level,
   type Page,
   type WishEvent,
@@ -135,6 +137,8 @@ export async function runWish(input: {
   language: string;
   /** Asks the models, the nth of them first. */
   askFrom: (start: number) => Completer;
+  /** The models that refused so far, and how. */
+  refused: readonly string[];
   emit: (event: WishEvent) => void;
 }): Promise<void> {
   const { db, wish, place, country, levels, language, emit } = input;
@@ -143,10 +147,15 @@ export async function runWish(input: {
   // Once more, from another model, when the reply is not what was asked for.
   for (const start of [0, 1])
     plan ??= await input
-      .askFrom(start)({ messages: planMessages(wish, place, levels, language), maxTokens: 1800 })
+      .askFrom(start)({ messages: planMessages(wish, place, levels, language), maxTokens: 1000 })
       .then((r) => planFrom(r.text, levels))
       .catch(() => null);
-  if (!plan) return emit({ type: "error" });
+  const read = (law: number, sentences: number) =>
+    emit({ type: "read", law, sentences, refused: [...input.refused] });
+  if (!plan) {
+    read(0, 0);
+    return emit({ type: "error" });
+  }
   const found = plan;
   const level = levels.find((l) => l.key === found.decides)!;
   emit({ type: "who", goal: found.goal, decides: level.key, name: level.name, why: found.why });
@@ -157,24 +166,35 @@ export async function runWish(input: {
     articlesFor([...found.elsewhere, ...found.here]),
   ]);
   const sentences = sentencesAbout(pages, found.subject);
-  const choice =
-    hits.length + sentences.length
-      ? await input
-          .askFrom(1)({
-            messages: chooseMessages(wish, place, country, hits, sentences, language),
-            maxTokens: 1500,
-          })
-          .then((r) => choiceFrom(r.text, hits, sentences))
-          .catch(() => null)
-      : null;
+  const something = hits.length + sentences.length > 0;
+  let choice: Choice | null = null;
+  for (const start of something ? [1, 0] : [])
+    choice ??= await input
+      .askFrom(start)({
+        messages: chooseMessages(wish, place, country, hits, sentences, language),
+        maxTokens: 1000,
+      })
+      .then((r) => choiceFrom(r.text, hits, sentences))
+      .catch(() => null);
   const ruled = levels.find((l) => l.key === choice?.decides);
   if (ruled && choice?.why)
     emit({ type: "who", goal: found.goal, decides: ruled.key, name: ruled.name, why: choice.why });
   emit({
     type: "rules",
-    rules: choice?.rules ?? [],
+    // No model was free to choose: the law read is still the law, the nearest to the subject first.
+    rules:
+      choice?.rules ??
+      hits
+        .filter((h) => h.authority === found.decides)
+        .slice(0, 2)
+        .map(ruleOf),
     found: choice?.rules.length ? [] : (choice?.found ?? []),
   });
-  emit({ type: "elsewhere", places: choice?.places ?? [] });
+  emit({
+    type: "elsewhere",
+    places: choice?.places ?? [],
+    ...(something && !choice ? { unread: true as const } : {}),
+  });
+  read(hits.length, sentences.length);
   emit({ type: "done" });
 }

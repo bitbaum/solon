@@ -1,3 +1,4 @@
+import { LinkFailure, linkId } from "@bitbaum/ai-kit";
 import { sseResponse } from "@bitbaum/ai-kit/sse";
 import { z } from "zod";
 import { locales } from "@/i18n/routing";
@@ -78,6 +79,7 @@ export async function POST(req: Request) {
 
   return sseResponse<WishEvent>(
     (send, signal) => {
+      const refused: string[] = [];
       // Each model has a minute's allowance of its own: a second try starts at another.
       const askFrom =
         (start: number): Completer =>
@@ -90,6 +92,11 @@ export async function POST(req: Request) {
             feature: "law-wish",
             timeoutMs: CALL_MS,
             reasoning: "light",
+            // Which and how, never the vendor's own words: those can name the account.
+            onLinkFailure: (link, error) => {
+              const { status, kind } = error instanceof LinkFailure ? error : {};
+              refused.push([linkId(link), status ?? "no answer", kind].filter(Boolean).join(" "));
+            },
             signal,
           });
       const events: WishEvent[] = [];
@@ -114,6 +121,7 @@ export async function POST(req: Request) {
           levels,
           language,
           askFrom,
+          refused,
           emit,
         }),
         DEADLINE_MS,
