@@ -210,6 +210,13 @@ const siteOf = (url: string): string => {
 const RULE_WORDS =
   /\b(law|legal\w*|illegal\w*|allow\w*|permit\w*|prohibit\w*|bann\w*|decriminali\w*|tolerat\w*|requir\w*|mandatory|compulsory|optional|free to|right to|punish\w*|abolish\w*|repeal\w*|lifted|exempt\w*|without|no longer)\b/gi;
 
+/** An article read, as plain text. */
+export interface Page {
+  url: string;
+  title: string;
+  text: string;
+}
+
 /** A sentence a page has, with the heading it stands under. */
 export interface Sentence extends Sourced {
   heading: string;
