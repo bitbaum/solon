@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { SUPERMAJORITY_FRACTION } from "@/lib/config/governance";
+import { reachesQuorum } from "@/lib/domain/tally";
 
 /**
  * Quorum and threshold, as two knobs over one room.
@@ -31,7 +32,7 @@ export function QuorumLab() {
   const no = decisive - yes;
 
   const need = supermajority ? SUPERMAJORITY_FRACTION : 0.5;
-  const quorumMet = cast >= (quorum / 100) * ELIGIBLE;
+  const quorumMet = reachesQuorum(cast, ELIGIBLE, quorum);
   const thresholdMet = decisive > 0 && (supermajority ? yes / decisive >= need : yes > no);
   const passes = quorumMet && thresholdMet;
 
