@@ -187,7 +187,8 @@ const WDI_INDICATORS = METRICS.flatMap((metric) =>
             ? { database: metric.statistic.series.database }
             : {}),
           metric: metric.key,
-          divideBy: UNITS[metric.unit].publishedAsPercent ? 100 : 1,
+          divideBy:
+            metric.statistic.series.divideBy ?? (UNITS[metric.unit].publishedAsPercent ? 100 : 1),
         },
       ]
     : [],
@@ -320,7 +321,7 @@ const worldBankSource = (countries: readonly string[]): SourceInput => ({
     ru: "Всемирный банк, World Development Indicators и Worldwide Governance Indicators, обновление 2026 (www.govindicators.org) (CC BY 4.0)",
   },
   // Monthly: the World Bank revises its indicators several times a year.
-  cadence: "0 4 9 * *",
+  cadence: "0 4 25 * *",
   adapter: "worldbank_indicators",
   options: {
     countries: countries.map((a2) => ({ code: a2, place: country(a2) })),

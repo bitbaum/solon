@@ -55,6 +55,24 @@ const DEFINITION = {
   },
 };
 
+/** All spending. The taxonomy calls it "Total", which says nothing away from its table. */
+const SPENDING_TOTAL: { label: LocalizedText; definition: LocalizedText } = {
+  label: {
+    en: "Total government expenditure",
+    de: "Gesamtausgaben des Staates",
+    fr: "Dépenses totales des administrations publiques",
+    it: "Spesa totale delle amministrazioni pubbliche",
+    ru: "Общие расходы государства",
+  },
+  definition: {
+    en: "Everything general government spent, in per cent of GDP, on the United Nations' Classification of the Functions of Government (COFOG) as Eurostat publishes it.",
+    de: "Alles, was der Staat insgesamt ausgegeben hat, in Prozent des BIP, nach der Klassifikation der Aufgabenbereiche des Staates der Vereinten Nationen (COFOG), wie Eurostat sie veröffentlicht.",
+    fr: "Tout ce que les administrations publiques ont dépensé, en pourcentage du PIB, selon la classification des fonctions des administrations publiques des Nations unies (CFAP), telle qu'Eurostat la publie.",
+    it: "Tutto ciò che le amministrazioni pubbliche hanno speso, in percentuale del PIL, secondo la classificazione delle funzioni delle amministrazioni pubbliche delle Nazioni Unite (COFOG), come la pubblica Eurostat.",
+    ru: "Все расходы государственного сектора в процентах ВВП по Классификации функций органов государственного управления ООН (КФОГУ), как её публикует Евростат.",
+  },
+};
+
 const BALANCE_LABEL: LocalizedText = {
   en: "Government surplus (+) or deficit (−)",
   de: "Überschuss (+) oder Defizit (−) des Staates",
@@ -107,7 +125,9 @@ export const BUDGET_METRICS: readonly MetricInput[] = EUROSTAT_REQUESTS.flatMap(
           : {}),
       };
     }
-    const label = categoryLabel(category);
+    const spendingTotal =
+      request.taxonomy.side === "expenditure" && category.code === request.taxonomy.total;
+    const label = spendingTotal ? SPENDING_TOTAL.label : categoryLabel(category);
     return {
       key: metric,
       label: sentence(LABEL[request.measure], label),
@@ -117,7 +137,9 @@ export const BUDGET_METRICS: readonly MetricInput[] = EUROSTAT_REQUESTS.flatMap(
       ...(charted
         ? {
             statistic: {
-              definition: sentence(DEFINITION[request.taxonomy.side], label),
+              definition: spendingTotal
+                ? SPENDING_TOTAL.definition
+                : sentence(DEFINITION[request.taxonomy.side], label),
               scope: GENERAL_GOVERNMENT.definition,
               series,
             },

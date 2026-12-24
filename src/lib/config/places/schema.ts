@@ -246,6 +246,11 @@ export const metricSchema = z.object({
           read: z.enum(["worldbank_indicators", "oecd_sdmx", "eurostat_json"]),
           /** The World Bank's database id for the series, when it is not the World Development Indicators (3: governance). */
           database: z.number().int().positive().optional(),
+          /** What a published value is divided by to be stored: dollars kept in millions. */
+          divideBy: z.number().positive().optional(),
+        })
+        .refine((s) => s.divideBy === undefined || s.read === "worldbank_indicators", {
+          message: "only a World Bank series is divided",
         })
         .refine((s) => s.read !== "oecd_sdmx" || (s.measure !== undefined && s.key !== undefined), {
           message: "an OECD series names its measure and its data key",
