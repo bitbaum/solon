@@ -34,7 +34,7 @@
       "methods": "Modes de scrutin",
       "thresholds": "Quorum et majorité",
       "whoDecides": "Qui décide de quoi",
-      "profiles": "Vos profils",
+      "profiles": "Qui décide, et comment",
       "voting": "Comment un vote est exprimé",
       "dashboard": "Tableau de bord",
       "decisions": "Décisions",
@@ -79,7 +79,9 @@
       "budgets": "Budgets",
       "pricing": "Tarifs",
       "changeRule": "Changer une règle",
-      "myPlaces": "Mes lieux"
+      "myPlaces": "Mes lieux",
+      "yourProfiles": "Vos profils",
+      "groups": "Groupes"
     },
     "desc": {
       "whatYouCanDo": "Tout ce qui existe ici, en mots simples, avec un point de départ",
@@ -92,7 +94,7 @@
       "methods": "Six façons de compter, et quand utiliser chacune",
       "thresholds": "Combien doivent venir, et combien doivent approuver",
       "whoDecides": "Quelles décisions appartiennent à qui",
-      "profiles": "Les noms sous lesquels vous parlez en public, un ou plusieurs",
+      "profiles": "Une personne, tout le monde ou des délégués élus",
       "voting": "Un clic, ou une signature que chacun peut recompter",
       "dashboard": "Votre groupe en un coup d'œil",
       "decisions": "Tout ce qui est soumis à décision, et l'étape suivante",
@@ -137,7 +139,9 @@
       "budgets": "Ce que les États perçoivent et à quoi ils le dépensent, comparable entre lieux",
       "pricing": "Ce qui est gratuit et ce que coûteront les offres payantes",
       "changeRule": "Dites où vous habitez et ce qui devrait changer ; voyez qui décide et comment",
-      "myPlaces": "Les nouveautés là où vous habitez et dans les lieux que vous suivez"
+      "myPlaces": "Les nouveautés là où vous habitez et dans les lieux que vous suivez",
+      "yourProfiles": "Les noms sous lesquels vous parlez en public, un ou plusieurs",
+      "groups": "Des communautés choisies, chacune avec ses règles"
     },
     "accountIntro": "Un compte Solon permet de rejoindre une organisation, de proposer et de voter. Une adresse e-mail et un mot de passe, ou une clé d’accès, suffisent ; avec OrangeCat, un clic vous connecte."
   },
@@ -203,7 +207,7 @@
       "kicker": "Ce que ça résout",
       "title": "De vrais problèmes. Ce que Solon y fait.",
       "lede": "Certains sont le problème d'une seule personne cette semaine. D'autres appartiennent à toute une commune. Chaque carte dit ce qui se passe sur Solon et mène à la page où cela se passe.",
-      "note": "Aujourd'hui, proposer et voter sur ce site fonctionnent pour OrangeCat, la première organisation de Solon. Un groupe que vous créez ici reçoit tout de suite son siège fondateur et son registre public ; ses propres votes ne sont pas encore ouverts.",
+      "note": "Un groupe que vous créez ici décide comme tout autre : inviter, proposer, voter, et chacun peut partir à tout moment.",
       "answer": "Sur Solon",
       "you": {
         "title": "Pour vous",
@@ -2921,8 +2925,7 @@
       "follow": "Vous suivez ce lieu"
     },
     "open": "Voir mes lieux",
-    "empty": "Ouvrez la page du lieu où vous habitez et appuyez sur « J'habite ici ». Ses nouveautés apparaîtront sur cette page.",
-    "find": "Trouver un lieu",
+    "empty": "Cherchez le lieu où vous habitez et appuyez sur « J'habite ici ». Ses lois, ses nouvelles et ses chiffres apparaissent alors ici.",
     "add": "Ajouter un autre lieu",
     "remove": "Retirer",
     "loading": "Chargement …",
@@ -2932,7 +2935,19 @@
     "proposed": "Ce qui est proposé",
     "noProposals": "Personne n'a encore proposé de modification.",
     "supporters": "{count, plural, =0 {aucun soutien pour l'instant} one {# soutien} other {# soutiens}}",
-    "change": "Changer une règle ici"
+    "change": "Changer une règle ici",
+    "where": "Où habitez-vous ?",
+    "whereExample": "Une commune, un code postal ou un pays",
+    "search": "Chercher",
+    "notFound": "Aucun lieu de ce nom n'est encore ici. Essayez la région ou le pays.",
+    "layers": {
+      "title": "Les lois sous lesquelles vous vivez, les plus proches d'abord",
+      "acts": "{count, plural, =0 {pas encore lu} one {# acte en vigueur} other {# actes en vigueur}}",
+      "ways": "Vous pouvez les changer par : {ways}",
+      "indirect": "Seuls ses parlementaires peuvent lancer un changement. Votre proposition passe par l'un d'eux.",
+      "unknown": "La manière de le changer n'est pas encore connue ici.",
+      "none": "Aucune loi n'est encore connue ici pour ce lieu."
+    }
   },
   "Profiles": {
     "title": "Vos profils",
@@ -2949,7 +2964,7 @@
     "bio": "À propos",
     "places": "Lieux à montrer",
     "placesHint": "Seuls les lieux cochés sont montrés, à tout le monde.",
-    "placesNone": "Aucun de vos lieux n'est montré. Pour en proposer un ici, ouvrez sa page et appuyez sur « J'habite ici » ou « Suivre ».",
+    "placesNone": "Cochez un lieu pour le montrer. Pour en proposer un ici, cherchez-le ci-dessous.",
     "findPlace": "Trouver un lieu",
     "open": "Voir la page publique",
     "hidden": "Ce profil a été retiré du site par les personnes qui le gèrent.",

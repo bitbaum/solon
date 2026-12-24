@@ -8,12 +8,16 @@ import { UNITS } from "@/lib/config/places/units";
 import { listAmendments } from "@/lib/law/amend/store";
 import { recentChanges } from "@/lib/law/recent";
 import { loadPlaceLaw } from "@/lib/law/place-law";
+import { toLocale } from "@/i18n/routing";
+import { lawLayers, type LawLayer } from "./law-layers";
 import { findPlace } from "./paths";
 import { loadPlacePage } from "./place-page";
 import { loadProfileFigures } from "./profile-figures";
 
 export interface PlaceBrief {
   name: string;
+  /** The law that applies there, nearest layer first, and what a person can do about each. */
+  layers: LawLayer[];
   /** Whose figures these are: its own, or the nearest place around it that has any. */
   figuresOf: string;
   figures: { key: string; label: string; value: string; year: number; href: string }[];
@@ -22,6 +26,19 @@ export interface PlaceBrief {
 }
 
 const SHOWN = 3;
+
+/** Only the layers of law over a place, for a public profile that says someone lives there. */
+export async function loadPlaceLayers(
+  db: Database,
+  config: PlacesConfig,
+  path: string,
+  today: string,
+  locale: string,
+): Promise<LawLayer[]> {
+  const view = await loadPlacePage(db, config, path, today, locale);
+  const law = await loadPlaceLaw(db, view?.lawAuthorities ?? [], locale);
+  return lawLayers(law, toLocale(locale));
+}
 
 /** The place's own figures, else those of the nearest place around it: a commune's canton or country. */
 async function nearestFigures(
@@ -58,6 +75,7 @@ export async function loadPlaceBrief(
   ]);
   return {
     name: view.name,
+    layers: lawLayers(law, toLocale(locale)),
     figuresOf: of,
     figures: figures.slice(0, SHOWN).map((f) => ({
       key: f.key,

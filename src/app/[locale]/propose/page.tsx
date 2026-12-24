@@ -69,7 +69,7 @@ export default async function ProposePage({ searchParams }: { searchParams: Prom
           {!isPrimary ? (
             // A group's members are its own: joining Solon's organization would not let them in.
             <Link href={`/orgs/${org.slug}`} className="btn-primary">
-              See {org.name} and how to join
+              See {org.name}
             </Link>
           ) : session?.actorId || !authEnabled ? (
             <Link href={`/join?next=${encodeURIComponent(here)}`} className="btn-primary">

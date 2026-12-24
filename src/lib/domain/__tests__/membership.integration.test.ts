@@ -111,7 +111,7 @@ describe.runIf(RUN)("founding seat", () => {
     const refused = await registerMember(second.input);
     expect(refused.registered).toBe(false);
     expect(refused.verified).toBe(true);
-    expect(refused.reason).toMatch(/already has members/);
+    expect(refused.reason).toMatch(/has had members/);
   });
 
   it("lists an organization as unfounded until its first member joins", async () => {

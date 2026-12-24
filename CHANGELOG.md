@@ -35,6 +35,12 @@ one to read for the detail. Fixes get the same weight as features.
 
 ### Added
 
+- **Belong to any community, and leave it** (`/account`, `/orgs`). Invite someone to your group with a
+  link; they ask, the members vote, and they take the seat if they still want it. Anyone can leave
+  at any time, without asking. Every group now suggests, votes and counts its votes on its own
+  page, where before only the first one could. Your page shows all your communities together: what
+  waits for you, the laws you live under and how you can change each, your groups, the changes you
+  asked for and the names you speak under. {#belonging}
 - **Public profiles, and more than one to a person** (`/profiles`). A profile is a name you speak
   under, with its own words and places. You may hold several, like a writer's heteronyms: no page, no
   public record and no copy of the database shows that two are yours. A proposal carries a name only

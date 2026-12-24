@@ -1,5 +1,5 @@
 import VotingInterface from "@/components/dashboard/voting-interface";
-import { readOptions, sessionAggregate } from "@/lib/domain/voting";
+import { countable, readOptions, sessionAggregate } from "@/lib/domain/voting";
 import { methodId } from "@/lib/domain/methods/db-enum";
 import { DEFAULT_DOT_BUDGET } from "@/lib/domain/methods";
 import { primaryOrg } from "@/lib/domain/org";
@@ -65,6 +65,7 @@ export default async function VotingPage() {
           title: session.proposal.title,
           rules: votingRules(session),
           status: session.status,
+          countable: await countable(session),
           method: methodId(session.method),
           options: readOptions(session.options),
           dotBudget: session.dotBudget ?? DEFAULT_DOT_BUDGET,

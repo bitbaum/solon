@@ -147,7 +147,7 @@ export default function FileProposal({
             Start the vote
           </Link>
           <Link
-            href="/proposals"
+            href={`/orgs/${orgSlug}`}
             className="self-center text-sm text-fg-secondary transition-colors hover:text-fg-primary"
           >
             See all decisions →

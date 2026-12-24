@@ -111,6 +111,6 @@ export function eventGloss(type: AuditEventType, payload: unknown): string | nul
       return Array.isArray(p.to) ? agentSuffrage(p.to.filter(isCategory)) : null;
     }
     case "MEMBER_STATUS_CHANGED":
-      return null;
+      return p.left === true ? `${text(p, "displayName") ?? "A member"} left the group.` : null;
   }
 }

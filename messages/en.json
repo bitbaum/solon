@@ -34,7 +34,7 @@
       "methods": "Voting methods",
       "thresholds": "Quorum and threshold",
       "whoDecides": "Who decides what",
-      "profiles": "Your profiles",
+      "profiles": "Who decides, and how",
       "voting": "How a vote is cast",
       "dashboard": "Dashboard",
       "decisions": "Decisions",
@@ -79,7 +79,9 @@
       "budgets": "Budgets",
       "pricing": "Pricing",
       "changeRule": "Change a rule",
-      "myPlaces": "My places"
+      "myPlaces": "My places",
+      "yourProfiles": "Your profiles",
+      "groups": "Groups"
     },
     "desc": {
       "whatYouCanDo": "Everything here, in plain words, with a start",
@@ -92,7 +94,7 @@
       "methods": "Six ways to count, and when to use each",
       "thresholds": "How many must turn up, and how many must agree",
       "whoDecides": "Which decisions belong to whom",
-      "profiles": "The names you speak under in public, one or several",
+      "profiles": "One person, everyone, or elected delegates",
       "voting": "One click, or a signature anyone can recount",
       "dashboard": "Your group at a glance",
       "decisions": "Everything up for decision, and its next step",
@@ -137,7 +139,9 @@
       "budgets": "What governments raise and what they spend it on, comparable across places",
       "pricing": "What is free and what the paid plans will cost",
       "changeRule": "Say where you live and what should change; see who decides and how",
-      "myPlaces": "What is new where you live and in the places you follow"
+      "myPlaces": "What is new where you live and in the places you follow",
+      "yourProfiles": "The names you speak under in public, one or several",
+      "groups": "Communities people chose, each with its own rules"
     },
     "accountIntro": "A Solon account is how you join an organisation, propose and vote. An email address and a password, or a passkey, is enough; if you have OrangeCat, one click signs you in."
   },
@@ -203,7 +207,7 @@
       "kicker": "What it solves",
       "title": "Real problems. What Solon does about them.",
       "lede": "Some are one person's problem this week. Some belong to a whole town. Each card says what happens on Solon, and links to the page where it happens.",
-      "note": "Today, suggesting and voting on this site run for OrangeCat, Solon's first organization. A group you start here gets its founding seat and its public record at once; its own votes are not open yet.",
+      "note": "A group you start here decides like any other: invite people, suggest, vote, and anyone can leave at any time.",
       "answer": "On Solon",
       "you": {
         "title": "For you",
@@ -3600,8 +3604,7 @@
       "follow": "You follow this"
     },
     "open": "See my places",
-    "empty": "Open the page of the place where you live and press “I live here”. Its news then appears on this page.",
-    "find": "Find a place",
+    "empty": "Search for the place where you live and press “I live here”. The laws over it, its news and its figures then appear here.",
     "add": "Add another place",
     "remove": "Remove",
     "loading": "Loading …",
@@ -3611,7 +3614,19 @@
     "proposed": "What people propose",
     "noProposals": "Nobody has proposed a change yet.",
     "supporters": "{count, plural, =0 {no supporters yet} one {# supporter} other {# supporters}}",
-    "change": "Change a rule here"
+    "change": "Change a rule here",
+    "where": "Where do you live?",
+    "whereExample": "A town, a postcode or a country",
+    "search": "Search",
+    "notFound": "No place by that name is here yet. Try the region or the country around it.",
+    "layers": {
+      "title": "The laws you live under, nearest first",
+      "acts": "{count, plural, =0 {not read yet} one {# act in force} other {# acts in force}}",
+      "ways": "You can change it by: {ways}",
+      "indirect": "Only its lawmakers can start a change. Your proposal reaches them through one of them.",
+      "unknown": "How to change it is not known here yet.",
+      "none": "No law is known here for this place yet."
+    }
   },
   "Profiles": {
     "title": "Your profiles",
@@ -3628,7 +3643,7 @@
     "bio": "About",
     "places": "Places to show",
     "placesHint": "Only the places you tick are shown, to everyone.",
-    "placesNone": "None of your places is shown. To offer one here, open its page and press “I live here” or “Follow”.",
+    "placesNone": "Tick a place to show it. To offer one here, search for it below.",
     "findPlace": "Find a place",
     "open": "See the public page",
     "hidden": "This profile was taken off the site by the people who run it.",

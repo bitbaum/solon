@@ -1,16 +1,21 @@
 import { Link } from "@/i18n/navigation";
 import { notFound } from "next/navigation";
-import { asc, desc, eq } from "drizzle-orm";
+import { and, asc, desc, eq } from "drizzle-orm";
 import PageLayout from "@/components/ui/page-layout";
 import AuditTrail from "@/components/governance/audit-trail";
 import { db } from "@/lib/db/client";
-import { auditEvents, members } from "@/lib/db/schema";
-import { orgBySlug, primaryOrg } from "@/lib/domain/org";
+import { auditEvents, members, proposals } from "@/lib/db/schema";
+import { InviteButton, LeaveGroup } from "@/components/governance/belonging";
+import Disclosure from "@/components/ui/disclosure";
+import { auth } from "@/lib/auth";
+import { CATEGORY_LABEL } from "@/lib/config/governance";
+import { orgBySlug } from "@/lib/domain/org";
+import { realProposals } from "@/lib/domain/test-data";
 import { profileFor, usesMandates } from "@/lib/config/governance-profiles";
 import { COLLECTIVE_KINDS, LEGAL_STATUS_LABEL, formatPlace } from "@/lib/collective-kinds";
 import { ECOSYSTEM_PILLARS } from "@/lib/config/ecosystem";
 import { isMandateLive } from "@/lib/domain/mandate";
-import { agentSuffrage } from "@/lib/domain/plain-words";
+import { agentSuffrage, proposalStanding } from "@/lib/domain/plain-words";
 import { MemberFace } from "@/components/ui/member-face";
 import TechnicalDetails from "@/components/ui/technical-details";
 
@@ -37,7 +42,7 @@ export default async function OrganizationPage({ params }: { params: Params }) {
   const org = await orgBySlug(slug);
   if (!org) notFound();
 
-  const [roster, events, primary] = await Promise.all([
+  const [everyone, events, decisions, session] = await Promise.all([
     db.query.members.findMany({
       where: eq(members.organizationId, org.id),
       orderBy: asc(members.joinedAt),
@@ -47,9 +52,21 @@ export default async function OrganizationPage({ params }: { params: Params }) {
       orderBy: desc(auditEvents.createdAt),
       limit: 50,
     }),
-    primaryOrg(),
+    db.query.proposals.findMany({
+      where: and(eq(proposals.organizationId, org.id), realProposals),
+      orderBy: desc(proposals.createdAt),
+      limit: 50,
+      with: { session: { columns: { outcome: true } } },
+    }),
+    auth().catch(() => null),
   ]);
-  const isPrimary = primary?.id === org.id;
+  // Who left is on the record below, not among the members.
+  const roster = everyone.filter((m) => m.status !== "RETIRED");
+  const mine = session?.actorId ? roster.find((m) => m.ocActorId === session.actorId) : undefined;
+  const people = roster.filter((m) => m.memberType === "HUMAN");
+  // An open vote ends, so it comes first; then what waits for one; then the newest results.
+  const rank = { OPEN: 0, DRAFT: 1, CLOSED: 2 } as Record<string, number>;
+  const byNeed = [...decisions].sort((a, b) => (rank[a.status] ?? 3) - (rank[b.status] ?? 3));
   const profile = profileFor(org.governanceProfile);
   const now = new Date();
 
@@ -130,11 +147,19 @@ export default async function OrganizationPage({ params }: { params: Params }) {
         </div>
 
         <div className="flex flex-wrap items-center gap-4">
-          <Link href={`/propose?org=${encodeURIComponent(org.slug)}`} className="btn-primary">
-            Propose something to {org.name}
-          </Link>
+          {mine ? (
+            <Link href={`/propose?org=${encodeURIComponent(org.slug)}`} className="btn-primary">
+              Suggest something
+            </Link>
+          ) : (
+            <Link href={`/join?org=${encodeURIComponent(org.slug)}`} className="btn-primary">
+              Join {org.name}
+            </Link>
+          )}
           <span className="text-sm text-fg-secondary">
-            Members vote on it; everyone can read the record.
+            {mine
+              ? `You are ${mine.displayName} here. Members vote on it; everyone can read the record.`
+              : "Everyone can read the record. Members suggest and vote."}
           </span>
         </div>
 
@@ -145,15 +170,35 @@ export default async function OrganizationPage({ params }: { params: Params }) {
           {profile.whoDecides} {agentSuffrage(org.humansOnlyCategories)}
         </p>
 
-        {/* Written only for an organization that is not #1, because only there is
-            it true: the proposal and voting screens on this site are built for
-            the primary organization today. The history below is complete either way. */}
-        {!isPrimary && primary && (
-          <p className="rounded-surface border border-default bg-surface-raised p-4 text-sm leading-relaxed text-fg-secondary">
-            Suggesting and voting on this site work for {primary.name} for now, not yet for{" "}
-            {org.name}. Its members and its history are public below.
-          </p>
-        )}
+        <section aria-labelledby="decisions">
+          <h2 id="decisions" className="mb-4 headline text-display-3 text-fg-primary">
+            Decisions
+          </h2>
+          {byNeed.length === 0 ? (
+            <p className="text-sm text-fg-secondary">Nobody has suggested anything yet.</p>
+          ) : (
+            <ul className="divide-y divide-subtle border-y border-subtle">
+              {byNeed.map((p) => (
+                <li key={p.id}>
+                  <Link
+                    href={`/proposals/${p.id}`}
+                    className="flex min-h-11 flex-wrap items-baseline justify-between gap-x-6 gap-y-1 py-4 hover:underline"
+                  >
+                    <span className="min-w-0 [overflow-wrap:anywhere]">
+                      <span className="block font-medium text-fg-primary">{p.title}</span>
+                      <span className="block text-sm text-fg-tertiary">
+                        {CATEGORY_LABEL[p.category]}
+                      </span>
+                    </span>
+                    <span className="text-sm text-fg-secondary">
+                      {proposalStanding(p.status, p.session?.outcome)}
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
 
         <section>
           <h2 className="mb-4 headline text-display-3 text-fg-primary">
@@ -215,6 +260,24 @@ export default async function OrganizationPage({ params }: { params: Params }) {
                 </li>
               ))}
             </ul>
+          )}
+          {mine && (
+            <div className="mt-4 space-y-3">
+              {mine.memberType === "HUMAN" && mine.status === "ACTIVE" && (
+                <Disclosure title="Invite someone" hint="They ask to join, and the members vote">
+                  <InviteButton org={org.slug} />
+                </Disclosure>
+              )}
+              <Disclosure title="Leave this group" hint="At any time, without asking anyone">
+                <p className="text-fg-secondary">
+                  Your seat ends at once. What you did stays on the record, and votes you cast still
+                  count. To come back, you need a new invitation and a vote.
+                  {people.length === 1 &&
+                    " You are the last person here: the record stays, but nobody will be able to decide anything in this group again."}
+                </p>
+                <LeaveGroup org={org.slug} name={org.name} />
+              </Disclosure>
+            </div>
           )}
         </section>
 

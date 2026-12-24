@@ -4,7 +4,7 @@ import { eq } from "drizzle-orm";
 import { db } from "@/lib/db/client";
 import { proposals } from "@/lib/db/schema";
 import { isTestProposal } from "@/lib/domain/test-data";
-import { readOptions, sessionAggregate } from "@/lib/domain/voting";
+import { countable, readOptions, sessionAggregate } from "@/lib/domain/voting";
 import { methodId } from "@/lib/domain/methods/db-enum";
 import { DEFAULT_DOT_BUDGET } from "@/lib/domain/methods";
 import VotingInterface from "@/components/dashboard/voting-interface";
@@ -53,7 +53,7 @@ export default async function ProposalPage({
     <PageLayout
       kicker={CATEGORY_LABEL[proposal.category]}
       title={proposal.title}
-      description={`Suggested by ${proposal.proposer.displayName}`}
+      description={`Suggested by ${proposal.proposer.displayName} in ${proposal.organization.name}`}
     >
       <div className="max-w-3xl space-y-8">
         <section className="rounded-surface border border-default bg-surface-base p-6">
@@ -81,6 +81,7 @@ export default async function ProposalPage({
               id: proposal.session.id,
               rules: votingRules(proposal.session),
               status: proposal.session.status,
+              countable: await countable(proposal.session),
               method: methodId(proposal.session.method),
               options: readOptions(proposal.session.options),
               dotBudget: proposal.session.dotBudget ?? DEFAULT_DOT_BUDGET,
@@ -94,14 +95,15 @@ export default async function ProposalPage({
             })}
             viewer={viewer}
             here={`/proposals/${proposal.id}`}
+            org={proposal.organization.slug}
           />
         )}
 
         <Link
-          href="/proposals"
+          href={`/orgs/${proposal.organization.slug}`}
           className="inline-block text-sm text-fg-secondary transition-colors hover:text-fg-primary"
         >
-          ← All decisions
+          ← Everything {proposal.organization.name} decides
         </Link>
       </div>
     </PageLayout>
