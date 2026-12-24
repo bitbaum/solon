@@ -44,7 +44,7 @@ jobs:
           printf '%s\n' "$SSH_KEY" > ~/.ssh/id && chmod 600 ~/.ssh/id
           ssh-keyscan -H "$IP" >> ~/.ssh/known_hosts 2>/dev/null
           ssh -i ~/.ssh/id -o BatchMode=yes -o ServerAliveInterval=30 -o ServerAliveCountMax=40 "ubuntu@$IP" \
-            "SHA=$SHA bash -s" > out.txt 2>&1 <<'REMOTE' || status=$?
+            "SHA=$SHA JOBSTART=$(date +%s) bash -s" > out.txt 2>&1 <<'REMOTE' || status=$?
           set -uo pipefail
           # One heavy load at a time on the box, this sync included: it takes the same lock as a
           # heavy load dispatched by hand (law-text.yml), so two never share its memory (two at
@@ -64,11 +64,17 @@ jobs:
           set +a
           export PLACES_SNAPSHOT_DIR="${PLACES_SNAPSHOT_DIR:-/opt/solon/shared/places-snapshots}"
           failed=""
+          # The sync ends by itself, with its report, before GitHub cuts the job off without one
+          # (2026-11-15: cancelled after 5 h 40, nothing said about any step). No step takes more
+          # than 45 minutes; a load carries on next time from where it stopped.
+          ends=$((JOBSTART + 19200))
           step() {
             name="$1"; shift
+            left=$((ends - $(date +%s)))
+            if [ "$left" -lt 120 ]; then echo "== $name: no time left this week"; failed="$failed $name"; return; fi
+            [ "$left" -lt 2700 ] || left=2700
             echo "== $name"
-            if ! "$@" 2>&1 | grep -vE 'postgres(ql)?://' | tail -n 25; then failed="$failed $name"; fi
-            [ "${PIPESTATUS[0]}" = 0 ] || failed="$failed $name"
+            if ! timeout -k 30 "$left" "$@" 2>&1 | grep -vE 'postgres(ql)?://' | tail -n 25; then failed="$failed $name"; fi
           }
           step "register lexfind"       $PNPM run law:register lexfind
           step "register liechtenstein" $PNPM run law:register liechtenstein
