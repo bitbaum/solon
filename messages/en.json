@@ -3744,14 +3744,12 @@
     },
     "move": {
       "title": "Go where it is already so",
-      "none": "No place was found where it is so.",
+      "none": "No place was found with a source that shows it.",
       "legal": "Already so",
       "conditions": "With conditions",
       "tolerated": "Not punished",
       "check": "Laws change. Read the source, and ask that place's authorities before you plan a move.",
-      "place": "Look at the country",
-      "unproven": "This is what the AI knows. No source was found for it: check before you act.",
-      "checking": "Looking for a source …"
+      "place": "Look at the country"
     },
     "build": {
       "title": "Build it with others",

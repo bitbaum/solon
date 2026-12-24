@@ -12,7 +12,7 @@ import { placesConfig } from "@/lib/config/places";
 import { sharedPlace } from "@/lib/config/places/claimed-twice";
 import { db } from "@/lib/db/client";
 import { loadPlaceLaw } from "@/lib/law/place-law";
-import { WISH_MAX } from "@/lib/law/wish/wish";
+import { WISH_MAX } from "@/lib/law/wish/limits";
 import { loadVoice } from "@/lib/places/place-brief";
 import { placeHref } from "@/lib/places/place-href";
 import { loadPlacePage } from "@/lib/places/place-page";

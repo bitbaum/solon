@@ -3065,14 +3065,12 @@
     },
     "move": {
       "title": "Andare dove è già così",
-      "none": "Nessun luogo trovato in cui sia così.",
+      "none": "Nessun luogo trovato con una fonte che lo dimostri.",
       "legal": "Già così",
       "conditions": "A certe condizioni",
       "tolerated": "Non punito",
       "check": "Le leggi cambiano. Legga la fonte e chieda alle autorità del luogo prima di pianificare un trasferimento.",
-      "place": "Vedere il Paese",
-      "unproven": "È ciò che sa l'IA. Non è stata trovata una fonte: verifichi prima di agire.",
-      "checking": "Ricerca di una fonte …"
+      "place": "Vedere il Paese"
     },
     "build": {
       "title": "Costruirlo con altri",

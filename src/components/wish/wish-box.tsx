@@ -6,7 +6,7 @@ import { Composer } from "@bitbaum/chatkit/react";
 import { useChatLabels } from "@/components/chat/use-chat-labels";
 import PlacePicker, { type PickedPlace } from "@/components/places/place-picker";
 import { getPathname } from "@/i18n/navigation";
-import { WISH_MAX } from "@/lib/law/wish/wish";
+import { WISH_MAX } from "@/lib/law/wish/limits";
 import { readPlaces, toggleMyPlace, useMyPlacesText } from "@/lib/places/my-places";
 
 /**
