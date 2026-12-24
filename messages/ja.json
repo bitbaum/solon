@@ -2740,7 +2740,7 @@
         "everyone": "誰でも利用可能：国籍や選挙権は不要",
         "voters": "ここで選挙権を持つ人のみ",
         "members": "立法機関の議員が提出",
-        "person_concerned": "罰金を科された本人のため",
+        "person_concerned": "当事者向け",
         "residents": "ここに住む人なら、選挙権がなくても利用できます"
       },
       "writeLetter": {

@@ -2740,7 +2740,7 @@
         "everyone": "向所有人开放：无须国籍或投票权",
         "voters": "仅限在此享有投票权的人",
         "members": "由立法机关的成员提出",
-        "person_concerned": "供被罚款的当事人使用",
+        "person_concerned": "面向当事人",
         "residents": "对居住在此的人开放，没有投票权也可以"
       },
       "writeLetter": {

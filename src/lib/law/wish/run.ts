@@ -19,6 +19,7 @@ import {
   planMessages,
   ruleOf,
   sentencesAbout,
+  surelyAbout,
   type Choice,
   type Level,
   type Page,
@@ -191,7 +192,7 @@ export async function runWish(input: {
     // No model was free to choose: the law read is still the law, the nearest to the subject first.
     rules:
       choice?.rules ??
-      hits
+      surelyAbout(found, hits)
         .filter((h) => h.authority === found.decides)
         .slice(0, 2)
         .map(ruleOf),

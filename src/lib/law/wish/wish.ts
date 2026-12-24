@@ -162,15 +162,25 @@ const speaks = (text: string, words: readonly string[]) => {
   return words.some((w) => low.includes(stem(w)));
 };
 
+const wordsMatched = (plan: WishPlan, h: ProvisionHit): number =>
+  new Set([...plan.words, ...plan.subject].filter((w) => speaks(`${h.heading} ${h.text}`, [w])))
+    .size;
+
+/**
+ * What may be shown as the rule when no model was free to choose: two of the words, not one.
+ * On one word ("local authority") two unrelated Estonian acts stood as the rule on selling
+ * alcohol at night (2026-12-24).
+ */
+export const surelyAbout = (plan: WishPlan, hits: readonly ProvisionHit[]): ProvisionHit[] =>
+  hits.filter((h) => wordsMatched(plan, h) >= 2);
+
 /**
  * The provisions read that speak of the subject, each once, those with most of its words first:
  * an article number misremembered does not speak of it.
  */
 export function aboutSubject(plan: WishPlan, hits: readonly ProvisionHit[]): ProvisionHit[] {
   const seen = new Set<string>();
-  const terms = [...plan.words, ...plan.subject];
-  const matched = (h: ProvisionHit) =>
-    terms.filter((w) => speaks(`${h.heading} ${h.text}`, [w])).length;
+  const matched = (h: ProvisionHit) => wordsMatched(plan, h);
   const about = hits.filter((h) => {
     const id = `${h.actId}#${h.path}`;
     return matched(h) > 0 && !seen.has(id) && !!seen.add(id);
@@ -239,6 +249,10 @@ const COUNTRY = new RegExp(
 const placeIn = (text: string) =>
   COUNTRY.exec(text)?.[0] ?? /\b[Ii]n (?:the )?([A-Z][a-z]+)/.exec(text)?.[1];
 
+/** Words that narrow a permission: with one of these a sentence never shows a plain "legal". */
+const LIMITED =
+  /\b(medical\w*|therap\w*|treatment|patients?|prescri\w*|research|scientific|religious|certain|some|licen[cs]\w*|permits?|authori[sz]\w*|approv\w*|only|unless|except\w*|limited|restrict\w*|small amounts?|personal use)\b/i;
+
 /** The sentences that say most about the rule, across as many countries as the pages speak of. */
 export function sentencesAbout(pages: readonly Page[], subject: readonly string[]): Sentence[] {
   const found = pages.flatMap((page) => {
@@ -291,6 +305,7 @@ export function chooseMessages(
 - rules: up to 2 provisions that stand in the way of the wish or would have to change, the main one first. Never one that only shares a word. Empty when none fits.
 - why: when there is a rule, two short plain sentences in ${language}: what that rule says today, only from its text, and who can change it. Otherwise "".
 - places: up to 6 places outside ${country} where a sentence plainly shows that what the person wants is so there today, or closer to it than in ${country}; the freest first. by: that sentence; name: the country, or the state or city, in ${language}; english: its name as the sentence or its heading writes it; country: ISO 3166-1 alpha-2; status: "legal" when plainly so, "conditions" when only with a limit, a licence or for some people, "tolerated" when against the law but not punished; says: one short sentence in ${language}, what holds there, only from the sentence. Leave out a place where it is forbidden, where the sentence is about something else, or where it says the rule was only proposed or was later reversed.
+- A sentence about a group of things ("certain psychedelics", "some drugs") shows a place only if it plainly says the rule holds for the very thing the person wants. Leave it out when in doubt.
 - here: up to 2 sentences that say what the rule is in ${country}. Empty when there are none.
 - places stays empty if the wish would let someone harm a child or another person against their will.`,
     },
@@ -343,7 +358,8 @@ export function choiceFrom(
         const name = clean(r.name, 80);
         const english = clean(r.english, 80);
         const country = countryOf(clean(r.country, 2))?.a2;
-        const status = STATUSES.find((x) => x === r.status);
+        const said = STATUSES.find((x) => x === r.status);
+        const status = said === "legal" && by && LIMITED.test(by.quote) ? "conditions" : said;
         const says = clean(r.says, 300);
         // The sentence must be about the very place it is given for.
         const about = by && english.length >= 3 && names(`${by.heading}. ${by.quote}`, english);
