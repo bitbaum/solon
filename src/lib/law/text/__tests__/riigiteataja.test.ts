@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   actsOfPage,
+  barredIds,
   inForceFromXml,
   listInForce,
   parseRiigiTeatajaXml,
@@ -199,5 +200,21 @@ describe("a register whose pages are not stable", () => {
     const acts = await listInForce("2026-11-08", doFetch, { pauseMs: 0 });
     expect(acts.map((a) => a.id)).toEqual(["1", "2", "3"]);
     expect(calls).toBe(4);
+  });
+});
+
+describe("one city's acts", () => {
+  it("are asked for by their issuer, where the register looks for the filter", () => {
+    const body = JSON.parse(searchBody("2026-12-24", 30, "Narva Linnavolikogu"));
+    expect(body.precise.fieldFilterList).toEqual([
+      { name: "valjaandja", value: "Narva Linnavolikogu" },
+    ]);
+    expect(JSON.parse(searchBody("2026-12-24", 0)).precise).not.toHaveProperty("fieldFilterList");
+  });
+
+  it("leave out the acts the gazette's robots.txt bars", () => {
+    const robots =
+      "User-agent: *\nDisallow: */akt/13282613/*\nDisallow: */akt/998/*\nDisallow: */kohtulahendid/*";
+    expect([...barredIds(robots)]).toEqual(["13282613", "998"]);
   });
 });

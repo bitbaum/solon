@@ -1,6 +1,6 @@
 import { Link } from "@/i18n/navigation";
 import type { Metric } from "@/lib/config/places/schema";
-import { chartValue, latestPoint, metricPath } from "@/lib/statistics/present";
+import { chartValue, latestPoint, metricPath, pointSource } from "@/lib/statistics/present";
 import type { PlaceSeries } from "@/lib/statistics/read";
 import Disclosure from "./disclosure";
 import { withUnit, type StatisticsTranslator } from "./shared";
@@ -32,7 +32,7 @@ export function rankRows(metric: Metric, all: readonly PlaceSeries[]): RankRow[]
             value: chartValue(metric, p.value),
             year: p.year,
             href: `${metricPath(metric.key)}?p=${encodeURIComponent(s.code)}`,
-            source: s.source.page,
+            source: pointSource(s, p).page,
           },
         ]
       : [];

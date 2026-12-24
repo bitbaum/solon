@@ -278,6 +278,33 @@ body {
     visibility: hidden;
   }
 }
+/* The assistant (components/assistant): chatkit's sheet, the whole screen on a
+   phone and a column at the edge on a wide one, where the page stays in view. */
+.solon-assistant > .ck-sheet > .ck-sheet-panel {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  overflow: hidden;
+  padding: 0.5rem 0 0;
+  border-radius: 0;
+}
+.solon-assistant > .ck-sheet > .ck-sheet-panel > .ck-sheet-head {
+  margin: 0;
+  padding: 0 0.5rem 0 1rem;
+}
+.solon-assistant-chat {
+  flex: 1;
+  min-height: 0;
+}
+@media (min-width: 48rem) {
+  .solon-assistant > .ck-sheet {
+    max-width: 30rem;
+    margin: 0 0 0 auto;
+  }
+  .solon-assistant > .ck-sheet::backdrop {
+    background: transparent;
+  }
+}
 /*
  * sitekit draws the plan cards (/pricing, PlanTable), the header and the
  * footer (src/components/ui/navigation.tsx, footer.tsx). Its --sk-* read
@@ -300,11 +327,11 @@ body {
 /* A wrapper that draws no box: the masthead inside stays sticky against the page. */
 .solon-chrome {
   display: contents;
-  /* The bar's controls stand apart as they did (gap-6), Sign in clear of the
-     language; at 380px and less, they and the bar's other controls 4px
+  /* The bar's icon buttons are 44px round a 20px icon, so 8px between them reads
+     as room enough; at 380px and less, they and the bar's other controls 4px
      apart, as Solon's own phone bar had them (measured on the live site at
      360px: Find, Theme and the menu 4px apart), so all five fit at 360px. */
-  --sk-actions-gap: 1.5rem;
+  --sk-actions-gap: 0.5rem;
   --sk-actions-gap-narrow: 0.25rem;
   --sk-masthead-gap-narrow: 0.25rem;
   /* The phone sheet's folded sections are labelled as .kicker: «LAW». */
@@ -360,21 +387,32 @@ body {
 @media (min-width: 1024px) and (max-width: 1279.98px) {
   .solon-chrome {
     --sk-masthead-gap: 1.5rem;
-    --sk-actions-gap: 0.75rem;
+    --sk-actions-gap: 0.25rem;
     --solon-pinned-end: 0;
     --sk-nav-item-padding: 0.75rem;
     --sk-nav-item-gap: 0.5rem;
   }
 }
-/* 1024–1099px: Sign in and Hire wrap to two lines, as on the live site at
-   1024px (Sign in 44px wide, Hire 96px), so the bar fits without folding.
-   Both keep their 44px height and their words as their accessible names. */
-@media (min-width: 1024px) and (max-width: 1099.98px) {
+/* Hire wraps to two lines (96px wide) up to 1279px, and at any width in the
+   languages with longer words, since the bar stops growing there: measured 2026-12-24, French folded the whole bar
+   into the menu at 1440px. Up to 1099px Sign in wraps too (44px wide), as on the
+   live site at 1024px. Both keep their 44px height and their words as their
+   accessible names. */
+@media (min-width: 1024px) and (max-width: 1279.98px) {
   .solon-bar-compact > a {
     max-width: 6rem;
     text-align: center;
     line-height: 1.25;
   }
+}
+@media (min-width: 1280px) {
+  :root:not(:lang(en)) .solon-bar-compact > a {
+    max-width: 6rem;
+    text-align: center;
+    line-height: 1.25;
+  }
+}
+@media (min-width: 1024px) and (max-width: 1099.98px) {
   .sk-pinned > .solon-bar-compact > a {
     max-width: 2.75rem;
   }

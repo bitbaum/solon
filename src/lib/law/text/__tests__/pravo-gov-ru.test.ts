@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { LAW_AUTHORITIES, PRAVO_GOV_RU } from "@/lib/config/law";
+import { LAW_AUTHORITIES, PRAVO_GOV_RU, countryOf } from "@/lib/config/law";
 import { LICENCES } from "@/lib/config/places/licences";
 import { actNumber, documentsPage, documentsUrl, rowsOf } from "../pravo-gov-ru";
 
@@ -67,6 +67,11 @@ describe("Russia's official publication portal", () => {
       ).toBe(true);
     }
     expect(LICENCES.some((l) => l.spdx === PRAVO_GOV_RU.licenceSpdx)).toBe(true);
-    expect(LAW_AUTHORITIES.find((a) => a.key === "ru-se")?.within).toBe("ru");
+    // The republic is found by the code Russia's Places pack carries, and sits under Russia.
+    expect(LAW_AUTHORITIES.find((a) => a.key === "ru-se")?.place).toEqual({
+      scheme: "iso_3166_2",
+      value: "RU-SE",
+    });
+    expect(countryOf("ru-se")).toBe("RU");
   });
 });

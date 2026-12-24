@@ -1,11 +1,20 @@
 import { LineChart } from "@bitbaum/chartkit/react";
 import type { Locale } from "@/i18n/routing";
-import { chartValue, splitAt } from "@/lib/statistics/present";
+import {
+  chartValue,
+  digitsFor,
+  pointSource,
+  splitAt,
+  type ComparisonRow,
+} from "@/lib/statistics/present";
+import type { PlaceSeries, SeriesPoint } from "@/lib/statistics/read";
 import { localized } from "@/lib/places/place-view";
 import type { EventChart } from "@/lib/statistics/event-page";
 import type { EventActor, EventVote } from "@/lib/statistics/records";
 import { ACTOR_ROLES } from "@/lib/statistics/records";
-import { formatDay, unitLabel, type StatisticsTranslator } from "./shared";
+import Disclosure from "./disclosure";
+import SanityPanel from "./sanity-panel";
+import { formatDay, formatFigure, unitLabel, type StatisticsTranslator } from "./shared";
 
 type Evidence = { publisher: string; url: string; read: string };
 
@@ -176,14 +185,16 @@ export function NumbersAround({
   t: StatisticsTranslator;
 }) {
   const { metric, series, comparison, window } = chart;
+  const beside = new Set(chart.peers);
+  const digits = digitsFor(metric, series);
   const unit = unitLabel(metric, t);
   const label = localized(metric.label, locale);
   const inWindow = (p: { year: number }) => p.year >= window.from && p.year <= window.to;
-  const draw = (page: string, list: { year: number; value: number; quality: string }[]) =>
+  const draw = (s: PlaceSeries, list: SeriesPoint[]) =>
     list.map((p) => ({
       x: String(p.year),
       y: chartValue(metric, p.value),
-      href: page,
+      href: pointSource(s, p).page,
       preliminary: p.quality !== "normal",
     }));
   // The place itself, cut at the change and scaled to its own values so a step
@@ -197,31 +208,66 @@ export function NumbersAround({
         {
           id: `${placeCode}-before`,
           label: t("event.chartBefore", { place: focalSeries.name, year: pivot }),
-          points: draw(focalSeries.source.page, before),
+          points: draw(focalSeries, before),
         },
         {
           id: `${placeCode}-from`,
           label: t("event.chartFrom", { place: focalSeries.name, year: pivot }),
-          points: draw(focalSeries.source.page, from),
+          points: draw(focalSeries, from),
         },
       ].filter((x) => x.points.length > 0)
     : [];
   const peers = series
-    .filter((s) => s.code !== placeCode)
+    .filter((s) => beside.has(s.code))
     .map((s) => ({
       id: s.code,
       label: s.name,
-      points: draw(s.source.page, s.points.filter(inWindow)),
+      points: draw(s, s.points.filter(inWindow)),
     }))
     .filter((s) => s.points.length > 0);
   const showLater = comparison.some((row) => row.later !== null);
   const fmt = (p: { value: number } | null) =>
-    p ? chartValue(metric, p.value).toLocaleString(locale) : "—";
+    p ? formatFigure(chartValue(metric, p.value), locale, digits) : "—";
   const change = (v: number | null) =>
-    v === null ? "—" : `${v > 0 ? "+" : ""}${chartValue(metric, v).toLocaleString(locale)}`;
+    v === null ? "—" : `${v > 0 ? "+" : ""}${formatFigure(chartValue(metric, v), locale, digits)}`;
+  const table = (rows: readonly ComparisonRow[]) => (
+    <div className="overflow-x-auto">
+      <table className="w-full text-sm">
+        <caption className="mb-2 text-left text-fg-secondary">
+          {t("event.tableCaption", { metric: label, year: pivot })}
+        </caption>
+        <thead>
+          <tr className="text-left text-fg-tertiary">
+            <th className="py-1 pr-4 font-normal">{t("event.colPlace")}</th>
+            <th className="py-1 pr-4 text-right font-normal">{pivot - 1}</th>
+            <th className="py-1 pr-4 text-right font-normal">{pivot}</th>
+            {showLater && <th className="py-1 pr-4 text-right font-normal">{pivot + 3}</th>}
+            <th className="py-1 text-right font-normal">
+              {t("event.colChange", { from: pivot - 1, to: pivot })}
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((row) => (
+            <tr key={row.code} className="border-t border-subtle">
+              <th scope="row" className="py-1 pr-4 text-left font-normal text-fg-primary">
+                {row.name}
+                {row.focal && <span className="text-fg-tertiary"> ({t("event.focal")})</span>}
+              </th>
+              <td className="py-1 pr-4 text-right tabular-nums">{fmt(row.before)}</td>
+              <td className="py-1 pr-4 text-right tabular-nums">{fmt(row.at)}</td>
+              {showLater && <td className="py-1 pr-4 text-right tabular-nums">{fmt(row.later)}</td>}
+              <td className="py-1 text-right tabular-nums">{change(row.change)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
   return (
     <div className="space-y-4">
       <h3 className="text-base font-semibold text-fg-primary">{label}</h3>
+      <SanityPanel findings={chart.sanity} t={t} />
       <LineChart
         series={focal}
         unit={unit}
@@ -229,8 +275,7 @@ export function NumbersAround({
         yFrom="data"
         preliminaryLabel={t("metric.preliminary")}
         caption={t("event.numbersCaption", {
-          metric: label,
-          unit,
+          metric: unit ? `${label}, ${unit}` : label,
           from: window.from,
           to: window.to,
           year: pivot,
@@ -241,50 +286,21 @@ export function NumbersAround({
           series={peers}
           unit={unit}
           locale={locale}
-          yFrom="zero"
           preliminaryLabel={t("metric.preliminary")}
           caption={t("event.peersCaption", {
-            metric: label,
-            unit,
+            place: focalSeries?.name ?? "",
+            metric: unit ? `${label}, ${unit}` : label,
             from: window.from,
             to: window.to,
           })}
         />
       )}
-      <div className="overflow-x-auto">
-        <table className="w-full text-sm">
-          <caption className="mb-2 text-left text-fg-secondary">
-            {t("event.tableCaption", { metric: label, year: pivot })}
-          </caption>
-          <thead>
-            <tr className="text-left text-fg-tertiary">
-              <th className="py-1 pr-4 font-normal">{t("event.colPlace")}</th>
-              <th className="py-1 pr-4 text-right font-normal">{pivot - 1}</th>
-              <th className="py-1 pr-4 text-right font-normal">{pivot}</th>
-              {showLater && <th className="py-1 pr-4 text-right font-normal">{pivot + 3}</th>}
-              <th className="py-1 text-right font-normal">
-                {t("event.colChange", { from: pivot - 1, to: pivot })}
-              </th>
-            </tr>
-          </thead>
-          <tbody>
-            {comparison.map((row) => (
-              <tr key={row.code} className="border-t border-subtle">
-                <th scope="row" className="py-1 pr-4 text-left font-normal text-fg-primary">
-                  {row.name}
-                  {row.focal && <span className="text-fg-tertiary"> ({t("event.focal")})</span>}
-                </th>
-                <td className="py-1 pr-4 text-right tabular-nums">{fmt(row.before)}</td>
-                <td className="py-1 pr-4 text-right tabular-nums">{fmt(row.at)}</td>
-                {showLater && (
-                  <td className="py-1 pr-4 text-right tabular-nums">{fmt(row.later)}</td>
-                )}
-                <td className="py-1 text-right tabular-nums">{change(row.change)}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+      {table(comparison.filter((r) => r.focal || beside.has(r.code)))}
+      {comparison.length > beside.size + 1 && (
+        <Disclosure title={t("metric.rankAll", { count: comparison.length })}>
+          {table(comparison)}
+        </Disclosure>
+      )}
       {metric.statistic?.scope && (
         <p className="mb-0 text-sm text-fg-tertiary">
           {t("metric.scopeLabel")} {localized(metric.statistic.scope, locale)}

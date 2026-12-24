@@ -5,7 +5,9 @@ import type { Metric } from "@/lib/config/places/schema";
 import { localized } from "@/lib/places/place-view";
 import type { ScatterPoint } from "@/lib/statistics/compare";
 import { chartValue, metricPath } from "@/lib/statistics/present";
-import { unitLabel, type StatisticsTranslator } from "./shared";
+import type { SanityFinding } from "@/lib/statistics/sanity";
+import SanityPanel from "./sanity-panel";
+import { formatFigure, unitLabel, type StatisticsTranslator } from "./shared";
 import ScatterPlot from "./scatter-plot";
 
 interface CompareViewProps {
@@ -13,12 +15,24 @@ interface CompareViewProps {
   x: Metric | null;
   y: Metric | null;
   points: ScatterPoint[];
+  /** Decimals each measure is written with. */
+  digits: { x: number; y: number };
+  sanity: SanityFinding[];
   locale: Locale;
   t: StatisticsTranslator;
 }
 
 /** /statistics/compare: any two measures against each other, with the numbers in a table beneath. */
-export default function CompareView({ metrics, x, y, points, locale, t }: CompareViewProps) {
+export default function CompareView({
+  metrics,
+  x,
+  y,
+  points,
+  digits,
+  sanity,
+  locale,
+  t,
+}: CompareViewProps) {
   const name = (m: Metric) => {
     const unit = unitLabel(m, t);
     return `${localized(m.label, locale)}${unit ? `, ${unit}` : ""}`;
@@ -49,19 +63,21 @@ export default function CompareView({ metrics, x, y, points, locale, t }: Compar
             {t("compare.show")}
           </button>
         </form>
+        <SanityPanel findings={sanity} t={t} />
         {x && y && points.length > 0 ? (
           <ScatterPlot
             points={points}
             xLabel={name(x)}
             yLabel={name(y)}
-            fx={(v) => chartValue(x, v).toLocaleString(locale)}
-            fy={(v) => chartValue(y, v).toLocaleString(locale)}
+            fx={(v) => formatFigure(chartValue(x, v), locale, digits.x)}
+            fy={(v) => formatFigure(chartValue(y, v), locale, digits.y)}
             hrefOf={(p) => `${metricPath(x.key)}?p=${p.code}`}
             caption={t("compare.caption", {
               x: localized(x.label, locale),
               y: localized(y.label, locale),
             })}
             columns={{ place: t("event.colPlace"), year: t("metric.mapColYear") }}
+            tableTitle={t("compare.tableTitle")}
           />
         ) : (
           <p className="rounded-surface border border-default bg-surface-base p-6 text-fg-secondary">

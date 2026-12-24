@@ -1380,6 +1380,53 @@
       "interrupted": "回答被中断。请重试。"
     }
   },
+  "Assistant": {
+    "open": "就此页面提问",
+    "title": "就此页面提问",
+    "close": "关闭",
+    "placeholder": "提问或核对数字…",
+    "startersTitle": "您想核实什么？",
+    "starters": {
+      "data": {
+        "one": "这些数字说明了什么？",
+        "two": "这些数字来自哪里？",
+        "three": "这里有什么需要注意的？"
+      },
+      "page": {
+        "one": "这个页面简单来说讲了什么？",
+        "two": "这依据的是哪部法律？",
+        "three": "我怎样才能在这里改变些什么？"
+      },
+      "site": {
+        "one": "我可以用 {brand} 做什么？",
+        "two": "如何提议修改法律？",
+        "three": "一个团体如何在这里共同决策？"
+      }
+    },
+    "steps": {
+      "search": "正在阅读页面和来源",
+      "write": "正在撰写回答并核对每个数字"
+    },
+    "toolDetail": "{tool}：{detail}",
+    "tools": {
+      "search_catalog": "查找了统计数据",
+      "read_series": "阅读了一项统计",
+      "read_dimension": "阅读了一个主题",
+      "read_method": "阅读了排名的编制方法",
+      "read_gaps": "阅读了统计机构收集的内容",
+      "search_law": "检索了法律",
+      "find_page": "查找了合适的页面",
+      "web_search": "搜索了网络",
+      "web_read": "阅读了一个网页",
+      "other": "处理了问题"
+    },
+    "footnote": "回答来自此页面和 {brand} 的来源，每个数字都与之核对。页面文本会发送给作答的 AI 模型。",
+    "footnotePrivate": "回答来自 {brand} 公开的内容。您自己的页面内容不会被读取。",
+    "failed": "暂时无法回答。您的问题已保留：请重试。",
+    "rateLimited": "一次提问过多，请等几分钟。",
+    "unavailable": "免费 AI 模型暂时不可用。使用您自己的密钥即可立即提问。",
+    "unverified": "我写了回答，但无法与来源核对，因此不予显示。来源内容如下："
+  },
   "Chat": {
     "copy": "复制",
     "copied": "已复制",
@@ -1590,10 +1637,15 @@
       "placeShow": "显示",
       "placeCoverage": "{total}项指标中有{covered}项有数据。打开一项指标可查看各地的数据。",
       "placeAbove": "高于其他{others}个地点中的{above}%",
-      "placeNoFigure": "{place}暂无数据",
+      "placeNoFigure": "{place}暂无数据：",
       "axesOpen": "打开计算器",
       "placeHighest": "{of}个地点中最高",
-      "placeLowest": "{of}个地点中最低"
+      "placeLowest": "{of}个地点中最低",
+      "placeNoFigureShort": "{place}暂无数据",
+      "placeSearch": "输入地点名称",
+      "placeNone": "没有该名称且有数据的地点。",
+      "placeFar": "与其他所有地点相差甚远。比较之前，请先确认该数据统计的内容。",
+      "placeFarOpen": "统计的内容"
     },
     "metric": {
       "metaTitle": "{metric} · 统计",
@@ -1604,7 +1656,7 @@
       "fromLabel": "从",
       "toLabel": "到",
       "apply": "显示",
-      "chartCaption": "{metric}，{unit}，按年份。来源：{publisher}。",
+      "chartCaption": "{metric}，按年份。来源：{publisher}。",
       "noSeries": "所选地点没有数据。",
       "searchTitle": "未找到{place}的数据",
       "searchIntro": "读取于{date}。以下来源均没有{place}此序列的数据，Solon 也未加载任何数据。",
@@ -1615,7 +1667,6 @@
         "not_covered": "未涵盖{place}：",
         "related": "改为发布了相近的数据："
       },
-      "timelineCaption": "同一时期的法律和事件。标记表示某项关联法令的某个版本生效的日期，或一项有记录的事件。",
       "versionInForce": "{act}：新版本生效",
       "caveat": "法律修改后曲线发生变化，并不表明是法律导致了这一变化。在推断原因之前，请比较各地、阅读相关事件和定义。",
       "lawTitle": "所涉及的法律",
@@ -1646,8 +1697,6 @@
       "saveTitle": "保留此视图",
       "saveHint": "保存的视图会把这些地点和年份原样保存在一个永不改变的地址下，以便提案引用。",
       "save": "保存此视图",
-      "eventDecided": "{title}：已决定",
-      "eventEffective": "{title}：生效",
       "eventsTitle": "这些年间法律发生了什么",
       "eventsIntro": "每个事件都有自己的页面：法律有何改变、如何产生、各方立场如何，以及数字有何变化。",
       "eventOpen": "打开",
@@ -1705,7 +1754,8 @@
       "numbers": "显示数字，每个均附来源",
       "plainTitle": "这意味着什么",
       "carefulTitle": "需注意",
-      "eventsAllCount": "此指标的全部{count}个事件"
+      "eventsAllCount": "此指标的全部{count}个事件",
+      "versionsTitle": "{count, plural, other {这些年间法律有#个新版本}}"
     },
     "view": {
       "metaTitle": "已保存的视图 · {metric}",
@@ -1778,7 +1828,7 @@
       "numbersTitle": "数字有何变化",
       "chartBefore": "{place}，{year}年之前",
       "chartFrom": "{place}，自{year}年起",
-      "numbersCaption": "{metric}，{unit}，{from}至{to}。曲线分两段绘制：{year}年之前，以及自修改适用之年起。其刻度按自身数值设定。",
+      "numbersCaption": "{metric}，{from}至{to}。曲线分两段绘制：{year}年之前，以及自修改适用之年起。其刻度按自身数值设定。",
       "tableCaption": "{year}年前后的{metric}",
       "colPlace": "地点",
       "colChange": "变化 {from}→{to}",
@@ -1802,7 +1852,7 @@
       "suggest": "建议更正或其他来源",
       "suggestTitle": "对“{title}”的更正",
       "suggestBody": "事件：{url}\n需要更正或补充的内容：\n在何处读到（您打开过的页面）：\n",
-      "peersCaption": "{metric}，{unit}，{from}至{to}，Solon 收录的其他地点，各自使用自己的刻度。",
+      "peersCaption": "{metric}，{from}至{to}，变更前数据与{place}最接近的地点。",
       "communeResults": "各市镇的投票情况",
       "noNumbersPlain": "Solon 没有衡量这一点的序列。您可以在下方建议一个。"
     },
@@ -1840,7 +1890,8 @@
       "caption": "横轴为{x}，纵轴为{y}，每个地点一个点。",
       "empty": "尚无地点同时具有这两项指标。",
       "caveat": "位置相近的地点仅在这两项指标上相似。少数几个地点呈现的规律，并不能证明一件事导致了另一件事。",
-      "back": "返回全部统计"
+      "back": "返回全部统计",
+      "tableTitle": "各地点的数据"
     },
     "quality": {
       "title": "此序列是否适合解读？",
@@ -1878,7 +1929,8 @@
       "timeTitle": "一个地点随时间的变化",
       "timeCaption": "{place}：此维度中单位相同的各项指标，按年份。",
       "timeNote": "其他单位的指标在上方各自的图表中；此处没有任何图表使用第二条轴。",
-      "caveat": "一个层次的质量取决于其中的序列。某个层次没有序列时，该维度对此保持沉默，而不作猜测。"
+      "caveat": "一个层次的质量取决于其中的序列。某个层次没有序列时，该维度对此保持沉默，而不作猜测。",
+      "gapOpen": "各地点的差距"
     },
     "coded": {
       "title": "依据法律编码",
@@ -2058,7 +2110,8 @@
         "read_method": "阅读制定方式",
         "search_law": "在法律中搜索",
         "web_search": "在网上搜索",
-        "web_read": "阅读页面"
+        "web_read": "阅读页面",
+        "read_gaps": "阅读未统计的内容"
       },
       "sourcesTitle": "找到的来源",
       "reportTitle": "报告",
@@ -2298,7 +2351,8 @@
         "intro": "每一行都是发布机构自己的表格，凡发布了总数及其全部组成部分的国家和年份均会核查。",
         "expenditure": "政府支出：十项职能与总支出对照。",
         "revenue": "政府收入：八类收入与总收入对照。",
-        "result": "比较了{places}个国家的{compared}张表；{gaps, plural, =0 {全部相符，没有差额} one {#张不相符} other {#张不相符}}。"
+        "result": "比较了{places}个国家的{compared}张表；{gaps, plural, =0 {全部相符，没有差额} one {#张不相符} other {#张不相符}}。",
+        "gap": "{place}，{year}：总数为{total}，各部分之和为{sum}"
       },
       "pairs": {
         "title": "两家发布机构，同一数据",
@@ -2306,7 +2360,8 @@
         "government_expenditure": "政府总支出占国内生产总值的比例：经合组织与欧盟统计局对照。",
         "result": "比较了{places}个国家的{compared}个国家年度；其中{agreed}个在{within}范围内一致。",
         "independent": "两者各自独立收集该数据。",
-        "related": "两者并非相互独立：对于欧盟成员国，两者都基于同一套国民账户，因此一致只能说明双方都没有抄错数据。"
+        "related": "两者并非相互独立：对于欧盟成员国，两者都基于同一套国民账户，因此一致只能说明双方都没有抄错数据。",
+        "gap": "{place}，{year}：{a} 对 {b}"
       },
       "known": {
         "title": "迄今发现的发布机构错误",

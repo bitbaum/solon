@@ -6,6 +6,7 @@
  *   pnpm run law:text cantons [--authority zh] [--limit 200] [--dry-run]
  *   pnpm run law:text legilux [--limit 200] [--dry-run]   (Luxembourg: the register and each act's applicable text)
  *   pnpm run law:text riigiteataja [--limit 500] [--dry-run]   (Estonia: the national acts in force, and each one's text)
+ *   pnpm run law:text riigiteataja --authority ee0784 [--limit 500] [--dry-run]   (one of its cities: ee0784 Tallinn, ee0511 Narva)
  *   pnpm run law:text parliamentrso [--limit 60] [--term 2] [--dry-run]   (South Ossetia: the Parliament's register of acts, at the site's 90-second crawl-delay; --limit is listing pages, 10 acts each)
  *   pnpm run law:text presidentruo [--limit 30] [--dry-run]   (South Ossetia: the President's register of decrees, treaties and documents from the site's API, 100 a page)
  *   pnpm run law:text parliamentrso-text|presidentruo-text [--limit 50] [--act 89961,89934] [--stubs] [--dry-run]   (South Ossetia: the text of the acts the register holds, cut into articles; the Parliament's at its 90-second crawl-delay, the President's a second apart; a page that only links the act's Word file is read from the file, and --stubs reads again the acts held only as such a page)
@@ -56,7 +57,7 @@ import { importGii } from "@/lib/law/text/import-gii";
 import { importLexwork } from "@/lib/law/text/import-lexwork";
 import { refreshText } from "@/lib/law/text/refresh";
 import { verifyAuthority } from "@/lib/law/text/verify";
-import { FEDLEX, LILEX } from "@/lib/config/law";
+import { FEDLEX, LILEX, RIIGITEATAJA_LOCAL } from "@/lib/config/law";
 import { db } from "@/lib/db/client";
 import { defaultSnapshotStore } from "@/lib/places/importer/snapshots";
 import { importFedlexText } from "@/lib/law/text/import";
@@ -276,7 +277,14 @@ async function main(): Promise<number> {
     return report.failures.length > 0 ? 1 : 0;
   }
   if (sourceKey === "riigiteataja") {
+    const authority = flag("authority");
+    const municipality = RIIGITEATAJA_LOCAL.find((m) => m.authority === authority);
+    if (authority && !municipality) {
+      console.error(`--authority: one of ${RIIGITEATAJA_LOCAL.map((m) => m.authority).join(", ")}`);
+      return 2;
+    }
     const report = await importRiigiTeataja(db, {
+      municipality,
       limit: flag("limit") ? Number(flag("limit")) : undefined,
       snapshots: defaultSnapshotStore(),
       dryRun: args.includes("--dry-run"),

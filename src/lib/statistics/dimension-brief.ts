@@ -5,7 +5,7 @@
  * unit, what an empty layer still needs, and what the checks found.
  */
 import { localized } from "@/lib/places/place-view";
-import { metricPath } from "./present";
+import { byCode, metricPath } from "./present";
 import { reviewStatus } from "./records";
 import { DIMENSION_LAYERS } from "./dimensions";
 import { deltaOf, valueText, type BriefFact } from "./brief";
@@ -47,7 +47,7 @@ export function buildDimensionBrief(page: Page, locale: string, per100k?: string
       });
     }
     for (const { rubric, rows } of coded) {
-      for (const r of rows) {
+      for (const r of [...rows].sort((a, b) => (a.placeCode < b.placeCode ? -1 : 1))) {
         const point = rubric.scale.find((p) => p.value === r.body.value);
         facts.push({
           kind: "coded",
@@ -67,7 +67,7 @@ export function buildDimensionBrief(page: Page, locale: string, per100k?: string
       }
     }
     for (const m of here) {
-      for (const s of m.series) {
+      for (const s of byCode(m.series)) {
         const p = s.points.at(-1);
         if (!p) continue;
         facts.push({
@@ -87,7 +87,7 @@ export function buildDimensionBrief(page: Page, locale: string, per100k?: string
   }
 
   if (page.x && page.y && page.x !== page.y) {
-    for (const g of page.gaps) {
+    for (const g of byCode(page.gaps)) {
       facts.push({
         kind: "gap",
         params: {

@@ -24,7 +24,7 @@ size (21,728 federal and cantonal texts in force, as LexFind counts them on
 - [x] Federal text from Fedlex, every act in force, loaded in production; read again by the law sync {#law-federal}
 - [x] Liechtenstein text from gesetze.li, every act, loaded in production. Each act is dated by the day it was read, not yet by the in-force date Lilex prints beside each of its dated versions {#law-li}
 - [x] Cantonal text for all 26 cantons and the intercantonal agreements, loaded in production. Zürich is read from the canton's own publication with the canton's in-force date; the other 25 from each act's document, cut into articles and dated by the day it was read, until each has a reader of its own {#law-cantons}
-- [x] The law sync on a clock: every Sunday it reads every publisher again, Wyoming included, so what Solon holds stays current without anyone running it (`/law/coverage` shows the date) {#law-sync-clock}
+- [ ] The law sync on a clock (built, and switched off since mid-November 2026, see "The weekly refresh back on" below): every Sunday it reads every publisher again, Wyoming included, so what Solon holds stays current without anyone running it (`/law/coverage` shows the date) {#law-sync-clock}
 - [x] Places data kept in the repository imported after every deploy, when its bytes changed: an edited tariff reaches the site by itself {#places-data-auto}
 - [x] Acts can be found and read on Solon itself, with the publisher's link, the page each copy was read from and its hash {#law-reading}
 - [x] Search over the text of the provisions in force, ranked, each hit citing its act, anchor, publisher's page and hash; the first piece of the retrieval layer for the assistants {#law-search}
@@ -165,7 +165,8 @@ use.
 - [ ] The places' and the law's data model without Swiss assumptions: a new country is configuration and an adapter, not a change to the schema {#law-world-model}
 - [x] Estonia's national law in force, read from Riigi Teataja (the State Gazette): the register from its public search, each act's text from the gazette's own XML with the day it took effect, read again every week {#law-ee}
 - [x] Estonia's counties and municipalities as places, by their EHAK codes (Statistics Estonia and the Land Board, EHAK2026v1) {#places-ee}
-- [ ] Estonia's municipalities' own regulations, which the same register lists {#law-ee-local}
+- [x] A reader for an Estonian municipality's own regulations, by the body that issued them, with the residents' initiative that changes them (KOKS § 32); Tallinn and Narva are listed {#law-ee-local}
+- [ ] Tallinn's and Narva's 1,047 regulations loaded in production, then Estonia's other 77 municipalities, one line each {#law-ee-local-load}
 - [x] The European Union as the layer above its members: an authority whose law applies in each of its 27 member states, so Estonia's and Luxembourg's pages and questions include it, the way a canton's include the Confederation. The atlas draws no shape for it (a union is not a country in Natural Earth); its law is reached from each member it holds {#law-eu-layer}
 - [ ] The European Union's regulations and directives in force (tens of thousands of acts): the register from the Publications Office's Cellar SPARQL endpoint a year at a time, named by CELEX number and titled in English; each act's English text from EUR-Lex as HTML, the latest consolidated version that has begun or else the act as the Official Journal published it, dated by the day the publisher states, cut into its preamble, articles and annexes under EUR-Lex's anchors (`art_1`, `anx_I`); reuse under Commission Decision 2011/833/EU with its notice; safe to stop and rerun in batches, read again every week. Built and tested against excerpts in the publishers' shapes, because neither host answered the sandbox it was written in; the server's dry run against the live hosts and the production load are not done (`law-text.yml`, source `eurlex`) {#law-eu}
 - [x] Austria's federal law in force, read from the Federal Chancellery's RIS (Rechtsinformationssystem des Bundes) through its Open Government Data API (v2.6, application `BrKons`): the register of 10,681 consolidated acts (statutes, constitutional laws, ordinances, notices, treaties), each once by its Gesetzesnummer with its Kurztitel, listed in a hundred-document pages; each act's whole consolidated German text from the RIS's page, cut into its sections (`§ 4`), articles (`Art. 7`, `Art. 2 § 4`) and annexes (`Anlage 1`) under the RIS's own markers, dated by the latest day a section took effect; CC BY 4.0 with the RIS's notice on the act page; safe to stop and rerun in batches (`law-text.yml`, source `ris`). The reader is verified against the live API by dry runs on Solon's server (2026-11-08: the whole register listed, and no failure in a sample of 60 acts nor in the ABGB, ASVG, B-VG, DSG, EStG, StGB, MRG and UStG, the ABGB cut into 1,380 provisions and the B-VG into 223 with its annex); the production load is the next item {#law-at}
@@ -303,6 +304,24 @@ Tier 1, the first list
       Chaux-de-Fonds are blocked: both publish their lists with scripts, and
       each needs its own reader. Basel is a canton and is covered as one.
 
+Tier 1b, the places the owner named on 2026-12-24 (`docs/research/2026-12-owner-places-sizing.md`),
+cheapest first. Zürich, Zug, Lugano and Vaduz are read, with their canton and country.
+- [ ] Tallinn and Narva: 816 and 231 regulations; reader built, to be loaded
+- [ ] Vladikavkaz's and Tskhinval's charters, with the routes they give residents
+- [ ] Uruguay, by law number from IMPO (about 11,000 laws, one request every ten seconds); then
+      Montevideo, whose digest refuses Solon's reader, so its office is asked first
+- [ ] Kazakhstan, from Adilet; then the Astana International Financial Centre and its court, whose
+      texts reserve all rights
+- [ ] Ireland: 4,047 Acts as XML (CC BY 4.0), then the 588 revised ones
+- [ ] Andorra from its gazette, then Monaco from Légimonaco once its terms are confirmed
+- [ ] Singapore: one try inside the hours its terms allow (3 to 7 in the morning there), else asked
+- [ ] The Emirates (Dubai first), DIFC and ADGM with their courts: their terms forbid copying, so
+      each needs written permission before a reader is built
+- [ ] A free zone that sets aside part of the law above it, as a place: a design first
+- [ ] Argentina's laws (about 30,000), then the City of Buenos Aires; the Falkland Islands once
+      their terms are confirmed
+- [ ] Liberland, each text marked as in force or draft
+
 Tier 2, the large legal systems around them
 - [ ] European Union: 7,103 of 17,615. Measured about 470 acts an hour, so about
       a day. The newest consolidated texts answer "not found" until published,
@@ -326,11 +345,15 @@ Tier 3, the mission jurisdictions: unsized, each needs its sizing note first
       (the warrant-article route is already recorded). Many municipal codes sit
       with commercial hosts (Municode, American Legal Publishing); sized
       county by county, and only for places a group on Solon asks about.
-- [ ] Microstates, DIFC and ADGM, Singapore, charter cities: each after its
+- [ ] Other microstates and charter cities: each after its
       sizing note, in the order the owner sets.
 
 **Not scheduled:** every country, state or city not listed above. They are added
 only when the owner asks, and the first step is always its sizing note.
+
+- [ ] **The weekly refresh back on.** `law-sync.yml`, which reads every publisher again on Sundays, was
+switched off by hand and last ran on 2026-11-15, as were the workflows that load places and law. Until it is
+back, what Solon holds is the law as of mid-November.
 
 **Known gaps in what is already loaded:** Bern and La Chaux-de-Fonds (above);
 Germany's 167 acts without text; Estonia's 418; Fribourg's 8, Zürich's 17,
@@ -519,6 +542,10 @@ to add content is `docs/development/adding-statistics.md`.
 - [x] Links from a series to the law it is about, each with why and the page it was checked on, written into an append-only record where a change or a removal is a new row: the federal income tax tariff (DBG Art. 36), Estonia's income tax rate (TuMS § 4) and Swiss intentional killing (StGB Art. 111) {#stats-law-links}
 - [ ] Enforcement as an attributed assertion beside the statute, never in it: rates where measured, practice where described, with evidence. The record and the page's section are built; no statement is loaded yet, because each needs a source someone read {#stats-enforcement}
 - [x] Law events: what changed in the law in its own words (before and after), how it came about step by step, how each body voted by party, who initiated, sponsored, recommended and opposed it, and what was claimed or criticised, kept apart from what happened, each line with the page it was read on. Five are loaded: Estonia's tax rate 20% to 22% (2023), the US Tax Cuts and Jobs Act (2017), two Swiss firearms ballots (2011, 2019) and Kennesaw's gun ordinance (1982), at `/statistics/events`. Law versions of linked acts are marked on the timeline too {#stats-events}
+- [x] Every figure names the publisher it was read from, year by year, on the page and in downloads; one rule for impossible figures on every page; a figure far from every other place's marked to look at twice; pages that can be read with 200 places on them {#stats-checkable}
+- [x] Population, area, GDP, unemployment and life expectancy for every country the World Bank covers {#stats-country-facts}
+- [x] An assistant beside every page, typed or spoken, that reads the page and Solon's data and shows an answer only when every number in it is in its sources {#stats-assistant}
+- [ ] A link from each figure to the publisher's narrowest page for it (Eurostat and the governance indicators open their dataset today) {#stats-source-links}
 - [x] First series loaded with sources: top statutory income tax rate, government expenditure and tax revenue with all levels of government counted (OECD), central government's share of all tax revenue (OECD), government consumption and intentional homicides per 100,000 (World Bank) {#stats-first}
 - [ ] The tax wedge, credited components of published freedom indexes where their licence allows, and a first enforcement proxy {#stats-first-more}
 - [x] A map coloured by any statistic, on the atlas's renderer, with the values in a table and a panel for each place; it colours the four countries Solon holds and every country added later without changes {#stats-map}

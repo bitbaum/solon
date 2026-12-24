@@ -37,6 +37,8 @@ export const ASSISTANT_LIMITS = {
   mcp: 300,
   stats: 12,
   research: 4,
+  /** The assistant on every page: a conversation, not a burst. */
+  assistant: 15,
   translate: 60,
   /** The model sheet checks a key as it is pasted: a few per key, never hundreds. */
   modelCheck: 30,

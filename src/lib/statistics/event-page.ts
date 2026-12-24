@@ -5,7 +5,15 @@
  */
 import type { PlacesConfig } from "@/lib/config/places/schema";
 import type { Database } from "@/lib/db/client";
-import { compareAround, findStatistic, windowAround, type ComparisonRow } from "./present";
+import {
+  byCode,
+  compareAround,
+  findStatistic,
+  nearestPlaces,
+  windowAround,
+  type ComparisonRow,
+} from "./present";
+import { screenMetric, type SanityFinding } from "./sanity";
 import {
   actFor,
   loadEvents,
@@ -20,7 +28,11 @@ export interface EventChart {
   metric: Metric;
   series: PlaceSeries[];
   comparison: ComparisonRow[];
+  /** The places drawn beside the event's own: those whose figure was closest to its before the change. */
+  peers: string[];
   window: { from: number; to: number };
+  /** What the checks held back or doubt of the figures drawn. */
+  sanity: SanityFinding[];
 }
 
 /** The year a chart pivots on: the first year the change applies, else the year of the decision. */
@@ -41,16 +53,28 @@ export async function loadEventPage(
   for (const key of event.body.series) {
     const metric = findStatistic(config, key);
     if (!metric) continue;
-    const series = loaded.get(key) ?? [];
+    const screened = screenMetric(metric, byCode(loaded.get(key) ?? []));
+    const series = [...screened.series].sort((a, b) => a.name.localeCompare(b.name, locale));
     const own = series.find((s) => s.code === event.placeCode);
     const window = windowAround(series, pivot);
     // A vote of 1891 has no figure near it in a series that begins in 1995: nothing to chart.
     if (!own?.points.some((p) => p.year >= window.from && p.year <= window.to)) continue;
+    const comparison = compareAround(series, event.placeCode, pivot);
+    const peers = nearestPlaces(comparison);
+    const drawn = new Set(
+      series.filter((s) => s === own || peers.includes(s.code)).map((s) => s.name),
+    );
     charts.push({
       metric,
       series,
-      comparison: compareAround(series, event.placeCode, pivot),
+      comparison,
+      peers,
       window,
+      sanity: screened.findings.filter(
+        (f) =>
+          f.places.some((n) => drawn.has(n)) &&
+          f.years.some((y) => y >= window.from && y <= window.to),
+      ),
     });
   }
   const act = await actFor(db, event.body.act, locale);

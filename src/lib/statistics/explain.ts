@@ -150,7 +150,12 @@ export interface ExplanationCheck {
  * contains (small whole numbers excepted, as counts and ordinals), every handle
  * one that exists, a handle in every paragraph, no verdict words.
  */
-export function checkExplanation(text: string, facts: readonly BriefFact[]): ExplanationCheck {
+export function checkExplanation(
+  text: string,
+  facts: readonly BriefFact[],
+  /** The reader's own words: a figure they name may be repeated, to say whether the facts hold it. */
+  asked = "",
+): ExplanationCheck {
   const problems: string[] = [];
   const ids = new Set(facts.map((f) => f.id));
   const allowed = new Set<number>();
@@ -158,6 +163,7 @@ export function checkExplanation(text: string, facts: readonly BriefFact[]): Exp
     for (const token of numbersIn(factText(f)))
       for (const n of numberReadings(token)) allowed.add(n);
   }
+  for (const token of numbersIn(asked)) for (const n of numberReadings(token)) allowed.add(n);
 
   const cited: string[] = [];
   const handle = /\[\s*(F\d+(?:\s*,\s*F\d+)*)\s*\]/g;

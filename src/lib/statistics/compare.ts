@@ -44,6 +44,56 @@ export function scatterPoints(
   return out.sort((a, b) => a.name.localeCompare(b.name));
 }
 
+/** A point where the plot draws it, in per cent of the plot's width and height. */
+export interface PlacedPoint {
+  code: string;
+  name: string;
+  left: number;
+  top: number;
+}
+
+/** A letter's width and a line's height, in per cent of a plot about 700 by 290 CSS px. */
+const LETTER = 1.15;
+const LINE = 8;
+
+/**
+ * The points a scatter names at rest: the place the page is about, then the ones farthest from
+ * the middle, each only where its name covers neither a name already placed nor leaves the plot
+ * unreadable. The rest name themselves when pointed at.
+ */
+export function labelledPoints(
+  points: readonly PlacedPoint[],
+  focus: string | null = null,
+  cap = 14,
+): Set<string> {
+  const middle = (of: (p: PlacedPoint) => number) =>
+    points.map(of).sort((a, b) => a - b)[Math.floor(points.length / 2)] ?? 50;
+  const [mx, my] = [middle((p) => p.left), middle((p) => p.top)];
+  const far = (p: PlacedPoint) => Math.hypot(p.left - mx, p.top - my);
+  const order = [...points].sort(
+    (a, b) =>
+      Number(b.code === focus) - Number(a.code === focus) ||
+      far(b) - far(a) ||
+      (a.code < b.code ? -1 : 1),
+  );
+  const placed: { from: number; to: number; top: number }[] = [];
+  const out = new Set<string>();
+  for (const p of order) {
+    if (out.size >= cap) break;
+    // Drawn to the left of a point near the right edge, as the plot does.
+    const width = 2 + p.name.length * LETTER;
+    const from = p.left > 70 ? p.left - width : p.left;
+    const box = { from, to: from + width, top: p.top };
+    const clash = placed.some(
+      (q) => Math.abs(q.top - box.top) < LINE && box.from < q.to && q.from < box.to,
+    );
+    if (clash) continue;
+    placed.push(box);
+    out.add(p.code);
+  }
+  return out;
+}
+
 export interface ParallelColumn {
   metric: string;
   min: number;

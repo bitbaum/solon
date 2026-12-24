@@ -78,6 +78,8 @@ jobs:
           step "zhlex"                  $PNPM run law:text zhlex --limit 500
           step "wyoming"                $PNPM run law:text wyoleg --again
           step "estonia"                $PNPM run law:text riigiteataja --limit 3000
+          step "tallinn"                $PNPM run law:text riigiteataja --authority ee0784 --limit 1000
+          step "narva"                  $PNPM run law:text riigiteataja --authority ee0511 --limit 500
           step "european union"         $PNPM run law:text eurlex --limit 1500
           step "germany"                $PNPM run law:text gii --limit 3000
           step "russia (register)"      $PNPM run law:text pravo-gov-ru

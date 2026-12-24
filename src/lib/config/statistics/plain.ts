@@ -655,4 +655,100 @@ export const PLAIN: Readonly<Record<string, PlainWords>> = {
       ru: "Там, где многие работают, но живут в другом месте, показатель высок: их продукция учитывается там, но они не входят в число жителей, на которое делят. Это не доход людей, которые там живут.",
     },
   },
+  "population.mid_year": {
+    plain: {
+      en: "How many people live in the country, estimated for the middle of the year.",
+      de: "Wie viele Menschen im Land leben, geschätzt für die Jahresmitte.",
+      fr: "Combien de personnes vivent dans le pays, estimé pour le milieu de l'année.",
+      it: "Quante persone vivono nel paese, stimate per la metà dell'anno.",
+      ru: "Сколько людей живёт в стране, по оценке на середину года.",
+    },
+    careful: {
+      en: "It is an estimate. A country's own statistical office counts on another day and by its own rules, so its figure differs.",
+      de: "Es ist eine Schätzung. Das statistische Amt eines Landes zählt an einem anderen Tag und nach eigenen Regeln; seine Zahl weicht deshalb ab.",
+      fr: "C'est une estimation. L'office statistique d'un pays compte à une autre date et selon ses propres règles ; son chiffre diffère donc.",
+      it: "È una stima. L'istituto statistico di un paese conta in un altro giorno e con regole proprie, quindi il suo dato è diverso.",
+      ru: "Это оценка. Статистическая служба страны считает на другую дату и по своим правилам, поэтому её цифра отличается.",
+    },
+  },
+  "geography.surface_area": {
+    plain: {
+      en: "How large the country is, lakes and rivers included.",
+      de: "Wie gross das Land ist, Seen und Flüsse eingeschlossen.",
+      fr: "La taille du pays, lacs et rivières compris.",
+      it: "Quanto è grande il paese, laghi e fiumi compresi.",
+      ru: "Размер страны, включая озёра и реки.",
+    },
+    careful: {
+      en: "A disputed border gives different areas depending on who measures. This is the figure the FAO reports.",
+      de: "Bei einer umstrittenen Grenze hängt die Fläche davon ab, wer misst. Dies ist die Zahl, welche die FAO meldet.",
+      fr: "Quand une frontière est contestée, la superficie dépend de qui la mesure. Ce chiffre est celui que la FAO communique.",
+      it: "Con un confine conteso la superficie dipende da chi misura. Questo è il dato comunicato dalla FAO.",
+      ru: "При спорной границе площадь зависит от того, кто измеряет. Это цифра, которую сообщает ФАО.",
+    },
+  },
+  "economy.gdp_usd": {
+    plain: {
+      en: "How much the economy of the country produces in a year, in US dollars so that countries can be set side by side.",
+      de: "Wie viel die Wirtschaft des Landes in einem Jahr herstellt, in US-Dollar, damit sich Länder nebeneinanderstellen lassen.",
+      fr: "Ce que l'économie du pays produit en une année, en dollars américains pour pouvoir placer les pays côte à côte.",
+      it: "Quanto produce l'economia del paese in un anno, in dollari USA per poter affiancare i paesi.",
+      ru: "Сколько экономика страны производит за год, в долларах США, чтобы страны можно было сопоставить.",
+    },
+    careful: {
+      en: "It moves with the exchange rate and with prices: a stronger currency or inflation raises it even when nothing more is produced.",
+      de: "Es bewegt sich mit dem Wechselkurs und den Preisen: Eine stärkere Währung oder Teuerung erhöht es, auch wenn nicht mehr produziert wird.",
+      fr: "Il varie avec le taux de change et les prix : une monnaie plus forte ou l'inflation l'augmentent même si l'on ne produit pas davantage.",
+      it: "Si muove con il cambio e con i prezzi: una valuta più forte o l'inflazione lo alzano anche se non si produce di più.",
+      ru: "Он меняется вместе с курсом валюты и ценами: укрепление валюты или инфляция повышают его, даже если производится не больше.",
+    },
+  },
+  "economy.gdp_per_head_usd": {
+    plain: {
+      en: "How much the country produces for each person living there. It is not what each person earns.",
+      de: "Wie viel das Land je Einwohner herstellt. Es ist nicht, was jeder verdient.",
+      fr: "Ce que le pays produit par personne qui y vit. Ce n'est pas ce que chacun gagne.",
+      it: "Quanto produce il paese per ogni persona che vi abita. Non è quanto guadagna ciascuno.",
+      ru: "Сколько страна производит на каждого жителя. Это не то, сколько зарабатывает каждый.",
+    },
+    careful: {
+      en: "Small countries where many commuters or foreign companies produce, such as Monaco or Luxembourg, stand very high. It also moves with the exchange rate.",
+      de: "Kleine Länder, in denen viele Pendler oder ausländische Firmen produzieren, etwa Monaco oder Luxemburg, stehen sehr hoch. Es bewegt sich auch mit dem Wechselkurs.",
+      fr: "Les petits pays où produisent beaucoup de frontaliers ou d'entreprises étrangères, comme Monaco ou le Luxembourg, se placent très haut. Il varie aussi avec le taux de change.",
+      it: "I piccoli paesi dove producono molti frontalieri o imprese estere, come Monaco o il Lussemburgo, stanno molto in alto. Si muove anche con il cambio.",
+      ru: "Небольшие страны, где работает много приезжающих или иностранных компаний, например Монако или Люксембург, стоят очень высоко. Показатель меняется и вместе с курсом валюты.",
+    },
+  },
+  "economy.unemployment": {
+    plain: {
+      en: "Of the people who work or look for work, how many have none.",
+      de: "Wie viele von denen, die arbeiten oder Arbeit suchen, keine haben.",
+      fr: "Parmi les personnes qui travaillent ou cherchent du travail, la part de celles qui n'en ont pas.",
+      it: "Quante persone, tra chi lavora o cerca lavoro, non ne hanno.",
+      ru: "Сколько людей из тех, кто работает или ищет работу, её не имеют.",
+    },
+    careful: {
+      en: "It is modelled so that countries compare, and differs from the rate a country announces itself. People who have stopped looking are not counted.",
+      de: "Sie ist modelliert, damit sich Länder vergleichen lassen, und weicht von der Quote ab, die ein Land selbst bekannt gibt. Wer nicht mehr sucht, wird nicht gezählt.",
+      fr: "Il est modélisé pour que les pays se comparent et diffère du taux qu'un pays annonce lui-même. Ceux qui ont cessé de chercher ne sont pas comptés.",
+      it: "È modellata perché i paesi si possano confrontare e differisce dal tasso che un paese annuncia da sé. Chi ha smesso di cercare non è contato.",
+      ru: "Она рассчитана по модели, чтобы страны можно было сравнивать, и отличается от уровня, который объявляет сама страна. Те, кто перестал искать работу, не учитываются.",
+    },
+  },
+  "population.life_expectancy": {
+    plain: {
+      en: "How long people live, going by the deaths of one year.",
+      de: "Wie lange Menschen leben, gemessen an den Todesfällen eines Jahres.",
+      fr: "Combien de temps vivent les gens, d'après les décès d'une année.",
+      it: "Quanto vivono le persone, in base ai decessi di un anno.",
+      ru: "Как долго живут люди, судя по смертям одного года.",
+    },
+    careful: {
+      en: "A war, an epidemic or many deaths of children pulls it down for that year. It does not predict how long anyone born then will live.",
+      de: "Ein Krieg, eine Epidemie oder viele Todesfälle von Kindern drücken sie in dem Jahr. Sie sagt nicht voraus, wie lange jemand lebt, der dann geboren wird.",
+      fr: "Une guerre, une épidémie ou de nombreux décès d'enfants la font baisser cette année-là. Elle ne prédit pas la durée de vie de ceux qui naissent alors.",
+      it: "Una guerra, un'epidemia o molti decessi di bambini la abbassano in quell'anno. Non predice quanto vivrà chi nasce allora.",
+      ru: "Война, эпидемия или много детских смертей снижают её в этот год. Она не предсказывает, сколько проживёт родившийся тогда человек.",
+    },
+  },
 };

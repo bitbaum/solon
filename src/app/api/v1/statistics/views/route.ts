@@ -21,19 +21,26 @@ export async function POST(req: Request) {
     : await req.formData().catch(() => null);
   let raw: unknown;
   let locale = toLocale("en");
+  // A reader who pressed a button is never shown JSON: they land on the statistics again.
+  const back = () =>
+    NextResponse.redirect(new URL(getPathname({ href: "/statistics", locale }), req.url), 303);
   try {
     if (form) {
+      locale = toLocale(
+        String(form.get("locale") ?? new URL(req.url).searchParams.get("locale") ?? "en"),
+      );
       raw = JSON.parse(String(form.get("spec") ?? ""));
-      locale = toLocale(String(form.get("locale") ?? "en"));
     } else {
       raw = ((await req.json()) as { spec?: unknown }).spec;
     }
   } catch {
-    return NextResponse.json({ error: "spec is not JSON" }, { status: 400 });
+    return form ? back() : NextResponse.json({ error: "spec is not JSON" }, { status: 400 });
   }
   const parsed = viewSpecSchema.safeParse(raw);
   if (!parsed.success || !findStatistic(placesConfig, parsed.data.metric)) {
-    return NextResponse.json({ error: "not a view of a statistic" }, { status: 400 });
+    return form
+      ? back()
+      : NextResponse.json({ error: "not a view of a statistic" }, { status: 400 });
   }
   const sha256 = await saveView(db, parsed.data, (await auth())?.actorId ?? null);
   const path = getPathname({ href: viewPath(sha256), locale });

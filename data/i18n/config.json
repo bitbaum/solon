@@ -6898,5 +6898,155 @@
     "zh": "联邦州、县和市镇：奥地利统计局（Statistik Austria），data.statistik.gv.at，CC BY 4.0；克罗地亚语和匈牙利语名称：《少数民族法》（Volksgruppengesetz）附件1；其他语言名称：Wikidata（CC0）",
     "ja": "州、郡、基礎自治体:オーストリア統計局(Statistik Austria)、data.statistik.gv.at、CC BY 4.0、クロアチア語・ハンガリー語の名称:民族集団法(Volksgruppengesetz)附表1、他言語の名称:Wikidata(CC0)",
     "ko": "주, 군, 기초자치단체: 오스트리아 통계청(Statistik Austria), data.statistik.gv.at, CC BY 4.0; 크로아티아어·헝가리어 명칭: 민족집단법(Volksgruppengesetz) 부속서 1; 다른 언어 명칭: Wikidata(CC0)"
+  },
+  "The whole country, every region included. It says nothing about how the figure differs inside it.": {
+    "zh": "整个国家，包括所有地区。该数据不反映国内的差异。",
+    "ja": "すべての地域を含む国全体。国内での違いについては何も示しません。",
+    "ko": "모든 지역을 포함한 나라 전체입니다. 나라 안의 차이에 대해서는 말해 주지 않습니다."
+  },
+  "People, land and economy": {
+    "zh": "人口、土地与经济",
+    "ja": "人口・国土・経済",
+    "ko": "인구, 국토, 경제"
+  },
+  "Total government expenditure": {
+    "zh": "政府总支出",
+    "ja": "政府支出の合計",
+    "ko": "정부 총지출"
+  },
+  "Everything general government spent, in per cent of GDP, on the United Nations' Classification of the Functions of Government (COFOG) as Eurostat publishes it.": {
+    "zh": "一般政府的全部支出占国内生产总值的百分比，依据联合国政府职能分类（COFOG），由欧盟统计局公布。",
+    "ja": "一般政府のすべての支出の対GDP比。国連の政府機能分類（COFOG）に基づき、Eurostatが公表するものです。",
+    "ko": "일반정부의 모든 지출을 GDP 대비 백분율로 나타낸 것으로, 유엔 정부기능분류(COFOG)에 따라 Eurostat이 발표합니다."
+  },
+  "Population (mid-year estimate)": {
+    "zh": "人口（年中估计）",
+    "ja": "人口（年央推計）",
+    "ko": "인구(연중 추정)"
+  },
+  "All residents of the country, whatever their legal status or citizenship. The values are mid-year estimates, as the World Bank publishes them.": {
+    "zh": "该国的所有居民，不论其法律身份或国籍。数值为世界银行公布的年中估计值。",
+    "ja": "法的地位や国籍を問わず、その国のすべての居住者。数値は世界銀行が公表する年央の推計値です。",
+    "ko": "법적 지위나 국적과 관계없이 그 나라의 모든 거주자입니다. 값은 세계은행이 발표하는 연중 추정치입니다."
+  },
+  "How many people live in the country, estimated for the middle of the year.": {
+    "zh": "年中估计居住在该国的人数。",
+    "ja": "その国に住む人の数を、年の中ごろについて推計したもの。",
+    "ko": "그 나라에 사는 사람의 수를 연중 시점으로 추정한 값입니다."
+  },
+  "It is an estimate. A country's own statistical office counts on another day and by its own rules, so its figure differs.": {
+    "zh": "这是估计值。各国统计局的统计日期和规则不同，因此其数字会有差异。",
+    "ja": "これは推計です。各国の統計機関は別の日に独自の規則で数えるため、数値は異なります。",
+    "ko": "이것은 추정치입니다. 각국 통계청은 다른 날짜에 자체 규칙으로 집계하므로 수치가 다릅니다."
+  },
+  "Surface area (km²)": {
+    "zh": "国土总面积（平方公里）",
+    "ja": "総面積（km²）",
+    "ko": "총면적(km²)"
+  },
+  "The country's total area in square kilometres, including inland waters and some coastal waterways, as the FAO reports it and the World Bank publishes it.": {
+    "zh": "该国总面积（平方公里），包括内陆水域和部分沿海水道，由粮农组织提供、世界银行公布。",
+    "ja": "内水と一部の沿岸水路を含む、平方キロメートル単位の国の総面積。FAOの報告を世界銀行が公表したものです。",
+    "ko": "내수면과 일부 연안 수로를 포함한 나라의 총면적(제곱킬로미터)으로, FAO가 보고하고 세계은행이 발표합니다."
+  },
+  "How large the country is, lakes and rivers included.": {
+    "zh": "该国有多大，包括湖泊和河流。",
+    "ja": "湖や川を含む、国の広さ。",
+    "ko": "호수와 강을 포함한 나라의 크기입니다."
+  },
+  "A disputed border gives different areas depending on who measures. This is the figure the FAO reports.": {
+    "zh": "边界有争议时，面积因测量者而异。这是粮农组织报告的数字。",
+    "ja": "国境に争いがあると、測る主体によって面積は変わります。これはFAOが報告する数値です。",
+    "ko": "국경 분쟁이 있으면 측정하는 쪽에 따라 면적이 다릅니다. 이것은 FAO가 보고한 수치입니다."
+  },
+  "Gross domestic product (million US dollars)": {
+    "zh": "国内生产总值（百万美元）",
+    "ja": "国内総生産（百万米ドル）",
+    "ko": "국내총생산(백만 미국 달러)"
+  },
+  "The total income earned through the production of goods and services in the country in a year, at that year's prices, in million US dollars.": {
+    "zh": "一年内该国生产商品和服务所获得的总收入，按当年价格计算，单位为百万美元。",
+    "ja": "1年間に国内で財とサービスの生産から得られた所得の合計。その年の価格で、単位は百万米ドルです。",
+    "ko": "한 해 동안 그 나라에서 재화와 서비스를 생산하여 얻은 총소득으로, 그해 가격 기준이며 단위는 백만 미국 달러입니다."
+  },
+  "How much the economy of the country produces in a year, in US dollars so that countries can be set side by side.": {
+    "zh": "该国经济一年的产出，以美元表示，便于各国对照。",
+    "ja": "その国の経済が1年に生み出す額。国どうしを並べられるように米ドルで示します。",
+    "ko": "그 나라 경제가 한 해에 생산하는 양으로, 나라끼리 나란히 볼 수 있도록 미국 달러로 나타냅니다."
+  },
+  "It moves with the exchange rate and with prices: a stronger currency or inflation raises it even when nothing more is produced.": {
+    "zh": "它随汇率和价格变动：即使产量没有增加，货币升值或通货膨胀也会使其上升。",
+    "ja": "為替レートと物価によって動きます。生産が増えなくても、通貨高やインフレで上がります。",
+    "ko": "환율과 물가에 따라 움직입니다. 생산이 늘지 않아도 통화 강세나 인플레이션이면 올라갑니다."
+  },
+  "GDP per inhabitant (US dollars)": {
+    "zh": "人均国内生产总值（美元）",
+    "ja": "1人当たりGDP（米ドル）",
+    "ko": "1인당 GDP(미국 달러)"
+  },
+  "Gross domestic product divided by the population, at each year's prices, in US dollars.": {
+    "zh": "国内生产总值除以人口，按各年价格计算，单位为美元。",
+    "ja": "国内総生産を人口で割った値。各年の価格で、単位は米ドルです。",
+    "ko": "국내총생산을 인구로 나눈 값으로, 각 연도 가격 기준이며 단위는 미국 달러입니다."
+  },
+  "How much the country produces for each person living there. It is not what each person earns.": {
+    "zh": "该国按每位居民计算的产出，并不是每个人的收入。",
+    "ja": "その国が住民1人当たりに生み出す額。1人ひとりの収入ではありません。",
+    "ko": "그 나라가 주민 한 사람당 생산하는 양입니다. 각자가 버는 돈이 아닙니다."
+  },
+  "Small countries where many commuters or foreign companies produce, such as Monaco or Luxembourg, stand very high. It also moves with the exchange rate.": {
+    "zh": "有大量跨境通勤者或外国公司从事生产的小国（如摩纳哥、卢森堡）数值很高。它也随汇率变动。",
+    "ja": "モナコやルクセンブルクのように、越境通勤者や外国企業が多く生産する小国では非常に高くなります。為替レートによっても動きます。",
+    "ko": "모나코나 룩셈부르크처럼 통근자나 외국 기업이 많이 생산하는 작은 나라는 매우 높게 나옵니다. 환율에 따라서도 움직입니다."
+  },
+  "Unemployment (share of the labour force, ILO estimate)": {
+    "zh": "失业率（占劳动力比例，国际劳工组织估计）",
+    "ja": "失業率（労働力人口に占める割合、ILO推計）",
+    "ko": "실업률(경제활동인구 대비, ILO 추정)"
+  },
+  "The share of the labour force that is without work but available for and seeking employment, as the International Labour Organization models it.": {
+    "zh": "劳动力中没有工作但可以工作并正在求职者所占的比例，由国际劳工组织建模估计。",
+    "ja": "仕事がなく、就業可能で、職を探している人が労働力人口に占める割合。国際労働機関のモデルによる推計です。",
+    "ko": "일자리가 없지만 일할 수 있고 구직 중인 사람이 경제활동인구에서 차지하는 비율로, 국제노동기구가 모형으로 추정합니다."
+  },
+  "Of the people who work or look for work, how many have none.": {
+    "zh": "在工作或求职的人当中，有多少人没有工作。",
+    "ja": "働いている人と職を探している人のうち、仕事のない人の割合。",
+    "ko": "일하거나 일자리를 찾는 사람 중 일자리가 없는 사람의 비율입니다."
+  },
+  "It is modelled so that countries compare, and differs from the rate a country announces itself. People who have stopped looking are not counted.": {
+    "zh": "为便于各国比较而建模得出，与各国自行公布的比率不同。已停止求职的人不计入。",
+    "ja": "国どうしを比べられるようにモデルで推計したもので、各国が発表する率とは異なります。職探しをやめた人は数えません。",
+    "ko": "나라끼리 비교할 수 있도록 모형으로 추정한 값이라 각국이 발표하는 비율과 다릅니다. 구직을 그만둔 사람은 세지 않습니다."
+  },
+  "Life expectancy at birth (years)": {
+    "zh": "出生时预期寿命（岁）",
+    "ja": "出生時平均余命（年）",
+    "ko": "출생 시 기대수명(세)"
+  },
+  "The number of years a newborn would live if the patterns of mortality at the time of its birth stayed the same throughout its life.": {
+    "zh": "假设出生时的死亡率模式终生不变，新生儿预期可存活的年数。",
+    "ja": "出生時の死亡状況が生涯変わらないと仮定した場合に、新生児が生きる年数。",
+    "ko": "출생 당시의 사망 양상이 평생 그대로 유지된다고 할 때 신생아가 살게 될 햇수입니다."
+  },
+  "How long people live, going by the deaths of one year.": {
+    "zh": "根据某一年的死亡情况，人们能活多久。",
+    "ja": "ある1年の死亡状況から見た、人々の寿命の長さ。",
+    "ko": "한 해의 사망을 기준으로 사람들이 얼마나 오래 사는지입니다."
+  },
+  "A war, an epidemic or many deaths of children pulls it down for that year. It does not predict how long anyone born then will live.": {
+    "zh": "战争、疫情或大量儿童死亡会使当年数值下降。它并不预测当时出生者的寿命。",
+    "ja": "戦争や感染症、多くの子どもの死亡があると、その年の値は下がります。その時に生まれた人の寿命を予測するものではありません。",
+    "ko": "전쟁, 전염병, 많은 아동 사망이 있으면 그해 값이 내려갑니다. 그때 태어난 사람의 수명을 예측하지는 않습니다."
+  },
+  "Total government expenditure (share of GDP)": {
+    "zh": "政府总支出（占国内生产总值比例）",
+    "ja": "政府支出の合計（対GDP比）",
+    "ko": "정부 총지출(GDP 대비)"
+  },
+  "Total government expenditure (million euro)": {
+    "zh": "政府总支出（百万欧元）",
+    "ja": "政府支出の合計（百万ユーロ）",
+    "ko": "정부 총지출(백만 유로)"
   }
 }

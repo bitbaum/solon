@@ -1,0 +1,125 @@
+import { describe, expect, it, vi } from "vitest";
+
+vi.mock("@/lib/db/client", () => ({ db: {} }));
+import type { BriefFact } from "@/lib/statistics/brief";
+import { gather } from "@/lib/statistics/research";
+import { conversation } from "../answer";
+import { mayRead, pageKind, PAGE_TEXT_CHARS, textPieces, withoutLocale } from "../page";
+import { factSources, pageSources, siteHref, subjectOf } from "../page-facts";
+import { findPages } from "../tools";
+
+describe("the page a reader asks about", () => {
+  it("is never read where it is the reader's own", async () => {
+    for (const path of [
+      "/account",
+      "/dashboard/voting",
+      "/manage/money",
+      "/orgs/zurich/members/1",
+      "/propose",
+      "/law/ch-101/amend",
+      "/law/amendments/7/letter",
+    ]) {
+      expect(mayRead(path), path).toBe(false);
+      // The server refuses the text too, whatever the browser sent.
+      expect(await pageSources({ path, search: "", text: "secret" }), path).toEqual([]);
+    }
+    for (const path of ["/", "/law/ch-101", "/law/amendments", "/places/ch/zuerich", "/statistics"])
+      expect(mayRead(path), path).toBe(true);
+  });
+
+  it("has an address without its language, and questions that fit it", () => {
+    expect(withoutLocale("/de/statistics/why")).toBe("/statistics/why");
+    expect(withoutLocale("/de")).toBe("/");
+    expect(withoutLocale("/law/de-1")).toBe("/law/de-1");
+    expect(pageKind("/statistics/crime-homicide-rate")).toBe("data");
+    expect(pageKind("/law/ch-101")).toBe("page");
+    expect(pageKind("/account")).toBe("site");
+  });
+
+  it("is cut into pieces short enough to cite, losing no line", () => {
+    const lines = Array.from({ length: 60 }, (_, i) => `Line ${i} says something of its own`);
+    const pieces = textPieces(lines.join("\n\n"));
+    expect(pieces.length).toBeGreaterThan(1);
+    expect(pieces.join(" | ")).toBe(lines.join(" | "));
+    expect(textPieces("x".repeat(PAGE_TEXT_CHARS * 2)).join("").length).toBeLessThanOrEqual(
+      PAGE_TEXT_CHARS,
+    );
+  });
+
+  it("names its statistic, theme, method or topic by its address alone", () => {
+    expect(subjectOf("/statistics/crime-homicide-rate", "?p=CH&p=EE&from=2010")).toEqual({
+      kind: "metric",
+      metric: "crime.homicide.rate",
+      places: ["CH", "EE"],
+      from: "2010",
+      to: undefined,
+    });
+    expect(subjectOf("/statistics/dimension/governance", "?x=a")).toMatchObject({
+      kind: "dimension",
+      dimension: "governance",
+      x: "a",
+    });
+    expect(subjectOf("/statistics/event/some-vote", "")).toBeNull();
+    expect(subjectOf("/statistics/%E0%A4%A", "")).toBeNull();
+    expect(subjectOf("/law/ch-101", "")).toBeNull();
+  });
+
+  it("gives what the measure is and its cautions first when 200 places do not fit", () => {
+    const facts = [
+      ...Array.from({ length: 900 }, (_, i) => ({
+        id: `F${i + 1}`,
+        kind: "latest" as const,
+        params: { place: `Place ${i}`, year: 2024, value: `${i}` },
+      })),
+      { id: "F901", kind: "caution" as const, params: { note: "year_spread" } },
+    ] as BriefFact[];
+    const sources = factSources(facts, "/statistics/x");
+    expect(sources[0]!.text).toMatch(/^Caution/);
+    expect(sources.length).toBeLessThan(900);
+    expect(sources[1]!.href).toBe("/statistics/x");
+  });
+
+  it("is opened in the reader's language: links lose Solon's own host, others keep theirs", () => {
+    expect(siteHref("https://solon.orangecat.ch/law/x")).toBe("/law/x");
+    expect(siteHref("https://example.org/a")).toBe("https://example.org/a");
+  });
+});
+
+describe("what it can find and remember", () => {
+  it("finds the page where a thing is done", () => {
+    expect(findPages("start a new organization").map((p) => p.href)).toContain("/orgs/new");
+    expect(findPages("??")).toEqual([]);
+  });
+
+  it("reads the conversation without the old answers' source numbers", () => {
+    const said = conversation([
+      { role: "user", content: "Is it 22%?" },
+      { role: "assistant", content: "Yes [F2,F3]." },
+    ]);
+    expect(said).toContain("You: Yes.");
+    expect(conversation([])).toBeUndefined();
+  });
+
+  it("numbers the page's facts first, and goes on from there", async () => {
+    let round = 0;
+    const seen: string[] = [];
+    const run = await gather({
+      question: "Q?",
+      web: false,
+      known: [{ text: "On the page: 22%", href: "/x" }],
+      tools: { specs: [], run: async () => ({ summary: "1", sources: [{ text: "Found" }] }) },
+      call: async ({ messages }) => {
+        seen.push(String(messages[0]!.content));
+        return {
+          text: "",
+          toolCalls: round++ ? [] : [{ id: "1", name: "find_page", args: "{}" }],
+        };
+      },
+    });
+    expect(run.sources).toEqual([
+      { id: "F1", text: "On the page: 22%", href: "/x" },
+      { id: "F2", text: "Found" },
+    ]);
+    expect(seen[0]).toContain("[F1] On the page: 22%");
+  });
+});

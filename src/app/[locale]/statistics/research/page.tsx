@@ -16,15 +16,6 @@ export default async function ResearchPage({ params }: { params: Params }) {
   const locale = toLocale((await params).locale);
   setRequestLocale(locale);
   const t = await getTranslations({ locale, namespace: "Statistics.research" });
-  const tools = [
-    "search_catalog",
-    "read_series",
-    "read_dimension",
-    "read_method",
-    "search_law",
-    "web_search",
-    "web_read",
-  ];
   return (
     <PageLayout title={t("title")} kicker={t("kicker")} description={t("intro")}>
       <ResearchView
@@ -40,6 +31,7 @@ export default async function ResearchPage({ params }: { params: Params }) {
             read_series: t("tools.read_series"),
             read_dimension: t("tools.read_dimension"),
             read_method: t("tools.read_method"),
+            read_gaps: t("tools.read_gaps"),
             search_law: t("tools.search_law"),
             web_search: t("tools.web_search"),
             web_read: t("tools.web_read"),

@@ -23,7 +23,12 @@ interface StatisticsIndexProps {
   dimensions: { key: string; label: string; summary: string }[];
   /** The axis a reader built in the link, ready to draw. */
   custom: Omit<AxisPanelProps, "t" | "locale"> | null;
-  builder: { chosen: import("@/lib/statistics/axes").Axis | null };
+  builder: {
+    chosen: import("@/lib/statistics/axes").Axis | null;
+    hidden: [string, string][];
+  };
+  /** The link carries weights: the reader is at the calculator, so it stays open. */
+  weighing: boolean;
   locale: Locale;
   t: StatisticsTranslator;
 }
@@ -41,6 +46,7 @@ export default function StatisticsIndex({
   dimensions,
   custom,
   builder,
+  weighing,
   locale,
   t,
 }: StatisticsIndexProps) {
@@ -71,7 +77,7 @@ export default function StatisticsIndex({
               </Link>
             </p>
           </div>
-          <ul className="grid gap-4 md:grid-cols-2">
+          <ul className="grid gap-4 md:grid-cols-2 [&>li:last-child:nth-child(odd)]:md:col-span-2">
             {dimensions.map((d) => (
               <li
                 key={d.key}
@@ -88,7 +94,7 @@ export default function StatisticsIndex({
         </section>
 
         <details
-          open={custom !== null || builder.chosen !== null || undefined}
+          open={custom !== null || builder.chosen !== null || weighing || undefined}
           className="group space-y-6 rounded-surface border border-default bg-surface-base p-6"
         >
           <summary className="cursor-pointer list-none space-y-2">
@@ -109,6 +115,7 @@ export default function StatisticsIndex({
           <AxisBuilder
             metrics={statistics.map((x) => x.metric)}
             chosen={builder.chosen}
+            hidden={builder.hidden}
             locale={locale}
             t={t}
           />

@@ -54,6 +54,22 @@ describe("official routes", () => {
   });
 });
 
+describe("Tallinn's and Narva's route", () => {
+  it("is one per cent of the residents, for the city's own regulations, in German and Russian too", () => {
+    for (const city of ["ee0784", "ee0511"]) {
+      const [route, ...more] = routesFor(city, "regulation");
+      expect(more).toEqual([]);
+      expect(route!.signatures).toMatchObject({ percent: 1 });
+      for (const locale of ["de", "ru"] as const) {
+        const text = localizeRoute(route!, locale);
+        expect(text.alsoRequired).toHaveLength(route!.alsoRequired!.length);
+        expect(text.name).not.toBe(route!.name);
+        expect(textOf(text)).not.toContain("ß");
+      }
+    }
+  });
+});
+
 describe("South Ossetia's route", () => {
   it("goes through a deputy: citizens hold no right of legislative initiative, so no count of signatures applies", () => {
     const [route] = routesFor("rso", "statute");

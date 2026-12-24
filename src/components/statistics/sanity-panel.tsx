@@ -5,8 +5,15 @@ import type { StatisticsTranslator } from "./shared";
 const years = (list: number[]) =>
   list.length > 6 ? `${list.slice(0, 5).join(", ")} … ${list.at(-1)}` : list.join(", ");
 
+/** Enough places to recognise the finding; the rest as a count. */
+const PLACES_NAMED = 6;
+const named = (list: string[]) =>
+  list.length > PLACES_NAMED + 1
+    ? `${list.slice(0, PLACES_NAMED).join(", ")} … (+${list.length - PLACES_NAMED})`
+    : list.join(", ");
+
 function line(f: SanityFinding, t: StatisticsTranslator): string {
-  const places = f.places.join(", ");
+  const places = named(f.places);
   const base = { places, years: years(f.years), from: f.years[0] ?? "", to: f.years.at(-1) ?? "" };
   const detail = f.detail as Record<string, string | number>;
   return f.severity === "withheld"

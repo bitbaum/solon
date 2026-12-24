@@ -8,10 +8,10 @@ import type { Metric, PlacesConfig } from "@/lib/config/places/schema";
 import type { Database } from "@/lib/db/client";
 import { scatterPoints, type ScatterPoint } from "./compare";
 import { measuresOf, type Dimension, type DimensionLayer } from "./dimensions";
-import { findStatistic, latestPoint } from "./present";
+import { byCode, findStatistic, latestPoint } from "./present";
 import { RUBRICS } from "@/lib/config/statistics/rubrics";
 import { DIMENSION_LAYERS } from "./dimensions";
-import { checkScatter, checkSeries, screenSeries, type SanityFinding } from "./sanity";
+import { checkScatter, checkSeries, screenMetric, type SanityFinding } from "./sanity";
 import { loadAssessments, loadSeriesFor, type PlaceSeries } from "./read";
 
 export interface Measure {
@@ -29,6 +29,9 @@ export interface GapRow {
   /** `y - x`, in the metric's own terms, only where the two share a unit. */
   gap: number | null;
 }
+
+/** The place a page of statistics opens on when the link names none. */
+export const DEFAULT_PLACE = "CH";
 
 export async function loadDimensionPage(
   db: Database,
@@ -51,11 +54,11 @@ export async function loadDimensionPage(
   for (const { metric: mk, layer } of wanted) {
     const metric = findStatistic(config, mk);
     if (!metric) continue;
-    const screened = screenSeries(metric.plausible, loaded.get(mk) ?? [], {
-      fixedByLaw: metric.statistic?.fixedByLaw === true,
-    });
+    // What the checks find is listed by place code, the places by name (see metric-page.ts).
+    const screened = screenMetric(metric, byCode(loaded.get(mk) ?? []));
     withheld.push(...screened.findings);
-    measures.push({ metric, layer, series: screened.series });
+    const series = [...screened.series].sort((a, b) => a.name.localeCompare(b.name, locale));
+    measures.push({ metric, layer, series });
   }
   // Features coded from the law, by rubric, each with the codings that place a country on its scale.
   const rubricKeys = DIMENSION_LAYERS.flatMap((layer) => dimension.layers[layer].rubrics);
@@ -85,13 +88,19 @@ export async function loadDimensionPage(
   // One place over time: those measures that share the first measure's unit, so one axis serves.
   const places = [
     ...new Map(measures.flatMap((m) => m.series.map((s) => [s.code, s.name] as const))),
-  ];
-  const place = places.find(([code]) => code === query.p)?.[0] ?? places[0]?.[0] ?? null;
+  ].sort(([, a], [, b]) => a.localeCompare(b, locale));
+  const place =
+    places.find(([code]) => code === query.p)?.[0] ??
+    places.find(([code]) => code === DEFAULT_PLACE)?.[0] ??
+    places[0]?.[0] ??
+    null;
   const timeMeasures = measures.filter((m) => x && m.metric.unit === x.metric.unit);
   // What would mislead on this page: figures left out, places read at different dates, a thin scatter.
   const sanity: SanityFinding[] = [
     ...withheld,
-    ...(x ? checkSeries(x.series, { fixedByLaw: x.metric.statistic?.fixedByLaw === true }) : []),
+    ...(x
+      ? checkSeries(byCode(x.series), { fixedByLaw: x.metric.statistic?.fixedByLaw === true })
+      : []),
     ...checkScatter(points),
   ];
   return {

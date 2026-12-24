@@ -1380,6 +1380,53 @@
       "interrupted": "답변이 중단되었어요. 다시 시도하세요."
     }
   },
+  "Assistant": {
+    "open": "이 페이지에 대해 질문하기",
+    "title": "이 페이지에 대해 질문하기",
+    "close": "닫기",
+    "placeholder": "질문하거나 숫자 확인…",
+    "startersTitle": "무엇을 확인하고 싶으신가요?",
+    "starters": {
+      "data": {
+        "one": "이 수치는 무엇을 보여 주나요?",
+        "two": "이 숫자는 어디에서 왔나요?",
+        "three": "여기서 주의할 점은 무엇인가요?"
+      },
+      "page": {
+        "one": "이 페이지는 간단히 무슨 내용인가요?",
+        "two": "이것은 어떤 법에 근거하나요?",
+        "three": "여기서 무언가를 바꾸려면 어떻게 하나요?"
+      },
+      "site": {
+        "one": "{brand}으로 무엇을 할 수 있나요?",
+        "two": "법 개정은 어떻게 제안하나요?",
+        "three": "모임은 여기서 어떻게 함께 결정하나요?"
+      }
+    },
+    "steps": {
+      "search": "페이지와 출처를 읽는 중",
+      "write": "답변을 쓰고 모든 숫자를 확인하는 중"
+    },
+    "toolDetail": "{tool}: {detail}",
+    "tools": {
+      "search_catalog": "통계를 찾아봄",
+      "read_series": "통계를 읽음",
+      "read_dimension": "주제를 읽음",
+      "read_method": "순위 산출 방법을 읽음",
+      "read_gaps": "통계 기관이 수집하는 내용을 읽음",
+      "search_law": "법을 검색함",
+      "find_page": "알맞은 페이지를 찾음",
+      "web_search": "웹을 검색함",
+      "web_read": "웹 페이지를 읽음",
+      "other": "질문을 처리함"
+    },
+    "footnote": "답변은 이 페이지와 {brand}의 출처에 근거하며 모든 숫자를 대조합니다. 페이지의 글은 답변하는 AI 모델로 전송됩니다.",
+    "footnotePrivate": "답변은 {brand}이 공개한 내용에 근거합니다. 본인 페이지의 내용은 읽지 않습니다.",
+    "failed": "지금은 답변하지 못했습니다. 질문은 그대로 있으니 다시 시도하세요.",
+    "rateLimited": "한꺼번에 질문이 많았습니다. 몇 분만 기다려 주세요.",
+    "unavailable": "무료 AI 모델을 지금 사용할 수 없습니다. 본인 키가 있으면 바로 질문할 수 있습니다.",
+    "unverified": "답변을 썼지만 출처와 대조할 수 없어 보여 드리지 않습니다. 출처의 내용은 다음과 같습니다:"
+  },
   "Chat": {
     "copy": "복사",
     "copied": "복사됨",
@@ -1590,10 +1637,15 @@
       "placeShow": "보기",
       "placeCoverage": "지표 {total}개 중 {covered}개에 수치가 있습니다. 지표를 열면 모든 장소의 수치를 볼 수 있습니다.",
       "placeAbove": "다른 {others}개 장소 중 {above}%보다 높음",
-      "placeNoFigure": "{place}의 수치는 아직 없습니다",
+      "placeNoFigure": "{place}의 수치가 아직 없는 항목:",
       "axesOpen": "계산기 열기",
       "placeHighest": "{of}개 장소 중 가장 높음",
-      "placeLowest": "{of}개 장소 중 가장 낮음"
+      "placeLowest": "{of}개 장소 중 가장 낮음",
+      "placeNoFigureShort": "{place}의 수치는 아직 없습니다",
+      "placeSearch": "장소 이름 입력",
+      "placeNone": "그 이름으로 수치가 있는 장소가 없습니다.",
+      "placeFar": "다른 모든 장소와 크게 떨어져 있습니다. 비교하기 전에 이 수치가 무엇을 세는지 확인하세요.",
+      "placeFarOpen": "무엇을 세는지"
     },
     "metric": {
       "metaTitle": "{metric} · 통계",
@@ -1604,7 +1656,7 @@
       "fromLabel": "시작",
       "toLabel": "끝",
       "apply": "보기",
-      "chartCaption": "{metric}, {unit}, 연도별. 출처: {publisher}.",
+      "chartCaption": "{metric}, 연도별. 출처: {publisher}.",
       "noSeries": "선택한 장소에 대한 수치가 없습니다.",
       "searchTitle": "{place}의 수치를 찾지 못했습니다",
       "searchIntro": "{date}에 확인했습니다. 아래 어느 곳도 {place}에 대한 이 시계열의 수치를 갖고 있지 않으며, Solon도 불러온 수치가 없습니다.",
@@ -1615,7 +1667,6 @@
         "not_covered": "{place}을(를) 다루지 않음:",
         "related": "대신 비슷한 수치를 발행함:"
       },
-      "timelineCaption": "같은 기간의 법과 사건. 표시는 연결된 법령의 한 버전이 시행된 날 또는 기록된 사건입니다.",
       "versionInForce": "{act}: 새 버전 시행",
       "caveat": "법이 바뀐 뒤 선이 움직였다고 해서 법 때문에 움직였다는 뜻은 아닙니다. 원인을 읽어 내기 전에 장소들을 비교하고, 사건과 정의를 읽어 보세요.",
       "lawTitle": "관련 법",
@@ -1646,8 +1697,6 @@
       "saveTitle": "이 화면 보관하기",
       "saveHint": "저장한 화면은 지금의 장소와 연도를 그대로, 바뀌지 않는 하나의 주소로 보관하므로 제안에서 인용할 수 있습니다.",
       "save": "이 화면 저장",
-      "eventDecided": "{title}: 결정됨",
-      "eventEffective": "{title}: 시행",
       "eventsTitle": "이 기간에 법에 일어난 일",
       "eventsIntro": "각 사건은 별도 페이지로 열립니다. 법에서 무엇이 바뀌었는지, 어떻게 그렇게 되었는지, 누가 어떤 입장이었는지, 숫자는 어떻게 움직였는지를 볼 수 있습니다.",
       "eventOpen": "열기",
@@ -1705,7 +1754,8 @@
       "numbers": "출처와 함께 숫자 보기",
       "plainTitle": "이것이 의미하는 바",
       "carefulTitle": "주의할 점",
-      "eventsAllCount": "이 지표의 사건 전체 {count}건"
+      "eventsAllCount": "이 지표의 사건 전체 {count}건",
+      "versionsTitle": "{count, plural, other {이 기간에 시행된 법률의 새 버전 #개}}"
     },
     "view": {
       "metaTitle": "저장한 화면 · {metric}",
@@ -1778,7 +1828,7 @@
       "numbersTitle": "숫자는 어떻게 움직였나",
       "chartBefore": "{place}, {year} 이전",
       "chartFrom": "{place}, {year}부터",
-      "numbersCaption": "{metric}, {unit}, {from}–{to}. 선은 두 부분으로 그렸습니다: {year} 이전, 그리고 변경이 적용된 해부터. 눈금은 자체 값에 맞췄습니다.",
+      "numbersCaption": "{metric}, {from}–{to}. 선은 두 부분으로 그렸습니다: {year} 이전, 그리고 변경이 적용된 해부터. 눈금은 자체 값에 맞췄습니다.",
       "tableCaption": "{year} 전후의 {metric}",
       "colPlace": "장소",
       "colChange": "변화 {from}→{to}",
@@ -1802,7 +1852,7 @@
       "suggest": "수정 사항이나 다른 출처 제안하기",
       "suggestTitle": "“{title}” 수정 요청",
       "suggestBody": "사건: {url}\n수정하거나 추가할 내용: \n확인한 곳(직접 연 페이지): \n",
-      "peersCaption": "{metric}, {unit}, {from}–{to}, Solon이 보유한 다른 장소들, 자체 눈금 기준.",
+      "peersCaption": "{metric}, {from}–{to}, 변경 전 수치가 {place}에 가장 가까웠던 장소들.",
       "communeResults": "기초자치단체별 투표 결과",
       "noNumbersPlain": "Solon에는 이를 측정하는 시계열이 없습니다. 아래에서 제안할 수 있습니다."
     },
@@ -1840,7 +1890,8 @@
       "caption": "가로 {x}, 세로 {y}, 장소마다 점 하나.",
       "empty": "아직 두 지표를 모두 가진 장소가 없습니다.",
       "caveat": "가까이 모인 장소들은 이 두 지표에서만 비슷합니다. 몇몇 장소에서 보이는 패턴은 한쪽이 다른 쪽의 원인이라는 증거가 아닙니다.",
-      "back": "모든 통계로 돌아가기"
+      "back": "모든 통계로 돌아가기",
+      "tableTitle": "장소별 수치"
     },
     "quality": {
       "title": "이 시계열은 읽을 만한가요?",
@@ -1878,7 +1929,8 @@
       "timeTitle": "한 장소의 시간에 따른 변화",
       "timeCaption": "{place}: 이 차원에서 단위가 같은 지표들, 연도별.",
       "timeNote": "다른 단위의 지표는 위의 별도 차트에 있습니다. 여기에는 보조 축을 쓰는 차트가 없습니다.",
-      "caveat": "층은 그 안의 시계열만큼만 좋습니다. 시계열이 없는 층에 대해서는 추측하지 않고 아무것도 말하지 않습니다."
+      "caveat": "층은 그 안의 시계열만큼만 좋습니다. 시계열이 없는 층에 대해서는 추측하지 않고 아무것도 말하지 않습니다.",
+      "gapOpen": "장소별 격차"
     },
     "coded": {
       "title": "법에서 코딩한 항목",
@@ -2058,7 +2110,8 @@
         "read_method": "작성 방법 읽는 중",
         "search_law": "법에서 검색하는 중:",
         "web_search": "웹에서 검색하는 중:",
-        "web_read": "페이지 읽는 중"
+        "web_read": "페이지 읽는 중",
+        "read_gaps": "측정되지 않는 것 읽는 중"
       },
       "sourcesTitle": "찾은 출처",
       "reportTitle": "보고서",
@@ -2298,7 +2351,8 @@
         "intro": "각 행은 발행 기관 자체의 표로, 합계와 모든 구성 항목이 발표된 모든 국가와 연도에 대해 점검합니다.",
         "expenditure": "정부 지출: 10개 기능별 지출과 총지출 비교.",
         "revenue": "정부 수입: 8개 유형별 수입과 총수입 비교.",
-        "result": "{places}개 국가의 표 {compared}개를 비교했습니다. {gaps, plural, =0 {모두 합이 맞습니다} one {#개는 합이 맞지 않습니다} other {#개는 합이 맞지 않습니다}}."
+        "result": "{places}개 국가의 표 {compared}개를 비교했습니다. {gaps, plural, =0 {모두 합이 맞습니다} one {#개는 합이 맞지 않습니다} other {#개는 합이 맞지 않습니다}}.",
+        "gap": "{place}, {year}: 합계는 {total}, 부분의 합은 {sum}"
       },
       "pairs": {
         "title": "두 발행 기관, 하나의 수치",
@@ -2306,7 +2360,8 @@
         "government_expenditure": "GDP 대비 정부 총지출: OECD와 Eurostat 비교.",
         "result": "{places}개 국가의 국가-연도 {compared}개를 비교했습니다. {agreed}개가 {within} 이내로 일치합니다.",
         "independent": "두 기관은 수치를 각자 따로 수집합니다.",
-        "related": "두 기관은 서로 독립적이지 않습니다: EU 회원국의 경우 둘 다 같은 국민계정에 근거하므로, 일치한다는 것은 어느 쪽도 수치를 잘못 옮기지 않았다는 것만 보여 줍니다."
+        "related": "두 기관은 서로 독립적이지 않습니다: EU 회원국의 경우 둘 다 같은 국민계정에 근거하므로, 일치한다는 것은 어느 쪽도 수치를 잘못 옮기지 않았다는 것만 보여 줍니다.",
+        "gap": "{place}, {year}: {a} 대 {b}"
       },
       "known": {
         "title": "지금까지 발견한 발행 기관의 오류",

@@ -1,5 +1,5 @@
 import type { Metric } from "@/lib/config/places/schema";
-import { chartValue, latestPoint } from "./present";
+import { chartValue, latestPoint, pointSource } from "./present";
 import type { PlaceSeries } from "./read";
 
 /** Where one place stands on one statistic, from each place's latest value. */
@@ -15,12 +15,33 @@ export interface PlaceStanding {
   above: number;
   /** The publisher's page the value can be checked on. */
   source: string;
+  /** Lowest or highest, and far from every other place (`farFromOthers`): worth a second look. */
+  far: boolean;
 }
 
 /** A place a reader can pick: every place with at least one latest value. */
 export interface PlaceOption {
   code: string;
   name: string;
+}
+
+/** Fewer places than this have no usual spread to be far from. */
+const MIN_PLACES_FOR_SPREAD = 8;
+
+/**
+ * Whether the lowest or the highest of these values stands clear of all the others: its gap to
+ * the nearest one is wider than the whole middle half of the places. It says "look
+ * twice", never "wrong": Switzerland's 2.2 % on health is a real figure that counts only what
+ * the state itself spends.
+ */
+export function farFromOthers(value: number, all: readonly number[]): boolean {
+  if (all.length < MIN_PLACES_FOR_SPREAD) return false;
+  const sorted = [...all].sort((a, b) => a - b);
+  const at = (q: number) => sorted[Math.round((sorted.length - 1) * q)]!;
+  const middle = at(0.75) - at(0.25);
+  const gap =
+    value === sorted[0] ? sorted[1]! - value : value === sorted.at(-1) ? value - sorted.at(-2)! : 0;
+  return middle > 0 && gap > middle;
 }
 
 /** One statistic's standing for `code`, or null when the place has no figure. */
@@ -31,7 +52,9 @@ export function standingOf(
 ): PlaceStanding | null {
   const latest = series.flatMap((s) => {
     const p = latestPoint(s);
-    return p ? [{ code: s.code, value: p.value, year: p.year, source: s.source.page }] : [];
+    return p
+      ? [{ code: s.code, value: p.value, year: p.year, source: pointSource(s, p).page }]
+      : [];
   });
   const mine = latest.find((x) => x.code === code);
   if (!mine) return null;
@@ -45,6 +68,10 @@ export function standingOf(
     of: latest.length,
     above: others > 0 ? Math.round((lower / others) * 100) : 0,
     source: mine.source,
+    far: farFromOthers(
+      mine.value,
+      latest.map((x) => x.value),
+    ),
   };
 }
 

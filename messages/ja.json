@@ -1380,6 +1380,53 @@
       "interrupted": "回答が中断されました。もう一度お試しください。"
     }
   },
+  "Assistant": {
+    "open": "このページについて質問する",
+    "title": "このページについて質問する",
+    "close": "閉じる",
+    "placeholder": "質問や数字の確認…",
+    "startersTitle": "何を確かめますか？",
+    "starters": {
+      "data": {
+        "one": "これらの数字は何を示していますか？",
+        "two": "これらの数字の出典はどこですか？",
+        "three": "ここで注意すべき点は？"
+      },
+      "page": {
+        "one": "このページの内容を短く教えてください",
+        "two": "これはどの法律に基づいていますか？",
+        "three": "ここで何かを変えるにはどうすればいいですか？"
+      },
+      "site": {
+        "one": "{brand}で何ができますか？",
+        "two": "法律の改正を提案するには？",
+        "three": "グループはここでどのように共同で決定しますか？"
+      }
+    },
+    "steps": {
+      "search": "ページと出典を読んでいます",
+      "write": "回答を書き、すべての数字を確認しています"
+    },
+    "toolDetail": "{tool}：{detail}",
+    "tools": {
+      "search_catalog": "統計を探しました",
+      "read_series": "統計を読みました",
+      "read_dimension": "テーマを読みました",
+      "read_method": "ランキングの作り方を読みました",
+      "read_gaps": "統計機関が集めている内容を読みました",
+      "search_law": "法律を検索しました",
+      "find_page": "該当するページを探しました",
+      "web_search": "ウェブを検索しました",
+      "web_read": "ウェブページを読みました",
+      "other": "質問に取り組みました"
+    },
+    "footnote": "回答はこのページと{brand}の出典に基づき、すべての数字を照合します。ページの文章は回答するAIモデルに送られます。",
+    "footnotePrivate": "回答は{brand}が公開している内容に基づきます。ご自身のページの内容は読み取りません。",
+    "failed": "今は回答できませんでした。質問は残っています。もう一度お試しください。",
+    "rateLimited": "質問が続いています。数分お待ちください。",
+    "unavailable": "無料のAIモデルは現在利用できません。ご自身のキーがあればすぐに質問できます。",
+    "unverified": "回答を書きましたが、出典と照合できなかったため表示しません。出典には次のようにあります："
+  },
   "Chat": {
     "copy": "コピー",
     "copied": "コピーしました",
@@ -1590,10 +1637,15 @@
       "placeShow": "表示",
       "placeCoverage": "{total}件の指標のうち{covered}件に数値があります。指標を開くと、すべての場所の数値を見ることができます。",
       "placeAbove": "ほかの{others}か所のうち{above}%より高い",
-      "placeNoFigure": "{place}の数値はまだありません",
+      "placeNoFigure": "{place}の数値がまだないもの：",
       "axesOpen": "計算ツールを開く",
       "placeHighest": "{of}か所中で最高",
-      "placeLowest": "{of}か所中で最低"
+      "placeLowest": "{of}か所中で最低",
+      "placeNoFigureShort": "{place}の数値はまだありません",
+      "placeSearch": "場所の名前を入力",
+      "placeNone": "その名前で数値のある場所はありません。",
+      "placeFar": "ほかのどの場所からも大きく離れています。比べる前に、この数値が何を数えているかを確かめてください。",
+      "placeFarOpen": "数えているもの"
     },
     "metric": {
       "metaTitle": "{metric} · 統計",
@@ -1604,7 +1656,7 @@
       "fromLabel": "開始",
       "toLabel": "終了",
       "apply": "表示",
-      "chartCaption": "{metric}、{unit}、年別。出典：{publisher}。",
+      "chartCaption": "{metric}、年別。出典：{publisher}。",
       "noSeries": "選んだ場所の数値はありません。",
       "searchTitle": "{place}の数値は見つかりませんでした",
       "searchIntro": "{date}に確認しました。以下のいずれにも{place}のこの系列の数値はなく、Solonにも読み込まれていません。",
@@ -1615,7 +1667,6 @@
         "not_covered": "{place}を対象としていない：",
         "related": "代わりに近い数値を公表している："
       },
-      "timelineCaption": "同じ期間の法令と出来事。印は、リンクされた法令のある版が施行された日、または記録された出来事を示します。",
       "versionInForce": "{act}：新しい版が施行",
       "caveat": "法令の改正後に線が動いても、法令がそれを動かしたことにはなりません。原因を読み取る前に、場所を比較し、出来事と定義を読んでください。",
       "lawTitle": "関連する法令",
@@ -1646,8 +1697,6 @@
       "saveTitle": "この表示を保存",
       "saveHint": "保存した表示は、これらの場所と年をそのまま、変わることのない一つのアドレスに保持します。そのため、提案の中で引用できます。",
       "save": "この表示を保存",
-      "eventDecided": "{title}：決定",
-      "eventEffective": "{title}：施行",
       "eventsTitle": "この期間に法令に起きたこと",
       "eventsIntro": "各出来事にはそれぞれのページがあります：法令の何が変わったか、どのような経緯だったか、誰がどの立場をとったか、数字はどう動いたか。",
       "eventOpen": "開く",
@@ -1705,7 +1754,8 @@
       "numbers": "数値をそれぞれの出典とともに表示",
       "plainTitle": "これが意味すること",
       "carefulTitle": "注意点",
-      "eventsAllCount": "この指標に関する全{count}件の出来事"
+      "eventsAllCount": "この指標に関する全{count}件の出来事",
+      "versionsTitle": "{count, plural, other {この期間の法律の新しい版：#件}}"
     },
     "view": {
       "metaTitle": "保存した表示 · {metric}",
@@ -1778,7 +1828,7 @@
       "numbersTitle": "数字はどう動いたか",
       "chartBefore": "{place}、{year}年より前",
       "chartFrom": "{place}、{year}年以降",
-      "numbersCaption": "{metric}、{unit}、{from}〜{to}。線は2つに分けて描かれています：{year}年より前と、改正が適用された年以降です。尺度はそれぞれの値に合わせています。",
+      "numbersCaption": "{metric}、{from}〜{to}。線は2つに分けて描かれています：{year}年より前と、改正が適用された年以降です。尺度はそれぞれの値に合わせています。",
       "tableCaption": "{year}年前後の{metric}",
       "colPlace": "場所",
       "colChange": "変化 {from}→{to}",
@@ -1802,7 +1852,7 @@
       "suggest": "訂正や別の情報源を提案する",
       "suggestTitle": "「{title}」の訂正",
       "suggestBody": "出来事：{url}\n訂正または追加する内容：\n確認した場所（実際に開いたページ）：\n",
-      "peersCaption": "{metric}、{unit}、{from}〜{to}。Solonが扱うほかの場所について、それぞれの尺度で示しています。",
+      "peersCaption": "{metric}、{from}〜{to}。変更前の数値が{place}に最も近かった場所です。",
       "communeResults": "市町村ごとの投票結果",
       "noNumbersPlain": "Solonには、これを測る系列がありません。下から提案することができます。"
     },
@@ -1840,7 +1890,8 @@
       "caption": "横軸に{x}、縦軸に{y}、場所ごとに1点。",
       "empty": "この2つの指標の両方がある場所はまだありません。",
       "caveat": "近くに並ぶ場所は、この2つの指標においてのみ似ています。少数の場所に見られるパターンは、一方が他方の原因であることの根拠にはなりません。",
-      "back": "すべての統計に戻る"
+      "back": "すべての統計に戻る",
+      "tableTitle": "場所ごとの数値"
     },
     "quality": {
       "title": "この系列は読むに堪えるか？",
@@ -1878,7 +1929,8 @@
       "timeTitle": "ある場所の推移",
       "timeCaption": "{place}：この次元の指標のうち単位が共通するもの、年別。",
       "timeNote": "ほかの単位の指標は上の個別のグラフにあります。ここには第2軸を持つグラフはありません。",
-      "caveat": "層の質は、そこに含まれる系列の質で決まります。系列のない層について、次元は推測せず、何も示しません。"
+      "caveat": "層の質は、そこに含まれる系列の質で決まります。系列のない層について、次元は推測せず、何も示しません。",
+      "gapOpen": "場所ごとの差"
     },
     "coded": {
       "title": "法令からのコード化",
@@ -2058,7 +2110,8 @@
         "read_method": "つくられ方を読み込み中",
         "search_law": "法令で検索中：",
         "web_search": "ウェブで検索中：",
-        "web_read": "ページを読み込み中"
+        "web_read": "ページを読み込み中",
+        "read_gaps": "測られていないものを読み込み中"
       },
       "sourcesTitle": "見つかった情報源",
       "reportTitle": "レポート",
@@ -2298,7 +2351,8 @@
         "intro": "各行は公表元自身の表であり、合計とすべての内訳が公表されているすべての国と年について確認しています。",
         "expenditure": "政府支出：10の機能と支出総額。",
         "revenue": "政府歳入：8つの種類と歳入総額。",
-        "result": "{places}か国の表{compared}件を比較しました。{gaps, plural, =0 {すべて、合計が一致しています} one {#件は合計が一致しません} other {#件は合計が一致しません}}。"
+        "result": "{places}か国の表{compared}件を比較しました。{gaps, plural, =0 {すべて、合計が一致しています} one {#件は合計が一致しません} other {#件は合計が一致しません}}。",
+        "gap": "{place}、{year}：合計は{total}、内訳の和は{sum}"
       },
       "pairs": {
         "title": "2つの公表元、1つの数値",
@@ -2306,7 +2360,8 @@
         "government_expenditure": "GDPに占める政府支出総額の割合：OECDとEurostatの比較。",
         "result": "{places}か国の{compared}国・年を比較しました。{agreed}件が{within}の範囲内で一致しています。",
         "independent": "両者は数値を独立して収集しています。",
-        "related": "両者は独立していません。EU加盟国については、どちらも同じ国民経済計算に基づいているため、一致はどちらも数値を誤って写していないことを示すにすぎません。"
+        "related": "両者は独立していません。EU加盟国については、どちらも同じ国民経済計算に基づいているため、一致はどちらも数値を誤って写していないことを示すにすぎません。",
+        "gap": "{place}、{year}：{a} に対し {b}"
       },
       "known": {
         "title": "これまでに見つかった公表元の誤り",

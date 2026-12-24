@@ -21,7 +21,8 @@ import {
   weightsFromQuery,
   type Axis,
 } from "@/lib/statistics/axes";
-import { metricPath, statisticMetrics } from "@/lib/statistics/present";
+import { DEFAULT_PLACE } from "@/lib/statistics/dimension-page";
+import { digitsFor, metricPath, statisticMetrics } from "@/lib/statistics/present";
 import { loadLatestChecked } from "@/lib/statistics/quality-log";
 import { customAxisFromQuery } from "@/lib/statistics/compare";
 import { viewSpecSchema } from "@/lib/statistics/views";
@@ -56,9 +57,6 @@ async function axesFor(org: string | undefined): Promise<readonly Axis[]> {
   return parsed.success ? parsed.data.axes : EXAMPLE_AXES;
 }
 
-/** The place the overview opens on when the link names none. */
-const DEFAULT_PLACE = "CH";
-
 /** One place across every statistic, by theme; the dimensions; the axes with the reader's weights. */
 export default async function StatisticsPage({
   params,
@@ -84,6 +82,11 @@ export default async function StatisticsPage({
     series: byMetric.get(metric.key) ?? [],
   }));
   const org = typeof q.org === "string" ? q.org : undefined;
+  // What a form on this page must carry along: whose axes, and which place is shown.
+  const kept: [string, string][] = [
+    ...(org ? ([["org", org]] as [string, string][]) : []),
+    ...(typeof q.place === "string" ? ([["place", q.place]] as [string, string][]) : []),
+  ];
   const base = `${SITE}${getPathname({ href: "/statistics", locale })}`;
   const axes = (await axesFor(org)).map((axis) => {
     const weights = weightsFromQuery(axis, q);
@@ -98,6 +101,7 @@ export default async function StatisticsPage({
         axis.components.map((c) => [c.metric, weights[c.metric] ?? c.weight]),
       ),
       metrics: new Map(metrics.map((m) => [m.key, m])),
+      hidden: kept,
       selfUrl: params.size > 0 ? `${base}?${params}` : base,
     };
   });
@@ -121,6 +125,7 @@ export default async function StatisticsPage({
           label: localized(metric.label, locale),
           href: `${metricPath(metric.key)}?p=${encodeURIComponent(place.code)}`,
           unit: unitLabel(metric, t),
+          digits: digitsFor(metric, series),
           standing: standingOf(metric, series, place.code),
         })),
     })).filter((theme) => theme.rows.length > 0),
@@ -156,10 +161,13 @@ export default async function StatisticsPage({
       weights,
       metrics: metricMap,
       selfUrl: `${base}?${params}`,
-      hidden: builtAxis.components.flatMap((c): [string, string][] => [
-        ["use", c.metric],
-        [`d.${c.metric}`, String(c.sign)],
-      ]),
+      hidden: [
+        ...kept,
+        ...builtAxis.components.flatMap((c): [string, string][] => [
+          ["use", c.metric],
+          [`d.${c.metric}`, String(c.sign)],
+        ]),
+      ],
       saveSpec: JSON.stringify(spec),
     };
   }
@@ -174,7 +182,8 @@ export default async function StatisticsPage({
         summary: localized(d.summary, locale),
       }))}
       custom={custom}
-      builder={{ chosen: builtAxis }}
+      builder={{ chosen: builtAxis, hidden: kept }}
+      weighing={Object.keys(q).some((k) => k.startsWith("w."))}
       locale={locale}
       t={t}
     />

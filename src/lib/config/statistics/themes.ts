@@ -16,6 +16,17 @@ export interface StatisticTheme {
 
 export const STATISTIC_THEMES: readonly StatisticTheme[] = [
   {
+    key: "people",
+    label: {
+      en: "People, land and economy",
+      de: "Menschen, Land und Wirtschaft",
+      fr: "Population, territoire et économie",
+      it: "Popolazione, territorio ed economia",
+      ru: "Население, территория и экономика",
+    },
+    prefixes: ["population.", "geography.", "economy.gdp", "economy.unemployment"],
+  },
+  {
     key: "size",
     label: {
       en: "Size of government",
@@ -85,17 +96,6 @@ export const STATISTIC_THEMES: readonly StatisticTheme[] = [
       ru: "Безопасность",
     },
     prefixes: ["crime."],
-  },
-  {
-    key: "people",
-    label: {
-      en: "Population, area and output",
-      de: "Bevölkerung, Fläche und Wirtschaftsleistung",
-      fr: "Population, superficie et production",
-      it: "Popolazione, superficie e produzione",
-      ru: "Население, площадь и экономика",
-    },
-    prefixes: ["population.on_1_january", "geography.", "economy.gdp"],
   },
 ];
 

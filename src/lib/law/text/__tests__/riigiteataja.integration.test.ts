@@ -11,7 +11,13 @@ import { randomInt } from "node:crypto";
 import { and, asc, eq } from "drizzle-orm";
 import { describe, expect, it } from "vitest";
 import { db } from "@/lib/db/client";
-import { legalActIdentifiers, legalActVersions, legalProvisions } from "@/lib/db/law-schema";
+import {
+  legalActIdentifiers,
+  legalActVersions,
+  legalActs,
+  legalProvisions,
+} from "@/lib/db/law-schema";
+import { RIIGITEATAJA_LOCAL } from "@/lib/config/law";
 import type { SnapshotStore } from "@/lib/places/importer/snapshots";
 import { importRiigiTeataja } from "../import-riigiteataja";
 
@@ -35,6 +41,7 @@ interface Listed {
   title: string;
   from: string;
   local?: boolean;
+  issuer?: string;
 }
 
 const xmlOf = (from: string, text: string) =>
@@ -42,19 +49,31 @@ const xmlOf = (from: string, text: string) =>
 <paragrahv id="para1"><paragrahvNr>1</paragrahvNr><kuvatavNr><![CDATA[§ 1. ]]></kuvatavNr><paragrahvPealkiri>Reguleerimisala</paragrahvPealkiri>
 <loige id="para1lg1"><kuvatavNr><![CDATA[(1)]]></kuvatavNr><sisuTekst><tavatekst>${text}</tavatekst></sisuTekst></loige></paragrahv></oigusakt>`;
 
-/** A stand-in for Riigi Teataja: the register in pages of two, and each act's XML. */
-function gazette(listed: Listed[], texts: Record<number, string | "not xml">): typeof fetch {
+/**
+ * A stand-in for Riigi Teataja: the register in pages of two, and each act's XML. `deaf` ignores
+ * the issuer filter, as the real search does with one it does not understand.
+ */
+function gazette(
+  all: Listed[],
+  texts: Record<number, string | "not xml">,
+  { robots = "", deaf = false } = {},
+): typeof fetch {
   return async (input, init) => {
     const url = String(input);
+    if (url.endsWith("/robots.txt")) return new Response(robots);
+    let listed = all;
     if (url.endsWith("/otsing/tervik-tekst")) {
-      const offset = JSON.parse(String(init?.body)).general.searchAfter as number;
+      const body = JSON.parse(String(init?.body));
+      const issuer = body.precise.fieldFilterList?.[0]?.value as string | undefined;
+      if (issuer && !deaf) listed = all.filter((a) => a.issuer === issuer);
+      const offset = body.general.searchAfter as number;
       const page = listed.slice(offset, offset + 2).map((a) => ({
         id: a.id,
         groupId: a.groupId,
         title: a.title,
         abbreviation: null,
         reportType: "seadus",
-        reportIssuer: "Riigikogu",
+        reportIssuer: a.issuer ?? "Riigikogu",
         reportDateStart: `${a.from}T00:00:00+02:00`,
         localGovernment: a.local ?? false,
       }));
@@ -164,6 +183,45 @@ describe.skipIf(!RUN)("Estonian law import", () => {
       ["2026-10-01", "2026-12-31"],
       ["2027-01-01", null],
     ]);
+  });
+
+  it("files a city's own regulations under the city, and leaves alone what the gazette bars", async () => {
+    const tallinn = RIIGITEATAJA_LOCAL.find((m) => m.authority === "ee0784")!;
+    const [council, government] = tallinn.issuers;
+    const city: Listed[] = [
+      {
+        id: G + 501,
+        groupId: G + 601,
+        title: " Heakorra eeskiri",
+        from: "2026-01-01",
+        local: true,
+      },
+      { id: G + 502, groupId: G + 602, title: "Parkimine", from: "2026-01-01", local: true },
+    ];
+    city[0]!.issuer = council;
+    city[1]!.issuer = government;
+    const all = [...acts, ...city];
+    const options = { snapshots, municipality: tallinn, today: "2031-01-15", pauseMs: 0 };
+    const report = await importRiigiTeataja(db, {
+      ...options,
+      fetchImpl: gazette(
+        all,
+        { [G + 501]: "Linn peab olema puhas.", [G + 502]: "Parkimine on tasuline." },
+        { robots: `User-agent: *\nDisallow: */akt/${G + 502}/*` },
+      ),
+    });
+    expect(report).toMatchObject({ acts: 2, stored: 1, barred: 1, failures: [] });
+    const held = await heldText(G + 601);
+    expect(held!.provisions[0]!.text).toBe("(1) Linn peab olema puhas.");
+    const [act] = await db
+      .select({ authority: legalActs.authority })
+      .from(legalActs)
+      .where(eq(legalActs.id, held!.versions[0]!.actId));
+    expect(act!.authority).toBe("ee0784");
+
+    await expect(
+      importRiigiTeataja(db, { ...options, fetchImpl: gazette(all, {}, { deaf: true }) }),
+    ).rejects.toThrow("asked for Tallinna Linnavolikogu, the register answered Riigikogu");
   });
 
   it("stops after twenty refusals in a row instead of asking thousands more times, and says why", async () => {

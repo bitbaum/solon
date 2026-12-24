@@ -60,6 +60,12 @@ export default function EventView({
 }: EventViewProps) {
   const { body } = event;
   const title = localized(body.title, locale);
+  // Said only where it is so: some of what follows has no words in the reader's language.
+  const inEnglishOnly =
+    locale !== "en" &&
+    [body.title, body.summary, ...body.process.map((s) => s.step)].some(
+      (text) => !(text as Record<string, string | undefined>)[locale],
+    );
   const provisionAt = body.change?.provision.match(/^(art_\d+\w*|para\d+)$/)?.[0];
   const where = body.scope
     ? `${localized(body.scope, locale)} · ${event.placeName}`
@@ -90,7 +96,7 @@ export default function EventView({
             </dd>
           </div>
         </dl>
-        <p className="mb-0 text-sm text-fg-tertiary">{t("event.englishOnly")}</p>
+        {inEnglishOnly && <p className="mb-0 text-sm text-fg-tertiary">{t("event.englishOnly")}</p>}
 
         <section className="space-y-3">
           <h2 className="text-xl font-semibold text-fg-primary">{t("event.summaryTitle")}</h2>

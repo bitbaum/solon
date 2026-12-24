@@ -195,9 +195,9 @@ export const LISTED_AUTHORITIES: readonly LawAuthority[] = [
   // The United States and its states: a state's key is `us-<postal code>`, its place ISO 3166-2.
   { key: "us", label: "United States", place: { scheme: "iso_3166_1", value: "US" } },
   { key: "ru", label: "Russia", place: { scheme: "iso_3166_1", value: "RU" } },
-  // A subject of the Russian Federation: the key is `ru-` and its ISO 3166-2 code's suffix (RU-SE).
-  // No Places pack holds Russia's subjects yet, so it names no place: its law sits under Russia's,
-  // named by `names`, until a pack carries the subjects by their ISO 3166-2 codes.
+  // A subject of the Russian Federation: the key is `ru-` and its ISO 3166-2 code's suffix (RU-SE),
+  // the code Russia's Places pack carries it by, so a page of the republic or of a place in it
+  // finds this law and Russia's above it. `names` stays for where the pack is not loaded.
   {
     key: "ru-se",
     label: "North Ossetia–Alania",
@@ -207,11 +207,24 @@ export const LISTED_AUTHORITIES: readonly LawAuthority[] = [
       it: "Ossezia Settentrionale-Alania",
       ru: "Республика Северная Осетия — Алания",
     },
-    place: null,
-    within: "ru",
+    place: { scheme: "iso_3166_2", value: "RU-SE" },
   },
   { key: "us-wy", label: "Wyoming", place: { scheme: "iso_3166_2", value: "US-WY" } },
   { key: "us-nh", label: "New Hampshire", place: { scheme: "iso_3166_2", value: "US-NH" } },
+  // Estonia's cities, whose regulations the State Gazette publishes with the country's own (see
+  // RIIGITEATAJA_LOCAL): a key is `ee` and the municipality's EHAK code.
+  {
+    key: "ee0784",
+    label: "Tallinn",
+    place: { scheme: "ee_municipality", value: "0784" },
+    within: "ee",
+  },
+  {
+    key: "ee0511",
+    label: "Narva",
+    place: { scheme: "ee_municipality", value: "0511" },
+    within: "ee",
+  },
   // Communes: a key is `bfs<number>`, the place the commune's BFS number. One line per commune
   // whose collection a reader in src/lib/law/publishers covers.
   {
@@ -828,8 +841,8 @@ export const LEGILUX = {
  * in force through its public search, and each text as the gazette's own
  * structured XML. Legislation and other legal acts are not protected by
  * copyright in Estonia (Autoriõiguse seadus § 5 p 1). National acts first;
- * the municipalities' own regulations, which the same register lists, follow
- * once each municipality is a place.
+ * the municipalities' own regulations, which the same register lists, are read
+ * one municipality at a time (RIIGITEATAJA_LOCAL).
  */
 export const RIIGITEATAJA = {
   key: "riigiteataja",
@@ -839,6 +852,8 @@ export const RIIGITEATAJA = {
   searchUrl: "https://www.riigiteataja.ee/public-api/api/v1/otsing/tervik-tekst",
   /** `{id}` is a consolidated version's id. */
   xmlUrl: "https://www.riigiteataja.ee/public-api/api/v1/akt/{id}/blob-xml",
+  /** The gazette asks readers to leave some acts alone, by id; the reader does. */
+  robotsUrl: "https://www.riigiteataja.ee/robots.txt",
   pageUrl: "https://www.riigiteataja.ee/akt/{id}",
   hosts: ["www.riigiteataja.ee"],
   userAgent: "Solon law reader (solon.orangecat.ch)",
@@ -855,6 +870,17 @@ export const RIIGITEATAJA = {
     "rahvusvaheline leping": "treaty",
   } as Readonly<Record<string, ActKind>>,
 } as const;
+
+/**
+ * The municipalities whose regulations Solon reads from the State Gazette, each with the
+ * bodies the gazette names as the issuer: the council (volikogu) and the government
+ * (valitsus). Another municipality is one line here and one in LISTED_AUTHORITIES.
+ * In force on 2026-12-24: Tallinn 172 and 644, Narva 154 and 77.
+ */
+export const RIIGITEATAJA_LOCAL = [
+  { authority: "ee0784", issuers: ["Tallinna Linnavolikogu", "Tallinna Linnavalitsus"] },
+  { authority: "ee0511", issuers: ["Narva Linnavolikogu", "Narva Linnavalitsus"] },
+] as const;
 
 /**
  * The Republic of South Ossetia's acts as its Parliament publishes them
