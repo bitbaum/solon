@@ -3756,12 +3756,14 @@
       "body": "Start a community with rules of its own. People join and leave freely, and members decide by vote. It does not lift the law of the state around it, but it can act, save and speak together.",
       "start": "Start a community",
       "find": "Find one to join",
-      "planned": "New places being planned"
+      "planned": "New places being planned",
+      "careful": "Protect yourself: what a community does on this site is public. Take part under a name that is not your own."
     },
     "twice": {
       "fact": "Two states say this place is theirs. {controls} controls it and applies its law. {claims} says its own law still holds.",
       "other": "Ask under the other law: {state}",
-      "compare": "Compare both laws"
+      "compare": "Read what each side says",
+      "shared": "More than one authority governs or claims this place. Which law applies to you can depend on where exactly you are and which papers you hold."
     }
   }
 }

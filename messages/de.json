@@ -3077,12 +3077,14 @@
       "body": "Gründen Sie eine Gemeinschaft mit eigenen Regeln. Man tritt frei ein und aus, und die Mitglieder stimmen ab. Sie hebt das Recht des Staates nicht auf, kann aber gemeinsam handeln, sparen und sprechen.",
       "start": "Gemeinschaft gründen",
       "find": "Eine zum Beitreten finden",
-      "planned": "Neue Orte in Planung"
+      "planned": "Neue Orte in Planung",
+      "careful": "Schützen Sie sich: Was eine Gemeinschaft auf dieser Website tut, ist öffentlich. Machen Sie unter einem Namen mit, der nicht Ihr eigener ist."
     },
     "twice": {
       "fact": "Zwei Staaten beanspruchen diesen Ort. {controls} kontrolliert ihn und wendet sein Recht an. Nach dem Recht des anderen Staates ({claims}) gilt dessen Recht weiter.",
       "other": "Nach dem anderen Recht fragen: {state}",
-      "compare": "Beide Rechte vergleichen"
+      "compare": "Lesen, was jede Seite sagt",
+      "shared": "Mehr als eine Seite regiert oder beansprucht diesen Ort. Welches Recht für Sie gilt, kann davon abhängen, wo genau Sie sind und welche Papiere Sie haben."
     }
   }
 }

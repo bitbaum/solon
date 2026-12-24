@@ -69,11 +69,13 @@ export default function WishAnswer({
   place,
   wish,
   ways,
+  risky,
   children,
 }: {
   place: { path: string; name: string };
   wish: string;
   ways: Record<string, FirstWay>;
+  risky: boolean;
   /** Shown under the first way: the place's caution and every other way. */
   children?: ReactNode;
 }) {
@@ -266,6 +268,7 @@ export default function WishAnswer({
           {t("build.title")}
         </h2>
         <p className="text-fg-secondary">{t("build.body")}</p>
+        {risky && <p className="text-fg-primary">{t("build.careful")}</p>}
         <div className="flex flex-wrap gap-3">
           <Link
             href={{ pathname: "/orgs/new", query: { place: place.path } }}

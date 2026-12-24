@@ -3077,12 +3077,14 @@
       "body": "Fondi una comunità con regole proprie. Si entra e si esce liberamente, e i membri votano. Non annulla la legge dello Stato, ma può agire, risparmiare e parlare insieme.",
       "start": "Fondare una comunità",
       "find": "Trovarne una a cui unirsi",
-      "planned": "Nuovi luoghi in progetto"
+      "planned": "Nuovi luoghi in progetto",
+      "careful": "Si protegga: ciò che una comunità fa su questo sito è pubblico. Partecipi con un nome che non è il Suo."
     },
     "twice": {
       "fact": "Due Stati dicono che questo luogo è loro. {controls}: lo controlla e vi applica il suo diritto. {claims}: sostiene che valga ancora il proprio.",
       "other": "Chiedere secondo l'altro diritto: {state}",
-      "compare": "Confrontare i due diritti"
+      "compare": "Leggere cosa dice ogni parte",
+      "shared": "Più di un'autorità governa o rivendica questo luogo. Il diritto che vale per Lei può dipendere da dove si trova di preciso e dai documenti che ha."
     }
   }
 }

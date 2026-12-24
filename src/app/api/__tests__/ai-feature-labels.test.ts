@@ -40,7 +40,7 @@ function calls(source: string, name: string): string[] {
 describe("AI feature labels", () => {
   const found = routes(API).flatMap((file) => {
     const source = readFileSync(file, "utf8");
-    return ["complete", "completeStream", "transcribe"].flatMap((name) =>
+    return ["complete", "completeStream", "firstToAnswer", "transcribe"].flatMap((name) =>
       calls(source, name).map((text) => ({ file: file.slice(API.length + 1), name, text })),
     );
   });

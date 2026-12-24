@@ -1,9 +1,9 @@
-import { complete } from "@bitbaum/ai-kit";
 import { sseResponse } from "@bitbaum/ai-kit/sse";
 import { z } from "zod";
 import { locales } from "@/i18n/routing";
 import { selfOriginOf } from "@/lib/auth/actor";
 import { readJsonBounded } from "@/lib/chat/body";
+import { firstToAnswer } from "@/lib/chat/first-to-answer";
 import { chainFor, modelChoiceFields } from "@/lib/chat/model-choice";
 import { checkAssistantRequest, clientIp, toHeaders } from "@/lib/chat/rate-limit";
 import { placesConfig } from "@/lib/config/places";
@@ -26,8 +26,8 @@ const Body = z.object({
   ...modelChoiceFields,
 });
 
-/** The same wish in the same place is answered once an hour, not once a reader. */
-const KEPT_MS = 60 * 60 * 1000;
+/** The same wish in the same place is answered twice a day, not once a reader. */
+const KEPT_MS = 12 * 60 * 60 * 1000;
 const KEPT_MAX = 300;
 const kept = new Map<string, { at: number; events: WishEvent[] }>();
 
@@ -69,26 +69,20 @@ export async function POST(req: Request) {
 
   return sseResponse<WishEvent>(
     (send, signal) => {
-      const ask: Completer = (options) =>
-        complete({
-          ...options,
-          chain,
-          env,
-          extraHeaders,
-          feature: "law-wish",
-          timeoutMs: CALL_MS,
-          signal,
-        });
-      const askAgain: Completer = (options) =>
-        complete({
-          ...options,
-          chain: [...chain.slice(1), ...chain.slice(0, 1)],
-          env,
-          extraHeaders,
-          feature: "law-wish",
-          timeoutMs: CALL_MS,
-          signal,
-        });
+      // Each model has a minute's allowance of its own, so each part of an answer starts at another.
+      const askFrom =
+        (start: number): Completer =>
+        (options) =>
+          firstToAnswer({
+            ...options,
+            chain: [...chain.slice(start % chain.length), ...chain.slice(0, start % chain.length)],
+            env,
+            extraHeaders,
+            feature: "law-wish",
+            timeoutMs: CALL_MS,
+            reasoning: "light",
+            signal,
+          });
       const events: WishEvent[] = [];
       const emit = (event: WishEvent) => {
         events.push(event);
@@ -110,8 +104,7 @@ export async function POST(req: Request) {
           country,
           levels,
           language,
-          ask,
-          askAgain,
+          askFrom,
           env: process.env,
           emit,
         }),
