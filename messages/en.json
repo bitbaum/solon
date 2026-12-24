@@ -2007,7 +2007,7 @@
     "failed": "No answer came just now. Your question is kept: press Try again.",
     "rateLimited": "That was many questions at once. Please wait a few minutes.",
     "unavailable": "The free AI models are not available just now. With your own key, you can ask at once.",
-    "unverified": "I wrote an answer, but could not check it against the sources, so I am not showing it. This is what the sources say:"
+    "unverified": "I have no answer that passed the check against the sources. This is what the sources say:"
   },
   "Chat": {
     "copy": "Copy",
