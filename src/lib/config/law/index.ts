@@ -195,9 +195,9 @@ export const LISTED_AUTHORITIES: readonly LawAuthority[] = [
   // The United States and its states: a state's key is `us-<postal code>`, its place ISO 3166-2.
   { key: "us", label: "United States", place: { scheme: "iso_3166_1", value: "US" } },
   { key: "ru", label: "Russia", place: { scheme: "iso_3166_1", value: "RU" } },
-  // A subject of the Russian Federation: the key is `ru-` and its ISO 3166-2 code's suffix (RU-SE).
-  // No Places pack holds Russia's subjects yet, so it names no place: its law sits under Russia's,
-  // named by `names`, until a pack carries the subjects by their ISO 3166-2 codes.
+  // A subject of the Russian Federation: the key is `ru-` and its ISO 3166-2 code's suffix (RU-SE),
+  // the code Russia's Places pack carries it by, so a page of the republic or of a place in it
+  // finds this law and Russia's above it. `names` stays for where the pack is not loaded.
   {
     key: "ru-se",
     label: "North Ossetia–Alania",
@@ -207,8 +207,7 @@ export const LISTED_AUTHORITIES: readonly LawAuthority[] = [
       it: "Ossezia Settentrionale-Alania",
       ru: "Республика Северная Осетия — Алания",
     },
-    place: null,
-    within: "ru",
+    place: { scheme: "iso_3166_2", value: "RU-SE" },
   },
   { key: "us-wy", label: "Wyoming", place: { scheme: "iso_3166_2", value: "US-WY" } },
   { key: "us-nh", label: "New Hampshire", place: { scheme: "iso_3166_2", value: "US-NH" } },
