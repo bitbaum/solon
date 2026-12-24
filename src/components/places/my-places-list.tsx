@@ -1,5 +1,6 @@
 "use client";
 
+import { placeHref } from "@/lib/places/place-href";
 import { useEffect, useMemo, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
@@ -63,7 +64,7 @@ function PlaceCard({ place }: { place: MyPlace }) {
         <div>
           <p className={label}>{t(`on.${place.kind}`)}</p>
           <h2 className="headline mt-1 text-2xl text-fg-primary">
-            <Link href={`/places/${place.path}`} className="hover:underline">
+            <Link href={placeHref(place.path)} className="hover:underline">
               {held?.name ?? place.name}
             </Link>
           </h2>

@@ -1,3 +1,4 @@
+import { placeHref } from "@/lib/places/place-href";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { TextBox } from "@/components/chat/text-box";
 import { LawChat } from "@/components/law/law-chat";
@@ -240,7 +241,7 @@ export default async function ChangePage({
             <li>{t("steps.support")}</li>
             <li>{t("steps.send")}</li>
           </ol>
-          <Link href={`/places/${here}`} className="inline-block text-sm text-fg-primary underline">
+          <Link href={placeHref(here)} className="inline-block text-sm text-fg-primary underline">
             {t("facts", { place: view.name })}
           </Link>
         </section>
