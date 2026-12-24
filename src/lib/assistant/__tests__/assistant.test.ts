@@ -95,6 +95,11 @@ describe("what it can find and remember", () => {
     const zurich = changeRoutes("Zürich", "de");
     expect(zurich[0]!.text).toContain("Zürich (city)");
     expect(zurich.map((r) => r.text).join()).toContain("Confederation");
+    expect(
+      zurich.find((r) => /law of Zürich: Kantonale Volksinitiative/.test(r.text))!.text,
+    ).toMatch(/Signatures: 6000\. .*6 months/);
+    expect(changeRoutes("Zug", "de")[0]!.text).toContain("Signatures: 2000.");
+    expect(changeRoutes("Lugano", "it")[0]!.text).toMatch(/Signatures: 7000\..*100 days/);
     for (const r of zurich) expect(r.href).toMatch(/^https:/);
     const narva = changeRoutes("Narva", "en");
     expect(narva[0]!.text).toMatch(/Narva: Residents' initiative.*Signatures: 1% of.*§ 32/);

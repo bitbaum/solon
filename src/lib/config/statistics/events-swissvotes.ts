@@ -439,12 +439,15 @@ function caveatOf(v: SwissVote, series: readonly string[]): { en: string } | und
   };
 }
 
+/** A title without the quotation marks the dataset sets around the whole of it: a sentence sets its own. */
+const bare = (title: string): string => title.replace(/^«\s*([^«»]*?)\s*»$/, "$1");
+
 /** One vote as a law event. */
 export function swissVoteEvent(v: SwissVote): CuratedRecordInput {
   const both = evidence(v);
   // Each line links the vote's page; the record as a whole also cites the row a program checks.
   const cite = both.slice(0, 1);
-  const title = v.title.en ?? v.title.de;
+  const title = bare(v.title.en ?? v.title.de);
   const series = seriesOf(v);
   const caveat = caveatOf(v, series);
   const effective = v.form !== DECIDING && v.result === 1 && v.inForce && v.inForce >= v.date;
@@ -458,7 +461,7 @@ export function swissVoteEvent(v: SwissVote): CuratedRecordInput {
       category: "referendum",
       on: v.date,
       ...(effective ? { effective: v.inForce! } : {}),
-      title: { en: title, de: v.title.de, fr: v.title.fr },
+      title: { en: title, de: bare(v.title.de), fr: bare(v.title.fr) },
       summary: { en: [OPENING[v.form]!(dayOf(v.date), title), ...resultSentences(v)].join(" ") },
       process: [
         {
