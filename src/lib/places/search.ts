@@ -4,7 +4,8 @@
  * made-up country. Names, levels and parents are read for all hits at once.
  *
  * A name is found the way the map's box finds one: one slipped letter still
- * finds it. The database matches folded text; searchkit decides which names a
+ * finds it. The names are held in memory and matched there (folding every name
+ * in SQL once per spelling took seven seconds); searchkit decides which names a
  * mistyped word could mean (from the names' own words) and ranks what came back.
  */
 import {
@@ -16,7 +17,7 @@ import {
   words,
   type Vocabulary,
 } from "@bitbaum/searchkit";
-import { and, count, eq, gt, inArray, isNull, like, lte, or, sql, type SQL } from "drizzle-orm";
+import { and, count, eq, gt, inArray, isNull, like, lte, or } from "drizzle-orm";
 import type { PlacesConfig } from "@/lib/config/places/schema";
 import type { Database } from "@/lib/db/client";
 import { jurisdictionNames, jurisdictionRelations, jurisdictions } from "@/lib/db/places-schema";
@@ -63,7 +64,14 @@ export const NAME_SEARCH_LIMIT = 25;
 const CORRECTIONS_PER_WORD = 5;
 /** How long the names' words are reused before they are read again; imports land at most daily. */
 const VOCABULARY_TTL_MS = 10 * 60 * 1000;
-const vocabularies = new WeakMap<Database, { key: string; at: number; vocab: Vocabulary }>();
+/** Names looked up in the database for one query, the nearest to it first. */
+const NAMES_MATCHED = NAME_SEARCH_LIMIT * 4;
+
+interface KnownNames {
+  vocab: Vocabulary;
+  names: { name: string; folded: string }[];
+}
+const known = new WeakMap<Database, { key: string; at: number; held: KnownNames }>();
 
 const current = (on: string) =>
   and(
@@ -78,13 +86,13 @@ const nameHolds = (text: string) =>
     `%${foldName(text).replace(/[\\%_]/g, (c) => `\\${c}`)}%`,
   );
 
-/** The words of every current name of the configured packs, as searchkit compares them. */
-async function nameVocabulary(db: Database, config: PlacesConfig, on: string): Promise<Vocabulary> {
+/** Every current name of the configured packs, folded, and their words as searchkit compares them. */
+async function knownNames(db: Database, config: PlacesConfig, on: string): Promise<KnownNames> {
   const packs = config.packs.map((p) => p.key);
   const key = `${on}|${packs.join(",")}`;
-  const cached = vocabularies.get(db);
+  const cached = known.get(db);
   if (cached && cached.key === key && Date.now() - cached.at < VOCABULARY_TTL_MS) {
-    return cached.vocab;
+    return cached.held;
   }
   const rows = await db
     .selectDistinct({ name: jurisdictionNames.name })
@@ -107,8 +115,9 @@ async function nameVocabulary(db: Database, config: PlacesConfig, on: string): P
       }),
     ),
   );
-  vocabularies.set(db, { key, at: Date.now(), vocab });
-  return vocab;
+  const held = { vocab, names: rows.map(({ name }) => ({ name, folded: foldName(name) })) };
+  known.set(db, { key, at: Date.now(), held });
+  return held;
 }
 
 /**
@@ -116,17 +125,28 @@ async function nameVocabulary(db: Database, config: PlacesConfig, on: string): P
  * typed word the names know — as typed, or as a word of theirs it is one slip
  * from. A word no name comes near is set aside rather than failing the search.
  */
-function nameMatches(query: string, vocab: Vocabulary): SQL | undefined {
+export function namesFor(query: string, { vocab, names }: KnownNames): string[] {
+  const whole = foldName(query);
   const perWord = [...new Set(words(query))].flatMap((typed) => {
     const found = candidates(vocab, typed, { limit: 100 });
     if (found.length === 0) {
       return [];
     }
     const typos = found.filter((c) => c.typos > 0).slice(0, CORRECTIONS_PER_WORD);
-    return [or(nameHolds(typed), ...typos.map((c) => nameHolds(c.term)))!];
+    return [[typed, ...typos.map((c) => c.term)].map(foldName)];
   });
-  const whole = nameHolds(query);
-  return perWord.length > 0 ? or(whole, and(...perWord)) : whole;
+  const matched = names.flatMap(({ name, folded }) => {
+    const at = folded.indexOf(whole);
+    const near =
+      at >= 0 ||
+      (perWord.length > 0 && perWord.every((spelt) => spelt.some((s) => folded.includes(s))));
+    // The name itself, then those that begin with it, that hold it, that a slip away hold it.
+    return near ? [{ name, rank: folded === whole ? 0 : at === 0 ? 1 : at > 0 ? 2 : 3 }] : [];
+  });
+  return matched
+    .sort((a, b) => a.rank - b.rank || a.name.length - b.name.length)
+    .slice(0, NAMES_MATCHED)
+    .map((m) => m.name);
 }
 
 /** Hits for these places, in the order given; places of packs the config lacks are left out. */
@@ -264,13 +284,15 @@ export async function searchPlaces(
   if (q.length < 2) {
     return { kind: "name", hits: [] };
   }
+  const names = namesFor(q, await knownNames(db, config, on));
   const rows = await db
     .selectDistinct({ id: jurisdictionNames.jurisdictionId, name: jurisdictionNames.name })
     .from(jurisdictionNames)
     .innerJoin(jurisdictions, eq(jurisdictions.id, jurisdictionNames.jurisdictionId))
     .where(
       and(
-        nameMatches(q, await nameVocabulary(db, config, on)),
+        // A name written since the names were last read is found by its text alone.
+        names.length > 0 ? inArray(jurisdictionNames.name, names) : nameHolds(q),
         isNull(jurisdictionNames.supersededAt),
         eq(jurisdictions.origin, "state"),
         inArray(
@@ -280,7 +302,7 @@ export async function searchPlaces(
         current(on),
       ),
     )
-    .limit(NAME_SEARCH_LIMIT * 4);
+    .limit(NAMES_MATCHED * 2);
   const matched = new Map<string, string[]>();
   for (const row of rows) {
     matched.set(row.id, [...(matched.get(row.id) ?? []), row.name]);

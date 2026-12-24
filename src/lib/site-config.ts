@@ -276,6 +276,7 @@ export const TRANSLATED_ROUTES = new Set<string>([
   "/change",
   "/my-places",
   "/profiles",
+  "/account",
 ]);
 
 /** Sections translated as a whole: every page under the prefix. */
