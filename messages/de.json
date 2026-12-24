@@ -1529,6 +1529,55 @@
       "interrupted": "Die Antwort wurde unterbrochen. Versuchen Sie es erneut."
     }
   },
+  "Assistant": {
+    "open": "Zu dieser Seite fragen",
+    "short": "Fragen",
+    "title": "Zu dieser Seite fragen",
+    "name": "Solon",
+    "close": "Schliessen",
+    "placeholder": "Stimmt diese Zahl? Was bedeutet sie?",
+    "startersTitle": "Was möchten Sie prüfen?",
+    "starters": {
+      "data": {
+        "one": "Was zeigen diese Zahlen?",
+        "two": "Woher kommen diese Zahlen?",
+        "three": "Worauf muss ich hier achten?"
+      },
+      "page": {
+        "one": "Was steht kurz gesagt auf dieser Seite?",
+        "two": "Auf welchem Gesetz beruht das?",
+        "three": "Wie kann ich hier etwas ändern?"
+      },
+      "site": {
+        "one": "Was kann ich mit Solon tun?",
+        "two": "Wie schlage ich eine Gesetzesänderung vor?",
+        "three": "Wie entscheidet eine Gruppe hier gemeinsam?"
+      }
+    },
+    "steps": {
+      "search": "Liest die Seite und die Quellen",
+      "write": "Schreibt die Antwort und prüft jede Zahl"
+    },
+    "toolDetail": "{tool}: {detail}",
+    "tools": {
+      "search_catalog": "Statistiken durchsucht",
+      "read_series": "Eine Statistik gelesen",
+      "read_dimension": "Ein Thema gelesen",
+      "read_method": "Gelesen, wie eine Rangliste entsteht",
+      "read_gaps": "Gelesen, was Ämter erheben",
+      "search_law": "Das Gesetz durchsucht",
+      "find_page": "Die passende Seite gesucht",
+      "web_search": "Im Web gesucht",
+      "web_read": "Eine Webseite gelesen",
+      "other": "An der Frage gearbeitet"
+    },
+    "footnote": "Antworten stützen sich auf diese Seite und Solons Quellen; jede Zahl wird daran geprüft. Der Text der Seite geht an das KI-Modell, das antwortet.",
+    "footnotePrivate": "Antworten stützen sich auf das, was Solon veröffentlicht. Ihre eigenen Seiten werden nicht gelesen.",
+    "failed": "Solon konnte gerade nicht antworten. Ihre Frage bleibt erhalten: Versuchen Sie es erneut.",
+    "rateLimited": "Das waren viele Fragen auf einmal. Bitte warten Sie einige Minuten.",
+    "unavailable": "Die kostenlosen KI-Modelle sind gerade nicht verfügbar. Mit Ihrem eigenen Schlüssel können Sie sofort fragen.",
+    "unverified": "Ich habe eine Antwort geschrieben, konnte sie aber nicht an den Quellen prüfen und zeige sie deshalb nicht. Das sagen die Quellen:"
+  },
   "Chat": {
     "copy": "Kopieren",
     "copied": "Kopiert",

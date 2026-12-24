@@ -13,6 +13,7 @@ import { getMessages, getTranslations, setRequestLocale } from "next-intl/server
 import Navigation from "@/components/ui/navigation";
 import { findIndex } from "@/lib/site/find-index";
 import Footer from "@/components/ui/footer";
+import Assistant from "@/components/assistant/assistant";
 import TranslationNotice from "@/components/site/translation-notice";
 import ThemeScript from "@/components/theme/theme-script";
 import { authEnabled } from "@/lib/auth";
@@ -78,8 +79,11 @@ export default async function LocaleLayout({
           <TranslationNotice />
           {/* No container: sections own their width so a photograph can
               reach the edges of the screen. */}
-          <div className="flex-1">{children}</div>
+          <div id="page-content" className="flex-1">
+            {children}
+          </div>
           <Footer />
+          <Assistant />
         </NextIntlClientProvider>
         {/* Loki feedback widget. The project token is a literal on purpose:
             read from process.env it would be tree-shaken to an empty string at

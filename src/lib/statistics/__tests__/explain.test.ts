@@ -67,7 +67,9 @@ describe("the brief", () => {
     const [system, user] = explainMessages(facts, "de", "Why?", [
       "it cites F99, which is not a fact",
     ]);
-    expect(system!.content).toContain("[F2] Estonia, 2025: 22%");
+    // Numbered by place code (CH before EE), whichever order the page lists the names in.
+    expect(system!.content).toContain("[F2] Switzerland, 2025: 41.4%");
+    expect(system!.content).toContain("[F4] Estonia, 2025: 22%");
     expect(system!.content).toContain("German");
     expect(user!.content).toContain("The reader asks: Why?");
     expect(user!.content).toContain("it cites F99");
@@ -102,6 +104,12 @@ describe("checking an explanation against its facts", () => {
     const check = checkExplanation("Estonia's rate was 25% in 2025 [F2].", facts);
     expect(check.ok).toBe(false);
     expect(check.problems[0]).toMatch(/numbers that are in no fact: 25/);
+  });
+
+  it("lets an answer repeat a figure the reader asked about, and no other", () => {
+    const answer = "The page does not hold 25%; Estonia's rate was 22% in 2025 [F4].";
+    expect(checkExplanation(answer, facts).ok).toBe(false);
+    expect(checkExplanation(answer, facts, "Is it 25%?").ok).toBe(true);
   });
 
   it("refuses a citation that is not a fact and an answer that cites nothing", () => {

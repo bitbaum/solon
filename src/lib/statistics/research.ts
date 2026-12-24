@@ -88,17 +88,31 @@ export async function gather(input: {
   call: ToolCall;
   tools: ResearchTools;
   web: boolean;
+  /** Sources already in hand (the page the reader is on), numbered first. */
+  known?: readonly { text: string; href?: string }[];
+  /** Said to the model beside the question: the conversation so far. */
+  context?: string;
+  maxRounds?: number;
   onStep?: (name: string, args: Record<string, unknown>) => void;
 }): Promise<ResearchRun> {
   const { call, tools } = input;
-  const sources: ResearchSource[] = [];
+  const sources: ResearchSource[] = (input.known ?? []).map((s, i) => ({ ...s, id: `F${i + 1}` }));
+  const limit = sources.length + MAX_SOURCES;
   const steps: ResearchRun["steps"] = [];
   const messages: ChatMessage[] = [
-    { role: "system", content: LOOK(input.web) },
-    { role: "user", content: `Question: ${input.question}` },
+    {
+      role: "system",
+      content: sources.length
+        ? `${LOOK(input.web)}\n\nAlready in hand, from the page the reader is on. If this settles the question, reply DONE at once:\n${sources.map((s) => `[${s.id}] ${s.text}`).join("\n")}`
+        : LOOK(input.web),
+    },
+    {
+      role: "user",
+      content: `${input.context ? `${input.context}\n\n` : ""}Question: ${input.question}`,
+    },
   ];
   let calls = 0;
-  for (let round = 0; round < MAX_ROUNDS && calls < MAX_CALLS; round++) {
+  for (let round = 0; round < (input.maxRounds ?? MAX_ROUNDS) && calls < MAX_CALLS; round++) {
     let reply: Awaited<ReturnType<ToolCall>>;
     try {
       reply = await call({ messages, maxTokens: 1200, tools: tools.specs });
@@ -120,7 +134,7 @@ export async function gather(input: {
       }
       const added: string[] = [];
       for (const s of result.sources ?? []) {
-        if (sources.length >= MAX_SOURCES) break;
+        if (sources.length >= limit) break;
         if (sources.some((x) => x.text === s.text)) continue;
         const id = `F${sources.length + 1}`;
         sources.push({ id, text: clip(s.text), ...(s.href ? { href: s.href } : {}) });
@@ -156,6 +170,9 @@ export async function writeReport(input: {
   sources: readonly ResearchSource[];
   language: string;
   write: Write;
+  /** Other instructions than the report's (the assistant's); the same check applies. */
+  instructions?: string;
+  context?: string;
 }): Promise<Report> {
   const facts: BriefFact[] = input.sources.map((s) => ({
     id: s.id,
@@ -166,18 +183,21 @@ export async function writeReport(input: {
   let problems: string[] = [];
   for (let attempt = 1; attempt <= 2; attempt += 1) {
     const reply = await input.write([
-      { role: "system", content: `${WRITE(input.language)}\n\nSOURCES\n${list || "(none found)"}` },
+      {
+        role: "system",
+        content: `${input.instructions ?? WRITE(input.language)}\n\nSOURCES\n${list || "(none found)"}`,
+      },
       {
         role: "user",
-        content: `Question: ${input.question}${
+        content: `${input.context ? `${input.context}\n\n` : ""}Question: ${input.question}${
           problems.length
-            ? `\n\nYour previous report was refused for these reasons; write it again without them:\n- ${problems.join("\n- ")}`
+            ? `\n\nYour previous answer was refused for these reasons; write it again without them:\n- ${problems.join("\n- ")}`
             : ""
         }`,
       },
     ]);
     const text = reply.text.trim();
-    const check = text ? checkExplanation(text, facts) : null;
+    const check = text ? checkExplanation(text, facts, input.question) : null;
     if (check?.ok) {
       return { ok: true, text, cited: check.cited, model: reply.model ?? null, attempts: attempt };
     }

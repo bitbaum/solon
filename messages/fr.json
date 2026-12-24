@@ -1380,6 +1380,55 @@
       "interrupted": "La réponse a été interrompue. Réessayez."
     }
   },
+  "Assistant": {
+    "open": "Poser une question sur cette page",
+    "short": "Demander",
+    "title": "Poser une question sur cette page",
+    "name": "Solon",
+    "close": "Fermer",
+    "placeholder": "Ce chiffre est-il juste ? Que signifie-t-il ?",
+    "startersTitle": "Que voulez-vous vérifier ?",
+    "starters": {
+      "data": {
+        "one": "Que montrent ces chiffres ?",
+        "two": "D'où viennent ces chiffres ?",
+        "three": "À quoi faut-il faire attention ici ?"
+      },
+      "page": {
+        "one": "Que dit cette page, en bref ?",
+        "two": "Sur quelle loi cela repose-t-il ?",
+        "three": "Comment puis-je changer quelque chose ici ?"
+      },
+      "site": {
+        "one": "Que puis-je faire avec Solon ?",
+        "two": "Comment proposer une modification de loi ?",
+        "three": "Comment un groupe décide-t-il ensemble ici ?"
+      }
+    },
+    "steps": {
+      "search": "Lecture de la page et des sources",
+      "write": "Rédaction de la réponse et vérification de chaque chiffre"
+    },
+    "toolDetail": "{tool} : {detail}",
+    "tools": {
+      "search_catalog": "Statistiques parcourues",
+      "read_series": "Statistique lue",
+      "read_dimension": "Thème lu",
+      "read_method": "Méthode d'un classement lue",
+      "read_gaps": "Lu ce que les offices recensent",
+      "search_law": "Recherche dans la loi",
+      "find_page": "Recherche de la bonne page",
+      "web_search": "Recherche sur le web",
+      "web_read": "Page web lue",
+      "other": "Travail sur la question"
+    },
+    "footnote": "Les réponses viennent de cette page et des sources de Solon, et chaque chiffre y est vérifié. Le texte de la page est transmis au modèle d'IA qui répond.",
+    "footnotePrivate": "Les réponses viennent de ce que Solon publie. Le contenu de vos propres pages n'est pas lu.",
+    "failed": "Solon n'a pas pu répondre. Votre question est conservée : réessayez.",
+    "rateLimited": "Cela fait beaucoup de questions à la fois. Veuillez patienter quelques minutes.",
+    "unavailable": "Les modèles d'IA gratuits ne sont pas disponibles pour le moment. Avec votre propre clé, vous pouvez demander tout de suite.",
+    "unverified": "J'ai rédigé une réponse, mais je n'ai pas pu la vérifier avec les sources ; je ne la montre donc pas. Voici ce que disent les sources :"
+  },
   "Chat": {
     "copy": "Copier",
     "copied": "Copié",

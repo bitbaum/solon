@@ -10,6 +10,7 @@
 export const CLIENT_NAMESPACES = [
   "Amend",
   "AskSolon",
+  "Assistant",
   "Atlas",
   "Capabilities",
   "Chat",

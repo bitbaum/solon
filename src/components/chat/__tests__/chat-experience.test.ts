@@ -111,10 +111,11 @@ describe("chats keep voice and attachments on", () => {
     expect(offenders).toEqual([]);
   });
 
-  it("both chats take the shared composer", () => {
+  it("every chat takes the shared composer", () => {
     for (const file of [
       "src/components/law/law-chat.tsx",
       "src/components/chat/governance-chat.tsx",
+      "src/components/assistant/assistant-panel.tsx",
     ]) {
       const text = readFileSync(join(process.cwd(), file), "utf8");
       expect(text, file).toContain("composer={chatComposer(labels)}");

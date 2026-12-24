@@ -1961,6 +1961,55 @@
       "interrupted": "The answer was interrupted. Try again."
     }
   },
+  "Assistant": {
+    "open": "Ask about this page",
+    "short": "Ask",
+    "title": "Ask about this page",
+    "name": "Solon",
+    "close": "Close",
+    "placeholder": "Is this number right? What does it mean?",
+    "startersTitle": "What would you like to check?",
+    "starters": {
+      "data": {
+        "one": "What do these figures show?",
+        "two": "Where do these numbers come from?",
+        "three": "What should I be careful with here?"
+      },
+      "page": {
+        "one": "What does this page say, in short?",
+        "two": "Which law does this rest on?",
+        "three": "How can I change something here?"
+      },
+      "site": {
+        "one": "What can I do with Solon?",
+        "two": "How do I propose a change to a law?",
+        "three": "How does a group decide together here?"
+      }
+    },
+    "steps": {
+      "search": "Reading the page and the sources",
+      "write": "Writing the answer and checking every number"
+    },
+    "toolDetail": "{tool}: {detail}",
+    "tools": {
+      "search_catalog": "Looked through the statistics",
+      "read_series": "Read a statistic",
+      "read_dimension": "Read a theme",
+      "read_method": "Read how a ranking is made",
+      "read_gaps": "Read what offices collect",
+      "search_law": "Searched the law",
+      "find_page": "Looked for the right page",
+      "web_search": "Searched the web",
+      "web_read": "Read a web page",
+      "other": "Worked on the question"
+    },
+    "footnote": "Answers come from this page and Solon's sources, and every number is checked against them. The page's text goes to the AI model that answers.",
+    "footnotePrivate": "Answers come from what Solon publishes. What is on your own pages is not read.",
+    "failed": "Solon could not answer just now. Your question is kept: press Try again.",
+    "rateLimited": "That was many questions at once. Please wait a few minutes.",
+    "unavailable": "The free AI models are not available just now. With your own key, you can ask at once.",
+    "unverified": "I wrote an answer, but could not check it against the sources, so I am not showing it. This is what the sources say:"
+  },
   "Chat": {
     "copy": "Copy",
     "copied": "Copied",

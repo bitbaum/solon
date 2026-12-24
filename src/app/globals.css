@@ -278,6 +278,33 @@ body {
     visibility: hidden;
   }
 }
+/* The assistant (components/assistant): chatkit's sheet, the whole screen on a
+   phone and a column at the edge on a wide one, where the page stays in view. */
+.solon-assistant > .ck-sheet > .ck-sheet-panel {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  overflow: hidden;
+  padding: 0.5rem 0 0;
+  border-radius: 0;
+}
+.solon-assistant > .ck-sheet > .ck-sheet-panel > .ck-sheet-head {
+  margin: 0;
+  padding: 0 0.5rem 0 1rem;
+}
+.solon-assistant-chat {
+  flex: 1;
+  min-height: 0;
+}
+@media (min-width: 48rem) {
+  .solon-assistant > .ck-sheet {
+    max-width: 30rem;
+    margin: 0 0 0 auto;
+  }
+  .solon-assistant > .ck-sheet::backdrop {
+    background: transparent;
+  }
+}
 /*
  * sitekit draws the plan cards (/pricing, PlanTable), the header and the
  * footer (src/components/ui/navigation.tsx, footer.tsx). Its --sk-* read

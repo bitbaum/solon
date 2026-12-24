@@ -1,0 +1,60 @@
+import { beforeEach, describe, expect, it, vi } from "vitest";
+
+const mocks = vi.hoisted(() => ({ chain: vi.fn(), complete: vi.fn() }));
+vi.mock("@bitbaum/ai-kit", async (original) => ({
+  ...(await original<object>()),
+  complete: mocks.complete,
+}));
+vi.mock("@/lib/chat/model-choice", async (original) => ({
+  ...(await original<object>()),
+  chainFor: mocks.chain,
+}));
+vi.mock("@/lib/db/client", () => ({ db: {} }));
+import { POST } from "@/app/api/assistant/route";
+
+const post = (body: unknown, origin = "http://localhost") =>
+  new Request("http://localhost/api/assistant", {
+    method: "POST",
+    headers: { origin, "content-type": "application/json", "x-forwarded-for": crypto.randomUUID() },
+    body: JSON.stringify(body),
+  });
+const ask = (text = "Is 22% right?") => ({
+  messages: [{ role: "user", content: text }],
+  page: { path: "/law/x", text: "The rate is 22% in 2025.\nIt was 20% in 2020." },
+});
+const reply = (text: string) => ({ text, toolCalls: [], model: "free/model" });
+
+describe("the assistant's route", () => {
+  beforeEach(() => {
+    mocks.complete.mockReset();
+    mocks.chain.mockReturnValue({ chain: [{}], env: {}, by: "free", extraHeaders: undefined });
+  });
+
+  it("answers from the page, and sends the sources the answer cites", async () => {
+    mocks.complete
+      .mockResolvedValueOnce(reply("DONE"))
+      .mockResolvedValueOnce(reply("The page gives 22% for 2025 [F1]."));
+    const res = await POST(post(ask()));
+    const body = await res.text();
+    expect(res.status).toBe(200);
+    expect(body).toContain("On the page: The rate is 22% in 2025.");
+    expect(body).toContain('"type":"done"');
+    expect(body).toContain("The page gives 22% for 2025 [F1].");
+  });
+
+  it("never shows an answer with a number its sources do not hold", async () => {
+    mocks.complete
+      .mockResolvedValueOnce(reply("DONE"))
+      .mockResolvedValue(reply("It is really 37% [F1]."));
+    const body = await (await POST(post(ask()))).text();
+    expect(body).not.toContain("37%");
+    expect(body).toContain('"type":"unverified"');
+  });
+
+  it("refuses another site's page, an empty question, and says when no model is there", async () => {
+    expect((await POST(post(ask(), "https://evil.example"))).status).toBe(403);
+    expect((await POST(post({ messages: [], page: { path: "/" } }))).status).toBe(400);
+    mocks.chain.mockReturnValue({ chain: [], env: {}, by: "free" });
+    expect((await POST(post(ask()))).status).toBe(503);
+  });
+});

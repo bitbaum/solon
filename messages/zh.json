@@ -1380,6 +1380,55 @@
       "interrupted": "回答被中断。请重试。"
     }
   },
+  "Assistant": {
+    "open": "就此页面提问",
+    "short": "提问",
+    "title": "就此页面提问",
+    "name": "Solon",
+    "close": "关闭",
+    "placeholder": "这个数字对吗？它是什么意思？",
+    "startersTitle": "您想核实什么？",
+    "starters": {
+      "data": {
+        "one": "这些数字说明了什么？",
+        "two": "这些数字来自哪里？",
+        "three": "这里有什么需要注意的？"
+      },
+      "page": {
+        "one": "这个页面简单来说讲了什么？",
+        "two": "这依据的是哪部法律？",
+        "three": "我怎样才能在这里改变些什么？"
+      },
+      "site": {
+        "one": "我可以用 Solon 做什么？",
+        "two": "如何提议修改法律？",
+        "three": "一个团体如何在这里共同决策？"
+      }
+    },
+    "steps": {
+      "search": "正在阅读页面和来源",
+      "write": "正在撰写回答并核对每个数字"
+    },
+    "toolDetail": "{tool}：{detail}",
+    "tools": {
+      "search_catalog": "查找了统计数据",
+      "read_series": "阅读了一项统计",
+      "read_dimension": "阅读了一个主题",
+      "read_method": "阅读了排名的编制方法",
+      "read_gaps": "阅读了统计机构收集的内容",
+      "search_law": "检索了法律",
+      "find_page": "查找了合适的页面",
+      "web_search": "搜索了网络",
+      "web_read": "阅读了一个网页",
+      "other": "处理了问题"
+    },
+    "footnote": "回答来自此页面和 Solon 的来源，每个数字都与之核对。页面文本会发送给作答的 AI 模型。",
+    "footnotePrivate": "回答来自 Solon 公开的内容。您自己的页面内容不会被读取。",
+    "failed": "Solon 暂时无法回答。您的问题已保留：请重试。",
+    "rateLimited": "一次提问过多，请等几分钟。",
+    "unavailable": "免费 AI 模型暂时不可用。使用您自己的密钥即可立即提问。",
+    "unverified": "我写了回答，但无法与来源核对，因此不予显示。来源内容如下："
+  },
   "Chat": {
     "copy": "复制",
     "copied": "已复制",
