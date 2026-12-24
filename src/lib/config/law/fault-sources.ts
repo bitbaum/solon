@@ -1,4 +1,6 @@
-/** Who found the errors Solon shows, how, and on which day's text. The licence of each is met by naming it here. */
+import { brand } from "@/lib/brand/brand";
+
+/** Who found the errors shown, how, and on which day's text. The licence of each is met by naming it here. */
 export interface FaultSource {
   key: string;
   name: string;
@@ -25,7 +27,7 @@ export const FAULT_SOURCES: readonly FaultSource[] = [
   },
   {
     key: "solon",
-    name: "Solon",
+    name: brand.name,
     url: "https://github.com/bitbaum/solon/tree/main/formal/law",
     licence: "",
     checkedOn: "2026-11-04",

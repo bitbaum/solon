@@ -43,14 +43,22 @@ jobs:
       - name: The list is what the check finds
         run: npx --yes tsx@4 scripts/law-faults.ts li --from law --lean proofs
 
-      - name: The version of Lean
-        run: cp formal/law/lean-toolchain proofs/
+      # From Lean's own release, by its published sum: the organisation allows no Lean action.
+      - name: Lean
+        env:
+          VERSION: "4.35.0"
+          SHA256: 7289597a44543246c9227b8cae501767e095ce17f6d448b95fc4a8dc97268f6d
+        run: |
+          grep -qx "leanprover/lean4:v$VERSION" formal/law/lean-toolchain
+          curl -sSfL -o lean.tar.zst "https://github.com/leanprover/lean4/releases/download/v$VERSION/lean-$VERSION-linux.tar.zst"
+          echo "$SHA256  lean.tar.zst" | sha256sum -c
+          mkdir -p "$RUNNER_TEMP/lean"
+          tar --zstd -xf lean.tar.zst -C "$RUNNER_TEMP/lean" --strip-components 1
+          echo "$RUNNER_TEMP/lean/bin" >> "$GITHUB_PATH"
 
       - name: Lean's kernel recomputes every list
-        uses: leanprover/lean-action@v1
-        with:
-          lake-package-directory: proofs
-          use-github-cache: false
+        working-directory: proofs
+        run: lake build
 
       - uses: actions/upload-artifact@v7
         with:
