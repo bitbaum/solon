@@ -63,7 +63,7 @@ authority that decides, and the record says so.
 - [x] My places: what is new where a person lives and in the places they follow, kept in their browser (`/my-places`) {#my-places}
 - [x] The ways and letters that were missing for Estonia, Liechtenstein, the Canton of Zürich, the Confederation and Vladikavkaz {#more-ways}
 - [ ] A letter for every place whose authority takes one, and a way online wherever the authority runs one {#more-letters}
-- [ ] A public profile, only for those who want one: the places they live under, what they proposed and support, with "show where I live" off until they turn it on {#public-profile}
+- [x] Public profiles, several to a person like heteronyms, and nothing that shows they are one person's: the places they live under, what they proposed and support, each shown only when they say so (`/profiles`; design: `docs/design/2026-12-profiles-and-heteronyms.md`) {#public-profile}
 - [ ] What applies here: pick a point and see every layer of law in force there — federal, state or canton, commune — each with "propose a change" {#law-here}
 
 ### Contested law: one place, two sets of law, side by side {#contested}

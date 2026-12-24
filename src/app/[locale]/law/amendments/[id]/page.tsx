@@ -6,13 +6,17 @@ import PageLayout from "@/components/ui/page-layout";
 import OfficialRoutes from "@/components/law/official-routes";
 import Redline from "@/components/law/redline";
 import SupportButton from "@/components/law/support-button";
+import PersonLinks, { personHref } from "@/components/people/person-links";
+import VoiceForm from "@/components/people/voice-form";
 import { auth } from "@/lib/auth";
 import { entryHref } from "@/lib/auth/entry-href";
+import { placesConfig } from "@/lib/config/places";
 import { db } from "@/lib/db/client";
 import { redline } from "@/lib/law/amend/changes";
 import { loadAmendment, supportsNow } from "@/lib/law/amend/store";
 import { authorityName, loadAuthorityNames } from "@/lib/law/authority-names";
 import { loadActView } from "@/lib/law/view";
+import { namesOnProposal, ownProfiles, voiceOn } from "@/lib/people/store";
 
 export const dynamic = "force-dynamic";
 
@@ -51,6 +55,19 @@ export default async function AmendmentPage({ params }: { params: Params }) {
   const supports = session
     ? await supportsNow(db, latest.id, amendment.id, { via: "account", actorId: session.actorId })
     : false;
+  const tn = await getTranslations({ locale, namespace: "Profiles.voice" });
+  const names = await namesOnProposal(
+    db,
+    { id: amendment.id, author: amendment.author, revisionId: latest.id },
+    locale,
+  );
+  // Their own names are read only where one can be used: on what they filed or support.
+  const voice = session ? await voiceOn(db, session.actorId, amendment) : null;
+  const own =
+    session && voice?.takesPart
+      ? await ownProfiles(db, placesConfig, session.accountId, locale)
+      : null;
+  const usedName = own?.find((p) => p.id === voice?.profileId);
   const changed = amendment.amended.filter((p) => p.status !== "unchanged");
   const day = (iso: string) => format.dateTime(new Date(iso), { dateStyle: "medium" });
   const actName = act?.title ?? act?.systematicNumber ?? amendment.actId;
@@ -65,6 +82,21 @@ export default async function AmendmentPage({ params }: { params: Params }) {
           </Link>{" "}
           · {place} · {t("filed", { revision: latest.revision, date: day(latest.recordedAt) })}
         </p>
+        {names.author && (
+          <p className="text-fg-secondary">
+            {tn.rich("by", {
+              name: names.author.name,
+              person: (text) => (
+                <Link
+                  href={personHref(names.author!.handle)}
+                  className="text-fg-primary underline [overflow-wrap:anywhere]"
+                >
+                  {text}
+                </Link>
+              ),
+            })}
+          </p>
+        )}
 
         <p className={`${card} text-sm text-fg-secondary`}>
           {amendment.standing.state === "current" ? t("current") : t("outdated")}
@@ -89,6 +121,27 @@ export default async function AmendmentPage({ params }: { params: Params }) {
             signedIn={Boolean(session)}
             signInHref={entryHref("sign-in", locale, `/law/amendments/${amendment.id}`)}
           />
+          {names.supporters.length > 0 && (
+            <div>
+              <h3 className="text-sm text-fg-tertiary">{tn("among")}</h3>
+              <PersonLinks people={names.supporters} />
+            </div>
+          )}
+          {own && voice && (
+            <VoiceForm
+              key={`${voice.profileId}-${voice.shown}`}
+              proposal={amendment.id}
+              names={own.map(({ id, name }) => ({ id, name }))}
+              used={
+                voice.profileId
+                  ? usedName
+                    ? { id: usedName.id, name: usedName.name }
+                    : "gone"
+                  : null
+              }
+              shown={voice.shown}
+            />
+          )}
           <p className="text-sm text-fg-tertiary">{t("notLaw")}</p>
         </section>
 

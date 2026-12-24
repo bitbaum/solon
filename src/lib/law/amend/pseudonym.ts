@@ -22,7 +22,8 @@ import type { Actor } from "@/lib/domain/proof";
 
 const DEV_KEY = "solon-development-pseudonym-key-not-for-production";
 
-function key(): string {
+/** The key every name in the record is made with; profiles' owners are hidden with it too. */
+export function recordKey(): string {
   const configured =
     process.env.SOLON_PSEUDONYM_SECRET || process.env.BETTER_AUTH_SECRET || process.env.AUTH_SECRET;
   if (configured) return configured;
@@ -36,7 +37,7 @@ function key(): string {
 
 /** A person's name on one proposal: the same for them on it, unlinkable to their name on any other. */
 export function pseudonym(actorId: string, amendmentId: string): string {
-  const mac = createHmac("sha256", key())
+  const mac = createHmac("sha256", recordKey())
     .update(`solon/amendment-pseudonym/v1\0${amendmentId}\0${actorId}`)
     .digest("hex");
   return `anon:${mac.slice(0, 32)}`;

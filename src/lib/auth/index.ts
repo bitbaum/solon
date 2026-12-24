@@ -31,6 +31,9 @@ export const { GET, POST, getSession, requireUser, authStatus, getAuth } = creat
   isDatabaseConfigured: () => dbConfigured(),
   getDatabase: () => getDb(),
   legacyIdentityProvider: "orangecat",
+  // A person's public profiles go with their account; loaded then, so sign-in does not carry them.
+  onAccountDeleted: async ({ userId }) =>
+    (await import("@/lib/people/store")).deleteProfilesOf(getDb(), userId),
 });
 
 const issuer = (process.env.ORANGECAT_OAUTH_ISSUER ?? "https://orangecat.ch").replace(/\/$/, "");
@@ -48,6 +51,8 @@ export const authEnabled = authStatus().ready;
 export interface SolonSession {
   /** The id every seat, vote and grant uses (see legacyIdentityProvider above). */
   actorId: string;
+  /** The account system's own id, the one it names when the account is deleted. */
+  accountId: string;
   user: { name: string | null; email: string | null; image: string | null };
 }
 
@@ -62,6 +67,7 @@ export async function auth(): Promise<SolonSession | null> {
   const { user } = session;
   return {
     actorId: user.actorId,
+    accountId: user.id,
     user: {
       name: user.name || null,
       email: isDeliverable(user.email) ? user.email : null,

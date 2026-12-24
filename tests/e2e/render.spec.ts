@@ -185,6 +185,7 @@ test.describe("phones", () => {
     "/hire",
     "/change",
     "/my-places",
+    "/profiles",
     "/security",
     "/governance",
     "/proposals",

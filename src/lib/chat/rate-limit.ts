@@ -44,6 +44,8 @@ export const ASSISTANT_LIMITS = {
   modelCheck: 30,
   /** Leaving an address on /pricing: a person does it once or twice. */
   waitlist: 10,
+  /** Making and changing one's public profiles. */
+  profiles: 30,
 } as const;
 export const ASSISTANT_WINDOW_MS = 600_000;
 export type AssistantBucket = keyof typeof ASSISTANT_LIMITS;
