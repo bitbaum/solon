@@ -23,9 +23,18 @@ interface Answer {
   who: Extract<WishEvent, { type: "who" }> | null;
   law: { rules: WishRule[]; found: Sourced[] } | null;
   places: Elsewhere[] | null;
+  /** The places have been held against a source. */
+  checked: boolean;
   state: "running" | "done" | "failed" | "limited";
 }
-const EMPTY: Answer = { steps: [], who: null, law: null, places: null, state: "running" };
+const EMPTY: Answer = {
+  steps: [],
+  who: null,
+  law: null,
+  places: null,
+  checked: false,
+  state: "running",
+};
 
 const onHash = (listener: () => void) => {
   window.addEventListener("hashchange", listener);
@@ -44,10 +53,10 @@ export const useWish = () => useSyncExternalStore(onHash, wordsInHash, () => "")
 const card = "space-y-5 rounded-surface border border-default bg-surface-base p-5 sm:p-7";
 const small = "text-xs uppercase tracking-wider text-fg-tertiary";
 
-function Source({ of, children }: { of: Sourced; children?: ReactNode }) {
+function Source({ of, open = false }: { of: Sourced; open?: boolean }) {
   const t = useTranslations("Wish");
   return (
-    <details className="text-sm">
+    <details className="text-sm" open={open}>
       <summary className="flex min-h-11 cursor-pointer items-center text-fg-secondary underline">
         {t("source", { site: of.site })}
       </summary>
@@ -58,7 +67,6 @@ function Source({ of, children }: { of: Sourced; children?: ReactNode }) {
         <a href={of.url} rel="noopener" className="inline-flex min-h-11 items-center underline">
           {t("read")} ↗
         </a>
-        {children}
       </p>
     </details>
   );
@@ -104,7 +112,8 @@ export default function WishAnswer({
           if (event.type === "step") return { ...a, steps: [...a.steps, event.step] };
           if (event.type === "who") return { ...a, who: event };
           if (event.type === "rules") return { ...a, law: event };
-          if (event.type === "elsewhere") return { ...a, places: event.places };
+          if (event.type === "elsewhere")
+            return { ...a, places: event.places, checked: event.checked };
           return { ...a, state: event.type === "done" ? "done" : "failed" };
         }),
       );
@@ -117,7 +126,7 @@ export default function WishAnswer({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [wish, place.path, locale, tries]);
 
-  const { who, law, places, state } = answer;
+  const { who, law, places, checked, state } = answer;
   const over = state !== "running";
   const way = who ? ways[who.decides] : undefined;
   const first = law?.rules[0];
@@ -174,7 +183,9 @@ export default function WishAnswer({
                     {rule.title}
                     {rule.heading ? ` · ${rule.heading}` : ""}
                   </Link>
-                  {rule.says && <p className="text-fg-secondary">{rule.says}</p>}
+                  <p className="line-clamp-6 text-sm text-fg-secondary [overflow-wrap:anywhere]">
+                    {rule.text}
+                  </p>
                 </li>
               ))}
             </ul>
@@ -184,8 +195,7 @@ export default function WishAnswer({
           <ul className="space-y-3">
             {law.found.map((f) => (
               <li key={f.quote}>
-                <p className="text-fg-primary">{f.says}</p>
-                <Source of={f} />
+                <Source of={f} open />
               </li>
             ))}
           </ul>
@@ -247,14 +257,19 @@ export default function WishAnswer({
                     <span className="text-sm text-fg-secondary">{t(`move.${p.status}`)}</span>
                   </div>
                   <p className="mt-1 text-fg-secondary">{p.says}</p>
-                  <Source of={p}>
-                    <Link
-                      href={byIdentifierHref("iso_3166_1", p.country)}
-                      className="inline-flex min-h-11 items-center underline"
-                    >
-                      {t("move.place")}
-                    </Link>
-                  </Source>
+                  {p.source ? (
+                    <Source of={p.source} />
+                  ) : (
+                    <p className="mt-2 text-sm text-fg-tertiary">
+                      {t(checked ? "move.unproven" : "move.checking")}
+                    </p>
+                  )}
+                  <Link
+                    href={byIdentifierHref("iso_3166_1", p.country)}
+                    className="inline-flex min-h-11 items-center text-sm underline"
+                  >
+                    {t("move.place")}
+                  </Link>
                 </li>
               ))}
             </ul>

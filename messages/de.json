@@ -3034,7 +3034,7 @@
     "source": "Quelle: {site}",
     "read": "Seite öffnen",
     "facts": "Zahlen und Recht ansehen: {place}",
-    "ai": "Von KI aus den gezeigten Quellen geschrieben. Das ist Information, keine Rechtsberatung.",
+    "ai": "Von KI geschrieben. Wo es eine Quelle gibt, steht sie dabei. Das ist Information, keine Rechtsberatung.",
     "failed": "Die Antwort ist nicht angekommen.",
     "limited": "Das war viel auf einmal. Bitte fragen Sie in ein paar Minuten noch einmal.",
     "again": "Noch einmal versuchen",
@@ -3065,12 +3065,14 @@
     },
     "move": {
       "title": "Dorthin gehen, wo es schon so ist",
-      "none": "Es wurde kein Ort mit einer Quelle gefunden, die es belegt.",
+      "none": "Es wurde kein Ort gefunden, wo es so ist.",
       "legal": "Schon so",
       "conditions": "Mit Bedingungen",
       "tolerated": "Nicht bestraft",
       "check": "Gesetze ändern sich. Lesen Sie die Quelle und fragen Sie die Behörden dort, bevor Sie einen Umzug planen.",
-      "place": "Das Land ansehen"
+      "place": "Das Land ansehen",
+      "unproven": "Das weiss die KI. Es wurde keine Quelle dafür gefunden: Prüfen Sie es, bevor Sie handeln.",
+      "checking": "Eine Quelle wird gesucht …"
     },
     "build": {
       "title": "Mit anderen aufbauen",
