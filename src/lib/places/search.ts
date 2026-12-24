@@ -8,6 +8,7 @@
  * in SQL once per spelling took seven seconds); searchkit decides which names a
  * mistyped word could mean (from the names' own words) and ranks what came back.
  */
+import { ALSO_CALLED } from "@/lib/config/places/also-called";
 import {
   candidates,
   createVocabulary,
@@ -149,6 +150,15 @@ export function namesFor(query: string, { vocab, names }: KnownNames): string[] 
     .map((m) => m.name);
 }
 
+/** Names of the places meant by a name no register has, once enough of it is typed to tell. */
+export function alsoCalled(query: string): string[] {
+  const typed = foldName(query);
+  if (typed.length < 4) return [];
+  return ALSO_CALLED.flatMap((a) =>
+    a.typed.some((name) => foldName(name).startsWith(typed)) ? a.places : [],
+  );
+}
+
 /** Hits for these places, in the order given; places of packs the config lacks are left out. */
 async function placeHits(
   db: Database,
@@ -284,7 +294,8 @@ export async function searchPlaces(
   if (q.length < 2) {
     return { kind: "name", hits: [] };
   }
-  const names = namesFor(q, await knownNames(db, config, on));
+  const called = alsoCalled(q);
+  const names = [...called, ...namesFor(q, await knownNames(db, config, on))];
   const rows = await db
     .selectDistinct({ id: jurisdictionNames.jurisdictionId, name: jurisdictionNames.name })
     .from(jurisdictionNames)
@@ -305,7 +316,9 @@ export async function searchPlaces(
     .limit(NAMES_MATCHED * 2);
   const matched = new Map<string, string[]>();
   for (const row of rows) {
-    matched.set(row.id, [...(matched.get(row.id) ?? []), row.name]);
+    // Found by what people call it: it matches what was typed, whatever its own name is.
+    const found = called.includes(row.name) ? [row.name, q] : [row.name];
+    matched.set(row.id, [...(matched.get(row.id) ?? []), ...found]);
   }
   const hits = await placeHits(db, config, [...matched.keys()], on, locale);
   // Ranked by the name the reader sees before the one that matched (a

@@ -41,6 +41,14 @@ another person against their will.
 can be dangerous. A place two states hold to be theirs (`claimed-twice.ts`) says who controls it, who
 claims it, and lets the reader ask under either law.
 
+**Shared ground.** Where rule is divided (West Bank, East Jerusalem, Gaza) no side is said to control
+the place; the page says that several govern or claim it and links to each side's own words. Where the
+score for voice is low, people are told to take part under a name that is not their own.
+
+**Speed.** The free models have a small daily allowance and some queue for minutes. `firstToAnswer`
+asks the next one after five seconds of silence and takes the first reply; each part of an answer
+starts at another model.
+
 **Privacy.** The words travel after the `#` of the address and in the request's body, so the server's
 log does not hold them. The position a device gives never leaves it.
 

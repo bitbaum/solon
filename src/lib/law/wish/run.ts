@@ -35,7 +35,7 @@ import {
 /** Looking a rule up may take this long; past it, what was found so far is read. */
 const LAW_MS = 9_000;
 const PAGES = 3;
-const READ = 8;
+const READ = 6;
 
 const within = <T>(work: Promise<T>, ms: number, otherwise: T): Promise<T> => {
   let timer: ReturnType<typeof setTimeout>;
@@ -111,9 +111,8 @@ export async function runWish(input: {
   country: string;
   levels: readonly Level[];
   language: string;
-  ask: Completer;
-  /** Another model, for a reply that could not be used. */
-  askAgain: Completer;
+  /** Asks the models, the nth of them first. */
+  askFrom: (start: number) => Completer;
   env: WebEnv;
   emit: (event: WishEvent) => void;
 }): Promise<void> {
@@ -123,8 +122,9 @@ export async function runWish(input: {
     messages: Parameters<Completer>[0]["messages"],
     maxTokens: number,
     read: (text: string) => T | null,
+    first: number,
   ): Promise<T | null> => {
-    for (const ask of [input.ask, input.askAgain]) {
+    for (const ask of [input.askFrom(first), input.askFrom(first + 1)]) {
       const got = await ask({ messages, maxTokens })
         .then((r) => read(r.text))
         .catch(() => null);
@@ -134,8 +134,11 @@ export async function runWish(input: {
   };
 
   emit({ type: "step", step: "who" });
-  const plan = await asked(planMessages(wish, place, levels, language), 900, (t) =>
-    planFrom(t, levels),
+  const plan = await asked(
+    planMessages(wish, place, levels, language),
+    900,
+    (t) => planFrom(t, levels),
+    0,
   );
   if (!plan) return emit({ type: "error" });
   const level = levels.find((l) => l.key === plan.decides)!;
@@ -145,16 +148,24 @@ export async function runWish(input: {
     emit({ type: "step", step: "law" });
     const hits = level.acts > 0 ? await provisionsFor(db, plan) : [];
     const rules = hits.length
-      ? await asked(ruleMessages(wish, hits, language), 600, (t) => {
-          const read = rulesFrom(t, hits);
-          return read.length ? read : null;
-        })
+      ? await asked(
+          ruleMessages(wish, hits, language),
+          600,
+          (t) => {
+            const read = rulesFrom(t, hits);
+            return read.length ? read : null;
+          },
+          1,
+        )
       : null;
     if (rules) return emit({ type: "rules", rules, found: [] });
     const pages = await pagesFor(plan.here, env);
     const found = pages.length
-      ? await asked(hereMessages(wish, place, country, pages, plan.subject, language), 900, (t) =>
-          hereFrom(t, pages),
+      ? await asked(
+          hereMessages(wish, place, country, pages, plan.subject, language),
+          700,
+          (t) => hereFrom(t, pages),
+          1,
         )
       : null;
     emit({ type: "rules", rules: [], found: found ?? [] });
@@ -163,10 +174,15 @@ export async function runWish(input: {
     emit({ type: "step", step: "world" });
     const pages = await pagesFor(plan.elsewhere, env);
     const places = pages.length
-      ? await asked(elsewhereMessages(wish, place, pages, plan.subject, language), 1800, (t) => {
-          const read = elsewhereFrom(t, pages);
-          return read.length ? read : null;
-        })
+      ? await asked(
+          elsewhereMessages(wish, place, pages, plan.subject, language),
+          1400,
+          (t) => {
+            const read = elsewhereFrom(t, pages);
+            return read.length ? read : null;
+          },
+          2,
+        )
       : null;
     emit({ type: "elsewhere", places: places ?? [] });
   };

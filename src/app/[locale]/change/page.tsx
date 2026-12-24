@@ -9,7 +9,7 @@ import { Link } from "@/i18n/navigation";
 import { toLocale } from "@/i18n/routing";
 import { localizeRoute, routesByReach } from "@/lib/config/law/routes";
 import { placesConfig } from "@/lib/config/places";
-import { otherSide } from "@/lib/config/places/claimed-twice";
+import { sharedPlace } from "@/lib/config/places/claimed-twice";
 import { db } from "@/lib/db/client";
 import { loadPlaceLaw } from "@/lib/law/place-law";
 import { WISH_MAX } from "@/lib/law/wish/wish";
@@ -85,8 +85,10 @@ export default async function ChangePage({
       ];
     }),
   );
-  const twice = otherSide(here);
+  const shared = sharedPlace(here);
+  const risky = !!voice && voice.value < RISKY_VOICE;
   const states = new Intl.DisplayNames([locale], { type: "region" });
+  const state = (code: string) => states.of(code) ?? code;
 
   return (
     <PageLayout title={t("label")} description={t("lead")}>
@@ -95,27 +97,31 @@ export default async function ChangePage({
           place={{ path: here, name: view.name }}
           asked={one(query.q, WISH_MAX) || undefined}
           ways={ways}
+          risky={risky}
         >
           <div className="space-y-4">
-            {twice && (
+            {shared && (
               <div className="space-y-2 rounded-surface border border-default bg-surface-raised p-4">
                 <p className="text-sm text-fg-primary">
-                  {t("twice.fact", {
-                    controls: states.of(twice.controls.state) ?? twice.controls.state,
-                    claims: states.of(twice.claims.state) ?? twice.claims.state,
-                  })}
+                  {shared.controls && shared.claims
+                    ? t("twice.fact", {
+                        controls: state(shared.controls),
+                        claims: state(shared.claims),
+                      })
+                    : t("twice.shared")}
                 </p>
                 <p className="flex flex-wrap gap-x-5 text-sm">
+                  {shared.others.map((other) => (
+                    <Link
+                      key={other.state}
+                      href={{ pathname: "/change", query: { in: other.ask } }}
+                      className="inline-flex min-h-11 items-center underline"
+                    >
+                      {t("twice.other", { state: state(other.state) })}
+                    </Link>
+                  ))}
                   <Link
-                    href={{ pathname: "/change", query: { in: twice.other.path } }}
-                    className="inline-flex min-h-11 items-center underline"
-                  >
-                    {t("twice.other", {
-                      state: states.of(twice.other.state) ?? twice.other.state,
-                    })}
-                  </Link>
-                  <Link
-                    href={`/places/contested/${twice.contest}`}
+                    href={`/places/contested/${shared.contest}`}
                     className="inline-flex min-h-11 items-center underline"
                   >
                     {t("twice.compare")}
@@ -123,7 +129,7 @@ export default async function ChangePage({
                 </p>
               </div>
             )}
-            {voice && voice.value < RISKY_VOICE && (
+            {risky && (
               <p className="rounded-surface border border-default bg-surface-raised p-4 text-sm text-fg-primary">
                 {t("careful", { place: voice.of, score: Math.round(voice.value) })}
               </p>

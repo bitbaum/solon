@@ -3077,12 +3077,14 @@
       "body": "Créez une communauté avec ses propres règles. On y entre et on en sort librement, et ses membres votent. Elle ne lève pas la loi de l'État, mais elle peut agir, épargner et parler ensemble.",
       "start": "Créer une communauté",
       "find": "En trouver une à rejoindre",
-      "planned": "Nouveaux lieux en projet"
+      "planned": "Nouveaux lieux en projet",
+      "careful": "Protégez-vous : ce que fait une communauté sur ce site est public. Participez sous un nom qui n'est pas le vôtre."
     },
     "twice": {
       "fact": "Deux États disent que ce lieu est à eux. {controls} : contrôle le lieu et y applique son droit. {claims} : affirme que le sien vaut toujours.",
       "other": "Demander selon l'autre droit : {state}",
-      "compare": "Comparer les deux droits"
+      "compare": "Lire ce que dit chaque partie",
+      "shared": "Plus d'une autorité gouverne ou revendique ce lieu. Le droit qui s'applique à vous peut dépendre de l'endroit exact et de vos papiers."
     }
   }
 }

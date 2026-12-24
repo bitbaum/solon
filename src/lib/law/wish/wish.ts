@@ -162,7 +162,7 @@ export function ruleMessages(
     {
       role: "user",
       content: `Wish: <<<${wish}>>>\n\n${hits
-        .map((h, i) => `[L${i + 1}] ${h.title ?? ""}, ${h.heading}\n<<<${h.text.slice(0, 900)}>>>`)
+        .map((h, i) => `[L${i + 1}] ${h.title ?? ""}, ${h.heading}\n<<<${h.text.slice(0, 600)}>>>`)
         .join("\n\n")}`,
     },
   ];
@@ -215,7 +215,7 @@ const PIECE = 420;
  * in the page's order: a free model takes a few thousand words a minute, and
  * an encyclopedia article is fifty thousand.
  */
-export function partsAbout(text: string, subject: readonly string[], budget = 4500): string {
+export function partsAbout(text: string, subject: readonly string[], budget = 2800): string {
   const pieces: { at: number; text: string; score: number }[] = [];
   const stems = subject.map((s) => s.toLowerCase().slice(0, 8));
   let piece = "";
