@@ -35,6 +35,10 @@ one to read for the detail. Fixes get the same weight as features.
 
 ### Added
 
+- **Say what you want, and see your three choices** (`/change`): change it here (who decides, the rule in
+  the way, your first official step), go where it is already so (each place with the sentence that
+  shows it), or build it with others. It works for any place, also where the law itself is not held.
+  Places are found as you type, or from where you are. {#three-choices}
 - **How to change European Union law**: a petition to the Parliament and a citizens' initiative, each
   with who may start it and what follows, wherever a place's laws are shown. Your own page now
   speaks all eight languages, and searching for a place answers without a wait. {#eu-routes}

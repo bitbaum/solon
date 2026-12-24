@@ -49,10 +49,13 @@ const PAGE_CHARS = 6000;
  */
 export const webLookupConfigured = (_env: WebEnv): boolean => true;
 
+/** How the sites Solon reads are told who is reading. */
+export const RESEARCH_AGENT = "Solon law research (+https://solon.orangecat.ch)";
+
 /** The search backends, in the order they are tried. */
 const searchProviders = (env: WebEnv) =>
   withKeylessFallback(env, {
-    userAgent: "Solon law research (+https://solon.orangecat.ch)",
+    userAgent: RESEARCH_AGENT,
   });
 
 const WEB_SPECS = [

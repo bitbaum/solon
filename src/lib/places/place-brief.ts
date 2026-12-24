@@ -15,6 +15,8 @@ import { loadPlacePage } from "./place-page";
 import { loadProfileFigures } from "./profile-figures";
 
 export interface PlaceBrief {
+  /** What its page's address is built from. */
+  path: string;
   name: string;
   /** The law that applies there, nearest layer first, and what a person can do about each. */
   layers: LawLayer[];
@@ -57,6 +59,18 @@ async function nearestFigures(
   return { of: view.name, figures: [] };
 }
 
+/** How freely people speak and take part there (World Bank, 0 to 100), and whose score it is. */
+export async function loadVoice(
+  db: Database,
+  config: PlacesConfig,
+  view: NonNullable<Awaited<ReturnType<typeof loadPlacePage>>>,
+  locale: string,
+): Promise<{ of: string; value: number } | null> {
+  const { of, figures } = await nearestFigures(db, config, view, locale);
+  const voice = figures.find((f) => f.key === "voice");
+  return voice ? { of, value: voice.value } : null;
+}
+
 export async function loadPlaceBrief(
   db: Database,
   config: PlacesConfig,
@@ -74,6 +88,7 @@ export async function loadPlaceBrief(
     ...authorities.map((authority) => listAmendments(db, { authority, limit: SHOWN })),
   ]);
   return {
+    path: view.canonicalPath ?? path,
     name: view.name,
     layers: lawLayers(law, toLocale(locale)),
     figuresOf: of,

@@ -4,11 +4,11 @@ import { startTransition, useActionState, useId, useMemo } from "react";
 import { useTranslations } from "next-intl";
 import { removeProfile, saveProfile, type ProfileState } from "@/lib/people/actions";
 import { TextBox } from "@/components/chat/text-box";
-import HomeSearch from "@/components/places/home-search";
+import PlacePicker from "@/components/places/place-picker";
 import Disclosure from "@/components/ui/disclosure";
 import { BIO_MAX, HANDLE_MAX, NAME_MAX } from "@/lib/people/rules";
 import type { OwnProfile } from "@/lib/people/store";
-import { readPlaces, useMyPlacesText } from "@/lib/places/my-places";
+import { readPlaces, toggleMyPlace, useMyPlacesText } from "@/lib/places/my-places";
 
 /** What became of the last press: a refusal in words, or that it is saved. */
 export function Outcome({ state }: { state: ProfileState }) {
@@ -119,7 +119,7 @@ export default function ProfileForm({ profile }: { profile?: OwnProfile }) {
           {places.length > 0 ? t("placesHint") : t("placesNone")}
         </p>
         <Disclosure title={t("findPlace")} open={places.length === 0}>
-          <HomeSearch nested />
+          <PlacePicker onPick={(place) => toggleMyPlace({ ...place, kind: "live" })} />
         </Disclosure>
       </fieldset>
       <Outcome state={state} />

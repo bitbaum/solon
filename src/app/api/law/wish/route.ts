@@ -1,0 +1,129 @@
+import { complete } from "@bitbaum/ai-kit";
+import { sseResponse } from "@bitbaum/ai-kit/sse";
+import { z } from "zod";
+import { locales } from "@/i18n/routing";
+import { selfOriginOf } from "@/lib/auth/actor";
+import { readJsonBounded } from "@/lib/chat/body";
+import { chainFor, modelChoiceFields } from "@/lib/chat/model-choice";
+import { checkAssistantRequest, clientIp, toHeaders } from "@/lib/chat/rate-limit";
+import { placesConfig } from "@/lib/config/places";
+import { db } from "@/lib/db/client";
+import { withDeadline } from "@/lib/law/ask/guard";
+import type { Completer } from "@/lib/law/ask/plan";
+import { loadPlaceLaw } from "@/lib/law/place-law";
+import { runWish } from "@/lib/law/wish/run";
+import { WISH_MAX, type WishEvent } from "@/lib/law/wish/wish";
+import { loadPlacePage } from "@/lib/places/place-page";
+
+export const maxDuration = 90;
+const DEADLINE_MS = 80_000;
+const CALL_MS = 20_000;
+
+const Body = z.object({
+  wish: z.string().trim().min(3).max(WISH_MAX),
+  place: z.string().min(1).max(300),
+  locale: z.enum(locales).default("en"),
+  ...modelChoiceFields,
+});
+
+/** The same wish in the same place is answered once an hour, not once a reader. */
+const KEPT_MS = 60 * 60 * 1000;
+const KEPT_MAX = 300;
+const kept = new Map<string, { at: number; events: WishEvent[] }>();
+
+/** What a person wants changed, answered with the three choices they have (wish.ts). */
+export async function POST(req: Request) {
+  if (req.headers.get("origin") !== selfOriginOf(req))
+    return Response.json({ error: "Request origin was not recognized." }, { status: 403 });
+  const read = await readJsonBounded(req, 4_000);
+  const parsed = read.ok ? Body.safeParse(read.body) : null;
+  if (!parsed?.success)
+    return Response.json({ error: "Say in a sentence what you want." }, { status: 400 });
+  const { wish, place, locale, own } = parsed.data;
+  const key = `${locale}|${place}|${wish.toLowerCase()}`;
+  const before = own ? undefined : kept.get(key);
+  if (before && Date.now() - before.at < KEPT_MS)
+    return sseResponse<WishEvent>(async (emit) => before.events.forEach((e) => emit(e)), {
+      signal: req.signal,
+      onError: () => ({ type: "error" }),
+    });
+  const { chain, env, extraHeaders } = chainFor(parsed.data);
+  if (!chain.length)
+    return Response.json({ error: "The assistant is not available just now." }, { status: 503 });
+  const limit = await checkAssistantRequest(clientIp(req.headers), "wish");
+  if (!limit.allowed)
+    return Response.json(
+      { error: "Please wait a few minutes." },
+      { status: 429, headers: toHeaders(limit) },
+    );
+  const today = new Date().toISOString().slice(0, 10);
+  const view = await loadPlacePage(db, placesConfig, place, today, locale);
+  if (!view) return Response.json({ error: "That place is not known." }, { status: 404 });
+  const law = await loadPlaceLaw(db, view.lawAuthorities ?? [], locale);
+  // A place whose authority is not known here is still a place: it is asked about by its name.
+  const levels = law.length
+    ? law.map(({ key: k, name, acts }) => ({ key: k, name, acts }))
+    : [{ key: "here", name: view.name, acts: 0 }];
+  const country = view.partOf[0]?.name ?? view.name;
+  const language = new Intl.DisplayNames(["en"], { type: "language" }).of(locale) ?? "English";
+
+  return sseResponse<WishEvent>(
+    (send, signal) => {
+      const ask: Completer = (options) =>
+        complete({
+          ...options,
+          chain,
+          env,
+          extraHeaders,
+          feature: "law-wish",
+          timeoutMs: CALL_MS,
+          signal,
+        });
+      const askAgain: Completer = (options) =>
+        complete({
+          ...options,
+          chain: [...chain.slice(1), ...chain.slice(0, 1)],
+          env,
+          extraHeaders,
+          feature: "law-wish",
+          timeoutMs: CALL_MS,
+          signal,
+        });
+      const events: WishEvent[] = [];
+      const emit = (event: WishEvent) => {
+        events.push(event);
+        send(event);
+        // Only a whole answer is kept: one with a part missing is worth asking again.
+        const whole =
+          event.type === "done" &&
+          events.some((e) => e.type === "rules" && e.rules.length + e.found.length > 0) &&
+          events.some((e) => e.type === "elsewhere" && e.places.length > 0);
+        if (!whole || own) return;
+        if (kept.size >= KEPT_MAX) kept.delete(kept.keys().next().value!);
+        kept.set(key, { at: Date.now(), events });
+      };
+      return withDeadline(
+        runWish({
+          db,
+          wish,
+          place: view.name,
+          country,
+          levels,
+          language,
+          ask,
+          askAgain,
+          env: process.env,
+          emit,
+        }),
+        DEADLINE_MS,
+      );
+    },
+    {
+      signal: req.signal,
+      onError: (error) => {
+        console.error("law-wish: failed:", error instanceof Error ? error.message : error);
+        return { type: "error" };
+      },
+    },
+  );
+}
