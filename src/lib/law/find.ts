@@ -45,12 +45,20 @@ interface LawVocabulary {
   written: Map<string, string>;
 }
 
-const cache = new WeakMap<Database, { at: number; value: LawVocabulary }>();
+const cache = new WeakMap<Database, { at: number; value: Promise<LawVocabulary> }>();
 
 /** The words of every act title in force, as searchkit compares them. */
-export async function lawVocabulary(db: Database): Promise<LawVocabulary> {
+export function lawVocabulary(db: Database): Promise<LawVocabulary> {
   const hit = cache.get(db);
   if (hit && Date.now() - hit.at < VOCABULARY_TTL_MS) return hit.value;
+  // The promise is kept, so searches that arrive together share one build; a failed one is not kept.
+  const value = buildVocabulary(db);
+  cache.set(db, { at: Date.now(), value });
+  value.catch(() => cache.delete(db));
+  return value;
+}
+
+async function buildVocabulary(db: Database): Promise<LawVocabulary> {
   const rows = await db.execute(sql`
     SELECT DISTINCT n.text AS title
     FROM legal_act_names n
@@ -67,9 +75,7 @@ export async function lawVocabulary(db: Database): Promise<LawVocabulary> {
       return spelt ? [token.term, spelt] : [token.term];
     }),
   );
-  const value = { vocab: createVocabulary(entries), written };
-  cache.set(db, { at: Date.now(), value });
-  return value;
+  return { vocab: createVocabulary(entries), written };
 }
 
 export interface QueryWords {
@@ -77,14 +83,20 @@ export interface QueryWords {
   perWord: { typed: string; spellings: string[] }[];
 }
 
-/** The typed words, each with the title words one slip away; a word no title comes near is kept as typed. */
+/**
+ * The typed words, each with the title words one slip away; a word no title comes near is kept
+ * as typed. A word the titles know, or the start of one, is no slip and gets no corrections:
+ * "Hund" once also asked for "und" and "Bund", which found nearly every article and took seconds.
+ */
 export function expandWords(query: string, { vocab, written }: LawVocabulary): QueryWords {
   return {
     perWord: [...new Set(words(query))].map((typed) => {
-      const near = candidates(vocab, typed, { limit: 100 })
-        .filter((c) => c.typos > 0)
-        .slice(0, CORRECTIONS_PER_WORD)
-        .map((c) => written.get(c.term) ?? c.term);
+      const found = candidates(vocab, typed, { limit: 100 });
+      if (found.some((c) => c.typos === 0)) {
+        const spelt = written.get(typed);
+        return { typed, spellings: spelt && spelt !== typed ? [typed, spelt] : [typed] };
+      }
+      const near = found.slice(0, CORRECTIONS_PER_WORD).map((c) => written.get(c.term) ?? c.term);
       return { typed, spellings: [typed, ...near] };
     }),
   };

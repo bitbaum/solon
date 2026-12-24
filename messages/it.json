@@ -2905,7 +2905,8 @@
       "write": "Apra la regola e la scriva come dovrebbe essere. La modifica appare accanto al testo pubblicato.",
       "support": "La condivida. Altri la sostengono con un tocco, e il numero è pubblico.",
       "send": "Segua la via ufficiale. Per alcuni luoghi la lettera è già scritta, pronta da firmare."
-    }
+    },
+    "searching": "Ricerca nel diritto …"
   },
   "MyPlaces": {
     "title": "I miei luoghi",

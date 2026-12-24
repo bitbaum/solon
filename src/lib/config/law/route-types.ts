@@ -71,6 +71,8 @@ export interface OfficialRoute {
    * no bar.
    */
   signatures: { count: number } | { percent: number; of: string } | null;
+  /** With `signatures` null: there is a bar, but another body sets it (`alsoRequired` says who). */
+  barSetElsewhere?: true;
   /** What else the route requires, in the source's own terms (a spread across counties, sponsors). */
   alsoRequired?: readonly string[];
   /** What the route cannot be used for, in the source's own terms. */

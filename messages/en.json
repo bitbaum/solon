@@ -3584,7 +3584,8 @@
       "write": "Open the rule and write it the way it should read. Your change is shown against the published text.",
       "support": "Share it. People support it with one tap, and the count is public.",
       "send": "Take it the official way. For some places the letter is written for you, ready to sign."
-    }
+    },
+    "searching": "Searching the law …"
   },
   "MyPlaces": {
     "title": "My places",

@@ -27,6 +27,12 @@ one to read for the detail. Fixes get the same weight as features.
   the signatures, the time and the provision, read in each canton's constitution. They show on the
   place's page, and the assistant knows them.
 
+### Fixed
+
+- **Searching the law for a short word finds that word.** "Hund" was also read as a slip for "und"
+  and "Bund", which matched nearly every article: the answers were unrelated and took up to fifteen
+  seconds. Spelling is now corrected only when the law has no such word.
+
 ### Added
 
 - **Change a rule, starting from where you live** (`/change`). Say the place and what should be

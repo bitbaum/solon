@@ -52,6 +52,7 @@ function routeText(route: OfficialRoute): string {
     `Official way to change the law of ${place}: ${route.name}.`,
     `Who may sign: ${route.whoMaySign}.`,
     s ? `Signatures: ${"count" in s ? s.count : `${s.percent}% of ${s.of}`}.` : "",
+    route.barSetElsewhere ? `Signatures: ${route.alsoRequired?.join(" ")}` : "",
     window
       ? `Time to collect them: ${"months" in window ? `${window.months} months` : `${window.days} days`}.`
       : "",

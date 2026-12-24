@@ -7,17 +7,38 @@ import type { PlacesConfig } from "@/lib/config/places/schema";
 import { UNITS } from "@/lib/config/places/units";
 import { listAmendments } from "@/lib/law/amend/store";
 import { recentChanges } from "@/lib/law/recent";
+import { loadPlaceLaw } from "@/lib/law/place-law";
+import { findPlace } from "./paths";
 import { loadPlacePage } from "./place-page";
 import { loadProfileFigures } from "./profile-figures";
 
 export interface PlaceBrief {
   name: string;
+  /** Whose figures these are: its own, or the nearest place around it that has any. */
+  figuresOf: string;
   figures: { key: string; label: string; value: string; year: number; href: string }[];
-  changes: { title: string; date: string; href: string }[];
+  changes: { title: string; authority: string; date: string; href: string }[];
   proposals: { title: string; supporters: number; href: string }[];
 }
 
 const SHOWN = 3;
+
+/** The place's own figures, else those of the nearest place around it: a commune's canton or country. */
+async function nearestFigures(
+  db: Database,
+  config: PlacesConfig,
+  view: NonNullable<Awaited<ReturnType<typeof loadPlacePage>>>,
+  locale: string,
+) {
+  const own = await loadProfileFigures(db, config, view.id, locale);
+  if (own.length > 0) return { of: view.name, figures: own };
+  for (const around of [...view.partOf].reverse()) {
+    const place = around.canonicalPath ? await findPlace(db, config, around.canonicalPath) : null;
+    const figures = place ? await loadProfileFigures(db, config, place.id, locale) : [];
+    if (figures.length > 0) return { of: around.name, figures };
+  }
+  return { of: view.name, figures: [] };
+}
 
 export async function loadPlaceBrief(
   db: Database,
@@ -29,13 +50,15 @@ export async function loadPlaceBrief(
   const view = await loadPlacePage(db, config, path, today, locale);
   if (!view) return null;
   const authorities = view.lawAuthorities ?? [];
-  const [figures, recent, ...proposed] = await Promise.all([
-    loadProfileFigures(db, config, view.id, locale),
+  const [{ of, figures }, recent, law, ...proposed] = await Promise.all([
+    nearestFigures(db, config, view, locale),
     recentChanges(db, authorities, today, locale, SHOWN),
+    loadPlaceLaw(db, authorities, locale),
     ...authorities.map((authority) => listAmendments(db, { authority, limit: SHOWN })),
   ]);
   return {
     name: view.name,
+    figuresOf: of,
     figures: figures.slice(0, SHOWN).map((f) => ({
       key: f.key,
       label: f.label,
@@ -48,6 +71,7 @@ export async function loadPlaceBrief(
     })),
     changes: recent.changes.map((c) => ({
       title: c.title,
+      authority: law.find((a) => a.key === c.authority)?.name ?? c.authority,
       date: c.inForceFrom,
       href: `/law/${c.actId}`,
     })),

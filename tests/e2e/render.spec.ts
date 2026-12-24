@@ -183,6 +183,8 @@ test.describe("phones", () => {
   for (const href of [
     "/",
     "/hire",
+    "/change",
+    "/my-places",
     "/security",
     "/governance",
     "/proposals",

@@ -176,6 +176,7 @@ const VLADIKAVKAZ: OfficialRoute = {
   openTo: "voters",
   whoMaySign: "An initiative group of citizens entitled to vote in the city",
   signatures: null,
+  barSetElsewhere: true,
   alsoRequired: [
     "The city's Assembly of Representatives sets how large the group must be; it may not ask for more than 3 percent of the city's voters",
     "The group submits a finished draft of the act, on a matter of local importance",
