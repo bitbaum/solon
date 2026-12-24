@@ -128,6 +128,16 @@ export default async function AccountPage() {
         </div>
       )}
 
+      <section className="mt-10 rounded-surface border border-default bg-surface-base p-5">
+        <h2 className="text-lg font-semibold text-fg-primary">Your places</h2>
+        <p className="mt-1 text-sm text-fg-secondary">
+          What is new where you live and in the places you follow.
+        </p>
+        <Link href="/my-places" className="mt-3 inline-block text-sm text-fg-primary underline">
+          Open your places
+        </Link>
+      </section>
+
       {memberships.length > 0 && (
         <Link href="/orgs/new" className="mt-4 inline-block text-sm text-fg-secondary underline">
           Start another group

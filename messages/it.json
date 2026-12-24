@@ -77,7 +77,9 @@
       "statisticsGaps": "Cosa viene misurato, e cosa no",
       "statisticsResearch": "Ricerca con l'IA",
       "budgets": "Bilanci",
-      "pricing": "Prezzi"
+      "pricing": "Prezzi",
+      "changeRule": "Cambiare una regola",
+      "myPlaces": "I miei luoghi"
     },
     "desc": {
       "whatYouCanDo": "Tutto ciò che c'è qui, in parole semplici, con un punto di partenza",
@@ -133,7 +135,9 @@
       "statisticsGaps": "Cosa raccoglie ogni ufficio, e dove la stessa domanda non ha risposta.",
       "statisticsResearch": "Ponete una domanda; ottenete un rapporto le cui cifre sono verificate rispetto alle fonti.",
       "budgets": "Cosa incassano gli Stati e per cosa lo spendono, confrontabile tra luoghi",
-      "pricing": "Che cosa è gratis e che cosa costeranno le offerte a pagamento"
+      "pricing": "Che cosa è gratis e che cosa costeranno le offerte a pagamento",
+      "changeRule": "Dire dove si abita e che cosa dovrebbe cambiare; vedere chi decide e come",
+      "myPlaces": "Le novità dove abita e nei luoghi che segue"
     },
     "accountIntro": "Con un account Solon si entra in un’organizzazione, si propone e si vota. Bastano un indirizzo e-mail e una password, o una passkey; con OrangeCat basta un clic."
   },
@@ -176,7 +180,7 @@
       "line1": "Decidere insieme.",
       "line2": "Alla luce del sole.",
       "lede": "Leggete il diritto che vale dove vi trovate e fategli domande. Guidate il vostro gruppo con le regole che sceglie — proposte, votazioni e conti, alla luce del sole, da qualsiasi luogo.",
-      "hire": "Incaricare Solon",
+      "change": "Cambiare una regola",
       "law": "Trovare una legge"
     },
     "how": {
@@ -1098,7 +1102,8 @@
       "lead": "I dipartimenti della città, chi li dirige e gli uffici che ne fanno parte, come li elenca la città.",
       "offices": "{count, plural, one {# ufficio} other {# uffici}}",
       "source": "Come li elenca la città, letto il {date}."
-    }
+    },
+    "changeHere": "Cambiare una regola qui"
   },
   "AuthError": {
     "metaTitle": "Accesso non completato",
@@ -1674,12 +1679,14 @@
         "everyone": "Aperto a tutti: non servono cittadinanza né diritto di voto",
         "voters": "Solo per chi ha diritto di voto qui",
         "members": "Presentato da un membro del parlamento",
-        "person_concerned": "Per la persona a cui è indirizzata la multa"
+        "person_concerned": "Per la persona a cui è indirizzata la multa",
+        "residents": "Aperto a chi abita qui, anche senza diritto di voto"
       },
       "writeLetter": {
         "petition": "Scrivere la petizione",
         "single_initiative": "Scrivere l'Einzelinitiative"
-      }
+      },
+      "routeOnline": "Farlo online su {site}"
     },
     "list": {
       "metaTitle": "Modifiche proposte alla legge",
@@ -2873,5 +2880,57 @@
     "body": "Solon resta gratuito da leggere: il diritto, le statistiche e «Interrogare il diritto». Conservare ogni atto, ogni modifica e i numeri accanto non è gratuito. Se ti è utile, sostieni Solon. Oggi significa una donazione in Bitcoin, non un abbonamento. Franchi e carte non sono ancora disponibili.",
     "footer": "Solon resta gratuito da leggere. Se ti è utile, sostienilo con una donazione in Bitcoin tramite OrangeCat.",
     "button": "Sostieni Solon su OrangeCat"
+  },
+  "Change": {
+    "title": "Cambiare una regola",
+    "titleIn": "Cambiare una regola a {place}",
+    "intro": "Dica dove abita e che cosa dovrebbe cambiare. Vedrà chi decide, quali vie ufficiali Le sono aperte e che cosa fare dopo.",
+    "where": "Dove abita?",
+    "whereExample": "Una città, un cantone o un Paese",
+    "search": "Cerca",
+    "noPlace": "Qui non c'è ancora un luogo con questo nome. Provi con la regione o il Paese.",
+    "otherPlace": "Un altro luogo",
+    "what": "Che cosa dovrebbe cambiare?",
+    "whatExample": "Tassa sui cani, parcheggi, orari …",
+    "whatHint": "La ricerca avviene nella lingua in cui le leggi sono pubblicate. In un'altra lingua, chieda all'assistente qui sotto.",
+    "propose": "Proporre una modifica",
+    "noRule": "Nessuna regola trovata con queste parole. Chieda all'assistente, che legge il diritto in ogni lingua.",
+    "ask": "Chiedere con parole proprie",
+    "who": "Chi decide, e come arrivarci",
+    "whoIntro": "Prima il livello più vicino. Ciò che è aperto a tutti viene prima di ciò che possono avviare solo gli aventi diritto di voto o i membri eletti.",
+    "noWay": "La via ufficiale per cambiare il diritto di {place} non è ancora nota qui.",
+    "then": "Poi",
+    "facts": "Vedere le cifre e il diritto di {place}",
+    "steps": {
+      "write": "Apra la regola e la scriva come dovrebbe essere. La modifica appare accanto al testo pubblicato.",
+      "support": "La condivida. Altri la sostengono con un tocco, e il numero è pubblico.",
+      "send": "Segua la via ufficiale. Per alcuni luoghi la lettera è già scritta, pronta da firmare."
+    }
+  },
+  "MyPlaces": {
+    "title": "I miei luoghi",
+    "intro": "Le novità dove abita e nei luoghi che segue.",
+    "private": "I Suoi luoghi restano solo in questo browser. Nessun altro li vede.",
+    "mark": {
+      "live": "Abito qui",
+      "follow": "Seguire"
+    },
+    "on": {
+      "live": "Lei abita qui",
+      "follow": "Lei segue questo luogo"
+    },
+    "open": "Vedere i miei luoghi",
+    "empty": "Apra la pagina del luogo in cui abita e prema «Abito qui». Le sue novità appariranno in questa pagina.",
+    "find": "Trovare un luogo",
+    "add": "Aggiungere un altro luogo",
+    "remove": "Rimuovere",
+    "loading": "Caricamento …",
+    "failed": "Caricamento non riuscito. Riprovi tra un minuto.",
+    "changed": "Che cosa è cambiato nel diritto",
+    "noChanges": "Qui non è nota alcuna modifica datata nell'ultimo anno.",
+    "proposed": "Che cosa si propone",
+    "noProposals": "Nessuno ha ancora proposto una modifica.",
+    "supporters": "{count, plural, =0 {ancora nessun sostegno} one {# persona la sostiene} other {# persone la sostengono}}",
+    "change": "Cambiare una regola qui"
   }
 }

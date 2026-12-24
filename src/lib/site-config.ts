@@ -57,6 +57,7 @@ export const MENU: MenuSection[] = [
     href: "/law",
     children: [
       { key: "law", href: "/law" },
+      { key: "changeRule", href: "/change" },
       { key: "lawAsk", href: "/law/ask" },
       { key: "lawAmendments", href: "/law/amendments" },
       { key: "lawErrors", href: "/law/errors" },
@@ -68,6 +69,7 @@ export const MENU: MenuSection[] = [
     href: "/places",
     children: [
       { key: "places", href: "/places" },
+      { key: "myPlaces", href: "/my-places" },
       { key: "placesCompare", href: "/compare" },
       { key: "placesProposed", href: "/places/proposed" },
       { key: "structures", href: "/structures" },
@@ -109,6 +111,7 @@ export const SITE_SECTIONS: { key: SectionKey; children: NavLink[] }[] = [
     key: "law",
     children: [
       { key: "law", href: "/law" },
+      { key: "changeRule", href: "/change" },
       { key: "lawAmendments", href: "/law/amendments" },
       { key: "lawAsk", href: "/law/ask" },
       { key: "lawErrors", href: "/law/errors" },
@@ -119,6 +122,7 @@ export const SITE_SECTIONS: { key: SectionKey; children: NavLink[] }[] = [
     key: "places",
     children: [
       { key: "places", href: "/places" },
+      { key: "myPlaces", href: "/my-places" },
       { key: "placesCompare", href: "/compare" },
       { key: "placesProposed", href: "/places/proposed" },
       { key: "placesCoverage", href: "/places/coverage" },
@@ -265,6 +269,8 @@ export const TRANSLATED_ROUTES = new Set<string>([
   "/credits",
   "/auth/error",
   "/do/start-a-business",
+  "/change",
+  "/my-places",
 ]);
 
 /** Sections translated as a whole: every page under the prefix. */

@@ -10,11 +10,12 @@ export type RouteVenue = "voters" | "legislature" | "town_meeting" | "authoritie
 
 /**
  * Whom a route is open to, so a page can tell a reader which way is theirs
- * and never leave them at one that is not: everyone; those entitled to vote
+ * and never leave them at one that is not: everyone; those who live there, with
+ * or without the vote; those entitled to vote
  * where the law applies; members of the legislature; or the person a decision
  * is addressed to (a fine).
  */
-export type RouteOpenTo = "everyone" | "voters" | "members" | "person_concerned";
+export type RouteOpenTo = "everyone" | "residents" | "voters" | "members" | "person_concerned";
 
 /**
  * A route's words in one language, written from the source's own words. Every
@@ -89,6 +90,8 @@ export interface OfficialRoute {
    * it changes nothing for anyone else.
    */
   purpose?: "law" | "case";
+  /** Where the route is taken online, when the authority runs or accepts such a service. */
+  online?: { name: string; url: string };
   /** The letter Solon drafts for this route: where it goes and what the place's law makes it say. */
   letter?: LetterTemplate;
   /**

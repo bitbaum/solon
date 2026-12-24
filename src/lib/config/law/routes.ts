@@ -38,6 +38,178 @@ const COMMUNE_DE: RouteText = {
   provision: "Art. 41 und Art. 42",
 };
 
+/** The platform the Riigikogu's own page sends collective addresses to; it serves the councils too. */
+const RAHVAALGATUS = { name: "rahvaalgatus.ee", url: "https://rahvaalgatus.ee/" };
+
+/** Estonia's own law: 1,000 residents put a proposal before the Riigikogu. Read at the State Gazette. */
+const ESTONIA: OfficialRoute = {
+  key: "ee-collective-address",
+  authority: "ee",
+  name: "Collective address to the Riigikogu",
+  appliesTo: ["statute", "regulation"],
+  venue: "legislature",
+  openTo: "residents",
+  online: RAHVAALGATUS,
+  whoMaySign:
+    "Permanent residents of Estonia aged 16 or over: citizens of Estonia, citizens of the European Union and Switzerland with a permanent right of residence, and other foreigners holding a long-term resident's permit or a permanent right of residence",
+  signatures: { count: 1000 },
+  alsoRequired: [
+    "A proposal on how to change the rules in force or arrange life in society better, with reasons of up to three pages",
+    "A contact person, and an electronic list of the people who signed with their personal identification codes; signatures may be digital (§ 7¹)",
+    "The same proposal can be made once in two years",
+  ],
+  cannotChange:
+    "A proposal clearly at odds with the basic principles of the Constitution or with Estonia's treaty obligations is turned down (Riigikogu Rules of Procedure, § 152¹⁴)",
+  window: null,
+  outcome:
+    "The Board of the Riigikogu decides within 30 days whether to take it up. The committee must then discuss it within three months, with the contact person invited, and decide within six: it may start a bill, hold a public sitting, pass it to the Government or the body responsible, or turn it down with reasons (§§ 152⁹ to 152¹⁴).",
+  source: {
+    title:
+      "Response to Memoranda and Submission of Collective Addresses Act (Märgukirjale ja selgitustaotlusele vastamise ning kollektiivse pöördumise esitamise seadus)",
+    provision: "§ 7¹ to § 7³",
+    url: "https://www.riigiteataja.ee/akt/118122024006",
+    readOn: "2026-12-24",
+  },
+  text: {
+    de: {
+      name: "Kollektive Eingabe an den Riigikogu",
+      whoMaySign:
+        "ständigen Einwohnern Estlands ab 16 Jahren: Staatsangehörigen Estlands, Staatsangehörigen der Europäischen Union und der Schweiz mit ständigem Aufenthaltsrecht sowie anderen Ausländern mit langfristiger Aufenthaltserlaubnis oder ständigem Aufenthaltsrecht",
+      alsoRequired: [
+        "Ein Vorschlag, wie geltende Regeln geändert oder das Zusammenleben besser geordnet werden soll, mit einer Begründung von höchstens drei Seiten",
+        "Eine Kontaktperson und eine elektronische Liste der Unterzeichnenden mit ihren Personenkennzahlen; die Unterschriften dürfen digital sein (§ 7¹)",
+        "Derselbe Vorschlag kann einmal in zwei Jahren eingereicht werden",
+      ],
+      cannotChange:
+        "Ein Vorschlag, der den Grundprinzipien der Verfassung oder den völkerrechtlichen Verpflichtungen Estlands offensichtlich widerspricht, wird abgelehnt (Geschäftsordnung des Riigikogu, § 152¹⁴)",
+      outcome:
+        "Das Präsidium des Riigikogu entscheidet innert 30 Tagen, ob es darauf eintritt. Danach muss die Kommission den Vorschlag innert drei Monaten beraten, wozu sie die Kontaktperson einlädt, und innert sechs Monaten entscheiden: Sie kann einen Gesetzesentwurf einleiten, öffentlich tagen, ihn an die Regierung oder die zuständige Stelle weiterleiten oder ihn mit Begründung ablehnen (§§ 152⁹ bis 152¹⁴).",
+      sourceTitle:
+        "Gesetz über die Beantwortung von Eingaben und die Einreichung kollektiver Eingaben (Märgukirjale ja selgitustaotlusele vastamise ning kollektiivse pöördumise esitamise seadus)",
+      provision: "§ 7¹ bis § 7³",
+    },
+    ru: {
+      name: "Коллективное обращение в Рийгикогу",
+      whoMaySign:
+        "постоянные жители Эстонии не моложе 16 лет: граждане Эстонии, граждане Европейского союза и Швейцарии с постоянным правом на жительство и другие иностранцы с видом на жительство долговременного жителя или постоянным правом на жительство",
+      alsoRequired: [
+        "Предложение о том, как изменить действующие правила или лучше устроить жизнь общества, с обоснованием не более чем на трёх страницах",
+        "Контактное лицо и электронный список подписавших с личными кодами; подписи могут быть цифровыми (§ 7¹)",
+        "Одно и то же предложение можно подать один раз в два года",
+      ],
+      cannotChange:
+        "Предложение, явно противоречащее основным принципам Конституции или международным обязательствам Эстонии, отклоняется (Закон о регламенте и внутреннем распорядке Рийгикогу, § 152¹⁴)",
+      outcome:
+        "Правление Рийгикогу в течение 30 дней решает, принять ли обращение в производство. Комиссия обязана обсудить его в течение трёх месяцев, пригласив контактное лицо, и принять решение в течение шести: она может инициировать законопроект, провести открытое заседание, передать предложение правительству или компетентному органу либо отклонить его с обоснованием (§§ 152⁹–152¹⁴).",
+      sourceTitle:
+        "Закон об ответах на обращения и о подаче коллективных обращений (Märgukirjale ja selgitustaotlusele vastamise ning kollektiivse pöördumise esitamise seadus)",
+      provision: "§ 7¹–§ 7³",
+    },
+  },
+};
+
+/** Liechtenstein: a petition reaches the Landtag through one of its members (LV Art. 42). */
+const LI_PETITION: OfficialRoute = {
+  key: "li-petition",
+  authority: "li",
+  name: "Petition to the Landtag",
+  appliesTo: ["constitution", "statute", "ordinance"],
+  venue: "legislature",
+  openTo: "everyone",
+  whoMaySign:
+    "Individuals affected in their rights or interests, and also communes and corporations",
+  signatures: null,
+  alsoRequired: ["A member of the Landtag brings it before the Landtag: ask one to do so"],
+  window: null,
+  outcome:
+    "The member puts your request before the Landtag. The Constitution guarantees the right to petition; it sets no deadline for an answer.",
+  source: {
+    title: "Constitution of the Principality of Liechtenstein (LR 101)",
+    provision: "Art. 42",
+    url: "https://www.gesetze.li/konso/html/1921015000",
+    readOn: "2026-12-24",
+  },
+  letter: {
+    kind: "petition",
+    lang: "de",
+    addressees: [
+      {
+        key: "landtag",
+        lines: [
+          "Landtag des Fürstentums Liechtenstein",
+          "Parlamentsdienst",
+          "Peter-Kaiser-Platz 3",
+          "Postfach 684",
+          "9490 Vaduz",
+        ],
+        source: { url: "https://www.landtag.li/", readOn: "2026-12-24" },
+      },
+    ],
+    opening:
+      "Gestützt auf Art. 42 der Landesverfassung reiche ich folgende Petition an den Landtag ein. Sie ersucht den Landtag, {act} wie folgt zu ändern.",
+    request:
+      "Ich ersuche ein Mitglied des Landtages, diese Petition gemäss Art. 42 der Landesverfassung im Landtag vorzubringen, und bitte den Parlamentsdienst, sie den Abgeordneten zur Kenntnis zu bringen.",
+  },
+  text: {
+    de: {
+      name: "Petition an den Landtag",
+      whoMaySign:
+        "Einzelnen, die in ihren Rechten oder Interessen betroffen sind, sowie Gemeinden und Korporationen",
+      alsoRequired: [
+        "Ein Mitglied des Landtages bringt sie im Landtag vor: Bitten Sie eines darum",
+      ],
+      outcome:
+        "Das Mitglied bringt Ihr Anliegen im Landtag vor. Die Verfassung gewährleistet das Petitionsrecht; eine Frist für die Antwort setzt sie nicht.",
+      sourceTitle: LV_DE,
+      provision: "Art. 42",
+    },
+  },
+};
+
+/** Vladikavkaz: its charter gives an initiative group of voters the right to submit a draft act. */
+const VLADIKAVKAZ: OfficialRoute = {
+  key: "ru-se-vladikavkaz-initiative",
+  authority: "ru-se-vladikavkaz",
+  name: "Citizens' law-making initiative to the city",
+  appliesTo: ["communal_act", "regulation"],
+  venue: "legislature",
+  openTo: "voters",
+  whoMaySign: "An initiative group of citizens entitled to vote in the city",
+  signatures: null,
+  alsoRequired: [
+    "The city's Assembly of Representatives sets how large the group must be; it may not ask for more than 3 percent of the city's voters",
+    "The group submits a finished draft of the act, on a matter of local importance",
+  ],
+  window: null,
+  outcome:
+    "The city body competent to adopt the act must consider the draft within three months of its submission and give the group a written decision with reasons.",
+  source: {
+    title: "Charter of the city of Vladikavkaz",
+    provision: "Art. 18",
+    url: "https://vladikavkaz-osetia.ru/city/ustav.php",
+    readOn: "2026-12-24",
+  },
+  quote: {
+    text: "A draft […] submitted by citizens' initiative must be considered […] within three months of its submission.",
+    original:
+      "Проект муниципального правового акта, внесенный в порядке реализации правотворческой инициативы граждан, подлежит обязательному рассмотрению […] в течение трех месяцев со дня его внесения.",
+  },
+  text: {
+    ru: {
+      name: "Правотворческая инициатива граждан",
+      whoMaySign: "Инициативная группа граждан, обладающих избирательным правом",
+      alsoRequired: [
+        "Минимальную численность группы устанавливает Собрание представителей; она не может превышать 3 процентов от числа жителей города, обладающих избирательным правом",
+        "Группа вносит готовый проект правового акта по вопросу местного значения",
+      ],
+      outcome:
+        "Орган, к компетенции которого относится принятие акта, обязан рассмотреть проект в течение трёх месяцев со дня внесения и письменно сообщить группе мотивированное решение.",
+      sourceTitle: "Устав города Владикавказ",
+      provision: "Статья 18",
+    },
+  },
+};
+
 /** KOKS § 32 applies the same way in every Estonian municipality; read at the State Gazette. */
 const ESTONIAN_CITIES: readonly OfficialRoute[] = ["ee0784", "ee0511"].map(
   (authority): OfficialRoute => ({
@@ -46,6 +218,8 @@ const ESTONIAN_CITIES: readonly OfficialRoute[] = ["ee0784", "ee0511"].map(
     name: "Residents' initiative to the city",
     appliesTo: ["regulation"],
     venue: "legislature",
+    openTo: "residents",
+    online: RAHVAALGATUS,
     whoMaySign:
       "Residents of the city aged 16 or over: citizens of Estonia or of the European Union, and other foreigners holding a long-term resident's permit or a permanent right of residence",
     signatures: { percent: 1, of: "the city's residents, and never fewer than five people" },
@@ -369,6 +543,7 @@ export const OFFICIAL_ROUTES: readonly OfficialRoute[] = [
     name: "Federal popular initiative",
     appliesTo: ["constitution"],
     venue: "voters",
+    openTo: "voters",
     whoMaySign: "Swiss citizens eligible to vote",
     signatures: { count: 100_000 },
     window: { months: 18 },
@@ -387,6 +562,7 @@ export const OFFICIAL_ROUTES: readonly OfficialRoute[] = [
     name: "Petition to the federal authorities",
     appliesTo: ["constitution", "statute", "ordinance", "decree", "regulation", "other"],
     venue: "authorities",
+    openTo: "everyone",
     whoMaySign: "Every person",
     signatures: null,
     window: null,
@@ -396,6 +572,34 @@ export const OFFICIAL_ROUTES: readonly OfficialRoute[] = [
       provision: "Art. 33",
       url: "https://www.fedlex.admin.ch/eli/cc/1999/404/en#art_33",
       readOn: "2026-11-06",
+    },
+    letter: {
+      kind: "petition",
+      lang: "de",
+      addressees: [
+        {
+          key: "bundesversammlung",
+          lines: ["Bundesversammlung", "Parlamentsdienste", "Parlamentsgebäude", "3003 Bern"],
+          source: {
+            url: "https://www.parlament.ch/de/services/kontakt",
+            readOn: "2026-12-24",
+          },
+        },
+      ],
+      opening:
+        "Gestützt auf Art. 33 der Bundesverfassung reiche ich folgende Petition ein. Sie ersucht Sie, {act} wie folgt zu ändern.",
+      request:
+        "Ich bitte Sie, von der Petition Kenntnis zu nehmen und mir mitzuteilen, was Sie dazu beschliessen.",
+    },
+    text: {
+      de: {
+        name: "Petition an die Bundesbehörden",
+        whoMaySign: "jeder Person",
+        outcome:
+          "Die Behörden haben von der Petition Kenntnis zu nehmen; niemandem dürfen daraus Nachteile erwachsen.",
+        sourceTitle: "Bundesverfassung der Schweizerischen Eidgenossenschaft (SR 101)",
+        provision: "Art. 33",
+      },
     },
   },
   {
@@ -428,6 +632,7 @@ export const OFFICIAL_ROUTES: readonly OfficialRoute[] = [
     name: "Popular initiative for a law",
     appliesTo: ["statute"],
     venue: "legislature",
+    openTo: "voters",
     whoMaySign:
       "Voting citizens of Liechtenstein (Landesbürger), each signature certified by the signer's commune",
     signatures: { count: 1_000 },
@@ -473,6 +678,7 @@ export const OFFICIAL_ROUTES: readonly OfficialRoute[] = [
     name: "Popular initiative for the Constitution",
     appliesTo: ["constitution"],
     venue: "legislature",
+    openTo: "voters",
     whoMaySign:
       "Voting citizens of Liechtenstein (Landesbürger), each signature certified by the signer's commune",
     signatures: { count: 1_500 },
@@ -516,6 +722,7 @@ export const OFFICIAL_ROUTES: readonly OfficialRoute[] = [
     name: "Referendum against a law the Landtag has passed",
     appliesTo: ["statute"],
     venue: "voters",
+    openTo: "voters",
     whoMaySign: "Voting citizens of Liechtenstein (Landesbürger)",
     signatures: { count: 1_000 },
     alsoRequired: [
@@ -556,6 +763,7 @@ export const OFFICIAL_ROUTES: readonly OfficialRoute[] = [
     name: "Referendum against a change to the Constitution",
     appliesTo: ["constitution"],
     venue: "voters",
+    openTo: "voters",
     whoMaySign: "Voting citizens of Liechtenstein (Landesbürger)",
     signatures: { count: 1_500 },
     alsoRequired: [
@@ -650,6 +858,7 @@ export const OFFICIAL_ROUTES: readonly OfficialRoute[] = [
     name: "A bill put before the State Duma",
     appliesTo: ["statute"],
     venue: "legislature",
+    openTo: "members",
     whoMaySign:
       "The President, the Federation Council, senators, deputies of the State Duma, the Government and the legislatures of the subjects of the Federation, and the Constitutional Court and the Supreme Court on matters within their competence; citizens do not hold the right themselves",
     signatures: null,
@@ -684,6 +893,7 @@ export const OFFICIAL_ROUTES: readonly OfficialRoute[] = [
     name: "A proposal to amend the Constitution",
     appliesTo: ["constitution"],
     venue: "legislature",
+    openTo: "members",
     whoMaySign:
       "The President, the Federation Council, the State Duma, the Government, the legislatures of the subjects of the Federation, or a group of at least one fifth of the senators or of the State Duma's deputies; citizens do not hold the right themselves",
     signatures: null,
@@ -850,6 +1060,8 @@ export const OFFICIAL_ROUTES: readonly OfficialRoute[] = [
     name: `Russian Public Initiative, ${level} level`,
     appliesTo: ["statute"],
     venue: "authorities",
+    openTo: "voters",
+    online: { name: "roi.ru", url: "https://www.roi.ru/" },
     whoMaySign:
       "Citizens of the Russian Federation aged 18 or over with a SNILS number and a confirmed account on the state services portal, through which every vote is cast",
     signatures,
@@ -903,6 +1115,7 @@ export const OFFICIAL_ROUTES: readonly OfficialRoute[] = [
     name: "Initiative or referendum in the municipal assembly",
     appliesTo: ["communal_act"],
     venue: "town_meeting",
+    openTo: "voters",
     whoMaySign: "Voters of the commune",
     signatures: { percent: 16.67, of: "the commune's voters (one sixth)" },
     alsoRequired: [
@@ -922,7 +1135,10 @@ export const OFFICIAL_ROUTES: readonly OfficialRoute[] = [
     },
     text: { de: COMMUNE_DE },
   })),
+  ESTONIA,
   ...ESTONIAN_CITIES,
+  LI_PETITION,
+  VLADIKAVKAZ,
   ...WORLD_ROUTES,
 ];
 
@@ -963,3 +1179,15 @@ export const routesFor = (authority: string, kind: string): OfficialRoute[] =>
 /** Every route that changes an authority's law, whatever the kind of act. */
 export const routesOfAuthority = (authority: string): OfficialRoute[] =>
   OFFICIAL_ROUTES.filter((r) => r.authority === authority);
+
+/** Which way a person can take themselves comes first; what only a legislator can start comes last. */
+const REACH = ["everyone", "residents", "voters", undefined, "members"] as const;
+
+/**
+ * The routes that change the law here, by how near they are to a reader: contesting one's own
+ * fine changes nothing for others, and a route to more powers for a region is another question.
+ */
+export const routesByReach = (routes: readonly OfficialRoute[]): OfficialRoute[] => {
+  const rank = (r: OfficialRoute) => (REACH as readonly unknown[]).indexOf(r.openTo);
+  return routes.filter((r) => r.purpose !== "case" && !r.local).sort((a, b) => rank(a) - rank(b));
+};

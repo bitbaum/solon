@@ -6,6 +6,7 @@ import { LawChat } from "@/components/law/law-chat";
 import { compareHref } from "@/lib/places/compare-view";
 import type { PlaceLaw } from "@/lib/law/place-law";
 import type { PlaceLink, PlaceView } from "@/lib/places/place-view";
+import type { Located } from "@/lib/places/paths";
 import ActionList from "./action-list";
 import CalendarButton from "./calendar-button";
 import BudgetLinkCard, { type BudgetLink } from "@/components/budgets/budget-link-card";
@@ -21,12 +22,13 @@ import type { ProfileFigureView } from "@/lib/places/profile-figures";
 import PlaceParts from "./place-parts";
 import PlaceGlance from "./place-glance";
 import Disclosure from "@/components/ui/disclosure";
+import MyPlaceButton from "./my-place-button";
 import SourceList from "./source-list";
 import { WORLD_PACK } from "@/lib/config/places/countries/world";
 import { placeHref } from "@/lib/places/place-href";
 
 interface PlaceProfileProps {
-  view: PlaceView;
+  view: PlaceView & Located;
   /** The law that applies here, nearest first. */
   law: readonly PlaceLaw[];
   /** Where the tax map of this place's country opens. */
@@ -127,6 +129,18 @@ export default function PlaceProfile({
       aside={profile ? <CountryProfile profile={profile} t={t} /> : null}
     >
       <>
+        <div className="flex flex-wrap items-center gap-3">
+          {law.length > 0 && (
+            <Link
+              href={{ pathname: "/change", query: { in: view.canonicalPath } }}
+              className="btn-primary min-h-11"
+            >
+              {t("changeHere")}
+            </Link>
+          )}
+          <MyPlaceButton path={view.canonicalPath} name={view.name} />
+        </div>
+
         {contest && <ContestNote {...contest} statusShown={!!profile} t={t} />}
 
         {tasks}

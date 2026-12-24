@@ -3927,6 +3927,40 @@
           "nameType": "common"
         }
       ]
+    },
+    {
+      "ref": {
+        "scheme": "wikidata",
+        "value": "Q5239"
+      },
+      "levelKey": "city",
+      "names": [
+        {
+          "locale": "ru",
+          "name": "Владикавказ",
+          "nameType": "self"
+        },
+        {
+          "locale": "en",
+          "name": "Vladikavkaz",
+          "nameType": "common"
+        },
+        {
+          "locale": "de",
+          "name": "Wladikawkas",
+          "nameType": "common"
+        },
+        {
+          "locale": "fr",
+          "name": "Vladikavkaz",
+          "nameType": "common"
+        },
+        {
+          "locale": "it",
+          "name": "Vladikavkaz",
+          "nameType": "common"
+        }
+      ]
     }
   ],
   "relations": [
@@ -4906,6 +4940,17 @@
       "to": {
         "scheme": "iso_3166_1",
         "value": "RU"
+      },
+      "relation": "part_of"
+    },
+    {
+      "from": {
+        "scheme": "wikidata",
+        "value": "Q5239"
+      },
+      "to": {
+        "scheme": "iso_3166_2",
+        "value": "RU-SE"
       },
       "relation": "part_of"
     }

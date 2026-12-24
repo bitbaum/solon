@@ -77,7 +77,9 @@
       "statisticsGaps": "What is measured, and where not",
       "statisticsResearch": "Research with AI",
       "budgets": "Budgets",
-      "pricing": "Pricing"
+      "pricing": "Pricing",
+      "changeRule": "Change a rule",
+      "myPlaces": "My places"
     },
     "desc": {
       "whatYouCanDo": "Everything here, in plain words, with a start",
@@ -133,7 +135,9 @@
       "statisticsGaps": "What each office collects, and where the same question has no answer.",
       "statisticsResearch": "Ask a question; get a report whose figures are checked against its sources.",
       "budgets": "What governments raise and what they spend it on, comparable across places",
-      "pricing": "What is free and what the paid plans will cost"
+      "pricing": "What is free and what the paid plans will cost",
+      "changeRule": "Say where you live and what should change; see who decides and how",
+      "myPlaces": "What is new where you live and in the places you follow"
     },
     "accountIntro": "A Solon account is how you join an organisation, propose and vote. An email address and a password, or a passkey, is enough; if you have OrangeCat, one click signs you in."
   },
@@ -176,7 +180,7 @@
       "line1": "Decide together.",
       "line2": "In the open.",
       "lede": "Read the law that applies where you are, and ask it questions. Run your group under the rules it chooses — proposals, votes and the books, in the open, from anywhere.",
-      "hire": "Hire Solon",
+      "change": "Change a rule",
       "law": "Find a law"
     },
     "how": {
@@ -1679,7 +1683,8 @@
       "lead": "The city's departments, who heads each and the offices under it, as the city lists them.",
       "offices": "{count, plural, one {# office} other {# offices}}",
       "source": "As the city lists them, read on {date}."
-    }
+    },
+    "changeHere": "Change a rule here"
   },
   "AuthError": {
     "metaTitle": "Sign-in didn’t finish",
@@ -2255,12 +2260,14 @@
         "everyone": "Open to everyone: no citizenship or right to vote needed",
         "voters": "Only for those entitled to vote here",
         "members": "Filed by a member of the legislature",
-        "person_concerned": "For the person the fine is addressed to"
+        "person_concerned": "For the person the fine is addressed to",
+        "residents": "Open to those who live here, also without the right to vote"
       },
       "writeLetter": {
         "petition": "Write the petition",
         "single_initiative": "Write the Einzelinitiative"
-      }
+      },
+      "routeOnline": "Do it online at {site}"
     },
     "list": {
       "metaTitle": "Proposed changes to the law",
@@ -3552,5 +3559,57 @@
         "body": "Start a group for a proposed place, put competing futures to a ranked vote, and keep a record anyone can check."
       }
     }
+  },
+  "Change": {
+    "title": "Change a rule",
+    "titleIn": "Change a rule in {place}",
+    "intro": "Say where you live and what should be different. You see who decides it, which official ways are open to you, and what to do next.",
+    "where": "Where do you live?",
+    "whereExample": "A town, a canton or a country",
+    "search": "Search",
+    "noPlace": "No place by that name is here yet. Try the region or the country around it.",
+    "otherPlace": "Another place",
+    "what": "What should be different?",
+    "whatExample": "Dog tax, parking, opening hours …",
+    "whatHint": "The laws are searched in the language they were published in. In any other language, ask the assistant below.",
+    "propose": "Propose a change to this",
+    "noRule": "No rule was found with these words. Ask the assistant, which reads the law in any language.",
+    "ask": "Ask about it in your own words",
+    "who": "Who decides, and how you reach them",
+    "whoIntro": "The nearest level first. What anyone may do comes before what only voters or members may start.",
+    "noWay": "The official way to change the law of {place} is not known here yet.",
+    "then": "Then",
+    "facts": "See the figures and the law of {place}",
+    "steps": {
+      "write": "Open the rule and write it the way it should read. Your change is shown against the published text.",
+      "support": "Share it. People support it with one tap, and the count is public.",
+      "send": "Take it the official way. For some places the letter is written for you, ready to sign."
+    }
+  },
+  "MyPlaces": {
+    "title": "My places",
+    "intro": "What is new where you live and in the places you follow.",
+    "private": "Your places are kept in this browser only. Nobody else sees them.",
+    "mark": {
+      "live": "I live here",
+      "follow": "Follow"
+    },
+    "on": {
+      "live": "You live here",
+      "follow": "You follow this"
+    },
+    "open": "See my places",
+    "empty": "Open the page of the place where you live and press “I live here”. Its news then appears on this page.",
+    "find": "Find a place",
+    "add": "Add another place",
+    "remove": "Remove",
+    "loading": "Loading …",
+    "failed": "This could not be loaded. Please try again in a minute.",
+    "changed": "What changed in the law",
+    "noChanges": "No dated change in the past year is known here.",
+    "proposed": "What people propose",
+    "noProposals": "Nobody has proposed a change yet.",
+    "supporters": "{count, plural, =0 {no supporters yet} one {# supporter} other {# supporters}}",
+    "change": "Change a rule here"
   }
 }
