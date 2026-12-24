@@ -3035,7 +3035,6 @@
     "read": "Seite öffnen",
     "facts": "Zahlen und Recht ansehen: {place}",
     "ai": "Von KI geschrieben. Wo es eine Quelle gibt, steht sie dabei. Das ist Information, keine Rechtsberatung.",
-    "failed": "Die Antwort ist nicht angekommen.",
     "limited": "Das war viel auf einmal. Bitte fragen Sie in ein paar Minuten noch einmal.",
     "again": "Noch einmal versuchen",
     "careful": "Vorsicht: Öffentlich eine Änderung zu verlangen, kann hier gefährlich sein. Für die Freiheit, sich zu äussern und mitzuwirken, gibt die Weltbank {place} {score} von 100 Punkten.",
@@ -3070,7 +3069,8 @@
       "conditions": "Mit Bedingungen",
       "tolerated": "Nicht bestraft",
       "check": "Gesetze ändern sich. Lesen Sie die Quelle und fragen Sie die Behörden dort, bevor Sie einen Umzug planen.",
-      "place": "Das Land ansehen"
+      "place": "Das Land ansehen",
+      "unread": "Keine KI war frei, um die Quellen zu lesen. Darum werden keine Orte gezeigt."
     },
     "build": {
       "title": "Mit anderen aufbauen",
@@ -3085,6 +3085,7 @@
       "other": "Nach dem anderen Recht fragen: {state}",
       "compare": "Lesen, was jede Seite sagt",
       "shared": "Mehr als eine Seite regiert oder beansprucht diesen Ort. Welches Recht für Sie gilt, kann davon abhängen, wo genau Sie sind und welche Papiere Sie haben."
-    }
+    },
+    "busy": "Die kostenlose KI ist gerade ausgelastet. Die offiziellen Wege stehen unten. Versuchen Sie es in einer Minute noch einmal oder nutzen Sie Ihren eigenen KI-Schlüssel."
   }
 }

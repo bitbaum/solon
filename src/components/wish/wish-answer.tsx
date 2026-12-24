@@ -23,6 +23,7 @@ interface Answer {
   who: Extract<WishEvent, { type: "who" }> | null;
   law: { rules: WishRule[]; found: Sourced[] } | null;
   places: Elsewhere[] | null;
+  unread: boolean;
   state: "running" | "done" | "failed" | "limited";
 }
 const EMPTY: Answer = {
@@ -30,6 +31,7 @@ const EMPTY: Answer = {
   who: null,
   law: null,
   places: null,
+  unread: false,
   state: "running",
 };
 
@@ -86,7 +88,7 @@ export default function WishAnswer({
 }) {
   const t = useTranslations("Wish");
   const locale = useLocale();
-  const { fields } = useSolonModel();
+  const { fields, chip } = useSolonModel();
   const [answer, setAnswer] = useState(EMPTY);
   const [tries, setTries] = useState(0);
 
@@ -109,7 +111,9 @@ export default function WishAnswer({
           if (event.type === "step") return { ...a, steps: [...a.steps, event.step] };
           if (event.type === "who") return { ...a, who: event };
           if (event.type === "rules") return { ...a, law: event };
-          if (event.type === "elsewhere") return { ...a, places: event.places };
+          if (event.type === "elsewhere")
+            return { ...a, places: event.places, unread: !!event.unread };
+          if (event.type === "read") return a;
           return { ...a, state: event.type === "done" ? "done" : "failed" };
         }),
       );
@@ -122,10 +126,26 @@ export default function WishAnswer({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [wish, place.path, locale, tries]);
 
-  const { who, law, places, state } = answer;
+  const { who, law, places, unread, state } = answer;
   const over = state !== "running";
   const way = who ? ways[who.decides] : undefined;
   const first = law?.rules[0];
+  /** Again, or with the reader's own key: the free models are shared and run out. */
+  const retry = (
+    <div className="flex flex-wrap items-center gap-3">
+      <button
+        type="button"
+        className="btn-secondary min-h-11"
+        onClick={() => {
+          setAnswer(EMPTY);
+          setTries((n) => n + 1);
+        }}
+      >
+        {t("again")}
+      </button>
+      {chip}
+    </div>
+  );
   const waiting = (text: string) => (
     <p role="status" className="animate-pulse text-fg-secondary motion-reduce:animate-none">
       {text}
@@ -136,19 +156,8 @@ export default function WishAnswer({
     <div className="space-y-6" aria-live="polite" aria-busy={!over}>
       {over && state !== "done" && (
         <div className={card}>
-          <p>{t(state === "limited" ? "limited" : "failed")}</p>
-          {state === "failed" && (
-            <button
-              type="button"
-              className="btn-secondary min-h-11"
-              onClick={() => {
-                setAnswer(EMPTY);
-                setTries((n) => n + 1);
-              }}
-            >
-              {t("again")}
-            </button>
-          )}
+          <p>{t(state === "limited" ? "limited" : "busy")}</p>
+          {retry}
         </div>
       )}
 
@@ -241,8 +250,10 @@ export default function WishAnswer({
           {t("move.title")}
         </h2>
         {!places && !over && waiting(t("steps.world"))}
-        {places?.length === 0 && <p className="text-fg-secondary">{t("move.none")}</p>}
-        {!places && over && <p className="text-fg-secondary">{t("move.none")}</p>}
+        {over && !places?.length && (
+          <p className="text-fg-secondary">{t(unread || !places ? "move.unread" : "move.none")}</p>
+        )}
+        {over && unread && retry}
         {places && places.length > 0 && (
           <>
             <ul className="divide-y divide-subtle border-y border-subtle">

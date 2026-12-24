@@ -76,6 +76,17 @@ it("reads as law only provisions about the subject, each once", () => {
   expect(aboutSubject(plan({}), [other, about, about]).map((r) => r.heading)).toEqual(["Art. 8"]);
 });
 
+it("puts first the provision with most of the subject's words, and reads a number without its prefix", () => {
+  const one = { ...hit("a", "Art. 2"), text: "Betäubungsmittel im Sinne dieses Gesetzes" };
+  const two = { ...hit("a", "Art. 8"), text: "Betäubungsmittel wie Lysergid (LSD 25)" };
+  const wish = plan({
+    words: ["Lysergid", "Betäubungsmittel"],
+    refs: [{ act: "SR 812.121", article: "8" }],
+  });
+  expect(aboutSubject(wish, [one, two]).map((r) => r.heading)).toEqual(["Art. 8", "Art. 2"]);
+  expect(wish.refs).toEqual([{ act: "812.121", article: "8" }]);
+});
+
 describe("what is chosen from what was read", () => {
   const hits = [{ ...hit("a", "Art. 8"), authority: "ch" }];
   const sentences = sentencesAbout([page], ["LSD"]);

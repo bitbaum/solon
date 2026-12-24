@@ -69,7 +69,10 @@ export type WishEvent =
   | { type: "step"; step: "who" | "law" }
   | { type: "who"; goal: string; decides: string; name: string; why: string }
   | { type: "rules"; rules: WishRule[]; found: Sourced[] }
-  | { type: "elsewhere"; places: Elsewhere[] }
+  /** `unread`: no model was free to choose among the sentences, so none are shown. */
+  | { type: "elsewhere"; places: Elsewhere[]; unread?: true }
+  /** What was read, and which models refused and how: so a thin answer can be explained. */
+  | { type: "read"; law: number; sentences: number; refused: string[] }
   | { type: "done" }
   | { type: "error" };
 
@@ -139,7 +142,10 @@ export function planFrom(text: string, levels: readonly Level[]): WishPlan | nul
     decides: String(raw.decides),
     why,
     refs: rows(raw.refs)
-      .map((r) => ({ act: clean(r.act, 40), article: clean(String(r.article ?? ""), 12) }))
+      .map((r) => ({
+        act: clean(r.act, 40).replace(/^(?:SR|RS|LS|LR)\s+/i, ""),
+        article: clean(String(r.article ?? ""), 12),
+      }))
       .filter((r) => r.act && r.article)
       .slice(0, 3),
     acts: list(raw.acts, 2, 60).filter((a) => a.length >= 4),
@@ -156,20 +162,23 @@ const speaks = (text: string, words: readonly string[]) => {
   return words.some((w) => low.includes(stem(w)));
 };
 
-/** The provisions read that speak of the subject, each once: an article number misremembered does not. */
+/**
+ * The provisions read that speak of the subject, each once, those with most of its words first:
+ * an article number misremembered does not speak of it.
+ */
 export function aboutSubject(plan: WishPlan, hits: readonly ProvisionHit[]): ProvisionHit[] {
   const seen = new Set<string>();
-  return hits.filter((h) => {
+  const terms = [...plan.words, ...plan.subject];
+  const matched = (h: ProvisionHit) =>
+    terms.filter((w) => speaks(`${h.heading} ${h.text}`, [w])).length;
+  const about = hits.filter((h) => {
     const id = `${h.actId}#${h.path}`;
-    return (
-      speaks(`${h.heading} ${h.text}`, [...plan.words, ...plan.subject]) &&
-      !seen.has(id) &&
-      !!seen.add(id)
-    );
+    return matched(h) > 0 && !seen.has(id) && !!seen.add(id);
   });
+  return about.sort((a, b) => matched(b) - matched(a));
 }
 
-const ruleOf = (h: ProvisionHit): WishRule => ({
+export const ruleOf = (h: ProvisionHit): WishRule => ({
   title: h.title ?? h.systematicNumber ?? "",
   heading: h.heading,
   text: h.text.slice(0, 700),
@@ -221,7 +230,7 @@ export interface Page {
 export interface Sentence extends Sourced {
   heading: string;
 }
-const SENTENCES = 24;
+const SENTENCES = 16;
 const PER_COUNTRY = 2;
 
 const COUNTRY = new RegExp(
@@ -290,9 +299,9 @@ export function chooseMessages(
       content: `The wish: <<<${wish}>>>\n\n${[
         ...hits.map(
           (h, i) =>
-            `[R${i + 1}] (${h.authority}) ${h.title ?? ""}, ${h.heading} <<<${h.text.slice(0, 450)}>>>`,
+            `[R${i + 1}] (${h.authority}) ${h.title ?? ""}, ${h.heading} <<<${h.text.slice(0, 350)}>>>`,
         ),
-        ...sentences.map((x, i) => `[S${i + 1}] ${x.heading} <<<${x.quote.slice(0, 280)}>>>`),
+        ...sentences.map((x, i) => `[S${i + 1}] ${x.heading} <<<${x.quote.slice(0, 240)}>>>`),
       ].join("\n")}`,
     },
   ];

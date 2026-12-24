@@ -3035,7 +3035,6 @@
     "read": "Aprire la pagina",
     "facts": "Vedere le cifre e il diritto: {place}",
     "ai": "Scritto da un'IA. Dove c'è una fonte, è indicata. È un'informazione, non una consulenza legale.",
-    "failed": "La risposta non è arrivata.",
     "limited": "Troppe domande in una volta. Riprovi tra qualche minuto.",
     "again": "Riprovare",
     "careful": "Attenzione: chiedere in pubblico un cambiamento qui può essere pericoloso. Per la libertà di esprimersi e partecipare, la Banca mondiale dà a {place} {score} punti su 100.",
@@ -3070,7 +3069,8 @@
       "conditions": "A certe condizioni",
       "tolerated": "Non punito",
       "check": "Le leggi cambiano. Legga la fonte e chieda alle autorità del luogo prima di pianificare un trasferimento.",
-      "place": "Vedere il Paese"
+      "place": "Vedere il Paese",
+      "unread": "Nessuna IA era libera di leggere le fonti, quindi non sono indicati luoghi."
     },
     "build": {
       "title": "Costruirlo con altri",
@@ -3085,6 +3085,7 @@
       "other": "Chiedere secondo l'altro diritto: {state}",
       "compare": "Leggere cosa dice ogni parte",
       "shared": "Più di un'autorità governa o rivendica questo luogo. Il diritto che vale per Lei può dipendere da dove si trova di preciso e dai documenti che ha."
-    }
+    },
+    "busy": "L'IA gratuita è occupata. Le vie ufficiali sono qui sotto. Riprovi tra un minuto o usi la Sua chiave IA."
   }
 }

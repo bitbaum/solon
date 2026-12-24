@@ -54,6 +54,11 @@ score for voice is low, people are told to take part under a name that is not th
 asks the next one after five seconds of silence and takes the first reply, and waits for one whose
 minute is nearly over when nobody answers.
 
+**Without a model.** The free models are shared by everyone and run out. Then the page still shows the
+official ways and, once the first question was answered, the articles read from the law; it says why no
+places are shown and offers the reader's own key. The answer's last event says how much was read and
+which models refused.
+
 **Privacy.** The words travel after the `#` of the address and in the request's body, so the server's
 log does not hold them. The position a device gives never leaves it.
 
