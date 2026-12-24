@@ -2,7 +2,7 @@
 
 import { useActionState } from "react";
 import { useTranslations } from "next-intl";
-import { setVoice } from "@/app/[locale]/profiles/actions";
+import { setVoice } from "@/lib/people/actions";
 import { Link } from "@/i18n/navigation";
 import { Outcome } from "./profile-form";
 

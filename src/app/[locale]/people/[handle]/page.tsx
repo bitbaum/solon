@@ -1,7 +1,7 @@
 import { cache } from "react";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { moderate } from "@/app/[locale]/profiles/actions";
+import { moderate } from "@/lib/people/actions";
 import AmendmentList from "@/components/law/amendment-list";
 import PageLayout from "@/components/ui/page-layout";
 import { Link } from "@/i18n/navigation";

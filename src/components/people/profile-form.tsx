@@ -2,7 +2,7 @@
 
 import { startTransition, useActionState, useId, useMemo } from "react";
 import { useTranslations } from "next-intl";
-import { removeProfile, saveProfile, type ProfileState } from "@/app/[locale]/profiles/actions";
+import { removeProfile, saveProfile, type ProfileState } from "@/lib/people/actions";
 import { TextBox } from "@/components/chat/text-box";
 import { Link } from "@/i18n/navigation";
 import { BIO_MAX, HANDLE_MAX, NAME_MAX } from "@/lib/people/rules";
