@@ -14,7 +14,7 @@ describe("plain words", () => {
     expect(proposalStanding("DRAFT")).toBe("Draft, not voted on yet");
     expect(proposalStanding("OPEN")).toBe("Voting now");
     expect(proposalStanding("CLOSED", "APPROVED")).toBe("Agreed");
-    expect(proposalStanding("CLOSED", "EXPIRED")).toBe("Ended without enough votes");
+    expect(proposalStanding("CLOSED", "EXPIRED")).toBe("Ended without a decision");
   });
 
   it("states a vote's rules as a sentence", () => {

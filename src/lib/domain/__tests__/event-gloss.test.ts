@@ -37,7 +37,12 @@ describe("eventGloss", () => {
         "A person voted; their vote counts 2 times.",
       ],
       ["SESSION_CLOSED", { outcome: "APPROVED" }, "Agreed."],
-      ["SESSION_CLOSED", { outcome: "EXPIRED" }, "Ended without enough votes."],
+      ["SESSION_CLOSED", { outcome: "EXPIRED" }, "Ended without a decision."],
+      [
+        "SESSION_CLOSED",
+        { outcome: "EXPIRED", tied: ["a", "b"] },
+        "Ended in a tie; nothing was decided.",
+      ],
       [
         "POLICY_ACTIVATED",
         { key: "originator_share", version: 1 },

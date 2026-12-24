@@ -1,5 +1,6 @@
 import { z } from "zod";
-import type { Aggregate, BallotOption, MethodSpec, RankedEntry, WeightedBallot } from "./types";
+import { standings } from "./standing";
+import type { Aggregate, BallotOption, MethodSpec, WeightedBallot } from "./types";
 
 export interface RankedBallot {
   ranking: string[];
@@ -75,17 +76,14 @@ export const ranked: MethodSpec<RankedBallot> = {
     }
 
     const maxPoints = castWeight * (n - 1);
-    const rankedEntries: RankedEntry[] = options
-      .map((o) => {
-        const score = points.get(o.key) ?? 0;
-        return {
-          key: o.key,
-          label: o.label,
-          score,
-          percent: maxPoints > 0 ? Math.round((score / maxPoints) * 100) : 0,
-        };
-      })
-      .sort((a, b) => b.score - a.score);
+    const { ranked: rankedEntries, leaders } = standings(
+      options,
+      (key) => ({ sum: points.get(key) ?? 0 }),
+      ({ sum }) => ({
+        score: sum,
+        percent: maxPoints > 0 ? Math.round((sum / maxPoints) * 100) : 0,
+      }),
+    );
 
     const condorcetKey =
       options.find((a) =>
@@ -101,6 +99,7 @@ export const ranked: MethodSpec<RankedBallot> = {
       castWeight,
       ballotCount: ballots.length,
       ranked: rankedEntries,
+      leaders,
       condorcetKey,
     };
   },

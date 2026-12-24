@@ -7,6 +7,8 @@ import { summarizeAggregate } from "@/lib/domain/methods/summary";
 import type { Aggregate, BallotOption, MethodId } from "@/lib/domain/methods/types";
 import BallotEditor from "./ballot-editor";
 import ActStep from "@/components/governance/act-step";
+import { Link } from "@/i18n/navigation";
+import type { Tie } from "@/lib/domain/revote";
 import type { Viewer } from "@/lib/auth/recognition";
 import type { SessionStatus } from "@/lib/db/enums";
 import { proposalStanding } from "@/lib/domain/plain-words";
@@ -23,6 +25,8 @@ export interface VotingInterfaceProps {
     dotBudget: number;
   };
   aggregate: Aggregate | null;
+  /** Set when the vote ended with options sharing first place. */
+  tie: Tie | null;
   /** Who is looking — decides whether they get the one-click vote. */
   viewer: Viewer;
   /** Where "sign in" should bring them back to. */
@@ -68,6 +72,7 @@ function emptyBallot(method: MethodId): unknown {
 export default function VotingInterface({
   session,
   aggregate,
+  tie,
   viewer,
   here,
 }: VotingInterfaceProps) {
@@ -225,6 +230,23 @@ export default function VotingInterface({
             <p className="rounded-control border border-status-positive/40 bg-surface-base p-3 text-sm text-fg-primary">
               Your vote is counted. You can change it until voting ends.
             </p>
+          )}
+        </div>
+      )}
+
+      {tie && (
+        <div className="space-y-4 rounded-surface border border-default bg-surface-raised p-4">
+          <h3 className="font-semibold text-fg-primary">It is a tie</h3>
+          <p className="text-sm text-fg-secondary">
+            These options share first place, so nothing has been decided: {tie.options.join(", ")}.{" "}
+            {tie.href
+              ? "Members can vote again, only between them."
+              : "Whoever suggested it can start a new vote, only between them."}
+          </p>
+          {tie.href && (
+            <Link href={tie.href} className="btn-primary">
+              Vote again
+            </Link>
           )}
         </div>
       )}

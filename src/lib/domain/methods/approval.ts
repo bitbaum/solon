@@ -1,5 +1,6 @@
 import { z } from "zod";
-import type { Aggregate, BallotOption, MethodSpec, RankedEntry, WeightedBallot } from "./types";
+import { standings } from "./standing";
+import type { Aggregate, BallotOption, MethodSpec, WeightedBallot } from "./types";
 
 export interface ApprovalBallot {
   approved: string[];
@@ -43,18 +44,22 @@ export const approval: MethodSpec<ApprovalBallot> = {
         weightFor.set(key, (weightFor.get(key) ?? 0) + weight);
       }
     }
-    const ranked: RankedEntry[] = options
-      .map((o) => {
-        const score = weightFor.get(o.key) ?? 0;
-        return {
-          key: o.key,
-          label: o.label,
-          score,
-          percent: castWeight > 0 ? Math.round((score / castWeight) * 100) : 0,
-        };
-      })
-      .sort((a, b) => b.score - a.score);
+    const { ranked, leaders } = standings(
+      options,
+      (key) => ({ sum: weightFor.get(key) ?? 0 }),
+      ({ sum }) => ({
+        score: sum,
+        percent: castWeight > 0 ? Math.round((sum / castWeight) * 100) : 0,
+      }),
+    );
 
-    return { method: "approval", kind: "ranking", castWeight, ballotCount: ballots.length, ranked };
+    return {
+      method: "approval",
+      kind: "ranking",
+      castWeight,
+      ballotCount: ballots.length,
+      ranked,
+      leaders,
+    };
   },
 };

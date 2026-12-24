@@ -51,6 +51,8 @@ export interface Decision {
   outcome: SessionOutcome;
   /** Ranking methods: the option that won, once quorum is met. */
   winningOptionKey: string | null;
+  /** Ranking methods: the options that share first place, when quorum is met and nobody won. */
+  tied: string[];
 }
 
 /**
@@ -67,7 +69,8 @@ export interface Decision {
  * working, not a rounding error.
  *
  * A `ranking` has no against-side to measure. Once quorum is met the ordering
- * is the result, and the top option wins. Imposing a majority threshold here
+ * is the result, and the top option wins. Options that share the top decide
+ * nothing: the members vote again between them (./revote.ts). Imposing a majority threshold here
  * would reject the winner of nearly every genuine multi-option vote, which
  * looks like rigour and is actually a broken instrument.
  */
@@ -78,15 +81,16 @@ export function decideOutcome(params: {
   eligibleWeight: number;
 }): Decision {
   const { aggregate: agg, threshold, quorumPercent, eligibleWeight } = params;
-  const none: Decision = { outcome: SessionOutcome.EXPIRED, winningOptionKey: null };
+  const none: Decision = { outcome: SessionOutcome.EXPIRED, winningOptionKey: null, tied: [] };
 
   if (eligibleWeight <= 0 || !reachesQuorum(agg.castWeight, eligibleWeight, quorumPercent))
     return none;
 
   if (agg.kind === "ranking") {
-    const top = agg.ranked?.[0];
-    if (!top || top.score <= 0) return none;
-    return { outcome: SessionOutcome.APPROVED, winningOptionKey: top.key };
+    const leaders = agg.leaders ?? [];
+    if (leaders.length === 0) return none;
+    if (leaders.length > 1) return { ...none, tied: leaders };
+    return { outcome: SessionOutcome.APPROVED, winningOptionKey: leaders[0], tied: [] };
   }
 
   const d = agg.decisive;
@@ -95,8 +99,8 @@ export function decideOutcome(params: {
   // Consent: any objection stops it, regardless of weight behind the objection.
   if (agg.method === "consent") {
     const objected = (agg.objections?.length ?? 0) > 0;
-    if (objected) return { outcome: SessionOutcome.REJECTED, winningOptionKey: null };
-    return d.for > 0 ? { outcome: SessionOutcome.APPROVED, winningOptionKey: null } : none;
+    if (objected) return { ...none, outcome: SessionOutcome.REJECTED };
+    return d.for > 0 ? { ...none, outcome: SessionOutcome.APPROVED } : none;
   }
 
   const yes = hundredths(d.for);
@@ -106,8 +110,5 @@ export function decideOutcome(params: {
 
   const passes =
     threshold === VoteThreshold.SUPERMAJORITY ? yes / decisive >= SUPERMAJORITY_FRACTION : yes > no;
-  return {
-    outcome: passes ? SessionOutcome.APPROVED : SessionOutcome.REJECTED,
-    winningOptionKey: null,
-  };
+  return { ...none, outcome: passes ? SessionOutcome.APPROVED : SessionOutcome.REJECTED };
 }

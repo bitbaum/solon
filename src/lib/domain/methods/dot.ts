@@ -1,5 +1,6 @@
 import { z } from "zod";
-import type { Aggregate, BallotOption, MethodSpec, RankedEntry, WeightedBallot } from "./types";
+import { standings } from "./standing";
+import type { Aggregate, BallotOption, MethodSpec, WeightedBallot } from "./types";
 
 export interface DotBallot {
   allocations: Record<string, number>;
@@ -66,19 +67,23 @@ export function dotMethod(budget: number = DEFAULT_DOT_BUDGET): MethodSpec<DotBa
           totalDots += weighted;
         }
       }
-      const ranked: RankedEntry[] = options
-        .map((o) => {
-          const score = dotsFor.get(o.key) ?? 0;
-          return {
-            key: o.key,
-            label: o.label,
-            score,
-            percent: totalDots > 0 ? Math.round((score / totalDots) * 100) : 0,
-          };
-        })
-        .sort((a, b) => b.score - a.score);
+      const { ranked, leaders } = standings(
+        options,
+        (key) => ({ sum: dotsFor.get(key) ?? 0 }),
+        ({ sum }) => ({
+          score: sum,
+          percent: totalDots > 0 ? Math.round((sum / totalDots) * 100) : 0,
+        }),
+      );
 
-      return { method: "dot", kind: "ranking", castWeight, ballotCount: ballots.length, ranked };
+      return {
+        method: "dot",
+        kind: "ranking",
+        castWeight,
+        ballotCount: ballots.length,
+        ranked,
+        leaders,
+      };
     },
   };
 }

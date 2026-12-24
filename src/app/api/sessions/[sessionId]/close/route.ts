@@ -35,7 +35,12 @@ export async function POST(_: Request, ctx: { params: Promise<{ sessionId: strin
       });
     }
 
-    return NextResponse.json({ closed: true, outcome: result.outcome, tally: result.tally });
+    return NextResponse.json({
+      closed: true,
+      outcome: result.outcome,
+      tied: result.tied,
+      tally: result.tally,
+    });
   } catch (e) {
     const message = e instanceof Error ? e.message : "failed to close session";
     return NextResponse.json(

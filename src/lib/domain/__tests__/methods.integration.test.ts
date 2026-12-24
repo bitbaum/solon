@@ -123,6 +123,19 @@ describe.runIf(RUN)("dot allocation (database integration)", () => {
     expect(closed.session.winningOptionKey).toBe("heat-pump");
   });
 
+  it("decides nothing when two options tie, and records which", async () => {
+    const { alice, bob, proposal } = await fixture();
+    const session = await openSession(proposal.id);
+    // Alice (weight 1): 4 x 1. Bob (weight 2): 2 x 2. Insulation and heat pump both hold 4.
+    await submitVote(session.id, castable(session.id, { allocations: { insulation: 4 } }, alice));
+    await submitVote(session.id, castable(session.id, { allocations: { "heat-pump": 2 } }, bob));
+
+    const closed = await closeSession(session.id);
+    expect(closed.outcome).toBe(SessionOutcome.EXPIRED);
+    expect(closed.session.winningOptionKey).toBeNull();
+    expect([...closed.tied].sort()).toEqual(["heat-pump", "insulation"]);
+  });
+
   it("refuses a ballot altered after it was signed", async () => {
     const { alice, proposal } = await fixture();
     const session = await openSession(proposal.id);

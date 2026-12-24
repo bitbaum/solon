@@ -14,6 +14,11 @@ export function summarizeAggregate(aggregate: Aggregate | null | undefined): str
   if (aggregate.kind === "ranking") {
     const top = aggregate.ranked?.[0];
     if (!top) return `${aggregate.ballotCount} ballots cast.`;
+    const leaders = aggregate.leaders ?? [];
+    if (leaders.length > 1) {
+      const names = (aggregate.ranked ?? []).filter((r) => leaders.includes(r.key));
+      return `tied for first: ${names.map((r) => r.label).join(", ")} (${top.percent}% each)`;
+    }
     const contested =
       aggregate.condorcetKey && aggregate.condorcetKey !== top.key
         ? " · head-to-head favours a different option"
