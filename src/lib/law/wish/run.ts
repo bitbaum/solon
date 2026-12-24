@@ -30,6 +30,8 @@ import {
 const LAW_MS = 9_000;
 const PAGE_MS = 5_000;
 const LEVELS = 4;
+/** Some free models think before they write, and with 1,000 they returned nothing. */
+const TOKENS = 1800;
 const READ = 6;
 const titleStem = (word: string) => Math.max(5, Math.round(word.length * 0.7));
 
@@ -145,11 +147,14 @@ export async function runWish(input: {
   emit({ type: "step", step: "who" });
   let plan: WishPlan | null = null;
   // Once more, from another model, when the reply is not what was asked for.
-  for (const start of [0, 1])
-    plan ??= await input
-      .askFrom(start)({ messages: planMessages(wish, place, levels, language), maxTokens: 1000 })
-      .then((r) => planFrom(r.text, levels))
+  // When nobody answered at all, asking the same models again only makes a reader wait.
+  for (const start of [0, 1]) {
+    const reply = await input
+      .askFrom(start)({ messages: planMessages(wish, place, levels, language), maxTokens: TOKENS })
       .catch(() => null);
+    plan = reply && planFrom(reply.text, levels);
+    if (plan || !reply) break;
+  }
   const read = (law: number, sentences: number) =>
     emit({ type: "read", law, sentences, refused: [...input.refused] });
   if (!plan) {
@@ -168,14 +173,16 @@ export async function runWish(input: {
   const sentences = sentencesAbout(pages, found.subject);
   const something = hits.length + sentences.length > 0;
   let choice: Choice | null = null;
-  for (const start of something ? [1, 0] : [])
-    choice ??= await input
+  for (const start of something ? [1, 0] : []) {
+    const reply = await input
       .askFrom(start)({
         messages: chooseMessages(wish, place, country, hits, sentences, language),
-        maxTokens: 1000,
+        maxTokens: TOKENS,
       })
-      .then((r) => choiceFrom(r.text, hits, sentences))
       .catch(() => null);
+    choice = reply && choiceFrom(reply.text, hits, sentences);
+    if (choice || !reply) break;
+  }
   const ruled = levels.find((l) => l.key === choice?.decides);
   if (ruled && choice?.why)
     emit({ type: "who", goal: found.goal, decides: ruled.key, name: ruled.name, why: choice.why });
