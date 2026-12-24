@@ -14,6 +14,11 @@
  * continues where it stopped. Acts never read come first, then the longest
  * unread.
  *
+ * Before an act held is downloaded again the portal is asked whether its file
+ * changed since the last reading (a 304 has no body): in a week almost none
+ * has. A version read from the archive's copy, or by an older reader, is
+ * always downloaded.
+ *
  * Paced for a federal service: about a request a second. The portal is read
  * through the shared polite reader, so a refusal is answered from the
  * Internet Archive's copy, and the copy's address is what the version records.
@@ -203,6 +208,8 @@ export async function importGii(db: Database, options: GiiOptions): Promise<GiiR
           versionId: legalActVersions.id,
           sourceId: sources.id,
           readAt: sources.retrievedAt,
+          url: sources.url,
+          importer: sources.importerVersion,
         })
         .from(legalActVersions)
         .innerJoin(sources, eq(sources.id, legalActVersions.sourceId))
@@ -287,6 +294,27 @@ export async function importGii(db: Database, options: GiiOptions): Promise<GiiR
 interface Held {
   versionId: string;
   sourceId: string;
+  readAt: Date;
+  url: string | null;
+  importer: string;
+}
+
+/** A day's margin, so no difference between two clocks hides a change. */
+const MARGIN_MS = 24 * 60 * 60 * 1000;
+
+/** Whether the portal says the file is the one read last; any other answer means: download it. */
+async function sameAsRead(url: string, held: Held, doFetch: typeof fetch): Promise<boolean> {
+  if (held.url !== url || held.importer !== GII_IMPORTER_VERSION) return false;
+  try {
+    const answer = await doFetch(url, {
+      method: "HEAD",
+      headers: { "if-modified-since": new Date(held.readAt.getTime() - MARGIN_MS).toUTCString() },
+      signal: AbortSignal.timeout(30_000),
+    });
+    return answer.status === 304;
+  } catch {
+    return false;
+  }
 }
 
 async function readAct(
@@ -307,6 +335,22 @@ async function readAct(
   markup: boolean;
 }> {
   const doFetch = options.fetchImpl ?? fetch;
+  const current = actId ? held.get(actId) : undefined;
+  if (current && !options.dryRun && (await sameAsRead(zipUrlOf(act.abbr), current, doFetch))) {
+    await db
+      .update(sources)
+      .set({ retrievedAt: new Date() })
+      .where(eq(sources.id, current.sourceId));
+    const glance = "not changed since it was read";
+    return {
+      provisions: 0,
+      unchanged: true,
+      first: false,
+      fromArchive: false,
+      glance,
+      markup: false,
+    };
+  }
   const page = await read(zipUrlOf(act.abbr), doFetch, GII.hosts, options.archiveRetryMs);
   if (!isZip(page.bytes)) {
     const head = new TextDecoder().decode(page.bytes.subarray(0, 120)).replace(/\s+/g, " ");
@@ -327,7 +371,6 @@ async function readAct(
     provisions[0]!.text.replace(/\s+/g, " ").slice(0, 70);
   const markup = provisions.some((p) => /<\/?[A-Za-z][^>]*>|&[A-Za-z#0-9]+;/.test(p.text));
 
-  const current = actId ? held.get(actId) : undefined;
   if (current && !options.dryRun) {
     const before = await db
       .select({

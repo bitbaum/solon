@@ -1102,7 +1102,7 @@ back (`src/lib/places/__tests__/pack-handover.integration.test.ts`).
 **Two sides, one queue** (2026-11-12). A publisher that refuses the box's
 address (the World Bank answered it HTTP 403 on 2026-11-10) is marked on its
 source, `fetchFrom: "runner"`. The box's worker leaves such sources out; a
-GitHub runner drains them daily with `pnpm run places:queue --from runner`
+GitHub runner drains them (daily until 2026-12-24, by hand since: no source is marked) with `pnpm run places:queue --from runner`
 (`.github/workflows/places-load-cloud.yml`), writing to the production database
 through an SSH tunnel and copying its snapshots back to the box. The schedule,
 the retries and the run log are the same on both sides.

@@ -80,3 +80,15 @@ regulations at the town hall, so there is no central source for them.
 Hong Kong is the easiest of all (weekly XML of every ordinance, commercial use allowed), then
 Delaware (HTML by section). Jersey gives an API to those who ask. Cayman and Malta publish PDFs;
 Gibraltar and Bermuda scripted pages. None is on the list yet; adding one is the owner's word.
+
+## Read before writing a reader (2026-12-24)
+
+[Legalize](https://github.com/legalize-dev/legalize-pipeline) (Python, MIT) turns official law into Markdown files in
+Git, a commit for each reform. It has readers for Uruguay (IMPO), Ireland (Irish Statute Book), Andorra (BOPA) and
+Argentina (InfoLEG), all on this list. Before writing one here, read theirs for the addresses, the paging and the
+publisher's oddities, and read from the publisher ourselves: a figure or an article on Solon names the official page
+and the day it was read. The method is otherwise the same: fetch what is new, cut it by program, keep every version.
+Neither side uses a language model to load law.
+
+Ask the publisher whether a file changed before downloading it (`If-Modified-Since`, a 304 has no body) wherever it
+answers that: of 30 German acts sampled, one had changed within the week.
