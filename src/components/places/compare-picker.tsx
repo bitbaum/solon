@@ -92,8 +92,8 @@ function ChoiceRow({
   if (items.length === 0) return null;
   return (
     <div className="space-y-2">
-      <p className="mb-0 text-xs font-semibold uppercase tracking-caps text-fg-tertiary">{label}</p>
-      <ul className="mb-0 flex flex-wrap gap-2">
+      <p className="text-xs font-semibold uppercase tracking-caps text-fg-tertiary">{label}</p>
+      <ul className="flex flex-wrap gap-2">
         {items.slice(0, CHOICES_SHOWN).map((s) => (
           <li key={s.slugPath}>
             <button
@@ -255,7 +255,7 @@ export default function ComparePicker({ places, limit, guessed, suggestions }: C
 
   return (
     <section aria-label={t("label")} className="space-y-3">
-      <ul className="mb-0 grid gap-2 sm:grid-cols-2">
+      <ul className="grid gap-2 sm:grid-cols-2">
         {places.map((place, i) => (
           <li
             key={place.slugPath}
@@ -263,7 +263,7 @@ export default function ComparePicker({ places, limit, guessed, suggestions }: C
           >
             <PlaceMark index={i} />
             <div className="min-w-0 flex-1">
-              <p className="mb-0 truncate font-semibold text-fg-primary">{place.name}</p>
+              <p className="truncate font-semibold text-fg-primary">{place.name}</p>
               {place.chain.length > 1 ? (
                 <LevelMenu
                   place={place}
@@ -271,7 +271,7 @@ export default function ComparePicker({ places, limit, guessed, suggestions }: C
                   onPick={(slugPath) => go(paths.map((p, j) => (j === i ? slugPath : p)))}
                 />
               ) : (
-                <p className="mb-0 text-sm text-fg-tertiary">{place.levelName}</p>
+                <p className="text-sm text-fg-tertiary">{place.levelName}</p>
               )}
             </div>
             <button
@@ -301,7 +301,7 @@ export default function ComparePicker({ places, limit, guessed, suggestions }: C
       </ul>
 
       {guessed && places.length > 0 && (
-        <p className="mb-0 text-sm text-fg-secondary">
+        <p className="text-sm text-fg-secondary">
           {t("guessed")}{" "}
           <button
             type="button"
@@ -313,7 +313,7 @@ export default function ComparePicker({ places, limit, guessed, suggestions }: C
         </p>
       )}
 
-      {full && <p className="mb-0 text-sm text-fg-secondary">{t("full", { limit })}</p>}
+      {full && <p className="text-sm text-fg-secondary">{t("full", { limit })}</p>}
 
       {adding && !full && (
         <div
@@ -330,11 +330,11 @@ export default function ComparePicker({ places, limit, guessed, suggestions }: C
               >
                 {locating === "busy" ? t("locating") : t("here")}
               </button>
-              <p className="mb-0 text-xs text-fg-tertiary">{t("privacy")}</p>
+              <p className="text-xs text-fg-tertiary">{t("privacy")}</p>
             </div>
           )}
           {locating === "failed" && (
-            <p role="status" className="mb-0 text-sm text-fg-secondary">
+            <p role="status" className="text-sm text-fg-secondary">
               {t("locateFailed")}
             </p>
           )}
@@ -358,7 +358,7 @@ export default function ComparePicker({ places, limit, guessed, suggestions }: C
             {hits && (
               <div aria-live="polite">
                 {hits.length === 0 ? (
-                  <p className="mb-0 text-sm text-fg-secondary">{t("noHits", { query })}</p>
+                  <p className="text-sm text-fg-secondary">{t("noHits", { query })}</p>
                 ) : (
                   <ul className="divide-y divide-default rounded-surface border border-default bg-surface-base">
                     {hits.map((hit) => {

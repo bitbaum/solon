@@ -77,7 +77,7 @@ export default function PlaceFigures({
         {position && percent !== null && (
           <div className="flex items-center gap-3">
             <Meter value={percent} max={100} label={position} tone="neutral" showValue={false} />
-            <p className="mb-0 text-xs text-fg-secondary">{position}</p>
+            <p className="text-xs text-fg-secondary">{position}</p>
           </div>
         )}
         <Link
@@ -103,7 +103,7 @@ export default function PlaceFigures({
         <h2 id="place-figures" className="headline text-2xl text-fg-primary">
           {t("figures.title")}
         </h2>
-        <p className="mb-0 mt-2 text-sm text-fg-secondary">
+        <p className="mt-2 text-sm text-fg-secondary">
           {t(ranked ? "figures.intro" : "figures.introPart", { place })}
         </p>
       </div>

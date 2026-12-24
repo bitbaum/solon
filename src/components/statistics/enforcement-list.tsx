@@ -27,9 +27,9 @@ export default function EnforcementList({
               key={`${body.place.value}-${body.act.value}-${body.from}`}
               className="space-y-1 rounded-surface border border-default bg-surface-base p-5"
             >
-              <p className="mb-0 text-sm text-fg-tertiary">{placeName}</p>
-              <p className="mb-0 text-fg-primary">{localized(body.summary, locale)}</p>
-              <p className="mb-0 text-xs text-fg-tertiary">
+              <p className="text-sm text-fg-tertiary">{placeName}</p>
+              <p className="text-fg-primary">{localized(body.summary, locale)}</p>
+              <p className="text-xs text-fg-tertiary">
                 {body.to
                   ? t("metric.statedBy", { source: body.statedBy, from: body.from, to: body.to })
                   : t("metric.statedSince", { source: body.statedBy, from: body.from })}{" "}

@@ -208,13 +208,13 @@ export default function MetricView(props: MetricViewProps) {
                 <h2 className="mb-1 text-sm font-semibold text-fg-primary">
                   {t("metric.plainTitle")}
                 </h2>
-                <p className="mb-0 text-fg-secondary">{localized(plain.plain, locale)}</p>
+                <p className="text-fg-secondary">{localized(plain.plain, locale)}</p>
               </div>
               <div id="careful" className="scroll-mt-24">
                 <h2 className="mb-1 text-sm font-semibold text-fg-primary">
                   {t("metric.carefulTitle")}
                 </h2>
-                <p className="mb-0 text-fg-secondary">{localized(plain.careful, locale)}</p>
+                <p className="text-fg-secondary">{localized(plain.careful, locale)}</p>
               </div>
             </section>
           )}
@@ -303,7 +303,7 @@ export default function MetricView(props: MetricViewProps) {
                 publisher: publishersText(metric, shown, locale),
               })}
             />
-            <p className="mb-0 text-sm text-fg-tertiary">{t("metric.caveat")}</p>
+            <p className="text-sm text-fg-tertiary">{t("metric.caveat")}</p>
             {timeline.length > 0 && (
               <Disclosure title={t("metric.versionsTitle", { count: timeline.length })}>
                 <ul className="divide-y divide-subtle">
@@ -373,7 +373,7 @@ export default function MetricView(props: MetricViewProps) {
         {events.length > 0 && (
           <section className="space-y-3">
             <h2 className={h2}>{t("metric.eventsTitle")}</h2>
-            <p className="mb-0 text-sm text-fg-secondary">{t("metric.eventsIntro")}</p>
+            <p className="text-sm text-fg-secondary">{t("metric.eventsIntro")}</p>
             <ul className="divide-y divide-default rounded-surface border border-default bg-surface-base">
               {events.map((e) => (
                 <li
@@ -471,9 +471,9 @@ export default function MetricView(props: MetricViewProps) {
             </li>
           </ul>
           {rows.length > focus.length && (
-            <p className="mb-0 text-sm text-fg-tertiary">{t("metric.sourcesEach")}</p>
+            <p className="text-sm text-fg-tertiary">{t("metric.sourcesEach")}</p>
           )}
-          <p className="mb-0 flex flex-wrap items-center gap-x-4 text-sm text-fg-secondary">
+          <p className="flex flex-wrap items-center gap-x-4 text-sm text-fg-secondary">
             <span>{t("metric.dataIntro")}</span>
             <a
               href={dataHref("csv")}
@@ -493,7 +493,7 @@ export default function MetricView(props: MetricViewProps) {
 
         <Disclosure title={t("metric.moreTitle")} hint={t("metric.moreHint")}>
           {statistic.scope && (
-            <p className="mb-0 text-fg-secondary">
+            <p className="text-fg-secondary">
               <span className="font-semibold text-fg-primary">{t("metric.scopeLabel")}</span>{" "}
               {localized(statistic.scope, locale)}
             </p>
@@ -502,7 +502,7 @@ export default function MetricView(props: MetricViewProps) {
           {focus.length > 0 && <QualityPanel shown={focus} t={t} />}
           {!lawFound && <LawLinks {...props} label={label} />}
           {!enforcementFound && <EnforcementList {...props} label={label} />}
-          {focus.length === 0 && <p className="mb-0 text-fg-tertiary">{t("metric.caveat")}</p>}
+          {focus.length === 0 && <p className="text-fg-tertiary">{t("metric.caveat")}</p>}
           <ExplainPanel
             facts={facts}
             locale={locale}
@@ -519,7 +519,7 @@ export default function MetricView(props: MetricViewProps) {
 
         <section className="space-y-3">
           <h2 className={h2}>{t("metric.saveTitle")}</h2>
-          <p className="mb-0 text-sm text-fg-secondary">{t("metric.saveHint")}</p>
+          <p className="text-sm text-fg-secondary">{t("metric.saveHint")}</p>
           <form method="post" action="/api/v1/statistics/views" className="flex flex-wrap gap-3">
             <input type="hidden" name="spec" value={JSON.stringify(spec)} />
             <input type="hidden" name="locale" value={locale} />

@@ -92,7 +92,7 @@ export function GapsTopic({
       description={localized(topic.question, locale)}
     >
       <div className="max-w-5xl space-y-10">
-        <p className="mb-0 text-sm text-fg-secondary">
+        <p className="text-sm text-fg-secondary">
           {t("gaps.stance")}{" "}
           <Link href="/statistics/gaps" className="underline">
             {t("gaps.back")}
@@ -110,7 +110,7 @@ export function GapsTopic({
 
         <section className="space-y-3">
           <h2 className="text-xl font-semibold text-fg-primary">{t("gaps.matrixTitle")}</h2>
-          <p className="mb-0 text-sm text-fg-secondary">{t("gaps.matrixIntro")}</p>
+          <p className="text-sm text-fg-secondary">{t("gaps.matrixIntro")}</p>
           <div className="overflow-x-auto rounded-surface border border-default">
             <table className="w-full min-w-[40rem] text-left text-sm">
               <caption className="sr-only">{t("gaps.matrixTitle")}</caption>
@@ -170,10 +170,10 @@ export function GapsTopic({
                   {name(placeId(c.place), locale)} ·{" "}
                   {localized(topic.variants.find((v) => v.key === c.variant)!.label, locale)}
                 </h3>
-                <p className="mb-0 text-sm text-fg-secondary">{c.publisher}</p>
-                <p className="mb-0 text-fg-secondary">{localized(c.summary, locale)}</p>
+                <p className="text-sm text-fg-secondary">{c.publisher}</p>
+                <p className="text-fg-secondary">{localized(c.summary, locale)}</p>
                 {c.frame && (
-                  <p className="mb-0 rounded-surface border border-default bg-surface-raised p-3 text-sm text-fg-secondary wrap-anywhere">
+                  <p className="rounded-surface border border-default bg-surface-raised p-3 text-sm text-fg-secondary wrap-anywhere">
                     <span className="font-semibold text-fg-primary">{t("gaps.frame")}</span>{" "}
                     {localized(c.frame, locale)}
                   </p>
@@ -188,7 +188,7 @@ export function GapsTopic({
                     </ul>
                   </div>
                 )}
-                <p className="mb-0 text-xs text-fg-tertiary">
+                <p className="text-xs text-fg-tertiary">
                   {c.evidence.map((e, i) => (
                     <span key={e.url}>
                       {i > 0 && " · "}
@@ -222,13 +222,13 @@ export function GapsTopic({
                 </li>
               ))}
             </ul>
-            <p className="mb-0 text-sm text-fg-tertiary">{t("gaps.gapNote")}</p>
+            <p className="text-sm text-fg-tertiary">{t("gaps.gapNote")}</p>
           </section>
         )}
 
         <section className={card}>
           <h2 className="text-xl font-semibold text-fg-primary">{t("gaps.companionsTitle")}</h2>
-          <p className="mb-0 text-sm text-fg-secondary">{t("gaps.companionsIntro")}</p>
+          <p className="text-sm text-fg-secondary">{t("gaps.companionsIntro")}</p>
           <ul className="list-disc space-y-1 pl-5 text-fg-secondary">
             {topic.companions.map((c, i) => (
               <li key={i}>{localized(c, locale)}</li>
@@ -244,15 +244,15 @@ export function GapsTopic({
 
         <section className={card}>
           <h2 className="text-xl font-semibold text-fg-primary">{t("gaps.risksTitle")}</h2>
-          <p className="mb-0 text-sm text-fg-secondary">{t("gaps.risksIntro")}</p>
+          <p className="text-sm text-fg-secondary">{t("gaps.risksIntro")}</p>
           <ul className="space-y-3">
             {topic.risks.map((r, i) => (
               <li key={i} className="space-y-1">
-                <p className="mb-0 text-fg-secondary">
+                <p className="text-fg-secondary">
                   <span className="font-medium text-fg-primary">{t("gaps.risk")}</span>{" "}
                   {localized(r.risk, locale)}
                 </p>
-                <p className="mb-0 text-fg-secondary">
+                <p className="text-fg-secondary">
                   <span className="font-medium text-fg-primary">{t("gaps.safeguard")}</span>{" "}
                   {localized(r.safeguard, locale)}
                 </p>
@@ -263,7 +263,7 @@ export function GapsTopic({
 
         <section className={card}>
           <h2 className="text-xl font-semibold text-fg-primary">{t("gaps.decidesTitle")}</h2>
-          <p className="mb-0 text-fg-secondary">{t("gaps.decides")}</p>
+          <p className="text-fg-secondary">{t("gaps.decides")}</p>
           <Link
             href={proposeHref({
               category: DEFAULT_CATEGORY,

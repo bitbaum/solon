@@ -62,7 +62,7 @@ export default async function SavedViewPage({ params }: { params: Params }) {
     return (
       <PageLayout title={t("view.axisTitle")} kicker={t("view.kicker")}>
         <div className="max-w-5xl space-y-6">
-          <p className="mb-0 text-sm text-fg-secondary">
+          <p className="text-sm text-fg-secondary">
             {t("view.saved", {
               date: view.recordedAt.toISOString().slice(0, 10),
               hash: sha.slice(0, 12),
@@ -106,7 +106,7 @@ export default async function SavedViewPage({ params }: { params: Params }) {
     .where(eq(proposalEvidence.viewSha256, sha));
   const banner = (
     <div className="space-y-3 rounded-surface border border-default bg-surface-raised p-5">
-      <p className="mb-0 text-sm text-fg-secondary">
+      <p className="text-sm text-fg-secondary">
         {t("view.saved", {
           date: view.recordedAt.toISOString().slice(0, 10),
           hash: sha.slice(0, 12),

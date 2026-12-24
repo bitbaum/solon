@@ -108,17 +108,15 @@ export default function ExplainButton({
         {busy ? texts.asking : state.phase === "done" ? texts.again : texts.ask}
       </button>
       <div aria-live="polite" className="space-y-3">
-        {state.phase === "error" && (
-          <p className="mb-0 text-sm text-fg-secondary">{state.message}</p>
-        )}
+        {state.phase === "error" && <p className="text-sm text-fg-secondary">{state.message}</p>}
         {state.phase === "done" && (
           <div className="space-y-3 rounded-surface border border-default bg-surface-raised p-4">
             {state.text.split(/\n\s*\n/).map((paragraph, i) => (
-              <p key={i} className="mb-0 text-fg-primary wrap-anywhere">
+              <p key={i} className="text-fg-primary wrap-anywhere">
                 {withLinks(paragraph)}
               </p>
             ))}
-            <p className="mb-0 text-xs text-fg-tertiary">
+            <p className="text-xs text-fg-tertiary">
               {texts.aiLabel}
               {state.cited.length > 0 && ` ${texts.cited}: ${state.cited.join(", ")}.`}
               {state.model && ` (${state.model})`}

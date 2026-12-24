@@ -197,7 +197,7 @@ export default function ExploreView({
         ) : (
           <figure id="plot" className="ck-chart space-y-3">
             <div className="grid grid-cols-[auto_1fr] gap-x-3">
-              <p className="mb-0 self-center text-sm text-fg-secondary [writing-mode:vertical-rl] rotate-180">
+              <p className="self-center text-sm text-fg-secondary [writing-mode:vertical-rl] rotate-180">
                 {axisLabel(y)}
                 {y.log ? ` (${t("explore.logScale")})` : ""}
               </p>
@@ -262,7 +262,7 @@ export default function ExploreView({
                     </span>
                   ) : null}
                 </div>
-                <p className="mb-0 ml-14 pt-5 text-center text-sm text-fg-secondary">
+                <p className="ml-14 pt-5 text-center text-sm text-fg-secondary">
                   {axisLabel(x)}
                   {x.log ? ` (${t("explore.logScale")})` : ""}
                 </p>

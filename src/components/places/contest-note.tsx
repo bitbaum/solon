@@ -31,7 +31,7 @@ export default function ContestNote({
 }) {
   return (
     <div className="space-y-2 rounded-surface border border-default bg-surface-base p-5 sm:p-6">
-      <p className="mb-0 text-sm text-fg-secondary">
+      <p className="text-sm text-fg-secondary">
         {t.rich(
           unit ? "world.alsoClaimed" : statusShown || layered ? "world.claimedBy" : "world.claimed",
           {

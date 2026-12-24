@@ -84,7 +84,7 @@ export default function CompareView({
             {t("compare.empty")}
           </p>
         )}
-        <p className="mb-0 text-sm text-fg-tertiary">{t("compare.caveat")}</p>
+        <p className="text-sm text-fg-tertiary">{t("compare.caveat")}</p>
         <Link href="/statistics" className="text-sm text-fg-secondary underline">
           {t("compare.back")}
         </Link>

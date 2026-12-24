@@ -22,7 +22,7 @@ export default function ParallelPlot({ columns, lines, caption, texts }: Paralle
     <figure className="ck-chart space-y-3">
       <div className="grid pb-6" style={{ gridTemplateColumns: `repeat(${n}, minmax(0, 1fr))` }}>
         {columns.map((c) => (
-          <p key={c.metric} className="mb-0 px-1 text-center text-xs text-fg-secondary">
+          <p key={c.metric} className="px-1 text-center text-xs text-fg-secondary">
             {c.label}
           </p>
         ))}
@@ -104,7 +104,7 @@ export default function ParallelPlot({ columns, lines, caption, texts }: Paralle
           </span>
         ))}
       </div>
-      <ul className="mb-0 mt-2 flex flex-wrap gap-x-5 gap-y-1 text-sm text-fg-primary">
+      <ul className="mt-2 flex flex-wrap gap-x-5 gap-y-1 text-sm text-fg-primary">
         {lines.map((l, k) => (
           <li key={l.code} className="flex items-center gap-2">
             <span

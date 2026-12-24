@@ -8,7 +8,7 @@ export default function FigureTiles({ figures }: { figures: readonly [string, st
           className="flex items-baseline justify-between gap-3 rounded-surface border border-default px-4 py-3"
         >
           <dt className="text-fg-secondary">{label}</dt>
-          <dd className="mb-0 font-semibold text-fg-primary">{value}</dd>
+          <dd className="font-semibold text-fg-primary">{value}</dd>
         </div>
       ))}
     </dl>

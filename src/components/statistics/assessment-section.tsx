@@ -11,7 +11,7 @@ import type { StatisticsTranslator } from "./shared";
 /** The pages a coding rests on, as links: Solon's own law page where it holds the act, else the publisher's. */
 function ProvisionLinks({ row }: { row: AssessmentRow }) {
   return (
-    <ul className="mb-0 flex flex-wrap gap-x-4 gap-y-1 text-sm">
+    <ul className="flex flex-wrap gap-x-4 gap-y-1 text-sm">
       {row.provisions.map((p) => (
         <li key={p.label}>
           {p.actId ? (
@@ -56,15 +56,15 @@ export default function AssessmentSection({
   return (
     <section className="space-y-8">
       <h2 className="text-xl font-semibold text-fg-primary">{t("coded.title")}</h2>
-      <p className="mb-0 max-w-3xl text-sm text-fg-secondary">{t("coded.intro")}</p>
+      <p className="max-w-3xl text-sm text-fg-secondary">{t("coded.intro")}</p>
       {coded.map(({ rubric, rows }) => (
         <div key={rubric.key} className="space-y-4">
           <div className="space-y-3 rounded-surface border border-default bg-surface-raised p-5">
             <h3 className="text-lg font-semibold text-fg-primary">
               {localized(rubric.label, locale)}
             </h3>
-            <p className="mb-0 text-fg-primary">{localized(rubric.question, locale)}</p>
-            <ol className="mb-0 space-y-2 text-sm text-fg-secondary">
+            <p className="text-fg-primary">{localized(rubric.question, locale)}</p>
+            <ol className="space-y-2 text-sm text-fg-secondary">
               {rubric.scale.map((p) => (
                 <li key={p.value}>
                   <span className="font-semibold text-fg-primary">
@@ -84,7 +84,7 @@ export default function AssessmentSection({
                 </ul>
               </details>
             )}
-            <p className="mb-0 text-xs text-fg-tertiary">
+            <p className="text-xs text-fg-tertiary">
               {t("coded.rubricAuthor", {
                 version: rubric.version,
                 author: cite(rubric.author, locale),
@@ -93,7 +93,7 @@ export default function AssessmentSection({
           </div>
 
           {rows.length === 0 ? (
-            <p className="mb-0 text-fg-secondary">{t("coded.none")}</p>
+            <p className="text-fg-secondary">{t("coded.none")}</p>
           ) : (
             <ul className="grid gap-4 md:grid-cols-2">
               {rows.map((row) => {
@@ -105,13 +105,13 @@ export default function AssessmentSection({
                     className="min-w-0 space-y-3 rounded-surface border border-default bg-surface-base p-5"
                   >
                     <div className="space-y-1">
-                      <p className="mb-0 text-sm text-fg-tertiary">{row.placeName}</p>
-                      <p className="mb-0 text-xl font-semibold text-fg-primary">
+                      <p className="text-sm text-fg-tertiary">{row.placeName}</p>
+                      <p className="text-xl font-semibold text-fg-primary">
                         {row.body.value} · {point ? localized(point.label, locale) : ""}
                       </p>
                     </div>
-                    <p className="mb-0 text-fg-secondary">{localized(row.body.reading, locale)}</p>
-                    <p className="mb-0 text-sm">
+                    <p className="text-fg-secondary">{localized(row.body.reading, locale)}</p>
+                    <p className="text-sm">
                       <span className="font-semibold text-fg-primary">
                         {t(`coded.confidence.${row.body.confidence}`)}
                       </span>{" "}
@@ -120,7 +120,7 @@ export default function AssessmentSection({
                       </span>
                     </p>
                     <p
-                      className={`mb-0 rounded-surface border border-default px-3 py-2 text-sm ${
+                      className={`rounded-surface border border-default px-3 py-2 text-sm ${
                         row.status === "settled"
                           ? "bg-surface-raised text-fg-primary"
                           : "text-fg-secondary"
@@ -135,12 +135,12 @@ export default function AssessmentSection({
                       <figure key={q.text.slice(0, 40)} className="space-y-1">
                         <blockquote
                           lang={q.lang}
-                          className="mb-0 whitespace-pre-line border-l-2 border-default pl-3 text-sm text-fg-primary"
+                          className="whitespace-pre-line border-l-2 border-default pl-3 text-sm text-fg-primary"
                         >
                           {q.text}
                         </blockquote>
                         {q.translation && (
-                          <p className="mb-0 text-xs text-fg-secondary">
+                          <p className="text-xs text-fg-secondary">
                             <span className="text-fg-tertiary">{t("event.translationLabel")} </span>
                             {localized(q.translation, locale)}
                           </p>
@@ -149,12 +149,12 @@ export default function AssessmentSection({
                       </figure>
                     ))}
                     {row.body.open && (
-                      <p className="mb-0 text-sm text-fg-secondary">
+                      <p className="text-sm text-fg-secondary">
                         <span className="font-semibold text-fg-primary">{t("coded.open")}</span>{" "}
                         {localized(row.body.open, locale)}
                       </p>
                     )}
-                    <p className="mb-0 text-xs text-fg-tertiary">
+                    <p className="text-xs text-fg-tertiary">
                       {t("coded.codedBy", { by: row.body.codedBy, from: row.body.validFrom })}
                     </p>
                     {row.status !== "settled" && (

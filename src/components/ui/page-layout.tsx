@@ -31,9 +31,7 @@ export default function PageLayout({
         >
           {title}
         </h1>
-        {description && (
-          <p className="mb-0 mt-4 max-w-2xl text-lg text-fg-secondary">{description}</p>
-        )}
+        {description && <p className="mt-4 max-w-2xl text-lg text-fg-secondary">{description}</p>}
       </header>
       <div className="mt-10">{children}</div>
     </main>

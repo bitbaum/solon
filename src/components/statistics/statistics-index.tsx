@@ -59,7 +59,7 @@ export default function StatisticsIndex({
           <div className="space-y-2">
             <h2 className="text-2xl font-semibold text-fg-primary">{t("index.dimensionsTitle")}</h2>
             <p className="max-w-3xl text-fg-secondary">{t("index.dimensionsIntro")}</p>
-            <p className="mb-0 flex flex-wrap gap-x-6 gap-y-1 text-sm">
+            <p className="flex flex-wrap gap-x-6 gap-y-1 text-sm">
               <Link href="/statistics/why" className="text-fg-primary underline">
                 {t("why.title")}
               </Link>
@@ -84,7 +84,7 @@ export default function StatisticsIndex({
                 className="min-w-0 space-y-3 rounded-surface border border-default bg-surface-base p-6"
               >
                 <h3 className="text-xl font-semibold text-fg-primary">{d.label}</h3>
-                <p className="mb-0 text-sm text-fg-secondary">{d.summary}</p>
+                <p className="text-sm text-fg-secondary">{d.summary}</p>
                 <Link href={`/statistics/dimension/${d.key}`} className="btn-secondary min-h-11">
                   {t("index.dimensionOpen")}
                 </Link>
@@ -99,7 +99,7 @@ export default function StatisticsIndex({
         >
           <summary className="cursor-pointer list-none space-y-2">
             <h2 className="text-2xl font-semibold text-fg-primary">{t("index.axesTitle")}</h2>
-            <p className="mb-0 max-w-3xl text-fg-secondary">{t("index.axesIntro")}</p>
+            <p className="max-w-3xl text-fg-secondary">{t("index.axesIntro")}</p>
             <span className="btn-secondary mt-2 min-h-11 group-open:hidden">
               {t("index.axesOpen")}
             </span>
@@ -120,7 +120,7 @@ export default function StatisticsIndex({
             t={t}
           />
           {custom && <AxisPanel {...custom} locale={locale} t={t} />}
-          <p className="mb-0">
+          <p>
             <Link href="/statistics/compare" className="btn-secondary min-h-11">
               {t("index.compareLink")}
             </Link>

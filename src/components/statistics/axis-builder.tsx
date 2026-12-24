@@ -33,7 +33,7 @@ export default function AxisBuilder({
         <input key={k} type="hidden" name={k} value={v} />
       ))}
       <h3 className="text-xl font-semibold text-fg-primary">{t("index.buildTitle")}</h3>
-      <p className="mb-0 max-w-3xl text-sm text-fg-secondary">{t("index.buildIntro")}</p>
+      <p className="max-w-3xl text-sm text-fg-secondary">{t("index.buildIntro")}</p>
       <ul className="space-y-2">
         {metrics.map((m) => {
           const c = chosen?.components.find((x) => x.metric === m.key);

@@ -6,7 +6,7 @@ import { ABOUT, conversation, instructions } from "@/lib/assistant/answer";
 import type { AssistantEvent } from "@/lib/assistant/events";
 import { PAGE_TEXT_CHARS, textPieces } from "@/lib/assistant/page";
 import { pageSources, siteHref } from "@/lib/assistant/page-facts";
-import { assistantTools } from "@/lib/assistant/tools";
+import { assistantTools, nearest } from "@/lib/assistant/tools";
 import { selfOriginOf } from "@/lib/auth/actor";
 import { ATTACHMENT_BODY_BYTES, attachmentsSchema } from "@/lib/chat/attachments";
 import { readJsonBounded } from "@/lib/chat/body";
@@ -89,6 +89,7 @@ export async function POST(req: Request) {
           ];
           const tools = assistantTools(
             researchTools({ db, config: placesConfig, env: process.env }),
+            locale,
           );
           const ask = { chain, env, extraHeaders, signal };
           const run = await gather({
@@ -124,17 +125,16 @@ export async function POST(req: Request) {
                 ...ask,
                 feature: "assistant",
                 maxTokens: 1200,
-                timeoutMs: 35_000,
+                timeoutMs: 20_000,
               }),
           });
           if (answer.ok) {
             emit({ type: "done", text: answer.text, model: answer.model, by });
             return;
           }
-          const found = run.sources.slice(known.length);
           emit({
             type: "unverified",
-            ids: (found.length ? found : run.sources).slice(0, SHOWN_UNVERIFIED).map((s) => s.id),
+            ids: nearest(run.sources, question, SHOWN_UNVERIFIED).map((s) => s.id),
           });
         })(),
         DEADLINE_MS,

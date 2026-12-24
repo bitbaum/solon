@@ -14,7 +14,7 @@ export default function SearchRecord({ view }: { view: SearchRecordView }) {
   return (
     <section className="space-y-3 rounded-surface border border-default bg-surface-base p-6">
       <h2 className="text-xl font-semibold text-fg-primary">{view.title}</h2>
-      <p className="mb-0 text-sm text-fg-secondary">{view.intro}</p>
+      <p className="text-sm text-fg-secondary">{view.intro}</p>
       <ul className="divide-y divide-subtle">
         {view.rows.map((row) => (
           <li key={row.publisher} className="py-3">

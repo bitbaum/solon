@@ -80,13 +80,13 @@ export default function PlaceHero({
           <h1 className="headline mt-3 max-w-4xl text-4xl text-fg-primary sm:text-5xl lg:text-7xl">
             {title}
           </h1>
-          {line && <p className="mb-0 mt-4 max-w-2xl text-lg text-fg-secondary">{line}</p>}
+          {line && <p className="mt-4 max-w-2xl text-lg text-fg-secondary">{line}</p>}
           {facts.length > 0 && (
             <dl className="mt-8 grid max-w-5xl grid-cols-2 gap-x-10 gap-y-4 sm:flex sm:flex-wrap">
               {facts.map((f) => (
                 <div key={f.label} className="min-w-0">
                   <dt className="text-xs uppercase tracking-wider text-fg-tertiary">{f.label}</dt>
-                  <dd className="mb-0 mt-1 text-lg text-fg-primary">{f.value}</dd>
+                  <dd className="mt-1 text-lg text-fg-primary">{f.value}</dd>
                 </div>
               ))}
             </dl>

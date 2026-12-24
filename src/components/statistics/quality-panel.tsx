@@ -48,7 +48,7 @@ export default function QualityPanel({
           );
         })}
       </ul>
-      <p className="mb-0 text-xs text-fg-tertiary">{t("quality.how")}</p>
+      <p className="text-xs text-fg-tertiary">{t("quality.how")}</p>
     </section>
   );
 }

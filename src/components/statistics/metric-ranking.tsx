@@ -67,7 +67,7 @@ export function excerpt(rows: readonly RankRow[], focus: ReadonlySet<string>): (
   return out;
 }
 
-function Rows({
+export function Rows({
   rows,
   focus,
   unit,
@@ -145,7 +145,7 @@ export default function MetricRanking({
       <div className="rounded-surface border border-default bg-surface-base">
         <Rows rows={short} focus={focus} unit={unit} digits={digits} locale={locale} t={t} />
       </div>
-      <p className="mb-0 text-xs text-fg-tertiary">{t("metric.rankHow")}</p>
+      <p className="text-xs text-fg-tertiary">{t("metric.rankHow")}</p>
       {short.length < rows.length && (
         <Disclosure title={t("metric.rankAll", { count: rows.length })}>
           <Rows rows={rows} focus={focus} unit={unit} digits={digits} locale={locale} t={t} />

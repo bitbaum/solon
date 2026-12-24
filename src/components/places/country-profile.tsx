@@ -41,18 +41,18 @@ export default function CountryProfile({
       aria-labelledby="place-profile"
       className="rounded-surface border border-default bg-surface-base p-5 sm:p-6"
     >
-      <h2 id="place-profile" className="mb-0 font-semibold text-fg-primary">
+      <h2 id="place-profile" className="font-semibold text-fg-primary">
         {t("profile.title")}
       </h2>
       {profile.description && (
-        <p className="mb-0 mt-2 text-sm text-fg-secondary">{profile.description}</p>
+        <p className="mt-2 text-sm text-fg-secondary">{profile.description}</p>
       )}
       {facts.length > 0 && (
         <dl className="mt-4 grid grid-cols-2 gap-x-4 gap-y-3 text-sm lg:grid-cols-1">
           {facts.map((f) => (
             <div key={f.key} className="min-w-0">
               <dt className="text-fg-tertiary">{t(`profile.facts.${f.key}`)}</dt>
-              <dd className="mb-0 break-words text-fg-primary">
+              <dd className="break-words text-fg-primary">
                 {f.href ? (
                   <a href={f.href} className="underline" rel="noopener noreferrer">
                     {f.value}
@@ -79,12 +79,12 @@ export default function CountryProfile({
       )}
       {/* The routes themselves are on the page beside it; only their absence is said here. */}
       {profile.authority && (!profile.constitution || profile.routes === 0) && (
-        <p className="mb-0 mt-4 border-t border-default pt-4 text-sm text-fg-secondary">
+        <p className="mt-4 border-t border-default pt-4 text-sm text-fg-secondary">
           {profile.constitution ? null : <>{t("profile.noConstitution")} </>}
           {profile.routes === 0 && t("profile.routes", { count: 0 })}
         </p>
       )}
-      <p className="mb-0 mt-4 text-xs text-fg-tertiary">
+      <p className="mt-4 text-xs text-fg-tertiary">
         {t.rich("profile.source", {
           date: day,
           wikidata: (chunks) => (

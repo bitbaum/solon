@@ -264,7 +264,7 @@ export default function FindPalette({
                 </li>
               ))}
             </ul>
-            <p className="mb-0 border-t border-default px-5 py-2 text-xs text-fg-tertiary">
+            <p className="border-t border-default px-5 py-2 text-xs text-fg-tertiary">
               {t("hint")}
             </p>
           </div>

@@ -34,7 +34,7 @@ export default function QualityView({ log, locale, t }: QualityViewProps) {
 
   const entries = (list: readonly QualityEntry[], empty: string) =>
     list.length === 0 ? (
-      <p className="mb-0 text-fg-secondary">{empty}</p>
+      <p className="text-fg-secondary">{empty}</p>
     ) : (
       <ul className="m-0 list-none space-y-3 p-0">
         {list.map((e) => (
@@ -49,7 +49,7 @@ export default function QualityView({ log, locale, t }: QualityViewProps) {
               {" · "}
               {e.place}, {e.year}
             </p>
-            <p className="mb-0 text-fg-secondary">
+            <p className="text-fg-secondary">
               {t("checks.entry.published", { value: shown(e.metric, e.value) })}{" "}
               {t(
                 `checks.kind.${e.kind as "implausible" | "likely_error" | "doubted" | "non_finite"}`,
@@ -93,7 +93,7 @@ export default function QualityView({ log, locale, t }: QualityViewProps) {
             </div>
           ))}
         </dl>
-        <p className="mb-0 text-sm text-fg-tertiary">
+        <p className="text-sm text-fg-tertiary">
           {t("checks.workedOut", { on: log.on, metrics: log.metrics })}
         </p>
 
@@ -112,7 +112,7 @@ export default function QualityView({ log, locale, t }: QualityViewProps) {
               </li>
             ))}
           </ol>
-          <p className="mb-0 text-sm text-fg-tertiary">{t("checks.how.limits")}</p>
+          <p className="text-sm text-fg-tertiary">{t("checks.how.limits")}</p>
         </section>
 
         <section className={section} aria-labelledby="q-held">
@@ -248,14 +248,14 @@ export default function QualityView({ log, locale, t }: QualityViewProps) {
               </tbody>
             </table>
           </div>
-          <p className="mb-0 text-sm text-fg-secondary">
+          <p className="text-sm text-fg-secondary">
             {t("checks.score.clean", {
               figures: n(log.benchmark.clean.figures),
               held: log.benchmark.clean.held,
               marked: log.benchmark.clean.marked,
             })}
           </p>
-          <p className="mb-0 text-sm text-fg-tertiary">{t("checks.score.weak")}</p>
+          <p className="text-sm text-fg-tertiary">{t("checks.score.weak")}</p>
         </section>
 
         <p className="text-sm text-fg-secondary">{t("checks.report")}</p>

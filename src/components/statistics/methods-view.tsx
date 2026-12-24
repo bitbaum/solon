@@ -53,7 +53,7 @@ export function MethodsIndex({
         </ul>
         <section className="space-y-3">
           <h2 className="text-xl font-semibold text-fg-primary">{t("methods.ownTitle")}</h2>
-          <p className="mb-0 text-sm text-fg-secondary">{t("methods.ownIntro")}</p>
+          <p className="text-sm text-fg-secondary">{t("methods.ownIntro")}</p>
           <ul className="space-y-2">
             {own.map((d) => (
               <li key={d.key}>
@@ -91,7 +91,7 @@ export function MethodView({
       description={localized(m.claims, locale)}
     >
       <div className="max-w-4xl space-y-8">
-        <p className="mb-0 text-sm text-fg-secondary">
+        <p className="text-sm text-fg-secondary">
           {m.publisher} ·{" "}
           <a href={m.homepage} className="underline" rel="noopener">
             {t("methods.homepage")}
@@ -103,12 +103,12 @@ export function MethodView({
         </p>
         <section className={card}>
           <h2 className="text-lg font-semibold text-fg-primary">{t("methods.about")}</h2>
-          <p className="mb-0 text-sm text-fg-secondary">
+          <p className="text-sm text-fg-secondary">
             {m.kinds.map((k) => t(`methods.kinds.${k}`)).join(" · ")} —{" "}
             {m.layers.map((l) => t(`methods.layers.${l}`)).join(" · ")}
           </p>
           {m.coverage && (
-            <p className="mb-0 text-sm text-fg-secondary">
+            <p className="text-sm text-fg-secondary">
               {t("methods.coverage")}: {localized(m.coverage, locale)}
             </p>
           )}
@@ -120,20 +120,20 @@ export function MethodView({
               ))}
             </ul>
           ) : (
-            <p className="mb-0 text-sm text-fg-secondary">{t("methods.noComponents")}</p>
+            <p className="text-sm text-fg-secondary">{t("methods.noComponents")}</p>
           )}
           {m.draws_on.length > 0 && (
-            <p className="mb-0 text-sm text-fg-secondary">
+            <p className="text-sm text-fg-secondary">
               {t("methods.drawsOn")}: {m.draws_on.join("; ")}
             </p>
           )}
         </section>
         <section className={card}>
           <h2 className="text-lg font-semibold text-fg-primary">{t("methods.licenceTitle")}</h2>
-          <p className="mb-0 font-medium text-fg-primary">
+          <p className="font-medium text-fg-primary">
             {t(`methods.verdicts.${m.licence.verdict}`)}
           </p>
-          <p className="mb-0 text-sm text-fg-secondary">{localized(m.licence.why, locale)}</p>
+          <p className="text-sm text-fg-secondary">{localized(m.licence.why, locale)}</p>
           <blockquote className="border-l-2 border-default pl-3 text-sm text-fg-secondary wrap-anywhere">
             <span className="block text-xs text-fg-tertiary">{t("methods.terms")}</span>
             {m.licence.terms}
@@ -150,7 +150,7 @@ export function MethodView({
         {m.unread.length > 0 && (
           <section className={card}>
             <h2 className="text-lg font-semibold text-fg-primary">{t("methods.unreadTitle")}</h2>
-            <p className="mb-0 text-sm text-fg-tertiary">{t("methods.unreadIntro")}</p>
+            <p className="text-sm text-fg-tertiary">{t("methods.unreadIntro")}</p>
             <ul className="list-disc space-y-1 pl-5 text-sm text-fg-secondary">
               {m.unread.map((u) => (
                 <li key={u}>{u}</li>

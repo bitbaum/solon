@@ -1,4 +1,4 @@
-import { BarChart, LineChart } from "@bitbaum/chartkit/react";
+import { LineChart } from "@bitbaum/chartkit/react";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
 import PageLayout from "@/components/ui/page-layout";
@@ -14,7 +14,7 @@ import {
   pointSource,
 } from "@/lib/statistics/present";
 import Disclosure from "./disclosure";
-import { excerpt, rankRows } from "./metric-ranking";
+import { excerpt, rankRows, Rows } from "./metric-ranking";
 import PlaceChooser from "./place-chooser";
 import { formatFigure, unitLabel, withUnit, type StatisticsTranslator } from "./shared";
 import AssessmentSection from "./assessment-section";
@@ -64,6 +64,7 @@ export default function DimensionView({
   const fmt = (m: Page["measures"][number], v: number) =>
     formatFigure(chartValue(m.metric, v), locale, digitsFor(m.metric, m.series));
   const placeName = places.find((p) => p.code === place)?.name ?? "";
+  const focus = new Set(place ? [place] : []);
   const pair: [string, string][] = [
     ...(x ? ([["x", x.metric.key]] as [string, string][]) : []),
     ...(y ? ([["y", y.metric.key]] as [string, string][]) : []),
@@ -101,7 +102,7 @@ export default function DimensionView({
       description={localized(dimension.summary, locale)}
     >
       <div className="max-w-5xl space-y-12">
-        <p className="mb-0 text-sm text-fg-tertiary">
+        <p className="text-sm text-fg-tertiary">
           {t("dimension.author", {
             version: dimension.version,
             author: cite(dimension.author, locale),
@@ -141,11 +142,9 @@ export default function DimensionView({
                 <h2 className="text-lg font-semibold text-fg-primary">
                   {t(`dimension.layers.${layer}`)}
                 </h2>
-                <p className="mb-0 text-sm text-fg-secondary">
-                  {t(`dimension.layerMeaning.${layer}`)}
-                </p>
+                <p className="text-sm text-fg-secondary">{t(`dimension.layerMeaning.${layer}`)}</p>
                 {here.length === 0 && hereCoded.length === 0 ? (
-                  <p className="mb-0 rounded-surface border border-default bg-surface-raised p-3 text-sm text-fg-secondary">
+                  <p className="rounded-surface border border-default bg-surface-raised p-3 text-sm text-fg-secondary">
                     <span className="font-semibold text-fg-primary">{t("dimension.noSeries")}</span>{" "}
                     {spec.wanted ? localized(spec.wanted, locale) : ""}
                   </p>
@@ -156,7 +155,7 @@ export default function DimensionView({
                         <span className="font-medium text-fg-primary">
                           {localized(rubric.label, locale)}
                         </span>
-                        <p className="mb-0 text-sm text-fg-secondary">
+                        <p className="text-sm text-fg-secondary">
                           {rows
                             .map((r) => {
                               const point = rubric.scale.find((p) => p.value === r.body.value);
@@ -174,7 +173,7 @@ export default function DimensionView({
                         >
                           {localized(m.metric.label, locale)}
                         </Link>
-                        <p className="mb-0 text-sm text-fg-secondary">{figureOf(m)}</p>
+                        <p className="text-sm text-fg-secondary">{figureOf(m)}</p>
                       </li>
                     ))}
                   </ul>
@@ -194,22 +193,22 @@ export default function DimensionView({
                 const rows = rankRows(m.metric, m.series);
                 return (
                   <div key={m.metric.key} className="min-w-0 space-y-2">
-                    <BarChart
-                      rows={excerpt(rows, new Set(place ? [place] : [])).flatMap((r) =>
-                        r
-                          ? [
-                              {
-                                label: `${r.rank}. ${r.name}`,
-                                value: r.value,
-                                note: String(r.year),
-                              },
-                            ]
-                          : [],
-                      )}
-                      unit={unitLabel(m.metric, t)}
-                      locale={locale}
-                      caption={`${localized(m.metric.label, locale)} · ${t(`dimension.layers.${m.layer}`)}`}
-                    />
+                    <h3 className="font-semibold text-fg-primary">
+                      {localized(m.metric.label, locale)}{" "}
+                      <span className="text-sm font-normal text-fg-tertiary">
+                        {t(`dimension.layers.${m.layer}`)}
+                      </span>
+                    </h3>
+                    <div className="rounded-surface border border-default bg-surface-base">
+                      <Rows
+                        rows={excerpt(rows, focus)}
+                        focus={focus}
+                        unit={unitLabel(m.metric, t)}
+                        digits={digitsFor(m.metric, m.series)}
+                        locale={locale}
+                        t={t}
+                      />
+                    </div>
                     <Link
                       href={`${metricPath(m.metric.key)}#ranking`}
                       className="inline-flex min-h-11 items-center text-sm text-fg-primary underline"
@@ -313,7 +312,7 @@ export default function DimensionView({
                         ))}
                     </tbody>
                   </table>
-                  <p className="mb-0 pt-2 text-xs text-fg-tertiary">{t("dimension.gapNote")}</p>
+                  <p className="pt-2 text-xs text-fg-tertiary">{t("dimension.gapNote")}</p>
                 </div>
               </Disclosure>
             )}
@@ -349,11 +348,11 @@ export default function DimensionView({
                 place: placeName,
               })}
             />
-            <p className="mb-0 text-sm text-fg-tertiary">{t("dimension.timeNote")}</p>
+            <p className="text-sm text-fg-tertiary">{t("dimension.timeNote")}</p>
           </section>
         )}
 
-        <p className="mb-0 text-sm text-fg-tertiary">{t("dimension.caveat")}</p>
+        <p className="text-sm text-fg-tertiary">{t("dimension.caveat")}</p>
 
         <ExplainPanel
           facts={buildDimensionBrief(page, locale, t("units.per_100k"))}

@@ -59,7 +59,7 @@ export default function AxisPanel({
   return (
     <div className="min-w-0 space-y-4 rounded-surface border border-default bg-surface-base p-6">
       <h3 className="text-xl font-semibold text-fg-primary">{label}</h3>
-      <p className="mb-0 text-sm text-fg-tertiary">
+      <p className="text-sm text-fg-tertiary">
         {t("index.axisAuthor", { author: cite(axis.author, locale) })}
       </p>
       <BarChart

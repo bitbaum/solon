@@ -30,18 +30,18 @@ export default function LawLinks({
                 key={a.recordKey}
                 className="space-y-2 rounded-surface border border-default bg-surface-base p-5"
               >
-                <p className="mb-0 text-sm text-fg-tertiary">
+                <p className="text-sm text-fg-tertiary">
                   {a.jurisdictionId
                     ? t("metric.lawFor", { place: placeNames.get(a.jurisdictionId) ?? "" })
                     : t("metric.lawEverywhere")}
                 </p>
-                <p className="mb-0 font-semibold text-fg-primary">
+                <p className="font-semibold text-fg-primary">
                   {article
                     ? t("metric.lawArticle", { act: name, article })
                     : t("metric.lawWhole", { act: name })}
                 </p>
-                <p className="mb-0 text-fg-secondary">{localized(a.link.why, locale)}</p>
-                <p className="mb-0 text-xs text-fg-tertiary">
+                <p className="text-fg-secondary">{localized(a.link.why, locale)}</p>
+                <p className="text-xs text-fg-tertiary">
                   {a.link.evidence.map((e) => (
                     <span key={e.url} className="block">
                       {t("metric.checked", { date: e.read, publisher: cite(e.publisher, locale) })}
