@@ -13,6 +13,7 @@ import { auth } from "@/lib/auth";
 import { viewerFor } from "@/lib/auth/recognition";
 import PageLayout from "@/components/ui/page-layout";
 import { CATEGORY_LABEL } from "@/lib/config/governance";
+import { tieOf } from "@/lib/domain/revote";
 import { votingRules } from "@/lib/domain/plain-words";
 
 export const dynamic = "force-dynamic";
@@ -85,6 +86,12 @@ export default async function ProposalPage({
               dotBudget: proposal.session.dotBudget ?? DEFAULT_DOT_BUDGET,
             }}
             aggregate={aggregate}
+            tie={tieOf({
+              session: proposal.session,
+              aggregate,
+              proposal,
+              orgSlug: proposal.organization.slug,
+            })}
             viewer={viewer}
             here={`/proposals/${proposal.id}`}
           />

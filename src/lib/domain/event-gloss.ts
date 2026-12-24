@@ -90,6 +90,7 @@ export function eventGloss(type: AuditEventType, payload: unknown): string | nul
       return `${capitalize(who(p.memberType))} voted${weight ? `; their vote counts ${weight} times` : ""}.`;
     }
     case "SESSION_CLOSED":
+      if (Array.isArray(p.tied) && p.tied.length > 1) return "Ended in a tie; nothing was decided.";
       return isOutcome(p.outcome) ? `${proposalStanding("CLOSED", p.outcome)}.` : null;
     case "POLICY_ACTIVATED": {
       const key = text(p, "key");

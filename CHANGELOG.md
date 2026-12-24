@@ -29,6 +29,9 @@ one to read for the detail. Fixes get the same weight as features.
 
 ### Fixed
 
+- **A tie is a tie.** When options share first place in a ranked, scored, approval or dot vote,
+  nothing is decided and members vote again between those options only; the form opens filled in.
+  Until now the option listed first won. Votes already closed keep their result.
 - **A vote that exactly reaches its quorum now always counts.** A rounding error made some of them
   expire: 7 of 100 members under a 7% rule, and, where voting weights are fractions, some votes under
   the 30, 40 and 60 percent rules Solon offers. A tie between fractional weights could also pass.

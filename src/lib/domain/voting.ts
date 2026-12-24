@@ -404,6 +404,7 @@ export async function closeSession(sessionId: string) {
       payload: {
         outcome: decision.outcome,
         winningOptionKey: decision.winningOptionKey,
+        ...(decision.tied.length > 0 ? { tied: decision.tied } : {}),
         method: session.method,
         aggregate,
       },
@@ -455,7 +456,13 @@ export async function closeSession(sessionId: string) {
       await applyEffect(tx, session.proposal, sessionId);
     }
 
-    return { session: closed, outcome: decision.outcome, aggregate, tally: tallyOf(aggregate) };
+    return {
+      session: closed,
+      outcome: decision.outcome,
+      tied: decision.tied,
+      aggregate,
+      tally: tallyOf(aggregate),
+    };
   });
 }
 

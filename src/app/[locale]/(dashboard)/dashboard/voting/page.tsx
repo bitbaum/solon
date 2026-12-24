@@ -5,6 +5,7 @@ import { DEFAULT_DOT_BUDGET } from "@/lib/domain/methods";
 import { primaryOrg } from "@/lib/domain/org";
 import { auth } from "@/lib/auth";
 import { viewerFor } from "@/lib/auth/recognition";
+import { tieOf } from "@/lib/domain/revote";
 import { votingRules } from "@/lib/domain/plain-words";
 import { desc, eq, inArray } from "drizzle-orm";
 import { db } from "@/lib/db/client";
@@ -29,7 +30,7 @@ export default async function VotingPage() {
               .where(eq(proposals.organizationId, org.id)),
           ),
           orderBy: desc(votingSessions.opensAt),
-          with: { proposal: true },
+          with: { proposal: { with: { organization: { columns: { slug: true } } } } },
         })) ?? null)
       : null;
   } catch {
@@ -69,6 +70,12 @@ export default async function VotingPage() {
           dotBudget: session.dotBudget ?? DEFAULT_DOT_BUDGET,
         }}
         aggregate={aggregate}
+        tie={tieOf({
+          session,
+          aggregate,
+          proposal: session.proposal,
+          orgSlug: session.proposal.organization.slug,
+        })}
         viewer={viewer}
         here="/dashboard/voting"
       />

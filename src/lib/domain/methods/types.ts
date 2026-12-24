@@ -87,6 +87,8 @@ export interface Aggregate {
   objections?: Objection[];
   /** Ranking methods: the ordering, best first. */
   ranked?: RankedEntry[];
+  /** Ranking methods: every option that shares first place. More than one is a tie. */
+  leaders?: string[];
   /**
    * Ranked ballots only: the option that beats every other head-to-head, if one
    * exists. Reported alongside the Borda ordering because when the two disagree

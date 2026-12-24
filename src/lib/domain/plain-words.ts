@@ -24,7 +24,7 @@ export function proposalStanding(
 ): string {
   if (outcome === "APPROVED") return "Agreed";
   if (outcome === "REJECTED") return "Turned down";
-  if (outcome === "EXPIRED") return "Ended without enough votes";
+  if (outcome === "EXPIRED") return "Ended without a decision";
   if (status === "DRAFT") return "Draft, not voted on yet";
   if (status === "OPEN" || status === "ACTIVE") return "Voting now";
   return "Voting has ended";
