@@ -31,7 +31,7 @@ const COLUMNS: Record<number, string> = {
 function ArticleLinks({ links, t }: { links: LawLink[]; t: PlacesTranslator }) {
   if (links.length === 0) return null;
   return (
-    <ul className="mb-0 flex flex-wrap gap-x-4 text-sm">
+    <ul className="flex flex-wrap gap-x-4 text-sm">
       {links.map((l) => (
         <li key={l.label}>
           {l.inSolon ? (
@@ -68,7 +68,7 @@ function Scale({ topic, t }: { topic: LawTopic; t: PlacesTranslator }) {
   const points = fromFreer(topic);
   const indexed = topic.cells.map((cell, index) => ({ cell, index }));
   return (
-    <figure className="mb-0 space-y-3">
+    <figure className="space-y-3">
       <div
         role="img"
         aria-label={indexed
@@ -77,7 +77,7 @@ function Scale({ topic, t }: { topic: LawTopic; t: PlacesTranslator }) {
           .join("; ")}
         className="space-y-1"
       >
-        <ol className={`mb-0 grid gap-1 ${COLUMNS[points.length] ?? "grid-flow-col auto-cols-fr"}`}>
+        <ol className={`grid gap-1 ${COLUMNS[points.length] ?? "grid-flow-col auto-cols-fr"}`}>
           {points.map((point) => {
             const here = indexed.filter(({ cell }) => cell.coding?.value === point.value);
             return (
@@ -98,18 +98,18 @@ function Scale({ topic, t }: { topic: LawTopic; t: PlacesTranslator }) {
           })}
         </ol>
         {topic.freer && (
-          <p aria-hidden className="mb-0 flex justify-between gap-4 text-xs text-fg-tertiary">
+          <p aria-hidden className="flex justify-between gap-4 text-xs text-fg-tertiary">
             <span>{t("compare.law.freerEnd")}</span>
             <span className="text-right">{t("compare.law.lessFreeEnd")}</span>
           </p>
         )}
       </div>
       <figcaption>
-        <ul className="mb-0 space-y-2">
+        <ul className="space-y-2">
           {indexed.map(({ cell, index }) => (
             <li key={cell.slugPath} className="flex items-start gap-3">
               <PlaceMark index={index} />
-              <p className="mb-0 min-w-0 text-sm">
+              <p className="min-w-0 text-sm">
                 <span className="font-semibold text-fg-primary">{cell.name}</span>
                 <span className="text-fg-tertiary"> — </span>
                 <span className={cell.coding ? "text-fg-primary" : "text-fg-tertiary"}>
@@ -129,7 +129,7 @@ function Why({ cell, index, t }: { cell: CodedCell; index: number; t: PlacesTran
   const c = cell.coding;
   return (
     <li className="min-w-0 space-y-2">
-      <p className="mb-0 flex items-center gap-2 font-semibold text-fg-primary">
+      <p className="flex items-center gap-2 font-semibold text-fg-primary">
         <PlaceMark index={index} />
         <span className="min-w-0">
           {cell.name}
@@ -141,7 +141,7 @@ function Why({ cell, index, t }: { cell: CodedCell; index: number; t: PlacesTran
           )}
         </span>
       </p>
-      <p className="mb-0 text-fg-secondary">{c.reading}</p>
+      <p className="text-fg-secondary">{c.reading}</p>
       <ArticleLinks links={c.provisions} t={t} />
       {c.quotes.length > 0 && (
         <details className="group">
@@ -156,20 +156,18 @@ function Why({ cell, index, t }: { cell: CodedCell; index: number; t: PlacesTran
           </summary>
           <div className="space-y-3 pb-2">
             {c.quotes.map((q) => (
-              <figure key={q.text.slice(0, 48)} className="mb-0 space-y-1">
+              <figure key={q.text.slice(0, 48)} className="space-y-1">
                 <blockquote
                   lang={q.lang}
-                  className="mb-0 whitespace-pre-line border-l-2 border-default pl-3 text-fg-primary"
+                  className="whitespace-pre-line border-l-2 border-default pl-3 text-fg-primary"
                 >
                   {q.text}
                 </blockquote>
-                {q.translation && (
-                  <p className="mb-0 pl-3 text-xs text-fg-secondary">{q.translation}</p>
-                )}
+                {q.translation && <p className="pl-3 text-xs text-fg-secondary">{q.translation}</p>}
               </figure>
             ))}
             {c.open && (
-              <p className="mb-0 text-xs text-fg-secondary">
+              <p className="text-xs text-fg-secondary">
                 <span className="font-semibold text-fg-primary">{t("compare.law.open")}</span>{" "}
                 {c.open}
               </p>
@@ -177,7 +175,7 @@ function Why({ cell, index, t }: { cell: CodedCell; index: number; t: PlacesTran
           </div>
         </details>
       )}
-      <p className="mb-0 text-xs text-fg-tertiary">
+      <p className="text-xs text-fg-tertiary">
         {t(`compare.law.confidence.${c.confidence}`)}{" "}
         {c.settled
           ? t("compare.law.settled", { by: c.codedBy })
@@ -197,22 +195,22 @@ const CONFIDENCE_STYLE = {
 function Enforcement({ topic, t }: { topic: LawTopic; t: PlacesTranslator }) {
   return (
     <div className="space-y-5">
-      <p className="mb-0 text-xs text-fg-secondary">{t("compare.law.enforcedIntro")}</p>
-      <ul className="mb-0 space-y-5">
+      <p className="text-xs text-fg-secondary">{t("compare.law.enforcedIntro")}</p>
+      <ul className="space-y-5">
         {topic.cells.map((cell, index) => (
           <li key={cell.slugPath} className="space-y-2">
-            <p className="mb-0 flex items-center gap-2 font-semibold text-fg-primary">
+            <p className="flex items-center gap-2 font-semibold text-fg-primary">
               <PlaceMark index={index} />
               {cell.name}
             </p>
             {cell.enforcement.length === 0 ? (
-              <p className="mb-0 text-fg-tertiary">{t("compare.law.noEnforcement")}</p>
+              <p className="text-fg-tertiary">{t("compare.law.noEnforcement")}</p>
             ) : (
-              <ul className="mb-0 space-y-3 border-l-2 border-subtle pl-4">
+              <ul className="space-y-3 border-l-2 border-subtle pl-4">
                 {cell.enforcement.map((e) => (
                   <li key={e.recordKey} className="space-y-1">
-                    <p className="mb-0 text-fg-primary">{e.summary}</p>
-                    <p className="mb-0 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-fg-tertiary">
+                    <p className="text-fg-primary">{e.summary}</p>
+                    <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-fg-tertiary">
                       <span
                         title={e.confidenceNote}
                         className={`rounded-pill border px-2 py-0.5 font-semibold ${CONFIDENCE_STYLE[e.confidence]}`}
@@ -234,8 +232,8 @@ function Enforcement({ topic, t }: { topic: LawTopic; t: PlacesTranslator }) {
                         {t("compare.law.whySure", { count: e.sources.length })}
                       </summary>
                       <div className="space-y-1 pb-1 text-fg-secondary">
-                        <p className="mb-0">{e.confidenceNote}</p>
-                        <ul className="mb-0 space-y-1">
+                        <p>{e.confidenceNote}</p>
+                        <ul className="space-y-1">
                           {e.sources.map((s) => (
                             <li key={s.url}>
                               <a
@@ -261,7 +259,7 @@ function Enforcement({ topic, t }: { topic: LawTopic; t: PlacesTranslator }) {
         ))}
       </ul>
       {topic.wanted && (
-        <p className="mb-0 text-xs text-fg-tertiary">
+        <p className="text-xs text-fg-tertiary">
           {t("compare.law.wanted", { wanted: topic.wanted })}
         </p>
       )}
@@ -294,10 +292,10 @@ function Topic({ topic, t }: { topic: LawTopic; t: PlacesTranslator }) {
   return (
     <article className="space-y-4 rounded-surface border border-default bg-surface-raised p-4 sm:p-6">
       <header className="space-y-1">
-        <h3 className="mb-0 text-lg font-semibold text-fg-primary">{topic.label}</h3>
-        <p className="mb-0 text-sm text-fg-secondary">{topic.question}</p>
+        <h3 className="text-lg font-semibold text-fg-primary">{topic.label}</h3>
+        <p className="text-sm text-fg-secondary">{topic.question}</p>
       </header>
-      {verdict && <p className="mb-0 font-semibold text-fg-primary">{verdict}</p>}
+      {verdict && <p className="font-semibold text-fg-primary">{verdict}</p>}
       <Scale topic={topic} t={t} />
 
       <div className="space-y-2">
@@ -305,16 +303,16 @@ function Topic({ topic, t }: { topic: LawTopic; t: PlacesTranslator }) {
           title={t("compare.law.whyTitle")}
           hint={t("compare.law.whyHint", { count: coded.length })}
         >
-          <ul className="mb-0 space-y-6">
+          <ul className="space-y-6">
             {coded.map(({ cell, index }) => (
               <Why key={cell.slugPath} cell={cell} index={index} t={t} />
             ))}
           </ul>
           <div className="space-y-2">
-            <p className="mb-0 text-xs font-semibold uppercase tracking-caps text-fg-tertiary">
+            <p className="text-xs font-semibold uppercase tracking-caps text-fg-tertiary">
               {t("compare.law.scaleTitle")}
             </p>
-            <ol className="mb-0 space-y-2">
+            <ol className="space-y-2">
               {fromFreer(topic).map((point, i) => (
                 <li key={point.value} className="flex gap-3">
                   <span className="w-4 shrink-0 text-right text-xs tabular-nums text-fg-tertiary">
@@ -328,9 +326,9 @@ function Topic({ topic, t }: { topic: LawTopic; t: PlacesTranslator }) {
               ))}
             </ol>
             {topic.freer && (
-              <p className="mb-0 text-xs text-fg-tertiary">{t("compare.law.freerNote")}</p>
+              <p className="text-xs text-fg-tertiary">{t("compare.law.freerNote")}</p>
             )}
-            <p className="mb-0 text-xs text-fg-tertiary">{topic.author}</p>
+            <p className="text-xs text-fg-tertiary">{topic.author}</p>
           </div>
         </Disclosure>
         <Disclosure
@@ -360,8 +358,8 @@ export default function LawComparison({ topics, t }: { topics: LawTopic[]; t: Pl
   return (
     <section className="space-y-4">
       <div className="space-y-1">
-        <h2 className="mb-0 text-xl font-semibold text-fg-primary">{t("compare.law.title")}</h2>
-        <p className="mb-0 max-w-2xl text-sm text-fg-secondary">{t("compare.law.intro")}</p>
+        <h2 className="text-xl font-semibold text-fg-primary">{t("compare.law.title")}</h2>
+        <p className="max-w-2xl text-sm text-fg-secondary">{t("compare.law.intro")}</p>
       </div>
       {full.map((topic) => (
         <Topic key={topic.key} topic={topic} t={t} />

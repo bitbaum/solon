@@ -93,7 +93,7 @@ export default function SurveyMap({
         );
       })}
       {none.length > 0 && (
-        <p className="mb-0 text-sm text-fg-tertiary">
+        <p className="text-sm text-fg-tertiary">
           {t("none", { places: none.map((p) => p.name).join(", ") })}
         </p>
       )}

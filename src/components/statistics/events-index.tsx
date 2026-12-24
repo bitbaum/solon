@@ -82,7 +82,7 @@ export default function EventsIndex({
           </button>
         </form>
 
-        <p className="mb-0 text-sm text-fg-secondary">
+        <p className="text-sm text-fg-secondary">
           {seriesLabel
             ? t("events.totalSeries", { count: total, series: seriesLabel })
             : t("events.total", { count: total })}

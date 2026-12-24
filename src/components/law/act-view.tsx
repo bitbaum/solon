@@ -83,7 +83,7 @@ export default async function ActViewPage({
         <p className="text-fg-secondary">{meta}</p>
         {translation && (
           <div className={`${cardClass} space-y-2 text-sm`}>
-            <p className="mb-0 text-fg-secondary">
+            <p className="text-fg-secondary">
               {original
                 ? t("act.originalNote", { from: language(translation.from) })
                 : t("act.translatedNote", {

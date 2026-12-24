@@ -58,12 +58,12 @@ export function VoteCard({
   const count = (n: number) => n.toLocaleString(locale);
   return (
     <div className="space-y-3 rounded-surface border border-default bg-surface-base p-5">
-      <p className="mb-0 text-sm text-fg-tertiary">
+      <p className="text-sm text-fg-tertiary">
         {localized(vote.body, locale)}
         {vote.on ? ` · ${formatDay(vote.on, locale)}` : ""}
       </p>
-      <p className="mb-0 font-semibold text-fg-primary">{localized(vote.question, locale)}</p>
-      <p className="mb-0 text-fg-primary">
+      <p className="font-semibold text-fg-primary">{localized(vote.question, locale)}</p>
+      <p className="text-fg-primary">
         <span className="font-semibold">{t(`event.outcome.${vote.outcome}`)}</span>
         {vote.for !== undefined && vote.against !== undefined && (
           <>
@@ -82,9 +82,7 @@ export function VoteCard({
           </>
         )}
       </p>
-      {vote.note && (
-        <p className="mb-0 text-sm text-fg-secondary">{localized(vote.note, locale)}</p>
-      )}
+      {vote.note && <p className="text-sm text-fg-secondary">{localized(vote.note, locale)}</p>}
       {vote.breakdown.length > 0 && (
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
@@ -143,7 +141,7 @@ export function ActorList({
             <ul className="divide-y divide-default rounded-surface border border-default bg-surface-base">
               {of.map((a) => (
                 <li key={`${role}-${a.name}`} className="space-y-1 px-5 py-3">
-                  <p className="mb-0 font-medium text-fg-primary">
+                  <p className="font-medium text-fg-primary">
                     {a.name}
                     {a.description && (
                       <span className="font-normal text-fg-tertiary">
@@ -153,7 +151,7 @@ export function ActorList({
                     )}
                   </p>
                   {a.note && (
-                    <p className="mb-0 text-sm text-fg-secondary">{localized(a.note, locale)}</p>
+                    <p className="text-sm text-fg-secondary">{localized(a.note, locale)}</p>
                   )}
                   <Sources evidence={a.evidence} t={t} />
                 </li>
@@ -302,7 +300,7 @@ export function NumbersAround({
         </Disclosure>
       )}
       {metric.statistic?.scope && (
-        <p className="mb-0 text-sm text-fg-tertiary">
+        <p className="text-sm text-fg-tertiary">
           {t("metric.scopeLabel")} {localized(metric.statistic.scope, locale)}
         </p>
       )}

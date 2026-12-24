@@ -77,12 +77,12 @@ export default function QuotedWords({
       </figcaption>
       <blockquote
         lang={quote.lang}
-        className="mb-0 whitespace-pre-line border-l-2 border-default pl-3 text-sm text-fg-primary"
+        className="whitespace-pre-line border-l-2 border-default pl-3 text-sm text-fg-primary"
       >
         {quote.text}
       </blockquote>
       {translation && translation !== quote.text && (
-        <p className="mb-0 whitespace-pre-line pl-3 text-sm text-fg-secondary">
+        <p className="whitespace-pre-line pl-3 text-sm text-fg-secondary">
           <span className="text-fg-tertiary">{labels.translation} </span>
           {translation}
         </p>
@@ -95,7 +95,7 @@ export default function QuotedWords({
           {labels.proposeChange} →
         </Link>
       )}
-      <ul className="mb-0 space-y-1 pl-3 text-xs text-fg-tertiary">
+      <ul className="space-y-1 pl-3 text-xs text-fg-tertiary">
         {translator && <li>{labels.translatedBy(cite(translator, locale))}</li>}
         {quote.evidence.map((e) => (
           <li key={e.url} className="break-words">

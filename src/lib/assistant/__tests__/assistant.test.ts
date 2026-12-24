@@ -6,7 +6,7 @@ import { gather } from "@/lib/statistics/research";
 import { conversation } from "../answer";
 import { mayRead, pageKind, PAGE_TEXT_CHARS, textPieces, withoutLocale } from "../page";
 import { factSources, pageSources, siteHref, subjectOf } from "../page-facts";
-import { findPages } from "../tools";
+import { changeRoutes, findPages, nearest } from "../tools";
 
 describe("the page a reader asks about", () => {
   it("is never read where it is the reader's own", async () => {
@@ -89,6 +89,24 @@ describe("what it can find and remember", () => {
   it("finds the page where a thing is done", () => {
     expect(findPages("start a new organization").map((p) => p.href)).toContain("/orgs/new");
     expect(findPages("??")).toEqual([]);
+  });
+
+  it("knows the official ways to change a place's law: the city's, then the country's, with the provision", () => {
+    const zurich = changeRoutes("Zürich", "de");
+    expect(zurich[0]!.text).toContain("Zürich (city)");
+    expect(zurich.map((r) => r.text).join()).toContain("Confederation");
+    for (const r of zurich) expect(r.href).toMatch(/^https:/);
+    const narva = changeRoutes("Narva", "en");
+    expect(narva[0]!.text).toMatch(/Narva: Residents' initiative.*Signatures: 1% of.*§ 32/);
+    expect(changeRoutes("Atlantis", "en")).toEqual([]);
+  });
+
+  it("shows the sources nearest the question when no answer passed", () => {
+    const sources = ["Austria, 2024: 9.5%.", "Bulgaria: 5.4%.", "Switzerland, 2024: 2.2%."].map(
+      (text) => ({ text }),
+    );
+    expect(nearest(sources, "Why is Switzerland so low?", 1)).toEqual([sources[2]]);
+    expect(nearest(sources, "??", 2)).toEqual(sources.slice(0, 2));
   });
 
   it("reads the conversation without the old answers' source numbers", () => {

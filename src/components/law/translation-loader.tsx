@@ -49,7 +49,7 @@ export default function TranslationLoader({
       </button>
     );
   return (
-    <p role="status" className="mb-0 text-sm text-fg-tertiary">
+    <p role="status" className="text-sm text-fg-tertiary">
       {state === "working" ? labels.translating : labels.failed}
     </p>
   );

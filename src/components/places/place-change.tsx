@@ -45,7 +45,7 @@ export async function PlaceRoutes({
   ];
   return (
     <Disclosure id="place-routes" title={t("change.title")} hint={names.join(" · ")}>
-      <p className="mb-0 text-fg-secondary">{t("change.intro")}</p>
+      <p className="text-fg-secondary">{t("change.intro")}</p>
       {withRoutes.map(({ authority, routes }) => {
         const examples = LOCAL_SAY_EXAMPLES.filter((e) => e.country === authority.key)
           .map((e, i) => ({ e, i, first: namesHere(e.place, here) ? 0 : 1 }))
@@ -150,7 +150,7 @@ export async function PlaceRecentChanges({
         <h2 id="place-recent" className="headline scroll-mt-24 text-2xl text-fg-primary">
           {t("recent.title")}
         </h2>
-        <p className="mb-0 mt-2 text-sm text-fg-secondary">
+        <p className="mt-2 text-sm text-fg-secondary">
           {t("recent.intro", { place, count: recent.total })}
         </p>
       </div>

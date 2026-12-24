@@ -64,7 +64,7 @@ export default function ScatterPlot({
   return (
     <figure className="ck-chart space-y-3">
       <div className="grid grid-cols-[auto_1fr] gap-x-3">
-        <p className="mb-0 self-center text-sm text-fg-secondary [writing-mode:vertical-rl] rotate-180">
+        <p className="self-center text-sm text-fg-secondary [writing-mode:vertical-rl] rotate-180">
           {yLabel}
         </p>
         <div className="space-y-2">
@@ -115,7 +115,7 @@ export default function ScatterPlot({
               );
             })}
           </div>
-          <p className="mb-0 ml-12 pt-5 text-center text-sm text-fg-secondary">{xLabel}</p>
+          <p className="ml-12 pt-5 text-center text-sm text-fg-secondary">{xLabel}</p>
         </div>
       </div>
       <figcaption className="text-sm text-fg-tertiary">{caption}</figcaption>

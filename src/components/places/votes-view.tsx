@@ -40,7 +40,7 @@ export default function VotesView({ locale, t }: { locale: Locale; t: PlacesTran
       >
         {voteTitle(v, locale)}
       </Link>
-      <p className="mb-0 text-sm text-fg-secondary">
+      <p className="text-sm text-fg-secondary">
         {v.kind === DECIDING_QUESTION ? (
           t("votes.deciding", { share: pct(v.yesPercent ?? 0) })
         ) : (

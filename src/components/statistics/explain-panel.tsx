@@ -117,7 +117,7 @@ export default function ExplainPanel({
   return (
     <section className="space-y-4 rounded-surface border border-default bg-surface-base p-5">
       <h2 className="text-xl font-semibold text-fg-primary">{t("explain.title")}</h2>
-      <p className="mb-0 text-sm text-fg-secondary">{t("explain.intro")}</p>
+      <p className="text-sm text-fg-secondary">{t("explain.intro")}</p>
       <ExplainButton
         subject={subject}
         locale={locale}

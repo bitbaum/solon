@@ -10,7 +10,7 @@
 import { assessSeries, stateOf, type SeriesContext } from "@bitbaum/datakit";
 import type { Metric } from "@/lib/config/places/schema";
 import type { ScatterPoint } from "./compare";
-import { keepPoints } from "./present";
+import { chartValue, keepPoints } from "./present";
 import type { PlaceSeries } from "./read";
 
 export type SanityKind =
@@ -100,10 +100,24 @@ export function screenSeries(
 }
 
 /** The screen every page puts a statistic's series through before it shows a figure of them. */
-export const screenMetric = (metric: Metric, series: readonly PlaceSeries[]) =>
-  screenSeries(metric.plausible, series, {
+export function screenMetric(metric: Metric, series: readonly PlaceSeries[]) {
+  const screened = screenSeries(metric.plausible, series, {
     fixedByLaw: metric.statistic?.fixedByLaw === true,
   });
+  // The band is kept in the stored unit; a reader sees shares as per cent.
+  const shown = (v: number | string | undefined) => {
+    const value = Number(chartValue(metric, Number(v)).toPrecision(6));
+    return chartValue(metric, 1) === 100 ? `${value} %` : value;
+  };
+  return {
+    ...screened,
+    findings: screened.findings.map((f) =>
+      f.kind === "implausible"
+        ? { ...f, detail: { min: shown(f.detail.min), max: shown(f.detail.max) } }
+        : f,
+    ),
+  };
+}
 
 function screenBand(
   plausible: Band | undefined,

@@ -20,6 +20,12 @@ one to read for the detail. Fixes get the same weight as features.
 
 ### Fixed
 
+- **"How can I change a law in Zürich?" gets the real answer**: the assistant reads the official ways
+  Solon records for a place, with who signs, how many and by which provision. Where no answer passes
+  the check, it shows the sources nearest the question.
+- **Texts no longer sit tight on what follows them**, on 53 pages and panels.
+- A theme's rankings name their measure and show where places are skipped; no name in a comparison
+  chart is written over another place's point; the possible range of a share reads in per cent.
 - **Each year of a statistic names the publisher it was read from**, on the page and in downloads,
   where one source was credited for all of them before.
 - **Every statistics page holds back impossible figures by the same rule** and says so at the top;

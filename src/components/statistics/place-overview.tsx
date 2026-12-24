@@ -50,6 +50,9 @@ export default function PlaceOverview({
   t,
 }: PlaceOverviewProps) {
   const total = themes.reduce((n, theme) => n + theme.rows.length, 0);
+  // What the place has a figure for comes first; a theme with none is named at the end.
+  const has = (theme: OverviewTheme) => theme.rows.some((r) => r.standing);
+  const ordered = [...themes.filter(has), ...themes.filter((theme) => !has(theme))];
   const covered = themes.reduce((n, theme) => n + theme.rows.filter((r) => r.standing).length, 0);
   return (
     <section aria-labelledby="place-overview" className="space-y-8">
@@ -70,10 +73,10 @@ export default function PlaceOverview({
         <h2 id="place-overview" className="text-2xl font-semibold text-fg-primary">
           {place.name}
         </h2>
-        <p className="mb-0 text-fg-secondary">{t("index.placeCoverage", { covered, total })}</p>
+        <p className="text-fg-secondary">{t("index.placeCoverage", { covered, total })}</p>
       </div>
 
-      {themes.map((theme) => (
+      {ordered.map((theme) => (
         <section key={theme.key} aria-labelledby={`theme-${theme.key}`} className="space-y-3">
           <h3 id={`theme-${theme.key}`} className="text-lg font-semibold text-fg-primary">
             {theme.label}
@@ -136,7 +139,7 @@ export default function PlaceOverview({
             </ul>
           )}
           {theme.rows.some((r) => !r.standing) && (
-            <p className="mb-0 text-sm text-fg-tertiary">
+            <p className="text-sm text-fg-tertiary">
               {t("index.placeNoFigure", { place: place.name })}{" "}
               {theme.rows
                 .filter((r) => !r.standing)

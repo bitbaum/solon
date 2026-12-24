@@ -20,7 +20,7 @@ export default async function LostPasswordHelp({ ways }: { ways: LostPasswordWay
       <h2 id="lost-password" className="text-sm font-semibold text-fg-primary">
         {t("title")}
       </h2>
-      <p className="mb-0">{t("lede")}</p>
+      <p>{t("lede")}</p>
       <ul className="flex flex-col gap-2">
         {ways.map((way) => (
           <li key={way}>

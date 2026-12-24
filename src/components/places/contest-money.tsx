@@ -50,7 +50,7 @@ export default function ContestMoney({
             </Link>
           </div>
         ) : (
-          <p key={side.key} className="mb-0 text-sm text-fg-secondary">
+          <p key={side.key} className="text-sm text-fg-secondary">
             {t("contested.money.notRead", { side: side.name })}
           </p>
         ),

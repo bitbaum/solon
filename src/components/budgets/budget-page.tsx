@@ -103,14 +103,14 @@ export default function BudgetPage({
                     year: budget.year,
                   })}
                 </h2>
-                <p className="mb-0 text-sm font-semibold text-fg-secondary">
+                <p className="text-sm font-semibold text-fg-secondary">
                   {t(`basis.${section.basis}`)}
                 </p>
-                <p className="mb-0 text-sm text-fg-tertiary">
+                <p className="text-sm text-fg-tertiary">
                   {localized(section.scope.definition, locale)}
                 </p>
                 {conversion && (
-                  <p className="mb-0 text-sm text-fg-tertiary">
+                  <p className="text-sm text-fg-tertiary">
                     {conversion.converted
                       ? t("currency.converted", {
                           to: conversion.to,

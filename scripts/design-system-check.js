@@ -40,6 +40,12 @@ const FORBIDDEN = [
       "Legacy Solon palette. Use the shared tokens: bg-surface-*, text-fg-*, bg-accent, text-bitcoin.",
   },
   {
+    // No paragraph has a margin of its own to take away, and in Tailwind 4 this class cancels
+    // the gap a parent's space-y-* gives it: 224 texts sat tight on what followed (2026-12-24).
+    pattern: /(?<![\w:-])mb-0(?![\w-])/,
+    message: "Drop mb-0: it cancels the parent's space-y-* and there is no margin to remove.",
+  },
+  {
     // Radii are named by role so all three products round corners the same way.
     pattern: /\brounded-(?:sm|md|lg|xl|2xl|3xl|full)\b/,
     message: "Use rounded-control / rounded-surface / rounded-pill.",

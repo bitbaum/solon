@@ -33,7 +33,7 @@ export default function BudgetSelfReliance({
     <section className="space-y-5 rounded-surface border border-default bg-surface-base p-5 sm:p-6">
       <div>
         <h2 className="font-semibold text-fg-primary">{t("reliance.title")}</h2>
-        <p className="mb-0 mt-1 text-sm text-fg-secondary">{t("reliance.question")}</p>
+        <p className="mt-1 text-sm text-fg-secondary">{t("reliance.question")}</p>
       </div>
       <ShareBars
         rows={[
@@ -52,15 +52,15 @@ export default function BudgetSelfReliance({
         ]}
       />
       <div className="space-y-2 rounded-surface border border-default bg-surface-raised p-4 text-sm">
-        <p className="mb-0 font-semibold text-fg-primary">{t("reliance.withoutTitle")}</p>
-        <p className="mb-0 text-fg-primary">
+        <p className="font-semibold text-fg-primary">{t("reliance.withoutTitle")}</p>
+        <p className="text-fg-primary">
           {t("reliance.without", {
             holder,
             multiple: r.ownMultipleNeeded === null ? "—" : times.format(r.ownMultipleNeeded),
             cut: formatShare(r.spendingCutNeeded, locale),
           })}
         </p>
-        <p className="mb-0 text-fg-secondary">{t("reliance.notForecast")}</p>
+        <p className="text-fg-secondary">{t("reliance.notForecast")}</p>
       </div>
     </section>
   );

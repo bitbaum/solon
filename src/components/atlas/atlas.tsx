@@ -853,7 +853,7 @@ export default function Atlas({ mode, initial = null, layer = "places", metric }
       )}
       {metricValue ? (
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <p className="mb-0 text-fg-primary">
+          <p className="text-fg-primary">
             <span className="font-semibold">{metricValue.name}</span>: {metricValue.text}
             {metricValue.year !== undefined && (
               <span className="text-fg-tertiary"> ({metricValue.year})</span>

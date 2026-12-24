@@ -49,7 +49,7 @@ export default function BudgetSources({
           const source = findSource(placesConfig, s.key);
           const name = source?.attribution ? localized(source.attribution, locale) : s.key;
           return (
-            <p key={s.key} className="mb-0 text-fg-secondary">
+            <p key={s.key} className="text-fg-secondary">
               <a
                 href={source?.homepage ?? s.url ?? "#"}
                 className="underline"
@@ -86,7 +86,7 @@ export default function BudgetSources({
             )}
             <div>
               <h3 className="mb-1 font-semibold text-fg-primary">{t("sources.placement")}</h3>
-              <p className="mb-0 text-fg-secondary">{localized(doc.placement, locale)}</p>
+              <p className="text-fg-secondary">{localized(doc.placement, locale)}</p>
             </div>
             <details>
               <summary className="cursor-pointer font-semibold text-fg-primary">

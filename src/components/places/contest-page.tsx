@@ -62,8 +62,8 @@ function SideCard({
 }) {
   return (
     <li className="min-w-0 space-y-2 rounded-surface border border-default bg-surface-base p-5">
-      <p className="mb-0 text-sm text-fg-tertiary">{t(`contested.role.${side.role}`)}</p>
-      <p className="mb-0 text-lg font-semibold text-fg-primary">
+      <p className="text-sm text-fg-tertiary">{t(`contested.role.${side.role}`)}</p>
+      <p className="text-lg font-semibold text-fg-primary">
         {side.href ? (
           <Link href={side.href} className="hover:underline">
             {side.name}
@@ -73,7 +73,7 @@ function SideCard({
         )}
       </p>
       {side.zones.length > 0 && (
-        <p className="mb-0 text-sm text-fg-secondary">
+        <p className="text-sm text-fg-secondary">
           {t("contested.forZones", { zones: side.zones.map((z) => z.name).join(", ") })}
         </p>
       )}
@@ -105,7 +105,7 @@ function SideCard({
           {t("contested.readLaw", { side: side.name })} →
         </Link>
       ) : (
-        <p className="mb-0 text-sm text-fg-secondary">
+        <p className="text-sm text-fg-secondary">
           {t("contested.lawNotHeld", { side: side.name })}
         </p>
       )}
@@ -196,7 +196,7 @@ export default function ContestPage({
           </section>
         )}
 
-        <p className="mb-0 text-sm text-fg-secondary">
+        <p className="text-sm text-fg-secondary">
           {t("contested.progress", { compared: view.compared, topics: view.topics })}
         </p>
 
@@ -210,7 +210,7 @@ export default function ContestPage({
               <h2 id={`topic-${row.key}`} className="font-semibold text-fg-primary">
                 {row.label}
               </h2>
-              <p className="mb-0 mt-1 text-sm text-fg-secondary">{row.question}</p>
+              <p className="mt-1 text-sm text-fg-secondary">{row.question}</p>
             </div>
             <div className="grid grid-cols-[minmax(0,1fr)] divide-y divide-default md:grid-cols-2 md:divide-x md:divide-y-0">
               {row.cells.map((cell) => {
@@ -232,7 +232,7 @@ export default function ContestPage({
                         />
                       ))
                     ) : (
-                      <p className="mb-0 text-sm text-fg-secondary">
+                      <p className="text-sm text-fg-secondary">
                         {t("contested.gap", { side: side.name })}
                       </p>
                     )}
@@ -277,8 +277,8 @@ export default function ContestPage({
             {t("contested.methodTitle")}
           </summary>
           <div className="mt-4 space-y-3 text-fg-secondary">
-            {view.open && <p className="mb-0">{view.open}</p>}
-            <p className="mb-0">{t("contested.method")}</p>
+            {view.open && <p>{view.open}</p>}
+            <p>{t("contested.method")}</p>
             <Link href="/places/contested" className="inline-block text-fg-primary hover:underline">
               {t("contested.all")} →
             </Link>

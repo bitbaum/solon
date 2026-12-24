@@ -20,6 +20,7 @@ const TOOLS = [
   "read_gaps",
   "search_law",
   "find_page",
+  "change_routes",
   "web_search",
   "web_read",
 ] as const;

@@ -37,7 +37,7 @@ export default function CompareIndex({
   return (
     <PageLayout title={t("compare.title")} kicker={t("compare.kicker")}>
       <div className="max-w-3xl space-y-8">
-        <p className="mb-0 text-fg-secondary">{t("compare.intro", { limit })}</p>
+        <p className="text-fg-secondary">{t("compare.intro", { limit })}</p>
 
         <ComparePicker
           places={compared.map((c) => ({

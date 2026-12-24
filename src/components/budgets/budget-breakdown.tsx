@@ -74,7 +74,7 @@ export default function BudgetBreakdown({
               </summary>
               <div className="mt-3">
                 {inner.noBreakdown ? (
-                  <p className="mb-0 text-sm text-fg-secondary">{t("noBreakdown")}</p>
+                  <p className="text-sm text-fg-secondary">{t("noBreakdown")}</p>
                 ) : (
                   <BarChart
                     rows={rows(inner, false)}

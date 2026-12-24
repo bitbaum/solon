@@ -165,6 +165,12 @@ describe("what a page of 200 places draws", () => {
     );
     expect([...named]).toEqual(["CH"]);
   });
+  it("writes no name over another place's point", () => {
+    const at = (code: string, left: number, top: number) => ({ code, name: "Bahamas", left, top });
+    const named = labelledPoints([at("A", 20, 20), at("B", 23, 21), at("C", 40, 80)]);
+    expect(named.has("A")).toBe(false);
+    expect(named.has("C")).toBe(true);
+  });
 });
 
 it("saves a view of every place a statistic has, and refuses more than any has", () => {

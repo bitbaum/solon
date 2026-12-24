@@ -55,6 +55,8 @@ export interface PlacedPoint {
 /** A letter's width and a line's height, in per cent of a plot about 700 by 290 CSS px. */
 const LETTER = 1.15;
 const LINE = 8;
+/** Half a drawn point, across and down, in the same per cent. */
+const DOT = { left: 0.9, top: 2 };
 
 /**
  * The points a scatter names at rest: the place the page is about, then the ones farthest from
@@ -87,7 +89,16 @@ export function labelledPoints(
     const clash = placed.some(
       (q) => Math.abs(q.top - box.top) < LINE && box.from < q.to && q.from < box.to,
     );
-    if (clash) continue;
+    // A name written over another place's point reads as that point's. The page's own place is
+    // named all the same.
+    const covers = points.some(
+      (q) =>
+        q.code !== p.code &&
+        Math.abs(q.top - p.top) < LINE / 2 + DOT.top &&
+        q.left + DOT.left > (p.left > 70 ? from : p.left + 2) &&
+        q.left - DOT.left < (p.left > 70 ? p.left - 2 : box.to),
+    );
+    if (clash || (covers && p.code !== focus)) continue;
     placed.push(box);
     out.add(p.code);
   }

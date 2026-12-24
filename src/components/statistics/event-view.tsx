@@ -79,15 +79,15 @@ export default function EventView({
         <dl className="grid gap-x-8 gap-y-3 sm:grid-cols-3">
           <div>
             <dt className="text-sm text-fg-tertiary">{t("event.facts.place")}</dt>
-            <dd className="mb-0 font-medium text-fg-primary">{where}</dd>
+            <dd className="font-medium text-fg-primary">{where}</dd>
           </div>
           <div>
             <dt className="text-sm text-fg-tertiary">{t("event.facts.decided")}</dt>
-            <dd className="mb-0 font-medium text-fg-primary">{formatDay(body.on, locale)}</dd>
+            <dd className="font-medium text-fg-primary">{formatDay(body.on, locale)}</dd>
           </div>
           <div>
             <dt className="text-sm text-fg-tertiary">{t("event.facts.effective")}</dt>
-            <dd className="mb-0 font-medium text-fg-primary">
+            <dd className="font-medium text-fg-primary">
               {body.effective
                 ? formatDay(body.effective, locale)
                 : t(
@@ -96,13 +96,11 @@ export default function EventView({
             </dd>
           </div>
         </dl>
-        {inEnglishOnly && <p className="mb-0 text-sm text-fg-tertiary">{t("event.englishOnly")}</p>}
+        {inEnglishOnly && <p className="text-sm text-fg-tertiary">{t("event.englishOnly")}</p>}
 
         <section className="space-y-3">
           <h2 className="text-xl font-semibold text-fg-primary">{t("event.summaryTitle")}</h2>
-          <p className="mb-0 max-w-3xl text-lg text-fg-secondary">
-            {localized(body.summary, locale)}
-          </p>
+          <p className="max-w-3xl text-lg text-fg-secondary">{localized(body.summary, locale)}</p>
           {more.length > 0 && (
             <div className="flex flex-wrap gap-3">
               {more.map((m) => (
@@ -117,7 +115,7 @@ export default function EventView({
         {body.change && (
           <section className="space-y-4">
             <h2 className="text-xl font-semibold text-fg-primary">{t("event.changeTitle")}</h2>
-            <p className="mb-0 text-fg-secondary">
+            <p className="text-fg-secondary">
               {t("event.changeLaw", {
                 law: localized(body.change.law, locale),
                 provision: body.change.provision,
@@ -135,12 +133,12 @@ export default function EventView({
                       <>
                         <blockquote
                           lang={w.lang}
-                          className="mb-0 whitespace-pre-line border-l-2 border-default pl-4 text-fg-primary"
+                          className="whitespace-pre-line border-l-2 border-default pl-4 text-fg-primary"
                         >
                           {w.text}
                         </blockquote>
                         {w.translation && (
-                          <p className="mb-0 text-sm text-fg-secondary">
+                          <p className="text-sm text-fg-secondary">
                             <span className="text-fg-tertiary">{t("event.translationLabel")} </span>
                             {localized(w.translation, locale)}
                           </p>
@@ -148,7 +146,7 @@ export default function EventView({
                         <Sources evidence={w.evidence} t={t} />
                       </>
                     ) : (
-                      <p className="mb-0 text-sm text-fg-secondary">{t("event.beforeUnknown")}</p>
+                      <p className="text-sm text-fg-secondary">{t("event.beforeUnknown")}</p>
                     )}
                   </div>
                 );
@@ -179,7 +177,7 @@ export default function EventView({
                   </Link>
                 </>
               ) : (
-                <p className="mb-0 text-sm text-fg-secondary">{t("event.notInRegister")}</p>
+                <p className="text-sm text-fg-secondary">{t("event.notInRegister")}</p>
               )}
             </div>
           </section>
@@ -194,8 +192,8 @@ export default function EventView({
                   key={`${step.on}-${localized(step.step, "en").slice(0, 24)}`}
                   className="space-y-1"
                 >
-                  <p className="mb-0 text-sm text-fg-tertiary">{formatDay(step.on, locale)}</p>
-                  <p className="mb-0 text-fg-primary">{localized(step.step, locale)}</p>
+                  <p className="text-sm text-fg-tertiary">{formatDay(step.on, locale)}</p>
+                  <p className="text-fg-primary">{localized(step.step, locale)}</p>
                   <Sources evidence={step.evidence} t={t} />
                 </li>
               ))}
@@ -240,7 +238,7 @@ export default function EventView({
               />
             ))
           ) : (
-            <p className="mb-0 rounded-surface border border-default bg-surface-base p-5 text-fg-secondary">
+            <p className="rounded-surface border border-default bg-surface-base p-5 text-fg-secondary">
               {t(body.reported.length > 0 ? "event.noNumbers" : "event.noNumbersPlain")}
             </p>
           )}
@@ -249,20 +247,20 @@ export default function EventView({
         {body.reported.length > 0 && (
           <section className="space-y-3">
             <h2 className="text-xl font-semibold text-fg-primary">{t("event.reportedTitle")}</h2>
-            <p className="mb-0 text-sm text-fg-secondary">{t("event.reportedIntro")}</p>
+            <p className="text-sm text-fg-secondary">{t("event.reportedIntro")}</p>
             <ul className="space-y-3">
               {body.reported.map((r) => (
                 <li
                   key={`${r.kind}-${r.by}-${localized(r.statement, "en").slice(0, 24)}`}
                   className={card}
                 >
-                  <p className="mb-0 text-sm text-fg-tertiary">
+                  <p className="text-sm text-fg-tertiary">
                     <span className="font-semibold uppercase tracking-wide">
                       {t(`event.reportedKinds.${r.kind}`)}
                     </span>{" "}
                     · {r.by}
                   </p>
-                  <p className="mb-0 text-fg-primary">{localized(r.statement, locale)}</p>
+                  <p className="text-fg-primary">{localized(r.statement, locale)}</p>
                   <Sources evidence={r.evidence} t={t} />
                 </li>
               ))}
@@ -273,7 +271,7 @@ export default function EventView({
         {body.caveat && (
           <section className="space-y-2 rounded-surface border border-default bg-surface-raised p-5">
             <h2 className="text-lg font-semibold text-fg-primary">{t("event.caveatTitle")}</h2>
-            <p className="mb-0 text-fg-secondary">{localized(body.caveat, locale)}</p>
+            <p className="text-fg-secondary">{localized(body.caveat, locale)}</p>
           </section>
         )}
 

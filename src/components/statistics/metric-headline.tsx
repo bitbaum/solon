@@ -47,7 +47,7 @@ export default function MetricHeadline({
     ] as const;
     return (
       <section className="space-y-3 rounded-surface border border-default bg-surface-raised p-5 sm:p-6">
-        <p className="mb-0 text-fg-secondary">{t("metric.spreadIntro", { count: rows.length })}</p>
+        <p className="text-fg-secondary">{t("metric.spreadIntro", { count: rows.length })}</p>
         <dl className="grid gap-4 sm:grid-cols-3">
           {ends.map(({ key, row }) => (
             <div key={key}>
@@ -63,7 +63,7 @@ export default function MetricHeadline({
             </div>
           ))}
         </dl>
-        <p className="mb-0 text-sm text-fg-secondary">{t("metric.spreadPick")}</p>
+        <p className="text-sm text-fg-secondary">{t("metric.spreadPick")}</p>
       </section>
     );
   }
@@ -82,19 +82,17 @@ export default function MetricHeadline({
             aria-label={s.name}
             className="space-y-2 rounded-surface border border-default bg-surface-raised p-5 sm:p-6"
           >
-            <p className="mb-0 text-sm font-semibold uppercase tracking-wide text-fg-tertiary">
+            <p className="text-sm font-semibold uppercase tracking-wide text-fg-tertiary">
               {t("metric.headlineWhere", { place: s.name, year: latest.year })}
             </p>
-            <p className="mb-0 text-5xl font-semibold tabular-nums text-fg-primary">
+            <p className="text-5xl font-semibold tabular-nums text-fg-primary">
               {withUnit(value, unit, locale, digits)}
             </p>
             {latest.quality !== "normal" && (
-              <p className="mb-0 text-sm text-fg-tertiary">
-                {t(`metric.quality.${latest.quality}`)}
-              </p>
+              <p className="text-sm text-fg-tertiary">{t(`metric.quality.${latest.quality}`)}</p>
             )}
             {standing && standing.of > 1 && (
-              <p className="mb-0">
+              <p>
                 <a
                   href="#ranking"
                   className="inline-flex min-h-11 items-center text-fg-primary underline decoration-dotted underline-offset-4"
@@ -104,7 +102,7 @@ export default function MetricHeadline({
               </p>
             )}
             {standing?.far && (
-              <p className="mb-0 text-fg-primary">
+              <p className="text-fg-primary">
                 {t("index.placeFar")}{" "}
                 <a href="#careful" className="underline">
                   {t("index.placeFarOpen")}
@@ -112,7 +110,7 @@ export default function MetricHeadline({
               </p>
             )}
             {first.year < latest.year && (
-              <p className="mb-0 text-fg-secondary">
+              <p className="text-fg-secondary">
                 {t("metric.change", {
                   direction: value > was ? "up" : value < was ? "down" : "same",
                   value: withUnit(was, unit, locale, digits),
@@ -120,7 +118,7 @@ export default function MetricHeadline({
                 })}
               </p>
             )}
-            <p className="mb-0 mt-2 border-t border-subtle pt-3 text-sm text-fg-secondary">
+            <p className="mt-2 border-t border-subtle pt-3 text-sm text-fg-secondary">
               {t("metric.figureSource", {
                 publisher: cite(s.source.publisher, locale),
                 date: formatDay(s.source.retrievedAt.slice(0, 10), locale),
