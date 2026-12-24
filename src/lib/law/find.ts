@@ -39,7 +39,7 @@ const VOCABULARY_TTL_MS = 5 * 60 * 1000;
 const CORRECTIONS_PER_WORD = 3;
 const ACT_CANDIDATES = 120;
 
-interface LawVocabulary {
+export interface LawVocabulary {
   vocab: Vocabulary;
   /** A folded word as the titles write it ("zurich" → "zürich"), for the text index, which does not fold. */
   written: Map<string, string>;
