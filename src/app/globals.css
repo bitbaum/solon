@@ -407,7 +407,9 @@ body {
 }
 @media (min-width: 1280px) {
   :root:not(:lang(en)) .solon-bar-compact > a {
-    max-width: 6rem;
+    /* Room for one long word ("Beauftragen") inside the frame. */
+    max-width: 8rem;
+    padding-inline: 0.5rem;
     text-align: center;
     line-height: 1.25;
   }

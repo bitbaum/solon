@@ -1,4 +1,5 @@
 import { placeHref } from "@/lib/places/place-href";
+import { Suspense } from "react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { TextBox } from "@/components/chat/text-box";
 import { LawChat } from "@/components/law/law-chat";
@@ -118,22 +119,11 @@ export default async function ChangePage({
 
   const here = view.canonicalPath;
   const law = await loadPlaceLaw(db, view.lawAuthorities ?? [], locale);
-  const found = wish
-    ? await Promise.all(
-        law.slice(0, LEVELS).map(async (authority) => ({
-          authority,
-          hits: (await findLaw(db, { query: wish, authority: authority.key, textLimit: HITS }))
-            .provisions,
-        })),
-      )
-    : [];
-  const matches = found.filter((f) => f.hits.length > 0);
   const decides = routesAlong(law)
     .map(({ authority, routes }) => ({ authority, routes: routesByReach(routes) }))
     .filter(({ routes }) => routes.length > 0);
-  // The nearest authority whose law matched, else the nearest: its ways are open on arrival.
-  const first =
-    decides.find((d) => matches.some((m) => m.authority.key === d.authority.key)) ?? decides[0];
+  // The nearest level's ways are open on arrival.
+  const first = decides[0];
 
   return (
     <PageLayout title={t("titleIn", { place: view.name })} description={t("intro")}>
@@ -166,46 +156,19 @@ export default async function ChangePage({
               {t("search")}
             </button>
           </form>
-          <p className="text-sm text-fg-tertiary">{t("whatHint")}</p>
-          {matches.map(({ authority, hits }) => (
-            <div key={authority.key} className="space-y-2">
-              <h3 className="font-semibold text-fg-primary">{authority.name}</h3>
-              <ul className="divide-y divide-default overflow-hidden rounded-surface border border-default bg-surface-base">
-                {hits.map((hit) => (
-                  <li key={`${hit.actId}#${hit.path}`} className="space-y-2 px-5 py-4">
-                    <Link
-                      href={`/law/${hit.actId}?at=${encodeURIComponent(hit.path)}`}
-                      className="font-medium text-fg-primary hover:underline"
-                    >
-                      {hit.title ?? hit.systematicNumber ?? hit.actId}
-                      {hit.heading ? ` · ${hit.heading}` : ""}
-                    </Link>
-                    <p className="text-sm text-fg-secondary [overflow-wrap:anywhere]">
-                      <Excerpt text={hit.excerpt} />
-                    </p>
-                    <Link
-                      href={`/law/${hit.actId}/amend?at=${encodeURIComponent(hit.path)}`}
-                      className="inline-flex min-h-11 items-center text-sm font-semibold text-fg-primary underline"
-                    >
-                      {t("propose")}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-          {wish && matches.length === 0 && <p className="text-fg-secondary">{t("noRule")}</p>}
+          {wish && <p className="text-sm text-fg-tertiary">{t("whatHint")}</p>}
           {wish && (
-            // In the reader's own language, over this place's law; their words are one tap away.
-            <Disclosure title={t("ask")} open={matches.length === 0}>
-              <LawChat
-                key={wish}
-                scope={{ place: view.name, authorities: law.map((a) => a.key) }}
-                title={t("ask")}
-                starters={[wish]}
-                startersTitle={t("what")}
-              />
-            </Disclosure>
+            // The page stands at once; the law is read while the person looks at who decides.
+            <Suspense
+              key={wish}
+              fallback={
+                <p role="status" className="text-fg-secondary">
+                  {t("searching")}
+                </p>
+              }
+            >
+              <Matches wish={wish} place={view.name} law={law} />
+            </Suspense>
           )}
         </section>
 
@@ -247,5 +210,68 @@ export default async function ChangePage({
         </section>
       </div>
     </PageLayout>
+  );
+}
+
+/** The rules that hold the typed words, nearest level first; else the assistant, open. */
+async function Matches({
+  wish,
+  place,
+  law,
+}: {
+  wish: string;
+  place: string;
+  law: Awaited<ReturnType<typeof loadPlaceLaw>>;
+}) {
+  const t = await getTranslations("Change");
+  const found = await Promise.all(
+    law.slice(0, LEVELS).map(async (authority) => ({
+      authority,
+      hits: (await findLaw(db, { query: wish, authority: authority.key, textLimit: HITS }))
+        .provisions,
+    })),
+  );
+  const matches = found.filter((f) => f.hits.length > 0);
+  return (
+    <>
+      {matches.map(({ authority, hits }) => (
+        <div key={authority.key} className="space-y-2">
+          <h3 className="font-semibold text-fg-primary">{authority.name}</h3>
+          <ul className="divide-y divide-default overflow-hidden rounded-surface border border-default bg-surface-base">
+            {hits.map((hit) => (
+              <li key={`${hit.actId}#${hit.path}`} className="space-y-2 px-5 py-4">
+                <Link
+                  href={`/law/${hit.actId}?at=${encodeURIComponent(hit.path)}`}
+                  className="font-medium text-fg-primary hover:underline"
+                >
+                  {hit.title ?? hit.systematicNumber ?? hit.actId}
+                  {hit.heading ? ` · ${hit.heading}` : ""}
+                </Link>
+                <p className="text-sm text-fg-secondary [overflow-wrap:anywhere]">
+                  <Excerpt text={hit.excerpt} />
+                </p>
+                <Link
+                  href={`/law/${hit.actId}/amend?at=${encodeURIComponent(hit.path)}`}
+                  className="inline-flex min-h-11 items-center text-sm font-semibold text-fg-primary underline"
+                >
+                  {t("propose")}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+      {matches.length === 0 && <p className="text-fg-secondary">{t("noRule")}</p>}
+      {/* In the reader's own language, over this place's law; their words are one tap away. */}
+      <Disclosure title={t("ask")} open={matches.length === 0}>
+        <LawChat
+          key={wish}
+          scope={{ place, authorities: law.map((a) => a.key) }}
+          title={t("ask")}
+          starters={[wish]}
+          startersTitle={t("what")}
+        />
+      </Disclosure>
+    </>
   );
 }

@@ -82,19 +82,22 @@ function PlaceCard({ place }: { place: MyPlace }) {
       {held && (
         <>
           {held.figures.length > 0 && (
-            <dl className="grid gap-4 sm:grid-cols-3">
-              {held.figures.map((f) => (
-                <div key={f.key} className="min-w-0">
-                  <dt className="text-sm text-fg-secondary">{f.label}</dt>
-                  <dd className="mt-1 text-xl font-semibold tabular-nums text-fg-primary">
-                    <Link href={f.href} className="hover:underline">
-                      {f.value}
-                    </Link>{" "}
-                    <span className="text-xs font-normal text-fg-tertiary">{f.year}</span>
-                  </dd>
-                </div>
-              ))}
-            </dl>
+            <div className="space-y-3">
+              {held.figuresOf !== held.name && <h3 className={label}>{held.figuresOf}</h3>}
+              <dl className="grid gap-4 sm:grid-cols-3">
+                {held.figures.map((f) => (
+                  <div key={f.key} className="min-w-0">
+                    <dt className="text-sm text-fg-secondary">{f.label}</dt>
+                    <dd className="mt-1 text-xl font-semibold tabular-nums text-fg-primary">
+                      <Link href={f.href} className="hover:underline">
+                        {f.value}
+                      </Link>{" "}
+                      <span className="text-xs font-normal text-fg-tertiary">{f.year}</span>
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
           )}
           <div className="grid gap-6 sm:grid-cols-2">
             <div className="min-w-0">
@@ -109,7 +112,7 @@ function PlaceCard({ place }: { place: MyPlace }) {
                         <span className="text-sm text-fg-primary [overflow-wrap:anywhere]">
                           {c.title}
                         </span>
-                        <span className="text-xs text-fg-tertiary">{day(c.date)}</span>
+                        <span className="text-xs text-fg-tertiary">{`${c.authority} · ${day(c.date)}`}</span>
                       </Link>
                     </li>
                   ))}

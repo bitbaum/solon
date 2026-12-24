@@ -74,7 +74,9 @@ export default async function OfficialRoutes({
         )}
         <p className="text-sm text-fg-secondary">
           {route.signatures === null
-            ? t("routeNoBar", { who: route.whoMaySign })
+            ? route.barSetElsewhere
+              ? route.whoMaySign
+              : t("routeNoBar", { who: route.whoMaySign })
             : "count" in route.signatures
               ? t("routeBar", {
                   count: format.number(route.signatures.count),

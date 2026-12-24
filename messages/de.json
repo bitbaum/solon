@@ -2905,7 +2905,8 @@
       "write": "Öffnen Sie die Regel und schreiben Sie sie so, wie sie lauten soll. Ihre Änderung erscheint neben dem veröffentlichten Text.",
       "support": "Teilen Sie den Vorschlag. Andere unterstützen ihn mit einem Tippen, und die Zahl ist öffentlich.",
       "send": "Gehen Sie den amtlichen Weg. Für manche Orte ist der Brief schon geschrieben und muss nur noch unterschrieben werden."
-    }
+    },
+    "searching": "Das Recht wird durchsucht …"
   },
   "MyPlaces": {
     "title": "Meine Orte",

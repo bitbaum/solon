@@ -17,6 +17,12 @@ describe("the ways open to a person, nearest to them first", () => {
     expect(keys("ch")[0]).toBe("ch-petition");
   });
 
+  it("does not say no number is needed where the city sets one", () => {
+    const route = routesOfAuthority("ru-se-vladikavkaz")[0]!;
+    expect(route.signatures).toBeNull();
+    expect(route.barSetElsewhere).toBe(true);
+  });
+
   it("knows a way at every level for Zürich, Vaduz, Tallinn and Vladikavkaz", () => {
     const ways = (key: string) => chainOf(key).map((a) => [a.key, keys(a.key).length > 0]);
     expect(ways("bfs261")).toEqual([

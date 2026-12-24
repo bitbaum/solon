@@ -2905,7 +2905,8 @@
       "write": "Ouvrez la règle et écrivez-la telle qu'elle devrait être. Votre modification s'affiche face au texte publié.",
       "support": "Partagez-la. D'autres la soutiennent d'un geste, et le nombre est public.",
       "send": "Suivez la voie officielle. Pour certains lieux, la lettre est déjà rédigée, prête à signer."
-    }
+    },
+    "searching": "Recherche dans le droit …"
   },
   "MyPlaces": {
     "title": "Mes lieux",
