@@ -6,12 +6,11 @@ name: Places load (cloud runner)
 # tunnel to the box and copies the snapshots it takes back to the box afterwards (see law-text-cloud.yml).
 # dry_run=true (default) reports what would change and writes nothing.
 #
-# Every day it also drains the queue of sources marked `fetchFrom: "runner"` (the World Bank's):
-# `pnpm run places:queue --from runner`, the same queue the box's hourly worker drains for every
-# other source, with the same run log. A dispatch with kind=queue does the same by hand.
+# A dispatch with kind=queue drains the queue of sources marked `fetchFrom: "runner"`
+# (`pnpm run places:queue --from runner`), with the same run log as the box's hourly worker. It ran
+# every day while the World Bank was read here; since 2026-12-01 the box reads it and no source is
+# marked, so there is no schedule. Mark a source, and give this its daily schedule back.
 on:
-  schedule:
-    - cron: "17 6 * * *"
   workflow_dispatch:
     inputs:
       kind:

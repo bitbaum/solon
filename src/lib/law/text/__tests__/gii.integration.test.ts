@@ -228,6 +228,27 @@ describe.skipIf(!RUN)("German federal law import", () => {
     expect((await held(STATUTE))!.versions).toHaveLength(1);
   });
 
+  it("downloads nothing when the portal says the file has not changed", async () => {
+    const asked: string[] = [];
+    const site = portal(items, {}, {}, asked);
+    const report = await importGii(db, {
+      snapshots,
+      today: "2099-01-09",
+      only: [STATUTE],
+      again: true,
+      fetchImpl: async (input, init) => {
+        if (init?.method !== "HEAD") return site(input, init);
+        expect(new Headers(init.headers).get("if-modified-since")).toMatch(/GMT$/);
+        return new Response(null, { status: 304 });
+      },
+      pauseMs: 0,
+      archiveRetryMs: [],
+    });
+    expect(report).toMatchObject({ unchanged: 1, stored: 0, failures: [] });
+    expect(asked).toEqual(["https://www.gesetze-im-internet.de/gii-toc.xml"]);
+    expect((await held(STATUTE))!.versions).toHaveLength(1);
+  });
+
   it("stores a changed text as a new version and closes the one before it", async () => {
     const report = await importGii(db, {
       snapshots,
