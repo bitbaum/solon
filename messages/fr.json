@@ -1383,7 +1383,6 @@
   "Assistant": {
     "open": "Poser une question sur cette page",
     "title": "Poser une question sur cette page",
-    "name": "Solon",
     "close": "Fermer",
     "placeholder": "Posez une question…",
     "startersTitle": "Que voulez-vous vérifier ?",
@@ -1399,7 +1398,7 @@
         "three": "Comment puis-je changer quelque chose ici ?"
       },
       "site": {
-        "one": "Que puis-je faire avec Solon ?",
+        "one": "Que puis-je faire avec {brand} ?",
         "two": "Comment proposer une modification de loi ?",
         "three": "Comment un groupe décide-t-il ensemble ici ?"
       }
@@ -1421,9 +1420,9 @@
       "web_read": "Page web lue",
       "other": "Travail sur la question"
     },
-    "footnote": "Les réponses viennent de cette page et des sources de Solon, et chaque chiffre y est vérifié. Le texte de la page est transmis au modèle d'IA qui répond.",
-    "footnotePrivate": "Les réponses viennent de ce que Solon publie. Le contenu de vos propres pages n'est pas lu.",
-    "failed": "Solon n'a pas pu répondre. Votre question est conservée : réessayez.",
+    "footnote": "Les réponses viennent de cette page et des sources de {brand}, et chaque chiffre y est vérifié. Le texte de la page est transmis au modèle d'IA qui répond.",
+    "footnotePrivate": "Les réponses viennent de ce que {brand} publie. Le contenu de vos propres pages n'est pas lu.",
+    "failed": "Aucune réponse n'a pu être donnée. Votre question est conservée : réessayez.",
     "rateLimited": "Cela fait beaucoup de questions à la fois. Veuillez patienter quelques minutes.",
     "unavailable": "Les modèles d'IA gratuits ne sont pas disponibles pour le moment. Avec votre propre clé, vous pouvez demander tout de suite.",
     "unverified": "J'ai rédigé une réponse, mais je n'ai pas pu la vérifier avec les sources ; je ne la montre donc pas. Voici ce que disent les sources :"

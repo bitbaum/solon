@@ -1532,7 +1532,6 @@
   "Assistant": {
     "open": "Zu dieser Seite fragen",
     "title": "Zu dieser Seite fragen",
-    "name": "Solon",
     "close": "Schliessen",
     "placeholder": "Fragen oder Zahl prüfen…",
     "startersTitle": "Was möchten Sie prüfen?",
@@ -1548,7 +1547,7 @@
         "three": "Wie kann ich hier etwas ändern?"
       },
       "site": {
-        "one": "Was kann ich mit Solon tun?",
+        "one": "Was kann ich mit {brand} tun?",
         "two": "Wie schlage ich eine Gesetzesänderung vor?",
         "three": "Wie entscheidet eine Gruppe hier gemeinsam?"
       }
@@ -1570,9 +1569,9 @@
       "web_read": "Eine Webseite gelesen",
       "other": "An der Frage gearbeitet"
     },
-    "footnote": "Antworten stützen sich auf diese Seite und Solons Quellen; jede Zahl wird daran geprüft. Der Text der Seite geht an das KI-Modell, das antwortet.",
-    "footnotePrivate": "Antworten stützen sich auf das, was Solon veröffentlicht. Ihre eigenen Seiten werden nicht gelesen.",
-    "failed": "Solon konnte gerade nicht antworten. Ihre Frage bleibt erhalten: Versuchen Sie es erneut.",
+    "footnote": "Antworten stützen sich auf diese Seite und {brand}s Quellen; jede Zahl wird daran geprüft. Der Text der Seite geht an das KI-Modell, das antwortet.",
+    "footnotePrivate": "Antworten stützen sich auf das, was {brand} veröffentlicht. Ihre eigenen Seiten werden nicht gelesen.",
+    "failed": "Gerade kam keine Antwort zustande. Ihre Frage bleibt erhalten: Versuchen Sie es erneut.",
     "rateLimited": "Das waren viele Fragen auf einmal. Bitte warten Sie einige Minuten.",
     "unavailable": "Die kostenlosen KI-Modelle sind gerade nicht verfügbar. Mit Ihrem eigenen Schlüssel können Sie sofort fragen.",
     "unverified": "Ich habe eine Antwort geschrieben, konnte sie aber nicht an den Quellen prüfen und zeige sie deshalb nicht. Das sagen die Quellen:"

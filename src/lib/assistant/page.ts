@@ -14,7 +14,7 @@ const PRIVATE =
 /**
  * Whether a page's text may go to the assistant's model. A signed-in person's
  * own pages and half-written drafts never do; the assistant still answers
- * there, from what Solon publishes.
+ * there, from what the site publishes.
  */
 export const mayRead = (path: string): boolean => !PRIVATE.test(path);
 
@@ -28,7 +28,7 @@ export function withoutLocale(pathname: string): string {
 
 export type PageKind = "data" | "page" | "site";
 
-/** Which questions to offer: about figures, about the page, or about Solon where the page is private. */
+/** Which questions to offer: about figures, about the page, or about the site where the page is private. */
 export const pageKind = (path: string): PageKind =>
   !mayRead(path) || path === "/"
     ? "site"

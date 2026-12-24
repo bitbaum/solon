@@ -1383,7 +1383,6 @@
   "Assistant": {
     "open": "Chiedi su questa pagina",
     "title": "Chiedi su questa pagina",
-    "name": "Solon",
     "close": "Chiudi",
     "placeholder": "Faccia una domanda…",
     "startersTitle": "Che cosa vuole verificare?",
@@ -1399,7 +1398,7 @@
         "three": "Come posso cambiare qualcosa qui?"
       },
       "site": {
-        "one": "Che cosa posso fare con Solon?",
+        "one": "Che cosa posso fare con {brand}?",
         "two": "Come propongo una modifica di legge?",
         "three": "Come decide insieme un gruppo qui?"
       }
@@ -1421,9 +1420,9 @@
       "web_read": "Pagina web letta",
       "other": "Lavorato alla domanda"
     },
-    "footnote": "Le risposte vengono da questa pagina e dalle fonti di Solon, e ogni numero è verificato su di esse. Il testo della pagina va al modello di IA che risponde.",
-    "footnotePrivate": "Le risposte vengono da ciò che Solon pubblica. Il contenuto delle Sue pagine non viene letto.",
-    "failed": "Solon non ha potuto rispondere. La Sua domanda è conservata: riprovi.",
+    "footnote": "Le risposte vengono da questa pagina e dalle fonti di {brand}, e ogni numero è verificato su di esse. Il testo della pagina va al modello di IA che risponde.",
+    "footnotePrivate": "Le risposte vengono da ciò che {brand} pubblica. Il contenuto delle Sue pagine non viene letto.",
+    "failed": "Non è stato possibile rispondere. La Sua domanda è conservata: riprovi.",
     "rateLimited": "Sono molte domande in una volta. Attenda qualche minuto.",
     "unavailable": "I modelli di IA gratuiti non sono disponibili in questo momento. Con la Sua chiave può chiedere subito.",
     "unverified": "Ho scritto una risposta, ma non ho potuto verificarla con le fonti, quindi non la mostro. Ecco che cosa dicono le fonti:"

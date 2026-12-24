@@ -3,6 +3,7 @@
  * methods, gaps, the law, the web where configured) and one that finds the
  * page where something is done. Nothing here writes.
  */
+import { brand } from "@/lib/brand/brand";
 import en from "../../../messages/en.json";
 import { findIndex } from "@/lib/site/find-index";
 import { SITE_LINKS } from "@/lib/site-config";
@@ -13,7 +14,7 @@ const FIND_PAGE = {
   function: {
     name: "find_page",
     description:
-      "Find the page of Solon where a reader can do or read something: propose a change to a law, contact an authority, compare places, start an organization, vote. Returns pages with their address.",
+      "Find the page of this site where a reader can do or read something: propose a change to a law, contact an authority, compare places, start an organization, vote. Returns pages with their address.",
     parameters: {
       type: "object",
       properties: { query: { type: "string" } },
@@ -54,7 +55,7 @@ export function findPages(query: string, limit = 6): { text: string; href: strin
     .filter((p) => p.score > 0)
     .sort((a, b) => b.score - a.score)
     .slice(0, limit)
-    .map((p) => ({ text: `Solon has a page "${p.title}": ${p.line}`, href: p.href }));
+    .map((p) => ({ text: `${brand.name} has a page "${p.title}": ${p.line}`, href: p.href }));
 }
 
 export function assistantTools(base: ResearchTools): ResearchTools {

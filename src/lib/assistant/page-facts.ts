@@ -1,6 +1,6 @@
 /**
  * What the assistant knows of the page a reader is on, before it looks further.
- * A statistics page is read again from the database, so its figures are Solon's
+ * A statistics page is read again from the database, so its figures are the database's
  * and not whatever a request claims. Any other page is its own visible text.
  */
 import { SITE } from "@/lib/law/site";

@@ -1964,7 +1964,6 @@
   "Assistant": {
     "open": "Ask about this page",
     "title": "Ask about this page",
-    "name": "Solon",
     "close": "Close",
     "placeholder": "Ask, or check a number…",
     "startersTitle": "What would you like to check?",
@@ -1980,7 +1979,7 @@
         "three": "How can I change something here?"
       },
       "site": {
-        "one": "What can I do with Solon?",
+        "one": "What can I do with {brand}?",
         "two": "How do I propose a change to a law?",
         "three": "How does a group decide together here?"
       }
@@ -2002,9 +2001,9 @@
       "web_read": "Read a web page",
       "other": "Worked on the question"
     },
-    "footnote": "Answers come from this page and Solon's sources, and every number is checked against them. The page's text goes to the AI model that answers.",
-    "footnotePrivate": "Answers come from what Solon publishes. What is on your own pages is not read.",
-    "failed": "Solon could not answer just now. Your question is kept: press Try again.",
+    "footnote": "Answers come from this page and {brand}'s sources, and every number is checked against them. The page's text goes to the AI model that answers.",
+    "footnotePrivate": "Answers come from what {brand} publishes. What is on your own pages is not read.",
+    "failed": "No answer came just now. Your question is kept: press Try again.",
     "rateLimited": "That was many questions at once. Please wait a few minutes.",
     "unavailable": "The free AI models are not available just now. With your own key, you can ask at once.",
     "unverified": "I wrote an answer, but could not check it against the sources, so I am not showing it. This is what the sources say:"

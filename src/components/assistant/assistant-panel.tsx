@@ -6,6 +6,7 @@ import { localConversationStore } from "@bitbaum/chatkit";
 import { ChatApp, Sheet } from "@bitbaum/chatkit/react";
 import { chatComposer } from "@/components/chat/composer-config";
 import { useChatLabels } from "@/components/chat/use-chat-labels";
+import { brand } from "@/lib/brand/brand";
 import { useSolonModel, type AnsweredBy } from "@/components/chat/use-solon-model";
 import { Link, usePathname } from "@/i18n/navigation";
 import { pageKind } from "@/lib/assistant/page";
@@ -27,7 +28,7 @@ const isTool = (name: string): name is Tool => (TOOLS as readonly string[]).incl
 
 /**
  * The assistant beside the page: chatkit's sheet with chatkit's chat in it, as
- * everywhere in Solon. On a wide screen it stands at the edge so the figures
+ * everywhere on the site. On a wide screen it stands at the edge so the figures
  * asked about stay in view; on a phone it is the whole screen.
  */
 export default function AssistantPanel({ open, onClose }: { open: boolean; onClose: () => void }) {
@@ -62,7 +63,7 @@ export default function AssistantPanel({ open, onClose }: { open: boolean; onClo
       <Sheet open={open} onClose={onClose} title={t("title")} closeLabel={t("close")}>
         <div className="solon-assistant-chat">
           <ChatApp
-            name={t("name")}
+            name={brand.name}
             transport={transport}
             store={store}
             rememberKey="solon-assistant:open"
@@ -71,9 +72,9 @@ export default function AssistantPanel({ open, onClose }: { open: boolean; onClo
             railQuery="not all"
             temporaryChats={false}
             starters={[
-              t(`starters.${kind}.one`),
-              t(`starters.${kind}.two`),
-              t(`starters.${kind}.three`),
+              t(`starters.${kind}.one`, { brand: brand.name }),
+              t(`starters.${kind}.two`, { brand: brand.name }),
+              t(`starters.${kind}.three`, { brand: brand.name }),
             ]}
             startersTitle={t("startersTitle")}
             placeholder={t("placeholder")}
@@ -81,7 +82,7 @@ export default function AssistantPanel({ open, onClose }: { open: boolean; onClo
             headerEnd={model.chip}
             thread={{
               labels: labels.thread,
-              share: { title: t("name") },
+              share: { title: brand.name },
               renderFooter: (m) => model.footer(m as AnsweredBy & { content?: string }),
               renderLink: ({ href, internal, className, children }) =>
                 internal ? (
@@ -95,7 +96,11 @@ export default function AssistantPanel({ open, onClose }: { open: boolean; onClo
                 ),
             }}
             labels={labels.app}
-            footnote={kind === "site" ? t("footnotePrivate") : t("footnote")}
+            footnote={
+              kind === "site"
+                ? t("footnotePrivate", { brand: brand.name })
+                : t("footnote", { brand: brand.name })
+            }
           />
         </div>
       </Sheet>
