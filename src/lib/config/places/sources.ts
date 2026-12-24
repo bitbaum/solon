@@ -1565,7 +1565,8 @@ export const SOURCES: readonly SourceInput[] = [
     // ISO 3166-2 codes, Wikidata items and names in other languages from Wikidata (CC0). A Wikidata
     // item that a place of another pack already carries is left off (Sevastopol's, Q7525, which is
     // also the item of Ukraine's unit UA-40). A bracketed form in Art. 65 ("Республика Адыгея
-    // (Адыгея)") is the subject's other official name.
+    // (Адыгея)") is the subject's other official name. Vladikavkaz, North Ossetia–Alania's
+    // capital, is added from Wikidata (Q5239), for its own charter gives its people a route.
     key: "ru-constitution-subjects",
     publisher:
       "Russian Federation (Constitution, Art. 65); Federal Tax Service of Russia; Wikidata",

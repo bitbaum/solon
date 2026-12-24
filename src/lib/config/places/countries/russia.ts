@@ -50,6 +50,19 @@ export const russia: CountryPackInput = {
         it: "soggetto federale",
       },
     },
+    {
+      // A city governed by its own charter and assembly of representatives. Added one at a
+      // time, as its charter is read: Vladikavkaz first.
+      key: "city",
+      parent: "subject",
+      names: {
+        en: "City",
+        ru: "город",
+        de: "Stadt",
+        fr: "ville",
+        it: "città",
+      },
+    },
   ],
   identifierSchemes: ["iso_3166_1", "iso_3166_2", "ru_subject_code", "wikidata"],
   instrumentKinds: [],

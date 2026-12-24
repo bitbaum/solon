@@ -7,5 +7,5 @@ test("landing states what Solon is and offers the way in", async ({ page }) => {
   await expect(
     page.getByRole("heading", { name: "Any group that decides together." }),
   ).toBeVisible();
-  await expect(page.locator("main").getByRole("link", { name: "Hire Solon" })).toBeVisible();
+  await expect(page.locator("main").getByRole("link", { name: "Change a rule" })).toBeVisible();
 });

@@ -77,7 +77,9 @@
       "statisticsGaps": "Ce qui est mesuré, et ce qui ne l'est pas",
       "statisticsResearch": "Recherche avec l'IA",
       "budgets": "Budgets",
-      "pricing": "Tarifs"
+      "pricing": "Tarifs",
+      "changeRule": "Changer une règle",
+      "myPlaces": "Mes lieux"
     },
     "desc": {
       "whatYouCanDo": "Tout ce qui existe ici, en mots simples, avec un point de départ",
@@ -133,7 +135,9 @@
       "statisticsGaps": "Ce que chaque office collecte, et où la même question n'a pas de réponse.",
       "statisticsResearch": "Posez une question ; obtenez un rapport dont les chiffres sont vérifiés par rapport à ses sources.",
       "budgets": "Ce que les États perçoivent et à quoi ils le dépensent, comparable entre lieux",
-      "pricing": "Ce qui est gratuit et ce que coûteront les offres payantes"
+      "pricing": "Ce qui est gratuit et ce que coûteront les offres payantes",
+      "changeRule": "Dites où vous habitez et ce qui devrait changer ; voyez qui décide et comment",
+      "myPlaces": "Les nouveautés là où vous habitez et dans les lieux que vous suivez"
     },
     "accountIntro": "Un compte Solon permet de rejoindre une organisation, de proposer et de voter. Une adresse e-mail et un mot de passe, ou une clé d’accès, suffisent ; avec OrangeCat, un clic vous connecte."
   },
@@ -176,7 +180,7 @@
       "line1": "Décider ensemble.",
       "line2": "Au grand jour.",
       "lede": "Lisez le droit qui s'applique là où vous êtes et posez-lui vos questions. Menez votre groupe selon les règles qu'il choisit — propositions, votes et comptes, au grand jour, depuis n'importe où.",
-      "hire": "Engager Solon",
+      "change": "Changer une règle",
       "law": "Trouver une loi"
     },
     "how": {
@@ -1098,7 +1102,8 @@
       "lead": "Les départements de la ville, qui les dirige et les offices qui en dépendent, tels que la ville les présente.",
       "offices": "{count, plural, one {# office} other {# offices}}",
       "source": "Tels que la ville les présente, lu le {date}."
-    }
+    },
+    "changeHere": "Changer une règle ici"
   },
   "AuthError": {
     "metaTitle": "La connexion n’a pas abouti",
@@ -1674,12 +1679,14 @@
         "everyone": "Ouvert à toutes et à tous : ni nationalité ni droit de vote requis",
         "voters": "Réservé aux personnes ayant le droit de vote ici",
         "members": "Déposé par un membre du parlement",
-        "person_concerned": "Pour la personne à qui l'amende est adressée"
+        "person_concerned": "Pour la personne à qui l'amende est adressée",
+        "residents": "Ouvert à celles et ceux qui habitent ici, même sans droit de vote"
       },
       "writeLetter": {
         "petition": "Rédiger la pétition",
         "single_initiative": "Rédiger l'Einzelinitiative"
-      }
+      },
+      "routeOnline": "Le faire en ligne sur {site}"
     },
     "list": {
       "metaTitle": "Modifications proposées de la loi",
@@ -2873,5 +2880,57 @@
     "body": "Solon reste gratuit à lire : le droit, les statistiques et « Interroger le droit ». Conserver chaque acte, chaque modification et les chiffres qui les accompagnent n'est pas gratuit. Si cela vous est utile, merci de soutenir Solon. Aujourd'hui, cela se fait par un don en Bitcoin, pas par un abonnement. Les francs et les cartes ne sont pas encore disponibles.",
     "footer": "Solon reste gratuit à lire. Si cela vous est utile, merci de le soutenir par un don en Bitcoin via OrangeCat.",
     "button": "Soutenir Solon sur OrangeCat"
+  },
+  "Change": {
+    "title": "Changer une règle",
+    "titleIn": "Changer une règle à {place}",
+    "intro": "Dites où vous habitez et ce qui devrait changer. Vous voyez qui en décide, quelles voies officielles vous sont ouvertes et quoi faire ensuite.",
+    "where": "Où habitez-vous ?",
+    "whereExample": "Une ville, un canton ou un pays",
+    "search": "Chercher",
+    "noPlace": "Aucun lieu de ce nom n'est encore présent ici. Essayez la région ou le pays.",
+    "otherPlace": "Un autre lieu",
+    "what": "Qu'est-ce qui devrait changer ?",
+    "whatExample": "Taxe sur les chiens, stationnement, horaires …",
+    "whatHint": "La recherche se fait dans la langue de publication des lois. Dans une autre langue, interrogez l'assistant ci-dessous.",
+    "propose": "Proposer une modification",
+    "noRule": "Aucune règle trouvée avec ces mots. Interrogez l'assistant, qui lit le droit dans toutes les langues.",
+    "ask": "Poser la question avec vos mots",
+    "who": "Qui décide, et comment l'atteindre",
+    "whoIntro": "Le niveau le plus proche d'abord. Ce qui est ouvert à tous vient avant ce que seuls les électeurs ou les élus peuvent lancer.",
+    "noWay": "La voie officielle pour changer le droit de {place} n'est pas encore connue ici.",
+    "then": "Ensuite",
+    "facts": "Voir les chiffres et le droit de {place}",
+    "steps": {
+      "write": "Ouvrez la règle et écrivez-la telle qu'elle devrait être. Votre modification s'affiche face au texte publié.",
+      "support": "Partagez-la. D'autres la soutiennent d'un geste, et le nombre est public.",
+      "send": "Suivez la voie officielle. Pour certains lieux, la lettre est déjà rédigée, prête à signer."
+    }
+  },
+  "MyPlaces": {
+    "title": "Mes lieux",
+    "intro": "Les nouveautés là où vous habitez et dans les lieux que vous suivez.",
+    "private": "Vos lieux restent uniquement dans ce navigateur. Personne d'autre ne les voit.",
+    "mark": {
+      "live": "J'habite ici",
+      "follow": "Suivre"
+    },
+    "on": {
+      "live": "Vous habitez ici",
+      "follow": "Vous suivez ce lieu"
+    },
+    "open": "Voir mes lieux",
+    "empty": "Ouvrez la page du lieu où vous habitez et appuyez sur « J'habite ici ». Ses nouveautés apparaîtront sur cette page.",
+    "find": "Trouver un lieu",
+    "add": "Ajouter un autre lieu",
+    "remove": "Retirer",
+    "loading": "Chargement …",
+    "failed": "Le chargement a échoué. Veuillez réessayer dans une minute.",
+    "changed": "Ce qui a changé dans le droit",
+    "noChanges": "Aucune modification datée de l'année écoulée n'est connue ici.",
+    "proposed": "Ce qui est proposé",
+    "noProposals": "Personne n'a encore proposé de modification.",
+    "supporters": "{count, plural, =0 {aucun soutien pour l'instant} one {# soutien} other {# soutiens}}",
+    "change": "Changer une règle ici"
   }
 }

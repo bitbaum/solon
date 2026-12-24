@@ -38,8 +38,8 @@ export default function Home({ params }: { params: Promise<{ locale: string }> }
           </h1>
           <p className="mt-7 max-w-xl text-lg text-fg-primary sm:text-xl">{t("hero.lede")}</p>
           <div className="mt-10 flex flex-col gap-3 sm:flex-row">
-            <Link href={HIRE_HREF} className="btn-frame-accent">
-              {t("hero.hire")}
+            <Link href="/change" className="btn-frame-accent">
+              {t("hero.change")}
             </Link>
             <Link href="/law" className="btn-frame">
               {t("hero.law")}

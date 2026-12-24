@@ -43,10 +43,12 @@ describe("official routes", () => {
     expect(routesFor("li", "constitution").map((r) => r.key)).toEqual([
       "li-constitution-initiative",
       "li-constitution-referendum",
+      "li-petition",
     ]);
     expect(routesFor("li", "statute").map((r) => r.key)).toEqual([
       "li-law-initiative",
       "li-law-referendum",
+      "li-petition",
     ]);
     expect(routesFor("li7004", "communal_act").map((r) => r.key)).toEqual(["li7004-initiative"]);
     expect(routesFor("li", "statute")[0]!.signatures).toEqual({ count: 1_000 });
@@ -149,13 +151,15 @@ describe("official routes in German", () => {
       }
       // The bar is printed from `signatures`, never retyped, so German cannot disagree with it.
       const localized = localizeRoute(route, "de");
-      expect(route.signatures, route.key).not.toBeNull();
-      if ("count" in route.signatures!) {
+      // A petition has no bar; every other route here has one.
+      expect(route.signatures === null, route.key).toBe(route.key === "li-petition");
+      if (route.signatures === null) continue;
+      if ("count" in route.signatures) {
         expect(localized.signatures, route.key).toEqual(route.signatures);
         expect(de.Amend.amendment.routeBar).toContain("{count}");
       } else {
         expect((localized.signatures as { percent: number }).percent, route.key).toBe(
-          route.signatures!.percent,
+          route.signatures.percent,
         );
         expect(de.Amend.amendment.routeShare).toContain("{percent}");
       }
@@ -177,7 +181,7 @@ describe("official routes in German", () => {
     expect(localizeRoute(route, "de").source.url).toBe(route.source.url);
     expect(localizeRoute(route, "en")).toBe(route);
     expect(localizeRoute(route, "fr")).toBe(route);
-    const swiss = OFFICIAL_ROUTES.find((r) => r.key === "ch-petition")!;
+    const swiss = OFFICIAL_ROUTES.find((r) => r.key === "ch-popular-initiative")!;
     expect(localizeRoute(swiss, "de")).toBe(swiss);
   });
 

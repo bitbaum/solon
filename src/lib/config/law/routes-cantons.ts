@@ -4,6 +4,7 @@
  * 131.2xx). Zürich, Zug and Ticino so far; the city of Zürich's own routes are
  * in ./routes.ts.
  */
+import type { LetterTemplate } from "@/lib/law/amend/letter";
 import type { OfficialRoute } from "./route-types";
 
 const READ = "2026-12-24";
@@ -30,7 +31,51 @@ const TI_VOTERS = {
   it: "cittadini aventi diritto di voto nel Cantone",
 };
 
+const ZH_KANTONSRAT: LetterTemplate["addressees"][number] = {
+  key: "kantonsrat",
+  lines: ["Kantonsrat Zürich", "Parlamentsdienste", "Hirschengraben 40", "Postfach", "8090 Zürich"],
+  source: { url: "https://www.kantonsrat.zh.ch/kontakt/", readOn: READ },
+};
+
 export const CANTON_ROUTES: readonly OfficialRoute[] = [
+  {
+    key: "zh-petition",
+    authority: "zh",
+    name: "Petition to the Kantonsrat",
+    appliesTo: ["constitution", "statute", "ordinance", "decree", "regulation", "other"],
+    venue: "authorities",
+    openTo: "everyone",
+    whoMaySign: "Every person",
+    signatures: null,
+    window: null,
+    outcome:
+      "The authorities must examine the petition and respond within six months; nobody may be put at a disadvantage for it (Federal Constitution, Art. 33).",
+    source: {
+      title: ZH.title,
+      provision: "Art. 16",
+      url: `${ZH.at}#art_16`,
+      readOn: READ,
+    },
+    letter: {
+      kind: "petition",
+      lang: "de",
+      addressees: [ZH_KANTONSRAT],
+      opening:
+        "Gestützt auf Art. 33 der Bundesverfassung und Art. 16 der Verfassung des Kantons Zürich reiche ich folgende Petition ein. Sie ersucht Sie, {act} wie folgt zu ändern.",
+      request:
+        "Ich bitte Sie, die Petition zu prüfen und innert sechs Monaten dazu Stellung zu nehmen (Art. 16 KV).",
+    },
+    text: {
+      de: {
+        name: "Petition an den Kantonsrat",
+        whoMaySign: "jeder Person",
+        outcome:
+          "Die Behörden sind verpflichtet, die Petition zu prüfen und innert sechs Monaten dazu Stellung zu nehmen; niemandem dürfen daraus Nachteile erwachsen (Art. 33 BV).",
+        sourceTitle: ZH_DE,
+        provision: "Art. 16",
+      },
+    },
+  },
   {
     key: "zh-popular-initiative",
     authority: "zh",
@@ -87,6 +132,16 @@ export const CANTON_ROUTES: readonly OfficialRoute[] = [
       provision: "Art. 24 and Art. 31",
       url: `${ZH.at}#art_31`,
       readOn: READ,
+    },
+    letter: {
+      kind: "single_initiative",
+      lang: "de",
+      addressees: [ZH_KANTONSRAT],
+      opening:
+        "Gestützt auf Art. 24 der Verfassung des Kantons Zürich reiche ich folgende Einzelinitiative ein. Sie verlangt, {act} wie folgt zu ändern.",
+      request:
+        "Ich ersuche den Kantonsrat, über die vorläufige Unterstützung der Einzelinitiative zu entscheiden (Art. 31 KV).",
+      declaration: "Ich bestätige, dass ich im Kanton Zürich stimmberechtigt bin.",
     },
     text: {
       de: {

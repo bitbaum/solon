@@ -59,6 +59,11 @@ authority that decides, and the record says so.
   - [x] The letter for the route a person chooses, written from the proposal: a petition to the Gemeinderat or the Stadtrat, or the text of an Einzelinitiative, addressed as the authority publishes it, with the writer's details (typed on their device and never sent to Solon), the support counted and the record linked with its hash, as a PDF to print, sign and post; whoever may not take a route is shown the petition, which anyone may. First place: the City of Zürich
   - [ ] First case: the residents' parking card in Zürich (`data/law/amendments/bfs261-parkkarte-art-8.json`), filed and supportable; next, the letter for the other Zürich routes and for other places
   - [ ] Sign and send online where the authority takes it (a cantonal e-petition, an e-ID signature), still from the writer's own device
+- [x] Change a rule, starting from where a person lives: the place, the rule, who decides, the official ways open to them (`/change`) {#change-a-rule}
+- [x] My places: what is new where a person lives and in the places they follow, kept in their browser (`/my-places`) {#my-places}
+- [x] The ways and letters that were missing for Estonia, Liechtenstein, the Canton of Zürich, the Confederation and Vladikavkaz {#more-ways}
+- [ ] A letter for every place whose authority takes one, and a way online wherever the authority runs one {#more-letters}
+- [ ] A public profile, only for those who want one: the places they live under, what they proposed and support, with "show where I live" off until they turn it on {#public-profile}
 - [ ] What applies here: pick a point and see every layer of law in force there — federal, state or canton, commune — each with "propose a change" {#law-here}
 
 ### Contested law: one place, two sets of law, side by side {#contested}

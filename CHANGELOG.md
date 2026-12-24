@@ -27,6 +27,19 @@ one to read for the detail. Fixes get the same weight as features.
   the signatures, the time and the provision, read in each canton's constitution. They show on the
   place's page, and the assistant knows them.
 
+### Added
+
+- **Change a rule, starting from where you live** (`/change`). Say the place and what should be
+  different: the rules that match, who decides them, the official ways open to you (what anyone may
+  do first), and what comes next. On the front page, in the Law menu and on every place's page. {#change-a-rule}
+- **My places** (`/my-places`): mark where you live and places you follow, and see what changed in
+  their law, what people propose there and a few figures. Kept in the browser only. {#my-places}
+- **Official ways and letters that were missing**: Estonia's collective address to the Riigikogu
+  (1,000 residents), Liechtenstein's petition to the Landtag through one of its members, the petition
+  to Zürich's Kantonsrat, and Vladikavkaz as a place, with the initiative its charter gives. Letters
+  are now written for the Confederation, the Canton of Zürich and Liechtenstein too, not only the
+  City of Zürich. {#more-ways}
+
 ### Fixed
 
 - **A tie is a tie.** When options share first place in a ranked, scored, approval or dot vote,

@@ -64,6 +64,13 @@ export const API_ENDPOINTS: ApiEndpoint[] = [
   },
   {
     method: "GET",
+    path: "/api/v1/places/brief?path=",
+    description:
+      "a place in a few lines: three figures, the last changes to its law, what people propose there",
+    sample: () => "/api/v1/places/brief?path=liechtenstein",
+  },
+  {
+    method: "GET",
     path: "/api/v1/places/[...path]",
     description: "one official place: what it is part of, whether it levies tax, and its sources",
     sample: () => "/api/v1/places/switzerland/zurich/bezirk-zurich/zurich",

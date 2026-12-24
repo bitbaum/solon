@@ -120,6 +120,15 @@ export default async function OfficialRoutes({
             })}
           </a>
         </p>
+        {route.online && (
+          <a
+            href={route.online.url}
+            className="btn-secondary inline-flex min-h-11 w-full items-center justify-center sm:w-auto"
+            rel="noopener"
+          >
+            {t("routeOnline", { site: route.online.name })} ↗
+          </a>
+        )}
         {route.letter && letterHref && (
           <Link
             href={letterHref(route.key)}

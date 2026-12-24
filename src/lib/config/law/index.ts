@@ -209,6 +209,12 @@ export const LISTED_AUTHORITIES: readonly LawAuthority[] = [
     },
     place: { scheme: "iso_3166_2", value: "RU-SE" },
   },
+  {
+    key: "ru-se-vladikavkaz",
+    label: "Vladikavkaz",
+    place: { scheme: "wikidata", value: "Q5239" },
+    within: "ru-se",
+  },
   { key: "us-wy", label: "Wyoming", place: { scheme: "iso_3166_2", value: "US-WY" } },
   { key: "us-nh", label: "New Hampshire", place: { scheme: "iso_3166_2", value: "US-NH" } },
   // Estonia's cities, whose regulations the State Gazette publishes with the country's own (see
