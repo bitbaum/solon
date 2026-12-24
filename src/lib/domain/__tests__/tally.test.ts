@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { SessionOutcome, VoteThreshold } from "@/lib/db/enums";
-import { decideOutcome, tallyOf } from "../tally";
+import { decideOutcome, reachesQuorum, tallyOf } from "../tally";
 import { aggregateBallots } from "../methods";
 import type { Aggregate } from "../methods/types";
 
@@ -16,6 +16,31 @@ describe("single-choice aggregate", () => {
     const a = agg([yes(2.5), yes(1), no(1), abstain(0.5)]);
     expect(a.castWeight).toBe(5);
     expect(tallyOf(a)).toEqual({ yes: 3.5, no: 1, abstain: 0.5 });
+  });
+});
+
+describe("exact counting", () => {
+  it("meets every quorum that is reached exactly, and none that is one hundredth short", () => {
+    const wrong: string[] = [];
+    for (let percent = 1; percent <= 100; percent++)
+      for (let eligible = 1; eligible <= 500; eligible++) {
+        const exact = (percent * eligible) / 100;
+        if (!reachesQuorum(exact, eligible, percent)) wrong.push(`${percent}% of ${eligible}`);
+        if (reachesQuorum((percent * eligible - 1) / 100, eligible, percent))
+          wrong.push(`${percent}% of ${eligible}, one hundredth short`);
+      }
+    expect(wrong).toEqual([]);
+  });
+
+  it("keeps a tie a tie when the weights are fractions", () => {
+    expect(
+      decideOutcome({
+        aggregate: agg([yes(0.1), yes(0.2), no(0.3)]),
+        threshold: VoteThreshold.SIMPLE_MAJORITY,
+        quorumPercent: 50,
+        eligibleWeight: 1,
+      }).outcome,
+    ).toBe(SessionOutcome.REJECTED);
   });
 });
 

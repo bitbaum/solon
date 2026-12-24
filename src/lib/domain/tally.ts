@@ -36,6 +36,17 @@ export function closeRefusal(params: {
   return `voting window is open until ${params.closesAt.toISOString()} and only ${params.votesCast} of ${params.eligibleCount} eligible members have voted`;
 }
 
+/**
+ * Weights are stored to two decimals. Counted in whole hundredths, a sum or a
+ * share cannot drift: in plain fractions 7% of 100 came out just above 7, so a
+ * vote that exactly reached its quorum expired, and 0.1 + 0.2 beat 0.3.
+ */
+const hundredths = (weight: number) => Math.round(weight * 100);
+
+/** Has enough of the eligible weight turned up? Reaching the quorum exactly is enough. */
+export const reachesQuorum = (cast: number, eligible: number, quorumPercent: number): boolean =>
+  hundredths(cast) * 100 >= quorumPercent * hundredths(eligible);
+
 export interface Decision {
   outcome: SessionOutcome;
   /** Ranking methods: the option that won, once quorum is met. */
@@ -69,8 +80,8 @@ export function decideOutcome(params: {
   const { aggregate: agg, threshold, quorumPercent, eligibleWeight } = params;
   const none: Decision = { outcome: SessionOutcome.EXPIRED, winningOptionKey: null };
 
-  const quorumWeight = (quorumPercent / 100) * eligibleWeight;
-  if (eligibleWeight <= 0 || agg.castWeight < quorumWeight) return none;
+  if (eligibleWeight <= 0 || !reachesQuorum(agg.castWeight, eligibleWeight, quorumPercent))
+    return none;
 
   if (agg.kind === "ranking") {
     const top = agg.ranked?.[0];
@@ -88,13 +99,13 @@ export function decideOutcome(params: {
     return d.for > 0 ? { outcome: SessionOutcome.APPROVED, winningOptionKey: null } : none;
   }
 
-  const decisive = d.for + d.against;
+  const yes = hundredths(d.for);
+  const no = hundredths(d.against);
+  const decisive = yes + no;
   if (decisive === 0) return none;
 
   const passes =
-    threshold === VoteThreshold.SUPERMAJORITY
-      ? d.for / decisive >= SUPERMAJORITY_FRACTION
-      : d.for > d.against;
+    threshold === VoteThreshold.SUPERMAJORITY ? yes / decisive >= SUPERMAJORITY_FRACTION : yes > no;
   return {
     outcome: passes ? SessionOutcome.APPROVED : SessionOutcome.REJECTED,
     winningOptionKey: null,

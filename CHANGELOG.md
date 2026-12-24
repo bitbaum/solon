@@ -29,6 +29,10 @@ one to read for the detail. Fixes get the same weight as features.
 
 ### Fixed
 
+- **A vote that exactly reaches its quorum now always counts.** A rounding error made some of them
+  expire: 7 of 100 members under a 7% rule, and, where voting weights are fractions, some votes under
+  the 30, 40 and 60 percent rules Solon offers. A tie between fractional weights could also pass.
+  Every quorum from 1 to 100 percent is now tested.
 - The assistant answers or shows its sources within about a minute, never a bare error; asked about a
   place by name, it always has that place's official ways in hand. A vote's title is quoted once.
 - **"How can I change a law in Zürich?" gets the real answer**: the assistant reads the official ways
