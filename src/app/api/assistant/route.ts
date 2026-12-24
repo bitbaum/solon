@@ -100,12 +100,14 @@ export async function POST(req: Request) {
             web: tools.web === true,
             maxRounds: 2,
             call: (options) =>
-              complete({ ...options, ...ask, feature: "assistant", timeoutMs: 20_000 }),
+              complete({ ...options, ...ask, feature: "assistant", timeoutMs: 10_000 }),
             onStep: (tool, args) =>
               emit({
                 type: "activity",
                 tool,
-                detail: String(args.query ?? args.metric ?? args.key ?? args.topic ?? ""),
+                detail: String(
+                  args.query ?? args.place ?? args.metric ?? args.key ?? args.topic ?? "",
+                ),
               }),
           });
           emit({
@@ -125,13 +127,14 @@ export async function POST(req: Request) {
                 ...ask,
                 feature: "assistant",
                 maxTokens: 1200,
-                timeoutMs: 20_000,
+                timeoutMs: 15_000,
               }),
           });
           if (answer.ok) {
             emit({ type: "done", text: answer.text, model: answer.model, by });
             return;
           }
+          console.warn("assistant: answer refused:", answer.problems.join("; ").slice(0, 500));
           emit({
             type: "unverified",
             ids: nearest(run.sources, question, SHOWN_UNVERIFIED).map((s) => s.id),

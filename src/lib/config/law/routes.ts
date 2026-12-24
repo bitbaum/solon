@@ -11,6 +11,7 @@
 import type { Locale } from "@/i18n/routing";
 import type { LetterTemplate } from "@/lib/law/amend/letter";
 import type { ActKind } from "./index";
+import { CANTON_ROUTES } from "./routes-cantons";
 import { WORLD_ROUTES } from "./routes-world";
 
 export type { OfficialRoute, RouteOpenTo, RouteText, RouteVenue } from "./route-types";
@@ -361,6 +362,7 @@ const ZURICH_CITY: readonly OfficialRoute[] = [
 
 export const OFFICIAL_ROUTES: readonly OfficialRoute[] = [
   ...ZURICH_CITY,
+  ...CANTON_ROUTES,
   {
     key: "ch-popular-initiative",
     authority: "ch",

@@ -18,8 +18,13 @@ one to read for the detail. Fixes get the same weight as features.
   shows how its residents change them: one per cent of those aged 16 or over, by § 32 of the Local
   Government Organisation Act. The texts appear once the first load has run. {#law-ee-local}
 
+- **How the cantons of Zürich, Zug and Ticino change their law**: initiatives and referendums with
+  the signatures, the time and the provision, read in each canton's constitution. They show on the
+  place's page, and the assistant knows them.
+
 ### Fixed
 
+- The assistant leaves a model that does not answer sooner; a vote's title is quoted once.
 - **"How can I change a law in Zürich?" gets the real answer**: the assistant reads the official ways
   Solon records for a place, with who signs, how many and by which provision. Where no answer passes
   the check, it shows the sources nearest the question.

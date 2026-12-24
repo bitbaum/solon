@@ -34,7 +34,7 @@ export const AUTHORITY_ALIASES: Readonly<Record<string, readonly string[]>> = {
   gr: ["graubunden", "graubuenden", "grisons", "grigioni", "grischun"],
   ag: ["aargau", "argovie", "argovia"],
   tg: ["thurgau", "thurgovie", "turgovia"],
-  ti: ["ticino", "tessin", "tessin"],
+  ti: ["ticino", "tessin", "lugano", "bellinzona", "locarno"],
   vd: ["vaud", "waadt"],
   vs: ["valais", "wallis", "vallese"],
   ne: ["neuchatel", "neuenburg"],
