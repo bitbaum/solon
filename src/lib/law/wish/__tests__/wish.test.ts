@@ -7,6 +7,7 @@ import {
   planMessages,
   sentencesAbout,
   sentencesOf,
+  surelyAbout,
 } from "../wish";
 
 const levels = [
@@ -85,6 +86,21 @@ it("puts first the provision with most of the subject's words, and reads a numbe
   });
   expect(aboutSubject(wish, [one, two]).map((r) => r.heading)).toEqual(["Art. 8", "Art. 2"]);
   expect(wish.refs).toEqual([{ act: "812.121", article: "8" }]);
+});
+
+it("shows as the rule, unread by a model, only what has two of the words", () => {
+  const wish = plan({ words: ["alkohol", "omavalitsus"], subject: ["alcohol"] });
+  const both = { ...hit("a", "§ 42"), text: "Omavalitsus võib piirata alkoholi müüki" };
+  const one = { ...hit("b", "§ 1"), text: "Kohaliku omavalitsuse pakendid" };
+  expect(surelyAbout(wish, [one, both]).map((r) => r.heading)).toEqual(["§ 42"]);
+});
+
+it("never calls a place plainly legal on a sentence that limits it", () => {
+  const text = "In Australia, LSD is legally approved for certain medical uses by prescribers.";
+  const sentences = sentencesAbout([{ ...page, text }], ["LSD"]);
+  const place = { by: "S1", name: "Australia", english: "Australia", country: "AU" };
+  const reply = JSON.stringify({ places: [{ ...place, status: "legal", says: "Doctors may." }] });
+  expect(choiceFrom(reply, [], sentences)!.places[0]!.status).toBe("conditions");
 });
 
 describe("what is chosen from what was read", () => {

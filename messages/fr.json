@@ -1683,7 +1683,7 @@
         "everyone": "Ouvert à toutes et à tous : ni nationalité ni droit de vote requis",
         "voters": "Réservé aux personnes ayant le droit de vote ici",
         "members": "Déposé par un membre du parlement",
-        "person_concerned": "Pour la personne à qui l'amende est adressée",
+        "person_concerned": "Pour la personne concernée",
         "residents": "Ouvert à celles et ceux qui habitent ici, même sans droit de vote"
       },
       "writeLetter": {

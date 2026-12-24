@@ -2264,7 +2264,7 @@
         "everyone": "Open to everyone: no citizenship or right to vote needed",
         "voters": "Only for those entitled to vote here",
         "members": "Filed by a member of the legislature",
-        "person_concerned": "For the person the fine is addressed to",
+        "person_concerned": "For the person it concerns",
         "residents": "Open to those who live here, also without the right to vote"
       },
       "writeLetter": {
