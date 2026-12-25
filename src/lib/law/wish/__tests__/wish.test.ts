@@ -102,7 +102,7 @@ it("does not ask what the law says before the law is read", () => {
     [{ key: "ch", name: "Switzerland", acts: 1 }],
     "English",
   );
-  expect(asked!.content).toContain("Never say what the law says today");
+  expect(asked!.content).toContain("Nothing about what the law says");
 });
 
 it("takes the authority's name for its key, and the only one there is for whatever was said", () => {
@@ -183,6 +183,13 @@ describe("what is chosen from what was read", () => {
 });
 
 describe("the sentences offered", () => {
+  it("come from no page that is about something else", () => {
+    const text = "In Vietnam surrogacy has been allowed by the assembly since 2015.";
+    const other = { ...page, title: "Surrogacy laws by country", text };
+    expect(sentencesAbout([other], ["assembly"])).toEqual([]);
+    expect(sentencesAbout([{ ...other, title: "Surrogacy" }], ["assembly"])).toHaveLength(1);
+  });
+
   it("speak of the subject, of a rule and of a place, and no country crowds out the rest", () => {
     const many = "In Peru the use of LSD is legal and allowed for everyone. ".repeat(5);
     const text = `LSD was first made in 1938 by a chemist. ${many}LSD is prohibited in Chile by law.`;

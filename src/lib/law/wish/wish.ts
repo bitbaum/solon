@@ -72,7 +72,14 @@ export type WishEvent =
   /** `unread`: no model was free to choose among the sentences, so none are shown. */
   | { type: "elsewhere"; places: Elsewhere[]; unread?: true }
   /** What was read, and which models refused and how: so a thin answer can be explained. */
-  | { type: "read"; law: number; sentences: number; looked: string[]; refused: string[] }
+  | {
+      type: "read";
+      law: number;
+      sentences: number;
+      articles: string[];
+      looked: string[];
+      refused: string[];
+    }
   | { type: "done" }
   | { type: "error" };
 
@@ -117,14 +124,14 @@ Whose law applies there, nearest first:
 ${levels.map((l) => `- ${l.key}: ${l.name}`).join("\n")}
 
 - goal: the wish in 2 to 6 words, in ${language}.
-- decides: the ONE key from the list whose law makes the rule in question. Drugs, crime, marriage and income tax are usually the country's; dogs, parking, parks and opening hours are often the town's or the region's.
-- why: one or two short sentences in ${language}, in plain words a child understands: who can change this rule there, and what a nearer level can do about it, if anything. Never say what the law says today or whether the thing is allowed: you may misremember it, and the law itself is read next.
+- decides: the ONE key from the list whose law makes the rule in question. Drugs, crime, marriage and income tax are usually the country's; dogs, parking and parks are often the town's or the region's. In doubt, the country's: the nearer levels work within its law.
+- why: one short sentence in ${language}, in plain words a child understands: who can change this rule there. Nothing about what the law says, whether the thing is allowed, or what another level can or cannot do: you may misremember it, and the law itself is read next.
 - refs: up to 3 provisions of that authority that hold the rule: the act's official number (Swiss SR number such as 812.121) or official abbreviation, and the article number. Empty if unsure.
 - acts: 1 or 2 distinctive words from the title of the act, in the language that law is written in.
 - words: 2 to 5 single words the rule itself uses, in the language that law is written in, the rarest and most specific first (the substance before "narcotics", the drink before "sale"). Never an abbreviation with a second meaning.
 - subject: 2 to 5 single English words naming the subject, most specific first.
 - here: 1 title of an English Wikipedia article about the subject in that country.
-- elsewhere: 3 titles of English Wikipedia articles that say how it is in many countries ("Legal status of psychedelic drugs", "Sunday shopping", "Hijab by country", "Freedom of assembly").
+- elsewhere: 2 titles of English Wikipedia articles about this very subject that say how it is in many countries, such as "Legality of X", "X law" or "X by country" with the subject for X.
 - elsewhere stays empty if the wish is not about something places decide differently, or if it would let someone harm a child or another person against their will.`,
     },
     { role: "user", content: `<<<${wish}>>>` },
@@ -157,7 +164,7 @@ export function planFrom(text: string, levels: readonly Level[]): WishPlan | nul
     words: list(raw.words, 5, 40),
     subject: list(raw.subject, 5, 40),
     here: list(raw.here, 1, 100),
-    elsewhere: list(raw.elsewhere, 3, 100),
+    elsewhere: list(raw.elsewhere, 2, 100),
   };
 }
 
@@ -264,6 +271,8 @@ const LIMITED =
 export function sentencesAbout(pages: readonly Page[], subject: readonly string[]): Sentence[] {
   const found = pages.flatMap((page) => {
     const about = speaks(page.title, subject);
+    // "Surrogacy laws by country" names an assembly somewhere, and says nothing about assemblies.
+    if (!about && /\blaws? by country\b/i.test(page.title)) return [];
     return sentencesOf(page.text).flatMap((x) => {
       const weight = new Set(x.text.toLowerCase().match(RULE_WORDS) ?? []).size;
       const speaking = speaks(x.text, subject);

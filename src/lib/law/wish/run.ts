@@ -35,6 +35,8 @@ const LEVELS = 4;
 const TOKENS = 1800;
 const READ = 8;
 const titleStem = (word: string) => Math.max(5, Math.round(word.length * 0.7));
+/** "alkoholimüük" is written "alkoholi jaemüük" in the act: the front of a word is searched. */
+const front = (word: string) => word.slice(0, titleStem(word));
 
 const within = <T>(work: Promise<T>, ms: number, otherwise: T): Promise<T> => {
   let timer: ReturnType<typeof setTimeout>;
@@ -60,9 +62,9 @@ export async function provisionsFor(
 ): Promise<ProvisionHit[]> {
   const held = levels.filter((l) => l.acts > 0).map((l) => l.key);
   if (held.length === 0) return [];
-  const terms = [...plan.words, ...plan.subject];
+  const terms = [...plan.words.map(front), ...plan.subject];
   const ordered = [plan.decides, ...held.filter((k) => k !== plan.decides)].slice(0, LEVELS);
-  const words = plan.words.slice(0, 3);
+  const words = plan.words.slice(0, 3).map(front);
   const anywhere = [words.slice(0, 2), ...words.map((w) => [w])].filter((w) => w.length > 0);
   const [pointed, ...named] = await Promise.all([
     within(
@@ -133,15 +135,32 @@ async function articleFor(words: string): Promise<Page | null> {
   return page ? { title: page.title, url: page.fullurl, text: page.extract } : null;
 }
 
+/** An article changes slowly, and the encyclopedia refuses who asks too often. */
+const ARTICLE_MS = 24 * 60 * 60 * 1000;
+const ARTICLES_MAX = 300;
+const read = new Map<string, { at: number; page: Page | null }>();
+
+async function articleKept(words: string): Promise<Page | null> {
+  const key = words.toLowerCase();
+  const before = read.get(key);
+  if (before && Date.now() - before.at < ARTICLE_MS) return before.page;
+  const page = await articleFor(words)
+    // Asked too often at once, it refuses; a moment later it answers.
+    .catch(() => new Promise((r) => setTimeout(r, 1000)).then(() => articleFor(words)));
+  if (read.size >= ARTICLES_MAX) read.delete(read.keys().next().value!);
+  read.set(key, { at: Date.now(), page });
+  return page;
+}
+
+/** The articles found, two asked for at a time, each once. */
 export async function articlesFor(titles: readonly string[]): Promise<Page[]> {
-  const found = await Promise.all(
-    titles.map((t) =>
-      articleFor(t)
-        // Asked too often at once, it refuses; a moment later it answers.
-        .catch(() => new Promise((r) => setTimeout(r, 800)).then(() => articleFor(t)))
-        .catch(() => null),
-    ),
-  );
+  const queue = [...new Set(titles)];
+  const found: (Page | null)[] = [];
+  const work = async () => {
+    for (let title = queue.shift(); title; title = queue.shift())
+      found.push(await articleKept(title).catch(() => null));
+  };
+  await Promise.all([work(), work()]);
   const seen = new Set<string>();
   return found.filter((p): p is Page => !!p && !seen.has(p.url) && !!seen.add(p.url));
 }
@@ -171,16 +190,17 @@ export async function runWish(input: {
     plan = reply && planFrom(reply.text, levels);
     if (plan || !reply) break;
   }
-  const read = (law: number, sentences: number) =>
+  const tell = (law: number, sentences: number, articles: string[] = []) =>
     emit({
       type: "read",
       law,
       sentences,
+      articles,
       looked: plan ? [...plan.acts, ...plan.words, ...plan.here, ...plan.elsewhere] : [],
       refused: [...input.refused],
     });
   if (!plan) {
-    read(0, 0);
+    tell(0, 0);
     return emit({ type: "error" });
   }
   const found = plan;
@@ -190,7 +210,14 @@ export async function runWish(input: {
   emit({ type: "step", step: "law" });
   const [hits, pages] = await Promise.all([
     provisionsFor(db, found, levels),
-    articlesFor([...found.elsewhere, ...found.here]),
+    articlesFor([
+      // The plain search finds the article on many countries where a title was guessed wrong.
+      ...(found.elsewhere.length && found.subject[0]
+        ? [`${found.subject[0]} laws by country`]
+        : []),
+      ...found.elsewhere,
+      ...found.here,
+    ]),
   ]);
   const sentences = sentencesAbout(pages, found.subject);
   const something = hits.length + sentences.length > 0;
@@ -224,6 +251,10 @@ export async function runWish(input: {
     places: choice?.places ?? [],
     ...(something && !choice ? { unread: true as const } : {}),
   });
-  read(hits.length, sentences.length);
+  tell(
+    hits.length,
+    sentences.length,
+    pages.map((p) => p.title),
+  );
   emit({ type: "done" });
 }
