@@ -3,6 +3,7 @@ import type { ProvisionHit } from "../../search";
 import {
   aboutSubject,
   choiceFrom,
+  passageOf,
   planFrom,
   planMessages,
   sentencesAbout,
@@ -126,7 +127,7 @@ it("never calls a place plainly legal on a sentence that limits it", () => {
   const sentences = sentencesAbout([{ ...page, text }], ["LSD"]);
   const place = { by: "S1", name: "Australia", english: "Australia", country: "AU" };
   const reply = JSON.stringify({ places: [{ ...place, status: "legal", says: "Doctors may." }] });
-  expect(choiceFrom(reply, [], sentences)!.places[0]!.status).toBe("conditions");
+  expect(choiceFrom(reply, [], sentences, "Switzerland")!.places[0]!.status).toBe("conditions");
 });
 
 describe("what is chosen from what was read", () => {
@@ -141,13 +142,41 @@ describe("what is chosen from what was read", () => {
     status: "tolerated",
     says: "Kleine Mengen werden nicht bestraft.",
   };
-  const choose = (reply: object) => choiceFrom(JSON.stringify(reply), hits, sentences)!;
+  const choose = (reply: object) =>
+    choiceFrom(JSON.stringify(reply), hits, sentences, "Switzerland")!;
 
   it("shows a rule by its number, and takes from it who decides", () => {
     const choice = choose({ rules: ["R1", "R1", "R7"], why: "LSD is banned." });
     expect(choice.rules.map((r) => r.heading)).toEqual(["Art. 8"]);
     expect(choice).toMatchObject({ decides: "ch", why: "LSD is banned." });
     expect(choose({ rules: [], why: "It is banned." }).why).toBeUndefined();
+  });
+
+  it("reads a number as the texts are labelled, and tells what was kept", () => {
+    const choice = choose({ rules: ["[R1]"], places: [{ ...mexico, by: `[S${at}]` }, {}] });
+    expect(choice.rules).toHaveLength(1);
+    expect(choice.places).toHaveLength(1);
+    expect(choice.chose).toBe("rules 1 of 1, here 0 of 0, places 1 of 2");
+  });
+
+  it.each([
+    ["the country written out", { country: "Mexico" }],
+    ["no English name", { english: "" }],
+    ["a status in capitals", { status: "Tolerated" }],
+  ])("keeps a place with %s", (_, over) => {
+    expect(choose({ places: [{ ...mexico, ...over }] }).places).toHaveLength(1);
+  });
+
+  it("does not take another country's rule for this one's", () => {
+    expect(choose({ here: [`S${at}`] }).found).toEqual([]);
+    const reply = JSON.stringify({ here: [`S${at}`] });
+    expect(choiceFrom(reply, [], sentences, "Mexico")!.found).toHaveLength(1);
+  });
+
+  it("reads a provision where it speaks of the subject", () => {
+    const text = `${"Betäubungsmittel sind verboten. ".repeat(20)}Lysergid (LSD 25) ebenso.`;
+    expect(passageOf(text, ["Lysergid"])).toContain("LSD 25");
+    expect(passageOf("kurz", ["Lysergid"])).toBe("kurz");
   });
 
   it("shows a place with the sentence chosen for it", () => {
@@ -178,7 +207,7 @@ describe("what is chosen from what was read", () => {
   });
 
   it("is nothing when the reply is not what was asked for", () => {
-    expect(choiceFrom("I cannot say.", hits, sentences)).toBeNull();
+    expect(choiceFrom("I cannot say.", hits, sentences, "Switzerland")).toBeNull();
   });
 });
 
