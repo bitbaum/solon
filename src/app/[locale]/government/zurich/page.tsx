@@ -1,6 +1,8 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import FileLink from "@/components/government/file-link";
 import GovernmentFinder from "@/components/government/government-finder";
 import OfficeList from "@/components/government/office-list";
+import { EventList, ProcessList } from "@/components/government/process-list";
 import { ServiceList } from "@/components/government/service-list";
 import Disclosure from "@/components/ui/disclosure";
 import PageLayout from "@/components/ui/page-layout";
@@ -8,7 +10,9 @@ import { Link } from "@/i18n/navigation";
 import { toLocale } from "@/i18n/routing";
 import { DIRECTORY_PAGE, REGISTER_PAGE } from "@/lib/config/services/zurich/parse";
 import {
+  eventViews,
   officesByLevel,
+  processesByTopic,
   servicesByTopic,
   ZURICH_OFFICES,
   ZURICH_READ_ON,
@@ -36,6 +40,27 @@ export default async function ZurichGovernmentPage({ params }: { params: Params 
     <PageLayout title={t("title")} description={t("lead")}>
       <div className="max-w-3xl space-y-10">
         <GovernmentFinder />
+        <FileLink />
+        <section className="space-y-3" aria-labelledby="gov-life">
+          <h2 id="gov-life" className="headline text-2xl text-fg-primary">
+            {t("life")}
+          </h2>
+          <EventList events={eventViews(locale)} />
+        </section>
+        <section className="space-y-3" aria-labelledby="gov-do">
+          <h2 id="gov-do" className="headline text-2xl text-fg-primary">
+            {t("all")}
+          </h2>
+          {processesByTopic(locale).map(({ topic, tasks }) => (
+            <Disclosure
+              key={topic}
+              title={t(`topic.${topic}`)}
+              hint={tasks.map((task) => task.title).join(" · ")}
+            >
+              <ProcessList tasks={tasks} />
+            </Disclosure>
+          ))}
+        </section>
         <section className="space-y-3" aria-labelledby="gov-topics">
           <h2 id="gov-topics" className="headline text-2xl text-fg-primary">
             {t("browse", { count: ZURICH_SERVICES.length })}

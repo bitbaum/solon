@@ -6,7 +6,7 @@
  * is theirs to give; no account is needed and nothing is sent when they choose. Showing the
  * list asks for each place's public page data, the same request as opening its page.
  */
-import { useSyncExternalStore } from "react";
+import { deviceStore } from "@/lib/device-store";
 
 export type MyPlaceKind = "live" | "follow";
 export interface MyPlace {
@@ -16,7 +16,7 @@ export interface MyPlace {
   kind: MyPlaceKind;
 }
 
-const KEY = "solon.my-places";
+const store = deviceStore("solon.my-places");
 /** Enough for a life lived in several places, bounded for the page that loads them. */
 export const MY_PLACES_MAX = 12;
 const PATH = /^[a-z0-9_][a-z0-9_'’.-]*(\/[a-z0-9_][a-z0-9_'’.-]*){0,9}$/;
@@ -57,37 +57,11 @@ export function toggled(places: readonly MyPlace[], place: MyPlace): MyPlace[] {
   ].slice(0, MY_PLACES_MAX);
 }
 
-const listeners = new Set<() => void>();
-/** For this page only, where the browser keeps nothing (private mode). */
-let memory: string | null = null;
-
-function raw(): string {
-  try {
-    return localStorage.getItem(KEY) ?? memory ?? "[]";
-  } catch {
-    return memory ?? "[]";
-  }
-}
-
-function subscribe(listener: () => void) {
-  listeners.add(listener);
-  window.addEventListener("storage", listener);
-  return () => {
-    listeners.delete(listener);
-    window.removeEventListener("storage", listener);
-  };
-}
-
-export function toggleMyPlace(place: MyPlace) {
-  memory = JSON.stringify(toggled(readPlaces(raw()), place));
-  try {
-    localStorage.setItem(KEY, memory);
-  } catch {
-    // Kept in memory for this page instead.
-  }
-  listeners.forEach((l) => l());
-}
+export const toggleMyPlace = (place: MyPlace) =>
+  store.write(JSON.stringify(toggled(readPlaces(store.read()), place)));
 
 /** The stored places as text, which changes only when they do; null until the browser is read. */
-export const useMyPlacesText = (): string | null =>
-  useSyncExternalStore(subscribe, raw, () => null);
+export const useMyPlacesText = (): string | null => {
+  const text = store.useText();
+  return text === undefined ? null : (text ?? "[]");
+};

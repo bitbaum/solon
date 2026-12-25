@@ -1,0 +1,38 @@
+/** Every dealing with Zürich's authorities written out in full, and the life events that join them. */
+import { ZURICH_CITY } from "../../zurich-city";
+import { BUSINESS } from "./business";
+import { CITY } from "./city";
+import { DISPUTES } from "./disputes";
+import { EVERYDAY } from "./everyday";
+import { FAMILY } from "./family";
+import { MONEY } from "./money";
+import { RESIDENCE } from "./residence";
+import type { Process, Topic } from "./shape";
+
+export { EVENTS, type LifeEvent } from "./events";
+export { REMEDIES } from "./remedies";
+export type { Process, Topic } from "./shape";
+
+const READ_ON = "2026-12-25";
+/** The day the pages behind a process were read. */
+export const readOnOf = (id: string): string =>
+  ZURICH_CITY.tasks.some((task) => task.id === id) ? ZURICH_CITY.readOn : READ_ON;
+export const TOPICS: readonly Topic[] = [
+  "home",
+  "family",
+  "work",
+  "money",
+  "residence",
+  "everyday",
+  "business",
+  "disputes",
+];
+export const PROCESSES: readonly Process[] = [
+  ...CITY,
+  ...FAMILY,
+  ...MONEY,
+  ...RESIDENCE,
+  ...EVERYDAY,
+  ...BUSINESS,
+  ...DISPUTES,
+];

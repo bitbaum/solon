@@ -4,31 +4,36 @@
 import { useMemo, useState } from "react";
 import { useTranslations } from "next-intl";
 import { mailtoFor, officeLetter } from "@/lib/government/letter";
+import { readFile, saveWriter, today, useFileText } from "@/lib/government/my-file";
 import { letterText, type LetterWriter } from "@/lib/law/amend/letter";
-
-/** Today in the writer's own time zone, yyyy-mm-dd. */
-const today = () => {
-  const d = new Date();
-  const pad = (n: number) => String(n).padStart(2, "0");
-  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
-};
 
 /**
  * Write to this office: the letter as a PDF to sign and send, the text to
  * paste into the office's own form, or an ordinary email where it has one.
- * Everything typed stays in this component; nothing is sent to Solon.
+ * Everything typed stays on the device; nothing is sent to this site. Name and
+ * address start as the reader's own file has them, and go there only if asked.
  */
+const NOBODY: LetterWriter = { name: "", street: "", town: "", email: "" };
+
 export default function OfficeLetter({
   recipient,
   email,
+  about = "",
+  message = "",
 }: {
   recipient: string[];
   email: string | null;
+  /** The subject and message to start from. */
+  about?: string;
+  message?: string;
 }) {
   const t = useTranslations("Government.write");
-  const [writer, setWriter] = useState<LetterWriter>({ name: "", street: "", town: "", email: "" });
-  const [subject, setSubject] = useState("");
-  const [text, setText] = useState("");
+  const file = useFileText();
+  const saved = useMemo(() => readFile(file).writer, [file]);
+  const [typed, setTyped] = useState<Partial<LetterWriter>>({});
+  const writer = useMemo(() => ({ ...(saved ?? NOBODY), ...typed }), [saved, typed]);
+  const [subject, setSubject] = useState(about);
+  const [text, setText] = useState(message);
   const [said, setSaid] = useState<"copied" | "failed" | null>(null);
   const letter = useMemo(
     () => officeLetter({ recipient, writer, subject, text, day: today() }),
@@ -64,7 +69,11 @@ export default function OfficeLetter({
       <input
         type={key === "email" ? "email" : "text"}
         value={writer[key] ?? ""}
-        onChange={(e) => setWriter((w) => ({ ...w, [key]: e.target.value }))}
+        onChange={(e) => {
+          const next = { ...writer, [key]: e.target.value };
+          setTyped(next);
+          if (saved) saveWriter(next);
+        }}
         autoComplete={autoComplete}
         maxLength={200}
         className="field min-h-11"
@@ -100,6 +109,19 @@ export default function OfficeLetter({
         {field("town", "address-level2")}
         {field("email", "email")}
       </div>
+      <label className="flex min-h-11 items-center gap-3 text-sm text-fg-secondary">
+        <input
+          type="checkbox"
+          checked={saved !== null}
+          onChange={(e) => {
+            // What is on the form stays on it either way.
+            setTyped(writer);
+            saveWriter(e.target.checked ? writer : null);
+          }}
+          className="size-5"
+        />
+        {t("remember")}
+      </label>
       <div className="flex flex-wrap gap-3">
         <button
           type="button"

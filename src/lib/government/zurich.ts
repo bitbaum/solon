@@ -1,16 +1,25 @@
 /**
  * Dealing with the City and Canton of Zürich: every office, every service the
- * city takes online, and finding the right one from a person's own words.
- * Facts: src/lib/config/services/zurich/ (read from the authorities' own
- * pages by scripts/zurich-government.ts) and the tasks written out in
- * zurich-city.ts. Server only: the directory is a megabyte.
+ * city takes online, the dealings written out from start to finish, and
+ * finding the right one from a person's own words. Facts:
+ * src/lib/config/services/zurich/ (the directory read from the authorities'
+ * own pages by scripts/zurich-government.ts, the processes and profiles
+ * written from them). Server only: the directory is a megabyte.
  */
 import { createSearch } from "@bitbaum/searchkit";
 import { textIn } from "@/lib/config/services/types";
-import { ZURICH_CITY } from "@/lib/config/services/zurich-city";
 import { LABOUR_COURT, TENANCY_BOARD } from "@/lib/config/services/zurich/court-offices";
 import officesFile from "@/lib/config/services/zurich/offices.json";
 import type { CityService, Office } from "@/lib/config/services/zurich/parse";
+import {
+  EVENTS,
+  PROCESSES,
+  TOPICS,
+  type LifeEvent,
+  type Process,
+  type Topic,
+} from "@/lib/config/services/zurich/processes";
+import { SERVICE_OFFICES } from "@/lib/config/services/zurich/profiles";
 import servicesFile from "@/lib/config/services/zurich/services.json";
 import { SERVICE_TITLES_EN } from "@/lib/config/services/zurich/titles-en";
 import { everydayOf, type EverydayOffice } from "@/lib/law/ask/everyday";
@@ -27,9 +36,25 @@ const byCode = new Map(ZURICH_OFFICES.flatMap((o) => (o.code ? [[o.code, o] as c
 
 export const officeBySlug = (slug: string): Office | null => bySlug.get(slug) ?? null;
 export const officeOf = (service: CityService): Office | null =>
-  service.office ? (byCode.get(service.office) ?? null) : null;
+  service.office
+    ? (byCode.get(service.office) ?? null)
+    : officeBySlug(SERVICE_OFFICES[service.id] ?? "");
 export const servicesOf = (office: Office): CityService[] =>
-  office.code ? ZURICH_SERVICES.filter((s) => s.office === office.code) : [];
+  ZURICH_SERVICES.filter((s) => officeOf(s) === office);
+
+const byId = new Map(PROCESSES.map((p) => [p.id, p]));
+export const processById = (id: string): Process | null => byId.get(id) ?? null;
+export const processesOf = (office: Office): Process[] =>
+  PROCESSES.filter((p) => p.offices.includes(office.slug));
+export const eventById = (id: string): LifeEvent | null => EVENTS.find((e) => e.id === id) ?? null;
+/** The life events a process is a step of, so a reader sees what else belongs to it. */
+export const eventsWith = (id: string): LifeEvent[] =>
+  EVENTS.filter((e) => e.steps.some((s) => s.process === id));
+export const processPath = (id: string) => `${ZURICH_PATH}/do/${id}`;
+export const eventPath = (id: string) => `${ZURICH_PATH}/life/${id}`;
+/** The city's own online services for a process. */
+export const servicesFor = (process: Process): CityService[] =>
+  ZURICH_SERVICES.filter((s) => process.services?.includes(s.id));
 
 const FIRST_OFFICES: Record<EverydayOffice, string> = {
   "tenancy-board": TENANCY_BOARD,
@@ -58,16 +83,21 @@ export interface OfficeView {
   email: string | null;
   online: boolean;
 }
+/** A process as a row: enough to know it is the right one. */
 export interface TaskView {
   id: string;
   title: string;
-  office: string;
   body: string;
   fee: string | null;
   time: string | null;
-  links: { label: string; url: string }[];
+}
+export interface EventView {
+  id: string;
+  title: string;
+  lead: string;
 }
 export interface GovernmentFound {
+  events: EventView[];
   tasks: TaskView[];
   services: ServiceView[];
   offices: OfficeView[];
@@ -81,9 +111,11 @@ export function serviceView(s: CityService, locale: string): ServiceView {
     title: translated ?? s.title,
     official: translated ? s.title : null,
     description: s.description,
-    office: s.officeName
-      ? { name: office?.name ?? s.officeName, slug: office?.slug ?? null }
-      : null,
+    office: office
+      ? { name: office.name, slug: office.slug }
+      : s.officeName
+        ? { name: s.officeName, slug: null }
+        : null,
     login: s.login ?? null,
     formats: s.formats ?? null,
     links: s.links,
@@ -99,16 +131,24 @@ export const officeView = (o: Office): OfficeView => ({
   online: Boolean(o.filing?.length),
 });
 
-type Task = (typeof ZURICH_CITY.tasks)[number];
-const taskView = (t: Task, locale: string): TaskView => ({
-  id: t.id,
-  title: textIn(t.title, locale),
-  office: t.office,
-  body: textIn(t.body, locale),
-  fee: t.fee ? textIn(t.fee, locale) : null,
-  time: t.time ? textIn(t.time, locale) : null,
-  links: t.links.map((l) => ({ label: textIn(l.label, locale), url: l.url })),
+export const taskView = (p: Process, locale: string): TaskView => ({
+  id: p.id,
+  title: textIn(p.title, locale),
+  body: textIn(p.body, locale),
+  fee: p.fee ? textIn(p.fee, locale) : null,
+  time: p.time ? textIn(p.time, locale) : null,
 });
+export const eventView = (e: LifeEvent, locale: string): EventView => ({
+  id: e.id,
+  title: textIn(e.title, locale),
+  lead: textIn(e.lead, locale),
+});
+export const eventViews = (locale: string): EventView[] => EVENTS.map((e) => eventView(e, locale));
+export const processesByTopic = (locale: string): { topic: Topic; tasks: TaskView[] }[] =>
+  TOPICS.map((topic) => ({
+    topic,
+    tasks: PROCESSES.filter((p) => p.topic === topic).map((p) => taskView(p, locale)),
+  }));
 
 /** Built on the first search and kept: the lists change only with a deploy. */
 let searchers: ReturnType<typeof build> | null = null;
@@ -118,9 +158,15 @@ function build() {
     { name: "links", get: (s: CityService) => s.links.map((l) => l.label) },
   ];
   return {
-    // Not the text of a task: "Hund" is the start of its "hundred francs".
-    tasks: createSearch(ZURICH_CITY.tasks, {
-      fields: [{ name: "title", get: (t) => [t.title.en, t.title.de ?? ""] }],
+    // Not the text of a process: "Hund" is the start of its "hundred francs".
+    tasks: createSearch(PROCESSES, {
+      fields: [
+        { name: "title", get: (p) => [p.title.en, p.title.de ?? ""] },
+        { name: "words", get: (p) => p.words ?? "" },
+      ],
+    }),
+    events: createSearch(EVENTS, {
+      fields: [{ name: "title", get: (e) => [e.title.en, e.title.de ?? ""] }],
     }),
     services: createSearch(ZURICH_SERVICES, { fields: names }),
     // Descriptions are long and match by accident, so they are read only when no title fits.
@@ -148,7 +194,7 @@ export function findInZurich(typed: string, locale: string): GovernmentFound {
   searchers ??= build();
   const words = typed.slice(0, 200);
   const matter = words.replace(FILLER, " ").replace(/\s+/g, " ").trim();
-  if (matter.length < 2) return { tasks: [], services: [], offices: [] };
+  if (matter.length < 2) return { events: [], tasks: [], services: [], offices: [] };
   const queries = [
     ...new Set([matter, ...germanIdeas(words).flat()].filter((q) => q.trim().length > 1)),
   ];
@@ -170,7 +216,8 @@ export function findInZurich(typed: string, locale: string): GovernmentFound {
   };
   const engine = searchers;
   const every = { limit: 12, relax: false };
-  const tasks = run((q) => engine.tasks.search(q, every), 3);
+  const tasks = run((q) => engine.tasks.search(q, every), 5);
+  const events = run((q) => engine.events.search(q, every), 2);
   let services = run((q) => engine.services.search(q, every), 8);
   if (!services.length) services = run((q) => engine.described.search(q, every), 5);
   // Who hears a dispute with a landlord or an employer, then who a need belongs to, then names.
@@ -190,6 +237,7 @@ export function findInZurich(typed: string, locale: string): GovernmentFound {
     services = run((q) => engine.services.search(q, every), 5);
   }
   return {
+    events: events.map((e) => eventView(e, locale)),
     tasks: tasks.map((t) => taskView(t, locale)),
     services: services.map((s) => serviceView(s, locale)),
     offices: [...new Set([...known, ...offices])].slice(0, 8).map(officeView),

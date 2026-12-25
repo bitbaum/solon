@@ -8,6 +8,17 @@ one to read for the detail. Fixes get the same weight as features.
 
 ### Added
 
+- **Dealing with Zürich, from start to finish** (`/government/zurich`). Forty-seven things people do
+  with the authorities, each written out on the same card in English and German: whether it is for
+  you, what to have ready, the steps, the cost, the time, what happens next and what to do if they
+  say no, with the articles of law behind it. {#zurich-processes}
+- **Ten things that happen in a life**, from moving here to a death in the family, each with every
+  step in the order it is due. {#zurich-life}
+- **What each office is for.** Every office of the city and those of the canton people deal with say
+  in plain words what they do, when they are open, and everything you can do there. {#zurich-offices}
+- **Your file.** Keep your name and address for your letters, and follow what you sent: when an answer
+  is due, a date for your calendar, and a letter that asks where it stands. It stays in your browser;
+  this site never receives it. {#zurich-file}
 - **Zürich's government in one place** (`/government/zurich`). Say or type what you need, in English
   or German: the official form, how it is done, and the office. 167 services of the city that you can
   start online and 1,750 offices, courts, communes and institutions of the canton, each with its own

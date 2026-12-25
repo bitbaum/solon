@@ -2,7 +2,8 @@ import type { MetadataRoute } from "next";
 import { sql } from "drizzle-orm";
 import { LAW_AUTHORITIES } from "@/lib/config/law";
 import { db } from "@/lib/db/client";
-import { ZURICH_OFFICES } from "@/lib/government/zurich";
+import { EVENTS, PROCESSES } from "@/lib/config/services/zurich/processes";
+import { eventPath, processPath, ZURICH_OFFICES } from "@/lib/government/zurich";
 import { SITE } from "@/lib/law/site";
 
 export const dynamic = "force-dynamic";
@@ -28,6 +29,8 @@ export default async function sitemap(props: {
     return [
       { url: `${SITE}/law` },
       { url: `${SITE}/government/zurich` },
+      ...EVENTS.map((e) => ({ url: `${SITE}${eventPath(e.id)}` })),
+      ...PROCESSES.map((p) => ({ url: `${SITE}${processPath(p.id)}` })),
       ...ZURICH_OFFICES.map((o) => ({ url: `${SITE}/government/zurich/${o.slug}` })),
       { url: `${SITE}/law/ask` },
       { url: `${SITE}/law/errors` },

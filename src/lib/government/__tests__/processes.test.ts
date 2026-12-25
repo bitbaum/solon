@@ -1,0 +1,104 @@
+import { describe, expect, it } from "vitest";
+import {
+  EVENTS,
+  PROCESSES,
+  readOnOf,
+  REMEDIES,
+  TOPICS,
+} from "@/lib/config/services/zurich/processes";
+import {
+  PROFILED_OFFICES,
+  profileOf,
+  SERVICE_OFFICES,
+} from "@/lib/config/services/zurich/profiles";
+import type { TaskText } from "@/lib/config/services/types";
+import {
+  eventsWith,
+  officeBySlug,
+  officeOf,
+  processesByTopic,
+  processesOf,
+  servicesFor,
+  ZURICH_OFFICES,
+  ZURICH_SERVICES,
+} from "../zurich";
+
+const both = (text: TaskText) => Boolean(text.en.trim() && text.de?.trim());
+
+describe("the processes written out", () => {
+  it("has one address each, away from every office's", () => {
+    const ids = PROCESSES.map((p) => p.id);
+    expect(new Set(ids).size).toBe(ids.length);
+    expect(ids.length).toBeGreaterThanOrEqual(40);
+    // /do, /life and /mine are pages beside /[slug].
+    expect(["do", "life", "mine"].filter((slug) => officeBySlug(slug))).toEqual([]);
+  });
+
+  it.each(PROCESSES.map((p) => [p.id, p] as const))("%s is whole, in both languages", (_, p) => {
+    const texts = [p.title, p.body, p.who, p.fee, p.time, p.next, ...(p.bring ?? []), ...p.steps];
+    for (const text of texts) if (text) expect(both(text)).toBe(true);
+    expect(p.steps.length).toBeGreaterThan(0);
+    expect(TOPICS).toContain(p.topic);
+    expect(p.offices.length).toBeGreaterThan(0);
+    expect(p.offices.filter((slug) => !officeBySlug(slug))).toEqual([]);
+    expect(p.links.length).toBeGreaterThan(0);
+    for (const url of [p.source, ...p.links.map((l) => l.url)]) expect(url).toMatch(/^https:\/\//);
+    expect(servicesFor(p).length).toBe(p.services?.length ?? 0);
+    expect(readOnOf(p.id)).toMatch(/^2026-12-/);
+  });
+
+  it("says in both languages what to do when the answer is no", () => {
+    for (const r of Object.values(REMEDIES)) {
+      expect(both(r.text)).toBe(true);
+      expect(Boolean(r.rule) || Boolean(r.law?.length)).toBe(true);
+    }
+  });
+
+  it("puts every process under one topic", () => {
+    const shown = processesByTopic("en").flatMap((g) => g.tasks);
+    expect(shown.length).toBe(PROCESSES.length);
+    expect(processesByTopic("de").every((g) => g.tasks.length > 0)).toBe(true);
+  });
+});
+
+describe("life events", () => {
+  it("lead only to processes that exist, and say something at each step", () => {
+    expect(EVENTS.length).toBe(10);
+    const ids = new Set(PROCESSES.map((p) => p.id));
+    for (const event of EVENTS) {
+      expect(both(event.title) && both(event.lead)).toBe(true);
+      for (const s of event.steps) {
+        expect(both(s.when)).toBe(true);
+        expect(s.process ? ids.has(s.process) : Boolean(s.note && both(s.note))).toBe(true);
+      }
+    }
+    expect(eventsWith("kindergarten").map((e) => e.id)).toContain("having-a-baby");
+  });
+});
+
+describe("what an office is for", () => {
+  it("is told only of offices that exist, in both languages", () => {
+    expect(PROFILED_OFFICES.length).toBeGreaterThanOrEqual(100);
+    expect(PROFILED_OFFICES.filter((slug) => !officeBySlug(slug))).toEqual([]);
+    for (const slug of PROFILED_OFFICES) {
+      const profile = profileOf(slug)!;
+      expect(both(profile.does) && (!profile.hours || both(profile.hours)), slug).toBe(true);
+    }
+  });
+
+  it("is told of every office the city runs and every one a process names", () => {
+    const silent = ZURICH_OFFICES.filter(
+      (o) => (o.level === "city" || processesOf(o).length > 0) && !profileOf(o.slug),
+    ).map((o) => o.slug);
+    expect(silent).toEqual(["projektstab-stadtrat"]);
+  });
+
+  it("gives most online services an office", () => {
+    const ids = new Set(ZURICH_SERVICES.map((s) => s.id));
+    for (const [id, slug] of Object.entries(SERVICE_OFFICES)) {
+      expect(ids.has(id), id).toBe(true);
+      expect(officeBySlug(slug), slug).not.toBeNull();
+    }
+    expect(ZURICH_SERVICES.filter((s) => !officeOf(s)).length).toBeLessThan(39);
+  });
+});

@@ -3772,33 +3772,31 @@
   },
   "Government": {
     "title": "Zürich's government, in one place",
-    "lead": "Say what you need. You get the form, the office and how to reach it.",
+    "lead": "Say what you need, or what is happening in your life. You get every step, the form and the office.",
     "ask": "What do you need from the authorities?",
     "example": "For example: my landlord raised the rent",
     "examples": {
       "moving": "Moving house",
       "rent": "Rent increase",
       "childcare": "Childcare subsidy",
-      "building": "Building permit",
-      "dog": "Dog tax"
+      "dog": "Dog tax",
+      "job": "Lost my job"
     },
     "searching": "Searching…",
     "failed": "The search did not work. Please try again in a minute.",
     "for": "“{need}”",
     "nothing": "Nothing found for these words. Try the thing itself, such as “passport” or “parking card”, or look through the list below.",
     "tasks": "How it is done",
-    "services": "Do it online",
+    "services": "Do it online with the city",
     "offices": "Offices",
     "askLaw": "Ask what the law says",
     "changeRule": "Change the rule itself",
-    "fee": "Cost: {fee}",
-    "time": "Time: {time}",
     "formats": "Files accepted: {list}",
     "login": {
       "300": "You sign in with Mein Konto and AGOV, with a checked identity.",
       "400": "You sign in with Mein Konto and AGOV, with a checked identity and your AHV number."
     },
-    "browse": "{count} things you can start online with the city",
+    "browse": "{count} online forms of the city",
     "browseOffices": "Offices",
     "allOffices": "{count} offices, courts, communes and institutions of the canton can be found with the box above. These are the ones most people deal with.",
     "level": {
@@ -3821,7 +3819,9 @@
       "website": "Website",
       "filing": "Submitting something electronically",
       "filingLead": "The channels this office states for formal submissions. IncaMail and PrivaSphere are registered mail online; documents that need a signature need a qualified electronic one.",
-      "services": "What you can start online"
+      "services": "What you can start online",
+      "processes": "What you can do here",
+      "hours": "Open:"
     },
     "write": {
       "title": "Write to this office",
@@ -3837,7 +3837,72 @@
       "mail": "Open in email",
       "copied": "Copied.",
       "failed": "That did not work. Please try again.",
-      "formal": "For a request, an objection or anything with a deadline, sign the letter and send it by registered post, or use the office's electronic channel. Email is for questions."
-    }
+      "formal": "For a request, an objection or anything with a deadline, sign the letter and send it by registered post, or use the office's electronic channel. Email is for questions.",
+      "remember": "Remember my name and address on this device"
+    },
+    "events": "What belongs to it",
+    "life": "What is happening?",
+    "all": "Everything, step by step",
+    "topic": {
+      "home": "Home, moving and building",
+      "family": "Family, from birth to death",
+      "work": "Work",
+      "money": "Money, insurance and taxes",
+      "residence": "Permits and becoming Swiss",
+      "everyday": "Driving, dogs, passport and daily life",
+      "business": "Business and events",
+      "disputes": "Disputes: rent, money, debt"
+    },
+    "card": {
+      "time": "Time",
+      "cost": "Cost",
+      "office": "Who does it",
+      "who": "Is this for you?",
+      "bring": "What to have ready",
+      "steps": "Step by step",
+      "next": "What happens next",
+      "refused": "If they say no",
+      "offices": "The office",
+      "rule": "The rule behind it",
+      "partOf": "Part of:"
+    },
+    "sent": {
+      "title": "Sent it? Keep track of the answer",
+      "term": "This office says it answers within about {days} days.",
+      "noTerm": "The office states no time. We suggest asking after {days} days.",
+      "day": "Day you sent it",
+      "today": "Leave empty for today",
+      "office": "Which office",
+      "keep": "Keep it on this device",
+      "kept": "Kept on this device. If there is no answer by {date}, ask.",
+      "open": "See your file"
+    },
+    "mine": {
+      "title": "Your file",
+      "lead": "What you have sent, when an answer is due, and the name and address for your letters. Kept on this device only.",
+      "empty": "Follow what you send, fill in your address once",
+      "open": "{count, plural, one {# answer open} other {# answers open}}",
+      "late": "{count, plural, one {# answer is late} other {# answers are late}}",
+      "reading": "Opening your file…",
+      "cases": "What you are waiting for",
+      "none": "Nothing yet. On the page of anything you do with an authority, press “Keep it on this device” once you have sent it.",
+      "details": "Your details",
+      "detailsLead": "Every letter you write here starts with them.",
+      "save": "Save on this device",
+      "saved": "Saved.",
+      "sentOn": "Sent on {date}.",
+      "due": "Answer expected by {date}.",
+      "wasDue": "An answer was expected by {date}: time to ask.",
+      "answeredOn": "Answered on {date}.",
+      "ask": "Write to ask where it stands",
+      "calendar": "Put the date in my calendar",
+      "calendarTitle": "Ask about: {what}",
+      "answered": "I have the answer",
+      "reopen": "Still open",
+      "remove": "Remove",
+      "onDevice": "All of this is only in this browser. Clearing the browser's data deletes it, and no other device has it.",
+      "forget": "Delete everything here"
+    },
+    "notOfficialShort": "This site is not an authority. The offices' own pages are linked on each step."
   }
 }
