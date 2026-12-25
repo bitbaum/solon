@@ -203,10 +203,11 @@ export function aboutSubject(plan: WishPlan, hits: readonly ProvisionHit[]): Pro
   return about.sort((a, b) => matched(b) - matched(a) || first(a) - first(b));
 }
 
-export const ruleOf = (h: ProvisionHit): WishRule => ({
+/** A provision as it is shown: from shortly before the subject, so the part that matters is in sight. */
+export const ruleOf = (h: ProvisionHit, words: readonly string[]): WishRule => ({
   title: h.title ?? h.systematicNumber ?? "",
   heading: h.heading,
-  text: h.text.slice(0, 700),
+  text: passageOf(h.text, words, 90),
   actId: h.actId,
   path: h.path,
 });
@@ -268,6 +269,22 @@ const placeIn = (text: string) =>
 const LIMITED =
   /\b(medical\w*|therap\w*|treatment|patients?|prescri\w*|research|scientific|religious|certain|some|licen[cs]\w*|permits?|authori[sz]\w*|approv\w*|only|unless|except\w*|limited|restrict\w*|small amounts?|personal use)\b/i;
 
+/**
+ * What an English page may call the subject: the model's words for it, the law's own ("LSD" is the
+ * same in both), and a long name's single words. "Lysergic acid diethylamide" is in few sentences,
+ * and asked for by that alone, thirteen about LSD counted as none (2026-12-25).
+ */
+export const subjectWords = (plan: WishPlan): string[] => [
+  ...new Set(
+    [...plan.subject, ...plan.words].flatMap((w) => [
+      w,
+      ...w.split(/\s+/).filter((part) => part.length >= 5 && !COMMON.test(part)),
+    ]),
+  ),
+];
+const COMMON =
+  /^(?:laws?|legal\w*|rules?|rights?|state|public|national|federal|policy|people|country|system|freely|without|permission)$/i;
+
 /** The sentences that say most about the rule, across as many countries as the pages speak of. */
 export function sentencesAbout(pages: readonly Page[], subject: readonly string[]): Sentence[] {
   const found = pages.flatMap((page) => {
@@ -308,10 +325,10 @@ export function sentencesAbout(pages: readonly Page[], subject: readonly string[
 /** The second question: which of what was read answers the wish. */
 const PASSAGE = 400;
 /** The part of a provision around the subject: the Swiss ban names LSD after 330 characters. */
-export function passageOf(text: string, words: readonly string[]): string {
+export function passageOf(text: string, words: readonly string[], before = PASSAGE / 2): string {
   const low = text.toLowerCase();
   const at = words.map((w) => low.indexOf(stem(w))).find((i) => i >= 0) ?? 0;
-  const from = Math.max(0, Math.min(at - PASSAGE / 2, text.length - PASSAGE));
+  const from = Math.max(0, Math.min(at - before, text.length - PASSAGE));
   return `${from > 0 ? "… " : ""}${text.slice(from, from + PASSAGE)}`;
 }
 
@@ -365,6 +382,7 @@ export function choiceFrom(
   hits: readonly ProvisionHit[],
   sentences: readonly Sentence[],
   own: string,
+  words: readonly string[] = [],
 ): Choice | null {
   const raw = jsonIn(text);
   if (!raw) return null;
@@ -381,7 +399,7 @@ export function choiceFrom(
     return COUNTRY.test(all) && !names(all, own);
   };
   const choice = {
-    rules: rules.map(ruleOf),
+    rules: rules.map((h) => ruleOf(h, words)),
     ...(rules[0] ? { decides: rules[0].authority, why: clean(raw.why, 600) || undefined } : {}),
     found: rows(raw.here)
       .flatMap((id) => nth(id, "S", sentences) ?? [])

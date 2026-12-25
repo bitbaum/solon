@@ -6,8 +6,10 @@ import {
   passageOf,
   planFrom,
   planMessages,
+  ruleOf,
   sentencesAbout,
   sentencesOf,
+  subjectWords,
   surelyAbout,
 } from "../wish";
 
@@ -177,6 +179,10 @@ describe("what is chosen from what was read", () => {
     const text = `${"Betäubungsmittel sind verboten. ".repeat(20)}Lysergid (LSD 25) ebenso.`;
     expect(passageOf(text, ["Lysergid"])).toContain("LSD 25");
     expect(passageOf("kurz", ["Lysergid"])).toBe("kurz");
+    const long = `${"Rauchopium und Rückstände. ".repeat(20)}Lysergid ${"und seine Salze. ".repeat(40)}`;
+    expect(ruleOf({ ...hits[0]!, text: long }, ["Lysergid"]).text.indexOf("Lysergid")).toBeLessThan(
+      110,
+    );
   });
 
   it("shows a place with the sentence chosen for it", () => {
@@ -212,6 +218,15 @@ describe("what is chosen from what was read", () => {
 });
 
 describe("the sentences offered", () => {
+  it("are found by the law's word where the English name is long", () => {
+    const wish = plan({ words: ["LSD"], subject: ["lysergic acid diethylamide", "drug law"] });
+    expect(subjectWords(wish)).toEqual(
+      expect.arrayContaining(["LSD", "lysergic", "diethylamide", "drug law"]),
+    );
+    expect(subjectWords(wish)).not.toContain("law");
+    expect(sentencesAbout([page], subjectWords(wish)).length).toBeGreaterThan(0);
+  });
+
   it("come from no page that is about something else", () => {
     const text = "In Vietnam surrogacy has been allowed by the assembly since 2015.";
     const other = { ...page, title: "Surrogacy laws by country", text };
