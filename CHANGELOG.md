@@ -4,6 +4,27 @@ What changed for the people who use Solon, newest first. Every entry comes
 from a merged pull request in this repository; the number in brackets is the
 one to read for the detail. Fixes get the same weight as features.
 
+## 2026-12-25
+
+### Added
+
+- **Zürich's government in one place** (`/government/zurich`). Say or type what you need, in English
+  or German: the official form, how it is done, and the office. 167 services of the city that you can
+  start online and 1,750 offices, courts, communes and institutions of the canton, each with its own
+  page: contact, how it takes formal submissions electronically, and a letter you can write to it.
+  Read from what the city and the canton publish, and read again every month. {#zurich-government}
+
+### Fixed
+
+- **Everyday questions about rent, notice, work and debts go straight to the articles that settle
+  them.** "My landlord raised my rent, how long do I have?" was answered without the thirty days of
+  Art. 270b of the Code of Obligations. These questions no longer depend on what an AI model thinks
+  of, and in Zürich the answer names the office to turn to. {#everyday-law}
+- **Searching the law with English words** finds the German rule ("building permit" finds
+  Baubewilligung), and a search of common words no longer takes many seconds.
+- A vote day that has passed is no longer shown as the next one, and the law page says when the law
+  was read.
+
 ## 2026-12-24
 
 ### Added

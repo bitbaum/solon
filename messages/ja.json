@@ -81,7 +81,8 @@
       "changeRule": "ルールを変える",
       "myPlaces": "マイプレイス",
       "yourProfiles": "あなたのプロフィール",
-      "groups": "グループ"
+      "groups": "グループ",
+      "zurichGovernment": "チューリッヒの行政"
     },
     "desc": {
       "whatYouCanDo": "ここでできることすべてを、わかりやすい言葉で、始め方とともに",
@@ -141,7 +142,8 @@
       "changeRule": "住んでいる場所と変えたいことから、誰がどう決めるかを知る",
       "myPlaces": "お住まいとフォロー中の場所の新しい情報",
       "yourProfiles": "公の場で使う名前。1つでも複数でも",
-      "groups": "人々が自ら選んだ、それぞれのルールを持つコミュニティ"
+      "groups": "人々が自ら選んだ、それぞれのルールを持つコミュニティ",
+      "zurichGovernment": "必要な手続き、書式、窓口を一か所で"
     },
     "accountIntro": "Solonのアカウントがあれば、組織に参加し、提案し、投票できます。メールアドレスとパスワード、またはパスキーがあれば十分です。OrangeCatのアカウントをお持ちなら、ワンクリックでサインインできます。"
   },
@@ -1172,7 +1174,8 @@
       "held": "{places}地域の{acts}件の法令を、それぞれわかりやすい言葉で検索できます。",
       "allPlaces": "{count, plural, one {ほか # 地域} other {ほか # 地域}}",
       "regionsTitle": "州と市町村",
-      "regionsHint": "{count, plural, one {国の下位にある # 地域} other {国の下位にある # 地域}}"
+      "regionsHint": "{count, plural, one {国の下位にある # 地域} other {国の下位にある # 地域}}",
+      "readOn": "法令の読み取り日：{date}。"
     },
     "act": {
       "kicker": "法令",

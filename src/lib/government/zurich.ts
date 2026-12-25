@@ -1,0 +1,229 @@
+/**
+ * Dealing with the City and Canton of Zürich: every office, every service the
+ * city takes online, and finding the right one from a person's own words.
+ * Facts: src/lib/config/services/zurich/ (read from the authorities' own
+ * pages by scripts/zurich-government.ts) and the tasks written out in
+ * zurich-city.ts. Server only: the directory is a megabyte.
+ */
+import { createSearch } from "@bitbaum/searchkit";
+import { textIn } from "@/lib/config/services/types";
+import { ZURICH_CITY } from "@/lib/config/services/zurich-city";
+import { LABOUR_COURT, TENANCY_BOARD } from "@/lib/config/services/zurich/court-offices";
+import officesFile from "@/lib/config/services/zurich/offices.json";
+import type { CityService, Office } from "@/lib/config/services/zurich/parse";
+import servicesFile from "@/lib/config/services/zurich/services.json";
+import { SERVICE_TITLES_EN } from "@/lib/config/services/zurich/titles-en";
+import { everydayOf, type EverydayOffice } from "@/lib/law/ask/everyday";
+import { germanIdeas } from "@/lib/law/glossary";
+import { officesForNeed } from "./needs";
+
+export const ZURICH_OFFICES = officesFile.items as Office[];
+export const ZURICH_SERVICES = servicesFile.items as CityService[];
+export const ZURICH_READ_ON = officesFile.readOn;
+export const ZURICH_PATH = "/government/zurich";
+
+const bySlug = new Map(ZURICH_OFFICES.map((o) => [o.slug, o]));
+const byCode = new Map(ZURICH_OFFICES.flatMap((o) => (o.code ? [[o.code, o] as const] : [])));
+
+export const officeBySlug = (slug: string): Office | null => bySlug.get(slug) ?? null;
+export const officeOf = (service: CityService): Office | null =>
+  service.office ? (byCode.get(service.office) ?? null) : null;
+export const servicesOf = (office: Office): CityService[] =>
+  office.code ? ZURICH_SERVICES.filter((s) => s.office === office.code) : [];
+
+const FIRST_OFFICES: Record<EverydayOffice, string> = {
+  "tenancy-board": TENANCY_BOARD,
+  "labour-court": LABOUR_COURT,
+};
+/** The office that hears an everyday dispute first (law/ask/everyday.ts). */
+export const everydayOffice = (which: EverydayOffice): Office | null =>
+  ZURICH_OFFICES.find((o) => o.name === FIRST_OFFICES[which]) ?? null;
+
+/** A service as a reader sees it: the title they read, and the city's own when that is another. */
+export interface ServiceView {
+  id: string;
+  title: string;
+  official: string | null;
+  description: string;
+  office: { name: string; slug: string | null } | null;
+  login: 300 | 400 | null;
+  formats: string | null;
+  links: { label: string; url: string }[];
+}
+export interface OfficeView {
+  slug: string;
+  name: string;
+  within: string[];
+  phone: string | null;
+  email: string | null;
+  online: boolean;
+}
+export interface TaskView {
+  id: string;
+  title: string;
+  office: string;
+  body: string;
+  fee: string | null;
+  time: string | null;
+  links: { label: string; url: string }[];
+}
+export interface GovernmentFound {
+  tasks: TaskView[];
+  services: ServiceView[];
+  offices: OfficeView[];
+}
+
+export function serviceView(s: CityService, locale: string): ServiceView {
+  const translated = locale === "de" ? undefined : SERVICE_TITLES_EN[s.id];
+  const office = officeOf(s);
+  return {
+    id: s.id,
+    title: translated ?? s.title,
+    official: translated ? s.title : null,
+    description: s.description,
+    office: s.officeName
+      ? { name: office?.name ?? s.officeName, slug: office?.slug ?? null }
+      : null,
+    login: s.login ?? null,
+    formats: s.formats ?? null,
+    links: s.links,
+  };
+}
+
+export const officeView = (o: Office): OfficeView => ({
+  slug: o.slug,
+  name: o.name,
+  within: o.within,
+  phone: o.phone ?? null,
+  email: o.email ?? null,
+  online: Boolean(o.filing?.length),
+});
+
+type Task = (typeof ZURICH_CITY.tasks)[number];
+const taskView = (t: Task, locale: string): TaskView => ({
+  id: t.id,
+  title: textIn(t.title, locale),
+  office: t.office,
+  body: textIn(t.body, locale),
+  fee: t.fee ? textIn(t.fee, locale) : null,
+  time: t.time ? textIn(t.time, locale) : null,
+  links: t.links.map((l) => ({ label: textIn(l.label, locale), url: l.url })),
+});
+
+/** Built on the first search and kept: the lists change only with a deploy. */
+let searchers: ReturnType<typeof build> | null = null;
+function build() {
+  const names = [
+    { name: "title", get: (s: CityService) => [s.title, SERVICE_TITLES_EN[s.id] ?? ""] },
+    { name: "links", get: (s: CityService) => s.links.map((l) => l.label) },
+  ];
+  return {
+    // Not the text of a task: "Hund" is the start of its "hundred francs".
+    tasks: createSearch(ZURICH_CITY.tasks, {
+      fields: [{ name: "title", get: (t) => [t.title.en, t.title.de ?? ""] }],
+    }),
+    services: createSearch(ZURICH_SERVICES, { fields: names }),
+    // Descriptions are long and match by accident, so they are read only when no title fits.
+    described: createSearch(ZURICH_SERVICES, {
+      fields: [...names, { name: "description", get: (s) => s.description }],
+      prefix: "none",
+    }),
+    offices: createSearch(ZURICH_OFFICES, {
+      fields: [
+        { name: "name", get: (o) => o.name },
+        { name: "code", get: (o) => o.code },
+      ],
+      // The office a person deals with before a desk deep inside one, and the city's own first.
+      rank: (o) => (o.level === "city" ? 10 : 5) - o.within.length,
+    }),
+  };
+}
+
+/** Words that say nothing about the matter: "How do I get a …". Without them the matter is what is searched. */
+const FILLER =
+  /(?<!\p{L})(how|do|does|i|can|to|the|a|an|my|me|in|of|for|get|want|need|where|what|is|zurich|zürich|please|with|about|wie|kann|ich|einen|eine|ein|mein|meine|meinen|der|die|das|den|wo|was|ist|für|bitte|möchte|will|brauche|apply|order|meinem|muss|zu|zum|zur|there|should|this|that|have|has|was|am|i'm)(?!\p{L})/giu;
+
+/** What a person typed, as tasks, services and offices; a query in English is read in German too. */
+export function findInZurich(typed: string, locale: string): GovernmentFound {
+  searchers ??= build();
+  const words = typed.slice(0, 200);
+  const matter = words.replace(FILLER, " ").replace(/\s+/g, " ").trim();
+  if (matter.length < 2) return { tasks: [], services: [], offices: [] };
+  const queries = [
+    ...new Set([matter, ...germanIdeas(words).flat()].filter((q) => q.trim().length > 1)),
+  ];
+  const run = <T>(
+    search: (query: string) => readonly { item: T; index: number }[],
+    limit: number,
+  ): T[] => {
+    const lists = queries.map((q) => search(q));
+    const seen = new Set<number>();
+    const out: T[] = [];
+    for (let i = 0; out.length < limit && lists.some((l) => i < l.length); i++)
+      for (const l of lists) {
+        const hit = l[i];
+        if (!hit || seen.has(hit.index) || out.length >= limit) continue;
+        seen.add(hit.index);
+        out.push(hit.item);
+      }
+    return out;
+  };
+  const engine = searchers;
+  const every = { limit: 12, relax: false };
+  const tasks = run((q) => engine.tasks.search(q, every), 3);
+  let services = run((q) => engine.services.search(q, every), 8);
+  if (!services.length) services = run((q) => engine.described.search(q, every), 5);
+  // Who hears a dispute with a landlord or an employer, then who a need belongs to, then names.
+  const which = everydayOf(words)?.office;
+  const known = [
+    which ? everydayOffice(which) : null,
+    ...officesForNeed(words).map(officeBySlug),
+  ].filter((o): o is Office => o !== null);
+  // Names are matched as typed; the German words stand in only where no office is known for the need.
+  const offices = run(
+    (q) => (q === matter || (!known.length && q.length > 4) ? engine.offices.search(q, every) : []),
+    8,
+  );
+  if (!tasks.length && !services.length && !offices.length && !known.length) {
+    // Nothing for the whole sentence: each of its longer words by itself.
+    queries.splice(0, queries.length, ...matter.split(" ").filter((w) => w.length > 3));
+    services = run((q) => engine.services.search(q, every), 5);
+  }
+  return {
+    tasks: tasks.map((t) => taskView(t, locale)),
+    services: services.map((s) => serviceView(s, locale)),
+    offices: [...new Set([...known, ...offices])].slice(0, 8).map(officeView),
+  };
+}
+
+/** The city's services by the city's own topics, for a reader who would rather look than type. */
+export function servicesByTopic(locale: string): { topic: string; services: ServiceView[] }[] {
+  const topics = [...new Set(ZURICH_SERVICES.flatMap((s) => s.topics))].sort((a, b) =>
+    a.localeCompare(b, "de"),
+  );
+  return topics.map((topic) => ({
+    topic,
+    services: ZURICH_SERVICES.filter((s) => s.topics.includes(topic)).map((s) =>
+      serviceView(s, locale),
+    ),
+  }));
+}
+
+/** The offices to list on the page, by who runs them; every other one is found by searching. */
+export function officesByLevel(): { level: "city" | "canton" | "court"; offices: OfficeView[] }[] {
+  const pick = (test: (o: Office) => boolean) => ZURICH_OFFICES.filter(test).map(officeView);
+  return [
+    { level: "city", offices: pick((o) => o.level === "city") },
+    {
+      level: "canton",
+      offices: pick(
+        (o) =>
+          o.level === "canton" && o.within[0] === "Kantonale Verwaltung" && o.within.length <= 2,
+      ),
+    },
+    {
+      level: "court",
+      offices: pick((o) => o.level === "court" && o.within.length <= 1),
+    },
+  ];
+}

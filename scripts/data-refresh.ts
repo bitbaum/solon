@@ -56,6 +56,15 @@ export const GENERATORS: readonly Generator[] = [
     writes: ["data/law/plan.json"],
     why: "the plan for every country's law, keeping every choice a person made; after the world list",
   },
+  {
+    key: "zurich-government",
+    script: "zurich:government",
+    writes: [
+      "src/lib/config/services/zurich/offices.json",
+      "src/lib/config/services/zurich/services.json",
+    ],
+    why: "Zürich's offices and online services, from the canton and the city; needs nothing before it",
+  },
 ];
 
 const args = process.argv.slice(2);

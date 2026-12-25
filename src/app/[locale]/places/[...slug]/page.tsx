@@ -4,6 +4,7 @@ import { lineageFor } from "@/lib/config/world/lineage";
 import { cache } from "react";
 import { notFound, permanentRedirect } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { Link } from "@/i18n/navigation";
 import { getPathname, redirect } from "@/i18n/navigation";
 import { toLocale, type Locale } from "@/i18n/routing";
 import PlaceProfile from "@/components/places/place-profile";
@@ -152,6 +153,7 @@ export default async function PlacePage({ params }: { params: Params }) {
   const locale = toLocale(raw);
   setRequestLocale(locale);
   const t = await getTranslations({ locale, namespace: "Places" });
+  const site = await getTranslations({ locale, namespace: "Site" });
   const view = await load(slugPathOf(slug), locale);
   if (view) {
     // A path the place once had, or its pack root spelt with underscores: one URL per place.
@@ -230,7 +232,14 @@ export default async function PlacePage({ params }: { params: Params }) {
         tasks={(() => {
           const list = tasksFor(view.canonicalPath);
           return list ? (
-            <PlaceTasksList place={view.name} list={list} locale={locale} t={t} />
+            <>
+              <PlaceTasksList place={view.name} list={list} locale={locale} t={t} />
+              {view.canonicalPath?.startsWith("switzerland/zurich/") && (
+                <Link href="/government/zurich" className="btn-primary mt-4 min-h-11">
+                  {site("links.zurichGovernment")}
+                </Link>
+              )}
+            </>
           ) : null;
         })()}
         administration={(() => {

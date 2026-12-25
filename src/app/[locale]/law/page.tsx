@@ -64,6 +64,7 @@ export default async function LawPage({
       textHits={textHits}
       suggestion={found?.suggestion ?? null}
       places={placeTree(coverage.authorities)}
+      readOn={coverage.retrievedOn}
       t={t}
     />
   );

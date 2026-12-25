@@ -50,6 +50,8 @@ export const ASSISTANT_LIMITS = {
   profiles: 30,
   /** Inviting, asking to join, taking a seat and leaving. */
   belonging: 30,
+  /** Finding an office or a service: a search in memory, no model. */
+  government: 80,
 } as const;
 export const ASSISTANT_WINDOW_MS = 600_000;
 export type AssistantBucket = keyof typeof ASSISTANT_LIMITS;

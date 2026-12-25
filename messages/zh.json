@@ -81,7 +81,8 @@
       "changeRule": "改变一条规则",
       "myPlaces": "我的地方",
       "yourProfiles": "您的个人资料",
-      "groups": "团体"
+      "groups": "团体",
+      "zurichGovernment": "苏黎世政府"
     },
     "desc": {
       "whatYouCanDo": "这里的一切，用平实的语言说明，并告诉您从哪里开始",
@@ -141,7 +142,8 @@
       "changeRule": "说明您住在哪里、想改变什么；了解由谁决定、如何进行",
       "myPlaces": "您居住和关注的地方的新消息",
       "yourProfiles": "您公开发言时使用的名字，一个或多个",
-      "groups": "人们自愿选择的社群，各有自己的规则"
+      "groups": "人们自愿选择的社群，各有自己的规则",
+      "zurichGovernment": "您需要的事项、表格和办事机构，都在一处"
     },
     "accountIntro": "有了 Solon 账户，您就可以加入组织、提出提案和投票。只需一个电子邮件地址和密码，或一个通行密钥；如果您有 OrangeCat 账户，一键即可登录。"
   },
@@ -1172,7 +1174,8 @@
       "held": "来自 {places} 个地方的 {acts} 部法律，每部都可用平实的语言搜索。",
       "allPlaces": "{count, plural, one {另有#个地方} other {另有#个地方}}",
       "regionsTitle": "州、邦和市镇",
-      "regionsHint": "{count, plural, one {国家以下的#个地方} other {国家以下的#个地方}}"
+      "regionsHint": "{count, plural, one {国家以下的#个地方} other {国家以下的#个地方}}",
+      "readOn": "法律读取日期：{date}。"
     },
     "act": {
       "kicker": "法律",
