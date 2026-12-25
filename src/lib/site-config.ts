@@ -69,6 +69,7 @@ export const MENU: MenuSection[] = [
     href: "/places",
     children: [
       { key: "places", href: "/places" },
+      { key: "zurichGovernment", href: "/government/zurich" },
       { key: "myPlaces", href: "/my-places" },
       { key: "yourProfiles", href: "/profiles" },
       { key: "placesCompare", href: "/compare" },
@@ -124,6 +125,7 @@ export const SITE_SECTIONS: { key: SectionKey; children: NavLink[] }[] = [
     key: "places",
     children: [
       { key: "places", href: "/places" },
+      { key: "zurichGovernment", href: "/government/zurich" },
       { key: "myPlaces", href: "/my-places" },
       { key: "yourProfiles", href: "/profiles" },
       { key: "placesCompare", href: "/compare" },
@@ -316,6 +318,8 @@ const AMEND_ROUTES = [
 export const isTranslatedRoute = (pathname: string, locale?: Locale): boolean =>
   TRANSLATED_ROUTES.has(pathname) ||
   TRANSLATED_PREFIXES.some((prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`)) ||
+  // Zürich's authorities work in German; the page is in German and English.
+  (locale === "de" && pathname.startsWith("/government/")) ||
   (locale !== undefined &&
     AMEND_LOCALES.includes(locale) &&
     AMEND_ROUTES.some((route) => route.test(pathname)));

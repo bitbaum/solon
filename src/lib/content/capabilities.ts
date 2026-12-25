@@ -20,7 +20,7 @@ export const CAPABILITIES = {
   treasuryWatch: "available",
   languages: "available",
   governanceAgent: "inDevelopment",
-  admissionByVote: "planned",
+  admissionByVote: "available",
   charterByVote: "planned",
   mandates: "planned",
   bankLedger: "planned",

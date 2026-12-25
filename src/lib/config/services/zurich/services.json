@@ -1,0 +1,2601 @@
+{
+  "readOn": "2026-12-25",
+  "items": [
+    {
+      "id": "319",
+      "title": "Anmeldung zum Pre-College (MKZ)",
+      "description": "Das Pre-College der Musikschule Konservatorium Zürich (MKZ) bereitet Sie individuell auf ein Musikstudium vor. Sie können sich online anmelden.",
+      "topics": ["Bildung"],
+      "office": "MKZ",
+      "officeName": "Musikschule Konservatorium Zürich",
+      "login": 300,
+      "formats": ".pdf, .jpg, .jpeg, .png, .docx, .xlsx",
+      "links": [
+        {
+          "label": "Gesuch einreichen",
+          "url": "https://www.stadt-zuerich.ch/srv1023"
+        }
+      ]
+    },
+    {
+      "id": "221",
+      "title": "Anmerkungen im Grundbuch löschen lassen",
+      "description": "Als Wohnbauträgerschaft können Sie die Löschung von Anmerkungen zu Eigentumsbeschränkungen im Grundbuch beantragen.",
+      "topics": ["Planen & Bauen"],
+      "officeName": "Departementssekretariat FD",
+      "login": 300,
+      "formats": ".pdf",
+      "links": [
+        {
+          "label": "Gesuch einreichen",
+          "url": "https://www.stadt-zuerich.ch/srv1104"
+        }
+      ]
+    },
+    {
+      "id": "174",
+      "title": "Aufhebung eines Schutzraums beantragen",
+      "description": "Reichen Sie ein Gesuch um Aufhebung eines bestehenden Schutzraums ein.",
+      "topics": ["Planen & Bauen"],
+      "office": "SRZ",
+      "officeName": "Schutz und Rettung",
+      "login": 300,
+      "formats": ".pdf, .jpg, .png, .docx",
+      "links": [
+        {
+          "label": "Gesuch einreichen",
+          "url": "https://www.stadt-zuerich.ch/srv1190"
+        }
+      ]
+    },
+    {
+      "id": "132",
+      "title": "Aufnahme in das Stadtbürgerrecht",
+      "description": "Schweizer*innen haben die Möglichkeit, sich in Zürich einbürgern zu lassen. Dadurch bekommen Sie das Stadtbürgerrecht.",
+      "topics": ["Stadtleben"],
+      "office": "SKZ",
+      "officeName": "Stadtkanzlei",
+      "login": 300,
+      "formats": ".pdf, .jpeg, .png, .docx",
+      "links": [
+        {
+          "label": "Gesuch starten",
+          "url": "https://www.stadt-zuerich.ch/srv1005"
+        }
+      ]
+    },
+    {
+      "id": "135",
+      "title": "Ausschreibung & Bewerbung für Gastroflächen",
+      "description": "Hier finden Sie aktuelle Ausschreibungen für Gastroflächen der Stadt Zürich und reichen Ihre Bewerbung digital ein.",
+      "topics": ["Stadtleben", "Services für Organisationen"],
+      "office": "LSZ",
+      "officeName": "Liegenschaften",
+      "login": 300,
+      "formats": ".pdf, .jpg, .png, .docx, .xlsx",
+      "links": [
+        {
+          "label": "Gesuch einreichen",
+          "url": "https://www.stadt-zuerich.ch/srv1010"
+        }
+      ]
+    },
+    {
+      "id": "234",
+      "title": "Befristete Ausnahmen vom Kostenmietmodell beantragen",
+      "description": "Decken Ihre Mietzinseinnahmen die tatsächlichen Betriebs- oder Finanzierungskosten nicht? Dann können Sie eine befristete Ausnahme vom Kostenmietmodell beantragen.",
+      "topics": ["Planen & Bauen"],
+      "officeName": "Departementssekretariat FD",
+      "login": 300,
+      "formats": ".pdf, .jpg, .png, .docx, .xlsx",
+      "links": [
+        {
+          "label": "Gesuch einreichen",
+          "url": "https://www.stadt-zuerich.ch/srv1156"
+        }
+      ]
+    },
+    {
+      "id": "146",
+      "title": "Beitrag aus dem Mehrwertausgleichsfonds beantragen",
+      "description": "Sie planen ein städtebauliches Projekt, das der Allgemeinheit zugutekommt? Sie können dafür einen Beitrag aus dem Mehrwertausgleichsfonds beantragen.",
+      "topics": ["Services für Organisationen", "Steuern & Finanzen"],
+      "officeName": "Departementssekretariat HBD",
+      "login": 300,
+      "formats": ".pdf",
+      "links": [
+        {
+          "label": "Gesuch einreichen",
+          "url": "https://www.stadt-zuerich.ch/srv1068"
+        }
+      ]
+    },
+    {
+      "id": "232",
+      "title": "Beitrag aus dem Wohnraumfonds beantragen",
+      "description": "Als gemeinnützige Wohnbauträgerschaft können Sie finanzielle Beiträge für den Erwerb von Grundstücken oder Liegenschaften sowie für den Bau oder die Erneuerung von Wohnungen beantragen.",
+      "topics": ["Planen & Bauen"],
+      "officeName": "Departementssekretariat FD",
+      "login": 300,
+      "formats": ".pdf, .jpg, .jpeg, .png, .docx, .xlsx",
+      "links": [
+        {
+          "label": "Gesuch einreichen",
+          "url": "https://www.stadt-zuerich.ch/srv1144"
+        }
+      ]
+    },
+    {
+      "id": "144",
+      "title": "Beiträge zur Stadtverschönerung (Sonderrechnung Klöti-Waser)",
+      "description": "Planen Sie ein Projekt zur Verschönerung der Stadt Zürich? Dann können Sie einen finanziellen Beitrag aus der Sonderrechnung Klöti-Waser beantragen.",
+      "topics": ["Services für Organisationen", "Steuern & Finanzen"],
+      "officeName": "Departementssekretariat FD",
+      "login": 300,
+      "formats": ".pdf, .jpg, .png",
+      "links": [
+        {
+          "label": "Gesuch einreichen",
+          "url": "https://www.stadt-zuerich.ch/srv1048"
+        }
+      ]
+    },
+    {
+      "id": "143",
+      "title": "Beitragsmittel des Finanzdepartements",
+      "description": "Wenn Sie laute Baugeräte einsetzen oder Rammarbeiten durchführen möchten, können Sie eine Ausnahmebewilligung beantragen.",
+      "topics": ["Services für Organisationen", "Steuern & Finanzen"],
+      "officeName": "Departementssekretariat FD",
+      "login": 300,
+      "formats": ".pdf",
+      "links": [
+        {
+          "label": "Gesuch einreichen",
+          "url": "https://www.stadt-zuerich.ch/srv1047"
+        }
+      ]
+    },
+    {
+      "id": "153",
+      "title": "Beitragsverfügungen",
+      "description": "Sie möchten für ein Projekt eine finanzielle Unterstützung durch das Präsidialdepartement beantragen. Bitte wenden Sie sich an das Präsidialdepartement.",
+      "topics": ["Services für Organisationen", "Politik & Verwaltung"],
+      "officeName": "Departementssekretariat PRD",
+      "login": 300,
+      "formats": ".pdf",
+      "links": [
+        {
+          "label": "Zum Kontakt",
+          "url": "https://www.stadt-zuerich.ch/de/service/mein-konto/kontakte-allgemeine-gesuche.html"
+        }
+      ]
+    },
+    {
+      "id": "116",
+      "title": "Berufliche Vorsorge",
+      "description": "Als Mitarbeiter*in der Stadt Zürich oder eines angeschlossenen Unternehmens erhalten Sie auf dem Kundenportal der Pensionskasse Stadt Zürich (PKZH) einen Überblick über Ihre berufliche Vorsorge.",
+      "topics": ["Steuern & Finanzen", "Lebenslagen"],
+      "links": [
+        {
+          "label": "Kundenportal PKZH",
+          "url": "https://www.pkzh.ch/vt-web"
+        }
+      ]
+    },
+    {
+      "id": "107",
+      "title": "Betreibungsregisterauszug bestellen",
+      "description": "Bestellen Sie den Auszug aus dem Betreibungsregister",
+      "topics": ["Wohnen & Neu in Zürich", "Lebenslagen"],
+      "links": [
+        {
+          "label": "Auszug bestellen",
+          "url": "https://www.stadt-zuerich.ch/appl/basta"
+        }
+      ]
+    },
+    {
+      "id": "170",
+      "title": "Betreuungs- und Hilfsmittelzuschüsse für AHV-Rentner*innen beantragen",
+      "description": "Als AHV-Rentner*in mit Zusatzleistungen können Sie finanzielle Beiträge für Beziehen Sie eine AHV-Rente und Zusatzleistungen? Dann können Sie finanzielle Beiträge für Betreuung und Hilfsmittel beantragen, damit Sie möglichst lange selbstbestimmt zu Hause leben können.",
+      "topics": ["Lebenslagen"],
+      "office": "AZL",
+      "officeName": "Amt für Zusatzleistungen zur AHV/IV",
+      "login": 400,
+      "formats": ".pdf, .jpg, .png, .docx, .xlsx",
+      "links": [
+        {
+          "label": "Gesuch einreichen",
+          "url": "https://www.stadt-zuerich.ch/srv1119"
+        }
+      ]
+    },
+    {
+      "id": "336",
+      "title": "Bewilligungen Nutzung öffentlicher Grund für Sonderzwecke",
+      "description": "Wenn Sie ein Gesuch um Nutzung von öffentlichem Grund zu Sonderzwecken einreichen möchten, wenden Sie sich bitte an die Stadtpolizei.",
+      "topics": ["Stadtleben"],
+      "office": "STAPO",
+      "officeName": "Stadtpolizei",
+      "login": 300,
+      "formats": ".pdf, .jpeg, .jpg, .png",
+      "links": [
+        {
+          "label": "Zum Kontakt",
+          "url": "https://www.stadt-zuerich.ch/de/service/mein-konto/kontakte-allgemeine-gesuche.html"
+        }
+      ]
+    },
+    {
+      "id": "300",
+      "title": "Bewilligung für gemeinnützigen Strassenverkauf",
+      "description": "Planen Sie eine Sammelaktion oder einen gemeinnützigen Verkauf auf öffentlichem Grund? Prüfen Sie die Verfügbarkeit und reichen Sie Ihr Gesuch online ein.",
+      "topics": ["Stadtleben"],
+      "office": "STAPO",
+      "officeName": "Stadtpolizei",
+      "login": 300,
+      "formats": ".pdf, .jpg, .jpeg, .png",
+      "links": [
+        {
+          "label": "Gesuch einreichen",
+          "url": "https://www.stadt-zuerich.ch/srv1418"
+        }
+      ]
+    },
+    {
+      "id": "267",
+      "title": "Bewilligung für gewerbliche Arbeiten und Bauarbeiten ausserhalb der erlaubten Zeiten",
+      "description": "Um nachts, sonntags oder über Mittag lärmintensive Arbeiten ausführen zu dürfen, benötigen Sie eine Bewilligung. Hier finden Sie alle Informationen zur Einreichung Ihres Gesuchs.",
+      "topics": ["Stadtleben"],
+      "office": "STAPO",
+      "officeName": "Stadtpolizei",
+      "login": 300,
+      "formats": ".pdf, .jpg, .jpeg, .png",
+      "links": [
+        {
+          "label": "Gesuch einreichen",
+          "url": "https://www.stadt-zuerich.ch/srv1035"
+        }
+      ]
+    },
+    {
+      "id": "297",
+      "title": "Bewilligung lärmintensive Baumaschinen",
+      "description": "Für Baugeräte, die einen starken Lärm erzeugen und für Rammarbeiten ist eine Ausnahmebewilligung nötig. Hier finden Sie alle Voraussetzungen und Unterlagen.",
+      "topics": ["Stadtleben"],
+      "office": "STAPO",
+      "officeName": "Stadtpolizei",
+      "login": 300,
+      "formats": ".pdf, .jpeg, .jpg, .png",
+      "links": [
+        {
+          "label": "Gesuch einreichen",
+          "url": "https://www.stadt-zuerich.ch/srv1147"
+        }
+      ]
+    },
+    {
+      "id": "272",
+      "title": "Bewilligung Nutzung öffentlicher Grund für Liefer- / Leergut",
+      "description": "Für das Abstellen von Liefer-/Leergut auf öffentlichem Grund vor einem Betrieb braucht es eine Bewilligung. Hier finden Sie alle Informationen und das Gesuch.",
+      "topics": ["Stadtleben"],
+      "office": "STAPO",
+      "officeName": "Stadtpolizei",
+      "login": 300,
+      "formats": ".pdf, .jpeg, .jpg, .png",
+      "links": [
+        {
+          "label": "Gesuch einreichen",
+          "url": "https://www.stadt-zuerich.ch/srv1186"
+        }
+      ]
+    },
+    {
+      "id": "332",
+      "title": "Bewilligung politische Standaktion auf öffentlichem Grund",
+      "description": "Demonstrationen, Kundgebungen, Mahnwachen oder politische Standaktionen auf öffentlichem Grund brauchen eine Bewilligung. Jetzt Gesuch online einreichen.",
+      "topics": ["Stadtleben"],
+      "office": "STAPO",
+      "officeName": "Stadtpolizei",
+      "login": 300,
+      "formats": ".pdf",
+      "links": [
+        {
+          "label": "Gesuch einreichen",
+          "url": "https://www.stadt-zuerich.ch/de/stadtleben/veranstaltungen-und-bewilligungen/veranstaltungen/politische-veranstaltung-oeffentlicher-grund.html"
+        }
+      ]
+    },
+    {
+      "id": "305",
+      "title": "Bewilligung politische Veranstaltung auf öffentlichem Grund",
+      "description": "Demonstrationen, Kundgebungen, Mahnwachen oder politische Standaktionen auf öffentlichem Grund brauchen eine Bewilligung. Jetzt Gesuch online einreichen.",
+      "topics": ["Stadtleben"],
+      "office": "STAPO",
+      "officeName": "Stadtpolizei",
+      "login": 300,
+      "formats": ".pdf",
+      "links": [
+        {
+          "label": "Gesuch einreichen",
+          "url": "https://www.stadt-zuerich.ch/de/stadtleben/veranstaltungen-und-bewilligungen/veranstaltungen/politische-veranstaltung-oeffentlicher-grund.html"
+        }
+      ]
+    },
+    {
+      "id": "331",
+      "title": "Bewilligung Veranstaltung auf öffentlichem Grund",
+      "description": "Planen Sie eine Freizeitveranstaltung oder eine gewerbliche Veranstaltung auf öffentlichem Grund? Reichen Sie Ihr Bewilligungsgesuch jetzt online ein.",
+      "topics": ["Stadtleben"],
+      "office": "STAPO",
+      "officeName": "Stadtpolizei",
+      "login": 300,
+      "formats": ".pdf, .jpg, .jpeg, .png",
+      "links": [
+        {
+          "label": "Gesuch einreichen",
+          "url": "https://www.stadt-zuerich.ch/srv1403"
+        }
+      ]
+    },
+    {
+      "id": "301",
+      "title": "Bewilligung Winterlagerplatz Schiff",
+      "description": "Sie benötigen einen Winterlagerplatz für Ihr Schiff? Hier finden Sie alle Informationen und Unterlagen.",
+      "topics": ["Stadtleben"],
+      "office": "STAPO",
+      "officeName": "Stadtpolizei",
+      "login": 300,
+      "formats": ".pdf, .jpg, .jpeg, .png",
+      "links": [
+        {
+          "label": "Gesuch einreichen",
+          "url": "https://www.stadt-zuerich.ch/srv1163"
+        }
+      ]
+    },
+    {
+      "id": "93",
+      "title": "Dokumente bestellen: Familie",
+      "description": "Bestellen Sie verschiedene Dokumente zum Thema «Familie».",
+      "topics": ["Lebenslagen"],
+      "links": [
+        {
+          "label": "Familienausweis",
+          "url": "https://www.stadt-zuerich.ch/familienausweis"
+        },
+        {
+          "label": "Bestätigung einer Namenserklärung",
+          "url": "https://www.stadt-zuerich.ch/namenserklaerung"
+        }
+      ]
+    },
+    {
+      "id": "89",
+      "title": "Dokumente bestellen: Geburt",
+      "description": "Bestellen Sie verschiedene Dokumente zum Thema «Geburt».",
+      "topics": ["Lebenslagen"],
+      "links": [
+        {
+          "label": "Geburtsurkunde CIEC",
+          "url": "https://www.stadt-zuerich.ch/geburtsurkunde-international"
+        },
+        {
+          "label": "Bestätigung einer Kindsanerkennung",
+          "url": "https://www.stadt-zuerich.ch/bestaetigung-kindsanerkennung"
+        }
+      ]
+    },
+    {
+      "id": "95",
+      "title": "Dokumente bestellen: Nachlassregelung",
+      "description": "Bestellen Sie verschiedene Dokumente für die Nachlassregelung.",
+      "topics": ["Lebenslagen"],
+      "links": [
+        {
+          "label": "Ausweis über den registrierten Familienstand",
+          "url": "https://www.stadt-zuerich.ch/ausweis-familienstand"
+        },
+        {
+          "label": "Familienschein",
+          "url": "https://www.stadt-zuerich.ch/familienschein"
+        }
+      ]
+    },
+    {
+      "id": "91",
+      "title": "Dokumente bestellen: Partnerschaft und Ehe",
+      "description": "Bestellen Sie verschiedene Dokumente zum Thema «Partnerschaft und Ehe».",
+      "topics": ["Lebenslagen"],
+      "links": [
+        {
+          "label": "Eheurkunde CIEC",
+          "url": "https://www.stadt-zuerich.ch/eheurkunde"
+        },
+        {
+          "label": "Partnerschaftsurkunde",
+          "url": "https://www.stadt-zuerich.ch/partnerschaftsurkunde"
+        },
+        {
+          "label": "Nachweis einer Ehe",
+          "url": "https://www.stadt-zuerich.ch/nachweis-ehe"
+        },
+        {
+          "label": "Attest Scheidungsverfahren",
+          "url": "https://www.stadt-zuerich.ch/attest-scheidungsverfahren"
+        }
+      ]
+    },
+    {
+      "id": "90",
+      "title": "Dokumente bestellen: Tod",
+      "description": "Bestellen Sie verschiedene Dokumente zum Thema «Tod».",
+      "topics": ["Lebenslagen"],
+      "links": [
+        {
+          "label": "Todesurkunde",
+          "url": "https://www.stadt-zuerich.ch/todesurkunde"
+        },
+        {
+          "label": "Todesurkunde CIEC",
+          "url": "https://www.stadt-zuerich.ch/todesurkunde"
+        }
+      ]
+    },
+    {
+      "id": "92",
+      "title": "Dokumente bestellen: Wohnen in Zürich",
+      "description": "Bestellen Sie verschiedene Dokumente zum Thema «Wohnen in Zürich».",
+      "topics": ["Lebenslagen"],
+      "links": [
+        {
+          "label": "Abmeldebestätigung",
+          "url": "https://www.stadt-zuerich.ch/abmeldebestaetigung"
+        },
+        {
+          "label": "Aufenthaltsausweis",
+          "url": "https://www.stadt-zuerich.ch/aufenthaltsausweis"
+        },
+        {
+          "label": "Meldebestätigung Doppel",
+          "url": "https://www.stadt-zuerich.ch/meldebestaetigung-doppel"
+        },
+        {
+          "label": "Wohnsitzattest kurz",
+          "url": "https://www.stadt-zuerich.ch/wohnsitzattest-kurz"
+        },
+        {
+          "label": "Wohnsitzattest lang",
+          "url": "https://www.stadt-zuerich.ch/wohnsitzattest-lang"
+        },
+        {
+          "label": "Wohnsitzbestätigung",
+          "url": "https://www.stadt-zuerich.ch/wohnsitzbestaetigung"
+        }
+      ]
+    },
+    {
+      "id": "94",
+      "title": "Dokumente bestellen: zur Person",
+      "description": "Bestellen Sie verschiedene Dokumente zu Ihrer Person.",
+      "topics": ["Lebenslagen"],
+      "links": [
+        {
+          "label": "Heimatschein",
+          "url": "https://www.stadt-zuerich.ch/heimatschein"
+        },
+        {
+          "label": "Personenstandsausweis für Schweizer Staatsangehörige",
+          "url": "https://www.stadt-zuerich.ch/personenstandsausweis"
+        },
+        {
+          "label": "Bürgerrechtsnachweis für Schweizer Staatsangehörige",
+          "url": "https://www.stadt-zuerich.ch/buergerrechtsnachweis"
+        },
+        {
+          "label": "Namensnachweis",
+          "url": "https://www.stadt-zuerich.ch/namensnachweis"
+        },
+        {
+          "label": "Handlungsfähigkeitszeugnis",
+          "url": "https://www.stadt-zuerich.ch/handlungsfaehigkeitszeugnis"
+        }
+      ]
+    },
+    {
+      "id": "253",
+      "title": "Eingabe an Steueramt aussersteuerrechtliche Verfahren (insb. i. Zhg. mit Gebührenverfahren)",
+      "description": "Für Gesuche zu aussersteuerrechtlichen Verfahren wenden Sie sich bitte direkt an das Steueramt.",
+      "topics": ["Lebenslagen"],
+      "office": "SST",
+      "officeName": "Steueramt",
+      "login": 400,
+      "formats": ".pdf",
+      "links": [
+        {
+          "label": "Zum Kontakt",
+          "url": "https://www.stadt-zuerich.ch/de/service/mein-konto/kontakte-allgemeine-gesuche.html"
+        }
+      ]
+    },
+    {
+      "id": "222",
+      "title": "Einreichung von Dokumenten zur Mietzinsfestsetzung bei Bau, Erwerb und Erneuerung",
+      "description": "Sie bauen, kaufen oder investieren wertvermehrend? Reichen Sie hier die Dokumente für die Mietzinsfestsetzung ein.",
+      "topics": ["Planen & Bauen"],
+      "officeName": "Departementssekretariat FD",
+      "login": 300,
+      "formats": ".pdf, .docx, .xlsx",
+      "links": [
+        {
+          "label": "Gesuch einreichen",
+          "url": "https://www.stadt-zuerich.ch/srv1105"
+        }
+      ]
+    },
+    {
+      "id": "225",
+      "title": "Einreichung von Dokumenten zur Trägerschaftskontrolle unterstützter Wohnbauträgerschaft",
+      "description": "Als von der Stadt Zürich unterstützte gemeinnützige Wohnbauträgerschaft müssen Sie jährlich Unterlagen für die Trägerschaftskontrolle einreichen.",
+      "topics": ["Planen & Bauen"],
+      "officeName": "Departementssekretariat FD",
+      "login": 300,
+      "formats": ".pdf, .xlsx",
+      "links": [
+        {
+          "label": "Gesuch einreichen",
+          "url": "https://www.stadt-zuerich.ch/srv1108"
+        }
+      ]
+    },
+    {
+      "id": "142",
+      "title": "Einsprache gegen eine Planauflage gemäss WsG",
+      "description": "Hier können Sie Einsprachen gegen Gesuche und Projekte gemäss § 30 und § 90 Wassergesetz (WsG) online einreichen.",
+      "topics": ["Umwelt & Energie", "Planen & Bauen"],
+      "office": "TAZ",
+      "officeName": "Tiefbauamt",
+      "login": 300,
+      "formats": ".pdf",
+      "links": [
+        {
+          "label": "Gesuch einreichen",
+          "url": "https://www.stadt-zuerich.ch/srv1044"
+        }
+      ]
+    },
+    {
+      "id": "259",
+      "title": "Einsprache gegen eine Verfügung betreffend Betreuungs- und Hilfsmittelzuschüsse",
+      "description": "Wenn Sie Einsprache gegen eine Verfügung betreffend Betreuungs- und Hilfsmittelzuschüsse erheben möchten, wenden Sie sich bitte an das Amt für Zusatzleistungen zur AHV/IV.",
+      "topics": ["Lebenslagen"],
+      "office": "AZL",
+      "officeName": "Amt für Zusatzleistungen zur AHV/IV",
+      "login": 400,
+      "formats": ".pdf, .jpg, .png, .docx, .xlsx",
+      "links": [
+        {
+          "label": "Zum Kontakt",
+          "url": "https://www.stadt-zuerich.ch/de/service/mein-konto/kontakte-allgemeine-gesuche.html"
+        }
+      ]
+    },
+    {
+      "id": "141",
+      "title": "Einsprache gegen ein Strassenbauprojekt",
+      "description": "Sind Sie mit einem öffentlich aufgelegten Strassenbauprojekt nicht einverstanden? Sie können dagegen Einsprache erheben.",
+      "topics": ["Planen & Bauen"],
+      "office": "TAZ",
+      "officeName": "Tiefbauamt",
+      "login": 300,
+      "formats": ".pdf",
+      "links": [
+        {
+          "label": "Gesuch einreichen",
+          "url": "https://www.stadt-zuerich.ch/srv1039"
+        }
+      ]
+    },
+    {
+      "id": "304",
+      "title": "Einsprache gegen Zuteilungsentscheid",
+      "description": "Wenn Sie mit dem Zuteilungsentscheid nicht einverstanden sind, können Sie unter «weitere Gesuche an die Kreisschulbehörde» Einsprache einlegen.",
+      "topics": ["Bildung"],
+      "office": "KSB",
+      "officeName": "Kreisschulbehörde",
+      "login": 300,
+      "formats": ".jpg, .pdf",
+      "links": [
+        {
+          "label": "Gesuch einreichen",
+          "url": "https://www.stadt-zuerich.ch/srv1443"
+        }
+      ]
+    },
+    {
+      "id": "88",
+      "title": "Ein- und Auszüge melden (Drittmeldepflicht)",
+      "description": "Melden Sie die Ein- und Auszüge Ihrer Mieter*innen und Logisnehmer*innen online.",
+      "topics": ["Lebenslagen"],
+      "links": [
+        {
+          "label": "Ein-/Auszug melden",
+          "url": "https://www.stadt-zuerich.ch/drittmeldepflicht"
+        }
+      ]
+    },
+    {
+      "id": "131",
+      "title": "Entlassung aus dem Stadtbürgerrecht",
+      "description": "Möchten Sie auf das Stadtbürgerrecht von Zürich verzichten? Informieren Sie sich über die Voraussetzungen und reichen Sie Ihr Gesuch ein.",
+      "topics": ["Stadtleben"],
+      "office": "SKZ",
+      "officeName": "Stadtkanzlei",
+      "login": 300,
+      "formats": ".pdf, .jpg, .png",
+      "links": [
+        {
+          "label": "Gesuch starten",
+          "url": "https://www.stadt-zuerich.ch/srv1001"
+        }
+      ]
+    },
+    {
+      "id": "74",
+      "title": "E-Vermietung",
+      "description": "Freie städtische Wohnungen ansehen und Interesse anmelden – Besichtigungstermine werden nach dem Zufallsprinzip vergeben.",
+      "topics": ["Wohnen & Neu in Zürich", "Lebenslagen"],
+      "links": [
+        {
+          "label": "Wohnung finden",
+          "url": "https://vermietungen.stadt-zuerich.ch/stzh-public-object-list"
+        }
+      ]
+    },
+    {
+      "id": "97",
+      "title": "ewz-Services für Geschäftskunden",
+      "description": "Sehen Sie die Rechnungen, Stammdaten und Zugriffe zu Ihrem Unternehmen ein und pflegen Sie diese je nach Berechtigung.",
+      "topics": ["Services für Organisationen", "Umwelt & Energie", "Wohnen & Neu in Zürich"],
+      "links": [
+        {
+          "label": "Mein ewz",
+          "url": "https://www.ewz.ch/de/mein-ewz-uebersicht-b2b.html"
+        },
+        {
+          "label": "Störungsmeldungen per SMS",
+          "url": "https://www.ewz.ch/st%C3%B6rung"
+        }
+      ]
+    },
+    {
+      "id": "44",
+      "title": "ewz-Services für Privatkunden",
+      "description": "Nutzen Sie ewz-Services: Sehen Sie sich Ihre ewz-Rechnungen an, stellen Sie der Umwelt zuliebe auf Mail-Rechnung um oder wählen Sie Ihren bevorzugten Kommunikationskanal pro Themenbereich.",
+      "topics": ["Umwelt & Energie", "Wohnen & Neu in Zürich", "Lebenslagen"],
+      "links": [
+        {
+          "label": "Mein ewz & E-Mail Rechnung aktivieren",
+          "url": "https://www.ewz.ch/meinewz"
+        },
+        {
+          "label": "Naturstrom bestellen",
+          "url": "https://www.ewz.ch/stromprodukte"
+        },
+        {
+          "label": "Störungsmeldung per SMS",
+          "url": "https://www.ewz.ch/st%C3%B6rung"
+        }
+      ]
+    },
+    {
+      "id": "78",
+      "title": "Ferienangebote für Kinder anzeigen",
+      "description": "Die soziokulturellen Institutionen bieten für Kinder und Jugendliche abwechslungsreiche Ferienaktivitäten an. Entdecken Sie das Angebot.",
+      "topics": ["Stadtleben", "Bildung"],
+      "links": [
+        {
+          "label": "Angebot anzeigen",
+          "url": "https://www.stadt-zuerich.ch/ferienangebote-fuer-kinder"
+        }
+      ]
+    },
+    {
+      "id": "168",
+      "title": "Förderangebot Kooperationen",
+      "description": "Möchten Sie Unterstützung für ein Klima- oder Umweltprojekt beantragen? Antragsformular ausfüllen und Gesuch einreichen.",
+      "topics": ["Umwelt & Energie"],
+      "office": "UGZ",
+      "officeName": "Umwelt- und Gesundheitsschutz",
+      "login": 300,
+      "formats": ".pdf, .jpg, .jpeg, .png, .docx, .xlsx",
+      "links": [
+        {
+          "label": "Gesuch einreichen",
+          "url": "https://www.stadt-zuerich.ch/srv1114"
+        }
+      ]
+    },
+    {
+      "id": "145",
+      "title": "Formelle Eingaben an das Stadtspital Zürich",
+      "description": "Möchten Sie eine Verfügung zu Gebühren (Höhe, Reduktion oder Erlass) erhalten, ein Gesuch stellen oder ein anderes Verwaltungsverfahren starten? Dies können Sie hier tun.",
+      "topics": ["Gesundheit"],
+      "office": "STZ",
+      "officeName": "Stadtspital Zürich",
+      "login": 300,
+      "formats": ".pdf",
+      "links": [
+        {
+          "label": "Gesuch einreichen",
+          "url": "https://www.stadt-zuerich.ch/srv1060"
+        }
+      ]
+    },
+    {
+      "id": "81",
+      "title": "Fort- und Weiterbildung im Gesundheitswesen",
+      "description": "Entdecken Sie das umfangreiche Bildungsangebot und Fach-Foren am Schulungszentrum Gesundheit Zürich.",
+      "topics": ["Bildung"],
+      "links": [
+        {
+          "label": "Angebot anzeigen",
+          "url": "https://www.stadt-zuerich.ch/appl/pflegekurse"
+        }
+      ]
+    },
+    {
+      "id": "83",
+      "title": "Für Marktplatzverlosung anmelden",
+      "description": "Melden Sie sich für die Teilnahme an der Verlosung für einen Flohmarktstand am Bürkliplatz an.",
+      "topics": ["Stadtleben"],
+      "links": [
+        {
+          "label": "Anmeldung starten",
+          "url": "https://www.stadt-zuerich.ch/appl/marvel"
+        }
+      ]
+    },
+    {
+      "id": "171",
+      "title": "Gesuch Lautsprecher im Freien",
+      "description": "Informieren Sie sich über die Bewilligung für das Betreiben eines Lautsprechers im Freien auf privatem oder öffentlichem Grund und reichen Sie ein Gesuch ein.",
+      "topics": ["Stadtleben"],
+      "office": "STAPO",
+      "officeName": "Stadtpolizei",
+      "login": 300,
+      "formats": ".pdf, .png, .jpg, .jpeg",
+      "links": [
+        {
+          "label": "Zu Infos und Gesuch",
+          "url": "https://www.stadt-zuerich.ch/srv1146"
+        }
+      ]
+    },
+    {
+      "id": "124",
+      "title": "Gesuch Patent Klein- und Mittelverkauf",
+      "description": "Informieren Sie sich über die Bewilligung für ein Patent für Klein- und Mittelverkaufsbetriebe, falls Sie Alkohol und/oder Spirituosen in Verkaufsgeschäften oder online verkaufen möchten und reichen Sie ein Gesuch ein.",
+      "topics": ["Stadtleben"],
+      "office": "STAPO",
+      "officeName": "Stadtpolizei",
+      "login": 300,
+      "formats": ".pdf, .png, .jpg, .jpeg",
+      "links": [
+        {
+          "label": "Zu Infos und Gesuch",
+          "url": "https://www.stadt-zuerich.ch/srv1424"
+        }
+      ]
+    },
+    {
+      "id": "172",
+      "title": "Gesuch Pflanzenbehälter",
+      "description": "Informieren Sie sich über die Bewilligung für das Aufstellen von Pflanzenbehältern auf öffentlichem Grund und reichen Sie ein Gesuch ein.",
+      "topics": ["Stadtleben"],
+      "office": "STAPO",
+      "officeName": "Stadtpolizei",
+      "login": 300,
+      "formats": ".pdf, .jpeg, .jpg, .png",
+      "links": [
+        {
+          "label": "Zu Infos und Gesuch",
+          "url": "https://www.stadt-zuerich.ch/srv1162"
+        }
+      ]
+    },
+    {
+      "id": "334",
+      "title": "Gesuch Sonderrechnung SPD",
+      "description": "Wenn Sie ein Gesuch bezüglich Sonderrechung SPD einreichen möchten, kontaktieren Sie bitte die Schulgesundheitsdienste.",
+      "topics": ["Gesundheit"],
+      "office": "SG",
+      "officeName": "Schulgesundheitsdienste",
+      "login": 400,
+      "formats": ".pdf, .jpg, .png, .docx",
+      "links": [
+        {
+          "label": "Zum Kontakt",
+          "url": "https://www.stadt-zuerich.ch/de/service/mein-konto/kontakte-allgemeine-gesuche.html"
+        }
+      ]
+    },
+    {
+      "id": "72",
+      "title": "Gesuch Standaktion einreichen",
+      "description": "Reichen Sie ein Gesuch um Bewilligung politischer, religiöser oder gemeinnütziger Standaktionen ein.",
+      "topics": ["Stadtleben"],
+      "links": [
+        {
+          "label": "Religiöse Standaktion",
+          "url": "https://www.stadt-zuerich.ch/appl/besys/pages/standreligioes/bewilligungsinhaber.xhtml"
+        },
+        {
+          "label": "Politische Standaktion",
+          "url": "https://www.stadt-zuerich.ch/appl/besys/pages/standpolitisch/bewilligungsinhaber.xhtml"
+        },
+        {
+          "label": "Gemeinnützige Standaktion",
+          "url": "https://www.stadt-zuerich.ch/srv1418"
+        }
+      ]
+    },
+    {
+      "id": "313",
+      "title": "Gesuch über Schulwegerleichterung für Schülerinnen und Schüler",
+      "description": "Benötigt Ihr Kind Unterstützung auf dem Schulweg? Beantragen Sie eine Schulwegerleichterung unter «Weitere Gesuche an die Kreisschulbehörde».",
+      "topics": ["Bildung"],
+      "office": "KSB",
+      "officeName": "Kreisschulbehörde",
+      "login": 300,
+      "formats": ".jpg, .pdf",
+      "links": [
+        {
+          "label": "Gesuch einreichen",
+          "url": "https://www.stadt-zuerich.ch/srv1471"
+        }
+      ]
+    },
+    {
+      "id": "328",
+      "title": "Gesuch um Arbeitsmarktstipendien",
+      "description": "Anhand Ihrer Angaben prüft das Laufbahnzentrum Ihren Anspruch auf Arbeitsmarktstipendien.",
+      "topics": ["Bildung"],
+      "office": "LBZ",
+      "officeName": "Laufbahnzentrum",
+      "login": 300,
+      "formats": ".pdf",
+      "links": [
+        {
+          "label": "Gesuch einreichen",
+          "url": "https://www.stadt-zuerich.ch/de/bildung/berufsberatung-laufbahnberatung/stipendien/arbeitsmarktstipendien.html"
+        }
+      ]
+    },
+    {
+      "id": "320",
+      "title": "Gesuch um Aufnahme in das Förderprogramm II oder III",
+      "description": "Die Förderprogramme II und III ermöglichen musikalisch besonders begabten Kindern und Jugendlichen eine vertiefte musikalische Ausbildung. Hier können Sie Ihr Kind für das Eignungsvorspiel anmelden.",
+      "topics": ["Bildung"],
+      "office": "MKZ",
+      "officeName": "Musikschule Konservatorium Zürich",
+      "login": 300,
+      "formats": ".pdf, .jpg, .png, .docx, .xlsx",
+      "links": [
+        {
+          "label": "Gesuch einreichen",
+          "url": "https://www.stadt-zuerich.ch/srv1113"
+        }
+      ]
+    },
+    {
+      "id": "318",
+      "title": "Gesuch um Aufnahme in das Förderprogramm I MKZ",
+      "description": "Das Förderprogramm I ermöglicht Schüler*innen, sich intensiver mit Musik zu beschäftigen. Melden Sie Ihr Kind für das Eignungsvorspiel an.",
+      "topics": ["Bildung"],
+      "office": "MKZ",
+      "officeName": "Musikschule Konservatorium Zürich",
+      "login": 300,
+      "formats": ".pdf, .jpg, .png, .docx, .xlsx",
+      "links": [
+        {
+          "label": "Gesuch einreichen",
+          "url": "https://www.stadt-zuerich.ch/srv1002"
+        }
+      ]
+    },
+    {
+      "id": "329",
+      "title": "Gesuch um Ausbildungsbeiträge",
+      "description": "Anhand Ihrer Angaben prüft das Laufbahnzentrum Ihren Anspruch auf Ausbildungsbeiträge.",
+      "topics": ["Bildung"],
+      "office": "LBZ",
+      "officeName": "Laufbahnzentrum",
+      "login": 300,
+      "formats": ".pdf",
+      "links": [
+        {
+          "label": "Gesuch einreichen",
+          "url": "https://www.stadt-zuerich.ch/de/bildung/berufsberatung-laufbahnberatung/stipendien/ausbildungsstipendien.html"
+        }
+      ]
+    },
+    {
+      "id": "164",
+      "title": "Gesuch um Beitrag an Entlastungsangebote und die Akut- und Übergangspflege",
+      "description": "Beiträge stellen sicher, dass Personen mit wenig finanziellen Mitteln einen zeitlich begrenzten Heimaufenthalt in Anspruch nehmen können.",
+      "topics": ["Lebenslagen"],
+      "office": "AZL",
+      "officeName": "Amt für Zusatzleistungen zur AHV/IV",
+      "login": 400,
+      "formats": ".pdf, .jpg, .png, .docx, .xlsx",
+      "links": [
+        {
+          "label": "Gesuch einreichen",
+          "url": "https://www.stadt-zuerich.ch/srv1075"
+        }
+      ]
+    },
+    {
+      "id": "216",
+      "title": "Gesuch um Bestätigung der Standortbewilligung",
+      "description": "Sie wollen eine Garagennummer beim Strassenverkehrsamt des Kantons Zürich beantragen und benötigen dafür eine Bestätigung des Standorts? Hier können Sie Ihre Anfrage an das Amt für Baubewilligungen stellen.",
+      "topics": ["Planen & Bauen"],
+      "office": "AFB",
+      "officeName": "Amt für Baubewilligungen",
+      "login": 300,
+      "formats": ".pdf",
+      "links": [
+        {
+          "label": "Gesuch einreichen",
+          "url": "https://www.stadt-zuerich.ch/srv1083"
+        }
+      ]
+    },
+    {
+      "id": "217",
+      "title": "Gesuch um Bestätigung Stockwerkeigentumsbegründung",
+      "description": "Sie möchten beim Grundbuchamt Stockwerkeigentum begründen? Hier beantragen Sie die dafür benötigte Bestätigung des Amts für Baubewilligungen.",
+      "topics": ["Planen & Bauen"],
+      "office": "AFB",
+      "officeName": "Amt für Baubewilligungen",
+      "login": 300,
+      "formats": ".pdf",
+      "links": [
+        {
+          "label": "Gesuch einreichen",
+          "url": "https://www.stadt-zuerich.ch/srv1129"
+        }
+      ]
+    },
+    {
+      "id": "274",
+      "title": "Gesuch um Betriebsbeiträge",
+      "description": "Wenn Sie Betriebsbeiträge für Ihre Kulturinstitution beantragen möchten, wenden Sie sich an die Dienstabteilung Kultur.",
+      "topics": ["Stadtleben"],
+      "office": "KTR",
+      "officeName": "Kultur",
+      "login": 300,
+      "formats": ".pdf",
+      "links": [
+        {
+          "label": "Gesuch einreichen",
+          "url": "https://www.stadt-zuerich.ch/de/stadtleben/kultur/kultur-foerdern/uebersicht-foerdermassnahmen.html"
+        }
+      ]
+    },
+    {
+      "id": "265",
+      "title": "Gesuch um Bewilligung einer Beförderungsanlage",
+      "description": "Beantragen Sie hier eine Bewilligung für Aufzüge, Rolltreppen und ähnliche Anlagen.",
+      "topics": ["Planen & Bauen"],
+      "office": "AFB",
+      "officeName": "Amt für Baubewilligungen",
+      "login": 300,
+      "formats": ".pdf",
+      "links": [
+        {
+          "label": "Gesuch einreichen",
+          "url": "https://www.stadt-zuerich.ch/srv1082"
+        }
+      ]
+    },
+    {
+      "id": "219",
+      "title": "Gesuch um Bewilligung einer Entwässerung",
+      "description": "Baustellen müssen Auflagen zur Entwässerung erfüllen. Hier finden Sie das Gesuchsformular.",
+      "topics": ["Planen & Bauen"],
+      "office": "ERZ",
+      "officeName": "Entsorgung + Recycling",
+      "login": 300,
+      "formats": ".pdf, .jpg, .png, .xlsx, .docx",
+      "links": [
+        {
+          "label": "Gesuch einreichen",
+          "url": "https://www.stadt-zuerich.ch/srv1040"
+        }
+      ]
+    },
+    {
+      "id": "169",
+      "title": "Gesuch um Bewilligung für eine Kita oder einen privaten Hort",
+      "description": "Möchten Sie eine Kita oder einen privaten Hort eröffnen? Sie können eine Betriebsbewilligung beantragen, erneuern oder anpassen.",
+      "topics": ["Lebenslagen"],
+      "officeName": "Departementssekretariat SD",
+      "login": 400,
+      "formats": ".pdf, .jpg, .docx, .xlsx",
+      "links": [
+        {
+          "label": "Gesuch einreichen",
+          "url": "https://www.stadt-zuerich.ch/srv1116"
+        }
+      ]
+    },
+    {
+      "id": "299",
+      "title": "Gesuch um Bewilligung für Zirkus-, Schaustellungs- oder Chilbibetrieb",
+      "description": "Reichen Sie hier Ihr Gesuch für einen Zirkus-, Schaustellungs- oder Chilbibetrieb auf öffentlichem Grund in der Stadt Zürich ein.",
+      "topics": ["Stadtleben"],
+      "office": "STAPO",
+      "officeName": "Stadtpolizei",
+      "login": 300,
+      "formats": ".pdf, .jpg, .jpeg, .png",
+      "links": [
+        {
+          "label": "Gesuch einreichen",
+          "url": "https://www.stadt-zuerich.ch/srv1150"
+        }
+      ]
+    },
+    {
+      "id": "264",
+      "title": "Gesuch um Bewilligung Hammerschlagrecht",
+      "description": "Sind Sie für die Ausführung Ihres Bauvorhabens auf ein Nachbargrundstück angewiesen? Hier sehen Sie, was Sie beachten und tun müssen.",
+      "topics": ["Planen & Bauen"],
+      "office": "AFB",
+      "officeName": "Amt für Baubewilligungen",
+      "login": 300,
+      "formats": ".pdf",
+      "links": [
+        {
+          "label": "Gesuch einreichen",
+          "url": "https://www.stadt-zuerich.ch/srv1130"
+        }
+      ]
+    },
+    {
+      "id": "270",
+      "title": "Gesuch um Bewilligung Nutzung öffentlicher Grund für Marktforschung / Passantenbefragung",
+      "description": "Für Marktforschungen und Passantenbefragungen auf öffentlichem Grund brauchen Sie eine Bewilligung. Hier finden Sie alle Informationen und das Gesuch.",
+      "topics": ["Stadtleben"],
+      "office": "STAPO",
+      "officeName": "Stadtpolizei",
+      "login": 300,
+      "formats": ".pdf, .jpg, .jpeg, .png",
+      "links": [
+        {
+          "label": "Gesuch einreichen",
+          "url": "https://www.stadt-zuerich.ch/srv1180"
+        }
+      ]
+    },
+    {
+      "id": "303",
+      "title": "Gesuch um Bewilligung Nutzung öffentlicher Grund für Verkaufscontainer",
+      "description": "Während eines Ladenumbaus können Sie auf öffentlichem Grund einen provisorischen Verkaufscontainer aufstellen. Hier finden Sie alle Informationen und das Gesuch für die Bewilligung.",
+      "topics": ["Stadtleben"],
+      "office": "STAPO",
+      "officeName": "Stadtpolizei",
+      "login": 300,
+      "formats": ".pdf, .jpeg, .jpg, .png",
+      "links": [
+        {
+          "label": "Gesuch einreichen",
+          "url": "https://www.stadt-zuerich.ch/srv1170"
+        }
+      ]
+    },
+    {
+      "id": "271",
+      "title": "Gesuch um Bewilligung Nutzung öffentlicher Grund für Verkaufsstand am See",
+      "description": "Für den Betrieb eines mobilen Verkaufsstands am Seeufer braucht es eine Bewilligung. Hier finden Sie alle Informationen und das Gesuch.",
+      "topics": ["Stadtleben"],
+      "office": "STAPO",
+      "officeName": "Stadtpolizei",
+      "login": 300,
+      "formats": ".pdf, .jpeg, .jpg, .png",
+      "links": [
+        {
+          "label": "Gesuch einreichen",
+          "url": "https://www.stadt-zuerich.ch/srv1182"
+        }
+      ]
+    },
+    {
+      "id": "302",
+      "title": "Gesuch um Bewilligung Nutzung öffentlicher Grund für Wartezone",
+      "description": "Für eine temporäre Sperrung des öffentlichen Grunds für ein Verkaufsevent benötigen Sie eine Bewilligung. Informationen und das Gesuch finden Sie hier.",
+      "topics": ["Stadtleben"],
+      "office": "STAPO",
+      "officeName": "Stadtpolizei",
+      "login": 300,
+      "formats": ".pdf, .jpeg, .jpg, .png",
+      "links": [
+        {
+          "label": "Gesuch einreichen",
+          "url": "https://www.stadt-zuerich.ch/srv1167"
+        }
+      ]
+    },
+    {
+      "id": "342",
+      "title": "Gesuch um Bewilligung Objektsubvention Frühe Kindheit",
+      "description": "Das Sozialdepartement der Stadt Zürich kann Subventionen für Projekte im Bereich Frühe Kindheit leisten. Voraussetzung ist ein Kontrakt mit dem Sozialdepartement. Bitte wenden Sie sich bei Bedarf an die sachzuständige Stelle.",
+      "topics": ["Bildung"],
+      "officeName": "Departementssekretariat SD",
+      "login": 300,
+      "formats": ".pdf",
+      "links": [
+        {
+          "label": "Zum Kontakt",
+          "url": "https://www.stadt-zuerich.ch/de/service/mein-konto/kontakte-allgemeine-gesuche.html"
+        }
+      ]
+    },
+    {
+      "id": "165",
+      "title": "Gesuch um Bewilligung oder Veränderung eines Grabmals",
+      "description": "Hier können Sie eine Bewilligung für ein neues Grabmal oder die Veränderung eines bestehenden Grabmals beantragen.",
+      "topics": ["Lebenslagen"],
+      "office": "BVA",
+      "officeName": "Bevölkerungsamt",
+      "login": 300,
+      "formats": ".pdf, .jpg, .png, .docx",
+      "links": [
+        {
+          "label": "Gesuch einreichen",
+          "url": "https://www.stadt-zuerich.ch/srv1081"
+        }
+      ]
+    },
+    {
+      "id": "269",
+      "title": "Gesuch um Bewilligung Unterhaltungsgewerbe",
+      "description": "Für das Betreiben eines Unterhaltungsgewerbes in Zürich ist eine Bewilligung nach kantonalem Recht erforderlich. Hier finden Sie alle Informationen und das Gesuch.",
+      "topics": ["Stadtleben"],
+      "office": "STAPO",
+      "officeName": "Stadtpolizei",
+      "login": 300,
+      "formats": ".pdf, .jpeg, .jpg, .png",
+      "links": [
+        {
+          "label": "Gesuch einreichen",
+          "url": "https://www.stadt-zuerich.ch/srv1181"
+        }
+      ]
+    },
+    {
+      "id": "258",
+      "title": "Gesuch um einen einmaligen Beitrag (Frühe Kindheit)",
+      "description": "Wenn Sie ein Gesuch um einmaligen finanziellen Beitrag im Bereich Frühe Kindheit stellen möchten, wenden Sie sich bitte an das Departementssekretariat Sozialdepartement.",
+      "topics": ["Lebenslagen"],
+      "officeName": "Departementssekretariat SD",
+      "login": 300,
+      "formats": ".pdf, .jpg, .png, .docx, .xlsx",
+      "links": [
+        {
+          "label": "Zum Kontakt",
+          "url": "https://www.stadt-zuerich.ch/de/service/mein-konto/kontakte-allgemeine-gesuche.html"
+        }
+      ]
+    },
+    {
+      "id": "296",
+      "title": "Gesuch um einen Schiffstandplatz für gewerbliche Nutzung",
+      "description": "Als Gewerbebetrieb, Verein oder Non-Profit-Bootsharing-Organisation können Sie eine Bewilligung für einen Schiffstandplatz in Zürich beantragen.",
+      "topics": ["Stadtleben"],
+      "office": "STAPO",
+      "officeName": "Stadtpolizei",
+      "login": 300,
+      "formats": ".pdf, .jpg, .jpeg, .png",
+      "links": [
+        {
+          "label": "Gesuch einreichen",
+          "url": "https://www.stadt-zuerich.ch/srv1055"
+        }
+      ]
+    },
+    {
+      "id": "256",
+      "title": "Gesuch um einmaligen finanziellen Beitrag im Sozialdepartement (Soziokultur und Soziale Integration)",
+      "description": "Wenn Sie ein Gesuch um einmaligen finanziellen Beitrag im Bereich Soziokultur und Soziale Integration stellen möchten, wenden Sie sich bitte an das Departementssekretariat Sozialdepartement.",
+      "topics": ["Lebenslagen"],
+      "officeName": "Departementssekretariat SD",
+      "login": 300,
+      "formats": ".pdf, .jpg, .png, .docx, .xlsx",
+      "links": [
+        {
+          "label": "Zum Kontakt",
+          "url": "https://www.stadt-zuerich.ch/de/service/mein-konto/kontakte-allgemeine-gesuche.html"
+        }
+      ]
+    },
+    {
+      "id": "151",
+      "title": "Gesuch um Einsicht in Akten eines abgeschlossenen Verfahrens",
+      "description": "Hier können Sie ein Gesuch um Einsicht in Akten aus einem bereits abgeschlossenen Verfahren der KESB stellen.",
+      "topics": ["Stadtleben", "Gesundheit"],
+      "office": "KESB",
+      "officeName": "Kindes- und Erwachsenenschutzbehörde",
+      "login": 400,
+      "formats": ".pdf, .jpg, .png",
+      "links": [
+        {
+          "label": "Gesuch einreichen",
+          "url": "https://www.stadt-zuerich.ch/srv1115"
+        }
+      ]
+    },
+    {
+      "id": "162",
+      "title": "Gesuch um Energiekostenzulage",
+      "description": "Die Energiekostenzulage der Stadt Zürich hilft Haushalten mit geringem Einkommen, die steigenden Heizkosten besser zu bewältigen.",
+      "topics": ["Umwelt & Energie"],
+      "office": "AZL",
+      "officeName": "Amt für Zusatzleistungen zur AHV/IV",
+      "login": 400,
+      "formats": ".pdf, .jpg, .png, .docx, .xlsx",
+      "links": [
+        {
+          "label": "Gesuch einreichen",
+          "url": "https://www.stadt-zuerich.ch/srv1073"
+        }
+      ]
+    },
+    {
+      "id": "161",
+      "title": "Gesuch um Erhöhung des subventionsberechtigten Betreuungsumfangs",
+      "description": "Sie haben eine Festlegung des subventionsberechtigten Betreuungsumfangs von der Stadt Zürich erhalten und sind damit nicht einverstanden? Hier können Sie ein Gesuch um Erhöhung des subventionsberechtigten Betreuungsumfangs (SBU) stellen.",
+      "topics": ["Lebenslagen"],
+      "officeName": "Departementssekretariat SD",
+      "login": 300,
+      "formats": ".pdf, .jpg, .png, .docx, .xlsx",
+      "links": [
+        {
+          "label": "Gesuch einreichen",
+          "url": "https://www.stadt-zuerich.ch/srv1064"
+        }
+      ]
+    },
+    {
+      "id": "150",
+      "title": "Gesuch um Erlass einer Verfügung des Elektrizitätswerks",
+      "description": "Sind Sie mit einer Leistung des Elektrizitätswerks der Stadt Zürich (ewz) nicht einverstanden oder erhalten Sie eine erwartete Leistung nicht? Dann können Sie von der Direktion eine anfechtbare Verfügung verlangen.",
+      "topics": ["Umwelt & Energie"],
+      "office": "EWZ",
+      "officeName": "Elektrizitätswerk",
+      "login": 300,
+      "formats": ".pdf, .jpg, .png, .docx, .xlsx",
+      "links": [
+        {
+          "label": "Gesuch einreichen",
+          "url": "https://www.stadt-zuerich.ch/srv1098"
+        }
+      ]
+    },
+    {
+      "id": "134",
+      "title": "Gesuch um Erlass einer Verfügung durch das Departementssekretariat DIB",
+      "description": "Sie sind mit einem Entscheid des Departements der Industriellen Betriebe nicht einverstanden? Hier können Sie eine anfechtbare Verfügung verlangen.",
+      "topics": ["Services für Organisationen", "Planen & Bauen"],
+      "officeName": "Departementssekretariat DIB",
+      "login": 300,
+      "formats": ".pdf, .jpg, .png, .xlsx",
+      "links": [
+        {
+          "label": "Zum Kontakt",
+          "url": "https://www.stadt-zuerich.ch/de/service/mein-konto/kontakte-allgemeine-gesuche.html"
+        }
+      ]
+    },
+    {
+      "id": "241",
+      "title": "Gesuch um Erteilung einer Fahrbewilligung für Waldstrassen",
+      "description": "Sie müssen für einen Auftrag Waldstrassen der Stadt Zürich befahren? Hier können Sie eine Bewilligung beantragen. Beachten Sie, dass für private Anlässe keine Fahrbewilligungen erteilt werden können.",
+      "topics": ["Mobilität"],
+      "office": "GSZ",
+      "officeName": "Grün Stadt Zürich",
+      "login": 300,
+      "formats": ".pdf, .jpg, .png",
+      "links": [
+        {
+          "label": "Gesuch einreichen",
+          "url": "https://www.stadt-zuerich.ch/srv1080"
+        }
+      ]
+    },
+    {
+      "id": "324",
+      "title": "Gesuch um Erteilung finanzieller Beiträge Humanitäre Hilfe",
+      "description": "Hier finden Sie alle Informationen für Gesuche um Erteilung finanzieller Beiträge für Humanitäre Hilfe.",
+      "topics": ["Stadtleben"],
+      "office": "STEZ",
+      "officeName": "Stadtentwicklung",
+      "login": 300,
+      "formats": ".pdf, .jpeg, .jpg, .png, .docx, .xlsx",
+      "links": [
+        {
+          "label": "Gesuch einreichen",
+          "url": "https://www.stadt-zuerich.ch/de/politik-und-verwaltung/politik-und-recht/strategie-politikfelder/aussenbeziehungen.html"
+        }
+      ]
+    },
+    {
+      "id": "325",
+      "title": "Gesuch um Erteilung finanzieller Beiträge Interkulturelle Programmwochen",
+      "description": "Für Gesuche um Erteilung finanzieller Beiträge für Interkulturelle Programmwochen finden Sie hier alle Informationen.",
+      "topics": ["Lebenslagen"],
+      "office": "STEZ",
+      "officeName": "Stadtentwicklung",
+      "login": 300,
+      "formats": ".pdf",
+      "links": [
+        {
+          "label": "Gesuch einreichen",
+          "url": "https://www.stadt-zuerich.ch/de/lebenslagen/unterstuetzung-und-beratung/diversitaet-und-inklusion/integration/kredite-integrationsprojekte/interkulturelle-programmwochen.html"
+        }
+      ]
+    },
+    {
+      "id": "261",
+      "title": "Gesuch um finanzielle Unterstützung für ein Sprachförderprojekt",
+      "description": "Wenn Sie ein Gesuch zur finanziellen Unterstützung von Projekten für das Zusammenleben in der Stadt stellen möchten, wenden Sie sich bitte an die Stadtentwicklung.",
+      "topics": ["Lebenslagen"],
+      "office": "STEZ",
+      "officeName": "Stadtentwicklung",
+      "login": 300,
+      "formats": ".pdf, .docx, .xlsx",
+      "links": [
+        {
+          "label": "Zum Kontakt",
+          "url": "https://www.stadt-zuerich.ch/de/service/mein-konto/kontakte-allgemeine-gesuche.html"
+        }
+      ]
+    },
+    {
+      "id": "255",
+      "title": "Gesuch um finanzielle Unterstützung für Neugründung einer Kita oder eine Kita-Erweiterung",
+      "description": "Wenn Sie ein Gesuch für die Neugründung oder Erweiterung einer Kita stellen möchten, wenden Sie sich bitte an das Departementssekretariat Sozialdepartement.",
+      "topics": ["Lebenslagen"],
+      "officeName": "Departementssekretariat SD",
+      "login": 300,
+      "formats": ".pdf, .jpg, .png",
+      "links": [
+        {
+          "label": "Zum Kontakt",
+          "url": "https://www.stadt-zuerich.ch/de/service/mein-konto/kontakte-allgemeine-gesuche.html"
+        }
+      ]
+    },
+    {
+      "id": "157",
+      "title": "Gesuch um finanzielle Unterstützung für Sportveranstaltungen",
+      "description": "Planen Sie eine Sportveranstaltung, die nicht in erster Linie kommerziellen Zwecken dient? Dann können Sie beim Sportamt finanzielle Unterstützung beantragen.",
+      "topics": ["Stadtleben"],
+      "office": "SPA",
+      "officeName": "Sportamt",
+      "login": 300,
+      "formats": ".pdf, .jpg, .png, .docx, .xlsx",
+      "links": [
+        {
+          "label": "Gesuch einreichen",
+          "url": "https://www.stadt-zuerich.ch/srv1031"
+        }
+      ]
+    },
+    {
+      "id": "133",
+      "title": "Gesuch um finanzielle Unterstützung von Veranstaltungen",
+      "description": "Sie organisieren einen Anlass einer Vereinigung oder Organisation in Zürich? Hier können Sie Ihr Gesuch um finanzielle Unterstützung einreichen.",
+      "topics": ["Services für Organisationen"],
+      "officeName": "Departementssekretariat PRD",
+      "login": 300,
+      "formats": ".pdf",
+      "links": [
+        {
+          "label": "Gesuch starten",
+          "url": "https://www.stadt-zuerich.ch/srv1003"
+        }
+      ]
+    },
+    {
+      "id": "155",
+      "title": "Gesuch um Finanzierung einer Massnahme beim Schulpsychologischen Dienst",
+      "description": "Für die Finanzierung einer Massnahme des Schulpsychologischen Dienstes (SPD) können Sie hier ein Gesuch stellen.",
+      "topics": ["Gesundheit", "Bildung"],
+      "office": "SG",
+      "officeName": "Schulgesundheitsdienste",
+      "login": 400,
+      "formats": ".pdf, .jpg, .png, .docx",
+      "links": [
+        {
+          "label": "Gesuch einreichen",
+          "url": "https://www.stadt-zuerich.ch/de/service/mein-konto/kontakte-allgemeine-gesuche.html"
+        }
+      ]
+    },
+    {
+      "id": "262",
+      "title": "Gesuch um Förderung eines kleineren Projekts für das Zusammenleben in der Stadt",
+      "description": "Wenn Sie ein Gesuch zur finanziellen Unterstützung von Projekten für das Zusammenleben in der Stadt stellen möchten, wenden Sie sich bitte an die Stadtentwicklung.",
+      "topics": ["Stadtleben"],
+      "office": "STEZ",
+      "officeName": "Stadtentwicklung",
+      "login": 300,
+      "formats": ".pdf, .xlsx",
+      "links": [
+        {
+          "label": "Zum Kontakt",
+          "url": "https://www.stadt-zuerich.ch/de/service/mein-konto/kontakte-allgemeine-gesuche.html"
+        }
+      ]
+    },
+    {
+      "id": "338",
+      "title": "Gesuch um Förderung eines mehrjährigen Integrationsprojekts",
+      "description": "Wenn Sie ein Gesuch zur finanziellen Unterstützung von Projekten für das Zusammenleben in der Stadt stellen möchten, wenden Sie sich bitte an die Stadtentwicklung.",
+      "topics": ["Stadtleben"],
+      "office": "STEZ",
+      "officeName": "Stadtentwicklung",
+      "login": 300,
+      "formats": ".pdf, .jpg, .png, .docx, .xlsx",
+      "links": [
+        {
+          "label": "Zum Kontakt",
+          "url": "https://www.stadt-zuerich.ch/de/service/mein-konto/kontakte-allgemeine-gesuche.html"
+        }
+      ]
+    },
+    {
+      "id": "224",
+      "title": "Gesuch um Gewährung eines Darlehens aus Jugendwohnkredit",
+      "description": "Als gemeinnützige Wohnbauträgerschaft können Sie ein städtisches Darlehen beantragen, um günstigen Wohnraum für junge Menschen anzubieten.",
+      "topics": ["Planen & Bauen"],
+      "officeName": "Departementssekretariat FD",
+      "login": 300,
+      "formats": ".pdf, .jpg, .png, .docx, .xlsx",
+      "links": [
+        {
+          "label": "Gesuch einreichen",
+          "url": "https://www.stadt-zuerich.ch/srv1107"
+        }
+      ]
+    },
+    {
+      "id": "294",
+      "title": "Gesuch um Gewährung eines Restfinanzierungsdarlehens",
+      "description": "Die Pensionskasse Stadt Zürich (PKZH) gewährt gemeinnützigen Wohnbauträgerschaften mit Sitz in der Stadt Zürich genossenschaftliche Hypotheken in Form von Restfinanzierungsdarlehen.",
+      "topics": ["Planen & Bauen"],
+      "office": "FVW",
+      "officeName": "Finanzverwaltung",
+      "login": 300,
+      "formats": ".pdf, .jpg, .docx, .xlsx",
+      "links": [
+        {
+          "label": "Gesuch einreichen",
+          "url": "https://www.stadt-zuerich.ch/srv1045"
+        }
+      ]
+    },
+    {
+      "id": "163",
+      "title": "Gesuch um kommunalen Solidaritätsbeitrag der Stadt Zürich",
+      "description": "Der kommunale Solidaritätsbeitrag der Stadt Zürich anerkennt erlittenes Unrecht durch fürsorgerische Zwangsmassnahmen und Fremdplatzierungen vor 1981.",
+      "topics": ["Lebenslagen"],
+      "office": "AZL",
+      "officeName": "Amt für Zusatzleistungen zur AHV/IV",
+      "login": 400,
+      "formats": ".pdf, .jpg, .png, .docx, .xlsx",
+      "links": [
+        {
+          "label": "Gesuch einreichen",
+          "url": "https://www.stadt-zuerich.ch/srv1074"
+        }
+      ]
+    },
+    {
+      "id": "175",
+      "title": "Gesuch um Kostenbeteiligung am Werterhalt eines Schutzraums",
+      "description": "Sie können eine Kostenbeteiligung an werterhaltenden Massnahmen oder an der Behebung von Mängeln eines Schutzraums beantragen.",
+      "topics": ["Planen & Bauen"],
+      "office": "SRZ",
+      "officeName": "Schutz und Rettung",
+      "login": 300,
+      "formats": ".pdf, .jpg, .png, .docx",
+      "links": [
+        {
+          "label": "Gesuch einreichen",
+          "url": "https://www.stadt-zuerich.ch/srv1191"
+        }
+      ]
+    },
+    {
+      "id": "254",
+      "title": "Gesuch um Mittel aus Sonderrechnungen des Sozialdepartements",
+      "description": "Wenn Sie ein Gesuch um Mittel aus Sonderrechnungen des Sozialdepartements stellen möchten, wenden Sie sich bitte an das Departementssekretariat Sozialdepartement.",
+      "topics": ["Lebenslagen"],
+      "officeName": "Departementssekretariat SD",
+      "login": 300,
+      "formats": ".pdf, .jpg, .png, .docx, .xlsx",
+      "links": [
+        {
+          "label": "Zum Kontakt",
+          "url": "https://www.stadt-zuerich.ch/de/service/mein-konto/kontakte-allgemeine-gesuche.html"
+        }
+      ]
+    },
+    {
+      "id": "257",
+      "title": "Gesuch um Mittel für Hilfeleistungen an Opfer von Gewalt",
+      "description": "Wenn Sie ein Gesuch um Mittel für Hilfeleistungen an Opfer von Gewalt stellen möchten, wenden Sie sich bitte an das Departementssekretariat Sozialdepartement.",
+      "topics": ["Lebenslagen"],
+      "officeName": "Departementssekretariat SD",
+      "login": 300,
+      "formats": ".pdf, .jpg, .png, .docx, .xlsx",
+      "links": [
+        {
+          "label": "Zum Kontakt",
+          "url": "https://www.stadt-zuerich.ch/de/service/mein-konto/kontakte-allgemeine-gesuche.html"
+        }
+      ]
+    },
+    {
+      "id": "307",
+      "title": "Gesuch um Neubeurteilung bei der Kreisschulbehörde",
+      "description": "Sie sind mit einer Anordnung der Schulleitung nicht einverstanden? Hier können Sie ein Begehren um Neubeurteilung einreichen.",
+      "topics": ["Bildung"],
+      "office": "KSB",
+      "officeName": "Kreisschulbehörde",
+      "login": 300,
+      "formats": ".jpg, .pdf",
+      "links": [
+        {
+          "label": "Gesuch einreichen",
+          "url": "https://www.stadt-zuerich.ch/srv1457"
+        }
+      ]
+    },
+    {
+      "id": "321",
+      "title": "Gesuch um Programmbeiträge",
+      "description": "Hier finden Sie alle Fördermassnahmen, für die ein Gesuch eingereicht werden kann.",
+      "topics": ["Stadtleben"],
+      "office": "KTR",
+      "officeName": "Kultur",
+      "login": 300,
+      "formats": ".pdf",
+      "links": [
+        {
+          "label": "Gesuch einreichen",
+          "url": "https://www.stadt-zuerich.ch/de/stadtleben/kultur/kultur-foerdern.html"
+        }
+      ]
+    },
+    {
+      "id": "326",
+      "title": "Gesuch um Programmbeiträge Modul A, Internationale Zusammenarbeit",
+      "description": "Wenn Sie ein Gesuch um Programmbeiträge einreichen möchten, finden Sie hier alle Informationen.",
+      "topics": ["Politik & Verwaltung"],
+      "office": "STEZ",
+      "officeName": "Stadtentwicklung",
+      "login": 300,
+      "formats": ".pdf",
+      "links": [
+        {
+          "label": "Gesuch einreichen",
+          "url": "https://www.stadt-zuerich.ch/de/politik-und-verwaltung/politik-und-recht/strategie-politikfelder/aussenbeziehungen.html"
+        }
+      ]
+    },
+    {
+      "id": "273",
+      "title": "Gesuch um Projekt- und personenbezogene Beiträge",
+      "description": "Wenn Sie einmalige Projektbeiträge oder personenbezogene Beiträge beantragen möchten, wenden Sie sich an die Dienstabteilung Kultur.",
+      "topics": ["Stadtleben"],
+      "office": "KTR",
+      "officeName": "Kultur",
+      "login": 300,
+      "formats": ".pdf",
+      "links": [
+        {
+          "label": "Gesuch einreichen",
+          "url": "https://www.stadt-zuerich.ch/de/stadtleben/kultur/kultur-foerdern/uebersicht-foerdermassnahmen.html"
+        }
+      ]
+    },
+    {
+      "id": "227",
+      "title": "Gesuch um Prüfung der Kostenmiete bei veränderten Ausgangswerten",
+      "description": "Als städtisch unterstützte Wohnbauträgerschaft beantragen und begründen Sie hier die Anpassung oder Neuverteilung der Nettomietzinse vor deren Umsetzung.",
+      "topics": ["Planen & Bauen"],
+      "officeName": "Departementssekretariat FD",
+      "login": 300,
+      "formats": ".pdf, .jpg, .jpeg, .png, .docx, .xlsx",
+      "links": [
+        {
+          "label": "Gesuch einreichen",
+          "url": "https://www.stadt-zuerich.ch/srv1134"
+        }
+      ]
+    },
+    {
+      "id": "335",
+      "title": "Gesuch um Reduktion des Elternbeitrags",
+      "description": "Wer sich in einer wirtschaftlichen Notlage befindet, kann ein Gesuch für eine Reduktion der Betreuungskosten stellen. Bitte wenden Sie sich an das Schulamt.",
+      "topics": ["Lebenslagen"],
+      "office": "SAM",
+      "officeName": "Schulamt",
+      "login": 300,
+      "formats": ".pdf",
+      "links": [
+        {
+          "label": "Zum Kontakt",
+          "url": "https://www.stadt-zuerich.ch/de/service/mein-konto/kontakte-allgemeine-gesuche.html"
+        }
+      ]
+    },
+    {
+      "id": "160",
+      "title": "Gesuch um rückwirkende Subventionierung von Betreuungskosten",
+      "description": "Haben Sie die Festlegung des subventionsberechtigten Betreuungsumfangs (SBU) zu spät beantragt und eine Subventionslücke? Hier stellen Sie ein Gesuch um rückwirkende Subventionierung.",
+      "topics": ["Lebenslagen"],
+      "officeName": "Departementssekretariat SD",
+      "login": 300,
+      "formats": ".pdf, .jpg, .png, .docx, .xlsx",
+      "links": [
+        {
+          "label": "Gesuch einreichen",
+          "url": "https://www.stadt-zuerich.ch/srv1063"
+        }
+      ]
+    },
+    {
+      "id": "236",
+      "title": "Gesuch um Rückzahlung von Subventionen (Auskauf)",
+      "description": "Als unterstützte Wohnbauträgerschaft können Sie unter bestimmten Voraussetzungen die Rückzahlung von Subventionen für einzelne Wohnungen beantragen.",
+      "topics": ["Planen & Bauen"],
+      "officeName": "Departementssekretariat FD",
+      "login": 300,
+      "formats": ".pdf",
+      "links": [
+        {
+          "label": "Gesuch einreichen",
+          "url": "https://www.stadt-zuerich.ch/srv1158"
+        }
+      ]
+    },
+    {
+      "id": "223",
+      "title": "Gesuch um städtische Kapitalbeteiligung für gemeinnützige Wohnbauträgerschaften",
+      "description": "Planen Sie als gemeinnützige Wohnbaugenossenschaft oder Aktiengesellschaft ein Bau- oder Erneuerungsvorhaben? Dann können Sie eine städtische Kapitalbeteiligung beantragen.",
+      "topics": ["Planen & Bauen"],
+      "officeName": "Departementssekretariat FD",
+      "login": 300,
+      "formats": ".pdf, .jpg, .png, .docx, .xlsx",
+      "links": [
+        {
+          "label": "Gesuch einreichen",
+          "url": "https://www.stadt-zuerich.ch/srv1106"
+        }
+      ]
+    },
+    {
+      "id": "327",
+      "title": "Gesuch um Standortbeitrag aus Kulturfonds",
+      "description": "Hier finden Sie alle Fördermassnahmen, für die ein Gesuch eingereicht werden kann.",
+      "topics": ["Stadtleben"],
+      "office": "KTR",
+      "officeName": "Kultur",
+      "login": 300,
+      "formats": ".pdf",
+      "links": [
+        {
+          "label": "Gesuch einreichen",
+          "url": "https://www.stadt-zuerich.ch/de/stadtleben/kultur/kultur-foerdern/uebersicht-foerdermassnahmen.html"
+        }
+      ]
+    },
+    {
+      "id": "293",
+      "title": "Gesuch um Subvention der Betreuungskosten (Beitragsfaktor) - ohne Zugang zum Service «Meine Kinder»",
+      "description": "Wenn Sie für die Betreuung Ihres Kindes / Ihrer Kinder Subventionen beantragen möchten, können Sie hier das Gesuch stellen.",
+      "topics": ["Lebenslagen"],
+      "office": "SAM",
+      "officeName": "Schulamt",
+      "login": 300,
+      "formats": ".pdf",
+      "links": [
+        {
+          "label": "Gesuch einreichen",
+          "url": "https://www.stadt-zuerich.ch/srv1022"
+        }
+      ]
+    },
+    {
+      "id": "159",
+      "title": "Gesuch um Subventionierung der Betreuungskosten während der Kündigungsfrist",
+      "description": "Haben Sie eine neue SBU-Festlegung erhalten und müssen Betreuungstage kürzen oder den Vertrag kündigen? Dann können Sie hier ein Gesuch zur Finanzierung der Kündigungsfrist stellen.",
+      "topics": ["Lebenslagen"],
+      "officeName": "Departementssekretariat SD",
+      "login": 300,
+      "formats": ".pdf, .jpg, .png, .docx, .xlsx",
+      "links": [
+        {
+          "label": "Gesuch einreichen",
+          "url": "https://www.stadt-zuerich.ch/srv1062"
+        }
+      ]
+    },
+    {
+      "id": "139",
+      "title": "Gesuch um Überprüfung der Baulinien",
+      "description": "Sie möchten die Baulinien auf Ihrem Grundstück aufgrund der geänderten Richtplanung überprüfen lassen? Hier können Sie ein entsprechendes Gesuch stellen.",
+      "topics": ["Planen & Bauen"],
+      "office": "TAZ",
+      "officeName": "Tiefbauamt",
+      "login": 300,
+      "formats": ".pdf",
+      "links": [
+        {
+          "label": "Gesuch einreichen",
+          "url": "https://www.stadt-zuerich.ch/srv1037"
+        }
+      ]
+    },
+    {
+      "id": "167",
+      "title": "Gesuch um verkehrstechnische Freigabe des öffentlichen Grunds bis 10 Arbeitstage",
+      "description": "Hier beantragen Sie die Freigabe für eine Tiefbaustelle. Nach Prüfung Ihres Gesuchs erhalten Sie von der Dienstabteilung Verkehr den Entscheid mit allfälligen Auflagen.",
+      "topics": ["Mobilität", "Planen & Bauen"],
+      "office": "DAV",
+      "officeName": "Dienstabteilung Verkehr",
+      "login": 300,
+      "formats": ".pdf, .jpg, .jpeg, .png, .docx, .xlsx",
+      "links": [
+        {
+          "label": "Gesuch einreichen",
+          "url": "https://www.stadt-zuerich.ch/srv1085"
+        }
+      ]
+    },
+    {
+      "id": "166",
+      "title": "Gesuch um verkehrstechnische Freigabe des öffentlichen Grunds für mehr als 10 Arbeitstage",
+      "description": "Sie planen eine Tiefbaustelle und benötigen dazu eine Freigabe. Hier stellen Sie das Gesuch dazu. Nach einer Ämtervernehmlassung erhalten Sie den Entscheid mit allfälligen Auflagen.",
+      "topics": ["Mobilität", "Planen & Bauen"],
+      "office": "DAV",
+      "officeName": "Dienstabteilung Verkehr",
+      "login": 300,
+      "formats": ".pdf, .jpg, .jpeg, .png, .docx, .xlsx",
+      "links": [
+        {
+          "label": "Gesuch einreichen",
+          "url": "https://www.stadt-zuerich.ch/srv1084"
+        }
+      ]
+    },
+    {
+      "id": "235",
+      "title": "Gesuch um vorübergehende Ausnahme vom Rechnungsreglement",
+      "description": "Als gemeinnützige Wohnbauträgerschaft können Sie hier eine vorübergehende Reduktion der vorgeschriebenen Mindesteinlagen in Erneuerungsfonds oder der vorgegebenen Abschreibungen beantragen.",
+      "topics": ["Planen & Bauen"],
+      "officeName": "Departementssekretariat FD",
+      "login": 300,
+      "formats": ".pdf, .xlsx",
+      "links": [
+        {
+          "label": "Gesuch einreichen",
+          "url": "https://www.stadt-zuerich.ch/srv1157"
+        }
+      ]
+    },
+    {
+      "id": "233",
+      "title": "Gesuch um vorübergehende Zweckentfremdung einer subventionierten Wohnung",
+      "description": "Nach einer Kontrolle durch die Stadt oder bei Neuvermietungen kann ein Gesuch für eine vorübergehende Zweckentfremdung gestellt werden.",
+      "topics": ["Planen & Bauen"],
+      "officeName": "Departementssekretariat FD",
+      "login": 300,
+      "formats": ".pdf",
+      "links": [
+        {
+          "label": "Gesuch einreichen",
+          "url": "https://www.stadt-zuerich.ch/srv1155"
+        }
+      ]
+    },
+    {
+      "id": "173",
+      "title": "Gesuch Weihnachtsdekoration",
+      "description": "Informieren Sie sich über die Bewilligung für das Anbringen von Weihnachtsdekorationen oder Projektionen auf oder über öffentlichem Grund und reichen Sie ein Gesuch ein.",
+      "topics": ["Stadtleben"],
+      "office": "STAPO",
+      "officeName": "Stadtpolizei",
+      "login": 300,
+      "formats": ".pdf, .jpeg, .jpg, .png",
+      "links": [
+        {
+          "label": "Zu Infos und Gesuch",
+          "url": "https://www.stadt-zuerich.ch/srv1164"
+        }
+      ]
+    },
+    {
+      "id": "77",
+      "title": "Gesuch Werbeaktion einreichen",
+      "description": "Reichen Sie ein Gesuch für das Verteilen von Werbematerial, Reklameträgern oder für das Verteilen von Zeitschriften/Zeitungen auf öffentlichem Grund ein.",
+      "topics": ["Stadtleben"],
+      "links": [
+        {
+          "label": "Werbematerial",
+          "url": "https://www.stadt-zuerich.ch/srv1187"
+        },
+        {
+          "label": "Reklameträger (Sandwichman/Reklamevelo)",
+          "url": "https://www.stadt-zuerich.ch/appl/besys/pages/tgn/rek/gesuchsteller.xhtml"
+        },
+        {
+          "label": "Zeitschriften und Zeitungen",
+          "url": "https://www.stadt-zuerich.ch/appl/besys/pages/tgn/zeitschriften/gesuchsteller.xhtml"
+        }
+      ]
+    },
+    {
+      "id": "138",
+      "title": "Gesuch zur Anpassung der Gebäudeadressierung",
+      "description": "Sie möchten als Grundeigentümer*in die Hausnummern an bestehenden Gebäuden ergänzen oder ändern? Hier können Sie ein Gesuch dazu einreichen.",
+      "topics": ["Planen & Bauen"],
+      "office": "GEOZ",
+      "officeName": "Geomatik + Vermessung",
+      "login": 300,
+      "formats": ".pdf",
+      "links": [
+        {
+          "label": "Gesuch einreichen",
+          "url": "https://www.stadt-zuerich.ch/srv1036"
+        }
+      ]
+    },
+    {
+      "id": "337",
+      "title": "Härtefallantrag Hundeabgabe",
+      "description": "Für die Hundehaltung fallen Abgaben und Gebühren an. Kontaktieren Sie die Stadtpolizei für weitere Informationen und das Gesuch für eine Befreiung, Ermässigung oder einen Erlass.",
+      "topics": ["Stadtleben"],
+      "office": "STAPO",
+      "officeName": "Stadtpolizei",
+      "login": 300,
+      "formats": ".pdf, .jpg, .jpeg, .png",
+      "links": [
+        {
+          "label": "Zum Kontakt",
+          "url": "https://www.stadt-zuerich.ch/de/service/mein-konto/kontakte-allgemeine-gesuche.html"
+        }
+      ]
+    },
+    {
+      "id": "112",
+      "title": "Jugendsportbeiträge für Einzelsportler*innen",
+      "description": "Beantragen Sie individuelle Pauschalbeiträge für Einzelsportler*innen. Beitragsgesuche können jeweils jährlich bis Ende Februar eingereicht werden.",
+      "topics": ["Stadtleben"],
+      "links": [
+        {
+          "label": "Kind/Jugendliche*r mit Behinderung",
+          "url": "https://www.stadt-zuerich.ch/jsf-portal/dis"
+        },
+        {
+          "label": "Weitere Informationen (Sportamt)",
+          "url": "https://www.stadt-zuerich.ch/jugendsportfoerderung"
+        },
+        {
+          "label": "Nachwuchs-Spitzensportler*in",
+          "url": "https://www.stadt-zuerich.ch/jsf-portal/com"
+        }
+      ]
+    },
+    {
+      "id": "111",
+      "title": "Jugendsportbeiträge für Sportvereine und andere gemeinnützige Sportorganisationen",
+      "description": "Beantragen Sie Jugendsportbeiträge für Ihre Organisation. Beitragsgesuche können jeweils jährlich bis Ende Februar eingereicht werden.",
+      "topics": ["Stadtleben", "Services für Organisationen"],
+      "links": [
+        {
+          "label": "Weitere Informationen (Sportamt)",
+          "url": "https://www.stadt-zuerich.ch/jugendsportfoerderung"
+        },
+        {
+          "label": "Beitragsgesuch erstellen / bearbeiten",
+          "url": "https://www.stadt-zuerich.ch/jsf-portal/org"
+        }
+      ]
+    },
+    {
+      "id": "76",
+      "title": "Jugend- und Erwachsenenbildung",
+      "description": "Die Fachschule Viventa bietet verschiedene Aus- und Weiterbildungen für Eltern und Erwachsene an. Entdecken Sie das Angebot und melden Sie sich für Kurse an.",
+      "topics": ["Bildung"],
+      "links": [
+        {
+          "label": "Angebot anzeigen",
+          "url": "https://www.stadt-zuerich.ch/fsv-portal/"
+        }
+      ]
+    },
+    {
+      "id": "70",
+      "title": "Kinderbetreuung / Vorschule",
+      "description": "Informieren Sie sich zu Betreuungsangeboten für Kinder im Vorschulalter und zur Subventionierung.",
+      "topics": ["Bildung", "Lebenslagen"],
+      "links": [
+        {
+          "label": "Beitragsfaktor (BF)",
+          "url": "https://www.stadt-zuerich.ch/subventionen-kinderbetreuung"
+        },
+        {
+          "label": "Informationen zur Kinderbetreuung",
+          "url": "https://www.stadt-zuerich.ch/kinderbetreuung"
+        },
+        {
+          "label": "Subventionsberechtigter Betreuungsumfang (SBU)",
+          "url": "https://www.stadt-zuerich.ch/ssd-portal/subventions"
+        }
+      ]
+    },
+    {
+      "id": "62",
+      "title": "Kita-Platz finden",
+      "description": "Finden Sie einen Kita-Platz für Ihr Kind oder Ihre Kinder in der Stadt Zürich.",
+      "topics": ["Bildung", "Lebenslagen"],
+      "links": [
+        {
+          "label": "Kita-Platz finden",
+          "url": "https://www.stadt-zuerich.ch/kitaplatz-finden"
+        }
+      ]
+    },
+    {
+      "id": "152",
+      "title": "Konzessionsgesuch",
+      "description": "Sie möchten den öffentlichen Grund dauerhaft baulich nutzen? Hier können Sie Konzessionen für nicht baubewilligungspflichtige Bauvorhaben beantragen.",
+      "topics": ["Planen & Bauen"],
+      "office": "TAZ",
+      "officeName": "Tiefbauamt",
+      "login": 300,
+      "formats": ".pdf",
+      "links": [
+        {
+          "label": "Gesuch einreichen",
+          "url": "https://www.stadt-zuerich.ch/srv1038"
+        }
+      ]
+    },
+    {
+      "id": "113",
+      "title": "«Meine Kinder»",
+      "description": "Alles rund um Ihr Kind/Ihre Kinder an einem Ort: Informieren Sie sich über Angebote und erledigen Sie wichtige Anliegen bequem online. Dazu gehören die Kindergartenanmeldung, Anträge für Subventionen sowie die An- und Abmeldung für die schulische Betreuung.",
+      "topics": ["Bildung", "Lebenslagen"],
+      "links": [
+        {
+          "label": "Weitere Informationen",
+          "url": "https://www.stadt-zuerich.ch/meine-kinder"
+        },
+        {
+          "label": "«Meine Kinder» anzeigen",
+          "url": "https://www.stadt-zuerich.ch/ssd-portal"
+        }
+      ]
+    },
+    {
+      "id": "57",
+      "title": "Meine Schule",
+      "description": "Gelangen Sie zur Schulhaus-Webseite mit Informationen zu Kontakten, News und Agenda.",
+      "topics": ["Bildung"],
+      "links": [
+        {
+          "label": "Schule anzeigen",
+          "url": "https://www.stadt-zuerich.ch/stzh/search?lang=de&compResource=/content/web/de/bildung/volksschule/schulen/jcr:content/mainparsys/teaser_copy"
+        }
+      ]
+    },
+    {
+      "id": "127",
+      "title": "«Mein Züriwasser»",
+      "description": "Behalten Sie Ihre Rechnungen und Ihren Wasserverbrauch im Blick.",
+      "topics": [
+        "Services für Organisationen",
+        "Umwelt & Energie",
+        "Wohnen & Neu in Zürich",
+        "Lebenslagen"
+      ],
+      "links": [
+        {
+          "label": "Zum Service",
+          "url": "https://meinzueriwasser.stzh.ch/wvz-rs/ui/index.html#/"
+        }
+      ]
+    },
+    {
+      "id": "218",
+      "title": "Meldung Ausserbetriebsetzung einer Beförderungsanlage",
+      "description": "Der Abbruch oder Ausserbetriebsetzung bestehender Beförderungsanlagen ist dem Amt für Baubewilligungen frühzeitig schriftlich mitzuteilen.",
+      "topics": ["Planen & Bauen"],
+      "office": "AFB",
+      "officeName": "Amt für Baubewilligungen",
+      "login": 300,
+      "formats": ".pdf",
+      "links": [
+        {
+          "label": "Gesuch einreichen",
+          "url": "https://www.stadt-zuerich.ch/srv1174"
+        }
+      ]
+    },
+    {
+      "id": "110",
+      "title": "Mietendenportal besuchen",
+      "description": "Als Mieter*in einer städtischen Wohnung können Sie Reparaturen, Defekte oder Meldungen erfassen sowie Schüssel bestellen.",
+      "topics": ["Wohnen & Neu in Zürich", "Lebenslagen"],
+      "links": [
+        {
+          "label": "Mietendenportal",
+          "url": "https://mietendenportal.stadt-zuerich.ch/"
+        }
+      ]
+    },
+    {
+      "id": "229",
+      "title": "Mietzinsanpassung bei kontrollierten Mietzinsen anfechten",
+      "description": "Wird Ihr Nettomietzins erhöht oder lehnt Ihre Vermieterschaft eine Mietzinssenkung ab? Bei Wohnungen mit städtisch kontrollierten Mietzinsen können Sie diesen Entscheid hier anfechten.",
+      "topics": ["Planen & Bauen"],
+      "officeName": "Departementssekretariat FD",
+      "login": 300,
+      "formats": ".pdf",
+      "links": [
+        {
+          "label": "Gesuch einreichen",
+          "url": "https://www.stadt-zuerich.ch/srv1137"
+        }
+      ]
+    },
+    {
+      "id": "106",
+      "title": "Mitwirken an Zürichs Zukunft",
+      "description": "Nehmen Sie Einfluss: Bringen Sie sich im Dialog ein, gestalten Sie die Stadt mit, werden Sie aktiv.",
+      "topics": ["Stadtleben"],
+      "links": [
+        {
+          "label": "Zum Partizipationsportal",
+          "url": "https://mitwirken.stadt-zuerich.ch/"
+        }
+      ]
+    },
+    {
+      "id": "54",
+      "title": "Musik-, Tanz-, Theaterunterricht anmelden und verwalten",
+      "description": "Finden Sie alle Infos zu Unterricht und Lehrperson, und laden Sie die Unterrichtstermine in Ihren Kalender. Beantragen Sie eine Änderung der Lektionsdauer, den Wechsel zu einem Folgekurs oder eine Ermässigung des Schulgelds.",
+      "topics": ["Stadtleben", "Bildung"],
+      "links": [
+        {
+          "label": "Für weitere Angebote anmelden",
+          "url": "https://www.stadt-zuerich.ch/mkz-angebot"
+        },
+        {
+          "label": "Unterricht verwalten",
+          "url": "https://www.stadt-zuerich.ch/mkz-portal/Secure/mein-mkz/unterricht"
+        }
+      ]
+    },
+    {
+      "id": "158",
+      "title": "Neuvermietung von Gastrobetrieben",
+      "description": "Die Gastrobetriebe in den Sport- und Badeanlagen sind verpachtet. Neue Ausschreibungen werden auf dieser Seite publiziert. Aktuell sind keine Betriebe ausgeschrieben.",
+      "topics": ["Stadtleben"],
+      "office": "SPA",
+      "officeName": "Sportamt",
+      "login": 300,
+      "formats": ".pdf, .jpg, .png, .docx, .xlsx",
+      "links": [
+        {
+          "label": "Gesuch einreichen",
+          "url": "https://www.stadt-zuerich.ch/srv1032"
+        }
+      ]
+    },
+    {
+      "id": "50",
+      "title": "Newsletter-Abos verwalten",
+      "description": "Verwalten Sie Ihre persönlichen Newsletter-Abonnemente der Stadt Zürich.",
+      "topics": ["Stadtleben", "Politik & Verwaltung"],
+      "links": [
+        {
+          "label": "Newsletter-Abos verwalten",
+          "url": "https://www.stadt-zuerich.ch/newsletter"
+        }
+      ]
+    },
+    {
+      "id": "12",
+      "title": "Parkkarten bestellen",
+      "description": "Bestellen Sie Ihre Tagesbewilligungen für die blauen Zonen der Stadt Zürich.",
+      "topics": ["Mobilität", "Wohnen & Neu in Zürich", "Lebenslagen"],
+      "links": [
+        {
+          "label": "Parkkarte bestellen",
+          "url": "https://www.stadt-zuerich.ch/appl/egpakv/uctagesbewilligung/nutzungsbedingungen.xhtml"
+        }
+      ]
+    },
+    {
+      "id": "10",
+      "title": "Persönlicher Entsorgungskalender",
+      "description": "Erstellen Sie Ihren persönlichen Entsorgungskalender.<br/>Oder installieren Sie die App und erhalten<ul><li>eine Erinnerung an den nächsten Entsorgungstermin,</li><li>Tipps fürs korrekte Entsorgen,</li><li>den Standort Ihres nächsten Recyclinghofs.</li></ul>",
+      "topics": ["Umwelt & Energie", "Wohnen & Neu in Zürich", "Lebenslagen"],
+      "links": [
+        {
+          "label": "Entsorgungskalender herunterladen",
+          "url": "https://www.stadt-zuerich.ch/content/dam/web/de/umwelt-energie/entsorgung/dokumente/entsorgungskalender-alle-plz.pdf"
+        },
+        {
+          "label": "App runterladen",
+          "url": "https://www.stadt-zuerich.ch/erz-app"
+        }
+      ]
+    },
+    {
+      "id": "148",
+      "title": "Pikettentschädigung für Hebammen",
+      "description": "Die Stadt Zürich richtet Hebammen eine Pikettentschädigung für Hausgeburten und Wochenbettpflege aus.",
+      "topics": ["Gesundheit"],
+      "office": "SGD",
+      "officeName": "Städtische Gesundheitsdienste",
+      "login": 300,
+      "formats": ".pdf, .xlsx",
+      "links": [
+        {
+          "label": "Gesuch einreichen",
+          "url": "https://www.stadt-zuerich.ch/srv1076"
+        }
+      ]
+    },
+    {
+      "id": "115",
+      "title": "Pünktlich entsorgen mit der «Entsorgung + Recycling Zürich»-App",
+      "description": "Erhalten Sie eine Erinnerung für den nächsten Entsorgungstermin, finden Sie Ihren nächsten Recyclinghof und erhalten Sie Tipps fürs korrekte Entsorgen.",
+      "topics": ["Umwelt & Energie", "Wohnen & Neu in Zürich", "Lebenslagen"],
+      "links": [
+        {
+          "label": "Zum App-Download",
+          "url": "https://www.stadt-zuerich.ch/erz-app"
+        }
+      ]
+    },
+    {
+      "id": "322",
+      "title": "Raumvergaben Kultur",
+      "description": "Die Stadt vermietet bezahlbare Ateliers und Produktionsräume an professionelle, in Zürich ansässige Kulturschaffende.",
+      "topics": ["Stadtleben"],
+      "office": "KTR",
+      "officeName": "Kultur",
+      "login": 300,
+      "formats": ".pdf",
+      "links": [
+        {
+          "label": "Gesuch einreichen",
+          "url": "https://www.stadt-zuerich.ch/de/stadtleben/kultur/kultur-foerdern/vermietung-arbeitsraeume-kulturschaffende.html"
+        }
+      ]
+    },
+    {
+      "id": "308",
+      "title": "Rückstellungsgesuch Kindergarten",
+      "description": "Sie möchten für Ihr Kind eine Rückstellung vom Kindergarten beantragen? Hier können Sie ein Gesuch einreichen.",
+      "topics": ["Bildung"],
+      "office": "KSB",
+      "officeName": "Kreisschulbehörde",
+      "login": 300,
+      "formats": ".jpg, .pdf",
+      "links": [
+        {
+          "label": "Gesuch einreichen",
+          "url": "https://www.stadt-zuerich.ch/srv1464"
+        }
+      ]
+    },
+    {
+      "id": "323",
+      "title": "Salonbewilligungen Prostitution",
+      "description": "Für den Betrieb eines Prostitutionssalons brauchen Sie eine Bewilligung der Stadtpolizei. Hier finden Sie Informationen zum Vorgehen und das Gesuch.",
+      "topics": ["Stadtleben"],
+      "office": "STAPO",
+      "officeName": "Stadtpolizei",
+      "login": 300,
+      "formats": ".pdf, .jpeg, .jpg, .png",
+      "links": [
+        {
+          "label": "Gesuch einreichen",
+          "url": "https://www.stadt-zuerich.ch/srv1145"
+        }
+      ]
+    },
+    {
+      "id": "53",
+      "title": "Schulferien anzeigen",
+      "description": "Informieren Sie sich über die aktuellen Schulferiendaten.",
+      "topics": ["Bildung"],
+      "links": [
+        {
+          "label": "Schulferiendaten über mehrere Jahre",
+          "url": "https://www.stadt-zuerich.ch/schulferien"
+        }
+      ]
+    },
+    {
+      "id": "61",
+      "title": "Schulische Betreuung verwalten",
+      "description": "Der Zugang zum Service «Schulische Betreuung verwalten» ist neu direkt über den Service «Meine Kinder» möglich.<br/><br/>Haben Sie keinen Zugang zum Service «Meine Kinder» und einen Code für den Zugang zum Service «Schulische Betreuung verwalten» erhalten? Dann können Sie diesen hier nutzen.",
+      "topics": ["Bildung"],
+      "links": [
+        {
+          "label": "Weitere Informationen",
+          "url": "https://www.stadt-zuerich.ch/anmeldung-betreuung"
+        },
+        {
+          "label": "Schulische Betreuung verwalten",
+          "url": "https://www.stadt-zuerich.ch/betreuung-portal/secure"
+        }
+      ]
+    },
+    {
+      "id": "108",
+      "title": "Shop Sportamt nutzen",
+      "description": "Kaufen Sie Einzeleintritte, Abos und Gutscheine für die Stadtzürcher Hallen- und Sommerbäder sowie die Kunsteisbahnen.",
+      "topics": ["Stadtleben", "Bildung"],
+      "links": [
+        {
+          "label": "Zum Shop",
+          "url": "https://sportshop.stadt-zuerich.ch/"
+        }
+      ]
+    },
+    {
+      "id": "51",
+      "title": "SMS-Abos verwalten",
+      "description": "Verwalten Sie Ihre persönlichen SMS-Abonnemente der Stadt Zürich.",
+      "topics": ["Umwelt & Energie", "Politik & Verwaltung"],
+      "links": [
+        {
+          "label": "SMS-Abos verwalten",
+          "url": "https://www.stadt-zuerich.ch/sms"
+        }
+      ]
+    },
+    {
+      "id": "75",
+      "title": "Sport- und Freizeitkurse buchen",
+      "description": "Buchen Sie Sport- und Freizeitkurse und entdecken Sie das gesamte Angebot an Aktivitäten für Stadtzürcher Kinder und Jugendliche.",
+      "topics": ["Stadtleben", "Bildung"],
+      "links": [
+        {
+          "label": "Jahreskurse an Schulen",
+          "url": "https://www.sportamt.ch/jahreskurse"
+        },
+        {
+          "label": "Angebot anzeigen",
+          "url": "https://www.sportamt.ch/ferienangebote"
+        },
+        {
+          "label": "Ferien- und Semesterkurse",
+          "url": "https://www.sportamt.ch/kurse"
+        }
+      ]
+    },
+    {
+      "id": "226",
+      "title": "Statutenanpassungen unterstützter Wohnbauträgerschaften",
+      "description": "Von der Stadt unterstützte Wohnbauträgerschaften müssen Änderungen ihrer Statuten vorab von der Fachstelle Gemeinnütziges Wohnen prüfen und bewilligen lassen.",
+      "topics": ["Planen & Bauen"],
+      "officeName": "Departementssekretariat FD",
+      "login": 300,
+      "formats": ".pdf, .docx",
+      "links": [
+        {
+          "label": "Gesuch einreichen",
+          "url": "https://www.stadt-zuerich.ch/srv1109"
+        }
+      ]
+    },
+    {
+      "id": "84",
+      "title": "Steuern verwalten",
+      "description": "Behalten Sie Ihre Staats- und Gemeindesteuern im Blick. Überprüfen Sie jederzeit den aktuellen Stand ihrer Steuerrechnungen und Zahlungen. Aus Sicherheitsgründen müssen Sie beim Steueramt einen einmaligen Aktivierungscode anfordern, um sich registrieren zu können.",
+      "topics": ["Steuern & Finanzen", "Lebenslagen"],
+      "links": [
+        {
+          "label": "Anmelden",
+          "url": "https://www.stadt-zuerich.ch/steuernverwalten/"
+        }
+      ]
+    },
+    {
+      "id": "96",
+      "title": "Stipendium für Aus- oder Weiterbildung beantragen",
+      "description": "Beantragen Sie ein städtisches Stipendium für Ihre Ausbildung oder Weiterbildung.",
+      "topics": ["Bildung", "Steuern & Finanzen", "Lebenslagen"],
+      "links": [
+        {
+          "label": "Antrag erstellen/fortsetzen",
+          "url": "https://www.stadt-zuerich.ch/appl/smartlbz/stipendien/auth/einzel"
+        }
+      ]
+    },
+    {
+      "id": "330",
+      "title": "Subventionen für Qualitätsmassnahmen in Kitas beantragen",
+      "description": "Möchten Sie Qualitätsmassnahmen in Ihrer Kita umsetzen? Wenden Sie sich an die zuständige Fachstelle, um Subventionen zu beantragen.",
+      "topics": ["Bildung"],
+      "office": "SDS",
+      "officeName": "Support Sozialdepartement",
+      "login": 300,
+      "formats": ".pdf",
+      "links": [
+        {
+          "label": "Gesuch einreichen",
+          "url": "https://www.stadt-zuerich.ch/de/stadtleben/wirtschaft-und-gewerbe/fuer-kitas/beitraege-zur-qualitaetsfoerderung.html"
+        }
+      ]
+    },
+    {
+      "id": "85",
+      "title": "Termin für Bestattungsberatung buchen",
+      "description": "Buchen Sie einen Termin für eine persönliche Bestattungsberatung, in welcher Details zur Aufbahrung, Bestattung und der Trauerfeier besprochen werden.",
+      "topics": ["Lebenslagen"],
+      "links": [
+        {
+          "label": "Termin buchen",
+          "url": "https://bbtv.stzh.ch/bbtv?auth=true"
+        }
+      ]
+    },
+    {
+      "id": "86",
+      "title": "Trautermin buchen",
+      "description": "Buchen Sie einen Termin für Ihre Trauung, wenn Sie in der Stadt Zürich heiraten wollen und wählen Sie für Ihre Hochzeit ein passendes Traulokal.",
+      "topics": ["Lebenslagen"],
+      "links": [
+        {
+          "label": "Termin buchen",
+          "url": "https://ehei.stzh.ch/ehei?auth=true"
+        }
+      ]
+    },
+    {
+      "id": "42",
+      "title": "Umzug melden",
+      "description": "Melden Sie Ihren Umzug innerhalb der Stadt Zürich.",
+      "topics": ["Wohnen & Neu in Zürich", "Lebenslagen"],
+      "links": [
+        {
+          "label": "Umzug melden",
+          "url": "https://www.stadt-zuerich.ch/eumzug"
+        }
+      ]
+    },
+    {
+      "id": "339",
+      "title": "Verfügung über Realakte (§ 10c Verwaltungsrechtspflegegesetz) Stadtpolizei",
+      "description": "Mit diesem Verfahren können Sie eine behördliche Handlung überprüfen lassen und eine Verfügung über deren Rechtmässigkeit verlangen. Melden Sie sich bei Bedarf bei der sachzuständigen Stelle.",
+      "topics": ["Stadtleben"],
+      "office": "STAPO",
+      "officeName": "Stadtpolizei",
+      "login": 300,
+      "formats": ".pdf, .jpg, .png",
+      "links": [
+        {
+          "label": "Zum Kontakt",
+          "url": "https://www.stadt-zuerich.ch/de/service/mein-konto/kontakte-allgemeine-gesuche.html"
+        }
+      ]
+    },
+    {
+      "id": "341",
+      "title": "Verfügung über Realakte (§ 10c VRG) DAV",
+      "description": "Mit diesem Verfahren können Sie eine behördliche Handlung überprüfen lassen und eine Verfügung über deren Rechtmässigkeit verlangen. Melden Sie sich bei Bedarf bei der sachzuständigen Stelle.",
+      "topics": ["Mobilität"],
+      "office": "DAV",
+      "officeName": "Dienstabteilung Verkehr",
+      "login": 300,
+      "formats": ".pdf, .jpg, .jpeg, .png",
+      "links": [
+        {
+          "label": "Zum Kontakt",
+          "url": "https://www.stadt-zuerich.ch/de/service/mein-konto/kontakte-allgemeine-gesuche.html"
+        }
+      ]
+    },
+    {
+      "id": "340",
+      "title": "Verfügung über Realakte (§ 10c VRG) SRZ",
+      "description": "Mit diesem Verfahren können Sie eine behördliche Handlung überprüfen lassen und eine Verfügung über deren Rechtmässigkeit verlangen. Melden Sie sich bei Bedarf bei der sachzuständigen Stelle.",
+      "topics": ["Stadtleben"],
+      "office": "SRZ",
+      "officeName": "Schutz und Rettung",
+      "login": 300,
+      "formats": ".pdf, .jpg, .jpeg, .png",
+      "links": [
+        {
+          "label": "Zum Kontakt",
+          "url": "https://www.stadt-zuerich.ch/de/service/mein-konto/kontakte-allgemeine-gesuche.html"
+        }
+      ]
+    },
+    {
+      "id": "147",
+      "title": "Verfügung zur Rechnung der amtlichen Vermessung verlangen",
+      "description": "Sind Sie mit der Rechnung für Arbeiten der amtlichen Vermessung nicht einverstanden? Dann können Sie eine begründete Verfügung verlangen.",
+      "topics": ["Services für Organisationen", "Planen & Bauen"],
+      "office": "GEOZ",
+      "officeName": "Geomatik + Vermessung",
+      "login": 300,
+      "formats": ".pdf, .jpg, .png",
+      "links": [
+        {
+          "label": "Gesuch einreichen",
+          "url": "https://www.stadt-zuerich.ch/srv1072"
+        }
+      ]
+    },
+    {
+      "id": "114",
+      "title": "Warteliste für Schiffsstandplatz",
+      "description": "Reichen Sie ein Gesuch für die Aufnahme auf die Warteliste für einen Schiffsstandplatz ein und schätzen Sie die Wartezeit für einen Schiffsstandplatz auf dem Gebiet der Stadt Zürich ab.",
+      "topics": ["Stadtleben", "Mobilität"],
+      "links": [
+        {
+          "label": "Warteliste abfragen",
+          "url": "https://www.stadt-zuerich.ch/besys2-schiffstandplatz-warteliste-abfrage"
+        },
+        {
+          "label": "Gesuch Warteliste einreichen",
+          "url": "https://www.stadt-zuerich.ch/srv1410"
+        }
+      ]
+    },
+    {
+      "id": "298",
+      "title": "Warteliste für Schiffstandplätze – Vereine und Non-Profit-Bootsharing",
+      "description": "Als Verein oder Non-Profit-Bootsharing-Organisation können Sie sich für einen Schiffstandplatz in Zürich auf die Warteliste setzen lassen.",
+      "topics": ["Stadtleben"],
+      "office": "STAPO",
+      "officeName": "Stadtpolizei",
+      "login": 300,
+      "formats": ".pdf, .jpg, .jpeg, .png",
+      "links": [
+        {
+          "label": "Gesuch einreichen",
+          "url": "https://www.stadt-zuerich.ch/srv1149"
+        }
+      ]
+    },
+    {
+      "id": "82",
+      "title": "Wasserzählerstand melden",
+      "description": "Melden Sie Ihren Wasserzählerstand sobald Sie dafür die Aufforderung erhalten haben.",
+      "topics": ["Umwelt & Energie", "Wohnen & Neu in Zürich", "Lebenslagen"],
+      "links": [
+        {
+          "label": "Zählerstand melden",
+          "url": "https://www.stadt-zuerich.ch/wasserzaehlermelden?Mandant=212"
+        }
+      ]
+    },
+    {
+      "id": "309",
+      "title": "Weitere Gesuche an die Kreisschulbehörde",
+      "description": "Haben Sie ein bestimmtes Anliegen, das Sie der Kreisschulbehörde zur Entscheidung vorlegen möchten? Hier können Sie ein Gesuch einreichen.",
+      "topics": ["Bildung"],
+      "office": "KSB",
+      "officeName": "Kreisschulbehörde",
+      "login": 300,
+      "formats": ".jpg, .pdf",
+      "links": [
+        {
+          "label": "Gesuch einreichen",
+          "url": "https://www.stadt-zuerich.ch/srv1471"
+        }
+      ]
+    },
+    {
+      "id": "79",
+      "title": "Wirtschaftliche Sozialhilfe beantragen",
+      "description": "Beantragen Sie als Einwohnerin oder Einwohner der Stadt Zürich wirtschaftliche Sozialhilfe.",
+      "topics": ["Steuern & Finanzen", "Lebenslagen"],
+      "links": [
+        {
+          "label": "Antrag erstellen/fortsetzen",
+          "url": "https://www.stadt-zuerich.ch/appl/wsh/"
+        }
+      ]
+    },
+    {
+      "id": "80",
+      "title": "Wochenaufenthalt verlängern",
+      "description": "Verlängern Sie als Vollzeitstudent oder Vollzeitstudentin Ihren Wochenaufenthalt.",
+      "topics": ["Lebenslagen"],
+      "links": [
+        {
+          "label": "Verlängerung beantragen",
+          "url": "https://www.stadt-zuerich.ch/wochenaufenthalt"
+        }
+      ]
+    },
+    {
+      "id": "71",
+      "title": "«Züri wie neu»",
+      "description": "Melden Sie schnell und einfach Schäden an der städtischen Infrastruktur über die Plattform «Züri wie neu».",
+      "topics": ["Stadtleben", "Wohnen & Neu in Zürich", "Politik & Verwaltung"],
+      "links": [
+        {
+          "label": "Meldung erfassen",
+          "url": "https://www.zueriwieneu.ch/"
+        }
+      ]
+    },
+    {
+      "id": "126",
+      "title": "Zusatzleistungen zur AHV/IV",
+      "description": "Wenn Sie in der Stadt Zürich wohnen und eine Leistung der AHV oder IV (Altersrente, Hinterlassenenrente, Invalidenrente, Hilflosenentschädigung oder IV-Taggeld) erhalten, können Sie sich hier für Zusatzleistungen anmelden oder Änderungen melden.",
+      "topics": ["Steuern & Finanzen", "Lebenslagen"],
+      "links": [
+        {
+          "label": "Zusatzleistungen verwalten",
+          "url": "https://www.stadt-zuerich.ch/dazu"
+        },
+        {
+          "label": "Weitere Informationen",
+          "url": "https://www.stadt-zuerich.ch/zla-anmeldung"
+        }
+      ]
+    },
+    {
+      "id": "136",
+      "title": "Zustimmung der VBZ für private Bauprojekte",
+      "description": "Sind von Ihrem Bauprojekt Gleise oder Fahrleitungen betroffen? Beantragen Sie vorab die Zustimmung der Verkehrsbetriebe Zürich (VBZ).",
+      "topics": ["Mobilität", "Planen & Bauen"],
+      "office": "VBZ",
+      "officeName": "Verkehrsbetriebe",
+      "login": 300,
+      "formats": ".pdf, .jpg, .jpeg, .png, .gmp",
+      "links": [
+        {
+          "label": "Gesuch einreichen",
+          "url": "https://www.stadt-zuerich.ch/srv1012"
+        }
+      ]
+    },
+    {
+      "id": "295",
+      "title": "Zuverlässigkeitsbescheinigung im Sprengwesen beantragen",
+      "description": "Für die Teilnahme an einem eidgenössischen Sprengkurs benötigen Sie eine Zuverlässigkeitsbescheinigung. Informieren Sie sich über die Voraussetzungen und die Gesuchseinreichung.",
+      "topics": ["Stadtleben"],
+      "office": "STAPO",
+      "officeName": "Stadtpolizei",
+      "login": 400,
+      "formats": ".pdf, .jpg, .png",
+      "links": [
+        {
+          "label": "Gesuch einreichen",
+          "url": "https://www.stadt-zuerich.ch/srv1050"
+        }
+      ]
+    }
+  ]
+}

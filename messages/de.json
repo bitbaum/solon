@@ -81,7 +81,8 @@
       "changeRule": "Eine Regel ändern",
       "myPlaces": "Meine Orte",
       "yourProfiles": "Ihre Profile",
-      "groups": "Gruppen"
+      "groups": "Gruppen",
+      "zurichGovernment": "Zürichs Behörden"
     },
     "desc": {
       "whatYouCanDo": "Alles hier, in einfachen Worten, mit einem Anfang",
@@ -141,7 +142,8 @@
       "changeRule": "Sagen, wo Sie wohnen und was sich ändern soll; sehen, wer entscheidet und wie",
       "myPlaces": "Neues von Ihrem Wohnort und den Orten, denen Sie folgen",
       "yourProfiles": "Die Namen, unter denen Sie öffentlich sprechen, einer oder mehrere",
-      "groups": "Gemeinschaften, die Menschen gewählt haben, jede mit eigenen Regeln"
+      "groups": "Gemeinschaften, die Menschen gewählt haben, jede mit eigenen Regeln",
+      "zurichGovernment": "Was Sie brauchen, das Formular und die Stelle, an einem Ort"
     },
     "accountIntro": "Mit einem Solon-Konto treten Sie einer Organisation bei, stellen Anträge und stimmen ab. Eine E-Mail-Adresse und ein Passwort oder ein Passkey genügen; mit OrangeCat meldet Sie ein Klick an."
   },
@@ -1172,7 +1174,8 @@
       "held": "{acts} Erlasse aus {places} Orten, jeder in einfachen Worten durchsuchbar.",
       "allPlaces": "{count, plural, one {# weiterer Ort} other {# weitere Orte}}",
       "regionsTitle": "Kantone, Bundesstaaten und Gemeinden",
-      "regionsHint": "{count, plural, one {# Ort unterhalb eines Landes} other {# Orte unterhalb eines Landes}}"
+      "regionsHint": "{count, plural, one {# Ort unterhalb eines Landes} other {# Orte unterhalb eines Landes}}",
+      "readOn": "Recht gelesen am {date}."
     },
     "act": {
       "kicker": "Recht",
@@ -3087,5 +3090,75 @@
       "shared": "Mehr als eine Seite regiert oder beansprucht diesen Ort. Welches Recht für Sie gilt, kann davon abhängen, wo genau Sie sind und welche Papiere Sie haben."
     },
     "busy": "Die kostenlose KI ist gerade ausgelastet. Die offiziellen Wege stehen unten. Versuchen Sie es in einer Minute noch einmal oder nutzen Sie Ihren eigenen KI-Schlüssel."
+  },
+  "Government": {
+    "title": "Zürichs Behörden an einem Ort",
+    "lead": "Sagen Sie, was Sie brauchen. Sie erhalten das Formular, die zuständige Stelle und den Kontakt.",
+    "ask": "Was brauchen Sie von den Behörden?",
+    "example": "Zum Beispiel: Meine Miete wurde erhöht",
+    "examples": {
+      "moving": "Umzug melden",
+      "rent": "Mietzinserhöhung",
+      "childcare": "Kinderbetreuung",
+      "building": "Baubewilligung",
+      "dog": "Hundeabgabe"
+    },
+    "searching": "Wird gesucht …",
+    "failed": "Die Suche hat nicht geklappt. Bitte versuchen Sie es in einer Minute noch einmal.",
+    "for": "«{need}»",
+    "nothing": "Zu diesen Worten wurde nichts gefunden. Versuchen Sie es mit der Sache selbst, etwa «Pass» oder «Parkkarte», oder schauen Sie in die Liste unten.",
+    "tasks": "So geht es",
+    "services": "Online erledigen",
+    "offices": "Stellen",
+    "askLaw": "Fragen, was das Gesetz sagt",
+    "changeRule": "Die Regel selbst ändern",
+    "fee": "Kosten: {fee}",
+    "time": "Dauer: {time}",
+    "formats": "Zulässige Dateien: {list}",
+    "login": {
+      "300": "Anmeldung mit Mein Konto und AGOV, mit geprüfter Identität.",
+      "400": "Anmeldung mit Mein Konto und AGOV, mit geprüfter Identität und AHV-Nummer."
+    },
+    "browse": "{count} Anliegen, die Sie bei der Stadt online starten können",
+    "browseOffices": "Stellen",
+    "allOffices": "{count} Ämter, Gerichte, Gemeinden und Institutionen des Kantons finden Sie über das Feld oben. Dies sind jene, mit denen die meisten zu tun haben.",
+    "level": {
+      "city": "Stadt Zürich",
+      "canton": "Kanton Zürich",
+      "court": "Gerichte"
+    },
+    "digital": {
+      "title": "Etwas förmlich einreichen",
+      "body": "Ab dem 1. Januar 2027 dürfen Sie Gesuche, Einsprachen und Rekurse an die Behörden des Kantons und der Gemeinden digital einreichen; Papier bleibt möglich. Bei der Stadt geht das über Mein Konto mit AGOV-Login. Eine gewöhnliche E-Mail genügt für eine Frage, gilt aber nicht als förmliche Eingabe und wahrt keine Frist."
+    },
+    "place": "Zürich in Zahlen, seine Gesetze und wie man sie ändert",
+    "source": "Gelesen am {date} von",
+    "notOfficial": "Diese Website ist keine Behörde: Eingereicht wird immer über das amtliche Formular. Stimmt ein Eintrag nicht, kann die Stelle schreiben an",
+    "back": "← Alle Behörden Zürichs",
+    "office": {
+      "online": "nimmt Eingaben online entgegen",
+      "description": "{name}: Kontakt, Eingaben und ein Brief, den Sie hier schreiben können.",
+      "contact": "Kontakt",
+      "website": "Website",
+      "filing": "Elektronisch einreichen",
+      "filingLead": "Die Kanäle, die diese Stelle für förmliche Eingaben angibt. IncaMail und PrivaSphere sind eingeschriebene Post im Netz; was unterschrieben sein muss, braucht eine qualifizierte elektronische Signatur.",
+      "services": "Was Sie online starten können"
+    },
+    "write": {
+      "title": "Dieser Stelle schreiben",
+      "lead": "Was Sie eingeben, bleibt auf Ihrem Gerät.",
+      "subject": "Betreff",
+      "text": "Ihr Anliegen",
+      "name": "Name",
+      "street": "Strasse und Nummer",
+      "town": "PLZ und Ort",
+      "email": "E-Mail (freiwillig)",
+      "download": "Brief herunterladen (PDF)",
+      "copy": "Text kopieren",
+      "mail": "Als E-Mail öffnen",
+      "copied": "Kopiert.",
+      "failed": "Das hat nicht geklappt. Bitte versuchen Sie es noch einmal.",
+      "formal": "Gesuche, Einsprachen und alles mit einer Frist: Brief unterschreiben und eingeschrieben senden oder den elektronischen Kanal der Stelle nutzen. E-Mail ist für Fragen."
+    }
   }
 }

@@ -81,7 +81,8 @@
       "changeRule": "Changer une règle",
       "myPlaces": "Mes lieux",
       "yourProfiles": "Vos profils",
-      "groups": "Groupes"
+      "groups": "Groupes",
+      "zurichGovernment": "Les autorités de Zurich"
     },
     "desc": {
       "whatYouCanDo": "Tout ce qui existe ici, en mots simples, avec un point de départ",
@@ -141,7 +142,8 @@
       "changeRule": "Dites où vous habitez et ce qui devrait changer ; voyez qui décide et comment",
       "myPlaces": "Les nouveautés là où vous habitez et dans les lieux que vous suivez",
       "yourProfiles": "Les noms sous lesquels vous parlez en public, un ou plusieurs",
-      "groups": "Des communautés choisies, chacune avec ses règles"
+      "groups": "Des communautés choisies, chacune avec ses règles",
+      "zurichGovernment": "Votre démarche, le formulaire et le service, au même endroit"
     },
     "accountIntro": "Un compte Solon permet de rejoindre une organisation, de proposer et de voter. Une adresse e-mail et un mot de passe, ou une clé d’accès, suffisent ; avec OrangeCat, un clic vous connecte."
   },
@@ -1172,7 +1174,8 @@
       "held": "{acts} textes de {places} lieux, chacun consultable en mots simples.",
       "allPlaces": "{count, plural, one {# autre lieu} other {# autres lieux}}",
       "regionsTitle": "Cantons, États et communes",
-      "regionsHint": "{count, plural, one {# lieu sous un pays} other {# lieux sous un pays}}"
+      "regionsHint": "{count, plural, one {# lieu sous un pays} other {# lieux sous un pays}}",
+      "readOn": "Droit lu le {date}."
     },
     "act": {
       "kicker": "Droit",

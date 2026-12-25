@@ -95,6 +95,16 @@ export interface SearchInput {
  */
 export const RANKING = { depth: 0.3, ordinance: 0.8 };
 
+/**
+ * Scoring reads a provision's whole text, so a query of common words ("building
+ * permit": sixteen seconds and then "nothing found", 2026-12-25) must not score
+ * every match. The most fundamental acts' matches are scored, this many of them;
+ * a query that names anything has fewer and loses none.
+ */
+const SCORED_MAX = 2000;
+/** A search that has taken this long tries no looser query: a reader is waiting. */
+const TIERS_MS = 5000;
+
 export async function searchProvisions(db: Database, input: SearchInput): Promise<ProvisionHit[]> {
   const limit = Math.min(Math.max(input.limit ?? 10, 1), SEARCH_LIMIT_MAX);
   const q = (input.q ?? "").trim().slice(0, 200);
@@ -107,8 +117,9 @@ export async function searchProvisions(db: Database, input: SearchInput): Promis
         : [];
   if (tiers.length === 0) return q ? run(db, input, { q }, limit, []) : [];
   const found: ProvisionHit[] = [];
+  const started = Date.now();
   for (const prefix of tiers) {
-    if (found.length >= limit) break;
+    if (found.length >= limit || Date.now() - started > TIERS_MS) break;
     const more = await run(db, input, { prefix }, limit - found.length, found.map(idOf));
     found.push(...more);
   }
@@ -149,11 +160,10 @@ async function run(
       await tx.execute(sql`SET LOCAL statement_timeout = 5000`);
       return tx.execute(sql`
     WITH query AS (SELECT ${tsq} AS tsq),
-    hits AS (
-      SELECT p.id, p.version_id, p.path, p.heading, p.text,
-             ts_rank_cd(to_tsvector('simple', p.heading || ' ' || p.text), query.tsq)
-               / (1 + ${depth}::float * (coalesce(array_length(string_to_array(num.value, '.'), 1), 1) - 1))
-               * (CASE WHEN a.kind IN ('statute', 'constitution', 'treaty') THEN 1 ELSE ${ordinance}::float END) AS rank
+    matches AS (
+      SELECT p.id,
+             (CASE WHEN a.kind IN ('statute', 'constitution', 'treaty') THEN 1 ELSE ${ordinance}::float END)
+               / (1 + ${depth}::float * (coalesce(array_length(string_to_array(num.value, '.'), 1), 1) - 1)) AS weight
       FROM legal_provisions p
       CROSS JOIN query
       JOIN legal_act_versions v ON v.id = p.version_id AND v.in_force_to IS NULL
@@ -168,6 +178,15 @@ async function run(
           SELECT 1 FROM legal_act_names t
           WHERE t.act_id = a.id AND t.kind = 'title' AND t.superseded_at IS NULL AND t.text ILIKE ${title}))
         AND (v.act_id || '#' || p.path) <> ALL(string_to_array(${skipped}, ','))
+      ORDER BY weight DESC, p.id
+      LIMIT ${SCORED_MAX}
+    ),
+    hits AS (
+      SELECT p.id, p.version_id, p.path, p.heading, p.text,
+             ts_rank_cd(to_tsvector('simple', p.heading || ' ' || p.text), query.tsq) * m.weight AS rank
+      FROM matches m
+      JOIN legal_provisions p ON p.id = m.id
+      CROSS JOIN query
       ORDER BY rank DESC, p.id
       LIMIT ${limit}
     )

@@ -32,6 +32,8 @@ import { sql, type SQL } from "drizzle-orm";
 import type { Database } from "@/lib/db/client";
 import { foldName, foldedSql } from "@/lib/places/fold";
 import type { ActSearchHit } from "./register/coverage";
+import { countryOf } from "@/lib/config/law";
+import { germanIdeas } from "./glossary";
 import { searchProvisions, type ProvisionHit } from "./search";
 
 const VOCABULARY_TTL_MS = 5 * 60 * 1000;
@@ -166,6 +168,31 @@ export interface LawFound {
   suggestion: string | null;
 }
 
+/** Where an English word is searched in German when no place is chosen: the places people here live under. */
+const GERMAN_FIRST = ["ch", "zh", "bfs261"];
+
+/** Whether a place's law is written in German, or no place was chosen. */
+const readsGerman = (authority?: string): boolean =>
+  !authority || ["CH", "LI", "DE", "AT"].includes(countryOf(authority) ?? "");
+
+/** Two lists as one, taking turns, none twice. */
+export function both<T>(
+  a: readonly T[],
+  b: readonly T[],
+  limit: number,
+  key: (t: T) => string,
+): T[] {
+  const seen = new Set<string>();
+  const out: T[] = [];
+  for (let i = 0; i < Math.max(a.length, b.length); i++)
+    for (const item of [a[i], b[i]]) {
+      if (!item || seen.has(key(item))) continue;
+      seen.add(key(item));
+      out.push(item);
+    }
+  return out.slice(0, limit);
+}
+
 /** Titles and text for what was typed, with typos forgiven and a "did you mean" when nothing matches. */
 export async function findLaw(
   db: Database,
@@ -175,7 +202,9 @@ export async function findLaw(
   if (!query) return { acts: [], provisions: [], suggestion: null };
   const vocabulary = await lawVocabulary(db);
   const { perWord } = expandWords(query, vocabulary);
-  const [acts, provisions] = await Promise.all([
+  // "Building permit" is Baubewilligung in the law of a German-speaking place (glossary.ts).
+  const ideas = readsGerman(input.authority) ? germanIdeas(query) : [];
+  const [typedActs, typedProvisions, germanActs, germanProvisions] = await Promise.all([
     findActs(db, { query, authority: input.authority, limit: input.actLimit }, vocabulary),
     // Each typed word is one idea whose alternatives are its corrected spellings: all ideas first, then the first alone.
     searchProvisions(db, {
@@ -183,7 +212,31 @@ export async function findLaw(
       authority: input.authority,
       limit: input.textLimit ?? 10,
     }),
+    ideas.length === 1
+      ? findActs(
+          db,
+          { query: ideas[0]![0]!, authority: input.authority, limit: input.actLimit },
+          vocabulary,
+        )
+      : [],
+    ideas.length
+      ? searchProvisions(db, {
+          groups: ideas,
+          ...(input.authority ? { authority: input.authority } : { authorities: GERMAN_FIRST }),
+          limit: input.textLimit ?? 10,
+        })
+      : [],
   ]);
+  const actLimit = input.actLimit ?? 20;
+  const textLimit = input.textLimit ?? 10;
+  // Both readings of the words, half each when both find something.
+  const acts = both(typedActs, germanActs, actLimit, (a) => a.id);
+  const provisions = both(
+    typedProvisions,
+    germanProvisions,
+    textLimit,
+    (p) => `${p.actId}#${p.path}`,
+  );
   return {
     acts,
     provisions,

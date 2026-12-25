@@ -61,6 +61,6 @@ export async function loadPlaceVotes(db: Database, jurisdictionId: string): Prom
   }));
 }
 
-/** Proposals not yet voted on, soonest first. */
-export const upcomingVotes = (): FederalVote[] =>
-  [...FEDERAL_VOTES.filter((v) => !v.counted)].reverse();
+/** Proposals not yet voted on, soonest first. A day that has passed is not coming, counted here or not. */
+export const upcomingVotes = (today = new Date().toISOString().slice(0, 10)): FederalVote[] =>
+  [...FEDERAL_VOTES.filter((v) => !v.counted && v.date >= today)].reverse();

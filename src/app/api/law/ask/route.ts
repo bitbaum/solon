@@ -17,9 +17,11 @@ import {
   proposalSchema,
   type ProposalAct,
 } from "@/lib/law/ask/consult";
+import { everydayOf } from "@/lib/law/ask/everyday";
 import { planResearch, type Completer } from "@/lib/law/ask/plan";
 import { refine } from "@/lib/law/ask/refine";
-import { research, type ToolCaller } from "@/lib/law/ask/research";
+import { research, type ToolCaller, type WebSource } from "@/lib/law/ask/research";
+import { everydayOffice } from "@/lib/government/zurich";
 import { readRefs, withinBudget } from "@/lib/law/ask/refs";
 import { retrieve } from "@/lib/law/ask/retrieve";
 import { applyScope, scopeContext } from "@/lib/law/ask/scope";
@@ -32,6 +34,7 @@ import {
   surveyRetrieve,
 } from "@/lib/law/ask/survey";
 import { countryOf } from "@/lib/config/law";
+import type { Office } from "@/lib/config/services/zurich/parse";
 import { authorityName, loadAuthorityNames } from "@/lib/law/authority-names";
 import { idleGuard, leaksItsInput, NO_LEAK_NOTE, withDeadline } from "@/lib/law/ask/guard";
 import { loadActView } from "@/lib/law/view";
@@ -69,6 +72,13 @@ const Body = z.object({
   /** The reader's language, for the places' names on a survey's map. */
   locale: z.enum(locales).default("en"),
   ...modelChoiceFields,
+});
+
+/** Where to take an everyday dispute in the City of Zürich, as a page the answer can cite. */
+const officeSource = (office: Office): WebSource => ({
+  url: office.source,
+  title: office.name,
+  text: `For the City of Zürich, the office to turn to first is: ${[office.name, `telephone ${office.phone}`, `post ${(office.address ?? []).join(", ")}`].join("; ")}. It does not accept requests by ordinary email.`,
 });
 
 /** Public: the law is public. Bounded by origin, size and a per-address rate. */
@@ -235,8 +245,23 @@ export async function POST(req: Request) {
           }
           const found = await retrieve(db, plan, turns.at(-1)?.content);
           emit({ type: "step", step: "check" });
-          const pointed = await readRefs(db, plan.refs ?? []);
-          const refinedAll = await refine(db, ask, plan, found);
+          // A question people ask every day goes to its articles by its own words (everyday.ts):
+          // no model decides whether a tenant hears of the thirty days they have.
+          const everyday =
+            !proposal && plan.authorities.includes("ch")
+              ? everydayOf(`${turns.at(-1)?.content ?? ""} ${plan.question}`)
+              : null;
+          const known = everyday ? await readRefs(db, everyday.refs, undefined, 5) : [];
+          const seenKnown = new Set(known.map((h) => `${h.actId}#${h.path}`));
+          const pointed = [
+            ...known,
+            ...(await readRefs(db, plan.refs ?? [])).filter(
+              (h) => !seenKnown.has(`${h.actId}#${h.path}`),
+            ),
+          ];
+          // With the rule in hand, the two or more model calls that would look for it are saved.
+          const settled = known.length > 0;
+          const refinedAll = settled ? found.slice(0, 4) : await refine(db, ask, plan, found);
           // The provisions the model pointed at, read from the law, come first; none twice.
           const seenRef = new Set(pointed.map((h) => `${h.actId}#${h.path}`));
           const refined = [
@@ -255,16 +280,20 @@ export async function POST(req: Request) {
               timeoutMs: 20000,
               signal,
             });
-          const { hits: researched, web } = await research({
-            db,
-            turns,
-            plan,
-            hits: refined,
-            call: callTools,
-            env: process.env,
-            onActivity: (label) => emit({ type: "activity", label }),
-            ...(proposal ? { purpose: CONSULT_RESEARCH } : {}),
-          });
+          const inZurich = plan.authorities.some((key) => key === "zh" || key === "bfs261");
+          const office = everyday?.office && inZurich ? everydayOffice(everyday.office) : null;
+          const { hits: researched, web } = settled
+            ? { hits: refined, web: office ? [officeSource(office)] : [] }
+            : await research({
+                db,
+                turns,
+                plan,
+                hits: refined,
+                call: callTools,
+                env: process.env,
+                onActivity: (label) => emit({ type: "activity", label }),
+                ...(proposal ? { purpose: CONSULT_RESEARCH } : {}),
+              });
           // What the answer reads must fit what a free model takes in a minute (refs.ts).
           const hits = withinBudget(researched);
           emit({ type: "sources", sources: sourcesOf(hits, web) });

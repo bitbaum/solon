@@ -18,6 +18,7 @@ export const PENDING_TRANSLATION = [
   "Proposed",
   "Lineage",
   "HomeChange",
+  "Government",
 ];
 
 /**

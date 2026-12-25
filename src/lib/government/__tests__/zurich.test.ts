@@ -1,0 +1,107 @@
+import { describe, expect, it } from "vitest";
+import { NEEDED_OFFICES } from "../needs";
+import { mailtoFor, officeLetter } from "../letter";
+import {
+  everydayOffice,
+  findInZurich,
+  officeBySlug,
+  officesByLevel,
+  servicesByTopic,
+  servicesOf,
+  ZURICH_OFFICES,
+  ZURICH_SERVICES,
+} from "../zurich";
+import { SERVICE_TITLES_EN } from "@/lib/config/services/zurich/titles-en";
+
+const titles = (need: string, locale = "en") => {
+  const found = findInZurich(need, locale);
+  return [
+    ...found.tasks.map((t) => t.title),
+    ...found.services.map((s) => `${s.title} ${s.official ?? ""}`),
+    ...found.offices.map((o) => o.name),
+  ].join(" | ");
+};
+
+describe("Zürich's authorities", () => {
+  it("gives every office one address and every link a safe one", () => {
+    expect(new Set(ZURICH_OFFICES.map((o) => o.slug)).size).toBe(ZURICH_OFFICES.length);
+    for (const o of ZURICH_OFFICES) {
+      expect(o.slug).toMatch(/^[a-z0-9-]+$/);
+      const urls = [
+        o.website,
+        o.source,
+        ...(o.filing ?? []).flatMap((f) => [f.channelUrl, f.addressUrl]),
+      ];
+      for (const url of urls) if (url) expect(url).toMatch(/^https:\/\//);
+    }
+    for (const s of ZURICH_SERVICES) for (const l of s.links) expect(l.url).toMatch(/^https:\/\//);
+  });
+
+  it("names every service in English", () => {
+    expect(ZURICH_SERVICES.filter((s) => !SERVICE_TITLES_EN[s.id]).map((s) => s.title)).toEqual([]);
+  });
+
+  it.each([
+    ["I need a passport", /Pass/],
+    ["dog tax", /Hundesteuer|Hundeabgabe/],
+    ["building permit", /Baubewilligung|building/i],
+    ["I want to apply for social assistance", /Sozialhilfe/],
+    ["order a birth certificate", /Geburt/],
+    ["my landlord raised the rent", /Schlichtungsbehörde in Miet/],
+    ["rent increase", /Schlichtungsbehörde in Miet/],
+    ["Ich möchte meinen Hund anmelden", /Stadtpolizei/],
+    ["parking card", /Parkkarte/],
+    ["childcare subsidy", /childcare/i],
+    ["report a pothole", /Züri wie neu/],
+    ["Betreibungsregisterauszug", /Betreibungsregister/],
+    ["Migrationsamt", /Migrationsamt/],
+    ["unemployment", /Amt für Arbeit/],
+    ["driving licence", /Strassenverkehrsamt/],
+    ["residence permit", /Migrationsamt/],
+    ["my taxes", /Steueramt/],
+    ["I was fired", /Arbeitsgericht/],
+  ])("finds the way in for %s", (need, expected) => {
+    expect(titles(need)).toMatch(expected);
+  });
+
+  it("sends a need only to offices that exist", () => {
+    expect(NEEDED_OFFICES.filter((slug) => !officeBySlug(slug))).toEqual([]);
+  });
+
+  it("answers nothing with nothing", () => {
+    expect(findInZurich("how do I", "en")).toEqual({ tasks: [], services: [], offices: [] });
+  });
+
+  it("knows who hears a tenant and a worker first", () => {
+    expect(everydayOffice("tenancy-board")?.phone).toBeTruthy();
+    expect(everydayOffice("labour-court")?.phone).toBeTruthy();
+  });
+
+  it("joins an office with its services, and lists offices and topics", () => {
+    const withServices = ZURICH_OFFICES.filter((o) => servicesOf(o).length > 0);
+    expect(withServices.length).toBeGreaterThan(20);
+    expect(officeBySlug("nobody")).toBeNull();
+    expect(officesByLevel().every((l) => l.offices.length > 5)).toBe(true);
+    expect(servicesByTopic("en").length).toBeGreaterThan(5);
+  });
+});
+
+describe("a letter to an office", () => {
+  const letter = officeLetter({
+    recipient: ["Amt", "8000 Zürich"],
+    writer: { name: " A  B ", street: "Weg 1", town: "8004 Zürich", email: "" },
+    subject: "Frage & Bitte",
+    text: "Eins.\n\nZwei.",
+    day: "2026-12-25",
+  });
+  it("keeps the writer's words and the office's form", () => {
+    expect(letter.placeAndDate).toBe("Zürich, 25. Dezember 2026");
+    expect(letter.body.map((b) => b.text).slice(1, 3)).toEqual(["Eins.", "Zwei."]);
+    expect(letter.sender).toEqual(["A B", "Weg 1", "8004 Zürich"]);
+  });
+  it("escapes what goes into an email link", () => {
+    expect(mailtoFor("amt@example.ch", "Frage & Bitte", letter)).toContain(
+      "subject=Frage%20%26%20Bitte",
+    );
+  });
+});

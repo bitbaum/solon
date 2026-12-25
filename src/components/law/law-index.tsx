@@ -25,6 +25,8 @@ interface LawIndexProps {
   /** What was probably meant, when nothing matched. */
   suggestion: string | null;
   places: PlaceNode[];
+  /** The day the law was last read from its publishers, yyyy-mm-dd. */
+  readOn: string | null;
   t: LawTranslator;
 }
 
@@ -43,6 +45,7 @@ export default async function LawIndex({
   textHits,
   suggestion,
   places,
+  readOn,
   t,
 }: LawIndexProps) {
   const names = await readerAuthorityNames();
@@ -177,6 +180,9 @@ export default async function LawIndex({
           <Link href="/law/coverage" className="text-fg-secondary underline">
             {t("index.coverageLink")}
           </Link>
+          {readOn && (
+            <span className="text-fg-tertiary">{t("index.readOn", { date: readOn })}</span>
+          )}
         </div>
       </div>
     </PageLayout>

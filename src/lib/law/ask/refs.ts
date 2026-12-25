@@ -39,9 +39,10 @@ export async function readRefs(
   db: Database,
   refs: readonly ProvisionRef[],
   today = new Date().toISOString().slice(0, 10),
+  most = 4,
 ): Promise<ProvisionHit[]> {
   const out: ProvisionHit[] = [];
-  for (const ref of refs.slice(0, 4)) {
+  for (const ref of refs.slice(0, most)) {
     const anchors = anchorsFor(ref.article);
     const act = ref.act.trim().slice(0, 40);
     if (anchors.length === 0 || !act) continue;

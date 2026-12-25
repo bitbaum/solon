@@ -81,7 +81,8 @@
       "changeRule": "Change a rule",
       "myPlaces": "My places",
       "yourProfiles": "Your profiles",
-      "groups": "Groups"
+      "groups": "Groups",
+      "zurichGovernment": "Zürich's government"
     },
     "desc": {
       "whatYouCanDo": "Everything here, in plain words, with a start",
@@ -141,7 +142,8 @@
       "changeRule": "Say where you live and what should change; see who decides and how",
       "myPlaces": "What is new where you live and in the places you follow",
       "yourProfiles": "The names you speak under in public, one or several",
-      "groups": "Communities people chose, each with its own rules"
+      "groups": "Communities people chose, each with its own rules",
+      "zurichGovernment": "What you need, the form and the office, in one place"
     },
     "accountIntro": "A Solon account is how you join an organisation, propose and vote. An email address and a password, or a passkey, is enough; if you have OrangeCat, one click signs you in."
   },
@@ -232,7 +234,7 @@
         },
         "noWallet": {
           "problem": "“Every voting tool I try wants me to install an app or set up a wallet first.”",
-          "solution": "Sign in with your OrangeCat account and vote with one click. No wallet, no key. If you want proof that anyone can check, sign your vote with your own key instead."
+          "solution": "Sign in with your email or an OrangeCat account and vote with one click. No wallet, no key. If you want proof that anyone can check, sign your vote with your own key instead."
         },
         "startGroup": {
           "problem": "“We're starting a club, and nobody knows how we should decide things.”",
@@ -546,7 +548,7 @@
   "Capabilities": {
     "founding": {
       "name": "Start an organization",
-      "body": "Anyone with an OrangeCat account can found one in a minute and take the first seat."
+      "body": "Anyone who signs in, with an email or an OrangeCat account, can start one in a minute and take the first seat."
     },
     "proposalsAndVotes": {
       "name": "Proposals and votes",
@@ -573,8 +575,8 @@
       "body": "Register the group's Bitcoin addresses and every member sees the balance, read straight from the chain."
     },
     "languages": {
-      "name": "Five languages",
-      "body": "English, German, French, Italian and Russian."
+      "name": "Eight languages",
+      "body": "English, German, French, Italian, Russian, Chinese, Japanese and Korean."
     },
     "governanceAgent": {
       "name": "The governance agent",
@@ -1753,7 +1755,8 @@
       "held": "{acts} laws from {places} places, each searchable in plain words.",
       "allPlaces": "{count, plural, one {# more place} other {# more places}}",
       "regionsTitle": "Cantons, states and communes",
-      "regionsHint": "{count, plural, one {# place below a country} other {# places below a country}}"
+      "regionsHint": "{count, plural, one {# place below a country} other {# places below a country}}",
+      "readOn": "Law read on {date}."
     },
     "act": {
       "kicker": "Law",
@@ -3766,5 +3769,75 @@
       "shared": "More than one authority governs or claims this place. Which law applies to you can depend on where exactly you are and which papers you hold."
     },
     "busy": "The free AI is busy just now. The official ways are below. Try again in a minute, or use your own AI key."
+  },
+  "Government": {
+    "title": "Zürich's government, in one place",
+    "lead": "Say what you need. You get the form, the office and how to reach it.",
+    "ask": "What do you need from the authorities?",
+    "example": "For example: my landlord raised the rent",
+    "examples": {
+      "moving": "Moving house",
+      "rent": "Rent increase",
+      "childcare": "Childcare subsidy",
+      "building": "Building permit",
+      "dog": "Dog tax"
+    },
+    "searching": "Searching…",
+    "failed": "The search did not work. Please try again in a minute.",
+    "for": "“{need}”",
+    "nothing": "Nothing found for these words. Try the thing itself, such as “passport” or “parking card”, or look through the list below.",
+    "tasks": "How it is done",
+    "services": "Do it online",
+    "offices": "Offices",
+    "askLaw": "Ask what the law says",
+    "changeRule": "Change the rule itself",
+    "fee": "Cost: {fee}",
+    "time": "Time: {time}",
+    "formats": "Files accepted: {list}",
+    "login": {
+      "300": "You sign in with Mein Konto and AGOV, with a checked identity.",
+      "400": "You sign in with Mein Konto and AGOV, with a checked identity and your AHV number."
+    },
+    "browse": "{count} things you can start online with the city",
+    "browseOffices": "Offices",
+    "allOffices": "{count} offices, courts, communes and institutions of the canton can be found with the box above. These are the ones most people deal with.",
+    "level": {
+      "city": "City of Zürich",
+      "canton": "Canton of Zürich",
+      "court": "Courts"
+    },
+    "digital": {
+      "title": "Sending something formally",
+      "body": "From 1 January 2027 you may send requests, objections and appeals to the canton's and the communes' authorities digitally; paper stays possible. For the city it goes through Mein Konto with an AGOV sign-in. An ordinary email is fine for a question, but does not count as a formal submission and does not keep a deadline."
+    },
+    "place": "Zürich in numbers, its laws and how to change them",
+    "source": "Read on {date} from",
+    "notOfficial": "This site is not an authority: you always submit on the official form. An office whose entry is wrong can write to",
+    "back": "← All of Zürich's government",
+    "office": {
+      "online": "takes submissions online",
+      "description": "{name}: contact, how to submit something and a letter you can write here.",
+      "contact": "Contact",
+      "website": "Website",
+      "filing": "Submitting something electronically",
+      "filingLead": "The channels this office states for formal submissions. IncaMail and PrivaSphere are registered mail online; documents that need a signature need a qualified electronic one.",
+      "services": "What you can start online"
+    },
+    "write": {
+      "title": "Write to this office",
+      "lead": "What you type stays on your device. Zürich's offices work in German.",
+      "subject": "Subject",
+      "text": "Your message",
+      "name": "Name",
+      "street": "Street and number",
+      "town": "Postcode and town",
+      "email": "Email (optional)",
+      "download": "Download letter (PDF)",
+      "copy": "Copy text",
+      "mail": "Open in email",
+      "copied": "Copied.",
+      "failed": "That did not work. Please try again.",
+      "formal": "For a request, an objection or anything with a deadline, sign the letter and send it by registered post, or use the office's electronic channel. Email is for questions."
+    }
   }
 }
