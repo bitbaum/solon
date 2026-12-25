@@ -72,7 +72,7 @@ export type WishEvent =
   /** `unread`: no model was free to choose among the sentences, so none are shown. */
   | { type: "elsewhere"; places: Elsewhere[]; unread?: true }
   /** What was read, and which models refused and how: so a thin answer can be explained. */
-  | { type: "read"; law: number; sentences: number; refused: string[] }
+  | { type: "read"; law: number; sentences: number; looked: string[]; refused: string[] }
   | { type: "done" }
   | { type: "error" };
 
@@ -118,13 +118,13 @@ ${levels.map((l) => `- ${l.key}: ${l.name}`).join("\n")}
 
 - goal: the wish in 2 to 6 words, in ${language}.
 - decides: the ONE key from the list whose law makes the rule in question. Drugs, crime, marriage and income tax are usually the country's; dogs, parking, parks and opening hours are often the town's or the region's.
-- why: two short sentences in ${language}, in plain words a child understands: whether it is allowed there today, and who can change that. No dates, hours, numbers or cases: you may misremember them. If a nearer level can do something about it, say what.
+- why: one or two short sentences in ${language}, in plain words a child understands: who can change this rule there, and what a nearer level can do about it, if anything. Never say what the law says today or whether the thing is allowed: you may misremember it, and the law itself is read next.
 - refs: up to 3 provisions of that authority that hold the rule: the act's official number (Swiss SR number such as 812.121) or official abbreviation, and the article number. Empty if unsure.
 - acts: 1 or 2 distinctive words from the title of the act, in the language that law is written in.
-- words: 2 to 5 stems the rule itself uses, in the language that law is written in, most specific first. Never an abbreviation with a second meaning.
+- words: 2 to 5 single words the rule itself uses, in the language that law is written in, the rarest and most specific first (the substance before "narcotics", the drink before "sale"). Never an abbreviation with a second meaning.
 - subject: 2 to 5 single English words naming the subject, most specific first.
 - here: 1 title of an English Wikipedia article about the subject in that country.
-- elsewhere: 3 titles of English Wikipedia articles that say how it is in many countries ("Legal status of psychedelic drugs", "Sunday shopping", "Hijab by country").
+- elsewhere: 3 titles of English Wikipedia articles that say how it is in many countries ("Legal status of psychedelic drugs", "Sunday shopping", "Hijab by country", "Freedom of assembly").
 - elsewhere stays empty if the wish is not about something places decide differently, or if it would let someone harm a child or another person against their will.`,
     },
     { role: "user", content: `<<<${wish}>>>` },
@@ -135,11 +135,16 @@ export function planFrom(text: string, levels: readonly Level[]): WishPlan | nul
   const raw = jsonIn(text);
   if (!raw) return null;
   const why = clean(raw.why, 600);
-  if (!why || !levels.some((l) => l.key === raw.decides)) return null;
+  // The key, or the name it stands for; where one authority is known, it can only be that one.
+  const said = clean(raw.decides, 120).toLowerCase();
+  const decides =
+    levels.find((l) => l.key === said || l.name.toLowerCase() === said) ??
+    (levels.length === 1 ? levels[0] : undefined);
+  if (!why || !decides) return null;
   const rows = (v: unknown) => (Array.isArray(v) ? v : []).map((r) => (r ?? {}) as Loose);
   return {
     goal: clean(raw.goal, 80),
-    decides: String(raw.decides),
+    decides: decides.key,
     why,
     refs: rows(raw.refs)
       .map((r) => ({
@@ -175,7 +180,7 @@ export const surelyAbout = (plan: WishPlan, hits: readonly ProvisionHit[]): Prov
   hits.filter((h) => wordsMatched(plan, h) >= 2);
 
 /**
- * The provisions read that speak of the subject, each once, those with most of its words first:
+ * The provisions read that speak of the subject, each once, those with most of its words first, then those with the rarest:
  * an article number misremembered does not speak of it.
  */
 export function aboutSubject(plan: WishPlan, hits: readonly ProvisionHit[]): ProvisionHit[] {
@@ -185,7 +190,9 @@ export function aboutSubject(plan: WishPlan, hits: readonly ProvisionHit[]): Pro
     const id = `${h.actId}#${h.path}`;
     return matched(h) > 0 && !seen.has(id) && !!seen.add(id);
   });
-  return about.sort((a, b) => matched(b) - matched(a));
+  const first = (h: ProvisionHit) =>
+    plan.words.findIndex((w) => speaks(`${h.heading} ${h.text}`, [w])) >>> 0;
+  return about.sort((a, b) => matched(b) - matched(a) || first(a) - first(b));
 }
 
 export const ruleOf = (h: ProvisionHit): WishRule => ({
@@ -306,7 +313,7 @@ export function chooseMessages(
 - why: when there is a rule, two short plain sentences in ${language}: what that rule says today, only from its text, and who can change it. Otherwise "".
 - places: up to 6 places outside ${country} where a sentence plainly shows that what the person wants is so there today, or closer to it than in ${country}; the freest first. by: that sentence; name: the country, or the state or city, in ${language}; english: its name as the sentence or its heading writes it; country: ISO 3166-1 alpha-2; status: "legal" when plainly so, "conditions" when only with a limit, a licence or for some people, "tolerated" when against the law but not punished; says: one short sentence in ${language}, what holds there, only from the sentence. Leave out a place where it is forbidden, where the sentence is about something else, or where it says the rule was only proposed or was later reversed.
 - A sentence about a group of things ("certain psychedelics", "some drugs") shows a place only if it plainly says the rule holds for the very thing the person wants. Leave it out when in doubt.
-- here: up to 2 sentences that say what the rule is in ${country}. Empty when there are none.
+- here: up to 2 sentences that state the rule in ${country} itself. Never one about a person, a protest or an event. Empty when there are none.
 - places stays empty if the wish would let someone harm a child or another person against their will.`,
     },
     {
@@ -365,7 +372,9 @@ export function choiceFrom(
         const about = by && english.length >= 3 && names(`${by.heading}. ${by.quote}`, english);
         if (!about || !name || !country || !status || !says || seen.has(name)) return [];
         seen.add(name);
-        return [{ name, country, status, says, source: source(by) }];
+        // Under the heading "Jordan" a sentence need not say Jordan again; here it must.
+        const quote = names(by.quote, english) ? by.quote : `[${by.heading}] ${by.quote}`;
+        return [{ name, country, status, says, source: { ...source(by), quote } }];
       })
       .slice(0, 6),
   };

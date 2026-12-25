@@ -88,6 +88,32 @@ it("puts first the provision with most of the subject's words, and reads a numbe
   expect(wish.refs).toEqual([{ act: "812.121", article: "8" }]);
 });
 
+it("puts the rarer word first between two that match as many", () => {
+  const wish = plan({ words: ["Lysergid", "Betäubungsmittel"], subject: ["psychedelic"] });
+  const common = { ...hit("a", "Art. 1"), text: "Betäubungsmittel im Sinne dieses Gesetzes" };
+  const rare = { ...hit("a", "Art. 8"), text: "Verboten ist Lysergid" };
+  expect(aboutSubject(wish, [common, rare]).map((r) => r.heading)).toEqual(["Art. 8", "Art. 1"]);
+});
+
+it("does not ask what the law says before the law is read", () => {
+  const [asked] = planMessages(
+    "LSD",
+    "Zürich",
+    [{ key: "ch", name: "Switzerland", acts: 1 }],
+    "English",
+  );
+  expect(asked!.content).toContain("Never say what the law says today");
+});
+
+it("takes the authority's name for its key, and the only one there is for whatever was said", () => {
+  const ps = { key: "ps", name: "Palestine", acts: 0 };
+  const il = { key: "il", name: "Israel", acts: 0 };
+  const reply = (decides: string) => JSON.stringify({ decides, why: "The council can." });
+  expect(planFrom(reply("Palestine"), [ps, il])?.decides).toBe("ps");
+  expect(planFrom(reply("the council"), [ps])?.decides).toBe("ps");
+  expect(planFrom(reply("the council"), [ps, il])).toBeNull();
+});
+
 it("shows as the rule, unread by a model, only what has two of the words", () => {
   const wish = plan({ words: ["alkohol", "omavalitsus"], subject: ["alcohol"] });
   const both = { ...hit("a", "§ 42"), text: "Omavalitsus võib piirata alkoholi müüki" };
