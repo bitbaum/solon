@@ -1,7 +1,9 @@
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import AssociationMaker from "@/components/government/association-maker";
 import OfficeLetter from "@/components/government/office-letter";
 import OfficeList from "@/components/government/office-list";
+import PermitCheck, { type PermitAnswer } from "@/components/government/permit-check";
 import { BackToAll } from "@/components/government/process-list";
 import SentForm, { type SentOffice } from "@/components/government/sent-form";
 import { ServiceList } from "@/components/government/service-list";
@@ -10,7 +12,13 @@ import PageLayout from "@/components/ui/page-layout";
 import { Link } from "@/i18n/navigation";
 import { toLocale } from "@/i18n/routing";
 import { textIn, type TaskText } from "@/lib/config/services/types";
-import { readOnOf, REMEDIES } from "@/lib/config/services/zurich/processes";
+import {
+  PERMIT_NAMES,
+  PERMITS,
+  readOnOf,
+  REMEDIES,
+  ruleFor,
+} from "@/lib/config/services/zurich/processes";
 import { profileOf } from "@/lib/config/services/zurich/profiles";
 import { lawLinks } from "@/lib/government/law-links";
 import {
@@ -51,6 +59,24 @@ export default async function ProcessPage({ params }: { params: Params }) {
     lawLinks(process.law ?? []),
     lawLinks(remedy?.law ?? []),
   ]);
+  const answers: PermitAnswer[] = await Promise.all(
+    PERMITS.flatMap((permit) => {
+      const rule = ruleFor(process.permits, permit);
+      return rule ? [{ permit, rule }] : [];
+    }).map(async ({ permit, rule }) => ({
+      permit,
+      name: say(PERMIT_NAMES[permit]),
+      verdict: rule.verdict,
+      text: say(rule.text),
+      law: (await lawLinks(rule.law ?? [])).map(({ label, href }) => ({ label, href })),
+      links: (rule.links ?? []).map((l) => ({ label: say(l.label), url: l.url })),
+      instead: (rule.instead ?? []).flatMap((other) => {
+        const p = processById(other);
+        return p ? [{ id: p.id, title: say(p.title) }] : [];
+      }),
+      letter: rule.letter,
+    })),
+  );
   const offices = process.offices.flatMap((slug) => officeBySlug(slug) ?? []);
   const services = servicesFor(process).map((s) => serviceView(s, locale));
   const events = eventsWith(process.id);
@@ -110,6 +136,7 @@ export default async function ProcessPage({ params }: { params: Params }) {
             ))}
           </div>
         )}
+        {answers.length > 0 && <PermitCheck answers={answers} />}
         {process.who && (
           <section className="space-y-2" aria-labelledby="do-who">
             <h2 id="do-who" className={heading}>
@@ -142,6 +169,7 @@ export default async function ProcessPage({ params }: { params: Params }) {
             ))}
           </ol>
         </section>
+        {process.maker === "association" && <AssociationMaker />}
         {process.next && (
           <section className="space-y-2" aria-labelledby="do-next">
             <h2 id="do-next" className={heading}>

@@ -19,6 +19,7 @@ import {
   type Case,
 } from "@/lib/government/my-file";
 import type { LetterWriter } from "@/lib/law/amend/letter";
+import { download } from "./download";
 import OfficeLetter from "./office-letter";
 
 const FIELDS = [
@@ -85,12 +86,7 @@ function Row({ item, day }: { item: Case; day: string }) {
 
   function toCalendar() {
     const text = reminder(item, t("calendarTitle", { what: item.title }));
-    const url = URL.createObjectURL(new Blob([text], { type: "text/calendar" }));
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = `${item.dueOn}.ics`;
-    a.click();
-    setTimeout(() => URL.revokeObjectURL(url), 10_000);
+    download(text, `${item.dueOn}.ics`, "text/calendar");
   }
 
   return (

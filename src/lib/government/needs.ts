@@ -5,7 +5,10 @@
  */
 const NEEDS: readonly [need: RegExp, offices: readonly string[]][] = [
   [/unemploy|lost my job|jobless|arbeitslos|\brav\b|chômage|disoccupa/iu, ["amt-fuer-arbeit"]],
-  [/work permit|arbeitsbewilligung|permis de travail/iu, ["arbeitsbewilligungen", "migrationsamt"]],
+  [
+    /work permit|\b[nfs][- ](permit|status)|(permit|status|ausweis) [nfs]\b|asyl(um|such)|arbeitsbewilligung|permis de travail/iu,
+    ["arbeitsbewilligungen", "migrationsamt"],
+  ],
   [
     /residence permit|\b[bcl][- ](permit|bewilligung)|aufenthalt|niederlassung|visa|visum|immigra|ausländer|permis de séjour|permesso/iu,
     ["migrationsamt", "bevoelkerungsamt"],
@@ -42,7 +45,7 @@ const NEEDS: readonly [need: RegExp, offices: readonly string[]][] = [
   ],
   [/\bfire\b|ambulance|feuerwehr|sanität/iu, ["schutz-rettung"]],
   [
-    /(start|found|register|open)\p{L}* (a |my )?(company|business|firm)|firma|gründ|handelsregister|commercial register/iu,
+    /(start|found|register|open)\p{L}* (an? |my )?(company|business|firm|association|verein)|\bverein|firma|gründ|handelsregister|commercial register/iu,
     ["handelsregisteramt-kanton-zuerich"],
   ],
   [/school|schule|kindergarten|école|scuola/iu, ["schulamt"]],

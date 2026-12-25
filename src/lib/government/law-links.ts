@@ -11,6 +11,8 @@ import { readRefs, type ProvisionRef } from "@/lib/law/ask/refs";
 const ACTS: Record<string, string> = {
   "141.0": "BüG",
   "142.20": "AIG",
+  "142.201": "VZAE",
+  "142.31": "AsylG",
   "210": "ZGB",
   "220": "OR",
   "272": "ZPO",

@@ -50,6 +50,8 @@ export const ASSISTANT_LIMITS = {
   profiles: 30,
   /** Inviting, asking to join, taking a seat and leaving. */
   belonging: 30,
+  /** A letter or a form written from what a person said: one short model call each. */
+  forms: 20,
   /** Finding an office or a service: a search in memory, no model. */
   government: 80,
 } as const;

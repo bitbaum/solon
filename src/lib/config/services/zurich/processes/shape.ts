@@ -6,6 +6,7 @@
  * law; what neither says is left out rather than guessed.
  */
 import type { PlaceTask, TaskText } from "../../types";
+import type { PermitRule } from "./permits";
 
 export type Topic =
   "home" | "family" | "work" | "money" | "residence" | "everyday" | "business" | "disputes";
@@ -28,6 +29,10 @@ export interface Process extends PlaceTask {
   answerDays?: number;
   /** The city's own online services for this, by their number in its register. */
   services?: readonly string[];
+  /** What the reader's residence permit changes, where it changes something. */
+  permits?: readonly PermitRule[];
+  /** The papers this page writes with the reader. */
+  maker?: "association";
   /** Other words people use for it, for the search. */
   words?: string;
 }

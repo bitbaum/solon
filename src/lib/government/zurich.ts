@@ -216,7 +216,18 @@ export function findInZurich(typed: string, locale: string): GovernmentFound {
   };
   const engine = searchers;
   const every = { limit: 12, relax: false };
-  const tasks = run((q) => engine.tasks.search(q, every), 5);
+  let tasks = run((q) => engine.tasks.search(q, every), 5);
+  if (!tasks.length) {
+    // No page fits the whole sentence: the ones that fit most of its words.
+    const fits = new Map<Process, number>();
+    for (const word of new Set(matter.split(" ").filter((w) => w.length > 3)))
+      for (const { item } of engine.tasks.search(word, every))
+        fits.set(item, (fits.get(item) ?? 0) + 1);
+    tasks = [...fits]
+      .sort(([, a], [, b]) => b - a)
+      .slice(0, 4)
+      .map(([p]) => p);
+  }
   const events = run((q) => engine.events.search(q, every), 2);
   let services = run((q) => engine.services.search(q, every), 8);
   if (!services.length) services = run((q) => engine.described.search(q, every), 5);

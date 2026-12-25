@@ -49,3 +49,13 @@ runs it and opens a pull request. A read that brings back far fewer entries writ
 - The canton's own online services beyond the directory (tax, vehicles, migration) as services.
 - French and Italian. How long offices really take.
 - The next city: the reader (`parse.ts`) is Zürich's; the pages and the search are not.
+
+## Who may, and papers that write themselves (2026-12-25)
+
+- **Permits** (`processes/permits.ts`): a process that depends on the reader's residence permit carries
+  one rule for every permit, each resting on an article or the canton's page. A test fails if one is
+  missing. The choice is never stored or sent.
+- **Forms** (`government/forms.ts`): every form filled from a sentence is a `FormTarget` of the shared
+  form assistant (`@bitbaum/ai-kit`), with chatkit's `Composer` for typing and speaking. The server owns
+  the field list. Names and addresses are not fields, so no model is sent them.
+- **Papers** (`government/association.ts`): plain data in, a `Paper` out, made into a PDF in the browser.

@@ -8,6 +8,13 @@ one to read for the detail. Fixes get the same weight as features.
 
 ### Added
 
+- **Are you allowed to?** The pages on starting a business, a GmbH, a restaurant or an association
+  answer it for your passport or residence permit first, from the law and the canton's own rules, and
+  say what is open to you if the answer is no. What you choose stays on the page. {#zurich-permits}
+- **Found an association (Verein).** Say what it is for and get its statutes and founding minutes in
+  German, ready to sign. {#zurich-association}
+- **Letters in your own words.** Say or type what you want from an office, in any language, and get
+  the letter in German; then say what to change. Your name and address are never sent. {#zurich-letters}
 - **Dealing with Zürich, from start to finish** (`/government/zurich`). Forty-seven things people do
   with the authorities, each written out on the same card in English and German: whether it is for
   you, what to have ready, the steps, the cost, the time, what happens next and what to do if they
@@ -27,6 +34,9 @@ one to read for the detail. Fixes get the same weight as features.
 
 ### Fixed
 
+- **Whole sentences find the right page in Zürich.** "Can I open a business or a Verein with status
+  N" used to find only an office; now it finds the pages that answer it, and a legal question about
+  it goes straight to the articles that settle it. {#zurich-permits}
 - **Everyday questions about rent, notice, work and debts go straight to the articles that settle
   them.** "My landlord raised my rent, how long do I have?" was answered without the thirty days of
   Art. 270b of the Code of Obligations. These questions no longer depend on what an AI model thinks

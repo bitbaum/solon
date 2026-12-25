@@ -152,11 +152,19 @@ export const EVENTS: readonly LifeEvent[] = [
       "Zuerst die Rechtsform wählen, daraus folgt der Rest.",
     ),
     steps: [
+      say(
+        t("First, without a Swiss passport", "Zuerst, ohne Schweizer Pass"),
+        t(
+          "Check what your permit allows: each page below answers it for your permit.",
+          "Prüfen, was Ihr Ausweis erlaubt: Jede Seite unten beantwortet es für Ihren Ausweis.",
+        ),
+      ),
       step(t("Alone, simple and cheap", "Allein, einfach und günstig"), "sole-business"),
       step(
         t("Limited liability, or with partners", "Beschränkte Haftung oder zu mehreren"),
         "gmbh",
       ),
+      step(t("Together, not for profit", "Gemeinsam, ohne Gewinnziel"), "association"),
       step(t("With food or drink", "Mit Essen oder Getränken"), "restaurant"),
       step(
         t(

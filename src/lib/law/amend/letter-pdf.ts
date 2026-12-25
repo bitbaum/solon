@@ -6,14 +6,16 @@
  * needs.
  */
 import { PDFDocument, StandardFonts, type PDFFont, type PDFPage } from "pdf-lib";
-import type { Letter } from "./letter";
+import { brand } from "@/lib/brand/brand";
+import type { Letter, LetterBlock } from "./letter";
 
 const MM = 72 / 25.4;
 const A4 = { width: 210 * MM, height: 297 * MM };
 const MARGIN = { left: 25 * MM, right: 20 * MM, top: 20 * MM, bottom: 22 * MM };
 /** Where the recipient's block starts: on the right, below the sender. */
 const WINDOW = { left: 118 * MM, top: 52 * MM };
-const SIZE = { text: 11, small: 8.5, heading: 11 };
+const SIZE = { text: 11, small: 8.5, heading: 11, title: 16 };
+const WIDTH = A4.width - MARGIN.left - MARGIN.right;
 const LEADING = 1.4;
 
 /**
@@ -67,102 +69,128 @@ export function wrap(text: string, font: PDFFont, size: number, width: number): 
   return lines;
 }
 
-/** The letter as PDF bytes. */
-export async function letterPdf(letter: Letter, meta: { title: string }): Promise<Uint8Array> {
+type Font = "regular" | "bold";
+interface Sheet {
+  /** Lines from the text, broken to the width. */
+  write: (
+    text: string | readonly string[],
+    opts?: { font?: Font; size?: number; x?: number; width?: number; gapAfter?: number },
+  ) => void;
+  /** Room to sign by hand, a line, and what stands under it. */
+  sign: (under: readonly string[]) => void;
+  /** Distance from the top of the page to the last line's baseline. */
+  y: number;
+  save: () => Promise<Uint8Array>;
+}
+
+/** An A4 page that starts the next one when it is full, and numbers them when there are several. */
+async function sheet(title: string): Promise<Sheet> {
   const doc = await PDFDocument.create();
-  doc.setTitle(winAnsi(meta.title));
-  doc.setCreator("Solon");
-  doc.setProducer("Solon");
-  const regular = await doc.embedFont(StandardFonts.Helvetica);
-  const bold = await doc.embedFont(StandardFonts.HelveticaBold);
-  const width = A4.width - MARGIN.left - MARGIN.right;
-
+  doc.setTitle(winAnsi(title));
+  doc.setCreator(brand.name);
+  doc.setProducer(brand.name);
+  const fonts: Record<Font, PDFFont> = {
+    regular: await doc.embedFont(StandardFonts.Helvetica),
+    bold: await doc.embedFont(StandardFonts.HelveticaBold),
+  };
   let page: PDFPage = doc.addPage([A4.width, A4.height]);
-  /** Distance from the top of the page to the next line's baseline. */
-  let y = MARGIN.top;
-
   const newPage = () => {
     page = doc.addPage([A4.width, A4.height]);
-    y = MARGIN.top;
+    self.y = MARGIN.top;
   };
-  const write = (
-    lines: string[],
-    opts: { font?: PDFFont; size?: number; x?: number; gapAfter?: number } = {},
-  ) => {
-    const font = opts.font ?? regular;
-    const size = opts.size ?? SIZE.text;
-    const step = size * LEADING;
-    for (const line of lines) {
-      if (y + step > A4.height - MARGIN.bottom) newPage();
-      y += step;
-      page.drawText(line, { x: opts.x ?? MARGIN.left, y: A4.height - y, size, font });
-    }
-    y += opts.gapAfter ?? 0;
+  const self: Sheet = {
+    y: MARGIN.top,
+    write(text, opts = {}) {
+      const font = fonts[opts.font ?? "regular"];
+      const size = opts.size ?? SIZE.text;
+      const step = size * LEADING;
+      const width = opts.width ?? WIDTH;
+      for (const line of [text].flat().flatMap((l) => wrap(l, font, size, width))) {
+        if (self.y + step > A4.height - MARGIN.bottom) newPage();
+        self.y += step;
+        page.drawText(line, { x: opts.x ?? MARGIN.left, y: A4.height - self.y, size, font });
+      }
+      self.y += opts.gapAfter ?? 0;
+    },
+    sign(under) {
+      const space = SIZE.text * LEADING * 4;
+      if (self.y + space + SIZE.text * LEADING * 2 > A4.height - MARGIN.bottom) newPage();
+      self.y += space;
+      page.drawLine({
+        start: { x: MARGIN.left, y: A4.height - self.y },
+        end: { x: MARGIN.left + 70 * MM, y: A4.height - self.y },
+        thickness: 0.5,
+      });
+      self.write(under);
+    },
+    save() {
+      const pages = doc.getPages();
+      if (pages.length > 1)
+        pages.forEach((p, i) => {
+          const label = `${i + 1}/${pages.length}`;
+          p.drawText(label, {
+            x: A4.width - MARGIN.right - fonts.regular.widthOfTextAtSize(label, SIZE.small),
+            y: MARGIN.bottom / 2,
+            size: SIZE.small,
+            font: fonts.regular,
+          });
+        });
+      return doc.save();
+    },
   };
+  return self;
+}
 
-  // The sender, small, at the top left.
-  write(
-    letter.sender.flatMap((l) => wrap(l, regular, SIZE.text, width / 2)),
-    { gapAfter: 0 },
-  );
-  // The recipient in the envelope's window.
-  const senderEnd = y;
-  y = Math.max(WINDOW.top - SIZE.text, senderEnd + SIZE.text);
-  write(
-    letter.recipient.flatMap((l) =>
-      wrap(l, regular, SIZE.text, A4.width - WINDOW.left - MARGIN.right),
-    ),
-    { x: WINDOW.left },
-  );
-  y += SIZE.text * 3;
-  write(wrap(letter.placeAndDate, regular, SIZE.text, width), { gapAfter: SIZE.text * 1.5 });
-  write(wrap(letter.subject, bold, SIZE.heading, width), { font: bold, gapAfter: SIZE.text });
-
-  for (const block of letter.body) {
+function blocks(on: Sheet, body: readonly LetterBlock[]): void {
+  for (const block of body) {
     switch (block.kind) {
       case "heading":
-        y += SIZE.text * 0.4;
-        write(wrap(block.text, bold, SIZE.heading, width), { font: bold, gapAfter: 2 });
+        on.y += SIZE.text * 0.4;
+        on.write(block.text, { font: "bold", size: SIZE.heading, gapAfter: 2 });
         break;
       case "quote":
-        write(wrap(block.text, regular, SIZE.text, width - 8 * MM), {
+        on.write(block.text, {
           x: MARGIN.left + 8 * MM,
+          width: WIDTH - 8 * MM,
           gapAfter: SIZE.text * 0.7,
         });
         break;
       case "small":
-        write(wrap(block.text, regular, SIZE.small, width), {
-          size: SIZE.small,
-          gapAfter: SIZE.text * 0.7,
-        });
+        on.write(block.text, { size: SIZE.small, gapAfter: SIZE.text * 0.7 });
         break;
       default:
-        write(wrap(block.text, regular, SIZE.text, width), { gapAfter: SIZE.text * 0.7 });
+        on.write(block.text, { gapAfter: SIZE.text * 0.7 });
     }
   }
+}
 
-  // Room to sign by hand, a line, and the name under it.
-  const signatureSpace = SIZE.text * LEADING * 4;
-  if (y + signatureSpace + SIZE.text * LEADING * 2 > A4.height - MARGIN.bottom) newPage();
-  y += signatureSpace;
-  page.drawLine({
-    start: { x: MARGIN.left, y: A4.height - y },
-    end: { x: MARGIN.left + 70 * MM, y: A4.height - y },
-    thickness: 0.5,
-  });
-  write(letter.signature.flatMap((l) => wrap(l, regular, SIZE.text, width)));
+/** The letter as PDF bytes. */
+export async function letterPdf(letter: Letter, meta: { title: string }): Promise<Uint8Array> {
+  const on = await sheet(meta.title);
+  // The sender, small, at the top left.
+  on.write(letter.sender, { width: WIDTH / 2 });
+  // The recipient in the envelope's window.
+  on.y = Math.max(WINDOW.top - SIZE.text, on.y + SIZE.text);
+  on.write(letter.recipient, { x: WINDOW.left, width: A4.width - WINDOW.left - MARGIN.right });
+  on.y += SIZE.text * 3;
+  on.write(letter.placeAndDate, { gapAfter: SIZE.text * 1.5 });
+  on.write(letter.subject, { font: "bold", size: SIZE.heading, gapAfter: SIZE.text });
+  blocks(on, letter.body);
+  on.sign(letter.signature);
+  return on.save();
+}
 
-  const pages = doc.getPages();
-  if (pages.length > 1) {
-    pages.forEach((p, i) => {
-      const label = `${i + 1}/${pages.length}`;
-      p.drawText(label, {
-        x: A4.width - MARGIN.right - regular.widthOfTextAtSize(label, SIZE.small),
-        y: MARGIN.bottom / 2,
-        size: SIZE.small,
-        font: regular,
-      });
-    });
-  }
-  return doc.save();
+/** A paper that is no letter: a title, its text, and a line for everyone who signs. */
+export interface Paper {
+  title: string;
+  body: LetterBlock[];
+  /** What stands under each signature. */
+  signatures: string[][];
+}
+export async function paperPdf(paper: Paper): Promise<Uint8Array> {
+  const on = await sheet(paper.title);
+  on.write(paper.title, { font: "bold", size: SIZE.title, gapAfter: SIZE.title });
+  blocks(on, paper.body);
+  paper.signatures.forEach((under) => on.sign(under));
+  return on.save();
 }
