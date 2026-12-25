@@ -85,10 +85,7 @@ export const EVERYDAY: readonly Process[] = [
         "Persönlich abgeben, beim Strassenverkehrsamt oder beim Personenmeldeamt. Per Post nur, wenn Sie schon einmal einen Schweizer Ausweis hatten.",
       ),
     ],
-    fee: t(
-      "Identity check CHF 20; the office bills the licence itself",
-      "Identitätskontrolle Fr. 20; den Ausweis stellt das Amt in Rechnung",
-    ),
+    fee: t("Identity check CHF 20", "Identitätskontrolle Fr. 20"),
     time: t("Within 12 months of moving here", "Innert 12 Monaten nach der Einreise"),
     remedy: "authority",
     links: [

@@ -186,7 +186,7 @@ export default async function ProcessPage({ params }: { params: Params }) {
             <OfficeList offices={offices.map(officeView)} />
           )}
           {offices.length <= 3 && sentTo[0] && (
-            <Disclosure title={t("write.title")}>
+            <Disclosure title={t("write.title")} hint={sentTo[0].name}>
               <OfficeLetter
                 recipient={sentTo[0].recipient}
                 email={sentTo[0].email ?? null}
