@@ -19,6 +19,7 @@ import {
   planMessages,
   ruleOf,
   sentencesAbout,
+  subjectWords,
   surelyAbout,
   type Choice,
   type Level,
@@ -220,7 +221,7 @@ export async function runWish(input: {
       ...found.here,
     ]),
   ]);
-  const sentences = sentencesAbout(pages, found.subject);
+  const sentences = sentencesAbout(pages, subjectWords(found));
   const something = hits.length + sentences.length > 0;
   let choice: Choice | null = null;
   const terms = [...found.words, ...found.subject];
@@ -231,7 +232,7 @@ export async function runWish(input: {
         maxTokens: TOKENS,
       })
       .catch(() => null);
-    const next = reply && choiceFrom(reply.text, hits, sentences, country);
+    const next = reply && choiceFrom(reply.text, hits, sentences, country, terms);
     choice = next ?? choice;
     // Nothing chosen from so much is worth another model's look, once.
     if (!reply || (next && next.rules.length + next.places.length + next.found.length > 0)) break;
@@ -247,7 +248,7 @@ export async function runWish(input: {
       surelyAbout(found, hits)
         .filter((h) => h.authority === found.decides)
         .slice(0, 2)
-        .map(ruleOf),
+        .map((h) => ruleOf(h, terms)),
     found: choice?.rules.length ? [] : (choice?.found ?? []),
   });
   emit({
