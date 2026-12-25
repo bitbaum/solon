@@ -5,6 +5,7 @@
  */
 import { and, count, countDistinct, eq, inArray, isNull, max, sql } from "drizzle-orm";
 import { LAW_AUTHORITIES, LEXFIND } from "@/lib/config/law";
+import { kept } from "@/lib/kept";
 import type { Database } from "@/lib/db/client";
 import { legalActs, legalActVersions } from "@/lib/db/law-schema";
 import { sources } from "@/lib/db/places-schema";
@@ -108,19 +109,12 @@ export async function loadLawCoverage(
   return lawCoverage({ counts, withText, retrievedAt: latest?.at ?? null });
 }
 
-/** The whole register's counts, kept ten minutes: counting it takes seconds and it changes once a week. */
-const COVERAGE_MS = 10 * 60_000;
-let counted: { at: number; coverage: Promise<LawCoverage> } | null = null;
+/** The whole register's counts: counting takes seconds and they change about once a week (kept.ts). */
+const COVERAGE_FRESH_MS = 60 * 60_000;
+let counted: (() => Promise<LawCoverage>) | null = null;
 export function lawCoverageNow(db: Database): Promise<LawCoverage> {
-  if (counted && Date.now() - counted.at < COVERAGE_MS) return counted.coverage;
-  const coverage = loadLawCoverage(db);
-  const mine = { at: Date.now(), coverage };
-  counted = mine;
-  // A count that failed is not kept.
-  coverage.catch(() => {
-    if (counted === mine) counted = null;
-  });
-  return coverage;
+  counted ??= kept(() => loadLawCoverage(db), COVERAGE_FRESH_MS);
+  return counted();
 }
 
 export interface ActSearchHit {
