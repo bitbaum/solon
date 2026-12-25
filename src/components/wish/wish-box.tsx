@@ -18,12 +18,15 @@ export default function WishBox({
   place,
   wish = "",
   title,
+  placeAsked = false,
 }: {
   /** The page's own place; without it, where the reader lives. */
   place?: PickedPlace;
   wish?: string;
   /** The question above the box, where the page's own heading does not ask it. */
   title?: string;
+  /** The page has its own "Where you live": here the place is asked for only once it is needed. */
+  placeAsked?: boolean;
 }) {
   const t = useTranslations("Wish");
   const locale = useLocale();
@@ -51,7 +54,7 @@ export default function WishBox({
     if (place || waiting) go(picked.path, waiting ?? wish);
     else if (home) go(picked.path, "");
   };
-  const asking = picking || waiting !== null || (!about && mine !== null);
+  const asking = picking || waiting !== null || (!about && mine !== null && !placeAsked);
 
   return (
     <div className="space-y-3">

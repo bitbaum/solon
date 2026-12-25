@@ -33,7 +33,7 @@ const PAGE_MS = 5_000;
 const LEVELS = 4;
 /** Some free models think before they write, and with 1,000 they returned nothing. */
 const TOKENS = 1800;
-const READ = 6;
+const READ = 8;
 const titleStem = (word: string) => Math.max(5, Math.round(word.length * 0.7));
 
 const within = <T>(work: Promise<T>, ms: number, otherwise: T): Promise<T> => {
@@ -47,9 +47,11 @@ const within = <T>(work: Promise<T>, ms: number, otherwise: T): Promise<T> => {
 };
 
 /**
- * The deciding level's articles the plan points at, then what acts of that name
- * say with its words, there and at every other level: which level decides is the
- * model's guess until a rule is found.
+ * The deciding level's articles the plan points at, what acts of that name say with its words,
+ * and what any act says with each word alone and with the first two together, at every level: which
+ * level decides is the model's guess until a rule is found. Each word alone, because asked for all at
+ * once the common one buries the rare one: "Lysergid" is in two Swiss articles, "Betäubungsmittel"
+ * in hundreds, and the ban on LSD was not among the first five (2026-12-25).
  */
 export async function provisionsFor(
   db: Database,
@@ -60,6 +62,8 @@ export async function provisionsFor(
   if (held.length === 0) return [];
   const terms = [...plan.words, ...plan.subject];
   const ordered = [plan.decides, ...held.filter((k) => k !== plan.decides)].slice(0, LEVELS);
+  const words = plan.words.slice(0, 3);
+  const anywhere = [words.slice(0, 2), ...words.map((w) => [w])].filter((w) => w.length > 0);
   const [pointed, ...named] = await Promise.all([
     within(
       readRefs(
@@ -68,6 +72,17 @@ export async function provisionsFor(
       ),
       LAW_MS,
       [],
+    ),
+    ...anywhere.map((together) =>
+      within(
+        searchProvisions(db, {
+          groups: together.map((w) => [w]),
+          authorities: ordered.filter((k) => held.includes(k)),
+          limit: 3,
+        }),
+        LAW_MS,
+        [],
+      ),
     ),
     ...ordered
       .filter((k) => held.includes(k))
@@ -157,7 +172,13 @@ export async function runWish(input: {
     if (plan || !reply) break;
   }
   const read = (law: number, sentences: number) =>
-    emit({ type: "read", law, sentences, refused: [...input.refused] });
+    emit({
+      type: "read",
+      law,
+      sentences,
+      looked: plan ? [...plan.acts, ...plan.words, ...plan.here, ...plan.elsewhere] : [],
+      refused: [...input.refused],
+    });
   if (!plan) {
     read(0, 0);
     return emit({ type: "error" });
