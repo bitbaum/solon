@@ -36,7 +36,7 @@ export default async function ActRow({
         {hit.title && hit.marks?.length
           ? highlightRanges(hit.title, hit.marks).map((part, i) =>
               part.match ? (
-                <mark key={i} className="bg-transparent underline">
+                <mark key={i} className="bg-transparent text-inherit underline">
                   {part.text}
                 </mark>
               ) : (
