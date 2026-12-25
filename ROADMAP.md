@@ -71,6 +71,12 @@ authority that decides, and the record says so.
 - [x] Public profiles, several to a person like heteronyms, and nothing that shows they are one person's: the places they live under, what they proposed and support, each shown only when they say so (`/profiles`; design: `docs/design/2026-12-profiles-and-heteronyms.md`) {#public-profile}
 - [ ] What applies here: pick a point and see every layer of law in force there — federal, state or canton, commune — each with "propose a change" {#law-here}
 
+### Government in one place: Zürich first {#government}
+
+- [x] Every office of the canton and the city with its contacts, the city's online services, and a search for what a person needs (design: `docs/design/2026-12-zurich-government.md`) {#zurich-government}
+- [x] Everyday questions on rent, notice, work and debts answered from the articles that settle them, without a model choosing them {#everyday-law}
+- [ ] The canton's own online services beside the city's, opening hours, French and Italian
+
 ### Contested law: one place, two sets of law, side by side {#contested}
 
 Where a place governs itself and another state regards it as its own, two sets
