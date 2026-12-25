@@ -1,4 +1,5 @@
 /** Starting a business, running a restaurant or an event, and building. Pages read on 2026-12-25. */
+import { OWN_BUSINESS } from "./permits";
 import { BUILDING, CANTON, federal, link, PERMITS, t, type Process } from "./shape";
 
 const FOUND = `${CANTON}/wirtschaft-arbeit/unternehmensportal/opu/firma-gruenden/rechtsform-waehlen`;
@@ -8,6 +9,7 @@ export const BUSINESS: readonly Process[] = [
   {
     id: "sole-business",
     topic: "business",
+    permits: OWN_BUSINESS,
     title: t("Working for yourself (sole business)", "Einzelfirma gründen"),
     office: "Handelsregisteramt des Kantons Zürich; SVA Zürich",
     offices: [REGISTER, "sozialversicherungsanstalt-des-kantons-zuerich-sva-zuerich"],
@@ -36,13 +38,14 @@ export const BUSINESS: readonly Process[] = [
       t("Take out the insurance you need.", "Die nötigen Versicherungen abschliessen."),
     ],
     links: [link("Step by step", "Schritt für Schritt", `${FOUND}/einzelfirma.html`)],
-    words: "self-employed freelance start a company business firm selbständig Firma gründen",
+    words: "open self-employed freelance start a company business firm selbständig Firma gründen",
     law: federal("220", "931", "945"),
     source: `${FOUND}/einzelfirma.html`,
   },
   {
     id: "gmbh",
     topic: "business",
+    permits: OWN_BUSINESS,
     title: t("Founding a limited company (GmbH)", "GmbH gründen"),
     office: "Handelsregisteramt des Kantons Zürich",
     offices: [REGISTER],
@@ -94,13 +97,14 @@ export const BUSINESS: readonly Process[] = [
         `${CANTON}/wirtschaft-arbeit/handelsregister/gmbh.html`,
       ),
     ],
-    words: "company limited start-up LLC incorporate business Firma gründen Startup",
+    words: "open found company limited start-up LLC incorporate business Firma gründen Startup",
     law: federal("220", "773", "777", "779"),
     source: `${FOUND}/gmbh-gruenden.html`,
   },
   {
     id: "restaurant",
     topic: "business",
+    permits: OWN_BUSINESS,
     title: t("Opening a restaurant or bar", "Restaurant oder Bar eröffnen"),
     office: "Stadtpolizei Zürich, Kommissariat Verwaltungspolizei",
     offices: ["stadtpolizei", "amt-fuer-baubewilligungen", "umwelt-und-gesundheitsschutz"],

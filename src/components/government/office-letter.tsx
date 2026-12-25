@@ -1,17 +1,22 @@
-// experience-exempt: name, address and the matter itself stay on the device; dictation would send them to /api/transcribe
+// experience-exempt: the box above the fields takes speech; name and address stay on the device
 "use client";
 
 import { useMemo, useState } from "react";
 import { useTranslations } from "next-intl";
+import { useAiForm } from "@bitbaum/ai-kit/react";
+import { LETTER_FORM } from "@/lib/government/forms";
 import { mailtoFor, officeLetter } from "@/lib/government/letter";
 import { readFile, saveWriter, today, useFileText } from "@/lib/government/my-file";
 import { letterText, type LetterWriter } from "@/lib/law/amend/letter";
+import { download } from "./download";
+import SayIt, { FORMS_ENDPOINT } from "./say-it";
 
 /**
- * Write to this office: the letter as a PDF to sign and send, the text to
- * paste into the office's own form, or an ordinary email where it has one.
- * Everything typed stays on the device; nothing is sent to this site. Name and
- * address start as the reader's own file has them, and go there only if asked.
+ * Write to this office: say what it is about in any language and get the
+ * letter in German, or write it oneself; then a PDF to sign and send, the text
+ * to paste into the office's own form, or an ordinary email where it has one.
+ * What is said goes to a model to be written up. Name and address never do:
+ * they start as the reader's own file has them, and go there only if asked.
  */
 const NOBODY: LetterWriter = { name: "", street: "", town: "", email: "" };
 
@@ -32,8 +37,17 @@ export default function OfficeLetter({
   const saved = useMemo(() => readFile(file).writer, [file]);
   const [typed, setTyped] = useState<Partial<LetterWriter>>({});
   const writer = useMemo(() => ({ ...(saved ?? NOBODY), ...typed }), [saved, typed]);
-  const [subject, setSubject] = useState(about);
-  const [text, setText] = useState(message);
+  const form = useAiForm({
+    target: LETTER_FORM.key,
+    fields: LETTER_FORM.fields,
+    endpoint: FORMS_ENDPOINT,
+    initialValues: { subject: about, text: message },
+    pageContext: () => [recipient[0], about].filter(Boolean).join(": "),
+  });
+  const subject = form.text("subject");
+  const text = form.text("text");
+  const [byHand, setByHand] = useState(false);
+  const open = byHand || Boolean(text);
   const [said, setSaid] = useState<"copied" | "failed" | null>(null);
   const letter = useMemo(
     () => officeLetter({ recipient, writer, subject, text, day: today() }),
@@ -43,17 +57,12 @@ export default function OfficeLetter({
   const complete =
     ready && Boolean(writer.name.trim() && writer.street.trim() && writer.town.trim());
 
-  async function download() {
+  async function toPdf() {
     setSaid(null);
     try {
       const { letterPdf } = await import("@/lib/law/amend/letter-pdf");
       const bytes = await letterPdf(letter, { title: letter.subject });
-      const url = URL.createObjectURL(new Blob([bytes as BlobPart], { type: "application/pdf" }));
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = letter.fileName;
-      a.click();
-      setTimeout(() => URL.revokeObjectURL(url), 10_000);
+      download(bytes, letter.fileName, "application/pdf");
     } catch {
       setSaid("failed");
     }
@@ -83,67 +92,86 @@ export default function OfficeLetter({
 
   return (
     <div className="space-y-4" data-office-letter>
-      <p className="text-sm text-fg-secondary">{t("lead")}</p>
-      <label className="flex flex-col gap-1 text-sm text-fg-secondary">
-        {t("subject")}
-        <input
-          value={subject}
-          onChange={(e) => setSubject(e.target.value)}
-          maxLength={200}
-          className="field min-h-11"
-        />
-      </label>
-      <label className="flex flex-col gap-1 text-sm text-fg-secondary">
-        {t("text")}
-        <textarea
-          value={text}
-          onChange={(e) => setText(e.target.value)}
-          rows={6}
-          maxLength={10_000}
-          className="field"
-        />
-      </label>
-      <div className="grid gap-3 sm:grid-cols-2">
-        {field("name", "name")}
-        {field("street", "street-address")}
-        {field("town", "address-level2")}
-        {field("email", "email")}
-      </div>
-      <label className="flex min-h-11 items-center gap-3 text-sm text-fg-secondary">
-        <input
-          type="checkbox"
-          checked={saved !== null}
-          onChange={(e) => {
-            // What is on the form stays on it either way.
-            setTyped(writer);
-            saveWriter(e.target.checked ? writer : null);
-          }}
-          className="size-5"
-        />
-        {t("remember")}
-      </label>
-      <div className="flex flex-wrap gap-3">
+      <SayIt form={form} filled={Boolean(text)} placeholder={t("example")} />
+      {!open && (
         <button
           type="button"
-          onClick={download}
-          disabled={!complete}
-          className="btn-primary min-h-11"
+          onClick={() => setByHand(true)}
+          className="inline-flex min-h-11 items-center text-sm underline underline-offset-4"
         >
-          {t("download")}
+          {t("byHand")}
         </button>
-        <button type="button" onClick={copy} disabled={!ready} className="btn-secondary min-h-11">
-          {t("copy")}
-        </button>
-        {email && ready && (
-          <a href={mailtoFor(email, subject, letter)} className="btn-secondary min-h-11">
-            {t("mail")}
-          </a>
-        )}
-      </div>
-      <p role="status" className="text-sm text-fg-primary">
-        {said && t(said)}
-      </p>
-      <p className="text-xs text-fg-tertiary">{t("formal")}</p>
+      )}
+      {open && (
+        <>
+          <label className="flex flex-col gap-1 text-sm text-fg-secondary">
+            {t("subject")}
+            <input
+              value={subject}
+              onChange={(e) => form.setValue("subject", e.target.value)}
+              maxLength={200}
+              className="field min-h-11"
+            />
+          </label>
+          <label className="flex flex-col gap-1 text-sm text-fg-secondary">
+            {t("text")}
+            <textarea
+              value={text}
+              onChange={(e) => form.setValue("text", e.target.value)}
+              rows={10}
+              maxLength={10_000}
+              className="field"
+            />
+          </label>
+          {text.includes("…") && <p className="text-sm text-fg-primary">{t("gaps")}</p>}
+          <div className="grid gap-3 sm:grid-cols-2">
+            {field("name", "name")}
+            {field("street", "street-address")}
+            {field("town", "address-level2")}
+            {field("email", "email")}
+          </div>
+          <label className="flex min-h-11 items-center gap-3 text-sm text-fg-secondary">
+            <input
+              type="checkbox"
+              checked={saved !== null}
+              onChange={(e) => {
+                // What is on the form stays on it either way.
+                setTyped(writer);
+                saveWriter(e.target.checked ? writer : null);
+              }}
+              className="size-5"
+            />
+            {t("remember")}
+          </label>
+          <div className="flex flex-wrap gap-3">
+            <button
+              type="button"
+              onClick={toPdf}
+              disabled={!complete}
+              className="btn-primary min-h-11"
+            >
+              {t("download")}
+            </button>
+            <button
+              type="button"
+              onClick={copy}
+              disabled={!ready}
+              className="btn-secondary min-h-11"
+            >
+              {t("copy")}
+            </button>
+            {email && ready && (
+              <a href={mailtoFor(email, subject, letter)} className="btn-secondary min-h-11">
+                {t("mail")}
+              </a>
+            )}
+          </div>
+          <p role="status" className="text-sm text-fg-primary">
+            {said && t(said)}
+          </p>
+          <p className="text-xs text-fg-tertiary">{t("formal")}</p>
+        </>
+      )}
     </div>
   );
 }

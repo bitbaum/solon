@@ -3825,7 +3825,6 @@
     },
     "write": {
       "title": "Write to this office",
-      "lead": "What you type stays on your device. Zürich's offices work in German.",
       "subject": "Subject",
       "text": "Your message",
       "name": "Name",
@@ -3838,7 +3837,10 @@
       "copied": "Copied.",
       "failed": "That did not work. Please try again.",
       "formal": "For a request, an objection or anything with a deadline, sign the letter and send it by registered post, or use the office's electronic channel. Email is for questions.",
-      "remember": "Remember my name and address on this device"
+      "remember": "Remember my name and address on this device",
+      "example": "Example: do I need a permit?",
+      "byHand": "Write it myself",
+      "gaps": "Fill in the places marked … before you send it."
     },
     "events": "What belongs to it",
     "life": "What is happening?",
@@ -3850,7 +3852,7 @@
       "money": "Money, insurance and taxes",
       "residence": "Permits and becoming Swiss",
       "everyday": "Driving, dogs, passport and daily life",
-      "business": "Business and events",
+      "business": "Business, associations and events",
       "disputes": "Disputes: rent, money, debt"
     },
     "card": {
@@ -3903,6 +3905,47 @@
       "onDevice": "All of this is only in this browser. Clearing the browser's data deletes it, and no other device has it.",
       "forget": "Delete everything here"
     },
-    "notOfficialShort": "This site is not an authority. The offices' own pages are linked on each step."
+    "notOfficialShort": "This site is not an authority. The offices' own pages are linked on each step.",
+    "say": {
+      "label": "Say what you want",
+      "change": "Change it: “shorter”",
+      "privacy": "What you say here goes to a free AI model to be written up. Your name and address do not.",
+      "writing": "Writing…",
+      "done": "Done. Read it before you use it.",
+      "failed": "That did not work. Try again in a moment, or fill in the fields yourself.",
+      "undo": "Undo"
+    },
+    "permit": {
+      "title": "Are you allowed to?",
+      "ask": "Which passport or permit do you have? Your choice stays on this page.",
+      "swiss": "Swiss passport",
+      "swissAnswer": "Yes, no permit is needed for this.",
+      "letter": "The letter to send first",
+      "verdict": {
+        "yes": "Yes",
+        "report": "Yes, once you have reported it",
+        "ask": "Ask first",
+        "no": "No"
+      }
+    },
+    "association": {
+      "title": "Write the statutes and the minutes",
+      "lead": "Say what your association is for. You get both papers in German, ready to sign.",
+      "example": "Example: a chess club for teens",
+      "name": "Name of the association",
+      "purpose": "Purpose, in German",
+      "seat": "Commune",
+      "fee": "Yearly fee in francs (optional)",
+      "president": "Who presides (first and last name)",
+      "secretary": "Who writes the minutes",
+      "day": "Day of the founding meeting",
+      "today": "Leave empty for today",
+      "statutes": "Download the statutes",
+      "minutes": "Download the minutes",
+      "missing": "Both papers are ready once the name, the purpose and two people are filled in.",
+      "sign": "Both people sign both papers. With that, the association exists.",
+      "failed": "The file could not be made. Try again.",
+      "note": "The clauses follow Art. 60 to 79 of the Civil Code. Names are put in on your device and are not sent. For a charity that is to be tax-exempt, or one with staff or a lot of money, have them checked."
+    }
   }
 }

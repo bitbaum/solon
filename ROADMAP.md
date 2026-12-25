@@ -79,6 +79,9 @@ authority that decides, and the record says so.
 - [x] Life events that put them in order {#zurich-life}
 - [x] What each office is for, its hours and everything a person can do there {#zurich-offices}
 - [x] A person's own file: details for letters and what they wait for, on their device only {#zurich-file}
+- [x] What a residence permit changes about starting something, answered on the page {#zurich-permits}
+- [x] An association's statutes and founding minutes, written with the founders {#zurich-association}
+- [x] Letters to an office from a spoken or typed sentence, in any language {#zurich-letters}
 - [ ] The canton's own online services beside the city's, French and Italian
 - [ ] How each office performs: how long it really takes, from what people report and what the offices publish
 

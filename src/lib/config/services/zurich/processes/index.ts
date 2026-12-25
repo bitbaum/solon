@@ -1,5 +1,6 @@
 /** Every dealing with Zürich's authorities written out in full, and the life events that join them. */
 import { ZURICH_CITY } from "../../zurich-city";
+import { ASSOCIATION } from "./association";
 import { BUSINESS } from "./business";
 import { CITY } from "./city";
 import { DISPUTES } from "./disputes";
@@ -10,6 +11,8 @@ import { RESIDENCE } from "./residence";
 import type { Process, Topic } from "./shape";
 
 export { EVENTS, type LifeEvent } from "./events";
+export { PERMIT_NAMES, ruleFor } from "./permits";
+export { RESIDENCE_PERMITS, type Permit, type PermitRule, type Verdict } from "./shape";
 export { REMEDIES } from "./remedies";
 export type { Process, Topic } from "./shape";
 
@@ -34,5 +37,6 @@ export const PROCESSES: readonly Process[] = [
   ...RESIDENCE,
   ...EVERYDAY,
   ...BUSINESS,
+  ...ASSOCIATION,
   ...DISPUTES,
 ];

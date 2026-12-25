@@ -3146,7 +3146,6 @@
     },
     "write": {
       "title": "Dieser Stelle schreiben",
-      "lead": "Was Sie eingeben, bleibt auf Ihrem Gerät.",
       "subject": "Betreff",
       "text": "Ihr Anliegen",
       "name": "Name",
@@ -3159,7 +3158,10 @@
       "copied": "Kopiert.",
       "failed": "Das hat nicht geklappt. Bitte versuchen Sie es noch einmal.",
       "formal": "Gesuche, Einsprachen und alles mit einer Frist: Brief unterschreiben und eingeschrieben senden oder den elektronischen Kanal der Stelle nutzen. E-Mail ist für Fragen.",
-      "remember": "Name und Adresse auf diesem Gerät merken"
+      "remember": "Name und Adresse auf diesem Gerät merken",
+      "example": "Beispiel: Brauche ich das?",
+      "byHand": "Selbst schreiben",
+      "gaps": "Füllen Sie die Stellen mit … aus, bevor Sie den Brief schicken."
     },
     "events": "Was dazugehört",
     "life": "Was passiert gerade?",
@@ -3171,7 +3173,7 @@
       "money": "Geld, Versicherung und Steuern",
       "residence": "Bewilligungen und Einbürgerung",
       "everyday": "Auto, Hund, Pass und Alltag",
-      "business": "Firma und Anlässe",
+      "business": "Firma, Verein und Anlässe",
       "disputes": "Streit: Miete, Geld, Betreibung"
     },
     "card": {
@@ -3224,6 +3226,47 @@
       "onDevice": "Alles hier liegt nur in diesem Browser. Wer die Browserdaten löscht, löscht auch das; kein anderes Gerät hat es.",
       "forget": "Alles hier löschen"
     },
-    "notOfficialShort": "Diese Seite ist keine Behörde. Die Seiten der Stellen sind bei jedem Schritt verlinkt."
+    "notOfficialShort": "Diese Seite ist keine Behörde. Die Seiten der Stellen sind bei jedem Schritt verlinkt.",
+    "say": {
+      "label": "Sagen Sie, was Sie wollen",
+      "change": "Ändern: «kürzer»",
+      "privacy": "Was Sie hier sagen, geht zum Ausformulieren an ein kostenloses KI-Modell. Ihr Name und Ihre Adresse nicht.",
+      "writing": "Wird geschrieben…",
+      "done": "Fertig. Lesen Sie es durch, bevor Sie es verwenden.",
+      "failed": "Das hat nicht geklappt. Versuchen Sie es gleich noch einmal oder füllen Sie die Felder selbst aus.",
+      "undo": "Rückgängig"
+    },
+    "permit": {
+      "title": "Dürfen Sie das?",
+      "ask": "Welchen Pass oder Ausweis haben Sie? Ihre Wahl bleibt auf dieser Seite.",
+      "swiss": "Schweizer Pass",
+      "swissAnswer": "Ja, dafür braucht es keine Aufenthaltsbewilligung.",
+      "letter": "Der Brief, den Sie zuerst schicken",
+      "verdict": {
+        "yes": "Ja",
+        "report": "Ja, nach einer Meldung",
+        "ask": "Zuerst fragen",
+        "no": "Nein"
+      }
+    },
+    "association": {
+      "title": "Statuten und Protokoll schreiben",
+      "lead": "Sagen Sie, wofür Ihr Verein da ist. Sie erhalten beide Papiere zum Unterschreiben.",
+      "example": "Beispiel: Schachclub für Kinder",
+      "name": "Name des Vereins",
+      "purpose": "Zweck",
+      "seat": "Gemeinde",
+      "fee": "Jahresbeitrag in Franken (freiwillig)",
+      "president": "Präsidium (Vor- und Nachname)",
+      "secretary": "Wer das Protokoll schreibt",
+      "day": "Tag der Gründungsversammlung",
+      "today": "Leer lassen für heute",
+      "statutes": "Statuten herunterladen",
+      "minutes": "Protokoll herunterladen",
+      "missing": "Beide Papiere sind bereit, sobald Name, Zweck und zwei Personen eingetragen sind.",
+      "sign": "Beide Personen unterschreiben beide Papiere. Damit besteht der Verein.",
+      "failed": "Die Datei liess sich nicht erstellen. Versuchen Sie es noch einmal.",
+      "note": "Die Bestimmungen folgen Art. 60 bis 79 des Zivilgesetzbuches. Namen werden auf Ihrem Gerät eingesetzt und nicht verschickt. Für einen steuerbefreiten Verein oder einen mit Angestellten oder viel Geld: vorher prüfen lassen."
+    }
   }
 }

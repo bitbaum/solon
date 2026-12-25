@@ -28,6 +28,19 @@ const or = (...articles: string[]): ProvisionRef[] =>
 const schkg = (...articles: string[]): ProvisionRef[] =>
   articles.map((article) => ({ authority: "ch", act: "281.1", article }));
 
+const act = (number: string, ...articles: string[]): ProvisionRef[] =>
+  articles.map((article) => ({ authority: "ch", act: number, article }));
+
+const ASYLUM =
+  /asyl(um|e\b|such|ant)|\b(permit|status|ausweis|permis|permesso|bewilligung) n\b|\bn[- ](permit|status|ausweis|bewilligung)/iu;
+const PROTECTED =
+  /\b(permit|status|ausweis|permis|permesso) [fs]\b|\b[fs][- ](permit|status|ausweis)|temporar(il)?y admi|vorläufig aufgenommen|schutzstatus|recogni[sz]ed refugee|anerkannte\p{L}* flüchtling/iu;
+const FOREIGNER =
+  /\bforeign|immigrant|\b(permit|ausweis|permis|permesso) [bl]\b|\b[bl][- ](permit|ausweis|bewilligung)|ausländ|étranger|stranier/iu;
+const BUSINESS =
+  /business|company|self-?employ|freelanc|\bfirm\b|firma|selbst?ständig|unternehmen|gmbh|entreprise|indépendant|impresa|indipendente/iu;
+const WORKING = /\bjobs?\b|\bwork|employ|arbeit|erwerb|travail|emploi|lavor|impiego/iu;
+
 const RENT = /\brent(s|al)?\b|miet(e\b|zins|preis)|\bloyer|affitto|pigione/iu;
 const HOME =
   /\brent(ed|ing|al)?\b|landlord|tenan(t|cy)|\bleas(e|ing)\b|\bflat\b|apartment|wohnung|(^|[^\p{L}])(ver)?mieter|mietvertrag|mietverhältnis|\bbail(leur)?\b|locataire|logement|appartement|inquilino|locatore|appartamento/iu;
@@ -37,6 +50,29 @@ const NOTICE =
   /notice|terminat|cancel|kündig|kuendig|résili|congé|disdetta|disdire|fired|dismiss|entlass|licenci|licenzia/iu;
 
 const TOPICS: readonly Topic[] = [
+  {
+    id: "asylum-seeker-work",
+    all: [ASYLUM, new RegExp(`${BUSINESS.source}|${WORKING.source}|verein|association`, "iu")],
+    refs: [...act("142.31", "43"), ...act("142.201", "52"), ...act("142.20", "11")],
+  },
+  {
+    id: "protected-work",
+    all: [PROTECTED, new RegExp(`${BUSINESS.source}|${WORKING.source}`, "iu")],
+    refs: [...act("142.201", "65"), ...act("142.31", "61")],
+  },
+  {
+    id: "foreigner-business",
+    all: [FOREIGNER, BUSINESS],
+    refs: act("142.20", "19", "38", "46"),
+  },
+  {
+    id: "association",
+    all: [
+      /\bverein|association|associazione|\bclub\b/iu,
+      /found|start|open|create|set up|gründ|register|eintrag|statut|fonder|créer|fondare|creare/iu,
+    ],
+    refs: act("210", "60", "61"),
+  },
   {
     id: "rent-increase",
     all: [

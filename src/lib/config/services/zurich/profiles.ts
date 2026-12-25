@@ -392,6 +392,14 @@ const PROFILES: Record<string, OfficeProfile> = {
     "Supports businesses, checks working conditions and decides on work permits for people from outside the EU and EFTA.",
     "Unterstützt Firmen, kontrolliert Arbeitsbedingungen und entscheidet über Arbeitsbewilligungen für Drittstaatsangehörige.",
   ),
+  arbeitsbewilligungen: p(
+    "Decides whether people from outside the EU and EFTA may work: jobs, businesses of their own, and work by asylum seekers, unpaid work included. For work permits: ab@vd.zh.ch, +41 43 259 49 49.",
+    "Entscheidet, ob Menschen von ausserhalb der EU und EFTA arbeiten dürfen: Stellen, eigene Firmen und die Arbeit von Asylsuchenden, auch unbezahlte. Für Arbeitsbewilligungen: ab@vd.zh.ch, +41 43 259 49 49.",
+    hours(
+      "Telefon: Montag bis Freitag 9–11 und 14–16 Uhr",
+      "Phone: Monday to Friday 9:00–11:00 and 14:00–16:00",
+    ),
+  ),
   "amt-fuer-gesundheit": p(
     "Licences for doctors and other health professions, hospitals and public health.",
     "Bewilligungen für Ärzt*innen und andere Gesundheitsberufe, Spitäler und öffentliche Gesundheit.",
