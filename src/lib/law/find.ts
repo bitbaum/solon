@@ -211,6 +211,8 @@ export async function findLaw(
       groups: perWord.map((w) => w.spellings),
       authority: input.authority,
       limit: input.textLimit ?? 10,
+      // An English phrase in German law: its German reading, below, is the one that will find it.
+      budgetMs: ideas.length ? 1500 : 4000,
     }),
     ideas.length === 1
       ? findActs(
@@ -224,6 +226,7 @@ export async function findLaw(
           groups: ideas,
           ...(input.authority ? { authority: input.authority } : { authorities: GERMAN_FIRST }),
           limit: input.textLimit ?? 10,
+          budgetMs: 3000,
         })
       : [],
   ]);

@@ -108,6 +108,21 @@ export async function loadLawCoverage(
   return lawCoverage({ counts, withText, retrievedAt: latest?.at ?? null });
 }
 
+/** The whole register's counts, kept ten minutes: counting it takes seconds and it changes once a week. */
+const COVERAGE_MS = 10 * 60_000;
+let counted: { at: number; coverage: Promise<LawCoverage> } | null = null;
+export function lawCoverageNow(db: Database): Promise<LawCoverage> {
+  if (counted && Date.now() - counted.at < COVERAGE_MS) return counted.coverage;
+  const coverage = loadLawCoverage(db);
+  const mine = { at: Date.now(), coverage };
+  counted = mine;
+  // A count that failed is not kept.
+  coverage.catch(() => {
+    if (counted === mine) counted = null;
+  });
+  return coverage;
+}
+
 export interface ActSearchHit {
   id: string;
   authority: string;

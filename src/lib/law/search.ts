@@ -82,6 +82,8 @@ export interface SearchInput {
   tsquery?: string;
   /** Only acts whose title contains this word (Tierschutzverordnung, Obligationenrecht). */
   title?: string;
+  /** Milliseconds this search may take in all; what was found by then is the answer. */
+  budgetMs?: number;
   /** How hard ranking prefers fundamental acts; see `RANKING`. */
   ranking?: Partial<typeof RANKING>;
 }
@@ -101,9 +103,9 @@ export const RANKING = { depth: 0.3, ordinance: 0.8 };
  * every match. The most fundamental acts' matches are scored, this many of them;
  * a query that names anything has fewer and loses none.
  */
-const SCORED_MAX = 2000;
-/** A search that has taken this long tries no looser query: a reader is waiting. */
-const TIERS_MS = 5000;
+const SCORED_MAX = 600;
+/** What one search may take in all, its looser queries included: a reader is waiting. */
+const BUDGET_MS = 5000;
 
 export async function searchProvisions(db: Database, input: SearchInput): Promise<ProvisionHit[]> {
   const limit = Math.min(Math.max(input.limit ?? 10, 1), SEARCH_LIMIT_MAX);
@@ -115,12 +117,14 @@ export async function searchProvisions(db: Database, input: SearchInput): Promis
       : input.terms
         ? [termsQuery(input.terms)].filter(Boolean)
         : [];
-  if (tiers.length === 0) return q ? run(db, input, { q }, limit, []) : [];
+  const budget = input.budgetMs ?? BUDGET_MS;
+  if (tiers.length === 0) return q ? run(db, input, { q }, limit, [], budget) : [];
   const found: ProvisionHit[] = [];
   const started = Date.now();
   for (const prefix of tiers) {
-    if (found.length >= limit || Date.now() - started > TIERS_MS) break;
-    const more = await run(db, input, { prefix }, limit - found.length, found.map(idOf));
+    const left = budget - (Date.now() - started);
+    if (found.length >= limit || left < 200) break;
+    const more = await run(db, input, { prefix }, limit - found.length, found.map(idOf), left);
     found.push(...more);
   }
   return found;
@@ -134,6 +138,7 @@ async function run(
   by: { q: string } | { prefix: string },
   limit: number,
   skip: readonly string[],
+  budgetMs: number,
 ): Promise<ProvisionHit[]> {
   const authority = input.authority ?? null;
   // Authority keys never contain a comma, so a list travels as one string.
@@ -157,7 +162,7 @@ async function run(
   // A loose query on a common word can match most of the law; it is cut off rather than allowed to hold the database.
   const result = await db
     .transaction(async (tx) => {
-      await tx.execute(sql`SET LOCAL statement_timeout = 5000`);
+      await tx.execute(sql`SET LOCAL statement_timeout = ${sql.raw(String(Math.ceil(budgetMs)))}`);
       return tx.execute(sql`
     WITH query AS (SELECT ${tsq} AS tsq),
     matches AS (

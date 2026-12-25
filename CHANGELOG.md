@@ -22,6 +22,8 @@ one to read for the detail. Fixes get the same weight as features.
   of, and in Zürich the answer names the office to turn to. {#everyday-law}
 - **Searching the law with English words** finds the German rule ("building permit" finds
   Baubewilligung), and a search of common words no longer takes many seconds.
+- A law search has one time limit for everything it tries, and the words found are readable on the dark
+  page.
 - A vote day that has passed is no longer shown as the next one, and the law page says when the law
   was read.
 
