@@ -6,7 +6,7 @@ import { LAW_AUTHORITIES } from "@/lib/config/law";
 import { db } from "@/lib/db/client";
 import { placeTree } from "@/lib/law/places";
 import { lawCoverageNow, searchActs } from "@/lib/law/register/coverage";
-import { findLaw } from "@/lib/law/find";
+import { findLaw, lawVocabulary } from "@/lib/law/find";
 
 export const dynamic = "force-dynamic";
 
@@ -37,6 +37,8 @@ export default async function LawPage({
   const counts = lawCoverageNow(db);
   // Read beside the search, not after it; its failure is thrown where it is awaited.
   counts.catch(() => undefined);
+  // Someone who opens this page is about to search: have the words ready.
+  if (!searched) void lawVocabulary(db).catch(() => undefined);
   // A number is looked up exactly; words go through searchkit, typos forgiven.
   const found =
     query && !byNumber ? await findLaw(db, { query, authority: known || undefined }) : null;

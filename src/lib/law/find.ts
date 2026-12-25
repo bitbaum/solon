@@ -30,13 +30,17 @@ import {
 } from "@bitbaum/searchkit";
 import { sql, type SQL } from "drizzle-orm";
 import type { Database } from "@/lib/db/client";
+import { kept } from "@/lib/kept";
 import { foldName, foldedSql } from "@/lib/places/fold";
 import type { ActSearchHit } from "./register/coverage";
 import { countryOf } from "@/lib/config/law";
 import { germanIdeas } from "./glossary";
 import { searchProvisions, type ProvisionHit } from "./search";
 
-const VOCABULARY_TTL_MS = 5 * 60 * 1000;
+const VOCABULARY_FRESH_MS = 60 * 60 * 1000;
+/** The same search is answered from what was found in the last hour. */
+const FOUND_MS = 60 * 60 * 1000;
+const FOUND_MAX = 300;
 /** Corrected spellings asked of the database per typed word: enough for a slip, bounded for the query. */
 const CORRECTIONS_PER_WORD = 3;
 const ACT_CANDIDATES = 120;
@@ -47,17 +51,20 @@ export interface LawVocabulary {
   written: Map<string, string>;
 }
 
-const cache = new WeakMap<Database, { at: number; value: Promise<LawVocabulary> }>();
+const vocabularies = new WeakMap<Database, () => Promise<LawVocabulary>>();
 
-/** The words of every act title in force, as searchkit compares them. */
+/**
+ * The words of every act title in force, as searchkit compares them. Reading
+ * them takes seconds and they change about once a week, so they are refreshed
+ * behind the reader's back (kept.ts).
+ */
 export function lawVocabulary(db: Database): Promise<LawVocabulary> {
-  const hit = cache.get(db);
-  if (hit && Date.now() - hit.at < VOCABULARY_TTL_MS) return hit.value;
-  // The promise is kept, so searches that arrive together share one build; a failed one is not kept.
-  const value = buildVocabulary(db);
-  cache.set(db, { at: Date.now(), value });
-  value.catch(() => cache.delete(db));
-  return value;
+  let get = vocabularies.get(db);
+  if (!get) {
+    get = kept(() => buildVocabulary(db), VOCABULARY_FRESH_MS);
+    vocabularies.set(db, get);
+  }
+  return get();
 }
 
 async function buildVocabulary(db: Database): Promise<LawVocabulary> {
@@ -193,11 +200,36 @@ export function both<T>(
   return out.slice(0, limit);
 }
 
+const found = new Map<string, { at: number; value: LawFound }>();
+
+/** `findLawNow`, remembering what was found. An empty answer is not kept: it may have run out of time. */
+export async function findLaw(db: Database, input: FindInput): Promise<LawFound> {
+  const key = JSON.stringify([
+    input.query.trim().toLowerCase(),
+    input.authority ?? "",
+    input.actLimit ?? 0,
+    input.textLimit ?? 0,
+  ]);
+  const before = found.get(key);
+  if (before && Date.now() - before.at < FOUND_MS) return before.value;
+  const value = await findLawNow(db, input);
+  if (value.acts.length && value.provisions.length) {
+    found.delete(key);
+    found.set(key, { at: Date.now(), value });
+    if (found.size > FOUND_MAX) found.delete(found.keys().next().value!);
+  }
+  return value;
+}
+
+interface FindInput {
+  query: string;
+  authority?: string;
+  actLimit?: number;
+  textLimit?: number;
+}
+
 /** Titles and text for what was typed, with typos forgiven and a "did you mean" when nothing matches. */
-export async function findLaw(
-  db: Database,
-  input: { query: string; authority?: string; actLimit?: number; textLimit?: number },
-): Promise<LawFound> {
+async function findLawNow(db: Database, input: FindInput): Promise<LawFound> {
   const query = input.query.trim().slice(0, 200);
   if (!query) return { acts: [], provisions: [], suggestion: null };
   const vocabulary = await lawVocabulary(db);
