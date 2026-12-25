@@ -71,6 +71,8 @@ export function answerMessages(
   plan: Plan,
   hits: readonly ProvisionHit[],
   web: readonly WebSource[] = [],
+  /** How many of the web pages, from the first, are this site's own checked answers. */
+  checked = 0,
 ): ChatMessage[] {
   const sources = hits
     .map(
@@ -81,6 +83,14 @@ export function answerMessages(
   const pages = web
     .map((page, i) => `[W${i + 1}] ${page.title} — ${page.url}\n${page.text.slice(0, 3000)}`)
     .join("\n\n");
-  const system = `${instructions(plan.language)}\n\n${REPLIES_INSTRUCTION}\n\nPlaces searched: ${plan.authorities.map(authorityName).join(", ")}.\nThe question, stood on its own: ${plan.question}\n\nPROVISIONS\n${sources || "(none found)"}${pages ? `\n\nWEB PAGES (not law)\n${pages}` : ""}`;
+  const settled = checked
+    ? `\n\nCHECKED ANSWER: ${web
+        .slice(0, checked)
+        .map((_, i) => `[W${i + 1}]`)
+        .join(
+          " and ",
+        )} state the official position on this exact question. Your answer must say the same, permit by permit, and cite them, even though they are web pages. Never suggest a way around a "No", and name no office or step that they or the provisions do not name.`
+    : "";
+  const system = `${instructions(plan.language)}\n\n${REPLIES_INSTRUCTION}\n\nPlaces searched: ${plan.authorities.map(authorityName).join(", ")}.\nThe question, stood on its own: ${plan.question}\n\nPROVISIONS\n${sources || "(none found)"}${pages ? `\n\nWEB PAGES (not law)\n${pages}` : ""}${settled}`;
   return [{ role: "system", content: system }, ...turns.slice(-8)];
 }

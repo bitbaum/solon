@@ -22,6 +22,7 @@ import { planResearch, type Completer } from "@/lib/law/ask/plan";
 import { refine } from "@/lib/law/ask/refine";
 import { research, type ToolCaller, type WebSource } from "@/lib/law/ask/research";
 import { everydayOffice } from "@/lib/government/zurich";
+import { permitGuide } from "@/lib/government/permit-guide";
 import { readRefs, withinBudget } from "@/lib/law/ask/refs";
 import { retrieve } from "@/lib/law/ask/retrieve";
 import { applyScope, scopeContext } from "@/lib/law/ask/scope";
@@ -282,8 +283,11 @@ export async function POST(req: Request) {
             });
           const inZurich = plan.authorities.some((key) => key === "zh" || key === "bfs261");
           const office = everyday?.office && inZurich ? everydayOffice(everyday.office) : null;
+          const guide = everyday
+            ? permitGuide(`${turns.at(-1)?.content ?? ""} ${plan.question}`)
+            : [];
           const { hits: researched, web } = settled
-            ? { hits: refined, web: office ? [officeSource(office)] : [] }
+            ? { hits: refined, web: [...guide, ...(office ? [officeSource(office)] : [])] }
             : await research({
                 db,
                 turns,
@@ -301,7 +305,7 @@ export async function POST(req: Request) {
           await write(
             proposal && act
               ? consultMessages(turns, plan, hits, web, proposal, act)
-              : answerMessages(turns, plan, hits, web),
+              : answerMessages(turns, plan, hits, web, settled ? guide.length : 0),
           );
         })(),
         DEADLINE_MS,

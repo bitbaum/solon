@@ -36,7 +36,7 @@ one to read for the detail. Fixes get the same weight as features.
 
 - **Whole sentences find the right page in Zürich.** "Can I open a business or a Verein with status
   N" used to find only an office; now it finds the pages that answer it, and a legal question about
-  it goes straight to the articles that settle it. {#zurich-permits}
+  it goes straight to the articles that settle it, and says what the page says. {#zurich-permits}
 - **Everyday questions about rent, notice, work and debts go straight to the articles that settle
   them.** "My landlord raised my rent, how long do I have?" was answered without the thirty days of
   Art. 270b of the Code of Obligations. These questions no longer depend on what an AI model thinks
