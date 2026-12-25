@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { PERMIT_NAMES, PERMITS, PROCESSES, ruleFor } from "@/lib/config/services/zurich/processes";
+import {
+  PERMIT_NAMES,
+  RESIDENCE_PERMITS,
+  PROCESSES,
+  ruleFor,
+} from "@/lib/config/services/zurich/processes";
 import { everydayOf } from "@/lib/law/ask/everyday";
 import { paperPdf } from "@/lib/law/amend/letter-pdf";
 import { isComplete, minutes, statutes, type AssociationInput } from "../association";
@@ -15,7 +20,7 @@ describe("what a permit changes", () => {
       expect.arrayContaining(["sole-business", "gmbh", "restaurant", "association"]),
     );
     for (const p of with_)
-      for (const permit of PERMITS) {
+      for (const permit of RESIDENCE_PERMITS) {
         const rule = ruleFor(p.permits, permit);
         expect(rule, `${p.id} ${permit}`).not.toBeNull();
         expect(Boolean(rule!.text.en && rule!.text.de && PERMIT_NAMES[permit].de)).toBe(true);

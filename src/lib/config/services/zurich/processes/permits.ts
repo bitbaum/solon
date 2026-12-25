@@ -4,27 +4,8 @@
  * are the law's and the canton's own (both read on 2026-12-25); where neither
  * says, the answer is to ask first, with the letter ready.
  */
-import type { ProvisionRef } from "@/lib/law/ask/refs";
 import type { TaskText } from "../../types";
-import { CANTON, federal, link, t } from "./shape";
-
-/** In the order most readers of these pages need them. */
-export const PERMITS = ["c", "b-eu", "b", "b-refugee", "l", "f", "s", "n"] as const;
-export type Permit = (typeof PERMITS)[number];
-/** Yes; yes once reported; only with a permission; no. */
-export type Verdict = "yes" | "report" | "ask" | "no";
-
-export interface PermitRule {
-  permits: readonly Permit[];
-  verdict: Verdict;
-  text: TaskText;
-  law?: readonly ProvisionRef[];
-  links?: readonly { label: TaskText; url: string }[];
-  /** Processes that are open instead, or come first. */
-  instead?: readonly string[];
-  /** The letter to send first, in the office's language, with gaps marked "…". */
-  letter?: { recipient: readonly string[]; email: string; subject: string; text: string };
-}
+import { CANTON, federal, link, t, type Permit, type PermitRule } from "./shape";
 
 export const PERMIT_NAMES: Readonly<Record<Permit, TaskText>> = {
   c: t("C, settled", "C, Niederlassung"),

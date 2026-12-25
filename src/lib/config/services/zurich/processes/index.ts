@@ -11,14 +11,8 @@ import { RESIDENCE } from "./residence";
 import type { Process, Topic } from "./shape";
 
 export { EVENTS, type LifeEvent } from "./events";
-export {
-  PERMIT_NAMES,
-  PERMITS,
-  ruleFor,
-  type Permit,
-  type PermitRule,
-  type Verdict,
-} from "./permits";
+export { PERMIT_NAMES, ruleFor } from "./permits";
+export { RESIDENCE_PERMITS, type Permit, type PermitRule, type Verdict } from "./shape";
 export { REMEDIES } from "./remedies";
 export type { Process, Topic } from "./shape";
 

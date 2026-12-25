@@ -14,7 +14,7 @@ import { toLocale } from "@/i18n/routing";
 import { textIn, type TaskText } from "@/lib/config/services/types";
 import {
   PERMIT_NAMES,
-  PERMITS,
+  RESIDENCE_PERMITS,
   readOnOf,
   REMEDIES,
   ruleFor,
@@ -60,7 +60,7 @@ export default async function ProcessPage({ params }: { params: Params }) {
     lawLinks(remedy?.law ?? []),
   ]);
   const answers: PermitAnswer[] = await Promise.all(
-    PERMITS.flatMap((permit) => {
+    RESIDENCE_PERMITS.flatMap((permit) => {
       const rule = ruleFor(process.permits, permit);
       return rule ? [{ permit, rule }] : [];
     }).map(async ({ permit, rule }) => ({
