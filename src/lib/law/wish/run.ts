@@ -190,12 +190,13 @@ export async function runWish(input: {
     plan = reply && planFrom(reply.text, levels);
     if (plan || !reply) break;
   }
-  const tell = (law: number, sentences: number, articles: string[] = []) =>
+  const tell = (law: number, sentences: number, articles: string[] = [], chose = "") =>
     emit({
       type: "read",
       law,
       sentences,
       articles,
+      chose,
       looked: plan ? [...plan.acts, ...plan.words, ...plan.here, ...plan.elsewhere] : [],
       refused: [...input.refused],
     });
@@ -222,15 +223,18 @@ export async function runWish(input: {
   const sentences = sentencesAbout(pages, found.subject);
   const something = hits.length + sentences.length > 0;
   let choice: Choice | null = null;
+  const terms = [...found.words, ...found.subject];
   for (const start of something ? [1, 0] : []) {
     const reply = await input
       .askFrom(start)({
-        messages: chooseMessages(wish, place, country, hits, sentences, language),
+        messages: chooseMessages(wish, place, country, hits, sentences, terms, language),
         maxTokens: TOKENS,
       })
       .catch(() => null);
-    choice = reply && choiceFrom(reply.text, hits, sentences);
-    if (choice || !reply) break;
+    const next = reply && choiceFrom(reply.text, hits, sentences, country);
+    choice = next ?? choice;
+    // Nothing chosen from so much is worth another model's look, once.
+    if (!reply || (next && next.rules.length + next.places.length + next.found.length > 0)) break;
   }
   const ruled = levels.find((l) => l.key === choice?.decides);
   if (ruled && choice?.why)
@@ -255,6 +259,7 @@ export async function runWish(input: {
     hits.length,
     sentences.length,
     pages.map((p) => p.title),
+    choice?.chose,
   );
   emit({ type: "done" });
 }

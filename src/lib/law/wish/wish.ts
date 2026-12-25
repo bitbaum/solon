@@ -77,6 +77,7 @@ export type WishEvent =
       law: number;
       sentences: number;
       articles: string[];
+      chose: string;
       looked: string[];
       refused: string[];
     }
@@ -305,12 +306,22 @@ export function sentencesAbout(pages: readonly Page[], subject: readonly string[
 }
 
 /** The second question: which of what was read answers the wish. */
+const PASSAGE = 400;
+/** The part of a provision around the subject: the Swiss ban names LSD after 330 characters. */
+export function passageOf(text: string, words: readonly string[]): string {
+  const low = text.toLowerCase();
+  const at = words.map((w) => low.indexOf(stem(w))).find((i) => i >= 0) ?? 0;
+  const from = Math.max(0, Math.min(at - PASSAGE / 2, text.length - PASSAGE));
+  return `${from > 0 ? "… " : ""}${text.slice(from, from + PASSAGE)}`;
+}
+
 export function chooseMessages(
   wish: string,
   place: string,
   country: string,
   hits: readonly ProvisionHit[],
   sentences: readonly Sentence[],
+  words: readonly string[],
   language: string,
 ): ChatMessage[] {
   return [
@@ -330,7 +341,7 @@ export function chooseMessages(
       content: `The wish: <<<${wish}>>>\n\n${[
         ...hits.map(
           (h, i) =>
-            `[R${i + 1}] (${h.authority}) ${h.title ?? ""}, ${h.heading} <<<${h.text.slice(0, 350)}>>>`,
+            `[R${i + 1}] (${h.authority}) ${h.title ?? ""}, ${h.heading} <<<${passageOf(h.text, words)}>>>`,
         ),
         ...sentences.map((x, i) => `[S${i + 1}] ${x.heading} <<<${x.quote.slice(0, 240)}>>>`),
       ].join("\n")}`,
@@ -345,26 +356,36 @@ export interface Choice {
   why?: string;
   found: Sourced[];
   places: Elsewhere[];
+  /** How much was chosen, and how much of it stood: a thin answer can then be explained. */
+  chose: string;
 }
 
 export function choiceFrom(
   text: string,
   hits: readonly ProvisionHit[],
   sentences: readonly Sentence[],
+  own: string,
 ): Choice | null {
   const raw = jsonIn(text);
   if (!raw) return null;
   const rows = (v: unknown) => (Array.isArray(v) ? v : []);
   const nth = <T>(id: unknown, letter: string, from: readonly T[]): T | undefined =>
-    from[Number(new RegExp(`^${letter}(\\d+)$`).exec(String(id))?.[1]) - 1];
+    // "R1", or as the texts are labelled: "[R1]".
+    from[Number(new RegExp(`^\\W*${letter}\\s*(\\d+)\\W*$`, "i").exec(String(id))?.[1]) - 1];
   const source = ({ quote, url, site }: Sentence): Sourced => ({ quote, url, site });
   const rules = [...new Set(rows(raw.rules).flatMap((id) => nth(id, "R", hits) ?? []))].slice(0, 2);
   const seen = new Set<string>();
-  return {
+  // A sentence that names other countries and not this one does not state this one's rule.
+  const elsewhere = (x: Sentence) => {
+    const all = `${x.heading}. ${x.quote}`;
+    return COUNTRY.test(all) && !names(all, own);
+  };
+  const choice = {
     rules: rules.map(ruleOf),
     ...(rules[0] ? { decides: rules[0].authority, why: clean(raw.why, 600) || undefined } : {}),
     found: rows(raw.here)
       .flatMap((id) => nth(id, "S", sentences) ?? [])
+      .filter((x) => !elsewhere(x))
       .slice(0, 2)
       .map(source),
     places: rows(raw.places)
@@ -372,14 +393,18 @@ export function choiceFrom(
         const r = (row ?? {}) as Loose;
         const by = nth(r.by, "S", sentences);
         const name = clean(r.name, 80);
-        const english = clean(r.english, 80);
-        const country = countryOf(clean(r.country, 2))?.a2;
-        const said = STATUSES.find((x) => x === r.status);
+        // The code, or the country written out.
+        const told = clean(r.country, 80);
+        const state =
+          countryOf(told) ?? COUNTRIES.find((c) => c.name.toLowerCase() === told.toLowerCase());
+        const country = state?.a2;
+        const named = [clean(r.english, 80), state?.name ?? ""].filter((n) => n.length >= 3);
+        const english = by && named.find((n) => names(`${by.heading}. ${by.quote}`, n));
+        const said = STATUSES.find((x) => x === clean(r.status, 20).toLowerCase());
         const status = said === "legal" && by && LIMITED.test(by.quote) ? "conditions" : said;
         const says = clean(r.says, 300);
         // The sentence must be about the very place it is given for.
-        const about = by && english.length >= 3 && names(`${by.heading}. ${by.quote}`, english);
-        if (!about || !name || !country || !status || !says || seen.has(name)) return [];
+        if (!by || !english || !name || !country || !status || !says || seen.has(name)) return [];
         seen.add(name);
         // Under the heading "Jordan" a sentence need not say Jordan again; here it must.
         const quote = names(by.quote, english) ? by.quote : `[${by.heading}] ${by.quote}`;
@@ -387,4 +412,11 @@ export function choiceFrom(
       })
       .slice(0, 6),
   };
+  const kept = (what: string, n: number, of: unknown) => `${what} ${n} of ${rows(of).length}`;
+  const chose = [
+    kept("rules", choice.rules.length, raw.rules),
+    kept("here", choice.found.length, raw.here),
+    kept("places", choice.places.length, raw.places),
+  ].join(", ");
+  return { ...choice, chose };
 }
