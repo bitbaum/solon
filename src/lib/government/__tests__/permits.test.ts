@@ -9,6 +9,8 @@ import { everydayOf } from "@/lib/law/ask/everyday";
 import { paperPdf } from "@/lib/law/amend/letter-pdf";
 import { isComplete, minutes, statutes, type AssociationInput } from "../association";
 import { FORMS } from "../forms";
+import { permitGuide } from "../permit-guide";
+import { answerMessages } from "@/lib/law/ask/answer";
 import { findInZurich, processById } from "../zurich";
 
 const refs = (question: string) => everydayOf(question)?.refs.map((r) => `${r.act}/${r.article}`);
@@ -62,6 +64,28 @@ describe("the words people use", () => {
     expect(refs("Can I be self-employed with status F?")).toContain("142.201/65");
     expect(refs("Can a foreigner found a GmbH?")).toContain("142.20/19");
     expect(everydayOf("What is the speed limit?")).toBeNull();
+  });
+});
+
+describe("the law answer about a permit", () => {
+  it("is handed the page's own verdict, and told to agree with it", () => {
+    const web = permitGuide("Can an asylum seeker with an N permit start a business or a Verein?");
+    expect(web.map((w) => w.url.split("/").at(-1))).toEqual(["gmbh", "association"]);
+    expect(web[0]!.text).toContain("N, asylum seeker: No.");
+    // Nobody who may not found a company is told how.
+    expect(web[0]!.text).not.toContain("notary");
+    expect(web[1]!.text).toContain("Only after asking");
+    const plan = { language: "English", authorities: ["ch"], question: "q" } as never;
+    const system = answerMessages([], plan, [], web, web.length)[0]!.content as string;
+    expect(system).toContain("CHECKED ANSWER: [W1] and [W2]");
+    expect(answerMessages([], plan, [], web)[0]!.content).not.toContain("CHECKED ANSWER");
+  });
+
+  it("covers a job with an N permit and a business with F, and stays out of the rest", () => {
+    expect(permitGuide("Can I work with status N?")[0]!.url).toContain("asylum-work");
+    expect(permitGuide("Can I be self-employed with an F permit?")[0]!.text).toContain("reported");
+    expect(permitGuide("Can I start a business?")).toEqual([]);
+    expect(permitGuide("What is the speed limit?")).toEqual([]);
   });
 });
 

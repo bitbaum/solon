@@ -48,6 +48,7 @@ export const ASSOCIATION_FORM: FormTarget = {
       type: "text",
       required: true,
       maxLength: 120,
+      hint: "The name the person gives; if they give none, propose a short, plain one from the purpose and the place",
     },
     {
       name: "purpose",
@@ -63,7 +64,7 @@ export const ASSOCIATION_FORM: FormTarget = {
       type: "text",
       maxLength: 80,
       overridable: true,
-      hint: "Only the commune, for example Zürich",
+      hint: "Only the commune, never a quarter of a city: Wiedikon, Altstetten and Oerlikon are in Zürich",
     },
     { name: "fee", label: "Yearly fee in francs", type: "text", maxLength: 6, hint: "Digits only" },
   ],

@@ -31,15 +31,22 @@ const schkg = (...articles: string[]): ProvisionRef[] =>
 const act = (number: string, ...articles: string[]): ProvisionRef[] =>
   articles.map((article) => ({ authority: "ch", act: number, article }));
 
-const ASYLUM =
+export const ASYLUM =
   /asyl(um|e\b|such|ant)|\b(permit|status|ausweis|permis|permesso|bewilligung) n\b|\bn[- ](permit|status|ausweis|bewilligung)/iu;
 const PROTECTED =
   /\b(permit|status|ausweis|permis|permesso) [fs]\b|\b[fs][- ](permit|status|ausweis)|temporar(il)?y admi|vorläufig aufgenommen|schutzstatus|recogni[sz]ed refugee|anerkannte\p{L}* flüchtling/iu;
 const FOREIGNER =
   /\bforeign|immigrant|\b(permit|ausweis|permis|permesso) [bl]\b|\b[bl][- ](permit|ausweis|bewilligung)|ausländ|étranger|stranier/iu;
-const BUSINESS =
+export const BUSINESS =
   /business|company|self-?employ|freelanc|\bfirm\b|firma|selbst?ständig|unternehmen|gmbh|entreprise|indépendant|impresa|indipendente/iu;
-const WORKING = /\bjobs?\b|\bwork|employ|arbeit|erwerb|travail|emploi|lavor|impiego/iu;
+/** A residence permit named by its letter: "status F", "B permit", "Ausweis L". */
+export const permitLetter = (letter: string) =>
+  new RegExp(
+    `\\b(permit|status|ausweis|permis|permesso|bewilligung) ${letter}\\b|\\b${letter}[- ](permit|status|ausweis|bewilligung)`,
+    "iu",
+  );
+export const ASSOCIATION = /\bverein|association|associazione|\bclub\b/iu;
+export const WORKING = /\bjobs?\b|\bwork|employ|arbeit|erwerb|travail|emploi|lavor|impiego/iu;
 
 const RENT = /\brent(s|al)?\b|miet(e\b|zins|preis)|\bloyer|affitto|pigione/iu;
 const HOME =
@@ -68,7 +75,7 @@ const TOPICS: readonly Topic[] = [
   {
     id: "association",
     all: [
-      /\bverein|association|associazione|\bclub\b/iu,
+      ASSOCIATION,
       /found|start|open|create|set up|gründ|register|eintrag|statut|fonder|créer|fondare|creare/iu,
     ],
     refs: act("210", "60", "61"),
