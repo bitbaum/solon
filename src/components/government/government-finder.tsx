@@ -7,9 +7,10 @@ import { useChatLabels } from "@/components/chat/use-chat-labels";
 import { Link } from "@/i18n/navigation";
 import type { GovernmentFound } from "@/lib/government/zurich";
 import OfficeList from "./office-list";
-import { ServiceList, TaskList } from "./service-list";
+import { EventList, ProcessList } from "./process-list";
+import { ServiceList } from "./service-list";
 
-const EXAMPLES = ["moving", "rent", "childcare", "building", "dog"] as const;
+const EXAMPLES = ["moving", "rent", "childcare", "job", "dog"] as const;
 
 /**
  * "What do you need?", typed or spoken, answered with the form, the task and
@@ -45,7 +46,12 @@ export default function GovernmentFinder() {
   }
 
   const found = state.at === "found" ? state.found : null;
-  const nothing = found && !found.tasks.length && !found.services.length && !found.offices.length;
+  const nothing =
+    found &&
+    !found.events.length &&
+    !found.tasks.length &&
+    !found.services.length &&
+    !found.offices.length;
   const heading = "font-semibold text-fg-primary";
   return (
     <div className="space-y-4" data-government-finder>
@@ -82,7 +88,13 @@ export default function GovernmentFinder() {
         {found && found.tasks.length > 0 && (
           <section className="space-y-2">
             <h3 className={heading}>{t("tasks")}</h3>
-            <TaskList tasks={found.tasks} />
+            <ProcessList tasks={found.tasks} />
+          </section>
+        )}
+        {found && found.events.length > 0 && (
+          <section className="space-y-2">
+            <h3 className={heading}>{t("events")}</h3>
+            <EventList events={found.events} />
           </section>
         )}
         {found && found.services.length > 0 && (

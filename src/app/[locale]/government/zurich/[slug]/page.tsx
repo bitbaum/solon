@@ -1,15 +1,18 @@
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { BackToAll, ProcessList } from "@/components/government/process-list";
 import OfficeLetter from "@/components/government/office-letter";
 import { ServiceList } from "@/components/government/service-list";
 import PageLayout from "@/components/ui/page-layout";
-import { Link } from "@/i18n/navigation";
 import { toLocale } from "@/i18n/routing";
+import { textIn } from "@/lib/config/services/types";
+import { profileOf } from "@/lib/config/services/zurich/profiles";
 import {
   officeBySlug,
+  processesOf,
   servicesOf,
   serviceView,
-  ZURICH_PATH,
+  taskView,
   ZURICH_READ_ON,
 } from "@/lib/government/zurich";
 import { CONTACT_EMAIL } from "@/lib/site-config";
@@ -20,8 +23,14 @@ export async function generateMetadata({ params }: { params: Params }) {
   const { locale, slug } = await params;
   const t = await getTranslations({ locale: toLocale(locale), namespace: "Government" });
   const office = officeBySlug(slug);
+  const profile = profileOf(slug);
   return office
-    ? { title: office.name, description: t("office.description", { name: office.name }) }
+    ? {
+        title: office.name,
+        description:
+          (profile && textIn(profile.does, locale)) ??
+          t("office.description", { name: office.name }),
+      }
     : {};
 }
 
@@ -33,16 +42,29 @@ export default async function OfficePage({ params }: { params: Params }) {
   const office = officeBySlug(slug);
   if (!office) notFound();
   const t = await getTranslations({ locale, namespace: "Government" });
+  const profile = profileOf(slug);
+  const address = office.address ?? profile?.address;
+  const processes = processesOf(office).map((p) => taskView(p, locale));
   const services = servicesOf(office).map((s) => serviceView(s, locale));
   const card = "rounded-surface border border-default bg-surface-base p-5 sm:p-6";
   const link = "inline-flex min-h-11 items-center break-all underline underline-offset-4";
   const outside = { target: "_blank", rel: "noopener noreferrer" } as const;
   return (
-    <PageLayout title={office.name} kicker={office.within.join(" · ") || undefined}>
+    <PageLayout
+      title={office.name}
+      kicker={office.within.join(" · ") || undefined}
+      description={profile ? textIn(profile.does, locale) : undefined}
+    >
       <div className="max-w-3xl space-y-8" data-office={office.slug}>
-        <Link href={ZURICH_PATH} className="inline-flex min-h-11 items-center text-sm underline">
-          {t("back")}
-        </Link>
+        <BackToAll />
+        {processes.length > 0 && (
+          <section className="space-y-3" aria-labelledby="office-processes">
+            <h2 id="office-processes" className="headline text-2xl text-fg-primary">
+              {t("office.processes")}
+            </h2>
+            <ProcessList tasks={processes} />
+          </section>
+        )}
         <section className={`${card} space-y-1 text-fg-primary`} aria-labelledby="office-contact">
           <h2 id="office-contact" className="font-semibold">
             {t("office.contact")}
@@ -68,9 +90,15 @@ export default async function OfficePage({ params }: { params: Params }) {
               </a>
             </p>
           )}
-          {office.address && (
+          {profile?.hours && (
+            <p className="pt-2 text-sm text-fg-secondary">
+              <span className="font-semibold text-fg-primary">{t("office.hours")}</span>{" "}
+              {textIn(profile.hours, locale)}
+            </p>
+          )}
+          {address && (
             <address className="whitespace-pre-line pt-2 text-sm not-italic text-fg-secondary">
-              {office.address.join("\n")}
+              {address.join("\n")}
             </address>
           )}
         </section>
@@ -123,7 +151,7 @@ export default async function OfficePage({ params }: { params: Params }) {
           <h2 id="office-write" className="headline text-2xl text-fg-primary">
             {t("write.title")}
           </h2>
-          <OfficeLetter recipient={office.address ?? [office.name]} email={office.email ?? null} />
+          <OfficeLetter recipient={[...(address ?? [office.name])]} email={office.email ?? null} />
         </section>
         <p className="text-xs text-fg-tertiary">
           {t("source", { date: ZURICH_READ_ON })}{" "}

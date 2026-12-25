@@ -44,3 +44,9 @@ export function mailtoFor(email: string, subject: string, letter: Letter): strin
   const body = [...letter.body.map((b) => b.text), letter.sender.join("\n")].join("\n\n");
   return `mailto:${encodeURIComponent(email)}?subject=${encodeURIComponent(line(subject))}&body=${encodeURIComponent(body)}`;
 }
+
+/** The letter that asks where something sent earlier stands. */
+export const whereItStands = (what: string, sentOn: string): { subject: string; text: string } => ({
+  subject: `Stand des Verfahrens: ${line(what)}`,
+  text: `Am ${longDate(sentOn, "de")} habe ich Ihnen folgendes Anliegen eingereicht: ${line(what)}.\n\nBitte teilen Sie mir mit, wo das Verfahren steht, ob Ihnen Unterlagen fehlen und bis wann ich mit einer Antwort rechnen kann.`,
+});

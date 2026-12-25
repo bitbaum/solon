@@ -1,6 +1,6 @@
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
-import type { ServiceView, TaskView } from "@/lib/government/zurich";
+import type { ServiceView } from "@/lib/government/zurich";
 
 const row =
   "flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 font-semibold text-fg-primary";
@@ -81,24 +81,6 @@ export function ServiceList({
           {s.login && <p className="text-fg-secondary">{t(`login.${s.login}`)}</p>}
           {s.formats && <p className="text-fg-tertiary">{t("formats", { list: s.formats })}</p>}
           <Links links={s.links} />
-        </Row>
-      ))}
-    </ul>
-  );
-}
-
-/** The tasks Solon has written out in full: how, what it costs, how long it takes. */
-export function TaskList({ tasks }: { tasks: readonly TaskView[] }) {
-  const t = useTranslations("Government");
-  return (
-    <ul className="divide-y divide-subtle border-y border-subtle">
-      {tasks.map((task) => (
-        <Row key={task.id} title={task.title}>
-          <p className="text-fg-tertiary">{task.office}</p>
-          <p className="text-fg-secondary">{task.body}</p>
-          {task.fee && <p className="text-fg-primary">{t("fee", { fee: task.fee })}</p>}
-          {task.time && <p className="text-fg-primary">{t("time", { time: task.time })}</p>}
-          <Links links={task.links} />
         </Row>
       ))}
     </ul>

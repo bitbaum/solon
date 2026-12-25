@@ -827,6 +827,70 @@
       "source": "https://www.gerichte-zh.ch/de/organisation/bezirksgerichte/bezirksgericht-zuerich/kontakt/abteilungen-und-bereiche-2"
     },
     {
+      "slug": "friedensrichteramt-kreise-1-und-2",
+      "name": "Friedensrichteramt Kreise 1 und 2",
+      "level": "court",
+      "within": ["Friedensrichterämter der Stadt Zürich"],
+      "phone": "+41 44 412 00 40",
+      "website": "https://www.stadt-zuerich.ch/de/lebenslagen/einwohner-services/rechtspflege/schlichtungsverfahren/beratung/friedensrichteramt-kreise-1-und-2.html",
+      "address": ["Friedensrichteramt Kreise 1 und 2", "Ulmbergstrasse 1", "8002 Zürich"],
+      "source": "https://www.stadt-zuerich.ch/de/lebenslagen/einwohner-services/rechtspflege/schlichtungsverfahren/beratung/friedensrichteramt-kreise-1-und-2.html"
+    },
+    {
+      "slug": "friedensrichteramt-kreise-3-und-9",
+      "name": "Friedensrichteramt Kreise 3 und 9",
+      "level": "court",
+      "within": ["Friedensrichterämter der Stadt Zürich"],
+      "phone": "+41 44 412 00 50",
+      "website": "https://www.stadt-zuerich.ch/de/lebenslagen/einwohner-services/rechtspflege/schlichtungsverfahren/beratung/friedensrichteramt-kreise-3-und-9.html",
+      "address": ["Friedensrichteramt Kreise 3 und 9", "Zurlindenstrasse 87", "8036 Zürich"],
+      "source": "https://www.stadt-zuerich.ch/de/lebenslagen/einwohner-services/rechtspflege/schlichtungsverfahren/beratung/friedensrichteramt-kreise-3-und-9.html"
+    },
+    {
+      "slug": "friedensrichteramt-kreise-4-und-5",
+      "name": "Friedensrichteramt Kreise 4 und 5",
+      "level": "court",
+      "within": ["Friedensrichterämter der Stadt Zürich"],
+      "phone": "+41 44 413 69 50",
+      "website": "https://www.stadt-zuerich.ch/de/lebenslagen/einwohner-services/rechtspflege/schlichtungsverfahren/beratung/friedensrichteramt-kreise-4-und-5.html",
+      "address": ["Friedensrichteramt Kreise 4 und 5", "Hohlstrasse 35", "8004 Zürich"],
+      "source": "https://www.stadt-zuerich.ch/de/lebenslagen/einwohner-services/rechtspflege/schlichtungsverfahren/beratung/friedensrichteramt-kreise-4-und-5.html"
+    },
+    {
+      "slug": "friedensrichteramt-kreise-6-und-10",
+      "name": "Friedensrichteramt Kreise 6 und 10",
+      "level": "court",
+      "within": ["Friedensrichterämter der Stadt Zürich"],
+      "phone": "+41 44 412 00 63",
+      "website": "https://www.stadt-zuerich.ch/de/lebenslagen/einwohner-services/rechtspflege/schlichtungsverfahren/beratung/friedensrichteramt-kreise-6-und-10.html",
+      "address": ["Friedensrichteramt Kreise 6 und 10", "Wipkingerplatz 5", "8037 Zürich"],
+      "source": "https://www.stadt-zuerich.ch/de/lebenslagen/einwohner-services/rechtspflege/schlichtungsverfahren/beratung/friedensrichteramt-kreise-6-und-10.html"
+    },
+    {
+      "slug": "friedensrichteramt-kreise-7-und-8",
+      "name": "Friedensrichteramt Kreise 7 und 8",
+      "level": "court",
+      "within": ["Friedensrichterämter der Stadt Zürich"],
+      "phone": "+41 44 412 00 70",
+      "website": "https://www.stadt-zuerich.ch/de/lebenslagen/einwohner-services/rechtspflege/schlichtungsverfahren/beratung/friedensrichteramt-kreise-7-und-8.html",
+      "address": [
+        "Friedensrichteramt Kreise 7 und 8",
+        "Dufourstrasse 35, Postfach 370",
+        "8034 Zürich"
+      ],
+      "source": "https://www.stadt-zuerich.ch/de/lebenslagen/einwohner-services/rechtspflege/schlichtungsverfahren/beratung/friedensrichteramt-kreise-7-und-8.html"
+    },
+    {
+      "slug": "friedensrichteramt-kreise-11-und-12",
+      "name": "Friedensrichteramt Kreise 11 und 12",
+      "level": "court",
+      "within": ["Friedensrichterämter der Stadt Zürich"],
+      "phone": "+41 44 412 00 80",
+      "website": "https://www.stadt-zuerich.ch/de/lebenslagen/einwohner-services/rechtspflege/schlichtungsverfahren/beratung/friedensrichteramt-kreise-11-und-12.html",
+      "address": ["Friedensrichteramt Kreise 11 und 12", "Eggbühlstrasse 23", "8050 Zürich"],
+      "source": "https://www.stadt-zuerich.ch/de/lebenslagen/einwohner-services/rechtspflege/schlichtungsverfahren/beratung/friedensrichteramt-kreise-11-und-12.html"
+    },
+    {
       "slug": "finanzkontrolle",
       "name": "Finanzkontrolle",
       "level": "canton",

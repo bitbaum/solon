@@ -75,7 +75,12 @@ authority that decides, and the record says so.
 
 - [x] Every office of the canton and the city with its contacts, the city's online services, and a search for what a person needs (design: `docs/design/2026-12-zurich-government.md`) {#zurich-government}
 - [x] Everyday questions on rent, notice, work and debts answered from the articles that settle them, without a model choosing them {#everyday-law}
-- [ ] The canton's own online services beside the city's, opening hours, French and Italian
+- [x] The common dealings written out from start to finish, the same card for each, with what to do after a no {#zurich-processes}
+- [x] Life events that put them in order {#zurich-life}
+- [x] What each office is for, its hours and everything a person can do there {#zurich-offices}
+- [x] A person's own file: details for letters and what they wait for, on their device only {#zurich-file}
+- [ ] The canton's own online services beside the city's, French and Italian
+- [ ] How each office performs: how long it really takes, from what people report and what the offices publish
 
 ### Contested law: one place, two sets of law, side by side {#contested}
 

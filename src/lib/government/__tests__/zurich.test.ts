@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { NEEDED_OFFICES } from "../needs";
-import { mailtoFor, officeLetter } from "../letter";
+import { mailtoFor, officeLetter, whereItStands } from "../letter";
 import {
   everydayOffice,
   findInZurich,
@@ -64,12 +64,37 @@ describe("Zürich's authorities", () => {
     expect(titles(need)).toMatch(expected);
   });
 
+  it.each([
+    ["childcare subsidy", "childcare-subsidy"],
+    ["my landlord raised the rent", "rent-increase"],
+    ["Mietzinserhöhung", "rent-increase"],
+    ["I lost my job", "unemployment"],
+    ["Kündigung Wohnung", "rent-notice"],
+    ["baby", "birth"],
+    ["dog tax", "dog"],
+    ["building permit", "building-permit"],
+    ["Hund anmelden", "dog"],
+    ["health insurance", "health-insurance"],
+    ["get married", "marry"],
+    ["become a swiss citizen", "naturalisation"],
+    ["foreign driving licence", "driving-licence-exchange"],
+    ["Zahlungsbefehl", "payment-order"],
+    ["mould in my flat", "home-defects"],
+  ])("shows how %s is done, step by step", (need, id) => {
+    expect(findInZurich(need, "en").tasks.map((t) => t.id)).toContain(id);
+  });
+
   it("sends a need only to offices that exist", () => {
     expect(NEEDED_OFFICES.filter((slug) => !officeBySlug(slug))).toEqual([]);
   });
 
   it("answers nothing with nothing", () => {
-    expect(findInZurich("how do I", "en")).toEqual({ tasks: [], services: [], offices: [] });
+    expect(findInZurich("how do I", "en")).toEqual({
+      events: [],
+      tasks: [],
+      services: [],
+      offices: [],
+    });
   });
 
   it("knows who hears a tenant and a worker first", () => {
@@ -98,6 +123,11 @@ describe("a letter to an office", () => {
     expect(letter.placeAndDate).toBe("Zürich, 25. Dezember 2026");
     expect(letter.body.map((b) => b.text).slice(1, 3)).toEqual(["Eins.", "Zwei."]);
     expect(letter.sender).toEqual(["A B", "Weg 1", "8004 Zürich"]);
+  });
+  it("asks where something sent stands, naming it and the day", () => {
+    const { subject, text } = whereItStands("Baubewilligung", "2027-01-03");
+    expect(subject).toBe("Stand des Verfahrens: Baubewilligung");
+    expect(text).toContain("Am 3. Januar 2027");
   });
   it("escapes what goes into an email link", () => {
     expect(mailtoFor("amt@example.ch", "Frage & Bitte", letter)).toContain(

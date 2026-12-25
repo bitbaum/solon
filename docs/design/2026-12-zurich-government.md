@@ -4,7 +4,13 @@
 
 ## What a person can do
 
-At `/government/zurich` they say or type what they need, in English or German, and get the official
+Start from life, not from departments: `/government/zurich` asks "what is happening?" and leads
+through ten life events (`/life/[id]`) to the dealings each one brings, in the order they are due.
+Every dealing (`/do/[id]`) is one card: is it for you, what to have ready, the steps, cost, time, what
+happens next, what to do after a no, the office, the rule and how to change it. "Your file" (`/mine`)
+keeps the reader's address and what they wait for.
+
+At `/government/zurich` they also say or type what they need, in English or German, and get the official
 form, how it is done, and the office. Every office has a page: contact, the channel it states for
 formal submissions, what it does online, and a letter to it that is written in the browser.
 
@@ -15,13 +21,21 @@ formal submissions, what it does online, and a letter to it that is written in t
 | Canton, districts, communes, courts, churches, and the electronic channel of each | the canton's `Behördenverzeichnis` | its own data feed |
 | The city's offices, contacts | each office's page on stadt-zuerich.ch | its contact block |
 | The city's online services, sign-in level, formats | the city's public register of procedures | its own data feed |
-| Tenancy board, tenancy court, labour court | the district court's page | by hand (`court-offices.ts`) |
+| The dealings, life events, what an office is for, hours | the offices' own pages, and the articles named | by hand (`processes/`, `profiles.ts`), read on 2026-12-25 |
+| Tenancy board, justices of the peace, tenancy court, labour court | the district court's page | by hand (`court-offices.ts`) |
 
 `pnpm run zurich:government` writes `src/lib/config/services/zurich/*.json`; the monthly data refresh
 runs it and opens a pull request. A read that brings back far fewer entries writes nothing.
 
 ## Decisions
 
+- **The same card for everything.** A person who has read one can read them all, and a missing line is
+  visible. What no official page or law says is left out, never guessed.
+- **The refusal is part of the card** (`processes/remedies.ts`): seven kinds of decision, one text each,
+  because the way to challenge one depends on its kind, not on the office.
+- **The reader's file never leaves the device** (`lib/device-store.ts`). No account, no table, nothing
+  to leak. The price: it is on one device only, and the page says so. A calendar entry does the reminding.
+- **Thirty days before asking** is this site's suggestion where an office names no time, and says so.
 - **Not a government site, and it says so.** The submission itself happens on the official form.
 - **No people.** The canton's directory names 1,770 of them; an office's page needs the office.
 - **Nothing a person types is kept.** The search goes in the request's body and asks no model; the
@@ -33,5 +47,5 @@ runs it and opens a pull request. A read that brings back far fewer entries writ
 ## Next
 
 - The canton's own online services beyond the directory (tax, vehicles, migration) as services.
-- Opening hours. French and Italian.
+- French and Italian. How long offices really take.
 - The next city: the reader (`parse.ts`) is Zürich's; the pages and the search are not.

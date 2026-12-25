@@ -3093,33 +3093,31 @@
   },
   "Government": {
     "title": "Zürichs Behörden an einem Ort",
-    "lead": "Sagen Sie, was Sie brauchen. Sie erhalten das Formular, die zuständige Stelle und den Kontakt.",
+    "lead": "Sagen Sie, was Sie brauchen oder was gerade passiert. Sie erhalten jeden Schritt, das Formular und die Stelle.",
     "ask": "Was brauchen Sie von den Behörden?",
     "example": "Zum Beispiel: Meine Miete wurde erhöht",
     "examples": {
       "moving": "Umzug melden",
       "rent": "Mietzinserhöhung",
       "childcare": "Kinderbetreuung",
-      "building": "Baubewilligung",
-      "dog": "Hundeabgabe"
+      "dog": "Hundeabgabe",
+      "job": "Stelle verloren"
     },
     "searching": "Wird gesucht …",
     "failed": "Die Suche hat nicht geklappt. Bitte versuchen Sie es in einer Minute noch einmal.",
     "for": "«{need}»",
     "nothing": "Zu diesen Worten wurde nichts gefunden. Versuchen Sie es mit der Sache selbst, etwa «Pass» oder «Parkkarte», oder schauen Sie in die Liste unten.",
     "tasks": "So geht es",
-    "services": "Online erledigen",
+    "services": "Online bei der Stadt erledigen",
     "offices": "Stellen",
     "askLaw": "Fragen, was das Gesetz sagt",
     "changeRule": "Die Regel selbst ändern",
-    "fee": "Kosten: {fee}",
-    "time": "Dauer: {time}",
     "formats": "Zulässige Dateien: {list}",
     "login": {
       "300": "Anmeldung mit Mein Konto und AGOV, mit geprüfter Identität.",
       "400": "Anmeldung mit Mein Konto und AGOV, mit geprüfter Identität und AHV-Nummer."
     },
-    "browse": "{count} Anliegen, die Sie bei der Stadt online starten können",
+    "browse": "{count} Online-Formulare der Stadt",
     "browseOffices": "Stellen",
     "allOffices": "{count} Ämter, Gerichte, Gemeinden und Institutionen des Kantons finden Sie über das Feld oben. Dies sind jene, mit denen die meisten zu tun haben.",
     "level": {
@@ -3142,7 +3140,9 @@
       "website": "Website",
       "filing": "Elektronisch einreichen",
       "filingLead": "Die Kanäle, die diese Stelle für förmliche Eingaben angibt. IncaMail und PrivaSphere sind eingeschriebene Post im Netz; was unterschrieben sein muss, braucht eine qualifizierte elektronische Signatur.",
-      "services": "Was Sie online starten können"
+      "services": "Was Sie online starten können",
+      "processes": "Was Sie hier erledigen",
+      "hours": "Geöffnet:"
     },
     "write": {
       "title": "Dieser Stelle schreiben",
@@ -3158,7 +3158,72 @@
       "mail": "Als E-Mail öffnen",
       "copied": "Kopiert.",
       "failed": "Das hat nicht geklappt. Bitte versuchen Sie es noch einmal.",
-      "formal": "Gesuche, Einsprachen und alles mit einer Frist: Brief unterschreiben und eingeschrieben senden oder den elektronischen Kanal der Stelle nutzen. E-Mail ist für Fragen."
-    }
+      "formal": "Gesuche, Einsprachen und alles mit einer Frist: Brief unterschreiben und eingeschrieben senden oder den elektronischen Kanal der Stelle nutzen. E-Mail ist für Fragen.",
+      "remember": "Name und Adresse auf diesem Gerät merken"
+    },
+    "events": "Was dazugehört",
+    "life": "Was passiert gerade?",
+    "all": "Alles Schritt für Schritt",
+    "topic": {
+      "home": "Wohnen, Umzug und Bauen",
+      "family": "Familie, von der Geburt bis zum Tod",
+      "work": "Arbeit",
+      "money": "Geld, Versicherung und Steuern",
+      "residence": "Bewilligungen und Einbürgerung",
+      "everyday": "Auto, Hund, Pass und Alltag",
+      "business": "Firma und Anlässe",
+      "disputes": "Streit: Miete, Geld, Betreibung"
+    },
+    "card": {
+      "time": "Zeit",
+      "cost": "Kosten",
+      "office": "Zuständig",
+      "who": "Für wen ist das?",
+      "bring": "Was Sie bereithalten",
+      "steps": "Schritt für Schritt",
+      "next": "So geht es weiter",
+      "refused": "Wenn die Antwort Nein ist",
+      "offices": "Die Stelle",
+      "rule": "Die Regel dahinter",
+      "partOf": "Gehört zu:"
+    },
+    "sent": {
+      "title": "Abgeschickt? Behalten Sie die Antwort im Blick",
+      "term": "Diese Stelle antwortet nach eigenen Angaben innert rund {days} Tagen.",
+      "noTerm": "Die Stelle nennt keine Frist. Wir schlagen vor, nach {days} Tagen nachzufragen.",
+      "day": "Abgeschickt am",
+      "today": "Leer lassen für heute",
+      "office": "Welche Stelle",
+      "keep": "Auf diesem Gerät merken",
+      "kept": "Auf diesem Gerät gemerkt. Kommt bis am {date} keine Antwort, fragen Sie nach.",
+      "open": "Meine Unterlagen ansehen"
+    },
+    "mine": {
+      "title": "Meine Unterlagen",
+      "lead": "Was Sie abgeschickt haben, wann eine Antwort fällig ist, und Name und Adresse für Ihre Briefe. Nur auf diesem Gerät.",
+      "empty": "Abgeschicktes verfolgen, Adresse nur einmal eingeben",
+      "open": "{count, plural, one {# Antwort offen} other {# Antworten offen}}",
+      "late": "{count, plural, one {# Antwort überfällig} other {# Antworten überfällig}}",
+      "reading": "Wird geöffnet…",
+      "cases": "Worauf Sie warten",
+      "none": "Noch nichts. Wenn Sie etwas an eine Behörde geschickt haben, drücken Sie auf der Seite dazu «Auf diesem Gerät merken».",
+      "details": "Ihre Angaben",
+      "detailsLead": "Jeder Brief, den Sie hier schreiben, beginnt damit.",
+      "save": "Auf diesem Gerät speichern",
+      "saved": "Gespeichert.",
+      "sentOn": "Abgeschickt am {date}.",
+      "due": "Antwort erwartet bis {date}.",
+      "wasDue": "Die Antwort war bis {date} erwartet: Zeit nachzufragen.",
+      "answeredOn": "Beantwortet am {date}.",
+      "ask": "Schriftlich nachfragen",
+      "calendar": "Datum in meinen Kalender",
+      "calendarTitle": "Nachfragen: {what}",
+      "answered": "Antwort erhalten",
+      "reopen": "Noch offen",
+      "remove": "Entfernen",
+      "onDevice": "Alles hier liegt nur in diesem Browser. Wer die Browserdaten löscht, löscht auch das; kein anderes Gerät hat es.",
+      "forget": "Alles hier löschen"
+    },
+    "notOfficialShort": "Diese Seite ist keine Behörde. Die Seiten der Stellen sind bei jedem Schritt verlinkt."
   }
 }
