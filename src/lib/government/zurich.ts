@@ -216,18 +216,9 @@ export function findInZurich(typed: string, locale: string): GovernmentFound {
   };
   const engine = searchers;
   const every = { limit: 12, relax: false };
-  let tasks = run((q) => engine.tasks.search(q, every), 5);
-  if (!tasks.length) {
-    // No page fits the whole sentence: the ones that fit most of its words.
-    const fits = new Map<Process, number>();
-    for (const word of new Set(matter.split(" ").filter((w) => w.length > 3)))
-      for (const { item } of engine.tasks.search(word, every))
-        fits.set(item, (fits.get(item) ?? 0) + 1);
-    tasks = [...fits]
-      .sort(([, a], [, b]) => b - a)
-      .slice(0, 4)
-      .map(([p]) => p);
-  }
+  // Every word must fit: a page for half the sentence is an answer to another question. What a
+  // sentence means is the assistant's to say (lib/assistant/government.ts).
+  const tasks = run((q) => engine.tasks.search(q, every), 5);
   const events = run((q) => engine.events.search(q, every), 2);
   let services = run((q) => engine.services.search(q, every), 8);
   if (!services.length) services = run((q) => engine.described.search(q, every), 5);
@@ -242,11 +233,6 @@ export function findInZurich(typed: string, locale: string): GovernmentFound {
     (q) => (q === matter || (!known.length && q.length > 4) ? engine.offices.search(q, every) : []),
     8,
   );
-  if (!tasks.length && !services.length && !offices.length && !known.length) {
-    // Nothing for the whole sentence: each of its longer words by itself.
-    queries.splice(0, queries.length, ...matter.split(" ").filter((w) => w.length > 3));
-    services = run((q) => engine.services.search(q, every), 5);
-  }
   return {
     events: events.map((e) => eventView(e, locale)),
     tasks: tasks.map((t) => taskView(t, locale)),

@@ -41,10 +41,8 @@ describe("what a permit changes", () => {
 
 describe("the words people use", () => {
   it.each([
-    ["Can I open a business or a Verein in Zurich with status N", ["association", "gmbh"]],
     ["open a business", ["gmbh"]],
     ["open a verein", ["association"]],
-    ["start a business as an asylum seeker", ["gmbh"]],
     ["Verein gründen", ["association"]],
     ["work permit N", ["asylum-work"]],
     ["start a club", ["association"]],

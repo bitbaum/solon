@@ -2,22 +2,50 @@
 
 import dynamic from "next/dynamic";
 import { useEffect, useState } from "react";
-import { ASSISTANT_EVENT } from "./open-assistant";
+import { useTranslations } from "next-intl";
+import { ChatCorner } from "@bitbaum/chatkit/react";
+import { brand } from "@/lib/brand/brand";
+import { ASSISTANT_EVENT, type AssistantSignal } from "./open-assistant";
 
 // The chat is loaded when it is first opened, so no page carries it before that.
-const AssistantPanel = dynamic(() => import("./assistant-panel"), { ssr: false });
+const AssistantChat = dynamic(() => import("./assistant-chat"), { ssr: false });
 
-/** Mounted once in the layout: it stays while the reader moves between pages, and so does the chat. */
+/** From this width the chat stands beside the page, so following a link need not close it. */
+const BESIDE = "(min-width: 48rem)";
+
+/**
+ * The assistant in the bottom right corner of every page, web and phone alike
+ * (chatkit's ChatCorner). Mounted once in the layout, so the chat goes on while
+ * the reader moves between pages.
+ */
 export default function Assistant() {
-  const [wanted, setWanted] = useState(false);
+  const t = useTranslations("Assistant");
   const [open, setOpen] = useState(false);
+  const [onPage, setOnPage] = useState(false);
   useEffect(() => {
-    const show = () => {
-      setWanted(true);
-      setOpen(true);
+    const hear = (event: Event) => {
+      const said = (event as CustomEvent<AssistantSignal>).detail;
+      if (said === "open") setOpen(true);
+      else setOnPage(said === "on-page");
+      if (said === "on-page") setOpen(false);
     };
-    window.addEventListener(ASSISTANT_EVENT, show);
-    return () => window.removeEventListener(ASSISTANT_EVENT, show);
+    window.addEventListener(ASSISTANT_EVENT, hear);
+    return () => window.removeEventListener(ASSISTANT_EVENT, hear);
   }, []);
-  return wanted ? <AssistantPanel open={open} onClose={() => setOpen(false)} /> : null;
+  // Gone while a page shows the chat itself, and new after it: it then opens what was said there.
+  if (onPage) return null;
+  return (
+    <ChatCorner
+      open={open}
+      onOpenChange={setOpen}
+      label={t("open", { brand: brand.name })}
+      closeLabel={t("close")}
+    >
+      <AssistantChat
+        onFollow={() => {
+          if (!window.matchMedia(BESIDE).matches) setOpen(false);
+        }}
+      />
+    </ChatCorner>
+  );
 }

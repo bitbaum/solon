@@ -146,3 +146,13 @@ describe("what it can find and remember", () => {
     expect(seen[0]).toContain("[F1] On the page: 22%");
   });
 });
+
+describe("an answer whose sources are cards", () => {
+  it("drops the marks of the cards and keeps the others", async () => {
+    const { withoutMarks } = await import("@/components/assistant/assistant-transport");
+    const ids = new Set(["F1", "F2"]);
+    expect(withoutMarks("Yes [F1]. Take the course [F2,F9]. The law says so [F3].", ids)).toBe(
+      "Yes. Take the course [F9]. The law says so [F3].",
+    );
+  });
+});

@@ -4,7 +4,7 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { Composer, DEFAULT_COMPOSER_LABELS } from "@bitbaum/chatkit/react";
-import { chatComposer } from "../composer-config";
+import { assistantComposer, chatComposer } from "../composer-config";
 import { buildChatLabels, type Translate } from "../use-chat-labels";
 
 const LOCALES = ["en", "de", "fr", "it", "ru"] as const;
@@ -85,6 +85,18 @@ describe("every chat has the fleet's composer, in the reader's language", () => 
       expect(html).not.toContain("Photos");
     },
   );
+
+  it("the assistant also takes a photo and a PDF, and has the same microphone", () => {
+    const config = assistantComposer(buildChatLabels(translator("en")), {
+      attach: "Add a photo",
+      file: "PDF or file",
+      wrongType: (name) => name,
+      pagesLeftOut: () => "",
+    });
+    expect(config.voice).toMatchObject({ transcribeUrl: "/api/transcribe" });
+    expect(config.attach).toMatchObject({ sources: ["camera", "photos", "files"] });
+    expect(config.labels?.attachMenu?.sources?.files).toBe("PDF or file");
+  });
 });
 
 describe("chats keep voice and attachments on", () => {
@@ -115,10 +127,14 @@ describe("chats keep voice and attachments on", () => {
     for (const file of [
       "src/components/law/law-chat.tsx",
       "src/components/chat/governance-chat.tsx",
-      "src/components/assistant/assistant-panel.tsx",
     ]) {
       const text = readFileSync(join(process.cwd(), file), "utf8");
       expect(text, file).toContain("composer={chatComposer(labels)}");
     }
+    const assistant = readFileSync(
+      join(process.cwd(), "src/components/assistant/assistant-chat.tsx"),
+      "utf8",
+    );
+    expect(assistant).toContain("composer={composer}");
   });
 });

@@ -26,15 +26,23 @@ export function withoutLocale(pathname: string): string {
     : pathname;
 }
 
-export type PageKind = "data" | "page" | "site";
+/** Something the assistant has in hand before it looks further. */
+export interface KnownSource {
+  text: string;
+  href?: string;
+}
 
-/** Which questions to offer: about figures, about the page, or about the site where the page is private. */
+export type PageKind = "data" | "page" | "dealing" | "site";
+
+/** Which questions to offer: about figures, about the page, about a dealing with an authority, or about the site where the page is private. */
 export const pageKind = (path: string): PageKind =>
   !mayRead(path) || path === "/"
     ? "site"
     : /^\/(statistics|budgets|compare)(\/|$)/.test(path)
       ? "data"
-      : "page";
+      : /^\/government\/zurich\/(do|life)\//.test(path)
+        ? "dealing"
+        : "page";
 
 /** A page's visible text, cut at line ends into pieces short enough to cite. */
 export function textPieces(text: string): string[] {

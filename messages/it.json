@@ -1431,10 +1431,9 @@
     }
   },
   "Assistant": {
-    "open": "Chiedi su questa pagina",
-    "title": "Chiedi su questa pagina",
+    "open": "Chiedi a {brand}",
     "close": "Chiudi",
-    "placeholder": "Faccia una domanda…",
+    "placeholder": "Chieda pure, o aggiunga una lettera o una foto…",
     "startersTitle": "Che cosa vuole verificare?",
     "starters": {
       "data": {
@@ -1451,11 +1450,17 @@
         "one": "Che cosa posso fare con {brand}?",
         "two": "Come propongo una modifica di legge?",
         "three": "Come decide insieme un gruppo qui?"
+      },
+      "dealing": {
+        "one": "Posso farlo, e da dove si comincia?",
+        "two": "Quanto costa e quanto tempo ci vuole?",
+        "three": "E se la risposta è no?"
       }
     },
     "steps": {
       "search": "Legge la pagina e le fonti",
-      "write": "Scrive la risposta e verifica ogni numero"
+      "write": "Scrive la risposta e verifica ogni numero",
+      "picture": "Lettura della Sua immagine"
     },
     "toolDetail": "{tool}: {detail}",
     "tools": {
@@ -1469,14 +1474,18 @@
       "change_routes": "Ha letto le vie ufficiali per cambiare una legge",
       "web_search": "Ricerca sul web",
       "web_read": "Pagina web letta",
-      "other": "Lavorato alla domanda"
+      "other": "Lavorato alla domanda",
+      "zurich_dealings": "Letto come si fa a Zurigo",
+      "zurich_offices": "Cercato l'ufficio competente"
     },
-    "footnote": "Le risposte vengono da questa pagina e dalle fonti di {brand}, e ogni numero è verificato su di esse. Il testo della pagina va al modello di IA che risponde.",
-    "footnotePrivate": "Le risposte vengono da ciò che {brand} pubblica. Il contenuto delle Sue pagine non viene letto.",
+    "footnote": "Le risposte vengono da questa pagina e dalle fonti di {brand}, e ogni numero è verificato su di esse. Il testo della pagina va al modello di IA che risponde. Anche i file che aggiunge.",
+    "footnotePrivate": "Le risposte vengono da ciò che {brand} pubblica. Il contenuto delle Sue pagine non viene letto. Anche i file che aggiunge.",
     "failed": "Non è stato possibile rispondere. La Sua domanda è conservata: riprovi.",
     "rateLimited": "Sono molte domande in una volta. Attenda qualche minuto.",
     "unavailable": "I modelli di IA gratuiti non sono disponibili in questo momento. Con la Sua chiave può chiedere subito.",
-    "unverified": "Non ho una risposta che abbia superato il controllo con le fonti. Ecco che cosa dicono le fonti:"
+    "unverified": "Non ho una risposta che abbia superato il controllo con le fonti. Ecco che cosa dicono le fonti:",
+    "cards": "Da fare qui, passo per passo",
+    "picture": "Non è stato possibile leggere l'immagine. Spesso aiuta una foto più chiara e nitida, oppure trascriva il testo."
   },
   "Chat": {
     "copy": "Copia",
@@ -1506,13 +1515,20 @@
     "attachMenu": {
       "title": "Aggiungi al messaggio",
       "close": "Chiudi",
-      "files": "File di testo"
+      "files": "File di testo",
+      "camera": "Fotocamera",
+      "photos": "Foto",
+      "anyFile": "PDF o file",
+      "any": "Aggiungi una foto, un PDF o un file"
     },
     "attachNotes": {
       "wrongType": "{name}: allega un file di testo (txt, md, csv o json). Immagini e PDF qui non vengono letti.",
       "textTooLarge": "{name} è troppo lungo (al massimo {k}k caratteri).",
       "unreadable": "Impossibile leggere {name}.",
-      "tooMany": "Fino a {max} file."
+      "tooMany": "Fino a {max} file.",
+      "imageTooLarge": "{name} è troppo grande.",
+      "wrongTypeAny": "{name}: alleghi una foto, un PDF o un file di testo.",
+      "pagesLeftOut": "Sono state aggiunte le prime {shown} pagine su {all}."
     },
     "queue": "Metti in coda un messaggio…",
     "dismiss": "Nascondi",
@@ -1596,6 +1612,20 @@
       "planTitle": "Un modello più potente, senza chiave",
       "planBody": "Previsto come abbonamento. Vedere quanto costerà e chiedere di essere avvisati all'apertura.",
       "planAction": "Vedere le offerte"
+    },
+    "talk": {
+      "title": "Parla",
+      "listening": "In ascolto. Tocchi quando ha finito.",
+      "thinking": "Ricerca della risposta…",
+      "speaking": "Tocchi per interrompere.",
+      "pressListening": "Ho finito",
+      "pressSpeaking": "Smetti di leggere e ascoltami",
+      "pressThinking": "La risposta sta arrivando",
+      "end": "Termina",
+      "again": "Parla di nuovo",
+      "silence": "Non si è sentito nulla, il microfono è spento.",
+      "microphone": "Il microfono si è fermato.",
+      "noAnswer": "Nessuna risposta. Le Sue parole sono nella chat; riprovi lì."
     }
   },
   "Amend": {

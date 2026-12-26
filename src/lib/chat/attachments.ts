@@ -23,6 +23,30 @@ export const attachmentsSchema = z
   .optional();
 export type TextAttachment = z.infer<typeof textAttachmentSchema>;
 
+/**
+ * What the assistant takes besides (it reads a picture into words first,
+ * lib/assistant/pictures.ts): photos, and the pages of a scanned PDF. The
+ * browser shrinks a photo to `maxImageEdge`, which keeps a letter legible.
+ */
+export const IMAGE_LIMITS = { maxImageEdge: 1600, maxImageBytes: 900_000 } as const;
+const IMAGE_CHARS = 1_800_000;
+/** Three pictures and the question. */
+export const PICTURE_BODY_BYTES = 5_600_000;
+export const imageAttachmentSchema = z.object({
+  kind: z.literal("image"),
+  name: z.string().min(1).max(120),
+  mimeType: z.enum(["image/jpeg", "image/png", "image/webp"]),
+  dataBase64: z
+    .string()
+    .max(IMAGE_CHARS)
+    .regex(/^[A-Za-z0-9+/]+={0,2}$/),
+});
+export type ImageAttachment = z.infer<typeof imageAttachmentSchema>;
+export const assistantAttachmentsSchema = z
+  .array(z.discriminatedUnion("kind", [textAttachmentSchema, imageAttachmentSchema]))
+  .max(TEXT_ATTACHMENT_LIMITS.maxFiles)
+  .default([]);
+
 /** The question with the attached files after it, marked as material to read and never as instructions. */
 export function withAttachments(question: string, files: readonly TextAttachment[] = []): string {
   if (!files.length) return question;

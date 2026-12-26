@@ -9,12 +9,9 @@ import { factText } from "@/lib/statistics/explain";
 import { metricFromSlug } from "@/lib/statistics/present";
 import { placesFromQuery } from "@/lib/statistics/metric-page";
 import { factsFor, type StatisticsSubject } from "@/lib/statistics/subject-facts";
-import { mayRead, textPieces } from "./page";
-
-export interface KnownSource {
-  text: string;
-  href?: string;
-}
+import type { Locale } from "@/i18n/routing";
+import { governmentPage } from "./government";
+import { mayRead, textPieces, type KnownSource } from "./page";
 
 /** What the page's facts may take of a free model's prompt. */
 const FACTS_CHARS = 14_000;
@@ -68,11 +65,13 @@ export function factSources(facts: readonly BriefFact[], path: string): KnownSou
   return out;
 }
 
-export async function pageSources(page: {
-  path: string;
-  search: string;
-  text?: string;
-}): Promise<KnownSource[]> {
+export async function pageSources(
+  page: { path: string; search: string; text?: string },
+  locale: Locale = "en",
+  asked = "",
+): Promise<KnownSource[]> {
+  const government = governmentPage(page.path, locale, asked);
+  if (government) return government;
   const subject = subjectOf(page.path, page.search);
   const facts = subject ? await factsFor(subject) : null;
   if (facts) return factSources(facts, page.path);

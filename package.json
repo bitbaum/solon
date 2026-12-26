@@ -9,7 +9,7 @@
   "license": "MIT",
   "scripts": {
     "dev": "next dev",
-    "build": "tsx scripts/media-ensure.ts; next build",
+    "build": "chatkit-copy-pdf-assets public/pdfjs; tsx scripts/media-ensure.ts; next build",
     "start": "next start",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
@@ -68,7 +68,7 @@
     "@bitbaum/ai-kit": "^1.43.0",
     "@bitbaum/bip-kit": "^0.15.0",
     "@bitbaum/chartkit": "^0.10.2",
-    "@bitbaum/chatkit": "^0.58.0",
+    "@bitbaum/chatkit": "^0.67.1",
     "@bitbaum/datakit": "^0.1.0",
     "@bitbaum/geo-kit": "^0.8.1",
     "@bitbaum/limitkit": "^0.2.2",

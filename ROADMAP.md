@@ -82,6 +82,8 @@ authority that decides, and the record says so.
 - [x] What a residence permit changes about starting something, answered on the page {#zurich-permits}
 - [x] An association's statutes and founding minutes, written with the founders {#zurich-association}
 - [x] Letters to an office from a spoken or typed sentence, in any language {#zurich-letters}
+- [x] The assistant knows every dealing: say it, type it or photograph the letter, and it answers from the pages, with the way to each; in the corner of every page {#zurich-assistant}
+- [ ] The law found by meaning, not only by its words, so an everyday sentence reaches the article that settles it in any canton. Decided by a measurement: a set of everyday questions, each with the article that settles it, run against today's search; built if more than one in ten misses. It needs that question set, one reading of every provision by an open embedding model, and an index in the database Solon already has. No model has to be trained. Work and money for it can be given at Solon's OrangeCat project {#law-by-meaning}
 - [ ] The canton's own online services beside the city's, French and Italian
 - [ ] How each office performs: how long it really takes, from what people report and what the offices publish
 

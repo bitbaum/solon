@@ -52,8 +52,6 @@ export const ASSISTANT_LIMITS = {
   belonging: 30,
   /** A letter or a form written from what a person said: one short model call each. */
   forms: 20,
-  /** Finding an office or a service: a search in memory, no model. */
-  government: 80,
 } as const;
 export const ASSISTANT_WINDOW_MS = 600_000;
 export type AssistantBucket = keyof typeof ASSISTANT_LIMITS;

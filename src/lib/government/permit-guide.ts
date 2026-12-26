@@ -10,7 +10,7 @@ import { ASSOCIATION, ASYLUM, BUSINESS, permitLetter, WORKING } from "@/lib/law/
 import type { WebSource } from "@/lib/law/ask/research";
 import { processById } from "./zurich";
 
-const VERDICTS = {
+export const VERDICTS = {
   yes: "Yes.",
   report: "Yes, once it is reported.",
   ask: "Only after asking the authority first.",
@@ -18,7 +18,7 @@ const VERDICTS = {
 } as const;
 
 /** The permits a question names; an asylum seeker's is N. */
-function permitsIn(question: string): Permit[] {
+export function permitsIn(question: string): Permit[] {
   const named = (["c", "b", "l", "f", "s"] as const).filter((p) => permitLetter(p).test(question));
   return ASYLUM.test(question) ? ["n", ...named] : named;
 }
