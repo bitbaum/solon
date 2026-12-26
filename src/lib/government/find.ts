@@ -109,13 +109,26 @@ const sameWord = (a: string, b: string): boolean =>
 
 /** What a word that only begins like the asked one counts for, beside the word itself. */
 const ALIKE = 0.8;
+/** And one that names the dealing: a passport to renew is a passport first. */
+const CALLED = 1.6;
+
+/** The same word, or its plural: "debt" and "debts", "tax" and "taxes". */
+const oneOrMany = (a: string, b: string): boolean =>
+  a === b || [`${a}s`, `${a}es`].includes(b) || [`${b}s`, `${b}es`].includes(a);
 
 const SETTLED = permitLetter("c");
 
 /** Written without spaces between words, or with endings joined on: a word is looked for inside the text. */
 const JOINED = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}]/u;
 
-const vocabularies = new Map<string, { id: string; words: string[]; joined: string[] }[]>();
+interface Vocabulary {
+  id: string;
+  /** What the dealing is called. */
+  title: string[];
+  words: string[];
+  joined: string[];
+}
+const vocabularies = new Map<string, Vocabulary[]>();
 function vocabularyOf(government: Government) {
   const known = vocabularies.get(government.id);
   if (known) return known;
@@ -124,6 +137,7 @@ function vocabularyOf(government: Government) {
     const spaced = others.filter((w) => !JOINED.test(w)).join(" ");
     return {
       id: p.id,
+      title: namingWords(Object.values(p.title).join(" ")),
       words: namingWords(
         `${Object.values(p.title).join(" ")} ${p.words ?? ""} ${spaced}`.replace(/ё/g, "е"),
       ),
@@ -155,13 +169,12 @@ export function closestProcesses(
         .map((p) => p.id);
       // The word itself is worth more than one that begins alike: "fired" is not "firearm".
       const itself = all
-        .filter(
-          (p) =>
-            p.joined.includes(word) ||
-            p.words.some((w) => w === word || w === `${word}s` || word === `${w}s`),
-        )
+        .filter((p) => p.joined.includes(word) || p.words.some((w) => oneOrMany(w, word)))
         .map((p) => p.id);
-      return holds.length ? [{ holds, itself, weight: Math.log(all.length / holds.length) }] : [];
+      const called = all.filter((p) => p.title.some((w) => oneOrMany(w, word))).map((p) => p.id);
+      return holds.length
+        ? [{ holds, itself, called, weight: Math.log(all.length / holds.length) }]
+        : [];
     },
   );
   return all
@@ -169,7 +182,15 @@ export function closestProcesses(
       id,
       score: asked.reduce(
         (sum, a) =>
-          sum + (a.itself.includes(id) ? a.weight : a.holds.includes(id) ? a.weight * ALIKE : 0),
+          sum +
+          a.weight *
+            (a.called.includes(id)
+              ? CALLED
+              : a.itself.includes(id)
+                ? 1
+                : a.holds.includes(id)
+                  ? ALIKE
+                  : 0),
         0,
       ),
     }))

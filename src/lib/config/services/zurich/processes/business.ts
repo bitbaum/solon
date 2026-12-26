@@ -38,7 +38,8 @@ export const BUSINESS: readonly Process[] = [
       t("Take out the insurance you need.", "Die nötigen Versicherungen abschliessen."),
     ],
     links: [link("Step by step", "Schritt für Schritt", `${FOUND}/einzelfirma.html`)],
-    words: "open self-employed freelance start a company business firm selbständig Firma gründen",
+    words:
+      "freelancer open self-employed freelance start a company business firm selbständig Firma gründen",
     law: federal("220", "931", "945"),
     source: `${FOUND}/einzelfirma.html`,
   },
