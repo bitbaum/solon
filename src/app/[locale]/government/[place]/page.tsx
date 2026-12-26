@@ -10,6 +10,7 @@ import Disclosure from "@/components/ui/disclosure";
 import PageLayout from "@/components/ui/page-layout";
 import { Link } from "@/i18n/navigation";
 import { toLocale } from "@/i18n/routing";
+import { placeHref } from "@/lib/places/place-href";
 import { DIRECTORY_PAGE, REGISTER_PAGE } from "@/lib/config/services/zurich/parse";
 import { textIn } from "@/lib/config/services/types";
 import {
@@ -127,7 +128,7 @@ export default async function GovernmentPage({ params }: { params: Params }) {
         )}
         <section className="space-y-3 text-sm text-fg-secondary">
           <p>
-            <Link href={`/places/${government.path}`} className={out}>
+            <Link href={placeHref(government.path)} className={out}>
               {t("place", { place: name })}
             </Link>
           </p>
