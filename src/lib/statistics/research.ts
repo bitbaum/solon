@@ -167,6 +167,25 @@ export type Report =
 
 export type Write = (messages: ChatMessage[]) => Promise<{ text: string; model?: string }>;
 
+/** Citations as models also write them, 【F2】, [F2-F4] or [F2; F3], in the one form that is checked. */
+export const tidyCitations = (text: string): string =>
+  text
+    .replace(/【\s*(F\d[^】]*)】/g, "[$1]")
+    .replace(/\[(F\d[F\d\s,;&–-]*)\]/g, (whole, inside: string) => {
+      const ids = inside
+        .replace(/\s*[–-]\s*/g, "-")
+        .split(/[,;&\s]+/)
+        .flatMap((part) => {
+          const range = /^F(\d+)-F?(\d+)$/.exec(part);
+          if (!range) return part ? [part] : [];
+          const [from, to] = [Number(range[1]), Number(range[2])];
+          return to >= from && to - from < 10
+            ? Array.from({ length: to - from + 1 }, (_, i) => `F${from + i}`)
+            : [part];
+        });
+      return ids.every((id) => /^F\d+$/.test(id)) ? `[${ids.join(",")}]` : whole;
+    });
+
 /** The report, from the sources alone, checked; one retry with the problems named. */
 export async function writeReport(input: {
   question: string;
@@ -199,7 +218,7 @@ export async function writeReport(input: {
         }`,
       },
     ]);
-    const text = reply.text.trim();
+    const text = tidyCitations(reply.text.trim());
     const check = text ? checkExplanation(text, facts, input.question) : null;
     if (check?.ok) {
       return { ok: true, text, cited: check.cited, model: reply.model ?? null, attempts: attempt };

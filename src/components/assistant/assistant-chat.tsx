@@ -70,6 +70,7 @@ export default function AssistantChat({
           rateLimited: t("rateLimited"),
           unavailable: t("unavailable"),
           unverified: t("unverified"),
+          written: t("written"),
           picture: t("picture"),
         },
         locale,

@@ -110,6 +110,45 @@ describe("the assistant's route", () => {
     expect(mocks.complete).toHaveBeenCalledTimes(2);
   });
 
+  const inZurich = (text: string) =>
+    post({
+      messages: [{ role: "user", content: text }],
+      page: { path: "/government/zurich" },
+    });
+
+  it("gives the steps itself when no model answers: work lost, and someone being hurt", async () => {
+    mocks.complete.mockRejectedValue(new Error("every model failed"));
+    const fired = await (await POST(inZurich("I got fired yesterday"))).text();
+    expect(fired).toContain('"type":"written"');
+    expect(fired).toContain("at the latest on the first day without work");
+    expect(fired).toContain("/government/zurich/do/unemployment");
+    const hurt = await (await POST(inZurich("my husband hits me"))).text();
+    expect(hurt).toMatch(/"type":"written","text":"[^"]*Call 142, day and night/);
+  });
+
+  it("adds what the reader's own words name to what the model picked", async () => {
+    mocks.complete
+      .mockResolvedValueOnce({
+        text: "",
+        toolCalls: [{ id: "1", name: "zurich_dealings", args: '{"ids":["wage-claim"]}' }],
+        model: "free/model",
+      })
+      .mockRejectedValue(new Error("every model failed"));
+    const body = await (await POST(inZurich("I got fired yesterday"))).text();
+    expect(body).toContain("/government/zurich/do/unemployment");
+  });
+
+  it("looks in the law only when Zürich's own pages have nothing", async () => {
+    mocks.complete.mockResolvedValue(reply("DONE"));
+    await (await POST(inZurich("zzqx"))).text();
+    const names = (n: number) =>
+      mocks.complete.mock.calls[n]![0].tools?.map(
+        (t: { function: { name: string } }) => t.function.name,
+      );
+    expect(names(0)).toEqual(["zurich_dealings", "zurich_offices"]);
+    expect(names(1)).toContain("search_law");
+  });
+
   it("refuses another site's page, an empty question, and says when no model is there", async () => {
     expect((await POST(post(ask(), "https://evil.example"))).status).toBe(403);
     expect((await POST(post({ messages: [], page: { path: "/" } }))).status).toBe(400);

@@ -32,7 +32,7 @@ const act = (number: string, ...articles: string[]): ProvisionRef[] =>
   articles.map((article) => ({ authority: "ch", act: number, article }));
 
 export const ASYLUM =
-  /asyl(um|e\b|such|ant)|\b(permit|status|ausweis|permis|permesso|bewilligung) n\b|\bn[- ](permit|status|ausweis|bewilligung)/iu;
+  /asyl(um|e\b|such|ant)|\b(permit|status|ausweis|permis|permesso|bewilligung) n\b|\bn[- ](permit|status|ausweis|bewilligung)|(разрешени|статус|пермит)\p{L}* n\b/iu;
 const PROTECTED =
   /\b(permit|status|ausweis|permis|permesso) [fs]\b|\b[fs][- ](permit|status|ausweis)|temporar(il)?y admi|vorläufig aufgenommen|schutzstatus|recogni[sz]ed refugee|anerkannte\p{L}* flüchtling/iu;
 const FOREIGNER =
@@ -42,7 +42,7 @@ export const BUSINESS =
 /** A residence permit named by its letter: "status F", "B permit", "Ausweis L". */
 export const permitLetter = (letter: string) =>
   new RegExp(
-    `\\b(permit|status|ausweis|permis|permesso|bewilligung) ${letter}\\b|\\b${letter}[- ](permit|status|ausweis|bewilligung)`,
+    `\\b(permit|status|ausweis|permis|permesso|bewilligung) ${letter}\\b|\\b${letter}[- ](permit|status|ausweis|bewilligung)|(разрешени|статус|пермит)\\p{L}* ${letter}\\b`,
     "iu",
   );
 export const ASSOCIATION = /\bverein|association|associazione|\bclub\b/iu;

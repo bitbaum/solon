@@ -28,6 +28,7 @@ export interface AssistantWords {
   rateLimited: string;
   unavailable: string;
   unverified: string;
+  written: string;
   picture: string;
 }
 
@@ -104,7 +105,7 @@ export function assistantTransport(
       await readEventStream<AssistantEvent>(quietGuard(response.body, QUIET_MS), (event) => {
         if (event.type === "error")
           throw new ChatTurnError(event.kind === "picture" ? words.picture : words.failed);
-        if (event.type === "done" || event.type === "unverified") cards = event.cards;
+        if ("cards" in event) cards = event.cards;
         if (event.type === "step") show(words.step(event.step));
         if (event.type === "activity") show(words.tool(event.tool, event.detail));
         if (event.type === "sources") sources = event.sources;
@@ -113,6 +114,7 @@ export function assistantTransport(
           served = { by: event.by, ...(event.model ? { model: event.model } : {}) };
           if (event.model) model.answered(event.model);
         }
+        if (event.type === "written") content = `${words.written}\n\n${event.text}`;
         if (event.type === "unverified")
           content = [
             words.unverified,
