@@ -6,51 +6,42 @@
  * two or three queues in a row. Here the next model is asked as soon as one
  * refuses, or has said nothing for a few seconds, and the first answer wins;
  * the others are cancelled. A model that said it is spent is left out until
- * the time it named; when nobody answers and that time is near, it is waited for.
+ * the time it named (cooldown.ts), so a day with none left is known at once;
+ * when nobody answers and that time is near, it is waited for.
  */
-import {
-  complete,
-  createLinkCooldown,
-  linkId,
-  type CompleteOptions,
-  type CompleteResult,
-  type Link,
-} from "@bitbaum/ai-kit";
+import { complete, type CompleteOptions, type CompleteResult, type Link } from "@bitbaum/ai-kit";
+import { awake, firstBack, spent } from "./cooldown";
 
-const cooldown = createLinkCooldown();
 /** A model that answers at all has usually done so by now. */
 const HEAD_START_MS = 5_000;
 /** The free models' limits are by the minute; a wait longer than this is a used-up day. */
 const WORTH_WAITING_MS = 25_000;
 
-type Options = Omit<CompleteOptions, "chain"> & { chain: Link[] };
+type Options = Omit<CompleteOptions, "chain"> & {
+  chain: Link[];
+  /** The longest wait for a spent model to be back. */
+  patienceMs?: number;
+};
 
 export async function firstToAnswer(
   options: Options,
   headStartMs = HEAD_START_MS,
 ): Promise<CompleteResult> {
   try {
-    return await race(options, cooldown.filter(options.chain), headStartMs);
+    return await race(options, awake(options.chain), headStartMs);
   } catch (error) {
-    const ids = new Set(options.chain.map(linkId));
-    const [soonest] = cooldown
-      .cooling()
-      .filter((c) => ids.has(c.link))
-      .sort((a, b) => a.until - b.until);
+    const soonest = firstBack(options.chain);
     const wait = soonest ? Math.max(soonest.until - Date.now(), 0) + 500 : Infinity;
-    if (!soonest || wait > WORTH_WAITING_MS || options.signal?.aborted) throw error;
+    if (!soonest || wait > (options.patienceMs ?? WORTH_WAITING_MS) || options.signal?.aborted)
+      throw error;
     await new Promise((resolve) => setTimeout(resolve, wait));
-    return race(
-      options,
-      options.chain.filter((l) => linkId(l) === soonest.link),
-      headStartMs,
-    );
+    return race(options, [soonest.link], headStartMs);
   }
 }
 
 async function race(options: Options, links: Link[], headStartMs: number): Promise<CompleteResult> {
   const failed = (link: Link, error: Error) => {
-    cooldown.record(link, error);
+    spent(link, error);
     // Cancelled because another answered is no failure of its own.
     if (!rest.signal.aborted) options.onLinkFailure?.(link, error);
   };

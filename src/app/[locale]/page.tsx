@@ -1,4 +1,5 @@
 import { useTranslations } from "next-intl";
+import { DATA_CAPABILITY_ROADMAP } from "@/lib/content/capabilities";
 import { setRequestLocale } from "next-intl/server";
 import { toLocale } from "@/i18n/routing";
 import { use } from "react";
@@ -25,6 +26,7 @@ export default function Home({ params }: { params: Promise<{ locale: string }> }
   setRequestLocale(toLocale(use(params).locale));
   const t = useTranslations("Home");
   const tc = useTranslations("HomeChange");
+  const links = useTranslations("Site.links");
 
   return (
     <main>
@@ -80,7 +82,15 @@ export default function Home({ params }: { params: Promise<{ locale: string }> }
               <div className="kicker">{t("data.kicker")}</div>
               <h2 className="headline-caps mt-5 text-4xl sm:text-5xl">{t("data.title")}</h2>
               <p className="mt-6 text-lg text-fg-secondary">{t("data.body")}</p>
-              <p className="mt-6 text-sm text-fg-tertiary">{t("data.note")}</p>
+              <p className="mt-6 text-sm text-fg-tertiary">
+                {t("data.note")}{" "}
+                <Link
+                  href={`/roadmap#${DATA_CAPABILITY_ROADMAP.placeGapReport}`}
+                  className="underline underline-offset-4 hover:text-fg-primary"
+                >
+                  {links("roadmap")}
+                </Link>
+              </p>
               <div className="mt-9 flex flex-col gap-3 sm:flex-row">
                 <Link href="/statistics/why" className="btn-frame">
                   {t("data.why")}

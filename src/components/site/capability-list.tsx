@@ -1,5 +1,5 @@
 import { useTranslations } from "next-intl";
-import { CAPABILITIES, type CapabilityKey } from "@/lib/content/capabilities";
+import { CAPABILITIES, roadmapOf, type CapabilityKey } from "@/lib/content/capabilities";
 import StatusList from "./status-list";
 
 /**
@@ -17,6 +17,7 @@ export default function CapabilityList({ items }: { items: CapabilityKey[] }) {
         name: t(`${key}.name`),
         body: t(`${key}.body`),
         status: CAPABILITIES[key],
+        roadmap: roadmapOf(key),
       }))}
       statusLabel={(s) => status(s)}
     />

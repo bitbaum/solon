@@ -31,11 +31,28 @@ export const CAPABILITIES = {
 
 export type CapabilityKey = keyof typeof CAPABILITIES;
 
+/** The keys of a status list that are not live yet. */
+type Unbuilt<T extends Record<string, CapabilityStatus>> = {
+  [K in keyof T]: T[K] extends "available" ? never : K;
+}[keyof T];
+/** An item's id on the roadmap page, as bip-kit builds it from ROADMAP.md: a goal, or a step of one. */
+export type RoadmapAnchor = `goal-${string}` | `step-${string}`;
+
+/** Where the roadmap says how each thing that is not live yet will be built: none may lack a place. */
+export const CAPABILITY_ROADMAP: Readonly<Record<Unbuilt<typeof CAPABILITIES>, RoadmapAnchor>> = {
+  governanceAgent: "goal-governance-agent",
+  charterByVote: "goal-charter",
+  mandates: "goal-mandates",
+  bankLedger: "goal-bank-accounts",
+  passkeys: "goal-passkeys",
+  federation: "goal-groups-of-groups",
+  exportAndFork: "goal-fork",
+};
+
 /**
  * What Solon does with laws and numbers for each place, as /statistics/why
  * names it. Its words live in `Statistics.why.items`, because that page is
- * translated and `Capabilities` is not yet. ROADMAP: `#stats-place-gaps`,
- * `#stats-timeline-markers`, `#stats-policy-by-trend` for the planned ones.
+ * translated and `Capabilities` is not yet.
  */
 export const DATA_CAPABILITIES = {
   lawByPlace: "available",
@@ -51,3 +68,19 @@ export const DATA_CAPABILITIES = {
 } as const satisfies Record<string, CapabilityStatus>;
 
 export type DataCapabilityKey = keyof typeof DATA_CAPABILITIES;
+
+export const DATA_CAPABILITY_ROADMAP: Readonly<
+  Record<Unbuilt<typeof DATA_CAPABILITIES>, RoadmapAnchor>
+> = {
+  placeGapReport: "step-stats-place-gaps",
+  trendMarkers: "step-stats-timeline-markers",
+  policyByTrend: "step-stats-policy-by-trend",
+};
+
+/** The place on the roadmap of a thing named in a status list; none for what is live. */
+export const roadmapOf = (key: CapabilityKey | DataCapabilityKey): RoadmapAnchor | undefined =>
+  (
+    ({ ...CAPABILITY_ROADMAP, ...DATA_CAPABILITY_ROADMAP }) as Partial<
+      Record<string, RoadmapAnchor>
+    >
+  )[key];

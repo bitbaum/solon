@@ -55,4 +55,27 @@ describe("the first model to answer", () => {
     await expect(answer).rejects.toThrow("No model answered");
     expect(asked).toEqual(["one", "two", "three"]);
   });
+
+  it("does not ask a model again that said its day is used up, and says so at once", async () => {
+    const used = async () =>
+      new Response(JSON.stringify({ error: { message: "free-models-per-day" } }), {
+        status: 429,
+        headers: { "retry-after": "3600" },
+      });
+    await expect(ask({ one: used, two: used, three: used }).answer).rejects.toThrow();
+    const again = ask({ one: used, two: used, three: used });
+    await expect(again.answer).rejects.toThrow("No model answered");
+    expect(again.asked).toEqual([]);
+  });
+
+  it("asks a reader's own key whatever ours said", async () => {
+    const own = [{ provider: { ...provider, byok: true }, model: "one" }] as unknown as Link[];
+    const said1 = await firstToAnswer({
+      chain: own,
+      env: { K: "k", AI_USAGE_DIR: "off" },
+      messages: [{ role: "user", content: "hi" }],
+      fetchImpl: (async () => said("mine")) as unknown as typeof fetch,
+    });
+    expect(said1.text).toBe("mine");
+  });
 });

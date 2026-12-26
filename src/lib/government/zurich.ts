@@ -19,6 +19,7 @@ import {
   type Process,
   type Topic,
 } from "@/lib/config/services/zurich/processes";
+import { EVERYDAY_WORDS } from "@/lib/config/services/zurich/processes/everyday-words";
 import { SERVICE_OFFICES } from "@/lib/config/services/zurich/profiles";
 import servicesFile from "@/lib/config/services/zurich/services.json";
 import { SERVICE_TITLES_EN } from "@/lib/config/services/zurich/titles-en";
@@ -206,21 +207,35 @@ const sameWord = (a: string, b: string): boolean =>
     a.slice(0, 4) === b.slice(0, 4) &&
     (a.startsWith(b.slice(0, -2)) || b.startsWith(a.slice(0, -2))));
 
-let vocabulary: { id: string; words: string[] }[] | null = null;
+/** Written without spaces between words, or with endings joined on: a word is looked for inside the text. */
+const JOINED = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}]/u;
+
+let vocabulary: { id: string; words: string[]; joined: string[] }[] | null = null;
 /**
  * The processes that share the most telling words with a sentence, for when no model could read it:
  * a word few processes have counts for more. A guess, and shown as one.
  */
 export function closestProcesses(question: string, limit = 3, atLeast = 1.5): string[] {
-  vocabulary ??= PROCESSES.map((p) => ({
-    id: p.id,
-    words: namingWords(`${p.title.en} ${p.title.de ?? ""} ${p.words ?? ""}`),
-  }));
-  const all = vocabulary;
-  const asked = namingWords(question.slice(0, 400)).flatMap((word) => {
-    const holds = all.filter((p) => p.words.some((w) => sameWord(w, word))).map((p) => p.id);
-    return holds.length ? [{ holds, weight: Math.log(all.length / holds.length) }] : [];
+  vocabulary ??= PROCESSES.map((p) => {
+    const others = (EVERYDAY_WORDS[p.id] ?? "").split(" ");
+    const spaced = others.filter((w) => !JOINED.test(w)).join(" ");
+    return {
+      id: p.id,
+      words: namingWords(`${p.title.en} ${p.title.de ?? ""} ${p.words ?? ""} ${spaced}`),
+      joined: others.filter((w) => JOINED.test(w)),
+    };
   });
+  const all = vocabulary;
+  const typed = question.slice(0, 400);
+  const joined = [...new Set(all.flatMap((p) => p.joined))].filter((w) => typed.includes(w));
+  const asked = [...namingWords(typed).filter((w) => !JOINED.test(w)), ...joined].flatMap(
+    (word) => {
+      const holds = all
+        .filter((p) => p.joined.includes(word) || p.words.some((w) => sameWord(w, word)))
+        .map((p) => p.id);
+      return holds.length ? [{ holds, weight: Math.log(all.length / holds.length) }] : [];
+    },
+  );
   return all
     .map(({ id }) => ({
       id,

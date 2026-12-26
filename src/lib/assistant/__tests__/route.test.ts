@@ -27,7 +27,12 @@ const reply = (text: string) => ({ text, toolCalls: [], model: "free/model" });
 describe("the assistant's route", () => {
   beforeEach(() => {
     mocks.complete.mockReset();
-    mocks.chain.mockReturnValue({ chain: [{}], env: {}, by: "free", extraHeaders: undefined });
+    mocks.chain.mockReturnValue({
+      chain: [{ provider: { id: "free", models: [] }, model: "model" }],
+      env: {},
+      by: "free",
+      extraHeaders: undefined,
+    });
   });
 
   it("answers from the page, and sends the sources the answer cites", async () => {
@@ -65,6 +70,30 @@ describe("the assistant's route", () => {
     const body = await (await POST(post(ask("How many signatures in Zug?")))).text();
     expect(body).toContain("Signatures: 2000.");
     expect(body).toContain('"type":"done"');
+  });
+
+  it("gives the steps at once when no model is there, and asks none a second time", async () => {
+    mocks.complete.mockRejectedValue(new Error("spent"));
+    const body = await (
+      await POST(post({ ...ask("I want to vote"), page: { path: "/government/zurich" } }))
+    ).text();
+    expect(body).toContain('"type":"written"');
+    expect(mocks.complete).toHaveBeenCalledTimes(1);
+  });
+
+  it("finds the page for a question in Russian without a model", async () => {
+    mocks.complete.mockRejectedValue(new Error("spent"));
+    const body = await (
+      await POST(
+        post({
+          ...ask("Можно ли мне открыть кафе с разрешением F?"),
+          page: { path: "/government/zurich" },
+          locale: "ru",
+        }),
+      )
+    ).text();
+    expect(body).toContain('"type":"closest"');
+    expect(body).toContain("/government/zurich/do/restaurant");
   });
 
   const letter = { kind: "image", name: "letter.jpg", mimeType: "image/jpeg", dataBase64: "QUJD" };

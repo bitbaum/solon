@@ -33,6 +33,7 @@ export default function PricingPage({ params }: Params) {
   const locale = toLocale(use(params).locale);
   setRequestLocale(locale);
   const t = useTranslations("Pricing");
+  const links = useTranslations("Site.links");
 
   const plans: PlanCard[] = TIERS.map((tier) => {
     const waiting = tier.access === "waitlist";
@@ -86,6 +87,11 @@ export default function PricingPage({ params }: Params) {
             <div key={item} className="min-w-0 border-t border-strong pt-6">
               <h2 className="text-2xl font-semibold text-fg-primary">{t(`notes.${item}.title`)}</h2>
               <p className="mt-3 text-fg-secondary">{t(`notes.${item}.body`)}</p>
+              {item === "waitlist" && (
+                <Link href="/roadmap#goal-paid-plans" className="mt-4 inline-block underline">
+                  {links("roadmap")}
+                </Link>
+              )}
               {item === "larger" && (
                 <Link href={HIRE_HREF} className="mt-4 inline-block underline">
                   {t("notes.larger.link")}

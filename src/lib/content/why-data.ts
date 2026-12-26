@@ -5,7 +5,7 @@
  * rests on. Words live in messages (`Statistics.why`).
  */
 import type { ItemStatus } from "@/components/site/status-list";
-import type { DataCapabilityKey as CapabilityKey } from "./capabilities";
+import type { DataCapabilityKey as CapabilityKey, RoadmapAnchor } from "./capabilities";
 
 export const WHY_SECTIONS = [
   { key: "why", capabilities: ["lawByPlace", "statisticsSeries", "publicBudgets"] },
@@ -34,8 +34,13 @@ export const WORKED_EXAMPLE = [
   { key: "budget", status: "available", href: "/budgets/south-ossetia" },
   { key: "statistics", status: "researched" },
   { key: "gaps", status: "researched" },
-  { key: "next", status: "planned" },
-] as const satisfies readonly { key: string; status: ItemStatus; href?: string }[];
+  { key: "next", status: "planned", roadmap: "step-stats-place-gaps" },
+] as const satisfies readonly {
+  key: string;
+  status: ItemStatus;
+  href?: string;
+  roadmap?: RoadmapAnchor;
+}[];
 
 /** Pages read for the explainer's own sentences, each with the day it was read. */
 export const WHY_SOURCES = {
