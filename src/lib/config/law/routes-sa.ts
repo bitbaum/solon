@@ -262,4 +262,122 @@ export const SAUDI_ROUTES: readonly OfficialRoute[] = [
       },
     },
   },
+  {
+    key: "sa-local-special-zone",
+    authority: "sa",
+    name: "Found a special economic zone",
+    appliesTo: ["statute", "ordinance", "other"],
+    venue: "authorities",
+    openTo: "everyone",
+    local: true,
+    whoMaySign: "anyone with a plan for one",
+    signatures: null,
+    alsoRequired: [
+      "a business case in three phases: feasibility, rationale and readiness",
+      "a relevant government body as sponsor, when the applicant is private",
+      "a credible plan for the money, and confirmed rights to the land",
+    ],
+    window: null,
+    outcome:
+      "It starts with a talk with the Economic Cities and Special Zones Authority and a letter of intent. The Authority reviews each phase and makes a recommendation. The Council of Ministers gives the final approval by resolution; the zone then needs its licence.",
+    source: {
+      title: "Economic Cities and Special Zones Authority (ECZA)",
+      provision: "How to establish a special economic zone",
+      url: "https://ecza.gov.sa/en/special-economic-zones/how-to-establish",
+      readOn: "2026-12-26",
+    },
+    text: {
+      de: {
+        name: "Eine Sonderwirtschaftszone gründen",
+        whoMaySign: "allen mit einem Vorhaben dafür",
+        alsoRequired: [
+          "ein Geschäftsplan in drei Phasen: Machbarkeit, Begründung und Bereitschaft",
+          "eine zuständige Behörde als Trägerin, wenn eine private Stelle den Antrag stellt",
+          "ein glaubwürdiger Finanzierungsplan und gesicherte Rechte am Land",
+        ],
+        outcome:
+          "Am Anfang steht ein Gespräch mit der Behörde für Wirtschaftsstädte und Sonderzonen und eine Absichtserklärung. Die Behörde prüft jede Phase und gibt eine Empfehlung ab. Den letzten Entscheid trifft der Ministerrat mit einem Beschluss; danach braucht die Zone eine Lizenz.",
+        sourceTitle: "Behörde für Wirtschaftsstädte und Sonderzonen (ECZA)",
+        provision: "Gründung einer Sonderwirtschaftszone",
+      },
+      fr: {
+        name: "Fonder une zone économique spéciale",
+        whoMaySign: "toute personne ayant un projet de zone",
+        alsoRequired: [
+          "un dossier en trois phases : faisabilité, justification et préparation",
+          "le parrainage d'une administration compétente si le demandeur est privé",
+          "un plan de financement crédible et des droits assurés sur le terrain",
+        ],
+        outcome:
+          "On commence par un échange avec l'Autorité des villes économiques et des zones spéciales et une lettre d'intention. L'Autorité examine chaque phase et fait une recommandation. Le Conseil des ministres décide par une résolution ; la zone doit ensuite obtenir sa licence.",
+        sourceTitle: "Autorité des villes économiques et des zones spéciales (ECZA)",
+        provision: "Créer une zone économique spéciale",
+      },
+      it: {
+        name: "Fondare una zona economica speciale",
+        whoMaySign: "chiunque abbia un progetto di zona",
+        alsoRequired: [
+          "un piano in tre fasi: fattibilità, motivazione e preparazione",
+          "il sostegno di un ente pubblico competente se il richiedente è privato",
+          "un piano di finanziamento credibile e diritti sicuri sul terreno",
+        ],
+        outcome:
+          "Si comincia con un colloquio con l'Autorità per le città economiche e le zone speciali e una lettera d'intenti. L'Autorità esamina ogni fase e formula una raccomandazione. Decide il Consiglio dei ministri con una delibera; poi la zona deve ottenere la licenza.",
+        sourceTitle: "Autorità per le città economiche e le zone speciali (ECZA)",
+        provision: "Come istituire una zona economica speciale",
+      },
+      ru: {
+        name: "Основать особую экономическую зону",
+        whoMaySign: "все, у кого есть проект зоны",
+        alsoRequired: [
+          "обоснование в три этапа: осуществимость, необходимость и готовность",
+          "поддержка профильного ведомства, если заявитель частный",
+          "убедительный план финансирования и подтверждённые права на землю",
+        ],
+        outcome:
+          "Начинают с обсуждения с Управлением экономических городов и особых зон и письма о намерениях. Управление проверяет каждый этап и даёт рекомендацию. Окончательное решение принимает Совет министров постановлением, после чего зона должна получить лицензию.",
+        sourceTitle: "Управление экономических городов и особых зон (ECZA)",
+        provision: "Как создать особую экономическую зону",
+      },
+      zh: {
+        name: "设立经济特区",
+        whoMaySign: "任何有特区方案的人",
+        alsoRequired: [
+          "分三个阶段的商业论证：可行性、必要性和准备情况",
+          "私营申请者须由相关政府机构支持",
+          "可信的资金计划，以及已确认的土地权利",
+        ],
+        outcome:
+          "先与经济城和特区管理局讨论，并提交意向书。管理局审查每个阶段并提出建议。最终由内阁以决议批准，之后特区须取得许可证。",
+        sourceTitle: "经济城和特区管理局（ECZA）",
+        provision: "如何设立经济特区",
+      },
+      ja: {
+        name: "経済特区をつくる",
+        whoMaySign: "特区の計画を持つすべての人",
+        alsoRequired: [
+          "実現可能性、必要性、準備状況の三段階の事業計画",
+          "民間の申請者の場合は、関係する政府機関の後ろ盾",
+          "信頼できる資金計画と、確保された土地の権利",
+        ],
+        outcome:
+          "まず経済都市・特区庁と話し合い、意向書を提出します。同庁が各段階を審査して勧告を出します。最終的な承認は閣議決定によって行われ、その後、特区は免許を取得する必要があります。",
+        sourceTitle: "経済都市・特区庁（ECZA）",
+        provision: "経済特区の設立方法",
+      },
+      ko: {
+        name: "경제특구 세우기",
+        whoMaySign: "특구 계획이 있는 누구나",
+        alsoRequired: [
+          "타당성, 필요성, 준비 상태의 세 단계 사업 계획",
+          "민간 신청자의 경우 관련 정부 기관의 후원",
+          "믿을 만한 자금 계획과 확보된 토지 권리",
+        ],
+        outcome:
+          "먼저 경제도시·특구청과 논의하고 의향서를 냅니다. 특구청이 각 단계를 심사하고 권고안을 냅니다. 최종 승인은 내각 결의로 이루어지며, 그 뒤 특구는 허가를 받아야 합니다.",
+        sourceTitle: "경제도시·특구청(ECZA)",
+        provision: "경제특구 설립 방법",
+      },
+    },
+  },
 ];

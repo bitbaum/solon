@@ -20,6 +20,8 @@ one to read for the detail. Fixes get the same weight as features.
 - **Say what you think of Saudi Arabia's draft laws.** The government's own platform, Istitlaa, is now
   the first official way listed there: every draft on the economy and development is published for at
   least 30 days, anyone may comment, also without their name being shown.
+  How a new special economic zone is founded there is written out too, from the first letter to the
+  decision of the Council of Ministers.
 - **Zürich's dealings in the reader's own language, also without an AI.** Every dealing can be found by
   its everyday words in French, Italian, Russian, Chinese, Japanese and Korean. {#zurich-assistant}
 
