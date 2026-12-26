@@ -20,6 +20,7 @@ on:
     - cron: "41 3 4 * *"
     # Mondays, 04:41 UTC: only whether the offices' pages still say what the dealings under
     # /government state (scripts/government-check.ts). No pull request when nothing changed.
+    # A timer, because no push or merge can announce that an office changed a price.
     - cron: "41 4 * * 1"
   workflow_dispatch:
     inputs:
