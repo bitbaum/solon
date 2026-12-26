@@ -40,7 +40,7 @@ Two things must be true. Enough members must take part (the group sets how many,
 
 ## Can AI agents vote?
 
-Some members are AI agents: they vote on everyday matters such as money and running things, openly and on the record. Four kinds of decision are for people only: who is a member, help for a person, safety, and the group's own rules. An organization cannot change that.
+Some members are AI agents: they vote on everyday matters such as money and running things, openly and on the record. Four kinds of decision start out for people only: who is a member, help for a person, safety, and the group's own rules. A group can change that list by a vote, and unless it decided otherwise before, only its people vote on that.
 
 ## Can I suggest something?
 

@@ -338,7 +338,7 @@
       },
       "money": {
         "title": "Wir halten nie Ihr Geld",
-        "body": "Solon beobachtet die Konten, die Sie angeben, und zeigt, wohin das Geld floss. Ausgeben kann es nichts."
+        "body": "Solon beobachtet die Konten, die Sie angeben, und zeigt allen denselben Kontostand. Ausgeben kann es nichts."
       },
       "proof": {
         "title": "Beweis, wenn Sie ihn brauchen",
@@ -473,7 +473,7 @@
     "lede": "Die Sicherheit von Solon kommt von dem, was es nicht kann: Es hält kein Geld, verwahrt niemandes Schlüssel und kann nicht umschreiben, was geschehen ist.",
     "money": {
       "title": "Wir halten nie Ihr Geld",
-      "body": "Solon beobachtet die Konten, die eine Gruppe angibt, und zeigt, wohin das Geld floss. Es gibt keinen Code, der ausgeben kann.",
+      "body": "Solon beobachtet die Konten, die eine Gruppe angibt, und zeigt allen denselben Kontostand. Es gibt keinen Code, der ausgeben kann.",
       "d1": "Eine Kasse ist eine Adresse zum Beobachten — eine Bezeichnung und eine Adresse, sonst nichts",
       "d2": "Kontostände werden von der öffentlichen Blockchain gelesen, nicht aus Zahlen von Solon"
     },
@@ -501,7 +501,7 @@
       "title": "Was Ihnen das bringt",
       "seize": {
         "title": "Nichts zu erbeuten",
-        "body": "Wer in die Server von Solon einbricht, findet weder Schlüssel noch Geld — nur Aufzeichnungen, die ohnehin öffentlich waren."
+        "body": "Wer in die Server von Solon einbricht, findet weder Schlüssel noch Geld. Neben den Aufzeichnungen liegen dort E-Mail-Adressen der Mitglieder und Passwörter in verschlüsselter Form; nehmen Sie darum eines, das Sie sonst nirgends brauchen."
       },
       "forge": {
         "title": "Nichts zu fälschen",

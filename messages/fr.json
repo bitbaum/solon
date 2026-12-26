@@ -338,7 +338,7 @@
       },
       "money": {
         "title": "Nous ne détenons jamais votre argent",
-        "body": "Solon observe les comptes que vous déclarez et montre où l'argent est allé. Il ne peut rien dépenser."
+        "body": "Solon observe les comptes que vous déclarez et montre à tous le même solde. Il ne peut rien dépenser."
       },
       "proof": {
         "title": "Une preuve quand il le faut",
@@ -473,7 +473,7 @@
     "lede": "La sécurité de Solon tient à ce qu'il ne peut pas faire : il ne détient pas d'argent, ne garde la clé de personne et ne peut pas réécrire ce qui s'est passé.",
     "money": {
       "title": "Nous ne détenons jamais votre argent",
-      "body": "Solon observe les comptes qu'un groupe déclare et montre où l'argent est allé. Aucun code ne peut dépenser.",
+      "body": "Solon observe les comptes qu'un groupe déclare et montre à tous le même solde. Aucun code ne peut dépenser.",
       "d1": "Une trésorerie est une adresse à observer — un libellé et une adresse, rien de plus",
       "d2": "Les soldes sont lus sur la blockchain publique, pas dans les chiffres de Solon"
     },
@@ -501,7 +501,7 @@
       "title": "Ce que cela vous apporte",
       "seize": {
         "title": "Rien à saisir",
-        "body": "S'introduire dans les serveurs de Solon ne rapporte ni clés ni argent — seulement des registres déjà publics."
+        "body": "S'introduire dans les serveurs de Solon ne rapporte ni clés ni argent. Outre les registres s'y trouvent les adresses e-mail des membres et leurs mots de passe sous forme brouillée ; choisissez donc un mot de passe que vous n'utilisez nulle part ailleurs."
       },
       "forge": {
         "title": "Rien à falsifier",

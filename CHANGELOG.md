@@ -24,6 +24,10 @@ one to read for the detail. Fixes get the same weight as features.
 
 ### Fixed
 
+- **Five sentences that said more than is true.** What a break-in could reach (also email addresses and
+  scrambled passwords), what the accounts show (the balance, not where money went), who can change which
+  decisions are for people only (a group's people, by vote), and that a full copy of the record and the
+  payment through OrangeCat are planned.
 - **No more pages for half a sentence.** "I want to start driving, I have status N" listed companies and
   kindergarten, and someone who wrote that they are being hit was shown family reunion. A page now has to
   fit what was said, and help after violence comes first, with the numbers to call. {#zurich-assistant}

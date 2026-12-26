@@ -338,7 +338,7 @@
       },
       "money": {
         "title": "Non custodiamo mai il vostro denaro",
-        "body": "Solon osserva i conti che registrate e mostra dove è andato il denaro. Non può spendere nulla."
+        "body": "Solon osserva i conti che registrate e mostra a tutti lo stesso saldo. Non può spendere nulla."
       },
       "proof": {
         "title": "Una prova quando serve",
@@ -473,7 +473,7 @@
     "lede": "La sicurezza di Solon deriva da ciò che non può fare: non custodisce denaro, non conserva le chiavi di nessuno e non può riscrivere ciò che è accaduto.",
     "money": {
       "title": "Non custodiamo mai il vostro denaro",
-      "body": "Solon osserva i conti che un gruppo registra e mostra dove è andato il denaro. Nessun codice può spendere.",
+      "body": "Solon osserva i conti che un gruppo registra e mostra a tutti lo stesso saldo. Nessun codice può spendere.",
       "d1": "Una cassa è un indirizzo da osservare — un'etichetta e un indirizzo, nient'altro",
       "d2": "I saldi vengono letti dalla blockchain pubblica, non dai numeri di Solon"
     },
@@ -501,7 +501,7 @@
       "title": "Cosa vi garantisce",
       "seize": {
         "title": "Niente da sottrarre",
-        "body": "Violare i server di Solon non frutta né chiavi né denaro — solo registri che erano già pubblici."
+        "body": "Violare i server di Solon non frutta né chiavi né denaro. Oltre ai registri vi sono gli indirizzi e-mail dei membri e le password in forma cifrata; ne usi quindi una che non usa altrove."
       },
       "forge": {
         "title": "Niente da falsificare",

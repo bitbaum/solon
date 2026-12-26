@@ -338,7 +338,7 @@
       },
       "money": {
         "title": "We never hold your money",
-        "body": "Solon watches the accounts you register and shows where money went. It cannot spend."
+        "body": "Solon watches the accounts you register and shows everyone the same balance. It cannot spend."
       },
       "proof": {
         "title": "Proof when you need it",
@@ -473,7 +473,7 @@
     "lede": "Solon's security comes from what it cannot do: it holds no money, keeps no one's keys, and cannot rewrite what happened.",
     "money": {
       "title": "We never hold your money",
-      "body": "Solon watches the accounts a group registers and shows where money went. There is no code path that can spend.",
+      "body": "Solon watches the accounts a group registers and shows everyone the same balance. There is no code path that can spend.",
       "d1": "A treasury is an address to observe — a label and an address, nothing more",
       "d2": "Balances are read from the public chain, not from Solon's own numbers"
     },
@@ -501,7 +501,7 @@
       "title": "What this buys you",
       "seize": {
         "title": "Nothing to seize",
-        "body": "Breaking into Solon's servers yields no keys and no money — only records that were already public."
+        "body": "Breaking into Solon's servers yields no keys and no money. Besides the records, there are members' email addresses and passwords in scrambled form, so use a password you use nowhere else."
       },
       "forge": {
         "title": "Nothing to forge",
@@ -711,7 +711,7 @@
         },
         "h3": {
           "title": "Open books",
-          "body": "Register the community's accounts and every resident sees the balance and where money went."
+          "body": "Register the community's accounts and every resident sees the same balance."
         },
         "h4": {
           "title": "In your language",
@@ -811,7 +811,7 @@
         },
         "h4": {
           "title": "Take your history with you",
-          "body": "The record belongs to the group: it can be exported and checked anywhere."
+          "body": "The record belongs to the group, and every decision in it can be read. Taking a full copy elsewhere is planned."
         }
       },
       "examples": {
@@ -1103,7 +1103,7 @@
     },
     "story": {
       "title": "One decision, start to finish",
-      "lede": "A village decides to repair its roof.",
+      "lede": "A village decides to repair its roof. This is how it is meant to run once the products are connected.",
       "s1": "A resident proposes the repair on Solon, with the quote attached and the amount stated.",
       "s2": "Residents vote. The rules the village chose decide how the count works and how many must agree.",
       "s3": "The decision goes to OrangeCat, which pays the roofer from the village's account — exactly the amount decided, and no more.",
