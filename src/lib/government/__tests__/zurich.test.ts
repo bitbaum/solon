@@ -12,6 +12,8 @@ import {
   ZURICH_OFFICES,
   ZURICH_SERVICES,
 } from "../zurich";
+import { PROCESSES } from "@/lib/config/services/zurich/processes";
+import { EVERYDAY_WORDS } from "@/lib/config/services/zurich/processes/everyday-words";
 import { SERVICE_TITLES_EN } from "@/lib/config/services/zurich/titles-en";
 
 const titles = (need: string, locale = "en") => {
@@ -148,11 +150,25 @@ describe("the closest processes, for when no model reads the sentence", () => {
     ["my landlord raised the rent", "rent-increase"],
     ["schimmel in der wohnung, vermieter macht nichts", "home-defects"],
     ["mein chef zahlt meinen lohn nicht", "wage-claim"],
+    ["Можно ли мне открыть кафе с разрешением F?", "restaurant"],
+    ["У меня умерла мама, что делать?", "death"],
+    ["Puis-je ouvrir un café avec un permis F ?", "restaurant"],
+    ["Mon employeur ne paie pas mon salaire", "wage-claim"],
+    ["C'è muffa nel mio appartamento", "home-defects"],
+    ["Vorrei prendere la patente", "learner-permit"],
+    ["我想开一家咖啡馆", "restaurant"],
+    ["犬を飼いたいのですが", "dog"],
+    ["결혼하려면 무엇이 필요한가요?", "marry"],
   ])("%s", (question, id) => {
     expect(closestProcesses(question)).toContain(id);
   });
 
+  it("has every dealing's words in the site's other languages", () => {
+    expect(Object.keys(EVERYDAY_WORDS).sort()).toEqual(PROCESSES.map((p) => p.id).sort());
+  });
+
   it("guesses nothing where no word fits", () => {
+    expect(closestProcesses("Какая сегодня погода?")).toEqual([]);
     expect(closestProcesses("zzqx qqq")).toEqual([]);
   });
 });

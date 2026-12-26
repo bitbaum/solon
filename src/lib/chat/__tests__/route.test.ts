@@ -2,7 +2,8 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { readEventStream } from "@bitbaum/ai-kit/sse";
 const mocks = vi.hoisted(() => ({ auth: vi.fn(), chain: vi.fn(), completeStream: vi.fn() }));
 vi.mock("@/lib/auth", () => ({ auth: mocks.auth }));
-vi.mock("@bitbaum/ai-kit", () => ({
+vi.mock("@bitbaum/ai-kit", async (original) => ({
+  ...(await original<object>()),
   completeStream: mocks.completeStream,
   freeChain: () => [],
   usableChain: mocks.chain,
@@ -20,7 +21,7 @@ const request = (body: unknown, origin = "http://localhost") =>
 const question = { locale: "en", messages: [{ role: "user", content: "Who can vote?" }] };
 beforeEach(() => {
   mocks.auth.mockResolvedValue({ actorId: crypto.randomUUID() });
-  mocks.chain.mockReturnValue([{ model: "test" }]);
+  mocks.chain.mockReturnValue([{ provider: { id: "free", models: [] }, model: "test" }]);
   mocks.completeStream.mockImplementation(async function* () {
     yield { type: "text", text: "Members decide." };
     yield { type: "end", text: "Members decide.", id: "test/model" };

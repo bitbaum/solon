@@ -3,7 +3,7 @@ import PageLayout from "@/components/ui/page-layout";
 import StatusList from "@/components/site/status-list";
 import { Link } from "@/i18n/navigation";
 import { toLocale } from "@/i18n/routing";
-import { DATA_CAPABILITIES, type DataCapabilityKey } from "@/lib/content/capabilities";
+import { DATA_CAPABILITIES, roadmapOf, type DataCapabilityKey } from "@/lib/content/capabilities";
 import { CAPABILITY_HREF, WHY_SECTIONS, WHY_SOURCES, WORKED_EXAMPLE } from "@/lib/content/why-data";
 
 type Params = Promise<{ locale: string }>;
@@ -33,6 +33,7 @@ export default async function WhyPage({ params }: { params: Params }) {
         name: t(`items.${key}.name`),
         body: t(`items.${key}.body`),
         status: DATA_CAPABILITIES[key],
+        roadmap: roadmapOf(key),
         ...(href ? { href } : {}),
       };
     });
@@ -94,6 +95,7 @@ export default async function WhyPage({ params }: { params: Params }) {
                 body: t(`example.items.${item.key}.body`),
                 status: item.status,
                 ...("href" in item ? { href: item.href } : {}),
+                ...("roadmap" in item ? { roadmap: item.roadmap } : {}),
               }))}
               statusLabel={label}
             />

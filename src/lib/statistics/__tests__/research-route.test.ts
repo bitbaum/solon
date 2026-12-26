@@ -1,7 +1,8 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const mocks = vi.hoisted(() => ({ chain: vi.fn(), complete: vi.fn() }));
-vi.mock("@bitbaum/ai-kit", () => ({
+vi.mock("@bitbaum/ai-kit", async (original) => ({
+  ...(await original<object>()),
   complete: mocks.complete,
   freeChain: () => [],
   usableChain: mocks.chain,
@@ -17,7 +18,7 @@ const post = (body: unknown, origin = "http://localhost") =>
   });
 
 beforeEach(() => {
-  mocks.chain.mockReturnValue([{ model: "test" }]);
+  mocks.chain.mockReturnValue([{ provider: { id: "free", models: [] }, model: "test" }]);
   mocks.complete.mockReset();
 });
 

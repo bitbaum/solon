@@ -1,4 +1,5 @@
 import { Link } from "@/i18n/navigation";
+import type { RoadmapAnchor } from "@/lib/content/capabilities";
 
 /**
  * Whether a thing a page names is real today. "researched" is a fact read and
@@ -20,6 +21,8 @@ export interface StatusItem {
   status: ItemStatus;
   /** Where the thing is, when it is live: the name links there. */
   href?: string;
+  /** Its place on the roadmap, when it is not live yet: the status links there. */
+  roadmap?: RoadmapAnchor | undefined;
 }
 
 /**
@@ -55,7 +58,16 @@ export default function StatusList({
               className={`h-2 w-2 shrink-0 rounded-pill ${DOT[item.status]}`}
               aria-hidden="true"
             />
-            {statusLabel(item.status)}
+            {item.roadmap ? (
+              <Link
+                href={`/roadmap#${item.roadmap}`}
+                className="inline-flex min-h-11 items-center underline underline-offset-4 hover:text-fg-primary"
+              >
+                {statusLabel(item.status)}
+              </Link>
+            ) : (
+              statusLabel(item.status)
+            )}
           </div>
         </li>
       ))}

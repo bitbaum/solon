@@ -17,13 +17,22 @@ one to read for the detail. Fixes get the same weight as features.
 - **Learning to drive** says what to bring and that every foreigner's permit counts as identification,
   also N, F and S, and what changes on 1 January 2027. {#zurich-processes}
 
+- **Say what you think of Saudi Arabia's draft laws.** The government's own platform, Istitlaa, is now
+  the first official way listed there: every draft on the economy and development is published for at
+  least 30 days, anyone may comment, also without their name being shown.
+- **Zürich's dealings in the reader's own language, also without an AI.** Every dealing can be found by
+  its everyday words in French, Italian, Russian, Chinese, Japanese and Korean. {#zurich-assistant}
+
 ### Changed
 
+- **"Planned" says where.** Whatever the site calls planned now links to its place on the roadmap.
 - **The Zürich page is shorter.** One box, what is happening in your life, everything step by step; the
   city's forms, the offices and the rest open when asked for. {#zurich-government}
 
 ### Fixed
 
+- **No waiting for an AI that is not there.** Solon remembers which free models have used up their day
+  and does not ask them again. Where the steps can be given without one, they come at once.
 - **An answer even when no AI gives one.** The free models fail now and then. The assistant then gives
   the steps itself, word for word as the dealing's page has them, with the rule for the reader's permit
   and the number to call. What the reader's own words name is always looked at, whatever a model picks.

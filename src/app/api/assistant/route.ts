@@ -23,6 +23,8 @@ import { permitGuide, permitsIn } from "@/lib/government/permit-guide";
 import { ZURICH_PATH } from "@/lib/government/zurich";
 import { assistantAttachmentsSchema, PICTURE_BODY_BYTES } from "@/lib/chat/attachments";
 import { readJsonBounded } from "@/lib/chat/body";
+import { skippingSpent } from "@/lib/chat/cooldown";
+import { firstToAnswer } from "@/lib/chat/first-to-answer";
 import { chainFor, modelChoiceFields } from "@/lib/chat/model-choice";
 import { checkAssistantRequest, clientIp, toHeaders } from "@/lib/chat/rate-limit";
 import { placesConfig } from "@/lib/config/places";
@@ -40,7 +42,10 @@ const PICTURE_MS = 30_000;
 const LOOK_UP_MS = 20_000;
 const WRITE_MS = 40_000;
 /** Where the steps can be given without a model, nobody waits that long for one. */
-const WRITE_DEALING_MS = 22_000;
+const LOOK_UP_DEALING_MS = 9_000;
+const WRITE_DEALING_MS = 14_000;
+/** A spent model back sooner than this is waited for. */
+const PATIENCE_MS = 4_000;
 /** Sources shown when no answer passed the check. */
 const SHOWN_UNVERIFIED = 5;
 
@@ -104,7 +109,7 @@ export async function POST(req: Request) {
     (emit, signal) =>
       withDeadline(
         (async () => {
-          const ask = { chain, env, extraHeaders };
+          const ask = { chain, env, extraHeaders, patienceMs: PATIENCE_MS };
           const within = (ms: number) => AbortSignal.any([signal, AbortSignal.timeout(ms)]);
           if (pictures.length) {
             emit({ type: "step", step: "picture" });
@@ -114,7 +119,9 @@ export async function POST(req: Request) {
                 await readPictures(pictures, (turns) =>
                   complete({
                     messages: turns,
-                    ...ask,
+                    env,
+                    extraHeaders,
+                    ...skippingSpent(chain),
                     signal: reading,
                     feature: "assistant",
                     maxTokens: 2500,
@@ -162,7 +169,12 @@ export async function POST(req: Request) {
             locale,
             { asked, government },
           );
-          const lookUp = within(LOOK_UP_MS);
+          /** What the reader's own words name, and, where nothing else was found, what they resemble. */
+          const named = government ? likelyDealings(question, locale) : [];
+          let guessed: KnownSource[] = [];
+          const lookUp = within(named.length ? LOOK_UP_DEALING_MS : LOOK_UP_MS);
+          /** Whether any model is there today. */
+          let reached = false;
           const look = (from: KnownSource[], specs: unknown[], maxRounds: number) =>
             gather({
               question,
@@ -172,14 +184,17 @@ export async function POST(req: Request) {
               web: tools.web === true,
               maxRounds,
               ...(government ? { hint: LOOK_IN_ZURICH } : {}),
-              call: (options) =>
-                complete({
+              call: async (options) => {
+                const reply = await firstToAnswer({
                   ...options,
                   ...ask,
                   signal: lookUp,
                   feature: "assistant",
                   timeoutMs: 10_000,
-                }),
+                });
+                reached = true;
+                return reply;
+              },
               onStep: (tool, args) =>
                 emit({
                   type: "activity",
@@ -203,9 +218,6 @@ export async function POST(req: Request) {
             government ? GOVERNMENT_TOOLS : tools.specs,
             government ? 1 : 2,
           );
-          /** What the reader's own words name, and, where nothing else was found, what they resemble. */
-          const named = government ? likelyDealings(question, locale) : [];
-          let guessed: KnownSource[] = [];
           const withMore = (from: typeof run.sources, more: readonly KnownSource[]) => {
             const all = [...from];
             for (const s of more)
@@ -256,15 +268,18 @@ export async function POST(req: Request) {
             sources,
             language: locale,
             instructions: instructions(locale),
-            write: (turns) =>
-              complete({
+            write: async (turns) => {
+              // Nobody was there a moment ago, and the steps are in hand: show them now.
+              if (plain && !reached) throw new Error("no model was there to look");
+              return firstToAnswer({
                 messages: turns,
                 ...ask,
                 signal: writing,
                 feature: "assistant",
                 maxTokens: 1200,
                 timeoutMs: 15_000,
-              }),
+              });
+            },
           }).catch((error: unknown) => {
             // The reader left: nobody to show anything to.
             if (signal.aborted) throw error;
@@ -294,6 +309,15 @@ export async function POST(req: Request) {
                 ? { type: "closest", cards: plain.cards, why }
                 : { type: "written", ...plain, why },
             );
+            return;
+          }
+          // Offices alone were found, or nothing that says how: the pages it may be about.
+          const near =
+            page.path === ZURICH_PATH && !files.length
+              ? writtenOut(closestDealings(question, locale), locale, permitsIn(asked))
+              : null;
+          if (near) {
+            emit({ type: "closest", cards: near.cards, why });
             return;
           }
           const ids = nearest(sources, question, SHOWN_UNVERIFIED).map((s) => s.id);

@@ -6,7 +6,8 @@ const mocks = vi.hoisted(() => ({
   metric: vi.fn(),
   dimension: vi.fn(),
 }));
-vi.mock("@bitbaum/ai-kit", () => ({
+vi.mock("@bitbaum/ai-kit", async (original) => ({
+  ...(await original<object>()),
   complete: mocks.complete,
   freeChain: () => [],
   usableChain: mocks.chain,
@@ -56,7 +57,7 @@ const page = {
 const subject = { kind: "metric", metric: "tax.income.top_rate" };
 
 beforeEach(() => {
-  mocks.chain.mockReturnValue([{ model: "test" }]);
+  mocks.chain.mockReturnValue([{ provider: { id: "free", models: [] }, model: "test" }]);
   mocks.metric.mockResolvedValue(page);
   mocks.dimension.mockResolvedValue(null);
   mocks.complete.mockReset();
@@ -73,7 +74,7 @@ describe("POST /api/v1/statistics/explain", () => {
   it("says so when no model is configured, and when the page is unknown", async () => {
     mocks.chain.mockReturnValue([]);
     expect((await POST(post({ subject }))).status).toBe(503);
-    mocks.chain.mockReturnValue([{ model: "test" }]);
+    mocks.chain.mockReturnValue([{ provider: { id: "free", models: [] }, model: "test" }]);
     mocks.metric.mockResolvedValue(null);
     expect((await POST(post({ subject }))).status).toBe(404);
   });

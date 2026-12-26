@@ -6,6 +6,7 @@ import { selfOriginOf } from "@/lib/auth/actor";
 import { ATTACHMENT_BODY_BYTES, attachmentsSchema, withAttachments } from "@/lib/chat/attachments";
 import { readJsonBounded } from "@/lib/chat/body";
 import type { LawChatEvent } from "@/lib/chat/events";
+import { skippingSpent } from "@/lib/chat/cooldown";
 import { chainFor, modelChoiceFields } from "@/lib/chat/model-choice";
 import { checkAssistantRequest, clientIp, toHeaders } from "@/lib/chat/rate-limit";
 import { db } from "@/lib/db/client";
@@ -140,7 +141,9 @@ export async function POST(req: Request) {
                 // A stream that goes quiet part-way ends too (idleGuard): the write step always ends.
                 for await (const delta of idleGuard(
                   completeStream({
-                    chain: attempt === 0 ? chain : [...chain.slice(1), ...chain.slice(0, 1)],
+                    ...skippingSpent(
+                      attempt === 0 ? chain : [...chain.slice(1), ...chain.slice(0, 1)],
+                    ),
                     env,
                     extraHeaders,
                     feature: "law-ask",
@@ -197,7 +200,7 @@ export async function POST(req: Request) {
           const ask: Completer = (options) =>
             complete({
               ...options,
-              chain,
+              ...skippingSpent(chain),
               env,
               extraHeaders,
               feature: "law-ask",
@@ -208,7 +211,7 @@ export async function POST(req: Request) {
           const askAgain: Completer = (options) =>
             complete({
               ...options,
-              chain: [...chain.slice(1), ...chain.slice(0, 1)],
+              ...skippingSpent([...chain.slice(1), ...chain.slice(0, 1)]),
               env,
               extraHeaders,
               feature: "law-ask",
@@ -274,7 +277,7 @@ export async function POST(req: Request) {
           const callTools: ToolCaller = (options) =>
             complete({
               ...options,
-              chain,
+              ...skippingSpent(chain),
               env,
               extraHeaders,
               feature: "law-ask",

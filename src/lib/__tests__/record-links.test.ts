@@ -8,6 +8,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { readRefs } from "@bitbaum/bip-kit";
+import { CAPABILITY_ROADMAP, DATA_CAPABILITY_ROADMAP } from "@/lib/content/capabilities";
 
 const read = (name: string) => readFileSync(join(process.cwd(), name), "utf8").split("\n");
 
@@ -25,6 +26,27 @@ describe("roadmap ↔ changelog links", () => {
     expect(ids.filter((id, i) => ids.indexOf(id) !== i)).toEqual([]);
     const all = read("ROADMAP.md").flatMap((l) => readRefs(l).refs);
     expect(all.filter((id) => !ids.includes(id))).toEqual([]);
+  });
+
+  it("has a place for everything the site says is not live yet, written so the map shows it", () => {
+    const linked = [
+      ...Object.values(CAPABILITY_ROADMAP),
+      ...Object.values(DATA_CAPABILITY_ROADMAP),
+      "goal-paid-plans",
+      ...readFileSync(join(process.cwd(), "content/faq.md"), "utf8")
+        .split("/roadmap#")
+        .slice(1)
+        .map((rest) => rest.slice(0, rest.indexOf(")"))),
+    ];
+    for (const anchor of linked) {
+      const mark = anchor.startsWith("goal-") ? "### " : "- [ ] ";
+      const id = `{#${anchor.replace(/^(goal|step)-/, "")}}`;
+      const line = read("ROADMAP.md").find((l) => l.startsWith(mark) && l.endsWith(id));
+      expect(line, anchor).toBeDefined();
+      // The map leaves out a step that names code or a file.
+      if (mark !== "### ")
+        expect(line!.replace("`@bitbaum/chartkit`", ""), anchor).not.toContain("`");
+    }
   });
 
   it("every id the changelog cites is declared on the roadmap", () => {

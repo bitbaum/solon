@@ -3,6 +3,7 @@ import { z } from "zod";
 import { toLocale } from "@/i18n/routing";
 import { selfOriginOf } from "@/lib/auth/actor";
 import { readJsonBounded } from "@/lib/chat/body";
+import { skippingSpent } from "@/lib/chat/cooldown";
 import { checkAssistantRequest, clientIp, toHeaders } from "@/lib/chat/rate-limit";
 import { explain } from "@/lib/statistics/explain-run";
 import { factsFor, statisticsSubject } from "@/lib/statistics/subject-facts";
@@ -52,7 +53,7 @@ export async function POST(req: Request) {
       ask: (messages) =>
         complete({
           messages,
-          chain,
+          ...skippingSpent(chain),
           env: process.env,
           feature: "statistics-explain",
           maxTokens: 900,

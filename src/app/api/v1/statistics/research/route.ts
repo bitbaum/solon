@@ -4,6 +4,7 @@ import { z } from "zod";
 import { toLocale } from "@/i18n/routing";
 import { selfOriginOf } from "@/lib/auth/actor";
 import { readJsonBounded } from "@/lib/chat/body";
+import { skippingSpent } from "@/lib/chat/cooldown";
 import { checkAssistantRequest, clientIp, toHeaders } from "@/lib/chat/rate-limit";
 import { placesConfig } from "@/lib/config/places";
 import { db } from "@/lib/db/client";
@@ -56,7 +57,7 @@ export async function POST(req: Request) {
         call: (options) =>
           complete({
             ...options,
-            chain,
+            ...skippingSpent(chain),
             env: process.env,
             feature: "statistics-research",
             timeoutMs: 25000,
@@ -78,7 +79,7 @@ export async function POST(req: Request) {
         write: (messages) =>
           complete({
             messages,
-            chain,
+            ...skippingSpent(chain),
             env: process.env,
             feature: "statistics-research",
             maxTokens: 1400,

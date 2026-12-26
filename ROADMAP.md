@@ -451,7 +451,7 @@ to in one place.
 - [ ] Retire `primaryOrg()` from every page; old links redirect into the
       first organization
 
-### The governance agent
+### The governance agent {#governance-agent}
 
 An AI clerk in a bounded office: it drafts proposals, keeps members informed,
 writes the minutes and checks spending against decisions. It never votes where
@@ -525,7 +525,7 @@ state's; for those who take part, a planned place may do anything a state does, 
 - [x] Proposed places on Solon: an index with one map of Europe, a page for each (its map with the neighbouring countries, what has happened, the official routes, the proposals it contains or competes with, a way to start a group), listed on a region's page and in the Places menu {#planned-pages}
 - [x] Proposed places as sourced data: twenty proposals with what happened and the official route, the US new-state route (Art. IV, Sec. 3) in eight languages {#planned-data}
 
-### The charter: rules as data, amended by the rules
+### The charter: rules as data, amended by the rules {#charter}
 
 Today an organization's rules are a profile chosen at founding, read from
 configuration. The charter makes them a versioned document the group amends
@@ -608,8 +608,8 @@ to add content is `docs/development/adding-statistics.md`.
 - [x] Navigation that scales: a header of four panels (Law, Places, Data, Governance) of four or five links each, a Find palette (button, Ctrl or Cmd + K, or "/") over pages, statistics, places and laws, the mobile menu as folds, and an engineering audit (`docs/design/2026-11-engineering-audit.md`) with import cycles gated in `verify` {#site-navigation}
 - [ ] The audit's debt, in order: law authorities derived from places, a page's name written once, translation coverage, the large files {#site-debt}
 - [ ] More topics and places for the gaps registry: the tax gap, enforcement of drug-possession law, clearance rates by offence, and the countries Solon models (Estonia's and Liechtenstein's offices were not read); the offices that block programs (France's Interior Ministry answers 403) read by a person and marked so {#stats-gaps-more}
-- [x] Why laws and numbers (`/statistics/why`): why Solon keeps each place's law beside its statistics, what is measured and what is not, trends and changes to the law, how it keeps itself honest and how groups decide, with every claim's status read from `DATA_CAPABILITIES`; South Ossetia as the worked example, its law and budget live, its statistics office's figures and gaps marked "researched, not yet loaded"; in five languages {#stats-why}
-- [ ] A place's missing measures, and how to start: for one place, the measures it does not publish, the comparable places that do, the responsible office and its official channel, and a pre-filled proposal; the gap model to accept places without an ISO code (South Ossetia, by Wikidata) and a status for "not in the source read", so South Ossetia's gaps from `docs/research/2026-11-south-ossetia-sources.md` §5 can be loaded {#stats-place-gaps}
+- [x] Why laws and numbers (`/statistics/why`): why Solon keeps each place's law beside its statistics, what is measured and what is not, trends and changes to the law, how it keeps itself honest and how groups decide, with every claim's status read from one list; South Ossetia as the worked example, its law and budget live, its statistics office's figures and gaps marked "researched, not yet loaded"; in five languages {#stats-why}
+- [ ] A place's missing measures, and how to start: for one place, the measures it does not publish, the comparable places that do, the responsible office and its official channel, and a pre-filled proposal; the gap model to accept places without an ISO code (South Ossetia, by Wikidata) and a status for "not in the source read", so South Ossetia's gaps from the research note can be loaded {#stats-place-gaps}
 - [ ] What other places did about a trend: beside a series, the law events of places whose figures moved the same way, and what followed, never ranked as right or wrong {#stats-policy-by-trend}
 - [ ] Findings kept: a research finding a person confirms becomes a curated record or a method entry, with its evidence words checked weekly {#stats-research-keep}
 - [ ] The practice layer for the first dimensions: tax compliance and the tax gap, then drug-law enforcement where a publisher has figures {#stats-practice}
@@ -685,7 +685,7 @@ keeps the record. Solon's own treasury stays watch-only.
 - [ ] Spending checked against the budget; the record shows what each line was used for
 - [ ] A founded place's budget set beside a commune's, line by line
 
-### Mandates and receipts: decisions that carry themselves out
+### Mandates and receipts: decisions that carry themselves out {#mandates}
 
 A closed decision hands a signed instruction to OrangeCat (money) or Loki
 (work), and their report comes back to the record. A Solon decision stays
@@ -709,7 +709,7 @@ with terms: who, to do what, paid how, judged by which measures, until when.
 - [ ] Renewal, and replacement of a contractor, by vote; the record keeps the reasons
 - [ ] A contractor's subcontractors visible in the record
 
-### Passkeys and other signers
+### Passkeys and other signers {#passkeys}
 
 Bitcoin is one signer, not the door to a seat. A passkey gives a recountable
 signature with no wallet; the charter sets the minimum assurance per category.
@@ -720,7 +720,13 @@ signature with no wallet; the charter sets the minimum assurance per category.
 
 ## Later
 
-### Bank accounts, not only Bitcoin
+### Paid plans {#paid-plans}
+
+Stronger AI models for people and organizations that want them, at the prices
+on the pricing page. Governance itself stays free. Opens when Solon can take
+payments; until then there is a waiting list.
+
+### Bank accounts, not only Bitcoin {#bank-accounts}
 
 Import bank statements (camt.053) so every payment is matched against the
 decision that allowed it, for groups whose money is in a bank.
@@ -746,7 +752,7 @@ Short narrated summaries generated from a saved chart view and its law
 timeline, every claim linked to its series and its articles. Not soon; the
 saved-view format is kept free of anything that would block it.
 
-### Groups of groups, and leaving with your record
+### Groups of groups, and leaving with your record {#groups-of-groups}
 
 Organizations join a larger one as members, each voting by its own internal
 decision. Any organization can export its whole signed history and take it to

@@ -54,7 +54,7 @@ No. Solon never holds money or keys. A group can add the addresses of its Bitcoi
 
 ## What if our money is in a bank account?
 
-Today Solon reads Bitcoin wallets only. Keeping a bank account's statements as a ledger the members can check is planned.
+Today Solon reads Bitcoin wallets only. Keeping a bank account's statements as a ledger the members can check is [planned](/roadmap#goal-bank-accounts).
 
 # Trust and the technical side
 

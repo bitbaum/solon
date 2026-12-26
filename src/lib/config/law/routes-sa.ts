@@ -1,15 +1,114 @@
 /**
- * How a person in Saudi Arabia reaches those who make its law: the open
- * councils (Basic Law, Article 43), and the Shura Council, which alone may
- * propose one. Read in the English text at constituteproject.org, which does
+ * How a person in Saudi Arabia reaches those who make its law: the public
+ * consultation on every draft about the economy and development (Istitlaa, read
+ * in its own words), the open councils (Basic Law, Article 43), and the Shura
+ * Council, which may propose one. The Basic Law and the Shura Council Law: read in the English text at constituteproject.org, which does
  * not say whether later amendments are in it.
  */
 import type { OfficialRoute } from "./route-types";
 
 const URL = "https://www.constituteproject.org/constitution/Saudi_Arabia_2013";
 const readOn = "2026-12-24";
+const ISTITLAA = "https://istitlaa.scbc.gov.sa/en";
 
 export const SAUDI_ROUTES: readonly OfficialRoute[] = [
+  {
+    key: "sa-istitlaa",
+    authority: "sa",
+    name: "Comment on a draft law on Istitlaa",
+    appliesTo: ["statute", "ordinance", "other"],
+    venue: "authorities",
+    openTo: "everyone",
+    whoMaySign: "everyone: individuals, companies and government bodies",
+    signatures: null,
+    cannotChange:
+      "Only drafts a government body has published. It must publish every draft on the economy and development, and may publish others.",
+    window: null,
+    outcome:
+      "A draft is open for at least 30 days. The government body then studies the comments and publishes a summary of the most important ones. You can also comment as a guest, without your name being shown.",
+    source: {
+      title: "Istitlaa, Saudi Arabia's public consultation platform",
+      provision:
+        "Frequently asked questions; Cabinet Resolutions No. 713 (2017) and No. 476 (2020)",
+      url: `${ISTITLAA}/FAQs/Pages/default.aspx`,
+      readOn: "2026-12-26",
+    },
+    online: { name: "Istitlaa", url: `${ISTITLAA}/Pages/projects.aspx` },
+    text: {
+      de: {
+        name: "Eine Stellungnahme zu einem Entwurf auf Istitlaa",
+        whoMaySign: "allen, Einzelpersonen, Unternehmen und Behörden",
+        cannotChange:
+          "Nur Entwürfe, die eine Behörde veröffentlicht hat. Zu Wirtschaft und Entwicklung muss sie jeden Entwurf veröffentlichen, zu anderen Themen kann sie es.",
+        outcome:
+          "Ein Entwurf ist mindestens 30 Tage offen. Danach prüft die Behörde die Stellungnahmen und veröffentlicht eine Zusammenfassung der wichtigsten. Stellungnahmen sind auch als Gast möglich, ohne dass ein Name erscheint.",
+        sourceTitle: "Istitlaa, Saudi-Arabiens Plattform für öffentliche Konsultationen",
+        provision: "Häufige Fragen; Beschlüsse des Ministerrats Nr. 713 (2017) und Nr. 476 (2020)",
+      },
+      fr: {
+        name: "Un avis sur un projet de texte, sur Istitlaa",
+        whoMaySign: "toute personne, entreprise ou administration",
+        cannotChange:
+          "Seulement les projets qu'une administration a publiés. Pour l'économie et le développement, elle doit les publier tous ; pour les autres sujets, elle le peut.",
+        outcome:
+          "Un projet reste ouvert au moins 30 jours. L'administration étudie ensuite les avis et publie un résumé des plus importants. On peut aussi écrire en tant que visiteur, sans que le nom apparaisse.",
+        sourceTitle: "Istitlaa, la plateforme saoudienne de consultation publique",
+        provision:
+          "Questions fréquentes ; décisions du Conseil des ministres n° 713 (2017) et n° 476 (2020)",
+      },
+      it: {
+        name: "Un parere su un progetto di legge, su Istitlaa",
+        whoMaySign: "ogni persona, impresa o ente pubblico",
+        cannotChange:
+          "Solo i progetti che un ente ha pubblicato. Per l'economia e lo sviluppo deve pubblicarli tutti; per gli altri temi può farlo.",
+        outcome:
+          "Un progetto resta aperto almeno 30 giorni. Poi l'ente esamina i pareri e pubblica un riassunto dei più importanti. Si può scrivere anche come visitatore, senza che appaia il nome.",
+        sourceTitle: "Istitlaa, la piattaforma saudita di consultazione pubblica",
+        provision:
+          "Domande frequenti; delibere del Consiglio dei ministri n. 713 (2017) e n. 476 (2020)",
+      },
+      ru: {
+        name: "Отзыв на проект закона на платформе Istitlaa",
+        whoMaySign: "все: частные лица, компании и ведомства",
+        cannotChange:
+          "Только проекты, которые опубликовало ведомство. По экономике и развитию оно обязано публиковать все проекты, по другим темам может.",
+        outcome:
+          "Проект открыт не менее 30 дней. Затем ведомство изучает отзывы и публикует сводку главных. Можно писать и как гость, тогда имя не показывается.",
+        sourceTitle: "Istitlaa, саудовская платформа общественных консультаций",
+        provision: "Частые вопросы; решения Совета министров № 713 (2017) и № 476 (2020)",
+      },
+      zh: {
+        name: "在 Istitlaa 平台上对法律草案提出意见",
+        whoMaySign: "所有人，包括个人、企业和政府机构",
+        cannotChange:
+          "只限政府机构已公布的草案。涉及经济和发展的草案必须全部公布，其他事项可自行决定是否公布。",
+        outcome:
+          "草案至少开放30天。之后政府机构研究所收到的意见，并公布主要意见的摘要。也可以以访客身份留言，不显示姓名。",
+        sourceTitle: "Istitlaa，沙特阿拉伯公众咨询平台",
+        provision: "常见问题；内阁第713号（2017年）和第476号（2020年）决议",
+      },
+      ja: {
+        name: "Istitlaa で法案に意見を出す",
+        whoMaySign: "個人、企業、行政機関を問わずすべての人",
+        cannotChange:
+          "行政機関が公開した案に限られます。経済と開発に関する案はすべて公開する義務があり、ほかの分野は任意です。",
+        outcome:
+          "案は少なくとも30日間公開されます。その後、行政機関が意見を検討し、主な意見の要約を公表します。名前を表示せずにゲストとして書くこともできます。",
+        sourceTitle: "Istitlaa、サウジアラビアの意見公募プラットフォーム",
+        provision: "よくある質問、閣議決定 第713号（2017年）と第476号（2020年）",
+      },
+      ko: {
+        name: "Istitlaa에서 법안에 의견 내기",
+        whoMaySign: "개인, 기업, 정부 기관 누구나",
+        cannotChange:
+          "정부 기관이 공개한 안에만 해당합니다. 경제와 개발에 관한 안은 모두 공개해야 하며, 다른 분야는 공개할 수 있습니다.",
+        outcome:
+          "안은 최소 30일 동안 열려 있습니다. 그 뒤 기관이 의견을 검토하고 주요 의견의 요약을 공개합니다. 이름을 표시하지 않고 손님으로 쓸 수도 있습니다.",
+        sourceTitle: "Istitlaa, 사우디아라비아의 공공 의견 수렴 플랫폼",
+        provision: "자주 묻는 질문, 내각 결의 제713호(2017년)와 제476호(2020년)",
+      },
+    },
+  },
   {
     key: "sa-councils",
     authority: "sa",
