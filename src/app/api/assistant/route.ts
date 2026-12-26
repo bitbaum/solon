@@ -10,6 +10,7 @@ import {
   GOVERNMENT_TOOLS,
   isGovernment,
   likelyDealings,
+  onlyThePermit,
   LOOK_IN_ZURICH,
   urgent,
   writtenOut,
@@ -268,6 +269,7 @@ export async function POST(req: Request) {
             sources,
             language: locale,
             instructions: instructions(locale),
+            alsoWrong: (cited) => onlyThePermit(sources, cited),
             write: async (turns) => {
               // Nobody was there a moment ago, and the steps are in hand: show them now.
               if (plain && !reached) throw new Error("no model was there to look");

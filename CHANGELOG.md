@@ -33,6 +33,9 @@ one to read for the detail. Fixes get the same weight as features.
 
 ### Fixed
 
+- **What a residence permit allows is not the whole answer.** Asked about opening a café with permit F,
+  the assistant said it is free and needs no permission, which is true of working for oneself and not of
+  the café, whose licence costs CHF 341. An answer now has to say what the thing itself needs too.
 - **No waiting for an AI that is not there.** Solon remembers which free models have used up their day
   and does not ask them again. Where the steps can be given without one, they come at once.
 - **An answer even when no AI gives one.** The free models fail now and then. The assistant then gives

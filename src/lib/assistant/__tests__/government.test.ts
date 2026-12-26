@@ -7,6 +7,7 @@ import {
   GOVERNMENT_TOOLS,
   governmentPage,
   likelyDealings,
+  onlyThePermit,
   runGovernmentTool,
   urgent,
   writtenOut,
@@ -127,5 +128,31 @@ describe("what the assistant knows of Zürich's authorities", () => {
     ];
     const cards = dealingCards(sources, ["F4", "F3", "F2", "F1"], "en");
     expect(cards.map((c) => c.title)).toEqual(["Learning to drive", expect.any(String)]);
+  });
+});
+
+describe("an answer that rests on the permit rule alone", () => {
+  const from = (id: string, permit: "f" | "n") =>
+    dealingSources(
+      PROCESSES.find((p) => p.id === id)!,
+      "en",
+      [permit],
+    ).map((s, i) => ({
+      ...s,
+      id: `F${i + 1}`,
+    }));
+  const rule = (sources: { id: string; text: string }[]) =>
+    sources.find((s) => s.text.includes("by residence permit"))!.id;
+
+  it("is sent back when the café's own licence is left out", () => {
+    const sources = from("restaurant", "f");
+    expect(onlyThePermit(sources, [rule(sources)])[0]).toContain("[F1]");
+    expect(onlyThePermit(sources, [rule(sources), "F1"])).toEqual([]);
+  });
+
+  it("stands when the permit rules it out: there is nothing more to do", () => {
+    const sources = from("restaurant", "n");
+    expect(sources.find((s) => s.id === rule(sources))!.text).toMatch(/: No\./);
+    expect(onlyThePermit(sources, [rule(sources)])).toEqual([]);
   });
 });
