@@ -9,6 +9,7 @@ import {
   dealingCards,
   governmentTools,
   inCrisis,
+  inShort,
   likelyDealings,
   onlyThePermit,
   lookIn,
@@ -114,13 +115,19 @@ export async function POST(req: Request) {
     (emit, signal) =>
       withDeadline(
         (async () => {
-          if (inCrisis(question)) {
-            const help = writtenOut(urgent(question, locale, government), locale, []);
-            if (help) {
-              emit({ type: "written", ...help, why: "help in a crisis is not left to a model" });
+          /** What the reader's own words name; a letter they sent says more than they do. */
+          const named = onPage ? likelyDealings(question, locale, government) : [];
+          // Someone who wants to die, or is being hurt, does not wait for a model.
+          if (inCrisis(question) || (onPage && !attachments.length)) {
+            const help = urgent(question, locale, government);
+            const written = help.length ? writtenOut([...help, ...named], locale, []) : null;
+            if (written) {
+              emit({ type: "help", ...written });
               return;
             }
           }
+          const draft = attachments.length ? null : inShort(named, locale, page.path);
+          if (draft) emit({ type: "draft", text: draft });
           const ask = { chain, env, extraHeaders, patienceMs: PATIENCE_MS };
           const within = (ms: number) => AbortSignal.any([signal, AbortSignal.timeout(ms)]);
           if (pictures.length) {
@@ -181,8 +188,7 @@ export async function POST(req: Request) {
             locale,
             { asked, government, onPage },
           );
-          /** What the reader's own words name, and, where nothing else was found, what they resemble. */
-          const named = onPage ? likelyDealings(question, locale, government) : [];
+          /** Where nothing else was found, what the reader's words resemble. */
           let guessed: KnownSource[] = [];
           const lookUp = within(named.length ? LOOK_UP_DEALING_MS : LOOK_UP_MS);
           /** Whether any model is there today. */
