@@ -20,10 +20,11 @@ describe("what people in a place most often need", () => {
       }
   });
 
-  it("speaks the place's language and English, and falls back to English", () => {
+  it("speaks the reader's language, and English where a text has no other", () => {
     const task = tasksFor("switzerland/zurich/bezirk-zurich/zurich")!.tasks[0]!;
     expect(textIn(task.title, "de")).toMatch(/Umzug/);
-    expect(textIn(task.title, "ru")).toBe(task.title.en);
+    expect(textIn(task.title, "ru")).toMatch(/Переезд/);
+    expect(textIn({ en: "Not translated" }, "ru")).toBe("Not translated");
   });
 });
 

@@ -8,6 +8,15 @@ one to read for the detail. Fixes get the same weight as features.
 
 ### Added
 
+- **Zürich in eight languages.** Every dealing, life event, residence-permit answer, city form and what to
+  do after a no is now in French, Italian, Russian, Chinese, Japanese and Korean too, and can be searched
+  for in them. Until now those readers got the steps in English. So are proposing a change to the law,
+  the use cases, the ideas behind Solon and what it can do. {#i18n-services}
+- **Help in a crisis comes first.** Someone who writes that they want to die is shown at once whom to
+  call, day and night. Before, the assistant showed nothing. {#zurich-assistant}
+- **Two more dealings in Zürich**: a fine (pay it, pass it to who was driving, or contest it, and by when)
+  and noise at night (whom to call, and what is allowed). {#zurich-processes}
+
 - **An assistant that knows how Zürich works** (`/government/zurich`). Say what you need as you would
   say it, in any language, by typing or speaking, or photograph a letter from an office or add its PDF.
   It answers from the written-out dealings: whether you can, with your residence permit, the steps,
@@ -33,6 +42,8 @@ one to read for the detail. Fixes get the same weight as features.
 
 ### Fixed
 
+- **Finding the right page without an AI.** 89 questions as people type them, with slang, dialect and
+  spelling mistakes, are now tried on every change; 14 of the first 85 used to lead to a wrong page or none.
 - **What a residence permit allows is not the whole answer.** Asked about opening a café with permit F,
   the assistant said it is free and needs no permission, which is true of working for oneself and not of
   the café, whose licence costs CHF 341. An answer now has to say what the thing itself needs too.

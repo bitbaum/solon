@@ -197,7 +197,8 @@ export const FAMILY: readonly Process[] = [
         `${SVA}/weitere-kundenanliegen/familienzulagen-beantragen.html`,
       ),
     ],
-    words: "child benefit family allowance Kindergeld Familienzulagen baby",
+    words:
+      "child benefit family allowance Kindergeld Kinderzulage Kinderzulagen Familienzulagen baby",
     law: federal("836.2", "3", "5"),
     source: `${CANTON}/soziales/familienzulagen.html`,
   },

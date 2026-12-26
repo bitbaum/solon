@@ -178,20 +178,22 @@ export default async function ProcessPage({ params }: { params: Params }) {
             <p className="text-fg-secondary">{say(process.next)}</p>
           </section>
         )}
-        <section
-          className="space-y-3 rounded-surface border border-default bg-surface-base p-5 sm:p-6"
-          aria-labelledby="do-sent"
-        >
-          <h2 id="do-sent" className="text-lg font-semibold text-fg-primary">
-            {t("sent.title")}
-          </h2>
-          <SentForm
-            title={say(process.title)}
-            subject={subject}
-            offices={sentTo}
-            answerDays={process.answerDays ?? null}
-          />
-        </section>
+        {sentTo.length > 0 && (
+          <section
+            className="space-y-3 rounded-surface border border-default bg-surface-base p-5 sm:p-6"
+            aria-labelledby="do-sent"
+          >
+            <h2 id="do-sent" className="text-lg font-semibold text-fg-primary">
+              {t("sent.title")}
+            </h2>
+            <SentForm
+              title={say(process.title)}
+              subject={subject}
+              offices={sentTo}
+              answerDays={process.answerDays ?? null}
+            />
+          </section>
+        )}
         {remedy && (
           <section className="space-y-2" aria-labelledby="do-refused">
             <h2 id="do-refused" className={heading}>
@@ -202,27 +204,29 @@ export default async function ProcessPage({ params }: { params: Params }) {
             {articles(remedyLaw)}
           </section>
         )}
-        <section className="space-y-3" aria-labelledby="do-offices">
-          <h2 id="do-offices" className={heading}>
-            {t("card.offices")}
-          </h2>
-          {offices.length > 3 ? (
-            <Disclosure title={process.office} hint={offices.length}>
+        {offices.length > 0 && (
+          <section className="space-y-3" aria-labelledby="do-offices">
+            <h2 id="do-offices" className={heading}>
+              {t("card.offices")}
+            </h2>
+            {offices.length > 3 ? (
+              <Disclosure title={process.office} hint={offices.length}>
+                <OfficeList offices={offices.map(officeView)} />
+              </Disclosure>
+            ) : (
               <OfficeList offices={offices.map(officeView)} />
-            </Disclosure>
-          ) : (
-            <OfficeList offices={offices.map(officeView)} />
-          )}
-          {offices.length <= 3 && sentTo[0] && (
-            <Disclosure title={t("write.title")} hint={sentTo[0].name}>
-              <OfficeLetter
-                recipient={sentTo[0].recipient}
-                email={sentTo[0].email ?? null}
-                about={subject}
-              />
-            </Disclosure>
-          )}
-        </section>
+            )}
+            {offices.length <= 3 && sentTo[0] && (
+              <Disclosure title={t("write.title")} hint={sentTo[0].name}>
+                <OfficeLetter
+                  recipient={sentTo[0].recipient}
+                  email={sentTo[0].email ?? null}
+                  about={subject}
+                />
+              </Disclosure>
+            )}
+          </section>
+        )}
         {services.length > 0 && (
           <section className="space-y-3" aria-labelledby="do-online">
             <h2 id="do-online" className={heading}>

@@ -303,9 +303,8 @@ that can hold value is the thing a vote is about.
 
 - **Never commit secrets.** `.env.example` lists the variables the app reads;
   copy it to `.env` and fill it in.
-- User-facing copy on translated pages lives in `messages/<locale>.json`
-  (see "Language" below) — never hard-code a sentence on a page that is in
-  `TRANSLATED_ROUTES`.
+- User-facing copy lives in `messages/<locale>.json` (see "Language" below) —
+  never hard-code a sentence on a page.
 - Domain logic belongs in `src/lib/domain/` and stays free of HTTP and UI.
 - Which decision categories are **humans-only** is each organization's own
   list (`organizations.humans_only_categories`). Every organization starts with
@@ -333,19 +332,19 @@ a native speaker; their essays stay pending, as for every language.
 - `pnpm run check:messages` (`@bitbaum/langkit`, in `verify`) reads every
   message as ICU and fails on what the parity test cannot see: a `<tag>` or
   argument English has and a language drops, and a plural without the forms
-  its language needs (Russian: `one`, `few`, `many`, `other`). It and the
-  parity test leave out the same pending namespaces, per language
-  (`src/i18n/pending.ts`; `Amend` outside `AMEND_LOCALES`). An
+  its language needs (Russian: `one`, `few`, `many`, `other`). An
   ASCII apostrophe directly before `<` or `{` opens an ICU quote and the tag
   renders as text (`L'<a>…` shows `L<a>…`): write the typographic `’`.
 - Pages move under `src/app/[locale]/`; API routes stay outside it. Link with
   `Link` / `useRouter` / `redirect` from `@/i18n/navigation`, never `next/link`,
   or a German reader clicks into English.
-- A page not yet translated stays English and shows a notice in the reader's
-  language. `TRANSLATED_ROUTES` in `site-config.ts` lists the ones that are.
-  Translation can also be per language: `Amend` (proposing a change to the law)
-  is written in the languages of `AMEND_LOCALES` only, and only there do its
-  pages lose the notice. An official route's words per language live on the
+- Every page speaks every language, except the ones in `ENGLISH_ROUTES`
+  (`site-config.ts`), which show a notice in the reader's language.
+  `src/i18n/__tests__/english-pages.test.ts` reads the pages' code and fails
+  when a page with English typed into it is missing there or one there has none
+  left. There is no list of translations to do later: new words ship in every
+  language in the same pull request, written by the session that adds them.
+  An official route's words per language live on the
   route (`OfficialRoute.text`, `src/lib/config/law/routes.ts`); English is the
   fallback. The world routes and the local-say examples keep theirs in
   `src/lib/config/law/routes-world-text/<locale>.ts`, by route key and by an
@@ -353,14 +352,11 @@ a native speaker; their essays stay pending, as for every language.
   a native speaker, every English number kept
   (`src/lib/config/__tests__/law-routes-world-text.test.ts`). Each language's
   `whoMaySign` and `signatureBase` must read inside its own `routeBar` /
-  `routeShare` (German dative after "von", Russian genitive after "%"). A
-  pending namespace may be filled in part: Chinese, Japanese and Korean have
-  the `Amend.amendment` labels the route card prints, and the checks read
-  what is there and excuse only what is missing.
+  `routeShare` (German dative after "von", Russian genitive after "%").
 - Words in the configuration (a rubric, a budget line, a source's attribution,
   who published a series) are written once, in English, beside their source.
-  Their other languages live in `data/i18n/config.json`, keyed by the English
-  words, and `localized()` / `cite()` read it (`src/lib/i18n/`). A changed
+  Their other languages live in `data/i18n/` (`services.json` for dealing with
+  authorities, `config.json` for the rest), keyed by the English words, and `localized()` / `cite()` read it (`src/lib/i18n/`). A changed
   English text has no translation until one is written, so a stale one is
   never shown. `pnpm run i18n:config` lists what is missing (`--json` prints a
   skeleton to fill), and `src/lib/i18n/__tests__/config-texts.test.ts` fails

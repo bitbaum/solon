@@ -84,7 +84,7 @@ export const RESIDENCE: readonly Process[] = [
       "Ehegatten, eingetragene Partner*innen und Kinder unter 18 dürfen nachkommen, wenn Sie das Gesuch rechtzeitig stellen und eine angemessene Wohnung da ist.",
     ),
     who: t(
-      "Swiss citizens, EU and EFTA citizens, and holders of a B or C permit. With a B or C permit from another country you may not depend on social assistance or annual supplementary benefits, and your spouse needs German at level A1 or a place on a course.",
+      "Swiss citizens, EU and EFTA citizens, and holders of a B or C permit. If you hold a B or C permit and come from a country outside the EU and EFTA, you may not depend on social assistance or annual supplementary benefits, and your spouse needs German at level A1 or a place on a course.",
       "Schweizer*innen, EU/EFTA-Angehörige und Personen mit B- oder C-Bewilligung. Bei B oder C aus Drittstaaten: keine Sozialhilfe, keine jährlichen Ergänzungsleistungen, und die Ehegattin oder der Ehegatte braucht Deutsch A1 oder eine Kursanmeldung.",
     ),
     steps: [
@@ -113,7 +113,8 @@ export const RESIDENCE: readonly Process[] = [
         `${STAY}/familiennachzug-von-drittstaatsangehoerigen.html`,
       ),
     ],
-    words: "family reunification spouse wife husband children visa Ehefrau Ehemann nachziehen",
+    words:
+      "family reunification spouse wife husband children mother father parents live with me visa Ehefrau Ehemann nachziehen",
     law: federal("142.20", "42", "43", "44", "47"),
     source: `${STAY}/familiennachzug-von-drittstaatsangehoerigen.html`,
   },
@@ -149,7 +150,7 @@ export const RESIDENCE: readonly Process[] = [
         `${CANTON}/migration-integration/niederlassungsbewilligung.html`,
       ),
     ],
-    words: "C permit permanent residence settlement C-Bewilligung",
+    words: "C permit cpermit permanent residence settlement C-Bewilligung",
     law: federal("142.20", "34"),
     source: `${CANTON}/migration-integration/niederlassungsbewilligung.html`,
   },

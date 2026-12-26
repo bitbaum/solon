@@ -39,7 +39,8 @@ describe("the processes written out", () => {
     for (const text of texts) if (text) expect(both(text)).toBe(true);
     expect(p.steps.length).toBeGreaterThan(0);
     expect(TOPICS).toContain(p.topic);
-    expect(p.offices.length).toBeGreaterThan(0);
+    // A crisis is answered by a helpline, not an office.
+    if (p.id !== "crisis") expect(p.offices.length).toBeGreaterThan(0);
     expect(p.offices.filter((slug) => !officeBySlug(slug))).toEqual([]);
     expect(p.links.length).toBeGreaterThan(0);
     for (const url of [p.source, ...p.links.map((l) => l.url)]) expect(url).toMatch(/^https:\/\//);

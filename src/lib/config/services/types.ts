@@ -8,6 +8,7 @@
  * (Witikon gets the City of Zürich's). Facts only from the office's own page,
  * read on the day stated; what no opened page says is left out.
  */
+import { configTranslation } from "@/lib/i18n/config-catalog";
 import type { ProvisionRef } from "@/lib/law/ask/refs";
 
 export interface TaskLink {
@@ -15,7 +16,7 @@ export interface TaskLink {
   url: string;
 }
 
-/** Words in English and in the place's own language; other readers get English. */
+/** Words in English and in the place's own language; the other languages are in the catalog. */
 export type TaskText = { en: string } & Partial<Record<string, string>>;
 
 export interface PlaceTask {
@@ -41,5 +42,6 @@ export interface PlaceTasks {
   tasks: readonly PlaceTask[];
 }
 
-/** The words for a reader: their language, else English. */
-export const textIn = (text: TaskText, locale: string): string => text[locale] ?? text.en;
+/** The words for a reader: the configuration's own, else the catalog's (data/i18n), else English. */
+export const textIn = (text: TaskText, locale: string): string =>
+  text[locale] ?? configTranslation(text.en, locale) ?? text.en;

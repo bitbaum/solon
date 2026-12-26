@@ -119,25 +119,11 @@ describe("NAV_GROUPS", () => {
 });
 
 describe("isTranslatedRoute", () => {
-  it("takes whole sections by prefix and single pages by path", () => {
-    expect(isTranslatedRoute("/places")).toBe(true);
-    expect(isTranslatedRoute("/places/switzerland/zurich")).toBe(true);
-    expect(isTranslatedRoute("/placesque")).toBe(false);
-    expect(isTranslatedRoute("/hire")).toBe(true);
-    expect(isTranslatedRoute("/hire/more")).toBe(false);
-  });
-
-  it("takes the pages that read the Amend messages in the languages that have them", () => {
-    const id = "c59a78e4-f194-4af5-9a00-eb426cbded06";
-    const pages = [`/law/${id}`, `/law/${id}/amend`, "/law/amendments", `/law/amendments/${id}`];
-    for (const page of pages) {
-      for (const locale of ["de", "fr", "it", "ru"] as const) {
-        expect(isTranslatedRoute(page, locale), `${locale} ${page}`).toBe(true);
-      }
+  it("is every page but the ones listed as English", () => {
+    for (const page of ["/", "/places", "/hire", "/law/amendments", "/government/zurich/do/dog"])
+      expect(isTranslatedRoute(page), page).toBe(true);
+    for (const page of ["/about", "/places/births", "/orgs/some-group", "/roadmap"])
       expect(isTranslatedRoute(page), page).toBe(false);
-    }
-    // Only those pages: not a lookalike, not another law page.
-    expect(isTranslatedRoute("/law/not-an-id", "de")).toBe(false);
-    expect(isTranslatedRoute(`/law/${id}/other`, "de")).toBe(false);
+    expect(isTranslatedRoute("/about/more")).toBe(true);
   });
 });

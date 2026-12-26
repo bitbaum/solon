@@ -145,7 +145,7 @@
   "bitbaum": {
     "brand": {
       "file": "src/lib/brand/brand.ts",
-      "baseline": 1785
+      "baseline": 2292
     }
   }
 }

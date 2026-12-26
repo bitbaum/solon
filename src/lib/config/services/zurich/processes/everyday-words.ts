@@ -39,7 +39,7 @@ export const EVERYDAY_WORDS: Readonly<Record<string, string>> = {
   "home-defects":
     "moisissure chauffage défaut muffa riscaldamento difetto плесень отопление 发霉 暖气 カビ 暖房 곰팡이 난방",
   "wage-claim":
-    "salaire employeur payé salario stipendio datore зарплата зарплату работодатель 工资 欠薪 給料 賃金 월급 임금",
+    "salaire employeur payé salario stipendio datore зарплата зарплату работодатель 工资 欠薪 給料 賃金 월급 임금 работодатель",
   "small-claim": "tribunal litige tribunale causa суд судиться 起诉 法院 裁判 소송",
   "payment-order":
     "poursuite dette commandement precetto debito debiti долг долги взыскание 讨债 债务 督促 借金 독촉 빚",
@@ -57,7 +57,7 @@ export const EVERYDAY_WORDS: Readonly<Record<string, string>> = {
   "weapon-permit":
     "arme fusil pistolet arma fucile pistola оружие пистолет ружьё 枪支 武器 銃 무기 총기",
   birth:
-    "naissance bébé nascita neonato рождение ребёнок родился 出生 新生儿 出産 赤ちゃん 출생 아기",
+    "naissance bébé nascita neonato рождение ребёнок родился 出生 新生儿 出産 赤ちゃん 출생 아기 родится ребенок ребёнка",
   paternity: "paternité reconnaître paternità riconoscere отцовство 认领 父亲 認知 父親 친자",
   "maternity-pay":
     "maternité enceinte maternità incinta декрет беременна 产假 怀孕 産休 妊娠 출산휴가 임신",
@@ -72,7 +72,7 @@ export const EVERYDAY_WORDS: Readonly<Record<string, string>> = {
   "care-directive":
     "mandat inaptitude mandato precauzionale доверенность недееспособность 预先委托 後見 후견",
   unemployment:
-    "chômage licencié disoccupazione disoccupato licenziato безработица уволили 失业 失業 실업 실직",
+    "chômage licencié disoccupazione disoccupato licenziato безработица уволили 失业 失業 실업 실직 travail emploi perdu lavoro perso работу потерял 解雇 裁员 クビ 해고",
   "social-assistance":
     "sociale argent pauvreté sociale soldi povertà социальная деньги бедность 社会救助 没钱 生活保護 생활보호",
   "supplementary-benefits":
@@ -80,7 +80,7 @@ export const EVERYDAY_WORDS: Readonly<Record<string, string>> = {
   "health-insurance":
     "maladie assurance cassa malati assicurazione страховка медицинская 医疗保险 健康保険 건강보험",
   "premium-reduction":
-    "primes réduction subsides premi riduzione sussidi страховка дорогая 保费 保険料 보험료",
+    "tüür primes réduction subsides premi riduzione sussidi страховка дорогая 保费 保険料 보험료",
   pension: "retraite rente pensione vecchiaia пенсия пенсию 退休 养老金 年金 定年 연금 은퇴",
   scholarship: "bourse études borsa studio стипендия учёба 奖学金 奨学金 장학금",
   "residence-permit": "séjour titre soggiorno permesso внж вид жительство 居留 在留 거주 체류",
@@ -91,4 +91,9 @@ export const EVERYDAY_WORDS: Readonly<Record<string, string>> = {
     "naturalisation nationalité citoyen naturalizzazione cittadinanza гражданство гражданином 入籍 国籍 帰化 귀화 국적",
   "residence-confirmation":
     "attestation domicile attestato справка прописка 居住证明 住民票 居住証明 거주증명",
+  crisis:
+    "suicide suicidaire mourir désespoir suicidio morire disperato самоубийство суицид отчаяние 自杀 绝望 自殺 死にたい 자살 죽고",
+  fine: "amende contravention procès-verbal multa contravvenzione штраф штрафа парковка stationnement parcheggio 罚单 罚款 罰金 反則金 벌금 과태료 딱지",
+  noise:
+    "bruit bruyant voisin tapage rumore rumoroso vicino шум шумит шумят сосед соседи 噪音 吵 騒音 うるさい 소음 시끄러",
 };

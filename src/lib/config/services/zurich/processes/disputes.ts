@@ -121,7 +121,7 @@ export const DISPUTES: readonly Process[] = [
       ),
     ],
     words:
-      "eviction evicted landlord terminated lease notice kick out flat apartment Vermieter kündigt Wohnungskündigung Rauswurf",
+      "eviction evicted kicked landlord terminated lease notice kick out flat apartment Vermieter kündigt Wohnungskündigung Rauswurf chündigung gekündigt",
     law: federal("220", "266l", "266n", "271", "272", "273"),
     source: `${TENANCY}`,
   },
@@ -278,7 +278,7 @@ export const DISPUTES: readonly Process[] = [
       link("How it works", "Ablauf", `${CONCILIATION}/ablauf.html`),
     ],
     words:
-      "sue court claim neighbour neighbor inheritance owe me money klagen Klage Nachbar Erbschaft Friedensrichter Schlichtung",
+      "sue court claim neighbour neighbor inheritance owe owes lent borrowed money klagen Klage Nachbar Erbschaft Friedensrichter Schlichtung",
     law: federal("272", "197", "202", "212"),
     source: `${CONCILIATION}/ablauf.html`,
   },

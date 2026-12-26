@@ -545,6 +545,587 @@
     "planned": "Previsto",
     "researched": "Ricercato, non ancora caricato"
   },
+  "Capabilities": {
+    "founding": {
+      "name": "Fondare un'organizzazione",
+      "body": "Chiunque acceda, con un'e-mail o un account OrangeCat, può fondarne una in un minuto e prendere il primo seggio."
+    },
+    "proposalsAndVotes": {
+      "name": "Proposte e votazioni",
+      "body": "I membri propongono in parole semplici e votano con un clic; possono cambiare il voto finché la votazione non si chiude."
+    },
+    "countingMethods": {
+      "name": "Sei modi di contare",
+      "body": "Sì o no, consenso, approvazione, punti, punteggi e scelta per classifica: si sceglie per ogni decisione."
+    },
+    "ruleTemplates": {
+      "name": "Modelli di regole",
+      "body": "Cinque serie di regole già pronte (Comune, associazione, cooperativa, collettivo, consiglio d'amministrazione) da cui partire."
+    },
+    "publicRecord": {
+      "name": "Un registro che può solo crescere",
+      "body": "Ogni passo è scritto una volta e pubblicato; ogni decisione arriva con tutto il necessario per ricontarla."
+    },
+    "signedVotes": {
+      "name": "Voti firmati",
+      "body": "I membri che lo desiderano possono firmare con la propria chiave, così chiunque può ricontare senza doversi fidare di Solon."
+    },
+    "treasuryWatch": {
+      "name": "Conti aperti",
+      "body": "Registrate gli indirizzi Bitcoin del gruppo e ogni membro vede il saldo, letto direttamente dalla blockchain."
+    },
+    "languages": {
+      "name": "Otto lingue",
+      "body": "Inglese, tedesco, francese, italiano, russo, cinese, giapponese e coreano."
+    },
+    "governanceAgent": {
+      "name": "L'agente di governance",
+      "body": "Non ancora realizzato. Redigerà proposte, terrà informati i membri e confronterà le spese con le decisioni."
+    },
+    "admissionByVote": {
+      "name": "Ammissione per votazione",
+      "body": "Qualcuno chiede di aderire; decidono i membri e il registro mostra chi ha ammesso chi."
+    },
+    "charterByVote": {
+      "name": "Regole che si cambiano votando",
+      "body": "Il regolamento del gruppo (chi vota su cosa, con quale maggioranza) si modifica con le votazioni del gruppo stesso."
+    },
+    "mandates": {
+      "name": "Decisioni che si attuano da sé",
+      "body": "Una decisione trasmette un'istruzione firmata a OrangeCat (denaro) o Loki (lavoro), e il loro rapporto torna nel registro."
+    },
+    "bankLedger": {
+      "name": "Conti bancari, non solo Bitcoin",
+      "body": "Importate gli estratti bancari, così ogni pagamento viene confrontato con la decisione che lo ha autorizzato."
+    },
+    "passkeys": {
+      "name": "Passkey",
+      "body": "Firmate un voto con il volto o l'impronta digitale: una prova crittografica senza portafoglio."
+    },
+    "federation": {
+      "name": "Gruppi di gruppi",
+      "body": "Le organizzazioni aderiscono come membri a una più grande, e ciascuna vota secondo la propria decisione interna."
+    },
+    "exportAndFork": {
+      "name": "Andarsene con il proprio registro",
+      "body": "Esportate l'intera cronologia firmata e portatela su un altro server, dove può essere verificata di nuovo."
+    }
+  },
+  "UseCases": {
+    "index": {
+      "metaTitle": "Casi d'uso — Solon",
+      "metaDescription": "Come Solon serve aziende, villaggi e comuni, associazioni e cooperative, comunità e stati in rete.",
+      "kicker": "Casi d'uso",
+      "title": "Ogni tipo di gruppo decide.",
+      "lede": "Le regole cambiano; i problemi sono gli stessi. Scelga il tipo di gruppo che è il Suo.",
+      "more": "Leggi di più"
+    },
+    "common": {
+      "problems": "Cosa non funziona oggi",
+      "how": "Come aiuta Solon",
+      "examples": "Decisioni che gruppi come il Suo prendono",
+      "rules": "Da dove cominciare",
+      "rulesBody": "Il modello di regole di Solon per questo tipo di gruppo stabilisce chi può votare su cosa, come si contano i voti e quanti devono essere d'accordo. È un punto di partenza: il Suo gruppo lo modifica votando.",
+      "rulesLink": "Confrontare i modelli",
+      "status": "Cosa funziona oggi",
+      "deeper": "Come funziona nel dettaglio",
+      "technical": "Riferimento tecnico",
+      "cta": "Ci parli del Suo gruppo",
+      "ctaOwn": "Iniziare da soli"
+    },
+    "companies": {
+      "metaTitle": "Solon per le aziende",
+      "kicker": "Per le aziende",
+      "title": "Decisioni del consiglio con un registro che nessuno può modificare di nascosto.",
+      "lede": "Dal primo consiglio di una start-up alle votazioni degli azionisti: risoluzioni proposte apertamente, contate secondo le regole dei Suoi statuti, conservate in un registro che ogni amministratore può controllare.",
+      "problems": {
+        "p1": {
+          "title": "Deciso nei corridoi",
+          "body": "La vera decisione avviene prima della riunione; il verbale registra qualcosa di più ordinato."
+        },
+        "p2": {
+          "title": "Verbali che nessuno può controllare",
+          "body": "Chi ha votato come si trova negli appunti di una sola persona, scritti a posteriori."
+        },
+        "p3": {
+          "title": "Risoluzioni per circolazione via e-mail",
+          "body": "Firme sparse in vari thread, e nessun unico posto che dica che cosa è stato deciso."
+        }
+      },
+      "how": {
+        "h1": {
+          "title": "Risoluzioni in parole semplici",
+          "body": "Ogni proposta dice esattamente cosa cambia (un bilancio, un'assunzione, una direttiva) prima che qualcuno voti."
+        },
+        "h2": {
+          "title": "I Suoi statuti, applicati",
+          "body": "Quorum, maggioranze e chi può votare su cosa seguono le regole che stabilite, ogni volta allo stesso modo."
+        },
+        "h3": {
+          "title": "Voti che si possono dimostrare",
+          "body": "Gli amministratori possono firmare un voto con la propria chiave, così il risultato regge senza doversi fidare di una singola persona."
+        },
+        "h4": {
+          "title": "Il registro, conservato",
+          "body": "Ogni risoluzione e ogni voto finiscono in un registro che può solo crescere, pronto per il revisore."
+        }
+      },
+      "examples": {
+        "e1": "Approvare il bilancio preventivo annuale",
+        "e2": "Nominare un nuovo direttore generale",
+        "e3": "Adottare una direttiva sulle spese con limiti per persona",
+        "e4": "Autorizzare un aumento di capitale"
+      },
+      "deeper": {
+        "p1": "Solon registra ogni risoluzione come proposta con una categoria (direttiva, spesa, adesione…). Aprire una votazione congela le regole applicabili (chi può votare, la soglia, il quorum), così una successiva modifica delle regole non può toccare una decisione passata.",
+        "p2": "Ogni voto registra come è stato provato: un clic di un amministratore che ha effettuato l'accesso (registro di Solon), o una firma con la chiave dell'amministratore (chiunque può verificarla). Solon non sostituisce i Suoi obblighi legali: dove la legge richiede una risoluzione firmata su carta, Solon è il registro che la sostiene, non un sostituto."
+      }
+    },
+    "towns": {
+      "metaTitle": "Solon per villaggi e comuni",
+      "kicker": "Per villaggi e comuni",
+      "title": "Un'assemblea a cui chiunque può partecipare. Un bilancio che chiunque può leggere.",
+      "lede": "La Landsgemeinde funziona perché tutti sono in piazza. Solon porta la piazza online: per i residenti in sala, a casa o all'estero.",
+      "problems": {
+        "p1": {
+          "title": "Solo alcuni possono venire",
+          "body": "Le assemblee serali selezionano chi può esserci, non chi è toccato dalle decisioni."
+        },
+        "p2": {
+          "title": "Bilanci che nessuno riesce a seguire",
+          "body": "Le cifre arrivano in PDF; dove sia finito il denaro, chi lo sa."
+        },
+        "p3": {
+          "title": "Proposte perse in commissione",
+          "body": "L'idea di un residente sparisce tra la riunione e il verbale."
+        }
+      },
+      "how": {
+        "h1": {
+          "title": "Chiunque può proporre",
+          "body": "I residenti con un seggio mettono una questione a registro, come ogni cittadino di Glarona può fare dall'assemblea."
+        },
+        "h2": {
+          "title": "Votare da ovunque",
+          "body": "Un clic da casa, accanto al voto in sala; ogni scheda contata secondo le stesse regole."
+        },
+        "h3": {
+          "title": "Conti aperti",
+          "body": "Registrate i conti della comunità e ogni residente vede lo stesso saldo."
+        },
+        "h4": {
+          "title": "Nella vostra lingua",
+          "body": "Proposte e risultati nelle lingue parlate dai residenti."
+        }
+      },
+      "examples": {
+        "e1": "Adottare il bilancio preventivo dell'anno prossimo",
+        "e2": "Scegliere tra tre progetti per l'edificio scolastico",
+        "e3": "Stabilire le regole per la sala comunale",
+        "e4": "Fondere due commissioni"
+      },
+      "deeper": {
+        "p1": "Il modello per i Comuni conta le domande sì/no a maggioranza semplice con un quorum, e usa il voto per classifica o per approvazione quando ci sono più opzioni, dove una maggioranza semplice può far vincere l'opzione che la maggior parte mette all'ultimo posto (vedi la pagina sul conteggio).",
+        "p2": "Solon non sostituisce il diritto a cui risponde il Suo Comune. Dove il diritto cantonale o federale stabilisce come si deve votare, Solon gestisce la consultazione, il registro e i conti attorno, e la votazione ufficiale resta dove la legge la colloca."
+      }
+    },
+    "associations": {
+      "metaTitle": "Solon per associazioni e cooperative",
+      "kicker": "Per associazioni e cooperative",
+      "title": "L'assemblea generale fatta bene, con la metà del lavoro.",
+      "lede": "Club, associazioni e cooperative vivono di volontari. Solon si occupa delle scartoffie: la votazione, il conteggio e il registro.",
+      "problems": {
+        "p1": {
+          "title": "La riunione a cui nessuno va",
+          "body": "Il quorum non è raggiunto, la votazione è rinviata e il comitato decide da solo."
+        },
+        "p2": {
+          "title": "Il verbale settimane dopo",
+          "body": "Scritto a memoria da un volontario che preferirebbe fare qualsiasi altra cosa."
+        },
+        "p3": {
+          "title": "Chi è davvero membro?",
+          "body": "L'elenco vive in un foglio di calcolo e nessuno è sicuro che sia aggiornato."
+        }
+      },
+      "how": {
+        "h1": {
+          "title": "I vostri statuti come regole",
+          "body": "Partite dal modello per associazioni e stabilite i vostri quorum e le vostre maggioranze."
+        },
+        "h2": {
+          "title": "I membri votano da casa",
+          "body": "La riunione si svolge in sala e online allo stesso tempo; ogni voto è contato."
+        },
+        "h3": {
+          "title": "A registro mentre succede",
+          "body": "Ogni proposta e ogni risultato sono nel registro nel momento in cui sono decisi."
+        },
+        "h4": {
+          "title": "Un elenco dei membri affidabile",
+          "body": "Un seggio per membro, e un registro chiaro di chi ha aderito e quando."
+        }
+      },
+      "examples": {
+        "e1": "Eleggere il comitato",
+        "e2": "Approvare i conti annuali",
+        "e3": "Cambiare la quota sociale",
+        "e4": "Modificare gli statuti"
+      },
+      "deeper": {
+        "p1": "Il modello per associazioni segue la struttura dell'associazione svizzera (art. 60 segg. CC): l'assemblea generale come organo supremo, maggioranze semplici per gli affari ordinari e una soglia più alta per modificare gli statuti.",
+        "p2": "Che una votazione tenuta su Solon soddisfi i vostri statuti e la legge dipende da ciò che gli statuti permettono: molti ammettono il voto scritto o elettronico, alcuni no. Esamineremo i vostri con voi prima della prima vera decisione."
+      }
+    },
+    "communities": {
+      "metaTitle": "Solon per le comunità",
+      "kicker": "Per le comunità",
+      "title": "Regole eque e un registro aperto fin dal primo giorno.",
+      "lede": "Gruppi online, abitazioni condivise, progetti open source, collettivi: gruppi che si formano in fretta e devono decidere insieme prima che qualcuno abbia scritto qualcosa.",
+      "problems": {
+        "p1": {
+          "title": "I fondatori decidono tutto",
+          "body": "Nessuno lo voleva, ma non ci sono mai state altre regole."
+        },
+        "p2": {
+          "title": "Vince la voce più forte",
+          "body": "Un thread in chat non è una votazione; chi scrive di più detta la direzione."
+        },
+        "p3": {
+          "title": "Nessun modo di andarsene bene",
+          "body": "Quando i membri sono in disaccordo, le sole scelte sono tacere o andarsene senza nulla."
+        }
+      },
+      "how": {
+        "h1": {
+          "title": "Si parte in un minuto",
+          "body": "Fondate l'organizzazione, prendete il primo seggio, invitate gli altri."
+        },
+        "h2": {
+          "title": "Scegliete come contare",
+          "body": "Consenso per un piccolo gruppo di lavoro, voto per approvazione o per classifica quando ci sono molte opzioni."
+        },
+        "h3": {
+          "title": "Cambiate le vostre regole",
+          "body": "Man mano che il gruppo cresce, cambia le proprie regole votando, con tutto a registro."
+        },
+        "h4": {
+          "title": "Portate con voi la vostra storia",
+          "body": "Il registro appartiene al gruppo e ogni decisione che contiene si può leggere. Portarne una copia completa altrove è in programma."
+        }
+      },
+      "examples": {
+        "e1": "Adottare un codice di condotta",
+        "e2": "Scegliere dove incontrarsi di persona l'anno prossimo",
+        "e3": "Ripartire un piccolo fondo",
+        "e4": "Ammettere un nuovo membro"
+      },
+      "deeper": {
+        "p1": "Il modello per collettivi privilegia le decisioni per consenso (una proposta passa se nessuno solleva un'obiezione motivata), adatte a piccoli gruppi che lavorano a stretto contatto. Crescendo, il gruppo può passare al voto a maggioranza o per classifica modificando le proprie regole.",
+        "p2": "Poter uscire conta quanto avere voce. Il registro di Solon è concepito perché un gruppo, o un membro, possa portare altrove la propria cronologia firmata e farla verificare di nuovo senza Solon."
+      }
+    },
+    "networkStates": {
+      "metaTitle": "Solon per gli stati in rete",
+      "kicker": "Per gli stati in rete",
+      "title": "Un'infrastruttura di governance per un nuovo tipo di Paese.",
+      "lede": "Uno stato in rete nasce come comunità online e cresce verso il territorio e il riconoscimento. Ogni passo di quel percorso è un problema di governance. Solon è costruito per accompagnarlo dal primo membro in poi.",
+      "definition": {
+        "title": "Che cos'è uno stato in rete",
+        "quote": "Uno stato in rete è una comunità online fortemente allineata, capace di azione collettiva, che finanzia collettivamente territori in tutto il mondo e finisce per ottenere il riconoscimento diplomatico degli Stati preesistenti.",
+        "cite": "Balaji Srinivasan, «The Network State» (2022)",
+        "body": "Il percorso di Srinivasan va da una società startup a un'unione in rete fino a uno stato in rete: «prima il cloud, il territorio per ultimo, ma non mai». Nessuno stato in rete è stato ancora riconosciuto. Ciò che esiste oggi sono le prime fasi, ed è proprio lì che la governance decide se una comunità resta unita.",
+        "stance": "Solon non prende posizione sulla causa di nessuna comunità. È un'infrastruttura neutrale: lo stesso motore di regole e lo stesso registro aperto per qualsiasi gruppo che voglia governarsi."
+      },
+      "path": {
+        "title": "Il percorso, e cosa serve a ogni passo",
+        "s1": {
+          "step": "Fondare una società startup",
+          "needs": "Un atto di fondazione a registro e un ruolo dei membri.",
+          "solon": "Fondate l'organizzazione e prendete il primo seggio; ogni ammissione successiva è nel registro."
+        },
+        "s2": {
+          "step": "Organizzarsi per l'azione collettiva",
+          "needs": "Un modo di decidere insieme di cui i membri si fidino.",
+          "solon": "Proposte, votazioni e metodi di conteggio che la comunità sceglie, e che può cambiare votando."
+        },
+        "s3": {
+          "step": "Costruire fiducia offline e un'economia online",
+          "needs": "Conti aperti e denaro che si muove senza banca.",
+          "solon": "Casse aperte su Solon; pagamenti e finanziamenti tramite OrangeCat."
+        },
+        "s4": {
+          "step": "Finanziare collettivamente luoghi fisici",
+          "needs": "Denaro messo in comune, speso solo come i membri hanno deciso.",
+          "solon": "Spese decise per votazione, eseguite tramite OrangeCat, con le ricevute a registro."
+        },
+        "s5": {
+          "step": "Collegarli in un arcipelago",
+          "needs": "Gruppi locali che si governano da sé e decidono alcune cose insieme.",
+          "solon": "Gruppi di gruppi: ogni luogo ha la propria organizzazione, e tutte sono membri di una più grande."
+        },
+        "s6": {
+          "step": "Fare un censimento on-chain",
+          "needs": "Un conteggio dei membri che chiunque può verificare.",
+          "solon": "Un ruolo firmato: i membri che firmano il proprio seggio possono essere contati senza doversi fidare di un funzionario."
+        },
+        "s7": {
+          "step": "Cercare il riconoscimento",
+          "needs": "La prova di un autogoverno legittimo e responsabile.",
+          "solon": "Anni di decisioni che chiunque può ricontare. Il riconoscimento è politico; il registro è il modo in cui una comunità si guadagna il dialogo."
+        }
+      },
+      "deeper": {
+        "p1": "La definizione di Srinivasan comprende «un governo consensuale limitato da un contratto sociale intelligente». L'approccio di Solon a questa formula è volutamente semplice: le regole sono dati che i membri possono leggere e modificare votando, ogni decisione è pubblicata con le prove per ricontarla, e gli esecutori (denaro e lavoro) agiscono solo su una decisione verificata.",
+        "p2": "Due cautele tratte dalla storia. Una maggioranza può decidere ingiustamente chi conta (l'assemblea di Appenzello Interno ha negato il voto alle donne finché un tribunale federale è intervenuto nel 1990), perciò le decisioni sull'adesione sono riservate alle persone e registrate per intero. E il software non è sovranità: Solon può rendere una comunità leggibile e responsabile; non può spostare un confine."
+      }
+    },
+    "compare": {
+      "title": "Come Solon cambia secondo il gruppo",
+      "lede": "Lo stesso motore; impostazioni di base diverse. Ogni impostazione è un punto di partenza che il Suo gruppo cambia votando.",
+      "rows": {
+        "who": "Chi decide",
+        "typical": "Decisioni tipiche",
+        "count": "Come si contano i voti",
+        "money": "Denaro",
+        "law": "Il diritto intorno"
+      },
+      "companies": {
+        "who": "Amministratori e azionisti, ponderati secondo le azioni dove gli statuti lo prevedono",
+        "typical": "Bilanci, nomine, direttive, capitale",
+        "count": "Maggioranze e quorum dei vostri statuti",
+        "money": "Conti aziendali, rendicontati rispetto alle decisioni",
+        "law": "Il diritto societario e i vostri statuti; Solon è il registro che sostiene le vostre risoluzioni"
+      },
+      "towns": {
+        "who": "Ogni residente con un seggio",
+        "typical": "Bilanci, regole locali, progetti edilizi",
+        "count": "Maggioranza con un quorum; scelta per classifica tra più opzioni",
+        "money": "I conti della comunità, aperti a ogni residente",
+        "law": "Il diritto comunale e cantonale decide il voto ufficiale; Solon gestisce la consultazione e i conti"
+      },
+      "associations": {
+        "who": "I membri, un seggio ciascuno",
+        "typical": "Elezioni del comitato, conti, quote, statuti",
+        "count": "Maggioranza semplice; una soglia più alta per gli statuti",
+        "money": "I conti dell'associazione, approvati dall'assemblea generale",
+        "law": "I vostri statuti e il diritto delle associazioni (in Svizzera art. 60 segg. CC)"
+      },
+      "communities": {
+        "who": "I membri, un seggio ciascuno",
+        "typical": "Codici di condotta, fondi comuni, ammissioni",
+        "count": "Consenso per piccoli gruppi di lavoro; approvazione o scelta per classifica quando si cresce",
+        "money": "Un fondo comune, aperto a tutti i membri",
+        "law": "Di solito informale; decidete voi se e quando diventare un ente giuridico"
+      },
+      "networkStates": {
+        "who": "Membri in tutto il mondo, e anche ogni luogo si governa",
+        "typical": "Ammissioni, finanziamento collettivo, luoghi da costruire, la costituzione",
+        "count": "Scelto dalla comunità e modificato per votazione; voti firmati per ciò che conta di più",
+        "money": "Casse aperte e finanziamento collettivo tramite OrangeCat",
+        "law": "Ogni membro continua a vivere sotto il diritto del proprio luogo; il riconoscimento è un percorso politico"
+      }
+    }
+  },
+  "Ideas": {
+    "metaTitle": "Le idee dietro Solon",
+    "metaDescription": "Solon poggia su idee antiche (diritto pubblico, assemblee aperte, conteggio equo, beni comuni, uscita e voce) e su idee nuove come lo stato in rete.",
+    "kicker": "L'arte e la scienza del governare",
+    "title": "Le idee dietro Solon",
+    "lede": "Qui non c'è nulla di nuovo, ed è questo il punto. Da migliaia di anni le persone cercano di capire come decidere insieme: nelle piazze, nei mercati e, di recente, in registri pubblici e codice aperto. Solon è costruito su ciò che hanno imparato.",
+    "meaning": "Cosa ne trae Solon",
+    "source": "Fonte",
+    "solon": {
+      "era": "Atene, circa 594 a.C.",
+      "title": "Solon: leggi che chiunque può leggere",
+      "story": "Solon di Atene, da cui questo progetto prende il nome, riformò le leggi di una città sull'orlo della guerra civile. Secondo le fonti antiche liberò gli ateniesi ridotti in schiavitù per debiti e fece scrivere le leggi su tavole di legno esposte in pubblico, dove chiunque poteva leggerle. Poi lasciò la città per dieci anni, perché nessuno potesse fare pressione su di lui per cambiarle.",
+      "meaning": "Le regole devono poter essere lette da chi ne è vincolato, e anche chi le scrive deve esserne vincolato.",
+      "note": "Le nostre fonti su Solon sono tarde e incomplete; gli storici discutono ancora i dettagli."
+    },
+    "landsgemeinde": {
+      "era": "Svizzera, dal 1387",
+      "title": "La Landsgemeinde: tutta la comunità in una piazza",
+      "story": "A Glarona i cittadini si riuniscono all'aperto per fare le proprie leggi almeno dal 1387. Il giorno stesso chiunque può parlare e proporre una modifica: nel 2006 l'emendamento di un cittadino presentato dall'assemblea ha fuso venticinque Comuni in tre, andando più lontano di quanto avesse proposto il governo. Nel 2007 Glarona è diventato il primo Cantone svizzero a lasciar votare i sedicenni sulle questioni cantonali.",
+      "story2": "Appenzello Interno tiene la propria assemblea l'ultima domenica di aprile, dove gli uomini possono ancora mostrare la spada invece della carta di voto. È anche il monito: la sua assemblea ha respinto il diritto di voto delle donne fino al 1990, quando il Tribunale federale ha stabilito che escludere le donne violava la costituzione. Le donne vi votarono per la prima volta nel 1991.",
+      "meaning": "Le assemblee aperte funzionano. E la prima domanda di ogni gruppo (chi conta?) è troppo importante per lasciarla a una maggioranza semplice. Su Solon le decisioni sull'adesione sono riservate alle persone e registrate per intero.",
+      "caption": "Una Landsgemeinde alla fine del Settecento (Museum Appenzell)."
+    },
+    "counting": {
+      "era": "1785 e 1951",
+      "title": "Condorcet e Arrow: il conteggio non è mai neutrale",
+      "story": "Nel 1785 il marchese di Condorcet dimostrò che un gruppo può preferire A a B, B a C e C ad A, anche quando le preferenze di ogni membro sono perfettamente coerenti. Nel 1951 Kenneth Arrow provò che con tre o più opzioni nessuna regola di voto per classifica soddisfa tutte insieme un breve elenco di condizioni di equità ragionevoli.",
+      "meaning": "Come si conta è una scelta, e cambia il risultato. Solon offre sei metodi, mostra cosa fa ciascuno e registra quale è stato usato per ogni decisione.",
+      "note": "Il teorema di Arrow riguarda i metodi per classifica; i metodi a punteggio non rientrano nelle sue condizioni. Non significa che nessuna votazione possa essere equa."
+    },
+    "ledger": {
+      "era": "2008",
+      "title": "Un registro pubblico: verificare, non fidarsi",
+      "story": "Il 31 ottobre 2008 qualcuno che si firmava Satoshi Nakamoto pubblicò un documento di nove pagine che descriveva un denaro elettronico senza terze parti di fiducia. Ogni transazione entra in un unico registro pubblico che può solo crescere; ogni blocco porta l'hash del blocco precedente, perciò riscrivere il passato significa rifare tutto il lavoro compiuto da allora. La rete partì il 3 gennaio 2009. Nessuno deve fidarsi di chi tiene il registro: chiunque può controllarlo.",
+      "meaning": "Un voto firmato con una chiave Bitcoin viene pubblicato con la sua firma, così chiunque può ricontare una decisione senza fidarsi di Solon, e ogni copia di una legge conservata da Solon porta l'hash del testo dell'editore. In seguito: concatenare l'intero registro e ancorarlo a Bitcoin, perché nulla possa essere omesso di nascosto.",
+      "note": "Solon usa il modo di Bitcoin per firmare un messaggio; non detiene né monete né chiavi."
+    },
+    "openSource": {
+      "era": "1983 e 2005",
+      "title": "Le regole come open source",
+      "story": "Nel 1983 Richard Stallman annunciò il progetto GNU, e con esso l'idea che chiunque possa leggere, copiare, modificare e condividere le regole che un programma segue. Nel 2005 git rese ogni modifica di un testo un passo registrato che si può confrontare e annullare, e ogni copia un fork completo che può andare per la sua strada o essere di nuovo integrato. Milioni di persone oggi scrivono regole insieme in questo modo, e la maggior parte non si è mai incontrata.",
+      "meaning": "Una legge in Solon è un testo con una storia, non un PDF: ogni versione, cosa è cambiato e l'hash che lo prova. In seguito: proporre una modifica di qualsiasi articolo come redline leggibile da chiunque e fare il fork dell'intero regolamento di un gruppo in un nuovo gruppo."
+    },
+    "ostrom": {
+      "era": "Premio Nobel, 2009",
+      "title": "Elinor Ostrom: le comunità possono governare i propri beni comuni",
+      "story": "Elinor Ostrom studiò pescherie, foreste e sistemi d'irrigazione che le comunità avevano gestito bene per generazioni, senza che lo Stato o il mercato prendessero il sopravvento. Individuò otto principi di progettazione che avevano in comune: confini chiari; regole adatte alle condizioni locali; chi è toccato partecipa a fare le regole; sorveglianza; sanzioni graduali; modi per risolvere i conflitti; riconoscimento esterno del diritto di organizzarsi; e livelli annidati per i sistemi più grandi.",
+      "meaning": "Questi principi sono la lista di controllo di Solon: un ruolo chiaro dei membri, regole che il gruppo scrive e cambia da sé, un registro pubblico che chiunque può sorvegliare e, ancora da costruire, sanzioni graduali, risoluzione delle controversie e gruppi di gruppi.",
+      "note": "L'avvertimento della stessa Ostrom: non esistono panacee. Principi, non una ricetta."
+    },
+    "exit": {
+      "era": "1956 e 1970",
+      "title": "Uscita e voce",
+      "story": "Albert Hirschman osservò che i membri di un'organizzazione in declino hanno due reazioni: andarsene (uscita) o far sentire la propria opinione (voce), e che la lealtà ritarda l'uscita e dà alla voce il tempo di agire. Charles Tiebout modellò persone che scelgono tra governi locali come scelgono tra beni, un'idea spesso riassunta come «votare con i piedi».",
+      "meaning": "La voce ha bisogno di un luogo dove essere ascoltata, e l'uscita deve restare possibile. Solon dà ai membri un voto a registro, ed è concepito perché un membro o un intero gruppo possa andarsene con la propria storia.",
+      "note": "Il modello di Tiebout presuppone che le persone possano spostarsi liberamente e senza costi; la vita reale è più difficile, ed è per questo che l'uscita va progettata."
+    },
+    "panarchy": {
+      "era": "1860 e 1974",
+      "title": "Panarchia e la cornice per le utopie",
+      "story": "Nel 1860 il botanico belga Paul-Émile de Puydt propose che le persone potessero scegliere il proprio governo come si sceglie un assicuratore, senza cambiare casa. Un secolo dopo il filosofo Robert Nozick descrisse lo stato minimo come «una cornice per le utopie»: un luogo in cui le persone formano e lasciano comunità di loro ideazione.",
+      "meaning": "Solon non prende posizione su quali regole siano le migliori. È un'infrastruttura per qualsiasi regola un gruppo scelga: consenso o maggioranza, assemblea o consiglio."
+    },
+    "polycentric": {
+      "era": "Dal 930 a oggi",
+      "title": "Diritto policentrico: più di un ordinamento giuridico alla volta",
+      "story": "Per secoli i mercanti di tutta Europa risolsero le loro controversie secondo il diritto mercantile, regole che si davano e applicavano tra loro accanto al diritto di re e città. L'Islanda medievale, dal 930 al 1262, aveva tribunali e leggi ma nessun re e nessun esecutivo, e un uomo libero poteva scegliere quale capo lo rappresentasse e cambiare idea. Negli anni 1970 Murray Rothbard e David Friedman sostennero che il diritto stesso potrebbe essere fornito da prestatori concorrenti tra cui le persone scelgono.",
+      "meaning": "Solon non decide quanto governo sia giusto. Un gruppo può scegliere un coordinamento forte o quasi nullo, un comune o un'azienda; ciò a cui Solon tiene è che le regole siano pubbliche e che i membri possano andarsene.",
+      "note": "Gli storici discutono quanto il diritto mercantile fosse indipendente dai tribunali regi, e anche la lettura che Friedman dà dell'Islanda è contestata."
+    },
+    "charterCities": {
+      "era": "2009",
+      "title": "Città con uno statuto proprio: le nuove regole richiedono fiducia",
+      "story": "L'economista Paul Romer propose di costruire nuove città con nuovi statuti (regole diverse, scelte in anticipo), a cui le persone potessero aderire trasferendovisi. I primi tentativi mostrarono quanto dipenda dalla legittimità: in Honduras Romer si dimise nel 2012 dalla commissione di trasparenza del progetto, dopo che erano stati firmati accordi senza di essa.",
+      "meaning": "Le nuove regole funzionano solo se chi vi è soggetto può vedere come sono fatte e applicate. La trasparenza non è una funzionalità; è la condizione."
+    },
+    "networkState": {
+      "era": "2022",
+      "title": "Lo stato in rete",
+      "story": "The Network State di Balaji Srinivasan descrive comunità che si formano online intorno a uno scopo condiviso, si organizzano per l'azione collettiva, finanziano collettivamente territori in tutto il mondo e cercano il riconoscimento diplomatico: prima il cloud, il territorio per ultimo.",
+      "meaning": "Se le comunità saranno fondate online, hanno bisogno di governance fin dal primo giorno: un ruolo dei membri, regole, un registro e conti aperti. È questo che Solon è.",
+      "link": "Solon per gli stati in rete"
+    },
+    "closing": {
+      "title": "Cosa ne trae Solon nel complesso",
+      "t1": "Regole che chiunque può leggere, copiare con un fork e cambiare votando.",
+      "t2": "Un conteggio scelto dal gruppo, applicato ogni volta allo stesso modo.",
+      "t3": "Un registro che può solo crescere e che chiunque può controllare.",
+      "t4": "L'adesione decisa dalle persone, mai per impostazione predefinita.",
+      "t5": "La porta resta aperta: si può andarsene con la propria storia."
+    }
+  },
+  "NewEra": {
+    "metaTitle": "Una nuova era per l'autogoverno — Solon",
+    "metaDescription": "Perché governarsi da sé è di nuovo possibile: crittografia, denaro aperto, IA, connessione, produzione locale ed energia, e ciò che la tecnologia ancora non può fare.",
+    "kicker": "Una nuova era",
+    "title": "Ciò che un tempo richiedeva un centro non lo richiede più.",
+    "lede": "Per gran parte della storia alcune cose richiedevano un'autorità centrale: tenere registri, custodire denaro, fare il lavoro, collegare le persone, fabbricare cose, produrre energia. Una dopo l'altra stanno diventando possibili alla scala di un paese, o di un gruppo sparso per il mondo. Quando queste funzioni non richiedono più un centro, non lo richiede nemmeno la governance.",
+    "changed": "Cosa è cambiato",
+    "means": "Cosa significa per il governare",
+    "limit": "Il limite",
+    "records": {
+      "title": "Registri",
+      "changed": "Le firme crittografiche e i registri pubblici permettono a chiunque di controllare un registro senza fidarsi di chi lo tiene.",
+      "means": "Un voto, un elenco dei membri o dei conti possono essere verificati da ogni membro, non solo da un funzionario.",
+      "limit": "Una firma prova chi ha deciso. Non può provare che la decisione sia stata saggia."
+    },
+    "money": {
+      "title": "Denaro",
+      "changed": "Bitcoin e la rete Lightning permettono a un gruppo di custodire e spostare denaro senza chiedere a una banca.",
+      "means": "Una comunità può tenere la propria cassa alla luce del sole e pagare direttamente, tramite OrangeCat, solo come i membri hanno deciso.",
+      "limit": "Le imposte e le leggi del luogo in cui vive continuano a valere. Il denaro aperto non è un modo per aggirarle."
+    },
+    "work": {
+      "title": "Lavoro",
+      "changed": "Gli agenti di IA possono redigere, tradurre, riassumere e controllare: il lavoro d'ufficio che prima richiedeva un ufficio.",
+      "means": "Un piccolo gruppo può gestire la propria governance per bene senza personale pagato; gli agenti di Loki e le persone eseguono le decisioni.",
+      "limit": "Gli agenti propongono; le persone decidono. Alcune decisioni (chi ne fa parte e le regole stesse) sono riservate alle persone."
+    },
+    "connection": {
+      "title": "Connessione",
+      "changed": "I telefoni e internet satellitare arrivano quasi ovunque: un villaggio di montagna, una nave, un altro continente.",
+      "means": "Un'assemblea non richiede più che tutti siano nella stessa sala. I membri possono partecipare da dove si trovano.",
+      "limit": "Poter votare non equivale a partecipare. Un buon design deve comunque rendere facile la partecipazione."
+    },
+    "making": {
+      "title": "Produzione",
+      "changed": "La stampa 3D e la manifattura su piccola scala avvicinano parte della produzione a dove vivono le persone.",
+      "means": "Le comunità possono produrre in loco una parte maggiore di ciò che serve loro, e decidere insieme cosa produrre.",
+      "limit": "La maggior parte delle cose è ancora prodotta in grandi fabbriche, e lo sarà a lungo."
+    },
+    "energy": {
+      "title": "Energia",
+      "changed": "Il solare locale e le batterie sono già comuni. I piccoli reattori modulari promettono un'energia nucleare compatta: due producono oggi elettricità commerciale (in Russia e in Cina); le prime unità occidentali sono in costruzione.",
+      "means": "Le comunità possono gestire una parte maggiore della propria energia, e dovranno governarla insieme.",
+      "limit": "I piccoli reattori non sono ancora collaudati su larga scala né a buon mercato. È una direzione, non un traguardo raggiunto."
+    },
+    "choose": {
+      "title": "Scegliere le proprie regole",
+      "body": "Se le funzioni non richiedono più un centro, le regole possono essere scelte da chi vi è soggetto, con la facilità con cui si entra in un club e l'apertura di una Landsgemeinde. Consenso o maggioranza, assemblea o consiglio, un villaggio o una rete sparsa su più continenti: Solon fornisce l'infrastruttura, non l'ideologia."
+    },
+    "cannot": {
+      "title": "Cosa la tecnologia non può fare",
+      "c1": "Non può concedere sovranità. Il riconoscimento è un fatto politico, da guadagnarsi presso persone e governi.",
+      "c2": "Non sostituisce il diritto del luogo in cui vive. Le imposte dovute sono dovute.",
+      "c3": "Non può rendere saggia una decisione: può solo renderla visibile, equa da contare e possibile da controllare.",
+      "c4": "Non può far partecipare le persone. Il design può renderlo più facile; il resto spetta al gruppo."
+    },
+    "links": {
+      "platform": "Come lavorano insieme Solon, OrangeCat e Loki",
+      "networkStates": "Solon per gli stati in rete"
+    }
+  },
+  "Platform": {
+    "metaTitle": "Piattaforma — Solon, OrangeCat e Loki",
+    "metaDescription": "Un account, tre compiti: Solon decide, OrangeCat custodisce e sposta il denaro, Loki svolge il lavoro.",
+    "kicker": "Piattaforma",
+    "title": "Un account. Tre compiti.",
+    "lede": "Solon decide. OrangeCat custodisce e sposta il denaro. Loki svolge il lavoro. Ognuno fa una cosa, e ognuno controlla gli altri.",
+    "solon": {
+      "name": "Solon",
+      "role": "Decide",
+      "body": "Proposte, votazioni, regole e registro. Nulla accade al denaro o al lavoro del gruppo che non sia stato deciso qui."
+    },
+    "orangecat": {
+      "name": "OrangeCat",
+      "role": "Custodisce e sposta il denaro",
+      "body": "Portafogli, pagamenti e finanziamenti per persone e gruppi. Sposta il denaro del gruppo solo come una decisione ha consentito."
+    },
+    "loki": {
+      "name": "Loki",
+      "role": "Svolge il lavoro",
+      "body": "Agenti di IA e persone che eseguono una decisione, e riportano ogni passo nel registro."
+    },
+    "story": {
+      "title": "Una decisione, dall'inizio alla fine",
+      "lede": "Un villaggio decide di riparare il tetto. È così che dovrebbe funzionare una volta collegati i prodotti.",
+      "s1": "Un residente propone la riparazione su Solon, con il preventivo allegato e l'importo indicato.",
+      "s2": "I residenti votano. Le regole scelte dal villaggio stabiliscono come si conta e quanti devono essere d'accordo.",
+      "s3": "La decisione va a OrangeCat, che paga il conciatetti dal conto del villaggio: esattamente l'importo deciso, e non di più.",
+      "s4": "Loki tiene il lavoro in carreggiata: scadenze, promemoria, foto del tetto finito.",
+      "s5": "Ogni passo viene riportato nel registro di Solon, dove ogni residente può vedere che è avvenuto come deciso."
+    },
+    "today": {
+      "title": "Cosa funziona oggi, e cosa viene dopo",
+      "body": "Oggi un solo account dà accesso a tutti e tre, e OrangeCat controlla già le decisioni di Solon prima di applicare uno dei propri limiti di spesa. Il passo successivo sono le decisioni che trasmettono un'istruzione firmata a OrangeCat e Loki, e ne ricevono il rapporto."
+    },
+    "deeper": {
+      "title": "Prove, non autorità",
+      "p1": "Nessun prodotto obbedisce semplicemente a un altro. Quando Solon pubblica una decisione, OrangeCat e Loki la ricontrollano ciascuno per conto proprio: le firme, chi aveva il diritto di votare, il conteggio e che il contenuto non sia stato modificato. Solo allora agiscono. Una decisione è una prova che possono verificare, non un ordine di cui devono fidarsi.",
+      "p2": "Questo conta quando qualcosa va storto. Se i server di Solon fossero compromessi, una decisione falsificata non supererebbe quei controlli. Se avvenisse un pagamento che nessuna decisione ha autorizzato, il registro mostrerebbe la lacuna."
+    },
+    "links": {
+      "security": "Sicurezza",
+      "api": "API e integrazione",
+      "orangecat": "Visita OrangeCat",
+      "loki": "Visita Loki"
+    }
+  },
   "Places": {
     "kicker": "{level} · {pack}",
     "metaTitle": "{name} · {level}, {pack}",
@@ -2920,6 +3501,104 @@
     "footer": "Solon resta gratuito da leggere. Se ti è utile, sostienilo con una donazione in Bitcoin tramite OrangeCat.",
     "button": "Sostieni Solon su OrangeCat"
   },
+  "Proposed": {
+    "index": {
+      "kicker": "Luoghi",
+      "title": "Luoghi proposti",
+      "intro": "Proposte perché un luogo si governi diversamente: come Stato a sé, come nuovo Stato all'interno del proprio Paese, oltre un confine spostato o con più competenze. Cosa è proposto, cosa è successo e la via ufficiale, ciascuno con la sua fonte.",
+      "world": "Tutti i luoghi",
+      "mapTitle": "Dove, in Europa",
+      "mapLabel": "Carta dell'Europa con le aree di tutti i luoghi proposti",
+      "mapNote": "Disegnata a partire dai contorni usati dal globo di Solon (Natural Earth 1:10m). Le proposte che si sovrappongono, come Veneto e Padania, sono disegnate una sopra l'altra.",
+      "trail": "Dove si trova",
+      "births": "Come è nato ogni Stato dal 1990, e quando è rimasto pacifico →"
+    },
+    "aim": {
+      "independence": "Indipendenza",
+      "new_state": "Un nuovo Stato all'interno del proprio Paese",
+      "join_state": "Lasciare uno Stato per un altro",
+      "move_border": "Un confine spostato",
+      "autonomy": "Più competenze all'interno del proprio Paese",
+      "cross_border_region": "Un'unica regione a cavallo di un confine"
+    },
+    "status": {
+      "open": "Proposto",
+      "achieved": "Realizzato"
+    },
+    "page": {
+      "metaTitle": "{name}, un luogo proposto — Solon",
+      "status": "Stato",
+      "latest": "Ultimo evento",
+      "events": "Eventi a registro",
+      "where": "Dove",
+      "mapLabel": "Carta di {name} nel Paese in cui si trova",
+      "record": "Cosa è successo",
+      "routes": "Vie ufficiali che un passo potrebbe seguire",
+      "related": "Proposte che si sovrappongono",
+      "partOf": "Parte di una proposta più ampia:",
+      "contains": "Comprende:",
+      "alternative": "In concorrenza con:",
+      "ranked": "Dove più proposte riguardano lo stesso luogo, Solon chiede a chi vi abita di metterle in ordine di preferenza e conta a parte i sostenitori di altrove.",
+      "parallelTitle": "Costruirlo ora, in parallelo",
+      "parallelBody": "Un gruppo fondato su Solon per questo luogo può fare, per chi vi partecipa, ciò che fa uno Stato: una costituzione e leggi, un ufficio statistico, registri, documenti a proprio nome, imposte accettate dai membri, un bilancio votato voce per voce. Nessuno è obbligato a partecipare, e chi vuole può farlo.",
+      "startGroup": "Fondare un gruppo per questo luogo",
+      "groupDescription": "Un gruppo che si organizza per la proposta: {name}.",
+      "places": "I luoghi che comprende",
+      "groupsTitle": "Gruppi che ci lavorano",
+      "noGroups": "Nessun gruppo è ancora stato fondato per questo. Il primo può essere il Suo.",
+      "groupCounts": "{members, plural, one {# membro} other {# membri}} · {open, plural, =0 {nessuna votazione aperta} one {# votazione aperta} other {# votazioni aperte}}",
+      "papersTitle": "Cosa dovrebbe regolare",
+      "papersBody": "Ogni separazione rimasta pacifica ha risposto alle stesse domande, di solito prima del voto. Ciascuna si apre accanto ai casi che vi hanno risposto.",
+      "rankIntro": "Queste proposte riguardano lo stesso luogo: {options}. Un gruppo può sottoporle ai membri come un'unica votazione per classifica.",
+      "rankIn": "Metterle in ordine in {group}",
+      "rankNoChange": "Nessun cambiamento",
+      "rankTitle": "Mettere in ordine i futuri proposti per {name}",
+      "rankBody": "Metta queste opzioni in ordine di preferenza: {options}. Ometta quelle che non sostiene; risultano a pari merito all'ultimo posto. Il conteggio è un conteggio di Borda e accanto è indicata l'opzione che batte ogni altra nel confronto diretto."
+    },
+    "onPlace": {
+      "title": "Proposto per questo luogo",
+      "intro": "Delle persone hanno proposto che questo luogo si governi diversamente. Dove le proposte sono in concorrenza, ciascuna è presentata con il proprio nome; nessuna è quella del luogo."
+    }
+  },
+  "Lineage": {
+    "title": "E prima di allora?",
+    "intro": "Chi ha governato il territorio di {name}, dal più recente: {changes, plural, one {# cambiamento} other {# cambiamenti}}, {peaceful} dei quali senza una guerra.",
+    "span": "Da {from} a {to}",
+    "since": "Dal {from}",
+    "how": {
+      "vote": "Per votazione",
+      "act": "Per un atto del parlamento",
+      "treaty": "Per trattato",
+      "agreement": "Per accordo",
+      "declaration": "Per dichiarazione",
+      "arbitration": "Per arbitrato",
+      "occupation": "Per occupazione",
+      "war": "Per guerra"
+    },
+    "births": "Come è nato ogni Stato dal 1990, e quando è rimasto pacifico →",
+    "band": "Chi l'ha governato dal 1900, come una striscia nel tempo: un bordo colorato segna un cambiamento senza guerra, un bordo rosso un cambiamento per guerra o occupazione."
+  },
+  "HomeChange": {
+    "kicker": "Cambiamento pacifico",
+    "title": "I confini si spostano. Con il voto.",
+    "body": "La Slovacchia e la Slovenia sono nate negli stessi anni dallo stesso tipo di federazione: una con un atto del parlamento, senza un morto, l'altra con la guerra. Le carte sono sempre cambiate. Solon è il luogo in cui le persone di un territorio concordano come essere governate, e lo cambiano senza usare la forza.",
+    "proposed": "Vedere i luoghi che propongono di cambiare",
+    "births": "Come è nato ogni Stato dal 1990",
+    "points": {
+      "history": {
+        "name": "La storia di ogni luogo",
+        "body": "Chi ha governato il suo territorio in passato, periodo per periodo, e se ogni cambiamento è avvenuto con il voto, un trattato o la guerra, con la fonte."
+      },
+      "papers": {
+        "name": "Le carte del divorzio",
+        "body": "Cosa deve regolare una separazione, dal debito alla cittadinanza a come funzionerebbe un cambiamento successivo, ciascun punto accanto ai casi che l'hanno risolto."
+      },
+      "groups": {
+        "name": "Gruppi che decidono",
+        "body": "Fondate un gruppo per un luogo proposto, mettete ai voti per classifica i futuri in concorrenza e tenete un registro che chiunque può controllare."
+      }
+    }
+  },
   "MyPlaces": {
     "title": "I miei luoghi",
     "intro": "Le novità dove abita e nei luoghi che segue.",
@@ -3122,5 +3801,180 @@
       "shared": "Più di un'autorità governa o rivendica questo luogo. Il diritto che vale per Lei può dipendere da dove si trova di preciso e dai documenti che ha."
     },
     "busy": "L'IA gratuita è occupata. Le vie ufficiali sono qui sotto. Riprovi tra un minuto o usi la Sua chiave IA."
+  },
+  "Government": {
+    "title": "Le autorità di Zurigo in un unico posto",
+    "lead": "Dica cosa Le serve o cosa sta succedendo nella Sua vita. Riceve ogni passo, il modulo e l'ufficio.",
+    "ask": "Cosa Le serve dalle autorità?",
+    "example": "Per esempio: voglio imparare a guidare",
+    "examples": {
+      "moving": "Sto traslocando",
+      "rent": "La mia pigione è stata aumentata",
+      "driving": "Voglio imparare a guidare",
+      "job": "Ho perso il lavoro",
+      "letter": "Ho ricevuto una lettera che non capisco"
+    },
+    "failed": "La ricerca non ha funzionato. Riprovi tra un minuto.",
+    "services": "Fare online con la città",
+    "offices": "Uffici",
+    "askLaw": "Chiedere cosa dice la legge",
+    "changeRule": "Cambiare la regola stessa",
+    "formats": "File accettati: {list}",
+    "login": {
+      "300": "Accede con Mein Konto e AGOV, con identità verificata.",
+      "400": "Accede con Mein Konto e AGOV, con identità verificata e numero AVS."
+    },
+    "browse": "{count} moduli online della città",
+    "browseOffices": "Uffici",
+    "allOffices": "Con la casella qui sopra si trovano {count} uffici, tribunali, Comuni e istituzioni del Cantone. Questi sono quelli con cui la maggior parte delle persone ha a che fare.",
+    "level": {
+      "city": "Città di Zurigo",
+      "canton": "Cantone di Zurigo",
+      "court": "Tribunali"
+    },
+    "digital": {
+      "title": "Inviare qualcosa in modo formale",
+      "body": "Dal 1° gennaio 2027 può inviare in forma digitale domande, opposizioni e ricorsi alle autorità del Cantone e dei Comuni; la carta resta possibile. Per la città si passa da Mein Konto con un accesso AGOV. Una semplice e-mail va bene per una domanda, ma non vale come atto formale e non fa rispettare un termine."
+    },
+    "place": "Zurigo in cifre, le sue leggi e come cambiarle",
+    "source": "Letto il {date} da",
+    "notOfficial": "Questo sito non è un'autorità: si presenta sempre tramite il modulo ufficiale. Un ufficio la cui voce è sbagliata può scrivere a",
+    "back": "← Tutte le autorità di Zurigo",
+    "office": {
+      "online": "accetta invii online",
+      "description": "{name}: contatto, come presentare qualcosa e una lettera che può scrivere qui.",
+      "contact": "Contatto",
+      "website": "Sito web",
+      "filing": "Presentare qualcosa per via elettronica",
+      "filingLead": "I canali che questo ufficio indica per gli atti formali. IncaMail e PrivaSphere sono posta raccomandata online; i documenti che richiedono una firma ne richiedono una elettronica qualificata.",
+      "services": "Cosa può avviare online",
+      "processes": "Cosa può fare qui",
+      "hours": "Orari:"
+    },
+    "write": {
+      "title": "Scrivere a questo ufficio",
+      "subject": "Oggetto",
+      "text": "Il Suo messaggio",
+      "name": "Nome",
+      "street": "Via e numero",
+      "town": "NPA e località",
+      "email": "E-mail (facoltativa)",
+      "download": "Scaricare la lettera (PDF)",
+      "copy": "Copiare il testo",
+      "mail": "Aprire nell'e-mail",
+      "copied": "Copiato.",
+      "failed": "Non ha funzionato. Riprovi.",
+      "formal": "Per una domanda formale, un'opposizione o qualsiasi cosa con un termine, firmi la lettera e la invii per raccomandata, oppure usi il canale elettronico dell'ufficio. L'e-mail serve per le domande.",
+      "remember": "Ricordare il mio nome e indirizzo su questo dispositivo",
+      "example": "Esempio: mi serve un permesso?",
+      "byHand": "Scrivere da sé",
+      "gaps": "Compili i punti segnati con … prima di inviarla."
+    },
+    "life": "Cosa sta succedendo?",
+    "all": "Tutto, passo per passo",
+    "topic": {
+      "home": "Casa, trasloco e costruzione",
+      "family": "Famiglia, dalla nascita alla morte",
+      "work": "Lavoro",
+      "money": "Denaro, assicurazioni e imposte",
+      "residence": "Permessi e naturalizzazione",
+      "everyday": "Guida, cani, passaporto e vita quotidiana",
+      "business": "Imprese, associazioni e manifestazioni",
+      "disputes": "Controversie: pigione, denaro, debiti"
+    },
+    "card": {
+      "time": "Tempo",
+      "cost": "Costo",
+      "office": "Chi se ne occupa",
+      "who": "Fa al caso Suo?",
+      "bring": "Cosa tenere pronto",
+      "steps": "Passo per passo",
+      "next": "Cosa succede dopo",
+      "refused": "Se la risposta è no",
+      "offices": "L'ufficio",
+      "rule": "La regola alla base",
+      "partOf": "Fa parte di:"
+    },
+    "sent": {
+      "title": "Inviato? Tenga d'occhio la risposta",
+      "term": "Questo ufficio dichiara di rispondere entro circa {days} giorni.",
+      "noTerm": "L'ufficio non indica alcun termine. Suggeriamo di chiedere dopo {days} giorni.",
+      "day": "Giorno dell'invio",
+      "today": "Lasciare vuoto per oggi",
+      "office": "Quale ufficio",
+      "keep": "Conservare su questo dispositivo",
+      "kept": "Conservato su questo dispositivo. Se entro il {date} non arriva risposta, chieda.",
+      "open": "Vedere il mio incarto"
+    },
+    "mine": {
+      "title": "Il mio incarto",
+      "lead": "Cosa ha inviato, quando è attesa una risposta, e nome e indirizzo per le Sue lettere. Conservato solo su questo dispositivo.",
+      "empty": "Segua ciò che invia, inserisca l'indirizzo una volta sola",
+      "open": "{count, plural, one {# risposta in sospeso} other {# risposte in sospeso}}",
+      "late": "{count, plural, one {# risposta in ritardo} other {# risposte in ritardo}}",
+      "reading": "Apertura del Suo incarto…",
+      "cases": "Cosa sta aspettando",
+      "none": "Ancora niente. Sulla pagina di ciò che fa con un'autorità, dopo averlo inviato prema «Conservare su questo dispositivo».",
+      "details": "I Suoi dati",
+      "detailsLead": "Ogni lettera che scrive qui comincia con questi dati.",
+      "save": "Salvare su questo dispositivo",
+      "saved": "Salvato.",
+      "sentOn": "Inviato il {date}.",
+      "due": "Risposta attesa entro il {date}.",
+      "wasDue": "Era attesa una risposta entro il {date}: è ora di chiedere.",
+      "answeredOn": "Risposta ricevuta il {date}.",
+      "ask": "Scrivere per chiedere a che punto è",
+      "calendar": "Mettere la data nel mio calendario",
+      "calendarTitle": "Chiedere notizie su: {what}",
+      "answered": "Ho la risposta",
+      "reopen": "Ancora in sospeso",
+      "remove": "Rimuovere",
+      "onDevice": "Tutto questo si trova solo in questo browser. Cancellando i dati del browser viene eliminato, e nessun altro dispositivo lo ha.",
+      "forget": "Eliminare tutto qui"
+    },
+    "notOfficialShort": "Questo sito non è un'autorità. A ogni passo sono collegate le pagine degli uffici.",
+    "say": {
+      "label": "Dica cosa vuole",
+      "change": "Modificare: «più breve»",
+      "privacy": "Ciò che dice qui viene inviato a un modello di IA gratuito per essere redatto. Il Suo nome e indirizzo no.",
+      "writing": "Scrittura in corso…",
+      "done": "Fatto. Lo rilegga prima di usarlo.",
+      "failed": "Non ha funzionato. Riprovi tra un momento, oppure compili i campi da sé.",
+      "undo": "Annulla"
+    },
+    "permit": {
+      "title": "Le è permesso?",
+      "ask": "Quale passaporto o permesso ha? La scelta resta su questa pagina.",
+      "swiss": "Passaporto svizzero",
+      "swissAnswer": "Sì, per questo non serve alcun permesso.",
+      "letter": "La lettera da inviare per prima",
+      "verdict": {
+        "yes": "Sì",
+        "report": "Sì, dopo averlo notificato",
+        "ask": "Chiedere prima",
+        "no": "No"
+      }
+    },
+    "association": {
+      "title": "Scrivere gli statuti e il verbale",
+      "lead": "Dica a cosa serve la Sua associazione. Riceve i due documenti in tedesco, pronti da firmare.",
+      "example": "Esempio: un club di scacchi per adolescenti",
+      "name": "Nome dell'associazione",
+      "purpose": "Scopo, in tedesco",
+      "seat": "Comune",
+      "fee": "Quota annuale in franchi (facoltativa)",
+      "president": "Chi presiede (nome e cognome)",
+      "secretary": "Chi redige il verbale",
+      "day": "Giorno dell'assemblea costitutiva",
+      "today": "Lasciare vuoto per oggi",
+      "statutes": "Scaricare gli statuti",
+      "minutes": "Scaricare il verbale",
+      "missing": "I due documenti sono pronti quando nome, scopo e due persone sono inseriti.",
+      "sign": "Entrambe le persone firmano entrambi i documenti. Con ciò l'associazione esiste.",
+      "failed": "Non è stato possibile creare il file. Riprovi.",
+      "note": "Le clausole seguono gli art. 60-79 del Codice civile. I nomi vengono inseriti sul Suo dispositivo e non vengono inviati. Per un'associazione di pubblica utilità che deve essere esentata dalle imposte, o per una con personale o molto denaro, le faccia verificare."
+    },
+    "askNote": "Scriva come lo direbbe, in qualsiasi lingua, lo dica a voce o fotografi una lettera. Un'IA gratuita lo legge e risponde a partire da queste pagine. Ometta nomi e numeri che preferisce non condividere.",
+    "browseHint": "Tutto ciò che la città stessa accetta online, per argomento"
   }
 }

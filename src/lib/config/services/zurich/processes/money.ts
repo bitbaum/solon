@@ -123,7 +123,7 @@ export const MONEY: readonly Process[] = [
       ),
     ],
     services: ["79"],
-    words: "welfare no money cannot pay poverty support kein Geld Armut Sozialamt",
+    words: "welfare no money cannot afford pay rent food poverty support kein Geld Armut Sozialamt",
     source: `${SUPPORT}/sozialhilfe.html`,
   },
   {

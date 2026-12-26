@@ -6,6 +6,7 @@
  * own pages by scripts/zurich-government.ts, the processes and profiles
  * written from them). Server only: the directory is a megabyte.
  */
+import { everyTranslation } from "@/lib/i18n/config-catalog";
 import { createSearch } from "@bitbaum/searchkit";
 import { textIn } from "@/lib/config/services/types";
 import { LABOUR_COURT, TENANCY_BOARD } from "@/lib/config/services/zurich/court-offices";
@@ -23,7 +24,7 @@ import { EVERYDAY_WORDS } from "@/lib/config/services/zurich/processes/everyday-
 import { SERVICE_OFFICES } from "@/lib/config/services/zurich/profiles";
 import servicesFile from "@/lib/config/services/zurich/services.json";
 import { SERVICE_TITLES_EN } from "@/lib/config/services/zurich/titles-en";
-import { everydayOf, type EverydayOffice } from "@/lib/law/ask/everyday";
+import { everydayOf, permitLetter, type EverydayOffice } from "@/lib/law/ask/everyday";
 import { germanIdeas } from "@/lib/law/glossary";
 import { officesForNeed } from "./needs";
 
@@ -105,7 +106,8 @@ export interface GovernmentFound {
 }
 
 export function serviceView(s: CityService, locale: string): ServiceView {
-  const translated = locale === "de" ? undefined : SERVICE_TITLES_EN[s.id];
+  const english = locale === "de" ? undefined : SERVICE_TITLES_EN[s.id];
+  const translated = english && textIn({ en: english }, locale);
   const office = officeOf(s);
   return {
     id: s.id,
@@ -151,23 +153,30 @@ export const processesByTopic = (locale: string): { topic: Topic; tasks: TaskVie
     tasks: PROCESSES.filter((p) => p.topic === topic).map((p) => taskView(p, locale)),
   }));
 
+/** A title as every reader may type it. */
+const inEveryLanguage = (title: { en?: string; de?: string }): string[] =>
+  title.en ? [title.en, title.de ?? "", ...everyTranslation(title.en)] : [];
+
 /** Built on the first search and kept: the lists change only with a deploy. */
 let searchers: ReturnType<typeof build> | null = null;
 function build() {
   const names = [
-    { name: "title", get: (s: CityService) => [s.title, SERVICE_TITLES_EN[s.id] ?? ""] },
+    {
+      name: "title",
+      get: (s: CityService) => [s.title, ...inEveryLanguage({ en: SERVICE_TITLES_EN[s.id] })],
+    },
     { name: "links", get: (s: CityService) => s.links.map((l) => l.label) },
   ];
   return {
     // Not the text of a process: "Hund" is the start of its "hundred francs".
     tasks: createSearch(PROCESSES, {
       fields: [
-        { name: "title", get: (p) => [p.title.en, p.title.de ?? ""] },
+        { name: "title", get: (p) => inEveryLanguage(p.title) },
         { name: "words", get: (p) => p.words ?? "" },
       ],
     }),
     events: createSearch(EVENTS, {
-      fields: [{ name: "title", get: (e) => [e.title.en, e.title.de ?? ""] }],
+      fields: [{ name: "title", get: (e) => inEveryLanguage(e.title) }],
     }),
     services: createSearch(ZURICH_SERVICES, { fields: names }),
     // Descriptions are long and match by accident, so they are read only when no title fits.
@@ -188,7 +197,7 @@ function build() {
 
 /** Words that say nothing about the matter: "How do I get a …". Without them the matter is what is searched. */
 const FILLER =
-  /(?<!\p{L})(how|do|does|i|can|to|the|a|an|my|me|in|of|for|get|want|need|where|what|is|zurich|zürich|please|with|about|wie|kann|ich|einen|eine|ein|mein|meine|meinen|der|die|das|den|wo|was|ist|für|bitte|möchte|will|brauche|apply|order|meinem|muss|zu|zum|zur|there|should|this|that|have|has|was|am|i'm|got|yesterday|today|gestern|heute)(?!\p{L})/giu;
+  /(?<!\p{L})(how|do|does|i|can|to|the|a|an|my|me|in|of|for|get|want|need|where|what|is|zurich|zürich|please|with|about|wie|kann|ich|einen|eine|ein|mein|meine|meinen|der|die|das|den|wo|was|ist|für|bitte|möchte|will|brauche|apply|order|meinem|muss|zu|zum|zur|there|should|this|that|have|has|was|am|i'm|got|yesterday|today|gestern|heute|who|someone|somebody|open|after|year|years|week|weeks|month|next|new|with|from|come|just|there|wer|jemand|nach|neu|jahr|jahre|avec|pour|dans|une|les|des|mon|mes|che|con|per|una|mio|mia)(?!\p{L})/giu;
 
 /** The words of a text that name something: four letters are enough to know "driving" from "drive". */
 const namingWords = (text: string): string[] => [
@@ -207,6 +216,8 @@ const sameWord = (a: string, b: string): boolean =>
     a.slice(0, 4) === b.slice(0, 4) &&
     (a.startsWith(b.slice(0, -2)) || b.startsWith(a.slice(0, -2))));
 
+const SETTLED = permitLetter("c");
+
 /** Written without spaces between words, or with endings joined on: a word is looked for inside the text. */
 const JOINED = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}]/u;
 
@@ -221,12 +232,15 @@ export function closestProcesses(question: string, limit = 3, atLeast = 1.5): st
     const spaced = others.filter((w) => !JOINED.test(w)).join(" ");
     return {
       id: p.id,
-      words: namingWords(`${p.title.en} ${p.title.de ?? ""} ${p.words ?? ""} ${spaced}`),
+      words: namingWords(
+        `${p.title.en} ${p.title.de ?? ""} ${p.words ?? ""} ${spaced}`.replace(/ё/g, "е"),
+      ),
       joined: others.filter((w) => JOINED.test(w)),
     };
   });
   const all = vocabulary;
-  const typed = question.slice(0, 400);
+  // A permit is one letter, too short to be a word of its own.
+  const typed = question.slice(0, 400).replace(SETTLED, " cpermit ").replace(/ё/g, "е");
   const joined = [...new Set(all.flatMap((p) => p.joined))].filter((w) => typed.includes(w));
   const asked = [...namingWords(typed).filter((w) => !JOINED.test(w)), ...joined].flatMap(
     (word) => {
