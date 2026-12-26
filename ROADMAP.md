@@ -50,7 +50,6 @@ authority that decides, and the record says so.
 - [x] The law in the reader's language: a machine translation, labelled, cached by the hash of the words it translates and checked before it is kept, with the authentic text a click away; titles in lists too {#law-translated}
 - [x] Every configured word in the reader's language: rubrics, budget lines, tax forms, sources and who published them, from one catalog keyed by the English, a test failing while any is missing {#i18n-config}
 - [x] Dealing with Zürich, proposing a change to the law, the use cases, the ideas and what Solon can do, in all eight languages, with no list of translations left for later {#i18n-services}
-- [ ] The pages still written in English only (how groups decide, founding and running a group, about Solon) in all eight languages; each shows a notice until then {#i18n-english-pages}
 - [x] A code printed as a page that links its Word file is read from the file, article by article; held stubs read again with `--stubs` {#law-documents}
 - [ ] Signing a proposal or a support with one's own Bitcoin key from the page (the API takes signatures today; the page offers one click) {#law-sign-on-page}
 - [ ] A conversation under each proposal, the fleet's shared comment thread {#law-discuss}

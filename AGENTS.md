@@ -338,12 +338,12 @@ a native speaker; their essays stay pending, as for every language.
 - Pages move under `src/app/[locale]/`; API routes stay outside it. Link with
   `Link` / `useRouter` / `redirect` from `@/i18n/navigation`, never `next/link`,
   or a German reader clicks into English.
-- Every page speaks every language, except the ones in `ENGLISH_ROUTES`
-  (`site-config.ts`), which show a notice in the reader's language.
+- Translate what people really use in their language: dealing with an office,
+  above all. A background page may stay in English: list it in `ENGLISH_ROUTES`
+  (`site-config.ts`) and it shows a notice in the reader's language.
   `src/i18n/__tests__/english-pages.test.ts` reads the pages' code and fails
   when a page with English typed into it is missing there or one there has none
-  left. There is no list of translations to do later: new words ship in every
-  language in the same pull request, written by the session that adds them.
+  left. Translating the pages on that list is not a goal.
   An official route's words per language live on the
   route (`OfficialRoute.text`, `src/lib/config/law/routes.ts`); English is the
   fallback. The world routes and the local-say examples keep theirs in
