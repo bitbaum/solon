@@ -94,6 +94,31 @@ function pieces(head: string, lines: readonly string[], href: string): KnownSour
   return out.map((text) => ({ text, href }));
 }
 
+/** How a source on a dealing's residence permits begins: free of asking is not free of charge. */
+const BY_PERMIT =
+  "by residence permit (only whether the reader may; what the dealing itself needs and costs is apart)";
+
+/**
+ * "With permit F you may start at once, free" is the rule on working, not all a café needs: an
+ * answer that rests on a dealing's permit rule alone, where that rule is not a no, leaves out the
+ * licence and its price.
+ */
+export function onlyThePermit(
+  sources: readonly { id: string; text: string; href?: string }[],
+  cited: readonly string[],
+): string[] {
+  const used = sources.filter((s) => cited.includes(s.id));
+  return used.flatMap((s) => {
+    if (!s.text.includes(BY_PERMIT)) return [];
+    if (!/: (Yes|Only after)/.test(s.text)) return [];
+    const rest = sources.filter((x) => x.href === s.href && !x.text.includes(BY_PERMIT));
+    if (!rest.length || rest.some((x) => cited.includes(x.id))) return [];
+    return [
+      `[${s.id}] says only whether the reader's permit lets them; say too what the dealing itself needs, costs and how long it takes, from ${rest.map((x) => `[${x.id}]`).join(", ")}`,
+    ];
+  });
+}
+
 /** One dealing as sources. With permits named, only their rules; else all of them. */
 export function dealingSources(
   process: Process,
@@ -126,7 +151,7 @@ export function dealingSources(
       ],
       href,
     ),
-    ...pieces(`${title}, by residence permit`, [...new Set(rules)], href),
+    ...pieces(`${title}, ${BY_PERMIT}`, [...new Set(rules)], href),
     ...pieces(
       `${title}, step by step`,
       process.steps.map((s, i) => `${i + 1}. ${say(s)}`),

@@ -195,6 +195,8 @@ export async function writeReport(input: {
   /** Other instructions than the report's (the assistant's); the same check applies. */
   instructions?: string;
   context?: string;
+  /** What else is wrong with an answer that rests on these sources; said to the model like the rest. */
+  alsoWrong?: (cited: readonly string[]) => string[];
 }): Promise<Report> {
   const facts: BriefFact[] = input.sources.map((s) => ({
     id: s.id,
@@ -220,10 +222,11 @@ export async function writeReport(input: {
     ]);
     const text = tidyCitations(reply.text.trim());
     const check = text ? checkExplanation(text, facts, input.question) : null;
-    if (check?.ok) {
+    const more = check?.ok ? (input.alsoWrong?.(check.cited) ?? []) : [];
+    if (check?.ok && !more.length) {
       return { ok: true, text, cited: check.cited, model: reply.model ?? null, attempts: attempt };
     }
-    problems = check?.problems ?? ["it was empty"];
+    problems = check ? [...check.problems, ...more] : ["it was empty"];
   }
   return { ok: false, problems, attempts: 2 };
 }
