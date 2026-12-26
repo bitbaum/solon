@@ -12,7 +12,8 @@ import { localizeRoute, routesOfAuthority, type OfficialRoute } from "@/lib/conf
 import { authoritiesNamed } from "@/lib/law/ask/places";
 import { findIndex } from "@/lib/site/find-index";
 import { SITE_LINKS } from "@/lib/site-config";
-import { GOVERNMENT_TOOLS, runGovernmentTool } from "./government";
+import type { Government } from "@/lib/government/governments";
+import { governmentTools, runGovernmentTool } from "./government";
 import type { ResearchTools, ToolResult } from "@/lib/statistics/research";
 
 const FIND_PAGE = {
@@ -143,24 +144,22 @@ export function nearest<T extends { text: string }>(
 const nameOf = (spec: unknown) => (spec as { function?: { name?: string } }).function?.name;
 
 /**
- * `asked` is the conversation, for the residence permit it names. On Zürich's
- * own pages (`government`) the statistics are left out: a free model with four
+ * `asked` is the conversation, for the residence permit it names. On a government's
+ * own pages (`onPage`) the statistics are left out: a free model with four
  * tools picks the right one more often, and sooner, than one with twelve.
  */
 export function assistantTools(
   base: ResearchTools,
   locale: Locale,
-  { asked = "", government = false }: { asked?: string; government?: boolean } = {},
+  { asked = "", government, onPage }: { asked?: string; government: Government; onPage: boolean },
 ): ResearchTools {
-  const theirs = government
-    ? base.specs.filter((spec) => nameOf(spec) === "search_law")
-    : base.specs;
+  const theirs = onPage ? base.specs.filter((spec) => nameOf(spec) === "search_law") : base.specs;
   return {
     ...base,
-    specs: [...GOVERNMENT_TOOLS, ...theirs, FIND_PAGE, CHANGE_ROUTES],
+    specs: [...governmentTools(government), ...theirs, FIND_PAGE, CHANGE_ROUTES],
     run: async (name, args): Promise<ToolResult> => {
-      const government = runGovernmentTool(name, args, locale, asked);
-      if (government) return government;
+      const dealt = runGovernmentTool(name, args, locale, asked, government);
+      if (dealt) return dealt;
       if (name === "change_routes") {
         const routes = changeRoutes(String(args.place ?? ""), locale);
         return {

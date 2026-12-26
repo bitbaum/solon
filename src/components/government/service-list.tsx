@@ -1,6 +1,6 @@
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
-import type { ServiceView } from "@/lib/government/zurich";
+import type { ServiceView } from "@/lib/government/offices";
 
 const row =
   "flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 font-semibold text-fg-primary";
@@ -69,8 +69,8 @@ export function ServiceList({
           )}
           {officeLink && s.office && (
             <p className="text-fg-tertiary">
-              {s.office.slug ? (
-                <Link href={`/government/zurich/${s.office.slug}`} className={out}>
+              {s.office.href ? (
+                <Link href={s.office.href} className={out}>
                   {s.office.name}
                 </Link>
               ) : (

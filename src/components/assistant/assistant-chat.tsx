@@ -20,8 +20,8 @@ const TOOLS = [
   "read_method",
   "read_gaps",
   "search_law",
-  "zurich_dealings",
-  "zurich_offices",
+  "dealings",
+  "offices",
   "find_page",
   "change_routes",
   "web_search",
@@ -30,7 +30,7 @@ const TOOLS = [
 type Tool = (typeof TOOLS)[number];
 const isTool = (name: string): name is Tool => (TOOLS as readonly string[]).includes(name);
 
-/** What the reader said before the chat was there (the box on /government/zurich). */
+/** What the reader said before the chat was there (the box on /government/<place>). */
 export interface FirstMessage {
   text: string;
   attachments?: Attachment[];

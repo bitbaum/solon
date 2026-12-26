@@ -9,6 +9,7 @@ import {
   answerCase,
   forgetFile,
   inOrder,
+  officePath,
   readFile,
   reminder,
   removeCase,
@@ -98,7 +99,7 @@ function Row({ item, day }: { item: Case; day: string }) {
         <p className="font-semibold text-fg-primary">{item.title}</p>
         <p className="text-sm text-fg-secondary">
           {item.slug ? (
-            <Link href={`/government/zurich/${item.slug}`} className={action}>
+            <Link href={officePath(item.slug)} className={action}>
               {item.office}
             </Link>
           ) : (

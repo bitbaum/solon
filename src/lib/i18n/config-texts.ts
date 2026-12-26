@@ -14,7 +14,10 @@ import { CONTEST_TOPICS, CONTESTS } from "@/lib/config/places/contested";
 import { RATES } from "@/lib/config/money";
 import { placesConfig } from "@/lib/config/places";
 import { PLACE_ADMINISTRATIONS, PLACE_TASKS } from "@/lib/config/services";
+import { GOVERNMENTS } from "@/lib/config/services/governments";
 import { EVENTS, PERMIT_NAMES, PROCESSES, REMEDIES } from "@/lib/config/services/zurich/processes";
+import { CANTON_MORE } from "@/lib/config/services/zurich/processes/canton-more";
+import { CITY_MORE } from "@/lib/config/services/zurich/processes/city-more";
 import { PROFILE_TEXTS } from "@/lib/config/services/zurich/profiles";
 import { SERVICE_TITLES_EN } from "@/lib/config/services/zurich/titles-en";
 import { EXAMPLE_AXES } from "@/lib/config/statistics/axes";
@@ -44,6 +47,14 @@ export function textsIn(value: unknown, out: ConfigText[] = []): ConfigText[] {
   return out;
 }
 
+/**
+ * Zürich's first dealings are in every language. Later ones, and the other governments', are in
+ * English and in the languages of the place itself (owner, 2026-12-26: not every text in every
+ * language); a reader of another language gets the English.
+ */
+const LATER: readonly unknown[] = [...CANTON_MORE, ...CITY_MORE];
+const TRANSLATED = PROCESSES.filter((p) => !LATER.includes(p));
+
 /** The configuration's texts, by the set they belong to. `core` sets are shown on translated pages. */
 export const CONFIG_TEXT_SETS: readonly {
   key: string;
@@ -70,10 +81,16 @@ export const CONFIG_TEXT_SETS: readonly {
     core: true,
     value: [
       [PLACE_TASKS, PLACE_ADMINISTRATIONS],
-      [PROCESSES, EVENTS, REMEDIES, PERMIT_NAMES, PROFILE_TEXTS],
+      [TRANSLATED, EVENTS, REMEDIES, PERMIT_NAMES, PROFILE_TEXTS],
       // In German by the city itself; every other language is made from Solon's English title.
       Object.values(SERVICE_TITLES_EN).map((en) => ({ en, de: "" })),
     ],
+    citations: false,
+  },
+  {
+    key: "services.more",
+    core: false,
+    value: [LATER, GOVERNMENTS.filter((g) => g.level === "country").map((g) => g.processes)],
     citations: false,
   },
 ];

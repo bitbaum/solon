@@ -368,6 +368,10 @@ const PROFILES: Record<string, OfficeProfile> = {
     "Supports the integration of people from abroad, with courses and information in many languages.",
     "Fördert die Integration von Zugewanderten, mit Kursen und Informationen in vielen Sprachen.",
   ),
+  quellensteuer: p(
+    "Handles the tax taken from wages at source: corrections, and full assessments on request.",
+    "Bearbeitet die Quellensteuer auf Löhnen: Korrekturen und nachträgliche ordentliche Veranlagungen.",
+  ),
   "steueramt-finanzdirektion": p(
     "Assesses the self-employed and companies, and rules on disputed tax cases before they reach a court.",
     "Schätzt Selbständige und Firmen ein und entscheidet über Einsprachen, bevor ein Fall vor Gericht kommt.",
@@ -544,6 +548,13 @@ const KINDS: readonly [slug: RegExp, profile: OfficeProfile][] = [
     p(
       "Notary, land register and bankruptcy office for its area: buying property, mortgages, marriage and inheritance contracts, founding a company.",
       "Notariat, Grundbuchamt und Konkursamt für sein Gebiet: Liegenschaftskauf, Hypotheken, Ehe- und Erbverträge, Firmengründung.",
+    ),
+  ],
+  [
+    /^bezirksgericht-/,
+    p(
+      "The court of its district: divorce and separation, wills and inheritance, disputes over rent, work and money, and criminal cases.",
+      "Das Gericht des Bezirks: Scheidung und Trennung, Testament und Erbschaft, Streit um Miete, Arbeit und Geld sowie Strafverfahren.",
     ),
   ],
   [

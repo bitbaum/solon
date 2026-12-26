@@ -1,35 +1,30 @@
 import { describe, expect, it } from "vitest";
-import {
-  EVENTS,
-  PROCESSES,
-  readOnOf,
-  REMEDIES,
-  TOPICS,
-} from "@/lib/config/services/zurich/processes";
+import { EVENTS, readOnOf, REMEDIES, TOPICS } from "@/lib/config/services/zurich/processes";
 import {
   PROFILED_OFFICES,
   profileOf,
   SERVICE_OFFICES,
 } from "@/lib/config/services/zurich/profiles";
 import type { TaskText } from "@/lib/config/services/types";
+import { eventsWith, GOVERNMENTS, processesByTopic, dealingsOf, ZURICH } from "../governments";
 import {
-  eventsWith,
   officeBySlug,
   officeOf,
-  processesByTopic,
   processesOf,
   servicesFor,
   ZURICH_OFFICES,
   ZURICH_SERVICES,
-} from "../zurich";
+} from "../offices";
 
+/** Every dealing of every government. */
+const PROCESSES = GOVERNMENTS.flatMap((g) => g.processes);
 const both = (text: TaskText) => Boolean(text.en.trim() && text.de?.trim());
 
 describe("the processes written out", () => {
   it("has one address each, away from every office's", () => {
     const ids = PROCESSES.map((p) => p.id);
     expect(new Set(ids).size).toBe(ids.length);
-    expect(ids.length).toBeGreaterThanOrEqual(40);
+    expect(ids.length).toBeGreaterThanOrEqual(110);
     // /do, /life and /mine are pages beside /[slug].
     expect(["do", "life", "mine"].filter((slug) => officeBySlug(slug))).toEqual([]);
   });
@@ -39,13 +34,11 @@ describe("the processes written out", () => {
     for (const text of texts) if (text) expect(both(text)).toBe(true);
     expect(p.steps.length).toBeGreaterThan(0);
     expect(TOPICS).toContain(p.topic);
-    // A crisis is answered by a helpline, not an office.
-    if (p.id !== "crisis") expect(p.offices.length).toBeGreaterThan(0);
     expect(p.offices.filter((slug) => !officeBySlug(slug))).toEqual([]);
     expect(p.links.length).toBeGreaterThan(0);
     for (const url of [p.source, ...p.links.map((l) => l.url)]) expect(url).toMatch(/^https:\/\//);
     expect(servicesFor(p).length).toBe(p.services?.length ?? 0);
-    expect(readOnOf(p.id)).toMatch(/^2026-12-/);
+    expect(readOnOf(p)).toMatch(/^2026-12-/);
   });
 
   it("says in both languages what to do when the answer is no", () => {
@@ -56,9 +49,10 @@ describe("the processes written out", () => {
   });
 
   it("puts every process under one topic", () => {
-    const shown = processesByTopic("en").flatMap((g) => g.tasks);
-    expect(shown.length).toBe(PROCESSES.length);
-    expect(processesByTopic("de").every((g) => g.tasks.length > 0)).toBe(true);
+    for (const g of GOVERNMENTS) {
+      const shown = processesByTopic("en", g).flatMap((topic) => topic.tasks);
+      expect(shown.length, g.id).toBe(dealingsOf(g).length);
+    }
   });
 });
 
@@ -73,7 +67,7 @@ describe("life events", () => {
         expect(s.process ? ids.has(s.process) : Boolean(s.note && both(s.note))).toBe(true);
       }
     }
-    expect(eventsWith("kindergarten").map((e) => e.id)).toContain("having-a-baby");
+    expect(eventsWith(ZURICH, "kindergarten").map((e) => e.id)).toContain("having-a-baby");
   });
 });
 

@@ -24,22 +24,25 @@ import { lawLinks } from "@/lib/government/law-links";
 import {
   eventPath,
   eventsWith,
-  officeBySlug,
-  officeView,
+  governmentOf,
+  levelOf,
+  placePath,
   processById,
-  servicesFor,
-  serviceView,
-} from "@/lib/government/zurich";
+  processIn,
+  processPath,
+} from "@/lib/government/governments";
+import { officeBySlug, officeView, servicesFor, serviceView } from "@/lib/government/offices";
 import { CONTACT_EMAIL } from "@/lib/site-config";
 
-type Params = Promise<{ locale: string; id: string }>;
+type Params = Promise<{ locale: string; place: string; id: string }>;
 
 // The law links come from the database, which a build does not have.
 export const dynamic = "force-dynamic";
 
 export async function generateMetadata({ params }: { params: Params }) {
-  const { locale, id } = await params;
-  const process = processById(id);
+  const { locale, place, id } = await params;
+  const government = governmentOf(place);
+  const process = government && processIn(government, id);
   return process
     ? { title: textIn(process.title, locale), description: textIn(process.body, locale) }
     : {};
@@ -47,11 +50,14 @@ export async function generateMetadata({ params }: { params: Params }) {
 
 /** One dealing with an authority, the same card for every one, from "is this for me" to "they said no". */
 export default async function ProcessPage({ params }: { params: Params }) {
-  const { locale: asked, id } = await params;
+  const { locale: asked, place, id } = await params;
   const locale = toLocale(asked);
   setRequestLocale(locale);
-  const process = processById(id);
+  const government = governmentOf(place);
+  const process = government && processIn(government, id);
   if (!process) notFound();
+  const name = textIn(government.place, locale);
+  const level = levelOf(id);
   const t = await getTranslations({ locale, namespace: "Government" });
   const say = (text: TaskText) => textIn(text, locale);
   const remedy = process.remedy ? REMEDIES[process.remedy] : null;
@@ -72,14 +78,14 @@ export default async function ProcessPage({ params }: { params: Params }) {
       links: (rule.links ?? []).map((l) => ({ label: say(l.label), url: l.url })),
       instead: (rule.instead ?? []).flatMap((other) => {
         const p = processById(other);
-        return p ? [{ id: p.id, title: say(p.title) }] : [];
+        return p ? [{ id: p.id, href: processPath(p.id, government), title: say(p.title) }] : [];
       }),
       letter: rule.letter,
     })),
   );
   const offices = process.offices.flatMap((slug) => officeBySlug(slug) ?? []);
   const services = servicesFor(process).map((s) => serviceView(s, locale));
-  const events = eventsWith(process.id);
+  const events = eventsWith(government, process.id);
   // German: the office reads it.
   const subject = process.title.de ?? process.title.en;
   const sentTo: SentOffice[] = offices.map((o) => ({
@@ -113,9 +119,9 @@ export default async function ProcessPage({ params }: { params: Params }) {
     </ul>
   );
   return (
-    <PageLayout kicker={t("title")} title={say(process.title)} description={say(process.body)}>
+    <PageLayout kicker={say(level.name)} title={say(process.title)} description={say(process.body)}>
       <div className="max-w-3xl space-y-10" data-process={process.id}>
-        <BackToAll />
+        <BackToAll place={{ href: placePath(government), name }} />
         <dl className="grid gap-4 rounded-surface border border-default bg-surface-base p-5 sm:p-6">
           {facts.map(([term, value]) => (
             <div key={term} className="grid gap-1 sm:grid-cols-[8rem_1fr]">
@@ -253,14 +259,14 @@ export default async function ProcessPage({ params }: { params: Params }) {
           <p className="flex flex-wrap items-center gap-x-5 text-sm text-fg-secondary">
             {t("card.partOf")}
             {events.map((e) => (
-              <Link key={e.id} href={eventPath(e.id)} className={link}>
+              <Link key={e.id} href={eventPath(government, e.id)} className={link}>
                 {say(e.title)}
               </Link>
             ))}
           </p>
         )}
         <p className="text-xs text-fg-tertiary">
-          {t("source", { date: readOnOf(process.id) })}{" "}
+          {t("source", { date: readOnOf(process) })}{" "}
           <a href={process.source} {...outside} className="underline">
             {new URL(process.source).hostname}
           </a>

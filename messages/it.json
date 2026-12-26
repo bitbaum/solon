@@ -82,7 +82,7 @@
       "myPlaces": "I miei luoghi",
       "yourProfiles": "I Suoi profili",
       "groups": "Gruppi",
-      "zurichGovernment": "Le autorità di Zurigo"
+      "government": "Autorità"
     },
     "desc": {
       "whatYouCanDo": "Tutto ciò che c'è qui, in parole semplici, con un punto di partenza",
@@ -143,7 +143,7 @@
       "myPlaces": "Le novità dove abita e nei luoghi che segue",
       "yourProfiles": "I nomi con cui parla in pubblico, uno o più",
       "groups": "Comunità scelte, ognuna con le sue regole",
-      "zurichGovernment": "Ciò che serve, il modulo e l'ufficio, in un unico posto"
+      "government": "Ciò che Le serve, il modulo e l’ufficio: Zurigo, Svizzera, Liechtenstein"
     },
     "accountIntro": "Con un account Solon si entra in un’organizzazione, si propone e si vota. Bastano un indirizzo e-mail e una password, o una passkey; con OrangeCat basta un clic."
   },
@@ -2056,8 +2056,8 @@
       "web_search": "Ricerca sul web",
       "web_read": "Pagina web letta",
       "other": "Lavorato alla domanda",
-      "zurich_dealings": "Letto come si fa a Zurigo",
-      "zurich_offices": "Cercato l'ufficio competente"
+      "dealings": "Ha letto come si fa",
+      "offices": "Cercato l'ufficio competente"
     },
     "footnote": "Le risposte vengono da questa pagina e dalle fonti di {brand}, e ogni numero è verificato su di esse. Il testo della pagina va al modello di IA che risponde. Anche i file che aggiunge.",
     "footnotePrivate": "Le risposte vengono da ciò che {brand} pubblica. Il contenuto delle Sue pagine non viene letto. Anche i file che aggiunge.",
@@ -3803,7 +3803,7 @@
     "busy": "L'IA gratuita è occupata. Le vie ufficiali sono qui sotto. Riprovi tra un minuto o usi la Sua chiave IA."
   },
   "Government": {
-    "title": "Le autorità di Zurigo in un unico posto",
+    "title": "{place}: tutte le autorità in un unico posto",
     "lead": "Dica cosa Le serve o cosa sta succedendo nella Sua vita. Riceve ogni passo, il modulo e l'ufficio.",
     "ask": "Cosa Le serve dalle autorità?",
     "example": "Per esempio: voglio imparare a guidare",
@@ -3836,10 +3836,13 @@
       "title": "Inviare qualcosa in modo formale",
       "body": "Dal 1° gennaio 2027 può inviare in forma digitale domande, opposizioni e ricorsi alle autorità del Cantone e dei Comuni; la carta resta possibile. Per la città si passa da Mein Konto con un accesso AGOV. Una semplice e-mail va bene per una domanda, ma non vale come atto formale e non fa rispettare un termine."
     },
-    "place": "Zurigo in cifre, le sue leggi e come cambiarle",
+    "place": "{place} in cifre, le leggi e come cambiarle",
     "source": "Letto il {date} da",
     "notOfficial": "Questo sito non è un'autorità: si presenta sempre tramite il modulo ufficiale. Un ufficio la cui voce è sbagliata può scrivere a",
-    "back": "← Tutte le autorità di Zurigo",
+    "back": "← Tutto: {place}",
+    "backToPlaces": "← Tutti i luoghi",
+    "where": "Dove abita?",
+    "whereLead": "Ogni luogo ha le sue regole. Scelga il Suo: vede insieme ciò che decidono Comune, Cantone e Paese.",
     "office": {
       "online": "accetta invii online",
       "description": "{name}: contatto, come presentare qualcosa e una lettera che può scrivere qui.",

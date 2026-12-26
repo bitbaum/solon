@@ -1,26 +1,24 @@
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
-import type { EventView, TaskView } from "@/lib/government/zurich";
+import type { EventView, TaskView } from "@/lib/government/governments";
 
-/** Processes as rows, each opening its own page; cost and time say whether it is the right one. */
+/** Processes as rows, each opening its own page: who decides it, how long and how much. */
 export function ProcessList({ tasks }: { tasks: readonly TaskView[] }) {
   return (
     <ul className="divide-y divide-subtle border-y border-subtle">
       {tasks.map((task) => (
         <li key={task.id}>
           <Link
-            href={`/government/zurich/do/${task.id}`}
+            href={task.href}
             className="group flex min-h-11 items-center justify-between gap-3 py-3"
           >
             <span className="min-w-0">
               <span className="block font-semibold text-fg-primary group-hover:underline">
                 {task.title}
               </span>
-              {(task.time || task.fee) && (
-                <span className="block text-sm text-fg-secondary">
-                  {[task.time, task.fee].filter(Boolean).join(" · ")}
-                </span>
-              )}
+              <span className="block text-sm text-fg-secondary">
+                {[task.by, task.time, task.fee].filter(Boolean).join(" · ")}
+              </span>
             </span>
             <span aria-hidden="true" className="text-fg-tertiary">
               →
@@ -39,7 +37,7 @@ export function EventList({ events }: { events: readonly EventView[] }) {
       {events.map((event) => (
         <li key={event.id}>
           <Link
-            href={`/government/zurich/life/${event.id}`}
+            href={event.href}
             className="flex h-full min-h-11 flex-col gap-1 rounded-surface border border-default bg-surface-base p-4 hover:border-strong"
           >
             <span className="font-semibold text-fg-primary">{event.title}</span>
@@ -51,15 +49,15 @@ export function EventList({ events }: { events: readonly EventView[] }) {
   );
 }
 
-/** The way back to everything. */
-export function BackToAll() {
+/** The way back to everything a place has; without one, to the choice of place. */
+export function BackToAll({ place }: { place?: { href: string; name: string } }) {
   const t = useTranslations("Government");
   return (
     <Link
-      href="/government/zurich"
+      href={place?.href ?? "/government"}
       className="inline-flex min-h-11 items-center text-sm underline underline-offset-4"
     >
-      {t("back")}
+      {place ? t("back", { place: place.name }) : t("backToPlaces")}
     </Link>
   );
 }

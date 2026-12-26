@@ -6,7 +6,8 @@
  * whenever one is seen to go wrong.
  */
 import { describe, expect, it } from "vitest";
-import { closestProcesses } from "@/lib/government/zurich";
+import { closestProcesses } from "@/lib/government/find";
+import { ZURICH } from "@/lib/government/governments";
 import { likelyDealings, urgent } from "../government";
 
 const ASKED: readonly [question: string, page: string][] = [
@@ -14,7 +15,7 @@ const ASKED: readonly [question: string, page: string][] = [
   ["got fired yesterday what now", "unemployment"],
   ["they didnt pay my last salary", "wage-claim"],
   ["i lost my passport", "passport"],
-  ["my wallet got stolen with my ID", "passport"],
+  ["my wallet got stolen with my ID", "passport report-theft"],
   ["how much is a dog", "dog"],
   ["i have a baby coming in march", "birth maternity-pay"],
   ["we want to get married, she is from brazil", "marry"],
@@ -102,14 +103,19 @@ const ASKED: readonly [question: string, page: string][] = [
 ];
 
 const DO = "/government/zurich/do/";
+const read = new Map<string, string[]>();
 const found = (question: string): string[] => {
-  const likely = likelyDealings(question, "en").map((s) => s.href!.slice(DO.length));
-  return likely.length ? [...new Set(likely)] : closestProcesses(question);
+  const known = read.get(question);
+  if (known) return known;
+  const likely = likelyDealings(question, "en", ZURICH).map((s) => s.href!.slice(DO.length));
+  const ids = likely.length ? [...new Set(likely)] : closestProcesses(question, ZURICH);
+  read.set(question, ids);
+  return ids;
 };
 
 describe("what people ask, without an AI", () => {
   it.each(ASKED)("%s → %s", (question, page) => {
-    const help = urgent(question, "en").length > 0;
+    const help = urgent(question, "en", ZURICH).length > 0;
     expect(help).toBe(page === "URGENT");
     if (page === "NONE") expect(found(question)).toEqual([]);
     else if (page !== "URGENT")

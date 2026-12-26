@@ -26,7 +26,8 @@ export interface Filing {
   addressUrl?: string;
 }
 
-export type OfficeLevel = "city" | "canton" | "district" | "commune" | "court" | "church" | "other";
+export type OfficeLevel =
+  "country" | "city" | "canton" | "district" | "commune" | "court" | "church" | "other";
 
 export interface Office {
   slug: string;

@@ -11,7 +11,8 @@ import { isComplete, minutes, statutes, type AssociationInput } from "../associa
 import { FORMS } from "../forms";
 import { permitGuide } from "../permit-guide";
 import { answerMessages } from "@/lib/law/ask/answer";
-import { findInZurich, processById } from "../zurich";
+import { findIn } from "../find";
+import { processById, ZURICH } from "../governments";
 
 const refs = (question: string) => everydayOf(question)?.refs.map((r) => `${r.act}/${r.article}`);
 
@@ -48,7 +49,7 @@ describe("the words people use", () => {
     ["start a club", ["association"]],
     ["Firma gründen", ["sole-business"]],
   ])("finds the page for: %s", (need, ids) => {
-    const found = findInZurich(need, "en").tasks.map((t) => t.id);
+    const found = findIn(ZURICH, need, "en").tasks.map((t) => t.id);
     expect(found).toEqual(expect.arrayContaining(ids));
   });
 

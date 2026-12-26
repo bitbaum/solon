@@ -1,0 +1,158 @@
+import { notFound } from "next/navigation";
+import { getTranslations, setRequestLocale } from "next-intl/server";
+import PlaceSwitch from "@/components/government/place-switch";
+import FileLink from "@/components/government/file-link";
+import GovernmentFinder from "@/components/government/government-finder";
+import OfficeList from "@/components/government/office-list";
+import { EventList, ProcessList } from "@/components/government/process-list";
+import { ServiceList } from "@/components/government/service-list";
+import Disclosure from "@/components/ui/disclosure";
+import PageLayout from "@/components/ui/page-layout";
+import { Link } from "@/i18n/navigation";
+import { toLocale } from "@/i18n/routing";
+import { placeHref } from "@/lib/places/place-href";
+import { DIRECTORY_PAGE, REGISTER_PAGE } from "@/lib/config/services/zurich/parse";
+import { textIn } from "@/lib/config/services/types";
+import {
+  eventsOf,
+  eventView,
+  governmentOf,
+  processesByTopic,
+  ZURICH,
+} from "@/lib/government/governments";
+import {
+  isZurich,
+  officesByLevel,
+  officesIn,
+  officeView,
+  servicesByTopic,
+  ZURICH_OFFICES,
+  ZURICH_READ_ON,
+  ZURICH_SERVICES,
+} from "@/lib/government/offices";
+import { CONTACT_EMAIL } from "@/lib/site-config";
+
+type Params = Promise<{ locale: string; place: string }>;
+
+export async function generateMetadata({ params }: { params: Params }) {
+  const { locale, place } = await params;
+  const government = governmentOf(place);
+  if (!government) return {};
+  const t = await getTranslations({ locale: toLocale(locale), namespace: "Government" });
+  return {
+    title: t("title", { place: textIn(government.place, locale) }),
+    description: t("lead"),
+  };
+}
+
+/** A place's authorities on one page, at every level (docs/design/2026-12-zurich-government.md). */
+export default async function GovernmentPage({ params }: { params: Params }) {
+  const { locale: asked, place } = await params;
+  const locale = toLocale(asked);
+  setRequestLocale(locale);
+  const government = governmentOf(place);
+  if (!government) notFound();
+  const name = textIn(government.place, locale);
+  const events = eventsOf(government).map((e) => eventView(e, locale, government));
+  // The canton's and the city's offices are one directory; its long list stays on the city's page.
+  const directory = isZurich(government);
+  const offices = directory ? [] : officesIn(government).map(officeView);
+  const t = await getTranslations({ locale, namespace: "Government" });
+  const out = "underline underline-offset-4";
+  return (
+    <PageLayout title={t("title", { place: name })} description={t("lead")}>
+      <div className="max-w-3xl space-y-10">
+        <PlaceSwitch current={government.id} locale={locale} />
+        <GovernmentFinder />
+        <FileLink />
+        {events.length > 0 && (
+          <section className="space-y-3" aria-labelledby="gov-life">
+            <h2 id="gov-life" className="headline text-2xl text-fg-primary">
+              {t("life")}
+            </h2>
+            <EventList events={events} />
+          </section>
+        )}
+        <section className="space-y-3" aria-labelledby="gov-do">
+          <h2 id="gov-do" className="headline text-2xl text-fg-primary">
+            {t("all")}
+          </h2>
+          {processesByTopic(locale, government).map(({ topic, tasks }) => (
+            <Disclosure
+              key={topic}
+              title={t(`topic.${topic}`)}
+              hint={tasks.map((task) => task.title).join(" · ")}
+            >
+              <ProcessList tasks={tasks} />
+            </Disclosure>
+          ))}
+        </section>
+        {government === ZURICH && (
+          <Disclosure title={t("browse", { count: ZURICH_SERVICES.length })} hint={t("browseHint")}>
+            <div className="space-y-3">
+              {servicesByTopic(locale).map(({ topic, services }) => (
+                <Disclosure
+                  key={topic}
+                  title={<span lang="de">{topic}</span>}
+                  hint={services.length}
+                >
+                  <ServiceList services={services} />
+                </Disclosure>
+              ))}
+            </div>
+          </Disclosure>
+        )}
+        {offices.length > 0 && (
+          <Disclosure title={t("browseOffices")} hint={offices.length}>
+            <OfficeList offices={offices} />
+          </Disclosure>
+        )}
+        {directory && (
+          <Disclosure
+            title={t("browseOffices")}
+            hint={t("allOffices", { count: ZURICH_OFFICES.length })}
+          >
+            <div className="space-y-3">
+              {officesByLevel().map(({ level, offices }) => (
+                <Disclosure key={level} title={t(`level.${level}`)} hint={offices.length}>
+                  <OfficeList offices={offices} />
+                </Disclosure>
+              ))}
+            </div>
+          </Disclosure>
+        )}
+        {directory && (
+          <Disclosure title={t("digital.title")}>
+            <p className="max-w-prose text-fg-secondary">{t("digital.body")}</p>
+          </Disclosure>
+        )}
+        <section className="space-y-3 text-sm text-fg-secondary">
+          <p>
+            <Link href={placeHref(government.path)} className={out}>
+              {t("place", { place: name })}
+            </Link>
+          </p>
+          <p className="text-xs text-fg-tertiary">
+            {directory && (
+              <>
+                {t("source", { date: ZURICH_READ_ON })}{" "}
+                <a href={DIRECTORY_PAGE} className={out} rel="noopener">
+                  zh.ch
+                </a>
+                ,{" "}
+                <a href={REGISTER_PAGE} className={out} rel="noopener">
+                  stadt-zuerich.ch
+                </a>
+                .{" "}
+              </>
+            )}
+            {t("notOfficial")}{" "}
+            <a href={`mailto:${CONTACT_EMAIL}`} className={out}>
+              {CONTACT_EMAIL}
+            </a>
+          </p>
+        </section>
+      </div>
+    </PageLayout>
+  );
+}

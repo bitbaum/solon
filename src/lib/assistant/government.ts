@@ -1,14 +1,13 @@
 /**
- * What the assistant knows of dealing with Zürich's authorities: every dealing
- * written out on /government/zurich, its offices and the city's online forms.
+ * What the assistant knows of dealing with a place's authorities: every dealing
+ * written out on /government/<place>, its offices and Zürich's online forms.
  * The model reads the list of dealings and picks; the steps, costs and permit
- * rules it answers from are the pages' own (lib/config/services/zurich).
+ * rules it answers from are the pages' own (lib/config/services).
  */
 import type { Locale } from "@/i18n/routing";
 import { textIn, type TaskText } from "@/lib/config/services/types";
 import {
   PERMIT_NAMES,
-  PROCESSES,
   REMEDIES,
   RESIDENCE_PERMITS,
   ruleFor,
@@ -16,16 +15,18 @@ import {
   type Process,
 } from "@/lib/config/services/zurich/processes";
 import { permitsIn, VERDICTS } from "@/lib/government/permit-guide";
+import { closestProcesses, dealingsFor, findIn } from "@/lib/government/find";
 import {
-  closestProcesses,
+  dealingsOf,
   eventById,
-  findInZurich,
-  officeBySlug,
+  governmentAt,
+  levelOf,
   processById,
-  processesOf,
+  processIn,
   processPath,
-  ZURICH_PATH,
-} from "@/lib/government/zurich";
+  type Government,
+} from "@/lib/government/governments";
+import { officeBySlug, officePath, processesOf } from "@/lib/government/offices";
 import type { ToolResult } from "@/lib/statistics/research";
 import type { DealingCard } from "./events";
 import type { KnownSource } from "./page";
@@ -33,9 +34,6 @@ import type { KnownSource } from "./page";
 /** A tool's source is cut at 1200 characters (research.ts): a longer dealing is several sources. */
 const PIECE_CHARS = 1100;
 const MAX_DEALINGS = 4;
-
-export const isGovernment = (path: string): boolean =>
-  path === ZURICH_PATH || path.startsWith(`${ZURICH_PATH}/`);
 
 /** Someone is being hurt: the page with the numbers to call is in hand before any model thinks. */
 const HURT =
@@ -46,31 +44,36 @@ const CRISIS =
   /\b(kill(ing)?|hurt(ing)?|harm(ing)?) myself\b|\bsuicid|\bend (it all|my life)\b|\b(want|wanna|going) to die\b|don'?t want to (live|be here)|no reason to live|selbstmord|suizid|(bringe?|bring) mich um|mich umbringen|will (nicht mehr leben|sterben)|\bme (suicider|tuer)\b|(veux|envie de) mourir|(mi|voglio) (uccid|ammazz)|uccidermi|ammazzarmi|voglio morire|суицид|самоубий|поконч\p{L}* с собой|убью себя|(хочу|хочется) умереть|не хочу жить|自杀|自殺|想死|不想活|死にたい|消えたい|자살|죽고 싶|죽고싶/iu;
 export const inCrisis = (question: string): boolean => CRISIS.test(question);
 
-const DEALINGS_TOOL = {
+const placeOf = (government: Government) => government.name.en;
+
+const dealingsTool = (government: Government) => ({
   type: "function" as const,
   function: {
-    name: "zurich_dealings",
-    description: `How something is done with the authorities in the city and canton of Zürich, from first step to answer: who may, what to bring, cost, time, the office and what each residence permit changes. Use it whenever someone wants or needs something in Zürich, or has a problem there. Choose every dealing that bears on what they mean, whatever words or language they used; none if none fits. The dealings:\n${PROCESSES.map((p) => `${p.id}: ${p.title.en}`).join("\n")}`,
+    name: "dealings",
+    description: `How something is done with the authorities in ${government.place.en}, from first step to answer: who may, what to bring, cost, time, the office and what each residence permit changes. Use it whenever someone wants or needs something there, or has a problem there. Choose every dealing that bears on what they mean, whatever words or language they used; none if none fits. The dealings:\n${dealingsOf(
+      government,
+    )
+      .map((p) => `${p.id}: ${p.title.en}`)
+      .join("\n")}`,
     parameters: {
       type: "object",
       properties: {
         ids: {
           type: "array",
-          items: { type: "string", enum: PROCESSES.map((p) => p.id) },
+          items: { type: "string", enum: dealingsOf(government).map((p) => p.id) },
           description: `At most ${MAX_DEALINGS}, the closest first`,
         },
       },
       required: ["ids"],
     },
   },
-};
+});
 
-const OFFICES_TOOL = {
+const officesTool = (government: Government) => ({
   type: "function" as const,
   function: {
-    name: "zurich_offices",
-    description:
-      "Offices, courts and the city's online forms in Zürich by name or subject, with address, phone and hours. For a need no dealing covers, or when the question is where to go or whom to call.",
+    name: "offices",
+    description: `Offices, courts and online forms in ${government.place.en} by name or subject, with address, phone and hours. For a need no dealing covers, or when the question is where to go or whom to call.`,
     parameters: {
       type: "object",
       properties: {
@@ -79,13 +82,16 @@ const OFFICES_TOOL = {
       required: ["subject"],
     },
   },
-};
+});
 
-export const GOVERNMENT_TOOLS = [DEALINGS_TOOL, OFFICES_TOOL];
+export const governmentTools = (government: Government) => [
+  dealingsTool(government),
+  officesTool(government),
+];
 
-/** Said to the model that looks things up, on Zürich's pages. */
-export const LOOK_IN_ZURICH =
-  "The reader is dealing with the authorities in Zürich. Call zurich_dealings with every dealing that bears on what they mean, even if a source in hand mentions the subject.";
+/** Said to the model that looks things up, on a place's pages. */
+export const lookIn = (government: Government) =>
+  `The reader is dealing with the authorities in ${government.place.en}. Call dealings with every dealing that bears on what they mean, even if a source in hand mentions the subject.`;
 
 /** Lines joined into as few sources as their length allows. */
 function pieces(head: string, lines: readonly string[], href: string): KnownSource[] {
@@ -128,11 +134,12 @@ export function onlyThePermit(
 export function dealingSources(
   process: Process,
   locale: Locale,
+  government: Government,
   permits: readonly Permit[] = [],
 ): KnownSource[] {
   const say = (text: TaskText) => textIn(text, locale);
-  const href = processPath(process.id);
-  const title = `${say(process.title)} (Zürich)`;
+  const href = processPath(process.id, government);
+  const title = `${say(process.title)} (${placeOf(levelOf(process.id))})`;
   const offices = process.offices.flatMap((slug) => {
     const office = officeBySlug(slug);
     return office ? [`${office.name}${office.phone ? `, ${office.phone}` : ""}`] : [];
@@ -194,22 +201,23 @@ const officeSource = (slug: string): KnownSource[] => {
       ]
         .filter(Boolean)
         .join(" "),
-      href: `${ZURICH_PATH}/${office.slug}`,
+      href: officePath(office.slug),
     },
   ];
 };
 
-/** The page the reader is on, from the data it is drawn from; null where it is not one of Zürich's. */
+/** The page the reader is on, from the data it is drawn from; null where it is not a government's. */
 export function governmentPage(path: string, locale: Locale, asked = ""): KnownSource[] | null {
-  if (!isGovernment(path)) return null;
-  const [kind, id] = path.slice(ZURICH_PATH.length + 1).split("/");
+  const government = governmentAt(path);
+  if (!government) return null;
+  const [kind, id] = path.split("/").slice(3);
   if (!kind) return []; // the page lists everything, and so does the tool
   if (kind === "do" && id) {
-    const process = processById(id);
-    return process ? dealingSources(process, locale, permitsIn(asked)) : [];
+    const process = processIn(government, id);
+    return process ? dealingSources(process, locale, government, permitsIn(asked)) : [];
   }
   if (kind === "life" && id) {
-    const event = eventById(id);
+    const event = eventById(government, id);
     if (!event) return [];
     const steps = event.steps.map((step) => {
       const process = step.process ? processById(step.process) : null;
@@ -225,10 +233,11 @@ export function governmentPage(path: string, locale: Locale, asked = ""): KnownS
 }
 
 /** What must be in hand whatever a model does: help in a crisis, or for someone being hurt. */
-export const urgent = (question: string, locale: Locale): KnownSource[] => {
-  const page = inCrisis(question) ? "crisis" : HURT.test(question) ? "victim-support" : null;
+export const urgent = (question: string, locale: Locale, government: Government): KnownSource[] => {
+  const { crisis, violence } = government.help;
+  const page = inCrisis(question) ? crisis : HURT.test(question) ? violence : null;
   const help = page && processById(page);
-  return help ? dealingSources(help, locale) : [];
+  return help ? dealingSources(help, locale, government) : [];
 };
 
 /**
@@ -236,30 +245,41 @@ export const urgent = (question: string, locale: Locale): KnownSource[] => {
  * errors, so a word must be shared too: "vote" is not "Vater". The best fit comes first, also where
  * the search has only the second best: "I can't afford my rent" is more than a rent increase.
  */
-export const likelyDealings = (question: string, locale: Locale): KnownSource[] => {
-  const shared = closestProcesses(question, 12, 0);
-  const found = new Set(findInZurich(question, locale).tasks.map((task) => task.id));
+export const likelyDealings = (
+  question: string,
+  locale: Locale,
+  government: Government,
+): KnownSource[] => {
+  const shared = closestProcesses(question, government, 12, 0);
+  const found = new Set(dealingsFor(government, question).map((p) => p.id));
   if (!shared.some((id) => found.has(id))) return [];
   return shared
     .filter((id, i) => i === 0 || found.has(id))
     .slice(0, 3)
-    .flatMap((id) => dealingSources(processById(id)!, locale, permitsIn(question)));
+    .flatMap((id) => dealingSources(processById(id)!, locale, government, permitsIn(question)));
 };
 
 /** The dealings that share the most words with the question: a guess, for when no model read it. */
-export const closestDealings = (question: string, locale: Locale): KnownSource[] =>
-  closestProcesses(question).flatMap((id) =>
-    dealingSources(processById(id)!, locale, permitsIn(question)),
+export const closestDealings = (
+  question: string,
+  locale: Locale,
+  government: Government,
+): KnownSource[] =>
+  closestProcesses(question, government).flatMap((id) =>
+    dealingSources(processById(id)!, locale, government, permitsIn(question)),
   );
 
-/** The dealings among these sources, in their order. */
-const dealingsIn = (sources: readonly { href?: string }[]): Process[] => {
-  const prefix = processPath("");
-  const ids = sources.flatMap((s) =>
-    s.href?.startsWith(prefix) ? s.href.slice(prefix.length) : [],
-  );
-  return [...new Set(ids)].flatMap((id) => processById(id) ?? []);
+/** The dealing an address is the page of. */
+const dealingAt = (href: string | undefined): { process: Process; at: Government } | null => {
+  const at = governmentAt(href ?? "");
+  const [, id] = /\/do\/([^/]+)$/.exec(href ?? "") ?? [];
+  const process = at && id ? processIn(at, id) : null;
+  return process && { process, at: at! };
 };
+
+/** The dealings among these sources, in their order. */
+const dealingsIn = (sources: readonly { href?: string }[]) =>
+  [...new Set(sources.map((s) => s.href))].flatMap((href) => dealingAt(href) ?? []);
 
 /**
  * The answer as the pages themselves have it, for when no model wrote one that passed the check:
@@ -272,7 +292,7 @@ export function writtenOut(
   permits: readonly Permit[],
 ): { text: string; cards: DealingCard[] } | null {
   const dealings = dealingsIn(sources).slice(0, 3);
-  const process = dealings[0];
+  const process = dealings[0]?.process;
   if (!process) return null;
   const say = (text: TaskText) => textIn(text, locale);
   const rules = permits.flatMap((permit) => {
@@ -292,30 +312,33 @@ export function writtenOut(
   ];
   return {
     text: text.filter(Boolean).join("\n\n"),
-    cards: dealings.map((p) => cardOf(p, locale)),
+    cards: dealings.map(({ process, at }) => cardOf(process, locale, at)),
   };
 }
 
-/** Runs one of Zürich's tools; null for a tool that is not one of them. */
+/** Runs one of a place's tools; null for a tool that is not one of them. */
 export function runGovernmentTool(
   name: string,
   args: Record<string, unknown>,
   locale: Locale,
   asked: string,
+  government: Government,
 ): ToolResult | null {
-  if (name === "zurich_dealings") {
+  if (name === "dealings") {
     // Free models send a list, one word or a comma-separated line.
     const ids = [args.ids].flat().flatMap((v) => String(v ?? "").split(/[\s,]+/));
-    const chosen = [...new Set(ids)].flatMap((id) => processById(id) ?? []).slice(0, MAX_DEALINGS);
+    const chosen = [...new Set(ids)]
+      .flatMap((id) => processIn(government, id) ?? [])
+      .slice(0, MAX_DEALINGS);
     return {
       summary: chosen.length
         ? `${chosen.length} dealings read`
-        : "no such dealing; use the ids of the list, or zurich_offices",
-      sources: chosen.flatMap((p) => dealingSources(p, locale, permitsIn(asked))),
+        : "no such dealing; use the ids of the list, or offices",
+      sources: chosen.flatMap((p) => dealingSources(p, locale, government, permitsIn(asked))),
     };
   }
-  if (name === "zurich_offices") {
-    const found = findInZurich(String(args.subject ?? ""), locale);
+  if (name === "offices") {
+    const found = findIn(government, String(args.subject ?? ""), locale);
     const offices = found.offices.slice(0, 4).flatMap((o) => officeSource(o.slug));
     const forms = found.services.slice(0, 5).map((s) => ({
       text: `Online form of the City of Zürich: ${s.title}${s.official ? ` (${s.official})` : ""}. ${s.description}${s.office ? ` Office: ${s.office.name}.` : ""}`,
@@ -329,10 +352,10 @@ export function runGovernmentTool(
   return null;
 }
 
-function cardOf(process: Process, locale: Locale): DealingCard {
+function cardOf(process: Process, locale: Locale, at: Government): DealingCard {
   const detail = [process.time, process.fee].flatMap((x) => (x ? [textIn(x, locale)] : []));
   return {
-    href: processPath(process.id),
+    href: processPath(process.id, at),
     title: textIn(process.title, locale),
     ...(detail.length ? { detail: detail.join(" · ") } : {}),
   };
@@ -344,13 +367,8 @@ export function dealingCards(
   ids: readonly string[],
   locale: Locale,
 ): DealingCard[] {
-  const prefix = processPath("");
-  const cited = ids.flatMap((id) => {
-    const href = sources.find((s) => s.id === id)?.href;
-    return href?.startsWith(prefix) ? [href.slice(prefix.length)] : [];
-  });
-  return [...new Set(cited)].slice(0, MAX_DEALINGS).flatMap((id) => {
-    const process = processById(id);
-    return process ? [cardOf(process, locale)] : [];
-  });
+  const cited = ids.flatMap((id) => sources.find((s) => s.id === id) ?? []);
+  return dealingsIn(cited)
+    .slice(0, MAX_DEALINGS)
+    .map(({ process, at }) => cardOf(process, locale, at));
 }

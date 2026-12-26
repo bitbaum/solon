@@ -3179,6 +3179,14 @@
     "ja": "以前の家賃を払い続けてください。",
     "ko": "기존 임대료를 계속 내세요."
   },
+  "Go to that office in person with your papers and pay the fee there.": {
+    "fr": "Présentez-vous en personne à ce bureau avec vos documents et payez-y l'émolument.",
+    "it": "Si presenti di persona a questo ufficio con i documenti e paghi lì la tassa.",
+    "ru": "Придите лично в этот отдел с документами и там же оплатите сбор.",
+    "zh": "带上材料亲自到该登记处，并在那里缴费。",
+    "ja": "書類を持って本人がその窓口に行き、そこで手数料を支払ってください。",
+    "ko": "서류를 가지고 그 사무소에 직접 방문해 그곳에서 수수료를 내세요."
+  },
   "Go to the Migrationsamt, Berninastrasse 45, on the date you are given. Children come with a parent. You can move the date online with the code in your invitation.": {
     "fr": "Allez au Migrationsamt, Berninastrasse 45, à la date qui vous est donnée. Les enfants viennent avec un parent. Vous pouvez déplacer la date en ligne avec le code figurant sur votre convocation.",
     "it": "Si rechi al Migrationsamt, Berninastrasse 45, alla data che Le viene indicata. I bambini vengono con un genitore. Può spostare l'appuntamento online con il codice indicato nell'invito.",
@@ -3186,14 +3194,6 @@
     "zh": "在通知的日期前往 Migrationsamt（Berninastrasse 45）。儿童由一名家长陪同。您可以凭邀请函上的代码在网上改期。",
     "ja": "指定された日にMigrationsamt（Berninastrasse 45）に行ってください。子どもは親と一緒に行きます。予約日は、案内状に記載されたコードを使ってオンラインで変更できます。",
     "ko": "지정받은 날짜에 Migrationsamt, Berninastrasse 45로 가세요. 아이는 부모 중 한 명과 함께 갑니다. 초대장에 있는 코드로 온라인에서 날짜를 바꿀 수 있습니다."
-  },
-  "Go to the Personenmeldeamt in person with your papers and pay the fee there.": {
-    "fr": "Présentez-vous en personne au Personenmeldeamt avec vos documents et payez-y l'émolument.",
-    "it": "Si presenti di persona al Personenmeldeamt con i documenti e paghi lì la tassa.",
-    "ru": "Придите лично в Personenmeldeamt с документами и там же оплатите сбор.",
-    "zh": "带上材料亲自到 Personenmeldeamt，并在那里缴费。",
-    "ja": "書類を持って本人がPersonenmeldeamtの窓口に行き、そこで手数料を支払ってください。",
-    "ko": "서류를 가지고 Personenmeldeamt에 직접 방문해 그곳에서 수수료를 내세요."
   },
   "Go to the hearing in person. If you brought the case and stay away, it is closed.": {
     "fr": "Présentez-vous en personne à l'audience. Si vous avez introduit l'affaire et ne venez pas, elle est rayée du rôle.",
@@ -3251,13 +3251,13 @@
     "ja": "遺言書は、無効だと思っても、すぐにBezirksgerichtに提出してください。",
     "ko": "유언장은 유효하지 않다고 생각되더라도 즉시 Bezirksgericht(지방법원)에 제출하세요."
   },
-  "Hand it in in person, at the Strassenverkehrsamt or the city's Personenmeldeamt. By post only if you have had a Swiss licence before.": {
-    "fr": "Remettez-le en personne, au Strassenverkehrsamt (service des automobiles) ou au Personenmeldeamt de la ville. Par la poste seulement si vous avez déjà eu un permis suisse.",
-    "it": "Lo consegni di persona allo Strassenverkehrsamt (ufficio della circolazione) o al Personenmeldeamt della città. Per posta solo se ha già avuto una licenza svizzera.",
-    "ru": "Подайте лично в Strassenverkehrsamt или в городском Personenmeldeamt. По почте — только если у вас уже было швейцарское удостоверение.",
-    "zh": "亲自递交到 Strassenverkehrsamt 或本市的 Personenmeldeamt。只有以前持有过瑞士驾照的人才可邮寄。",
-    "ja": "Strassenverkehrsamtまたは市のPersonenmeldeamtに、本人が直接提出してください。郵送できるのは、以前にスイスの免許を持っていたことがある場合だけです。",
-    "ko": "Strassenverkehrsamt(도로교통청) 또는 시의 Personenmeldeamt에 직접 제출하세요. 우편 접수는 이전에 스위스 면허를 가진 적이 있는 경우에만 가능합니다."
+  "Hand it in in person, at the Strassenverkehrsamt or, if you live in the city, the Personenmeldeamt. By post only if you have had a Swiss licence before.": {
+    "fr": "Remettez-le en personne, au Strassenverkehrsamt (service des automobiles) ou, si vous habitez en ville, au Personenmeldeamt. Par la poste seulement si vous avez déjà eu un permis suisse.",
+    "it": "Lo consegni di persona allo Strassenverkehrsamt (ufficio della circolazione) o, se abita in città, al Personenmeldeamt. Per posta solo se ha già avuto una licenza svizzera.",
+    "ru": "Подайте лично в Strassenverkehrsamt или, если живёте в городе, в Personenmeldeamt. По почте — только если у вас уже было швейцарское удостоверение.",
+    "zh": "亲自递交到 Strassenverkehrsamt ；住在苏黎世市的人也可交到 Personenmeldeamt。只有以前持有过瑞士驾照的人才可邮寄。",
+    "ja": "Strassenverkehrsamt、またはチューリッヒ市にお住まいの場合はPersonenmeldeamtに、本人が直接提出してください。郵送できるのは、以前にスイスの免許を持っていたことがある場合だけです。",
+    "ko": "Strassenverkehrsamt(도로교통청) 또는 취리히시에 사는 경우 Personenmeldeamt에 직접 제출하세요. 우편 접수는 이전에 스위스 면허를 가진 적이 있는 경우에만 가능합니다."
   },
   "Handing in a petition": {
     "fr": "Déposer une pétition",
@@ -3266,6 +3266,14 @@
     "zh": "提交请愿书",
     "ja": "請願を提出する",
     "ko": "청원 제출하기"
+  },
+  "Handles the tax taken from wages at source: corrections, and full assessments on request.": {
+    "fr": "S’occupe de l’impôt à la source prélevé sur les salaires : corrections et taxations ordinaires sur demande.",
+    "it": "Si occupa dell’imposta alla fonte trattenuta sui salari: correzioni e tassazioni ordinarie su richiesta.",
+    "ru": "Занимается налогом, удерживаемым из зарплаты: исправления и полная налоговая оценка по заявлению.",
+    "zh": "处理从工资中代扣的源泉税：更正，以及应申请进行的完整评税。",
+    "ja": "給与から天引きされる源泉税を扱います：訂正と、申請による通常の課税査定。",
+    "ko": "급여에서 원천징수되는 세금을 담당합니다: 정정 및 신청에 따른 정식 과세 결정."
   },
   "Hardship request for the dog tax": {
     "fr": "Demande pour cas de rigueur concernant la taxe sur les chiens",
@@ -6898,6 +6906,14 @@
     "ja": "自治体の行政：住民登録、税、学校、建築許可、住民への社会扶助。",
     "ko": "기초자치단체의 행정: 주민 등록부, 세금, 학교, 건축 허가, 거주자를 위한 사회부조."
   },
+  "The court of its district: divorce and separation, wills and inheritance, disputes over rent, work and money, and criminal cases.": {
+    "fr": "Le tribunal du district : divorce et séparation, testaments et successions, litiges sur le loyer, le travail et l’argent, et affaires pénales.",
+    "it": "Il tribunale del distretto: divorzio e separazione, testamenti ed eredità, controversie su affitto, lavoro e denaro, e cause penali.",
+    "ru": "Суд округа: развод и раздельное проживание, завещания и наследство, споры об аренде, работе и деньгах, уголовные дела.",
+    "zh": "本区法院：离婚与分居、遗嘱与继承、租房、工作和金钱纠纷，以及刑事案件。",
+    "ja": "地区の裁判所：離婚と別居、遺言と相続、家賃・仕事・お金の争い、刑事事件を扱います。",
+    "ko": "해당 구역의 법원: 이혼과 별거, 유언과 상속, 임대·직장·금전 분쟁, 형사 사건을 다룹니다."
+  },
   "The date, the papers and what changes afterwards.": {
     "fr": "La date, les documents et ce qui change ensuite.",
     "it": "La data, i documenti e cosa cambia dopo.",
@@ -8132,13 +8148,13 @@
     "ja": "学科試験に合格し、最低年齢に達すると、仮免許証（Lernfahrausweis）がもらえます。有効期間は限られており、延長できません。",
     "ko": "필기시험에 합격하고 최소 연령에 이르면 연습 면허(Lernfahrausweis)를 받습니다. 유효 기간이 정해져 있으며 연장할 수 없습니다."
   },
-  "You hand in the request in person at the city's Personenmeldeamt, which passes it to the Migrationsamt. The Migrationsamt then takes your photo and signature and sends the card by post.": {
-    "fr": "Vous remettez la demande en personne au Personenmeldeamt de la ville, qui la transmet au Migrationsamt. Le Migrationsamt prend ensuite votre photo et votre signature et envoie la carte par la poste.",
-    "it": "Consegna la domanda di persona al Personenmeldeamt della città, che la trasmette al Migrationsamt. Il Migrationsamt rileva poi la foto e la firma e invia il permesso per posta.",
-    "ru": "Заявление вы подаёте лично в городском Personenmeldeamt, который передаёт его в Migrationsamt. Затем Migrationsamt берёт у вас фото и подпись и присылает карточку по почте.",
-    "zh": "您须亲自向本市的 Personenmeldeamt 递交申请，由其转交给 Migrationsamt。随后 Migrationsamt 采集您的照片和签名，并将证件邮寄给您。",
-    "ja": "申請は市のPersonenmeldeamtの窓口に本人が提出し、そこからMigrationsamtに送られます。その後、Migrationsamtで顔写真と署名の登録を行い、許可証は郵便で届きます。",
-    "ko": "신청서는 시의 Personenmeldeamt에 직접 제출하며, 그곳에서 Migrationsamt(이민청)로 전달합니다. 그 뒤 Migrationsamt가 사진과 서명을 등록하고 허가증을 우편으로 보냅니다."
+  "You hand in the request in person at your commune's residents' office (in the city: Personenmeldeamt), which passes it to the Migrationsamt. The Migrationsamt then takes your photo and signature and sends the card by post.": {
+    "fr": "Vous remettez la demande en personne au contrôle des habitants de votre commune (en ville : Personenmeldeamt), qui la transmet au Migrationsamt. Le Migrationsamt prend ensuite votre photo et votre signature et envoie la carte par la poste.",
+    "it": "Consegna la domanda di persona al controllo abitanti del Suo Comune (in città: Personenmeldeamt), che la trasmette al Migrationsamt. Il Migrationsamt rileva poi la foto e la firma e invia il permesso per posta.",
+    "ru": "Заявление вы подаёте лично в отделе регистрации жителей вашей коммуны (в городе — Personenmeldeamt), который передаёт его в Migrationsamt. Затем Migrationsamt берёт у вас фото и подпись и присылает карточку по почте.",
+    "zh": "您须亲自向您所在市镇的居民登记处（苏黎世市为 Personenmeldeamt） 递交申请，由其转交给 Migrationsamt。随后 Migrationsamt 采集您的照片和签名，并将证件邮寄给您。",
+    "ja": "申請はお住まいの自治体の住民登録窓口（チューリッヒ市ではPersonenmeldeamt）の窓口に本人が提出し、そこからMigrationsamtに送られます。その後、Migrationsamtで顔写真と署名の登録を行い、許可証は郵便で届きます。",
+    "ko": "신청서는 거주하는 코뮌의 주민등록 사무소(취리히시는 Personenmeldeamt)에 직접 제출하며, 그곳에서 Migrationsamt(이민청)로 전달합니다. 그 뒤 Migrationsamt가 사진과 서명을 등록하고 허가증을 우편으로 보냅니다."
   },
   "You have 12 months from the day you moved here. After that you may not drive in Switzerland until the licence is exchanged.": {
     "fr": "Vous avez 12 mois à compter du jour de votre arrivée. Passé ce délai, vous ne pouvez plus conduire en Suisse tant que le permis n'est pas échangé.",

@@ -1,11 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { PROCESSES } from "@/lib/config/services/zurich/processes";
+import { dealingsOf, governmentOf, ZURICH } from "@/lib/government/governments";
 import { permitsIn } from "@/lib/government/permit-guide";
 import {
   dealingCards,
   dealingSources,
-  GOVERNMENT_TOOLS,
   governmentPage,
+  governmentTools,
   likelyDealings,
   onlyThePermit,
   runGovernmentTool,
@@ -13,18 +13,19 @@ import {
   writtenOut,
 } from "../government";
 
+const PROCESSES = dealingsOf(ZURICH);
 const textOf = (sources: readonly { text: string }[]) => sources.map((s) => s.text).join("\n");
 
 describe("what the assistant knows of Zürich's authorities", () => {
   it("shows the model every dealing there is, by its name", () => {
-    const listed = GOVERNMENT_TOOLS[0]!.function.description;
+    const listed = governmentTools(ZURICH)[0]!.function.description;
     for (const p of PROCESSES) expect(listed).toContain(`${p.id}: ${p.title.en}`);
   });
 
   it("cuts no dealing: every source fits the length a source may have", () => {
     for (const p of PROCESSES)
       for (const locale of ["en", "de"] as const)
-        for (const s of dealingSources(p, locale)) {
+        for (const s of dealingSources(p, locale, ZURICH)) {
           expect(s.text.length, `${p.id}: ${s.text.slice(0, 60)}`).toBeLessThanOrEqual(1200);
           expect(s.href).toBe(`/government/zurich/do/${p.id}`);
         }
@@ -32,7 +33,7 @@ describe("what the assistant knows of Zürich's authorities", () => {
 
   it("answers a learner driver with an N permit: yes, with the paper that proves who they are", () => {
     const asked = "i wanna start driving a car. i have status n.";
-    const got = runGovernmentTool("zurich_dealings", { ids: ["learner-permit"] }, "en", asked)!;
+    const got = runGovernmentTool("dealings", { ids: ["learner-permit"] }, "en", asked, ZURICH)!;
     const text = textOf(got.sources!);
     expect(text).toContain("also N, F and S");
     expect(text).toContain("1. Take the first-aid course");
@@ -40,10 +41,11 @@ describe("what the assistant knows of Zürich's authorities", () => {
 
   it("gives the rule of the permit the reader named, and only that one", () => {
     const got = runGovernmentTool(
-      "zurich_dealings",
+      "dealings",
       { ids: ["gmbh"] },
       "en",
       "I have an N permit",
+      ZURICH,
     )!;
     const rules = textOf(got.sources!.filter((s) => s.text.includes("by residence permit")));
     expect(rules).toContain("N, asylum seeker: No.");
@@ -52,12 +54,12 @@ describe("what the assistant knows of Zürich's authorities", () => {
 
   it("writes every dealing out itself, with the rule of the reader's permit", () => {
     for (const p of PROCESSES) {
-      const out = writtenOut(dealingSources(p, "en"), "en", [])!;
+      const out = writtenOut(dealingSources(p, "en", ZURICH), "en", [])!;
       expect(out.text).toContain(p.steps[0]!.en);
       expect(out.cards.map((c) => c.href)).toEqual([`/government/zurich/do/${p.id}`]);
     }
     const vote = PROCESSES.find((p) => p.id === "vote")!;
-    expect(writtenOut(dealingSources(vote, "en"), "en", ["n"])!.text).toContain(
+    expect(writtenOut(dealingSources(vote, "en", ZURICH), "en", ["n"])!.text).toContain(
       "**N, asylum seeker:** Voting takes Swiss citizenship.",
     );
     expect(writtenOut([{ href: "/law" }], "en", [])).toBeNull();
@@ -69,8 +71,9 @@ describe("what the assistant knows of Zürich's authorities", () => {
   });
 
   it("knows a sofa, a gun, a petition and a vote", () => {
-    const first = (q: string) => likelyDealings(q, "en")[0]?.href?.split("/").at(-1);
-    const all = (q: string) => likelyDealings(q, "en").map((s) => s.href?.split("/").at(-1));
+    const first = (q: string) => likelyDealings(q, "en", ZURICH)[0]?.href?.split("/").at(-1);
+    const all = (q: string) =>
+      likelyDealings(q, "en", ZURICH).map((s) => s.href?.split("/").at(-1));
     expect(all("I'm moving to Zürich from Berlin next month")).toContain("move-from-abroad");
     expect(first("I want to vote")).toBe("vote");
     expect(all("I want to vote")).not.toContain("paternity");
@@ -82,29 +85,44 @@ describe("what the assistant knows of Zürich's authorities", () => {
   });
 
   it("reads the ids however a free model writes them, and says when none exists", () => {
-    const run = (ids: unknown) => runGovernmentTool("zurich_dealings", { ids }, "en", "")!;
+    const run = (ids: unknown) => runGovernmentTool("dealings", { ids }, "en", "", ZURICH)!;
     expect(run("dog, rent-increase").summary).toBe("2 dealings read");
     expect(run(["dog", "dog", "nonsense"]).summary).toBe("1 dealings read");
     expect(run(undefined).sources).toEqual([]);
-    expect(runGovernmentTool("search_law", {}, "en", "")).toBeNull();
+    expect(runGovernmentTool("search_law", {}, "en", "", ZURICH)).toBeNull();
   });
 
   it("finds an office with its phone", () => {
-    const got = runGovernmentTool("zurich_offices", { subject: "Strassenverkehrsamt" }, "en", "")!;
+    const got = runGovernmentTool("offices", { subject: "Strassenverkehrsamt" }, "en", "", ZURICH)!;
     expect(textOf(got.sources!)).toMatch(/Strassenverkehrsamt.*Phone/);
   });
 
   it.each(["my husband hits me", "Mein Mann schlägt mich", "he is threatening me"])(
     "%s: the numbers to call are in hand before any model thinks",
     (said) => {
-      expect(textOf(urgent(said, "en"))).toContain("Call 142");
-      expect(textOf(urgent(said, "en"))).toContain("117");
+      expect(textOf(urgent(said, "en", ZURICH))).toContain("Call 142");
+      expect(textOf(urgent(said, "en", ZURICH))).toContain("117");
     },
   );
   it.each(["the rent hit 2000 francs", "I want a dog", "how do I beat the deadline"])(
     "%s: is no emergency",
-    (said) => expect(urgent(said, "en")).toEqual([]),
+    (said) => expect(urgent(said, "en", ZURICH)).toEqual([]),
   );
+
+  it("gives each place its own help and its own dealings", () => {
+    const li = governmentOf("liechtenstein")!;
+    const ch = governmentOf("switzerland")!;
+    expect(urgent("I want to die", "en", li)[0]!.href).toBe(
+      "/government/liechtenstein/do/li-emergency",
+    );
+    expect(urgent("my husband hits me", "en", ch)[0]!.href).toBe(
+      "/government/switzerland/do/ch-violence",
+    );
+    const listed = governmentTools(li)[0]!.function.description;
+    expect(listed).toContain("li-passport:");
+    expect(listed).not.toContain("ch-");
+    expect(runGovernmentTool("dealings", { ids: ["dog"] }, "en", "", li)!.sources).toEqual([]);
+  });
 
   it("knows the page the reader is on from the data, not from its picture on the screen", () => {
     expect(textOf(governmentPage("/government/zurich/do/dog", "en")!)).toContain("step by step");
@@ -114,7 +132,8 @@ describe("what the assistant knows of Zürich's authorities", () => {
   });
 
   it("never offers a page for half a sentence when no model chose", () => {
-    const ids = (said: string) => likelyDealings(said, "en").map((s) => s.href!.split("/").at(-1));
+    const ids = (said: string) =>
+      likelyDealings(said, "en", ZURICH).map((s) => s.href!.split("/").at(-1));
     expect(ids("my husband hits me")).not.toContain("family-reunion");
     expect(ids("i wanna start driving a car. i have status n.")).not.toContain("gmbh");
   });
@@ -136,6 +155,7 @@ describe("an answer that rests on the permit rule alone", () => {
     dealingSources(
       PROCESSES.find((p) => p.id === id)!,
       "en",
+      ZURICH,
       [permit],
     ).map((s, i) => ({
       ...s,

@@ -264,7 +264,7 @@ export const FAMILY: readonly Process[] = [
     offices: ["schulamt"],
     body: t(
       "Children who turn 4 by 31 July start kindergarten that summer. In November you get a letter inviting you to register in “Meine Kinder”.",
-      "Kinder, die bis zum 31. Juli vier Jahre alt werden, kommen in den Kindergarten. Im November erhalten Sie einen Brief mit der Einladung, das Kind über «Meine Kinder» zu registrieren.",
+      "Kinder, die bis zum 31. Juli 4 Jahre alt werden, kommen in den Kindergarten. Im November erhalten Sie einen Brief mit der Einladung, das Kind über «Meine Kinder» zu registrieren.",
     ),
     who: t(
       "All children living in the city. School is compulsory for 11 years, kindergarten included.",

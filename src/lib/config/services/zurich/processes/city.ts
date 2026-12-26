@@ -90,7 +90,8 @@ const MORE: Record<
       ),
     ],
     services: ["107"],
-    words: "renting flat application landlord credit check Wohnung Bewerbung Betreibungsauszug",
+    words:
+      "proof no debts renting flat application landlord credit check Wohnung Bewerbung Betreibungsauszug",
   },
   "tax-return": {
     topic: "money",

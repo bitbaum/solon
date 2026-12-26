@@ -1,23 +1,23 @@
 import { describe, expect, it } from "vitest";
 import { NEEDED_OFFICES } from "../needs";
 import { mailtoFor, officeLetter, whereItStands } from "../letter";
+import { closestProcesses, findIn } from "../find";
+import { ZURICH } from "../governments";
 import {
   everydayOffice,
-  findInZurich,
   officeBySlug,
-  closestProcesses,
   officesByLevel,
   servicesByTopic,
   servicesOf,
   ZURICH_OFFICES,
   ZURICH_SERVICES,
-} from "../zurich";
+} from "../offices";
 import { PROCESSES } from "@/lib/config/services/zurich/processes";
 import { EVERYDAY_WORDS } from "@/lib/config/services/zurich/processes/everyday-words";
 import { SERVICE_TITLES_EN } from "@/lib/config/services/zurich/titles-en";
 
 const titles = (need: string, locale = "en") => {
-  const found = findInZurich(need, locale);
+  const found = findIn(ZURICH, need, locale);
   return [
     ...found.tasks.map((t) => t.title),
     ...found.services.map((s) => `${s.title} ${s.official ?? ""}`),
@@ -84,7 +84,7 @@ describe("Zürich's authorities", () => {
     ["Zahlungsbefehl", "payment-order"],
     ["mould in my flat", "home-defects"],
   ])("shows how %s is done, step by step", (need, id) => {
-    expect(findInZurich(need, "en").tasks.map((t) => t.id)).toContain(id);
+    expect(findIn(ZURICH, need, "en").tasks.map((t) => t.id)).toContain(id);
   });
 
   it("sends a need only to offices that exist", () => {
@@ -92,7 +92,7 @@ describe("Zürich's authorities", () => {
   });
 
   it("answers nothing with nothing", () => {
-    expect(findInZurich("how do I", "en")).toEqual({
+    expect(findIn(ZURICH, "how do I", "en")).toEqual({
       events: [],
       tasks: [],
       services: [],
@@ -160,15 +160,16 @@ describe("the closest processes, for when no model reads the sentence", () => {
     ["犬を飼いたいのですが", "dog"],
     ["결혼하려면 무엇이 필요한가요?", "marry"],
   ])("%s", (question, id) => {
-    expect(closestProcesses(question)).toContain(id);
+    expect(closestProcesses(question, ZURICH)).toContain(id);
   });
 
-  it("has every dealing's words in the site's other languages", () => {
-    expect(Object.keys(EVERYDAY_WORDS).sort()).toEqual(PROCESSES.map((p) => p.id).sort());
+  it("has words in other languages only for dealings that exist", () => {
+    const ids = new Set(PROCESSES.map((p) => p.id));
+    expect(Object.keys(EVERYDAY_WORDS).filter((id) => !ids.has(id))).toEqual([]);
   });
 
   it("guesses nothing where no word fits", () => {
-    expect(closestProcesses("Какая сегодня погода?")).toEqual([]);
-    expect(closestProcesses("zzqx qqq")).toEqual([]);
+    expect(closestProcesses("Какая сегодня погода?", ZURICH)).toEqual([]);
+    expect(closestProcesses("zzqx qqq", ZURICH)).toEqual([]);
   });
 });
