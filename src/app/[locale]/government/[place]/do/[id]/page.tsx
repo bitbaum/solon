@@ -32,6 +32,7 @@ import {
   processPath,
 } from "@/lib/government/governments";
 import { officeBySlug, officeView, servicesFor, serviceView } from "@/lib/government/offices";
+import { PAGE_CHANGED, pageChanged } from "@/lib/government/watch";
 import { CONTACT_EMAIL } from "@/lib/site-config";
 
 type Params = Promise<{ locale: string; place: string; id: string }>;
@@ -122,6 +123,18 @@ export default async function ProcessPage({ params }: { params: Params }) {
     <PageLayout kicker={say(level.name)} title={say(process.title)} description={say(process.body)}>
       <div className="max-w-3xl space-y-10" data-process={process.id}>
         <BackToAll place={{ href: placePath(government), name }} />
+        {pageChanged(process) && (
+          <p
+            role="note"
+            className="rounded-surface border border-strong bg-surface-base p-5 text-fg-primary"
+            data-page-changed
+          >
+            {say(PAGE_CHANGED)}{" "}
+            <a href={process.source} {...outside} className="underline underline-offset-4">
+              {new URL(process.source).hostname} ↗
+            </a>
+          </p>
+        )}
         <dl className="grid gap-4 rounded-surface border border-default bg-surface-base p-5 sm:p-6">
           {facts.map(([term, value]) => (
             <div key={term} className="grid gap-1 sm:grid-cols-[8rem_1fr]">

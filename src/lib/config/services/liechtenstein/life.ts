@@ -288,9 +288,14 @@ export const LIFE: readonly Process[] = [
         "https://formulare.llv.li/formserver_LP/start.do?generalid=LP_DS",
       ),
       link(
-        "Prices and validity",
-        "Preise und Gültigkeit",
+        "Passport: prices and validity",
+        "Reisepass: Preise und Gültigkeit",
         `${ID_PAGES}/reisepass/preis-und-gueltigkeit`,
+      ),
+      link(
+        "Identity card: prices and validity",
+        "Identitätskarte: Preise und Gültigkeit",
+        `${ID_PAGES}/identitaetskarte/preis-und-gueltigkeit`,
       ),
     ],
     words:

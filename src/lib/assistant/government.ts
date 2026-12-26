@@ -27,6 +27,7 @@ import {
   type Government,
 } from "@/lib/government/governments";
 import { officeBySlug, officePath, processesOf } from "@/lib/government/offices";
+import { PAGE_CHANGED, pageChanged } from "@/lib/government/watch";
 import type { ToolResult } from "@/lib/statistics/research";
 import type { DealingCard } from "./events";
 import type { KnownSource } from "./page";
@@ -156,6 +157,8 @@ export function dealingSources(
       title,
       [
         say(process.body),
+        // First, so that it is said with the first number taken from here.
+        pageChanged(process) ? say(PAGE_CHANGED) : "",
         process.who ? `Who: ${say(process.who)}` : "",
         process.fee ? `Cost: ${say(process.fee)}` : "",
         process.time ? `Time: ${say(process.time)}` : "",
@@ -303,6 +306,7 @@ export function writtenOut(
   const text = [
     `**${say(process.title)}**`,
     say(process.body),
+    pageChanged(process) ? `*${say(PAGE_CHANGED)}*` : "",
     process.who ? say(process.who) : "",
     ...rules,
     process.steps.map((s, i) => `${i + 1}. ${say(s)}`).join("\n"),
@@ -329,7 +333,12 @@ export function inShort(
   if (!dealing) return null;
   const { href, title, detail } = cardOf(dealing.process, locale, dealing.at);
   if (href === path) return null;
-  return [`**[${title}](${href})**`, textIn(dealing.process.body, locale), detail]
+  return [
+    `**[${title}](${href})**`,
+    textIn(dealing.process.body, locale),
+    detail,
+    pageChanged(dealing.process) ? `*${textIn(PAGE_CHANGED, locale)}*` : "",
+  ]
     .filter(Boolean)
     .join("\n\n");
 }

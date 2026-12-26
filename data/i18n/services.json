@@ -1670,6 +1670,14 @@
     "ja": "年間CHF 300",
     "ko": "연 CHF 300"
   },
+  "CHF 40 per adult": {
+    "fr": "CHF 40 par adulte",
+    "it": "CHF 40 per adulto",
+    "ru": "40 франков с каждого взрослого",
+    "zh": "每位成年人 40 瑞士法郎",
+    "ja": "成人1人につき40フラン",
+    "ko": "성인 1인당 40프랑"
+  },
   "CHF 40 per adult; migration office fees by permit type": {
     "fr": "CHF 40 par adulte ; émoluments de l'office des migrations selon le type de permis",
     "it": "CHF 40 per adulto; tasse dell'ufficio della migrazione secondo il tipo di permesso",
@@ -2890,6 +2898,14 @@
     "ja": "外国籍の方は、同じ訪問の際に",
     "ko": "외국 국적자: 같은 방문 때"
   },
+  "Foreign nationals: foreigner's permit": {
+    "fr": "Personnes étrangères : titre de séjour",
+    "it": "Persone straniere: permesso per stranieri",
+    "ru": "Иностранцам: вид на жительство (Ausländerausweis)",
+    "zh": "外国公民：外国人居留证",
+    "ja": "外国籍の方：外国人滞在許可証",
+    "ko": "외국 국적자: 외국인 체류증"
+  },
   "Form and leaflet": {
     "fr": "Formulaire et notice",
     "it": "Modulo e promemoria",
@@ -3306,6 +3322,14 @@
     "zh": "生孩子",
     "ja": "子どもが生まれる",
     "ko": "아이를 낳을 때"
+  },
+  "Health insurance card of everyone who moves": {
+    "fr": "Carte d’assurance maladie de chaque personne qui déménage",
+    "it": "Tessera della cassa malati di ogni persona che trasloca",
+    "ru": "Карта медицинской страховки каждого, кто переезжает",
+    "zh": "每位搬迁者的医疗保险卡",
+    "ja": "引っ越す全員の健康保険カード",
+    "ko": "이사하는 모든 사람의 건강보험 카드"
   },
   "Health, the environment and old age": {
     "fr": "Santé, environnement et vieillesse",
@@ -4294,6 +4318,14 @@
     "zh": "电子通讯",
     "ja": "ニュースレター",
     "ko": "뉴스레터"
+  },
+  "No appointment free within 14 days? Book the next one and ask for more time with the contact form.": {
+    "fr": "Aucun rendez-vous libre dans les 14 jours ? Réservez le prochain et demandez une prolongation avec le formulaire de contact.",
+    "it": "Nessun appuntamento libero entro 14 giorni? Prenoti il prossimo e chieda una proroga con il modulo di contatto.",
+    "ru": "Нет свободного времени в течение 14 дней? Запишитесь на ближайшее и попросите продлить срок через форму связи.",
+    "zh": "14 天内没有空余预约？请预约最近的时间，并用联系表申请延期。",
+    "ja": "14日以内に空きがない場合は、次に空いている日時を予約し、問い合わせフォームで期限の延長を申請してください。",
+    "ko": "14일 안에 빈 예약이 없나요? 가장 빠른 시간을 예약하고 문의 양식으로 기한 연장을 신청하세요."
   },
   "No court costs up to CHF 30,000": {
     "fr": "Pas de frais judiciaires jusqu'à CHF 30 000",
@@ -7131,6 +7163,14 @@
     "zh": "解约通知、信封和租赁合同",
     "ja": "解約通知、その封筒、賃貸借契約書",
     "ko": "해지 통지서, 봉투, 임대차 계약서"
+  },
+  "The office has changed its page since we read it. What it costs or by when may be different now, so check there first.": {
+    "fr": "Le service a modifié sa page depuis que nous l’avons lue. Le coût ou les délais peuvent avoir changé : vérifiez-y d’abord.",
+    "it": "L’ufficio ha modificato la sua pagina da quando l’abbiamo letta. Costi o scadenze possono essere cambiati: verifichi prima lì.",
+    "ru": "Ведомство изменило свою страницу с тех пор, как мы её прочитали. Стоимость или сроки могли измениться — сначала проверьте там.",
+    "zh": "自我们阅读之后，该机构已更改其页面。费用或期限可能已有变化，请先到该页面核对。",
+    "ja": "当サイトが確認した後に、この窓口のページが変更されました。費用や期限が変わっている可能性がありますので、先にそちらをご確認ください。",
+    "ko": "저희가 확인한 이후 해당 기관이 페이지를 변경했습니다. 비용이나 기한이 달라졌을 수 있으니 먼저 그곳에서 확인하세요."
   },
   "The order matters: each day before you register is a day without benefit.": {
     "fr": "L'ordre compte : chaque jour avant l'inscription est un jour sans indemnité.",

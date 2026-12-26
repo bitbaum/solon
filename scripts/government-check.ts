@@ -1,0 +1,146 @@
+/**
+ * Do the offices' own pages still say what each dealing under /government says?
+ *
+ *   pnpm run government:check                 read every page, write data/government/watch.json
+ *   pnpm run government:check --only a,b      only these dealings
+ *   pnpm run government:check --unfound       also list what is stated and on none of its pages
+ *
+ * Reads public pages politely, uses no AI and no secrets. A weekly workflow runs it
+ * (.github/workflows/data-refresh.yml); a dealing whose page changed says so on its own page until
+ * somebody has read the source again. After correcting a text, run it with `--only`.
+ */
+import { readFileSync, writeFileSync } from "node:fs";
+import { format } from "prettier";
+import { GOVERNMENTS } from "@/lib/config/services/governments";
+import {
+  factsOf,
+  look,
+  pagesOf,
+  type Page,
+  type Watch,
+  type Watched,
+} from "@/lib/government/watch";
+import { readable } from "@/lib/government/watch-page";
+import { pageText } from "@/lib/statistics/verify-sources";
+
+const FILE = "data/government/watch.json";
+const PACE_MS = 700;
+const TIMEOUT_MS = 20_000;
+/** Sites read side by side. */
+const SITES = 8;
+/** So many of a site's facts gone at once is a new way of building pages, not new rules. */
+const REBUILT = 0.4;
+function bySiteOf<T>(items: readonly T[], site: (item: T) => string): Map<string, T[]> {
+  const sites = new Map<string, T[]>();
+  for (const item of items) sites.set(site(item), [...(sites.get(site(item)) ?? []), item]);
+  return sites;
+}
+const pause = (ms: number) => new Promise((r) => setTimeout(r, ms));
+
+async function read(url: string): Promise<Page> {
+  for (let attempt = 0; attempt < 2; attempt++) {
+    if (attempt) await pause(4000 * attempt);
+    try {
+      const response = await fetch(url, {
+        headers: {
+          "user-agent": "Mozilla/5.0 (compatible; Solon source verifier; solon.orangecat.ch)",
+        },
+        signal: AbortSignal.timeout(TIMEOUT_MS),
+      });
+      if (response.status === 404 || response.status === 410) {
+        if (attempt) return "gone";
+        continue;
+      }
+      if (!response.ok) continue;
+      const type = response.headers.get("content-type") ?? "";
+      const raw = await pageText(new Uint8Array(await response.arrayBuffer()), type);
+      return { text: readable(raw, type) };
+    } catch {
+      // Asked again; after the last time it counts as not read today.
+    }
+  }
+  return "unread";
+}
+
+async function main(): Promise<number> {
+  const args = process.argv.slice(2);
+  const only = args.includes("--only") ? args[args.indexOf("--only") + 1]?.split(",") : undefined;
+  const dealings = GOVERNMENTS.flatMap((g) => g.processes);
+  const chosen = dealings.filter((d) => !only || only.includes(d.id));
+  const before = JSON.parse(readFileSync(FILE, "utf8")) as Watch;
+
+  const pages = new Map<string, Page>();
+  // One page at a time from each site, a few sites side by side.
+  const readAll = async (urls: readonly string[]) => {
+    const queue = [...bySiteOf(urls, (url) => new URL(url).host).values()].sort(
+      (a, b) => b.length - a.length,
+    );
+    const reader = async () => {
+      for (let site = queue.shift(); site; site = queue.shift())
+        for (const url of site) {
+          pages.set(url, await read(url));
+          await pause(PACE_MS);
+        }
+    };
+    await Promise.all(Array.from({ length: SITES }, reader));
+  };
+  await readAll([...new Set(chosen.flatMap(pagesOf))]);
+  // What did not answer in the crowd is asked once more at the end.
+  await readAll([...pages].flatMap(([url, page]) => (page === "unread" ? [url] : [])));
+
+  const seen = new Map<string, Watched>(
+    chosen.map((d) => [
+      d.id,
+      look(
+        d,
+        pagesOf(d).map((url) => pages.get(url)!),
+        before[d.id],
+      ),
+    ]),
+  );
+  const newlyLost = (id: string) =>
+    (seen.get(id)?.lost ?? []).filter((fact) => !before[id]?.lost?.includes(fact));
+  const bySource = bySiteOf(chosen, (d) => new URL(d.source).host);
+  for (const [site, theirs] of bySource) {
+    const held = theirs.reduce((n, d) => n + (before[d.id]?.holds.length ?? 0), 0);
+    const lost = theirs.reduce((n, d) => n + newlyLost(d.id).length, 0);
+    if (held < 20 || lost / held < REBUILT) continue;
+    console.log(`UNREADABLE ${site}: ${lost} of ${held} facts gone at once; nothing is concluded`);
+    for (const d of theirs) if (before[d.id]) seen.set(d.id, before[d.id]!);
+  }
+
+  const after: Record<string, Watched> = {};
+  for (const id of dealings.map((d) => d.id).sort()) {
+    const now = seen.get(id) ?? before[id];
+    if (now) after[id] = now;
+  }
+  writeFileSync(FILE, await format(JSON.stringify(after), { parser: "json", printWidth: 100 }));
+
+  for (const d of chosen) {
+    const now = seen.get(d.id)!;
+    const lost = newlyLost(d.id);
+    const gone = (now.gone ?? []).filter((url) => !before[d.id]?.gone?.includes(url));
+    if (lost.length)
+      console.log(`CHANGED ${d.id}: no longer says ${lost.join(", ")} (${d.source})`);
+    for (const url of gone) console.log(`CHANGED ${d.id}: the page is gone: ${url}`);
+    if (args.includes("--unfound")) {
+      const unfound = factsOf(d).filter((fact) => !now.holds.includes(fact));
+      if (unfound.length) console.log(`unfound ${d.id}: ${unfound.join(", ")}`);
+    }
+  }
+  const unread = [...pages].flatMap(([url, page]) => (page === "unread" ? [url] : []));
+  for (const url of unread) console.log(`not read today: ${url}`);
+  const facts = chosen.reduce((n, d) => n + factsOf(d).length, 0);
+  const watched = chosen.reduce((n, d) => n + seen.get(d.id)!.holds.length, 0);
+  console.log(
+    `${chosen.length} dealings, ${pages.size - unread.length} of ${pages.size} pages read, ${watched} of ${facts} facts watched`,
+  );
+  return 0;
+}
+
+main()
+  .then((code) => process.exit(code))
+  .catch((error: unknown) => {
+    console.error(error);
+    process.exit(1);
+  });
