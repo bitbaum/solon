@@ -18,6 +18,13 @@ export type AssistantEvent =
       cards: DealingCard[];
     }
   /**
+   * What the reader's own words name, in short, while a model still works on the exact question.
+   * The answer that ends the turn takes its place.
+   */
+  | { type: "draft"; text: string }
+  /** For someone in danger: whom to call, at once and without a model. Ends the turn. */
+  | { type: "help"; text: string; cards: DealingCard[] }
+  /**
    * No model's answer passed the check: the dealing as its own page has it, word for word. `why`,
    * here and below, is what the check or the models said, so failures can be counted.
    */

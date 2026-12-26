@@ -48,6 +48,8 @@ one to read for the detail. Fixes get the same weight as features.
 
 ### Changed
 
+- **The assistant answers at once where it knows the matter**: what to do, the cost and the page, while a free
+  AI still reads the exact question. Someone in danger gets the numbers to call immediately, without an AI.
 - **"Planned" says where.** Whatever the site calls planned now links to its place on the roadmap.
 - **The Zürich page is shorter.** One box, what is happening in your life, everything step by step; the
   city's forms, the offices and the rest open when asked for. {#zurich-government}

@@ -316,6 +316,24 @@ export function writtenOut(
   };
 }
 
+/**
+ * The first dealing among these sources in a few lines, its name a link to its page: enough to act
+ * on while a model still reads the question. Null where there is none, or the reader is on its page.
+ */
+export function inShort(
+  sources: readonly { href?: string }[],
+  locale: Locale,
+  path: string,
+): string | null {
+  const dealing = dealingsIn(sources)[0];
+  if (!dealing) return null;
+  const { href, title, detail } = cardOf(dealing.process, locale, dealing.at);
+  if (href === path) return null;
+  return [`**[${title}](${href})**`, textIn(dealing.process.body, locale), detail]
+    .filter(Boolean)
+    .join("\n\n");
+}
+
 /** Runs one of a place's tools; null for a tool that is not one of them. */
 export function runGovernmentTool(
   name: string,

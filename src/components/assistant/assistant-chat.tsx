@@ -71,6 +71,7 @@ export default function AssistantChat({
           unavailable: t("unavailable"),
           unverified: t("unverified"),
           written: t("written"),
+          drafting: t("drafting"),
           closest: t("closest"),
           picture: t("picture"),
         },

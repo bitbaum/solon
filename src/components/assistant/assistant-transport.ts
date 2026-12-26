@@ -29,6 +29,8 @@ export interface AssistantWords {
   unavailable: string;
   unverified: string;
   written: string;
+  /** Said under a draft while a model still works. */
+  drafting: string;
   closest: string;
   picture: string;
 }
@@ -95,12 +97,14 @@ export function assistantTransport(
     const started = Date.now();
     const steps: ThinkingStep[] = [];
     let content = "";
+    /** What can be read already; the answer that ends the turn takes its place. */
+    let draft = "";
     let sources: { id: string; text: string; href?: string }[] = [];
     let cards: DealingCard[] = [];
     let served: { model?: string; by?: "own" | "plan" | "free" } = {};
     const show = (label: string) => {
       steps.push({ label });
-      turn.update({ status: label, steps: [...steps], text: "" });
+      turn.update({ status: label, steps: [...steps], text: draft });
     };
     try {
       await readEventStream<AssistantEvent>(quietGuard(response.body, QUIET_MS), (event) => {
@@ -115,6 +119,11 @@ export function assistantTransport(
           served = { by: event.by, ...(event.model ? { model: event.model } : {}) };
           if (event.model) model.answered(event.model);
         }
+        if (event.type === "draft") {
+          draft = `${event.text}\n\n*${words.drafting}*`;
+          turn.update({ steps: [...steps], text: draft });
+        }
+        if (event.type === "help") content = event.text;
         if (event.type === "written") content = `${words.written}\n\n${event.text}`;
         if (event.type === "closest") content = words.closest;
         if (event.type === "unverified")

@@ -152,7 +152,37 @@ describe("the assistant's route", () => {
     expect(fired).toContain("at the latest on the first day without work");
     expect(fired).toContain("/government/zurich/do/unemployment");
     const hurt = await (await POST(inZurich("my husband hits me"))).text();
-    expect(hurt).toMatch(/"type":"written","text":"[^"]*Call 142, day and night/);
+    expect(hurt).toMatch(/"type":"help","text":"[^"]*Call 142, day and night/);
+  });
+
+  it.each(["my husband hits me", "I want to die"])(
+    "%s: whom to call comes at once, without a model",
+    async (said) => {
+      const body = await (await POST(inZurich(said))).text();
+      expect(body.trim().split("\n\n")).toHaveLength(1);
+      expect(body).toContain('"type":"help"');
+      expect(mocks.complete).not.toHaveBeenCalled();
+    },
+  );
+
+  it("shows what it knows before any model is asked, and nothing where it knows nothing", async () => {
+    mocks.complete.mockRejectedValue(new Error("spent"));
+    const reader = (await POST(inZurich("I got fired yesterday"))).body!.getReader();
+    const first = new TextDecoder().decode((await reader.read()).value);
+    expect(first).toContain('"type":"draft"');
+    expect(first).toContain("](/government/zurich/do/unemployment)");
+    await reader.cancel();
+    const nothing = await (await POST(inZurich("best pizza in town"))).text();
+    expect(nothing).not.toContain('"type":"draft"');
+  });
+
+  it("does not guess at what a letter is about, nor repeat the page the reader is on", async () => {
+    mocks.complete.mockRejectedValue(new Error("spent"));
+    const said = { messages: [{ role: "user", content: "I want to vote" }] };
+    const there = await POST(post({ ...said, page: { path: "/government/zurich/do/vote" } }));
+    expect(await there.text()).not.toContain('"type":"draft"');
+    const sent = { ...said, page: { path: "/government/zurich" }, attachments: [letter] };
+    expect(await (await POST(post(sent))).text()).not.toContain('"type":"draft"');
   });
 
   it("adds what the reader's own words name to what the model picked", async () => {
