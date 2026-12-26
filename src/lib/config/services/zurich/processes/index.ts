@@ -2,7 +2,9 @@
 import { ZURICH_CITY } from "../../zurich-city";
 import { ASSOCIATION } from "./association";
 import { BUSINESS } from "./business";
+import { CANTON_MORE } from "./canton-more";
 import { CITY } from "./city";
+import { CITY_MORE } from "./city-more";
 import { CIVIC } from "./civic";
 import { DISPUTES } from "./disputes";
 import { EVERYDAY } from "./everyday";
@@ -25,12 +27,14 @@ const READ_LATER = new Set([
   "weapon-permit",
 ]);
 /** The day the pages behind a process were read. */
-export const readOnOf = (id: string): string =>
-  ZURICH_CITY.tasks.some((task) => task.id === id)
-    ? ZURICH_CITY.readOn
-    : READ_LATER.has(id)
-      ? "2026-12-26"
-      : READ_ON;
+export const readOnOf = ({ id, readOn }: Process): string =>
+  readOn
+    ? readOn
+    : ZURICH_CITY.tasks.some((task) => task.id === id)
+      ? ZURICH_CITY.readOn
+      : READ_LATER.has(id)
+        ? "2026-12-26"
+        : READ_ON;
 export const TOPICS: readonly Topic[] = [
   "home",
   "family",
@@ -52,4 +56,6 @@ export const PROCESSES: readonly Process[] = [
   ...BUSINESS,
   ...ASSOCIATION,
   ...DISPUTES,
+  ...CITY_MORE,
+  ...CANTON_MORE,
 ];

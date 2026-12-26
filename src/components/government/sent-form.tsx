@@ -45,7 +45,7 @@ export default function SentForm({
           }),
         })}{" "}
         <Link
-          href="/government/zurich/mine"
+          href="/government/mine"
           className="inline-flex min-h-11 items-center font-semibold underline underline-offset-4"
         >
           {t("open")}

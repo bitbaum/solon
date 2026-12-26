@@ -84,8 +84,8 @@ export const EVERYDAY: readonly Process[] = [
         "Damit zum Sehtest in ein Optikergeschäft oder eine Arztpraxis.",
       ),
       t(
-        "Hand it in in person, at the Strassenverkehrsamt or the city's Personenmeldeamt. By post only if you have had a Swiss licence before.",
-        "Persönlich abgeben, beim Strassenverkehrsamt oder beim Personenmeldeamt. Per Post nur, wenn Sie schon einmal einen Schweizer Ausweis hatten.",
+        "Hand it in in person, at the Strassenverkehrsamt or, if you live in the city, the Personenmeldeamt. By post only if you have had a Swiss licence before.",
+        "Persönlich abgeben, beim Strassenverkehrsamt oder, wenn Sie in der Stadt wohnen, beim Personenmeldeamt. Per Post nur, wenn Sie schon einmal einen Schweizer Ausweis hatten.",
       ),
     ],
     fee: t("Identity check CHF 20", "Identitätskontrolle Fr. 20"),

@@ -82,7 +82,7 @@
       "myPlaces": "Mes lieux",
       "yourProfiles": "Vos profils",
       "groups": "Groupes",
-      "zurichGovernment": "Les autorités de Zurich"
+      "government": "Autorités"
     },
     "desc": {
       "whatYouCanDo": "Tout ce qui existe ici, en mots simples, avec un point de départ",
@@ -143,7 +143,7 @@
       "myPlaces": "Les nouveautés là où vous habitez et dans les lieux que vous suivez",
       "yourProfiles": "Les noms sous lesquels vous parlez en public, un ou plusieurs",
       "groups": "Des communautés choisies, chacune avec ses règles",
-      "zurichGovernment": "Votre démarche, le formulaire et le service, au même endroit"
+      "government": "Ce qu’il vous faut, le formulaire et le service : Zurich, Suisse, Liechtenstein"
     },
     "accountIntro": "Un compte Solon permet de rejoindre une organisation, de proposer et de voter. Une adresse e-mail et un mot de passe, ou une clé d’accès, suffisent ; avec OrangeCat, un clic vous connecte."
   },
@@ -2056,8 +2056,8 @@
       "web_search": "Recherche sur le web",
       "web_read": "Page web lue",
       "other": "Travail sur la question",
-      "zurich_dealings": "Lu comment cela se fait à Zurich",
-      "zurich_offices": "Cherché le service compétent"
+      "dealings": "A lu comment on procède",
+      "offices": "Cherché le service compétent"
     },
     "footnote": "Les réponses viennent de cette page et des sources de {brand}, et chaque chiffre y est vérifié. Le texte de la page est transmis au modèle d'IA qui répond. Les fichiers que vous ajoutez aussi.",
     "footnotePrivate": "Les réponses viennent de ce que {brand} publie. Le contenu de vos propres pages n'est pas lu. Les fichiers que vous ajoutez aussi.",
@@ -3803,7 +3803,7 @@
     "busy": "L'IA gratuite est occupée. Les voies officielles sont ci-dessous. Réessayez dans une minute, ou utilisez votre propre clé d'IA."
   },
   "Government": {
-    "title": "Les autorités de Zurich, au même endroit",
+    "title": "{place} : toutes les autorités au même endroit",
     "lead": "Dites ce dont vous avez besoin, ou ce qui se passe dans votre vie. Vous obtenez chaque étape, le formulaire et le service.",
     "ask": "De quoi avez-vous besoin auprès des autorités ?",
     "example": "Par exemple : je veux apprendre à conduire",
@@ -3836,10 +3836,13 @@
       "title": "Envoyer quelque chose de manière formelle",
       "body": "Dès le 1er janvier 2027, vous pouvez envoyer les demandes, oppositions et recours aux autorités du canton et des communes par voie numérique ; le papier reste possible. Pour la ville, cela passe par « Mein Konto » avec un identifiant AGOV. Un e-mail ordinaire convient pour une question, mais ne vaut pas comme dépôt formel et ne sauvegarde aucun délai."
     },
-    "place": "Zurich en chiffres, ses lois et comment les changer",
+    "place": "{place} en chiffres, ses lois et comment les changer",
     "source": "Lu le {date} sur",
     "notOfficial": "Ce site n'est pas une autorité : vous déposez toujours avec le formulaire officiel. Un service dont l'entrée est fausse peut écrire à",
-    "back": "← Toutes les autorités de Zurich",
+    "back": "← Tout : {place}",
+    "backToPlaces": "← Tous les lieux",
+    "where": "Où habitez-vous ?",
+    "whereLead": "Chaque lieu a ses règles. Choisissez le vôtre : vous voyez ensemble ce que décident votre commune, votre canton et votre pays.",
     "office": {
       "online": "accepte les dépôts en ligne",
       "description": "{name} : contact, comment déposer quelque chose et une lettre que vous pouvez rédiger ici.",

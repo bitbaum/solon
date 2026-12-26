@@ -1,6 +1,6 @@
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
-import type { OfficeView } from "@/lib/government/zurich";
+import type { OfficeView } from "@/lib/government/offices";
 
 /** Offices as rows: the name opens its page, the number calls it. */
 export default function OfficeList({ offices }: { offices: readonly OfficeView[] }) {
@@ -13,7 +13,7 @@ export default function OfficeList({ offices }: { offices: readonly OfficeView[]
           className="flex min-w-0 flex-wrap items-center justify-between gap-x-4 py-1"
         >
           <Link
-            href={`/government/zurich/${o.slug}`}
+            href={o.href}
             className="flex min-h-11 min-w-0 flex-col justify-center text-fg-primary hover:underline"
           >
             <span className="font-semibold">{o.name}</span>

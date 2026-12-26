@@ -18,7 +18,7 @@ export default function FileLink() {
   }, [text]);
   return (
     <Link
-      href="/government/zurich/mine"
+      href="/government/mine"
       className="flex min-h-11 flex-wrap items-center justify-between gap-x-4 gap-y-1 rounded-surface border border-default bg-surface-base px-5 py-4 hover:border-strong"
       data-my-file
     >

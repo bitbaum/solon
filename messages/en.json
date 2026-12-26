@@ -82,7 +82,7 @@
       "myPlaces": "My places",
       "yourProfiles": "Your profiles",
       "groups": "Groups",
-      "zurichGovernment": "Zürich's government"
+      "government": "Dealing with the authorities"
     },
     "desc": {
       "whatYouCanDo": "Everything here, in plain words, with a start",
@@ -143,7 +143,7 @@
       "myPlaces": "What is new where you live and in the places you follow",
       "yourProfiles": "The names you speak under in public, one or several",
       "groups": "Communities people chose, each with its own rules",
-      "zurichGovernment": "What you need, the form and the office, in one place"
+      "government": "What you need, the form and the office: Zürich, Switzerland, Liechtenstein"
     },
     "accountIntro": "A Solon account is how you join an organisation, propose and vote. An email address and a password, or a passkey, is enough; if you have OrangeCat, one click signs you in."
   },
@@ -2056,8 +2056,8 @@
       "web_search": "Searched the web",
       "web_read": "Read a web page",
       "other": "Worked on the question",
-      "zurich_dealings": "Read how it is done in Zürich",
-      "zurich_offices": "Looked for the office"
+      "dealings": "Read how it is done",
+      "offices": "Looked for the office"
     },
     "footnote": "Answers come from this page and {brand}'s sources, and every number is checked against them. The page's text goes to the AI model that answers. So do the files you add.",
     "footnotePrivate": "Answers come from what {brand} publishes. What is on your own pages is not read. So do the files you add.",
@@ -3803,7 +3803,7 @@
     "busy": "The free AI is busy just now. The official ways are below. Try again in a minute, or use your own AI key."
   },
   "Government": {
-    "title": "Zürich's government, in one place",
+    "title": "{place}: every office in one place",
     "lead": "Say what you need, or what is happening in your life. You get every step, the form and the office.",
     "ask": "What do you need from the authorities?",
     "example": "For example: I want to learn to drive",
@@ -3836,10 +3836,13 @@
       "title": "Sending something formally",
       "body": "From 1 January 2027 you may send requests, objections and appeals to the canton's and the communes' authorities digitally; paper stays possible. For the city it goes through Mein Konto with an AGOV sign-in. An ordinary email is fine for a question, but does not count as a formal submission and does not keep a deadline."
     },
-    "place": "Zürich in numbers, its laws and how to change them",
+    "place": "{place} in numbers, its laws and how to change them",
     "source": "Read on {date} from",
     "notOfficial": "This site is not an authority: you always submit on the official form. An office whose entry is wrong can write to",
-    "back": "← All of Zürich's government",
+    "back": "← Everything in {place}",
+    "backToPlaces": "← All places",
+    "where": "Where do you live?",
+    "whereLead": "Every place has its own rules. Choose yours: you get what your commune, canton and country decide, together.",
     "office": {
       "online": "takes submissions online",
       "description": "{name}: contact, how to submit something and a letter you can write here.",

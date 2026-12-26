@@ -7,17 +7,18 @@ import PageLayout from "@/components/ui/page-layout";
 import { toLocale } from "@/i18n/routing";
 import { textIn } from "@/lib/config/services/types";
 import { profileOf } from "@/lib/config/services/zurich/profiles";
+import { governmentOf, placePath, taskView } from "@/lib/government/governments";
 import {
   officeBySlug,
+  officesIn,
   processesOf,
+  readOnOfOffice,
   servicesOf,
   serviceView,
-  taskView,
-  ZURICH_READ_ON,
-} from "@/lib/government/zurich";
+} from "@/lib/government/offices";
 import { CONTACT_EMAIL } from "@/lib/site-config";
 
-type Params = Promise<{ locale: string; slug: string }>;
+type Params = Promise<{ locale: string; place: string; slug: string }>;
 
 export async function generateMetadata({ params }: { params: Params }) {
   const { locale, slug } = await params;
@@ -36,15 +37,17 @@ export async function generateMetadata({ params }: { params: Params }) {
 
 /** One office: how to reach it, how it takes a formal submission, what it does online, and a letter to it. */
 export default async function OfficePage({ params }: { params: Params }) {
-  const { locale: asked, slug } = await params;
+  const { locale: asked, place, slug } = await params;
   const locale = toLocale(asked);
   setRequestLocale(locale);
   const office = officeBySlug(slug);
-  if (!office) notFound();
+  const government = governmentOf(place);
+  if (!office || !government || !officesIn(government).includes(office)) notFound();
+  const name = textIn(government.place, locale);
   const t = await getTranslations({ locale, namespace: "Government" });
   const profile = profileOf(slug);
   const address = office.address ?? profile?.address;
-  const processes = processesOf(office).map((p) => taskView(p, locale));
+  const processes = processesOf(office).map((p) => taskView(p, locale, government));
   const services = servicesOf(office).map((s) => serviceView(s, locale));
   const card = "rounded-surface border border-default bg-surface-base p-5 sm:p-6";
   const link = "inline-flex min-h-11 items-center break-all underline underline-offset-4";
@@ -56,7 +59,7 @@ export default async function OfficePage({ params }: { params: Params }) {
       description={profile ? textIn(profile.does, locale) : undefined}
     >
       <div className="max-w-3xl space-y-8" data-office={office.slug}>
-        <BackToAll />
+        <BackToAll place={{ href: placePath(government), name }} />
         {processes.length > 0 && (
           <section className="space-y-3" aria-labelledby="office-processes">
             <h2 id="office-processes" className="headline text-2xl text-fg-primary">
@@ -154,7 +157,7 @@ export default async function OfficePage({ params }: { params: Params }) {
           <OfficeLetter recipient={[...(address ?? [office.name])]} email={office.email ?? null} />
         </section>
         <p className="text-xs text-fg-tertiary">
-          {t("source", { date: ZURICH_READ_ON })}{" "}
+          {t("source", { date: readOnOfOffice(slug) })}{" "}
           <a href={office.source} {...outside} className="underline">
             {new URL(office.source).hostname}
           </a>

@@ -22,7 +22,7 @@ import { everydayOf } from "@/lib/law/ask/everyday";
 import { planResearch, type Completer } from "@/lib/law/ask/plan";
 import { refine } from "@/lib/law/ask/refine";
 import { research, type ToolCaller, type WebSource } from "@/lib/law/ask/research";
-import { everydayOffice } from "@/lib/government/zurich";
+import { everydayOffice } from "@/lib/government/offices";
 import { permitGuide } from "@/lib/government/permit-guide";
 import { readRefs, withinBudget } from "@/lib/law/ask/refs";
 import { retrieve } from "@/lib/law/ask/retrieve";

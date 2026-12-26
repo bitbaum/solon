@@ -72,7 +72,7 @@ authority that decides, and the record says so.
 - [x] Public profiles, several to a person like heteronyms, and nothing that shows they are one person's: the places they live under, what they proposed and support, each shown only when they say so (`/profiles`; design: `docs/design/2026-12-profiles-and-heteronyms.md`) {#public-profile}
 - [ ] What applies here: pick a point and see every layer of law in force there — federal, state or canton, commune — each with "propose a change" {#law-here}
 
-### Government in one place: Zürich first {#government}
+### Government in one place: Zürich, Switzerland, Liechtenstein {#government}
 
 - [x] Every office of the canton and the city with its contacts, the city's online services, and a search for what a person needs (design: `docs/design/2026-12-zurich-government.md`) {#zurich-government}
 - [x] Everyday questions on rent, notice, work and debts answered from the articles that settle them, without a model choosing them {#everyday-law}
@@ -84,8 +84,11 @@ authority that decides, and the record says so.
 - [x] An association's statutes and founding minutes, written with the founders {#zurich-association}
 - [x] Letters to an office from a spoken or typed sentence, in any language {#zurich-letters}
 - [x] The assistant knows every dealing: say it, type it or photograph the letter, and it answers from the pages, with the way to each; in the corner of every page {#zurich-assistant}
+- [x] Three levels, each with what it decides: the city, the canton and the whole of Switzerland, a place's page showing its own dealings and those of every level above it; the ones people need most that were missing {#government-levels}
+- [x] Liechtenstein, the whole country: residence, passport, family, work, tax, insurance, business and daily life, step by step {#government-liechtenstein}
+- [ ] A second canton and city, written as what differs there and nothing else {#government-next-canton}
 - [ ] The law found by meaning, not only by its words, so an everyday sentence reaches the article that settles it in any canton. Decided by a measurement: a set of everyday questions, each with the article that settles it, run against today's search; built if more than one in ten misses. It needs that question set, one reading of every provision by an open embedding model, and an index in the database Solon already has. No model has to be trained. Work and money for it can be given at Solon's OrangeCat project {#law-by-meaning}
-- [ ] The canton's own online services beside the city's, French and Italian
+- [ ] The canton's own online services beside the city's
 - [ ] How each office performs: how long it really takes, from what people report and what the offices publish
 
 ### Contested law: one place, two sets of law, side by side {#contested}

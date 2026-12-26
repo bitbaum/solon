@@ -31,6 +31,10 @@ export interface MyFile {
   cases: Case[];
 }
 
+/** The page of an office kept in the file: its slug begins with the country's letters outside Zürich. */
+export const officePath = (slug: string): string =>
+  `/government/${slug.startsWith("li-") ? "liechtenstein" : slug.startsWith("ch-") ? "switzerland" : "zurich"}/${slug}`;
+
 const CASES_MAX = 100;
 const DAY = /^\d{4}-\d{2}-\d{2}$/;
 /** Days to wait before asking where the office states none: this site's suggestion, not a legal term. */

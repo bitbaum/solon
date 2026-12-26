@@ -338,6 +338,11 @@ a native speaker; their essays stay pending, as for every language.
 - Pages move under `src/app/[locale]/`; API routes stay outside it. Link with
   `Link` / `useRouter` / `redirect` from `@/i18n/navigation`, never `next/link`,
   or a German reader clicks into English.
+- Dealing with authorities (`/government/<place>`): `src/lib/config/services/governments.ts` lists the
+  governments. A dealing belongs to the level that decides it; a place shows its own and those of every
+  level above; `covers` names the general ones it tells for itself. A new canton or city is only what differs
+  there. Facts come from the office's own page, with the day it was read (`readOn`). Texts are in English and the
+  languages of the place itself.
 - Translate what people really use in their language: dealing with an office,
   above all. A background page may stay in English: list it in `ENGLISH_ROUTES`
   (`site-config.ts`) and it shows a notice in the reader's language.

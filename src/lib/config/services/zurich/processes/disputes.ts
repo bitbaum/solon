@@ -233,7 +233,7 @@ export const DISPUTES: readonly Process[] = [
       link("How the hearing works", "So läuft die Verhandlung ab", `${CONCILIATION}/ablauf.html`),
     ],
     words:
-      "salary not paid employer boss dismissed fired unfair dismissal reference Arbeitszeugnis Lohn Chef entlassen Kündigung",
+      "salary not paid pay unpaid employer boss dismissed unfair dismissal reference Arbeitszeugnis Lohn Chef entlassen Kündigung",
     law: [...federal("220", "322", "336", "336b", "330a"), ...federal("272", "113")],
     source: `${CONCILIATION}/themenbereiche/arbeitsrecht.html`,
   },

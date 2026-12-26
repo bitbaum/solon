@@ -8,6 +8,18 @@ one to read for the detail. Fixes get the same weight as features.
 
 ### Added
 
+- **Where do you live?** (`/government`) Zürich, the rest of its canton, the rest of Switzerland, or
+  Liechtenstein. Each shows what its own authorities decide together with everything decided above them,
+  and says at each step who that is: the city, the canton or the whole country. {#government-levels}
+- **Switzerland, whatever the canton**: what is the same everywhere and where to find your own office, in
+  German, French, Italian and English. Moving, taxes, passport, health insurance, unemployment, pension, the
+  criminal record, disability insurance, a forgotten pension fund, customs, foreign diplomas, military
+  service and more. {#government-levels}
+- **Liechtenstein, the whole country**, from a residence permit to the tax return, in English and German.
+  {#government-liechtenstein}
+- **What was missing in Zürich**: tax at source, divorce, inheritance, reporting a theft, the vehicle
+  inspection, a lost driving licence, the Gymnasium exam, moving away, lost property, a flat from the city,
+  care at home, reporting damage, bicycles and German courses. {#government-levels}
 - **Zürich in eight languages.** Every dealing, life event, residence-permit answer, city form and what to
   do after a no is now in French, Italian, Russian, Chinese, Japanese and Korean too, and can be searched
   for in them. Until now those readers got the steps in English. So are proposing a change to the law,

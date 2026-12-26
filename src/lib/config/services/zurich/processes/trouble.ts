@@ -22,7 +22,7 @@ export const TROUBLE: readonly Process[] = [
     steps: [
       t(
         "Call 143, day and night, or write to them on 143.ch. In English: 0800 143 000, from 6 to 11 in the evening.",
-        "143 anrufen, rund um die Uhr, oder auf 143.ch schreiben. Auf Englisch: 0800 143 000, von 18 bis 23 Uhr.",
+        "143 anrufen, rund um die Uhr, oder auf 143.ch schreiben. Auf Englisch: 0800 143 000, von 6 bis 11 Uhr abends.",
       ),
       t(
         "Children and young people: call or write to 147, day and night, free and confidential.",

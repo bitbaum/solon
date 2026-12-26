@@ -8,7 +8,7 @@ import { brand } from "@/lib/brand/brand";
 import { PERMIT_NAMES, ruleFor, type Permit } from "@/lib/config/services/zurich/processes";
 import { ASSOCIATION, ASYLUM, BUSINESS, permitLetter, WORKING } from "@/lib/law/ask/everyday";
 import type { WebSource } from "@/lib/law/ask/research";
-import { processById } from "./zurich";
+import { processById, processPath, ZURICH } from "./governments";
 
 export const VERDICTS = {
   yes: "Yes.",
@@ -51,7 +51,7 @@ export function permitGuide(question: string): WebSource[] {
     const how = refused ? [] : [process.body.en, ...process.steps.map((s) => s.en)];
     return [
       {
-        url: `https://${brand.domain}/government/zurich/do/${id}`,
+        url: `https://${brand.domain}${processPath(id, ZURICH)}`,
         title: `${title} (Canton of Zürich)`,
         text: [...verdicts, ...how].join("\n"),
       },

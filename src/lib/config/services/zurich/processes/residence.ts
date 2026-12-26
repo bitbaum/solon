@@ -15,8 +15,8 @@ export const RESIDENCE: readonly Process[] = [
     office: "Migrationsamt des Kantons Zürich",
     offices: ["migrationsamt", "bevoelkerungsamt"],
     body: t(
-      "You hand in the request in person at the city's Personenmeldeamt, which passes it to the Migrationsamt. The Migrationsamt then takes your photo and signature and sends the card by post.",
-      "Das Gesuch geben Sie persönlich beim Personenmeldeamt der Stadt ab, das es ans Migrationsamt weiterleitet. Dieses erfasst Bild und Unterschrift und schickt den Ausweis per Post.",
+      "You hand in the request in person at your commune's residents' office (in the city: Personenmeldeamt), which passes it to the Migrationsamt. The Migrationsamt then takes your photo and signature and sends the card by post.",
+      "Das Gesuch geben Sie persönlich bei der Einwohnerkontrolle Ihrer Gemeinde ab (in der Stadt: Personenmeldeamt), die es ans Migrationsamt weiterleitet. Dieses erfasst Bild und Unterschrift und schickt den Ausweis per Post.",
     ),
     who: t(
       "Foreign nationals staying longer than three months. EU and EFTA citizens may move here at any time; everyone else needs approval before coming to work.",
@@ -38,8 +38,8 @@ export const RESIDENCE: readonly Process[] = [
         "Drittstaatsangehörige, die hier arbeiten wollen: Der Arbeitgeber beantragt zuerst beim Amt für Wirtschaft die Arbeitsbewilligung, online über EasyGov.",
       ),
       t(
-        "Go to the Personenmeldeamt in person with your papers and pay the fee there.",
-        "Persönlich mit den Unterlagen beim Personenmeldeamt vorsprechen und dort die Gebühr bezahlen.",
+        "Go to that office in person with your papers and pay the fee there.",
+        "Persönlich mit den Unterlagen dort vorsprechen und die Gebühr bezahlen.",
       ),
       t(
         "Go to the Migrationsamt, Berninastrasse 45, on the date you are given. Children come with a parent. You can move the date online with the code in your invitation.",

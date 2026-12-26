@@ -1,5 +1,6 @@
 import PlaceProposals, { proposalsCovering } from "@/components/places/place-proposals";
 import PlaceLineage from "@/components/places/place-lineage";
+import { governmentFor, placePath } from "@/lib/government/governments";
 import { lineageFor } from "@/lib/config/world/lineage";
 import { cache } from "react";
 import { notFound, permanentRedirect } from "next/navigation";
@@ -231,12 +232,13 @@ export default async function PlacePage({ params }: { params: Params }) {
         }
         tasks={(() => {
           const list = tasksFor(view.canonicalPath);
-          return list ? (
+          const government = governmentFor(view.canonicalPath);
+          return list || government ? (
             <>
-              <PlaceTasksList place={view.name} list={list} locale={locale} t={t} />
-              {view.canonicalPath?.startsWith("switzerland/zurich/") && (
-                <Link href="/government/zurich" className="btn-primary mt-4 min-h-11">
-                  {site("links.zurichGovernment")}
+              {list && <PlaceTasksList place={view.name} list={list} locale={locale} t={t} />}
+              {government && (
+                <Link href={placePath(government)} className="btn-primary mt-4 min-h-11">
+                  {site("links.government")}
                 </Link>
               )}
             </>

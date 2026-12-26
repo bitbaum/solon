@@ -123,7 +123,7 @@ describe("the assistant's route", () => {
     mocks.complete
       .mockResolvedValueOnce({
         text: "",
-        toolCalls: [{ id: "1", name: "zurich_dealings", args: '{"ids":["learner-permit"]}' }],
+        toolCalls: [{ id: "1", name: "dealings", args: '{"ids":["learner-permit"]}' }],
         model: "free/model",
       })
       .mockResolvedValue(reply("Yes: your N permit is accepted as identification [F2]."));
@@ -159,7 +159,7 @@ describe("the assistant's route", () => {
     mocks.complete
       .mockResolvedValueOnce({
         text: "",
-        toolCalls: [{ id: "1", name: "zurich_dealings", args: '{"ids":["wage-claim"]}' }],
+        toolCalls: [{ id: "1", name: "dealings", args: '{"ids":["wage-claim"]}' }],
         model: "free/model",
       })
       .mockRejectedValue(new Error("every model failed"));
@@ -181,7 +181,7 @@ describe("the assistant's route", () => {
     mocks.complete
       .mockResolvedValueOnce({
         text: "",
-        toolCalls: [{ id: "1", name: "zurich_dealings", args: '{"ids":["paternity","vote"]}' }],
+        toolCalls: [{ id: "1", name: "dealings", args: '{"ids":["paternity","vote"]}' }],
         model: "free/model",
       })
       .mockRejectedValue(new Error("every model failed"));
@@ -196,7 +196,7 @@ describe("the assistant's route", () => {
       mocks.complete.mock.calls[n]![0].tools?.map(
         (t: { function: { name: string } }) => t.function.name,
       );
-    expect(names(0)).toEqual(["zurich_dealings", "zurich_offices"]);
+    expect(names(0)).toEqual(["dealings", "offices"]);
     expect(names(1)).toContain("search_law");
   });
 

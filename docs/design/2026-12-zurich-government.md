@@ -75,3 +75,19 @@ hold, was shown how to found a company. What a sentence means is a model's to sa
   words are sources like any other. If it cannot be read the reader is told, and nothing else is answered.
 - **One conversation, two places.** The box on `/government/zurich` answers on the page; on the next page the
   same conversation is in the corner (chatkit's `ChatCorner`), never in both at once.
+
+## Levels: who decides (2026-12-26)
+
+A dealing belongs to the level that decides it: the city, the canton, or the country
+(`src/lib/config/services/governments.ts`). A place shows its own dealings and those of every level above it, and
+each says whose it is. So a dog in Zürich is the city's, a driving test the canton's, the vignette the country's.
+
+- **One matter, once.** `covers` names the general dealings a place tells for itself: Zürich has its own tax
+  return page, so the general one does not appear there. Everywhere else the general one is shown, and leads to the
+  reader's own canton.
+- **A new canton or city is what differs there**, nothing else. Before it is written, its people already have
+  everything that is the same in the whole country.
+- **Liechtenstein is a country of its own**: nothing of Switzerland's is shown there, except where Swiss offices
+  act for it, as at customs.
+- `/government` asks "Where do you live?". The assistant answers for the place of the page, or for the one the
+  question names.

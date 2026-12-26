@@ -1,0 +1,132 @@
+/**
+ * The dealings a place's people have: its own, and those of every level above
+ * it that it does not tell for itself (lib/config/services/governments.ts).
+ * A dealing's number is the same everywhere; its address is under the place
+ * the reader is in, so the way back leads to where they came from.
+ */
+import { GOVERNMENTS, type Government } from "@/lib/config/services/governments";
+import type { Process, Topic } from "@/lib/config/services/process";
+import { textIn } from "@/lib/config/services/types";
+import { TOPICS, type LifeEvent } from "@/lib/config/services/zurich/processes";
+
+export { GOVERNMENTS, type Government };
+
+const governmentById = new Map(GOVERNMENTS.map((g) => [g.id, g]));
+export const governmentOf = (id: string): Government | null => governmentById.get(id) ?? null;
+/** The place most of the pages were written for first, and the one a question is about unless it says. */
+export const ZURICH = governmentOf("zurich")!;
+
+/** A government and those above it, the nearest first. */
+export function lineOf(government: Government): Government[] {
+  const above = government.within ? governmentOf(government.within) : null;
+  return [government, ...(above ? lineOf(above) : [])];
+}
+
+/** What holds for the people of a place: the nearest level's first. */
+const dealings = new Map<string, Process[]>();
+export function dealingsOf(government: Government): Process[] {
+  const known = dealings.get(government.id);
+  if (known) return known;
+  const line = lineOf(government);
+  const covered = new Set(line.flatMap((g) => g.covers ?? []));
+  const all = line.flatMap((g) => g.processes).filter((p) => !covered.has(p.id));
+  dealings.set(government.id, all);
+  return all;
+}
+
+const byId = new Map(GOVERNMENTS.flatMap((g) => g.processes.map((p) => [p.id, { p, g }] as const)));
+export const processById = (id: string): Process | null => byId.get(id)?.p ?? null;
+/** The level that decides a dealing. */
+export const levelOf = (id: string): Government => byId.get(id)?.g ?? ZURICH;
+/** A dealing as a place's page has it: null for one of another country or another city. */
+export const processIn = (government: Government, id: string): Process | null =>
+  lineOf(government).includes(levelOf(id)) ? processById(id) : null;
+
+/** The nearest government for a place of the atlas, by its path. */
+export const governmentFor = (path: string | null | undefined): Government | null =>
+  (path
+    ? GOVERNMENTS.filter((g) => path === g.path || path.startsWith(`${g.path}/`))
+        .sort((a, b) => b.path.length - a.path.length)
+        .at(0)
+    : null) ?? null;
+
+export const GOVERNMENT_PATH = "/government";
+export const placePath = (government: Government) => `${GOVERNMENT_PATH}/${government.id}`;
+/** Under the place asked for where the dealing holds there, else under the level that decides it. */
+export function processPath(id: string, government?: Government): string {
+  const at = government && processIn(government, id) ? government : levelOf(id);
+  return `${placePath(at)}/do/${id}`;
+}
+export const eventsOf = (government: Government): readonly LifeEvent[] => government.events ?? [];
+export const eventById = (government: Government, id: string): LifeEvent | null =>
+  eventsOf(government).find((e) => e.id === id) ?? null;
+export const eventPath = (government: Government, id: string) =>
+  `${placePath(government)}/life/${id}`;
+/** The life events a process is a step of, so a reader sees what else belongs to it. */
+export const eventsWith = (government: Government, id: string): LifeEvent[] =>
+  eventsOf(government).filter((e) => e.steps.some((s) => s.process === id));
+
+/** The government a page of the site is about; null for every other page. */
+export function governmentAt(path: string): Government | null {
+  const [, section, id] = path.split("/");
+  return `/${section}` === GOVERNMENT_PATH && id ? governmentOf(id) : null;
+}
+/** The one a question names, where that is another country or city than the page's. */
+export const governmentNamed = (question: string): Government | null =>
+  GOVERNMENTS.find((g) => g.named?.test(question)) ?? null;
+
+/**
+ * Whose dealings a question is about: the place it names, unless the reader is on the page of a
+ * place inside that country already; else the page's place, also on a page of the atlas.
+ */
+export function governmentAbout(path: string, question: string): Government {
+  const at =
+    governmentAt(path) ??
+    governmentFor(path.startsWith("/places/") ? path.slice("/places/".length) : null);
+  const named = governmentNamed(question);
+  if (!named || !at) return named ?? at ?? ZURICH;
+  const countryOf = (g: Government) => lineOf(g).at(-1);
+  return countryOf(at) === countryOf(named) && at.level !== "country" ? at : named;
+}
+
+/** A process as a row: enough to know it is the right one, and who decides it. */
+export interface TaskView {
+  id: string;
+  href: string;
+  title: string;
+  body: string;
+  by: string;
+  fee: string | null;
+  time: string | null;
+}
+export interface EventView {
+  id: string;
+  href: string;
+  title: string;
+  lead: string;
+}
+export const taskView = (p: Process, locale: string, government: Government): TaskView => ({
+  id: p.id,
+  href: processPath(p.id, government),
+  title: textIn(p.title, locale),
+  body: textIn(p.body, locale),
+  by: textIn(levelOf(p.id).name, locale),
+  fee: p.fee ? textIn(p.fee, locale) : null,
+  time: p.time ? textIn(p.time, locale) : null,
+});
+export const eventView = (e: LifeEvent, locale: string, government: Government): EventView => ({
+  id: e.id,
+  href: eventPath(government, e.id),
+  title: textIn(e.title, locale),
+  lead: textIn(e.lead, locale),
+});
+export const processesByTopic = (
+  locale: string,
+  government: Government,
+): { topic: Topic; tasks: TaskView[] }[] =>
+  TOPICS.map((topic) => ({
+    topic,
+    tasks: dealingsOf(government)
+      .filter((p) => p.topic === topic)
+      .map((p) => taskView(p, locale, government)),
+  })).filter((g) => g.tasks.length > 0);

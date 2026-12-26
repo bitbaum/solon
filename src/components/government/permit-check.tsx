@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
-import type { Permit, Verdict } from "@/lib/config/services/zurich/processes";
+import type { Permit, Verdict } from "@/lib/config/services/process";
 import OfficeLetter from "./office-letter";
 
 export interface PermitAnswer {
@@ -13,7 +13,7 @@ export interface PermitAnswer {
   text: string;
   law: { label: string; href: string | null }[];
   links: { label: string; url: string }[];
-  instead: { id: string; title: string }[];
+  instead: { id: string; href: string; title: string }[];
   letter?: { recipient: readonly string[]; email: string; subject: string; text: string };
 }
 
@@ -63,11 +63,7 @@ export default function PermitCheck({ answers }: { answers: readonly PermitAnswe
             {(answer.links.length > 0 || answer.instead.length > 0) && (
               <p className="flex flex-wrap gap-x-5">
                 {answer.instead.map((p) => (
-                  <Link
-                    key={p.id}
-                    href={`/government/zurich/do/${p.id}`}
-                    className={`${link} font-semibold`}
-                  >
+                  <Link key={p.id} href={p.href} className={`${link} font-semibold`}>
                     {p.title}
                   </Link>
                 ))}

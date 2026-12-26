@@ -7,12 +7,11 @@ import type { AssistantEvent } from "@/lib/assistant/events";
 import {
   closestDealings,
   dealingCards,
-  GOVERNMENT_TOOLS,
+  governmentTools,
   inCrisis,
-  isGovernment,
   likelyDealings,
   onlyThePermit,
-  LOOK_IN_ZURICH,
+  lookIn,
   urgent,
   writtenOut,
 } from "@/lib/assistant/government";
@@ -22,7 +21,7 @@ import { readPictures } from "@/lib/assistant/pictures";
 import { assistantTools, changeRoutes, nearest } from "@/lib/assistant/tools";
 import { selfOriginOf } from "@/lib/auth/actor";
 import { permitGuide, permitsIn } from "@/lib/government/permit-guide";
-import { ZURICH_PATH } from "@/lib/government/zurich";
+import { governmentAbout, governmentAt, placePath } from "@/lib/government/governments";
 import { assistantAttachmentsSchema, PICTURE_BODY_BYTES } from "@/lib/chat/attachments";
 import { readJsonBounded } from "@/lib/chat/body";
 import { skippingSpent } from "@/lib/chat/cooldown";
@@ -103,7 +102,11 @@ export async function POST(req: Request) {
     .filter((m) => m.role === "user")
     .map((m) => m.content)
     .join("\n");
-  const government = isGovernment(page.path);
+  /** Whose authorities the reader deals with, and whether they are on that government's pages. */
+  const government = governmentAbout(page.path, question);
+  const at = governmentAt(page.path);
+  const onPage = at !== null;
+  const onMainPage = at !== null && page.path === placePath(at);
   const pictures = attachments.flatMap((a) => (a.kind === "image" ? [a] : []));
   const files = attachments.flatMap((a) => (a.kind === "text" ? [a.content] : []));
 
@@ -112,7 +115,7 @@ export async function POST(req: Request) {
       withDeadline(
         (async () => {
           if (inCrisis(question)) {
-            const help = writtenOut(urgent(question, locale), locale, []);
+            const help = writtenOut(urgent(question, locale, government), locale, []);
             if (help) {
               emit({ type: "written", ...help, why: "help in a crisis is not left to a model" });
               return;
@@ -162,7 +165,7 @@ export async function POST(req: Request) {
             ...files.flatMap((content) =>
               textPieces(content).map((text) => ({ text: `In the reader's file: ${text}` })),
             ),
-            ...urgent(question, locale),
+            ...urgent(question, locale, government),
             // Checked rules on residence permits, so no model has to conclude one.
             ...permitGuide(asked).map(({ text, title, url }) => ({
               text: `${title}: ${text}`,
@@ -176,10 +179,10 @@ export async function POST(req: Request) {
           const tools = assistantTools(
             researchTools({ db, config: placesConfig, env: process.env }),
             locale,
-            { asked, government },
+            { asked, government, onPage },
           );
           /** What the reader's own words name, and, where nothing else was found, what they resemble. */
-          const named = government ? likelyDealings(question, locale) : [];
+          const named = onPage ? likelyDealings(question, locale, government) : [];
           let guessed: KnownSource[] = [];
           const lookUp = within(named.length ? LOOK_UP_DEALING_MS : LOOK_UP_MS);
           /** Whether any model is there today. */
@@ -192,7 +195,7 @@ export async function POST(req: Request) {
               tools: { ...tools, specs },
               web: tools.web === true,
               maxRounds,
-              ...(government ? { hint: LOOK_IN_ZURICH } : {}),
+              ...(onPage ? { hint: lookIn(government) } : {}),
               call: async (options) => {
                 const reply = await firstToAnswer({
                   ...options,
@@ -219,13 +222,13 @@ export async function POST(req: Request) {
                   ),
                 }),
             });
-          // On Zürich's pages one look at its own dealings and offices settles most questions; what
+          // On a government's pages one look at its own dealings and offices settles most questions; what
           // the reader's own words name is added whatever the model chose. Only a question that
           // neither they nor the page answers is looked for in the law and the rest of the site.
           let run = await look(
             known,
-            government ? GOVERNMENT_TOOLS : tools.specs,
-            government ? 1 : 2,
+            onPage ? governmentTools(government) : tools.specs,
+            onPage ? 1 : 2,
           );
           const withMore = (from: typeof run.sources, more: readonly KnownSource[]) => {
             const all = [...from];
@@ -233,20 +236,20 @@ export async function POST(req: Request) {
               if (!all.some((x) => x.text === s.text)) all.push({ ...s, id: `F${all.length + 1}` });
             return all;
           };
-          if (government) {
+          if (onPage) {
             const found = withMore(run.sources, named);
             run =
-              found.length > known.length || page.path !== ZURICH_PATH
+              found.length > known.length || !onMainPage
                 ? { ...run, sources: found }
                 : await look(known, tools.specs, 1);
           }
           if (
-            page.path === ZURICH_PATH &&
+            onMainPage &&
             run.sources.length === known.length &&
             !files.length &&
-            !urgent(question, locale).length
+            !urgent(question, locale, government).length
           ) {
-            guessed = closestDealings(question, locale);
+            guessed = closestDealings(question, locale, government);
             run = { ...run, sources: withMore(run.sources, guessed) };
           }
           const { sources } = run;
@@ -266,7 +269,7 @@ export async function POST(req: Request) {
           const plain = writtenOut(
             files.length
               ? looked
-              : [...urgent(question, locale), ...both, ...named, ...looked, ...known],
+              : [...urgent(question, locale, government), ...both, ...named, ...looked, ...known],
             locale,
             permitsIn(asked),
           );
@@ -323,8 +326,8 @@ export async function POST(req: Request) {
           }
           // Offices alone were found, or nothing that says how: the pages it may be about.
           const near =
-            page.path === ZURICH_PATH && !files.length
-              ? writtenOut(closestDealings(question, locale), locale, permitsIn(asked))
+            onMainPage && !files.length
+              ? writtenOut(closestDealings(question, locale, government), locale, permitsIn(asked))
               : null;
           if (near) {
             emit({ type: "closest", cards: near.cards, why });

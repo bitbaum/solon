@@ -40,7 +40,7 @@ export const pageKind = (path: string): PageKind =>
     ? "site"
     : /^\/(statistics|budgets|compare)(\/|$)/.test(path)
       ? "data"
-      : /^\/government\/zurich\/(do|life)\//.test(path)
+      : /^\/government\/[^/]+\/(do|life)\//.test(path)
         ? "dealing"
         : "page";
 

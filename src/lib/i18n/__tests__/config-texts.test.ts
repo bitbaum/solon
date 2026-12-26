@@ -19,11 +19,11 @@ describe("the configuration's texts in every language", () => {
   );
 
   it("keeps the numbers of what an authority asks, in every language", () => {
-    const services = CONFIG_TEXT_SETS.find((s) => s.key === "services")!;
-    const wrong = textsIn(services.value).flatMap((text) => {
-      const own = [text.en!, ...Object.values(text)].map(numbers);
+    const services = CONFIG_TEXT_SETS.filter((s) => s.key.startsWith("services"));
+    const wrong = textsIn(services.map((s) => s.value)).flatMap((text) => {
+      const own = [text.en!, text.de ?? ""].map(numbers);
       return locales.flatMap((locale) => {
-        const said = configTranslation(text.en!, locale);
+        const said = text[locale] || configTranslation(text.en!, locale);
         if (!said) return [];
         const lost = own[0]!.filter((n) => !numbers(said).includes(n));
         // A small number may be a word in one language and a digit in another, a month above all;

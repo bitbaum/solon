@@ -82,7 +82,7 @@
       "myPlaces": "Meine Orte",
       "yourProfiles": "Ihre Profile",
       "groups": "Gruppen",
-      "zurichGovernment": "Zürichs Behörden"
+      "government": "Behörden"
     },
     "desc": {
       "whatYouCanDo": "Alles hier, in einfachen Worten, mit einem Anfang",
@@ -143,7 +143,7 @@
       "myPlaces": "Neues von Ihrem Wohnort und den Orten, denen Sie folgen",
       "yourProfiles": "Die Namen, unter denen Sie öffentlich sprechen, einer oder mehrere",
       "groups": "Gemeinschaften, die Menschen gewählt haben, jede mit eigenen Regeln",
-      "zurichGovernment": "Was Sie brauchen, das Formular und die Stelle, an einem Ort"
+      "government": "Was Sie brauchen, das Formular und das Amt: Zürich, Schweiz, Liechtenstein"
     },
     "accountIntro": "Mit einem Solon-Konto treten Sie einer Organisation bei, stellen Anträge und stimmen ab. Eine E-Mail-Adresse und ein Passwort oder ein Passkey genügen; mit OrangeCat meldet Sie ein Klick an."
   },
@@ -2056,8 +2056,8 @@
       "web_search": "Im Web gesucht",
       "web_read": "Eine Webseite gelesen",
       "other": "An der Frage gearbeitet",
-      "zurich_dealings": "Nachgelesen, wie es in Zürich geht",
-      "zurich_offices": "Nach der zuständigen Stelle gesucht"
+      "dealings": "Nachgelesen, wie es geht",
+      "offices": "Nach der zuständigen Stelle gesucht"
     },
     "footnote": "Antworten stützen sich auf diese Seite und {brand}s Quellen; jede Zahl wird daran geprüft. Der Text der Seite geht an das KI-Modell, das antwortet. Dateien, die Sie anfügen, ebenso.",
     "footnotePrivate": "Antworten stützen sich auf das, was {brand} veröffentlicht. Ihre eigenen Seiten werden nicht gelesen. Dateien, die Sie anfügen, ebenso.",
@@ -3803,7 +3803,7 @@
     "busy": "Die kostenlose KI ist gerade ausgelastet. Die offiziellen Wege stehen unten. Versuchen Sie es in einer Minute noch einmal oder nutzen Sie Ihren eigenen KI-Schlüssel."
   },
   "Government": {
-    "title": "Zürichs Behörden an einem Ort",
+    "title": "{place}: alle Behörden an einem Ort",
     "lead": "Sagen Sie, was Sie brauchen oder was gerade passiert. Sie erhalten jeden Schritt, das Formular und die Stelle.",
     "ask": "Was brauchen Sie von den Behörden?",
     "example": "Zum Beispiel: Ich will Auto fahren lernen",
@@ -3836,10 +3836,13 @@
       "title": "Etwas förmlich einreichen",
       "body": "Ab dem 1. Januar 2027 dürfen Sie Gesuche, Einsprachen und Rekurse an die Behörden des Kantons und der Gemeinden digital einreichen; Papier bleibt möglich. Bei der Stadt geht das über Mein Konto mit AGOV-Login. Eine gewöhnliche E-Mail genügt für eine Frage, gilt aber nicht als förmliche Eingabe und wahrt keine Frist."
     },
-    "place": "Zürich in Zahlen, seine Gesetze und wie man sie ändert",
+    "place": "{place} in Zahlen, die Gesetze und wie man sie ändert",
     "source": "Gelesen am {date} von",
     "notOfficial": "Diese Website ist keine Behörde: Eingereicht wird immer über das amtliche Formular. Stimmt ein Eintrag nicht, kann die Stelle schreiben an",
-    "back": "← Alle Behörden Zürichs",
+    "back": "← Alles in {place}",
+    "backToPlaces": "← Alle Orte",
+    "where": "Wo wohnen Sie?",
+    "whereLead": "Jeder Ort hat eigene Regeln. Wählen Sie Ihren: Sie sehen zusammen, was Gemeinde, Kanton und Land entscheiden.",
     "office": {
       "online": "nimmt Eingaben online entgegen",
       "description": "{name}: Kontakt, Eingaben und ein Brief, den Sie hier schreiben können.",
