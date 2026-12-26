@@ -8,6 +8,7 @@ import {
   closestDealings,
   dealingCards,
   GOVERNMENT_TOOLS,
+  inCrisis,
   isGovernment,
   likelyDealings,
   onlyThePermit,
@@ -110,6 +111,13 @@ export async function POST(req: Request) {
     (emit, signal) =>
       withDeadline(
         (async () => {
+          if (inCrisis(question)) {
+            const help = writtenOut(urgent(question, locale), locale, []);
+            if (help) {
+              emit({ type: "written", ...help, why: "help in a crisis is not left to a model" });
+              return;
+            }
+          }
           const ask = { chain, env, extraHeaders, patienceMs: PATIENCE_MS };
           const within = (ms: number) => AbortSignal.any([signal, AbortSignal.timeout(ms)]);
           if (pictures.length) {

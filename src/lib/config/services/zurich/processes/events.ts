@@ -131,7 +131,7 @@ export const EVENTS: readonly LifeEvent[] = [
         ),
       ),
       say(
-        t("Within 31 days of the job ending", "Innert 31 Tagen nach dem letzten Lohn"),
+        t("Within 31 days of your last pay", "Innert 31 Tagen nach dem letzten Lohn"),
         t(
           "Your employer's accident insurance runs for 31 more days. Unemployment benefit covers accidents again; without it, extend the cover or tell your health insurer.",
           "Die Unfallversicherung des Arbeitgebers läuft noch 31 Tage. Mit Arbeitslosengeld sind Sie wieder versichert; ohne verlängern Sie sie oder melden sich bei der Krankenkasse.",

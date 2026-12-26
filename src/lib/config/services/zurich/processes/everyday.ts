@@ -206,7 +206,7 @@ export const EVERYDAY: readonly Process[] = [
       ),
     ],
     words:
-      "car number plate vehicle registration motorbike Autonummer Kontrollschild Auto anmelden",
+      "car number plate vehicle registration motorbike import Autonummer Kontrollschild Auto anmelden einführen",
     source: `${ROAD}/fahrzeuge-kontrollschilder/fahrzeug-neue-nummer-einloesen.html`,
   },
   {

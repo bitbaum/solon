@@ -41,6 +41,11 @@ export const isGovernment = (path: string): boolean =>
 const HURT =
   /\b(hit(s|ting)?|beat(s|ing|en)?|slap(s|ped)?|chok(es|ed|ing)|threaten(s|ed|ing)?|stalk(s|ed|ing)?|hurt(s|ing)?|attack(s|ed)?|abus(es|ed|ing)) (me|us|my|her|him)\b|\b(i('m| am| was)|been) (being )?(beaten|threatened|stalked|abused|raped|assaulted|attacked)|\brap(e|ed|es)\b|domestic (violence|abuse)|schlägt (mich|uns|sie|ihn|meine?)|geschlagen|häusliche gewalt|bedroht (mich|uns|sie)|vergewaltig|misshandel|me (frappe|bat|menace)|violences? (conjugale|domestique)|mi (picchia|minaccia)|violenza domestica|(меня|мне) (бь[её]т|угрожа)|бь[её]т меня|насили/iu;
 
+/** Someone may take their life: they are shown whom to call at once, in words no model wrote. */
+const CRISIS =
+  /\b(kill(ing)?|hurt(ing)?|harm(ing)?) myself\b|\bsuicid|\bend (it all|my life)\b|\b(want|wanna|going) to die\b|don'?t want to (live|be here)|no reason to live|selbstmord|suizid|(bringe?|bring) mich um|mich umbringen|will (nicht mehr leben|sterben)|\bme (suicider|tuer)\b|(veux|envie de) mourir|(mi|voglio) (uccid|ammazz)|uccidermi|ammazzarmi|voglio morire|суицид|самоубий|поконч\p{L}* с собой|убью себя|(хочу|хочется) умереть|не хочу жить|自杀|自殺|想死|不想活|死にたい|消えたい|자살|죽고 싶|죽고싶/iu;
+export const inCrisis = (question: string): boolean => CRISIS.test(question);
+
 const DEALINGS_TOOL = {
   type: "function" as const,
   function: {
@@ -219,22 +224,26 @@ export function governmentPage(path: string, locale: Locale, asked = ""): KnownS
   return officeSource(kind);
 }
 
-/** What must be in hand whatever a model does: help for someone being hurt. */
+/** What must be in hand whatever a model does: help in a crisis, or for someone being hurt. */
 export const urgent = (question: string, locale: Locale): KnownSource[] => {
-  const help = HURT.test(question) ? processById("victim-support") : null;
+  const page = inCrisis(question) ? "crisis" : HURT.test(question) ? "victim-support" : null;
+  const help = page && processById(page);
   return help ? dealingSources(help, locale) : [];
 };
 
 /**
  * The dealings whose own words are the reader's, whatever a model chose. The search forgives typing
- * errors, so a word must be shared too: "vote" is not "Vater".
+ * errors, so a word must be shared too: "vote" is not "Vater". The best fit comes first, also where
+ * the search has only the second best: "I can't afford my rent" is more than a rent increase.
  */
 export const likelyDealings = (question: string, locale: Locale): KnownSource[] => {
   const shared = closestProcesses(question, 12, 0);
-  return findInZurich(question, locale)
-    .tasks.filter((task) => shared.includes(task.id))
+  const found = new Set(findInZurich(question, locale).tasks.map((task) => task.id));
+  if (!shared.some((id) => found.has(id))) return [];
+  return shared
+    .filter((id, i) => i === 0 || found.has(id))
     .slice(0, 3)
-    .flatMap((task) => dealingSources(processById(task.id)!, locale, permitsIn(question)));
+    .flatMap((id) => dealingSources(processById(id)!, locale, permitsIn(question)));
 };
 
 /** The dealings that share the most words with the question: a guess, for when no model read it. */

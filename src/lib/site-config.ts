@@ -263,66 +263,65 @@ export const SUPPORT_HREF =
 export const SITE_URL = brand.url;
 
 /**
- * Pages whose words have been translated. Every other page still shows its
- * English text in every language — and says so, in the reader's language,
- * rather than pretending (components/site/translation-notice.tsx).
+ * The pages still written in English only, by route; every other page speaks all
+ * the site's languages. A reader in another language sees a notice on these.
+ * `src/i18n/__tests__/english-pages.test.ts` reads the pages' own code and fails
+ * when one with English typed into it is missing here, or one here has none left:
+ * the list can only be shortened by translating.
  */
-export const TRANSLATED_ROUTES = new Set<string>([
-  "/",
-  "/hire",
-  "/pricing",
-  "/security",
-  "/credits",
-  "/auth/error",
-  "/do/start-a-business",
-  "/change",
-  "/my-places",
-  "/profiles",
-  "/account",
-]);
+export const ENGLISH_ROUTES = [
+  "/about",
+  "/blog",
+  "/blog/[slug]",
+  "/dashboard",
+  "/dashboard/treasury",
+  "/dashboard/voting",
+  "/ecosystem",
+  "/faq",
+  "/features",
+  "/governance",
+  "/governance/audit",
+  "/governance/methods",
+  "/governance/profiles",
+  "/governance/thresholds",
+  "/governance/voting",
+  "/governance/who-decides",
+  "/integration",
+  "/join",
+  "/manage/blog",
+  "/manage/blog/new",
+  "/manage/people",
+  "/orgs",
+  "/orgs/new",
+  "/orgs/[slug]",
+  "/orgs/[slug]/members/[id]",
+  "/places/births",
+  "/places/divorce-papers",
+  "/proposals",
+  "/proposals/[proposalId]",
+  "/propose",
+  "/treasury/bitcoin",
+  "/what-you-can-do",
+] as const;
 
-/** Sections translated as a whole: every page under the prefix. */
-const TRANSLATED_PREFIXES = [
-  "/people",
-  "/places",
-  "/compare",
-  "/structures",
-  "/statistics",
-  "/budgets",
-];
+/** Documents kept in English, the language they are written in: the notice says so. */
+export const ENGLISH_DOCUMENTS = ["/changelog", "/roadmap", "/whitepaper"] as const;
 
-/**
- * The languages in which the `Amend` messages (proposing a change to the law)
- * are written. The pages that read them — an act, the proposal form, the list
- * of proposals and one proposal — count as translated in these languages only;
- * in every other language they stay in English under the notice. Adding a
- * language here is how its translation becomes required (the parity test reads
- * this list).
- */
-export const AMEND_LOCALES: readonly Locale[] = ["de", "fr", "it", "ru"];
+const matches = (route: string, pathname: string): boolean => {
+  const want = route.split("/");
+  const parts = pathname.split("/");
+  return (
+    want.length === parts.length &&
+    want.every((part, i) => part.startsWith("[") || part === parts[i])
+  );
+};
 
-const UUID = "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}";
-
-/** The pages whose words are the `Amend` messages: act, propose, list, one proposal. */
-const AMEND_ROUTES = [
-  new RegExp(`^/law/${UUID}$`),
-  new RegExp(`^/law/${UUID}/amend$`),
-  /^\/law\/amendments$/,
-  new RegExp(`^/law/amendments/${UUID}$`),
-];
-
-/**
- * Whether a page has been translated into the reader's language. Without a
- * locale the question is asked of the sections translated for everyone.
- */
-export const isTranslatedRoute = (pathname: string, locale?: Locale): boolean =>
-  TRANSLATED_ROUTES.has(pathname) ||
-  TRANSLATED_PREFIXES.some((prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`)) ||
-  // Zürich's authorities work in German; the page is in German and English.
-  (locale === "de" && pathname.startsWith("/government/")) ||
-  (locale !== undefined &&
-    AMEND_LOCALES.includes(locale) &&
-    AMEND_ROUTES.some((route) => route.test(pathname)));
+/** Whether a page is written in the reader's language. */
+export const isTranslatedRoute = (pathname: string): boolean => {
+  const every: readonly string[] = [...ENGLISH_ROUTES, ...ENGLISH_DOCUMENTS];
+  // "/orgs/new" is itself, not an organization called "new".
+  return !every.some((route) => matches(route, pathname));
+};
 
 /**
  * The everyday pages: where members join, suggest, vote and read the history.

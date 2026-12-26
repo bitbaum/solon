@@ -57,7 +57,7 @@ export const AMSTERDAM_CITY: PlaceTasks = {
         nl: "Inschrijven is gratis.",
       },
       time: {
-        en: "Within 5 days of arrival (not required within 5 days while you are waiting for a residence permit).",
+        en: "Within 5 days of arrival. If you are waiting for a residence permit, the 5 days do not apply.",
         nl: "Binnen 5 dagen na aankomst (wie op een verblijfsvergunning wacht hoeft zich niet binnen die 5 dagen in te schrijven).",
       },
       links: [

@@ -572,6 +572,8 @@ const KINDS: readonly [slug: RegExp, profile: OfficeProfile][] = [
 export const profileOf = (slug: string): OfficeProfile | null =>
   PROFILES[slug] ?? KINDS.find(([kind]) => kind.test(slug))?.[1] ?? null;
 export const PROFILED_OFFICES = Object.keys(PROFILES);
+/** Every profile, for the check that each has words in every language. */
+export const PROFILE_TEXTS = [PROFILES, KINDS.map(([, profile]) => profile)];
 
 /**
  * The office behind an online service where the city's register names none,

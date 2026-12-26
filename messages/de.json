@@ -545,6 +545,587 @@
     "planned": "Geplant",
     "researched": "Recherchiert, noch nicht geladen"
   },
+  "Capabilities": {
+    "founding": {
+      "name": "Eine Organisation gründen",
+      "body": "Wer sich mit einer E-Mail-Adresse oder einem OrangeCat-Konto anmeldet, kann in einer Minute eine gründen und den ersten Sitz einnehmen."
+    },
+    "proposalsAndVotes": {
+      "name": "Anträge und Abstimmungen",
+      "body": "Die Mitglieder stellen Anträge in einfachen Worten und stimmen mit einem Klick ab; bis zum Abstimmungsschluss können sie ihre Stimme ändern."
+    },
+    "countingMethods": {
+      "name": "Sechs Arten zu zählen",
+      "body": "Ja oder Nein, Konsent, Zustimmungswahl, Punkte, Noten und Rangfolge — für jeden Entscheid neu wählbar."
+    },
+    "ruleTemplates": {
+      "name": "Regelvorlagen",
+      "body": "Fünf fertige Regelwerke — Gemeinde, Verein, Genossenschaft, Kollektiv, Verwaltungsrat — als Ausgangspunkt."
+    },
+    "publicRecord": {
+      "name": "Ein Protokoll, das nur wächst",
+      "body": "Jeder Schritt wird einmal geschrieben und veröffentlicht; zu jedem Entscheid gehört alles, was es zum Nachzählen braucht."
+    },
+    "signedVotes": {
+      "name": "Signierte Stimmen",
+      "body": "Mitglieder, die das möchten, können mit dem eigenen Schlüssel signieren, sodass alle nachzählen können, ohne Solon vertrauen zu müssen."
+    },
+    "treasuryWatch": {
+      "name": "Offene Bücher",
+      "body": "Erfassen Sie die Bitcoin-Adressen der Gruppe, und jedes Mitglied sieht den Saldo, direkt aus der Blockchain gelesen."
+    },
+    "languages": {
+      "name": "Acht Sprachen",
+      "body": "Englisch, Deutsch, Französisch, Italienisch, Russisch, Chinesisch, Japanisch und Koreanisch."
+    },
+    "governanceAgent": {
+      "name": "Der Governance-Agent",
+      "body": "Noch nicht gebaut. Er wird Anträge entwerfen, die Mitglieder auf dem Laufenden halten und die Ausgaben mit den Entscheiden abgleichen."
+    },
+    "admissionByVote": {
+      "name": "Aufnahme durch Abstimmung",
+      "body": "Jemand bittet um Aufnahme; die Mitglieder entscheiden, und das Protokoll zeigt, wer wen aufgenommen hat."
+    },
+    "charterByVote": {
+      "name": "Regeln, die Sie per Abstimmung ändern",
+      "body": "Das eigene Regelwerk der Gruppe — wer worüber abstimmt und mit welcher Mehrheit —, geändert durch die eigenen Abstimmungen der Gruppe."
+    },
+    "mandates": {
+      "name": "Entscheide, die sich selbst ausführen",
+      "body": "Ein Entscheid übergibt eine signierte Anweisung an OrangeCat (Geld) oder Loki (Arbeit), und deren Bericht kommt ins Protokoll zurück."
+    },
+    "bankLedger": {
+      "name": "Bankkonten, nicht nur Bitcoin",
+      "body": "Importieren Sie Kontoauszüge, damit jede Zahlung mit dem Entscheid abgeglichen wird, der sie erlaubt hat."
+    },
+    "passkeys": {
+      "name": "Passkeys",
+      "body": "Signieren Sie eine Stimme mit Gesicht oder Fingerabdruck — ein kryptografischer Nachweis ohne Wallet."
+    },
+    "federation": {
+      "name": "Gruppen von Gruppen",
+      "body": "Organisationen treten einer grösseren als Mitglieder bei, und jede stimmt gemäss ihrem eigenen internen Entscheid ab."
+    },
+    "exportAndFork": {
+      "name": "Gehen und das Protokoll mitnehmen",
+      "body": "Exportieren Sie die ganze signierte Geschichte und bringen Sie sie zu einem anderen Anbieter, wo sie erneut geprüft werden kann."
+    }
+  },
+  "UseCases": {
+    "index": {
+      "metaTitle": "Anwendungsfälle — Solon",
+      "metaDescription": "Wie Solon Unternehmen, Dörfern und Städten, Vereinen und Genossenschaften, Gemeinschaften und Netzwerkstaaten dient.",
+      "kicker": "Anwendungsfälle",
+      "title": "Jede Art von Gruppe entscheidet.",
+      "lede": "Die Regeln sind verschieden, die Probleme die gleichen. Wählen Sie die Art von Gruppe, die Ihre ist.",
+      "more": "Mehr lesen"
+    },
+    "common": {
+      "problems": "Was heute schiefläuft",
+      "how": "Wie Solon hilft",
+      "examples": "Entscheide, die Gruppen wie Ihre treffen",
+      "rules": "Ein Ausgangspunkt",
+      "rulesBody": "Die Regelvorlage von Solon für diese Art von Gruppe legt fest, wer worüber abstimmen darf, wie die Stimmen gezählt werden und wie viele zustimmen müssen. Sie ist ein Ausgangspunkt: Ihre Gruppe ändert sie per Abstimmung.",
+      "rulesLink": "Die Vorlagen vergleichen",
+      "status": "Was heute funktioniert",
+      "deeper": "Wie das im Detail funktioniert",
+      "technical": "Technische Referenz",
+      "cta": "Sprechen Sie mit uns über Ihre Gruppe",
+      "ctaOwn": "Selbst beginnen"
+    },
+    "companies": {
+      "metaTitle": "Solon für Unternehmen",
+      "kicker": "Für Unternehmen",
+      "title": "Verwaltungsratsbeschlüsse mit einem Protokoll, das niemand heimlich bearbeiten kann.",
+      "lede": "Vom ersten Verwaltungsrat eines Start-ups bis zu Abstimmungen der Aktionärinnen und Aktionäre: Beschlüsse, offen beantragt, nach den Regeln Ihrer Statuten gezählt und in einem Protokoll festgehalten, das jedes Verwaltungsratsmitglied prüfen kann.",
+      "problems": {
+        "p1": {
+          "title": "Im Flur entschieden",
+          "body": "Der eigentliche Entscheid fällt vor der Sitzung; das Protokoll hält etwas Aufgeräumteres fest."
+        },
+        "p2": {
+          "title": "Protokolle, die niemand prüfen kann",
+          "body": "Wer wie gestimmt hat, steht in den Notizen einer einzigen Person, nachträglich geschrieben."
+        },
+        "p3": {
+          "title": "Zirkularbeschlüsse per E-Mail",
+          "body": "Unterschriften, verstreut über viele E-Mail-Verläufe, und kein einziger Ort, der sagt, was beschlossen wurde."
+        }
+      },
+      "how": {
+        "h1": {
+          "title": "Beschlüsse in einfachen Worten",
+          "body": "Jeder Antrag nennt genau, was sich ändert — ein Budget, eine Anstellung, eine Richtlinie —, bevor jemand abstimmt."
+        },
+        "h2": {
+          "title": "Ihre Statuten, angewendet",
+          "body": "Quorum, Mehrheiten und wer worüber abstimmen darf, folgen den Regeln, die Sie festlegen, jedes Mal auf die gleiche Weise."
+        },
+        "h3": {
+          "title": "Abstimmungen, die sich beweisen lassen",
+          "body": "Verwaltungsratsmitglieder können eine Stimme mit dem eigenen Schlüssel signieren, sodass das Ergebnis Bestand hat, ohne dass man einer einzelnen Person vertrauen muss."
+        },
+        "h4": {
+          "title": "Das Protokoll, aufbewahrt",
+          "body": "Jeder Beschluss und jede Stimme kommt in ein Protokoll, das nur wachsen kann — bereit für die Revisionsstelle."
+        }
+      },
+      "examples": {
+        "e1": "Das Jahresbudget genehmigen",
+        "e2": "Eine neue Geschäftsführerin oder einen neuen Geschäftsführer ernennen",
+        "e3": "Eine Ausgabenrichtlinie mit Limiten pro Person verabschieden",
+        "e4": "Eine Kapitalerhöhung bewilligen"
+      },
+      "deeper": {
+        "p1": "Solon hält jeden Beschluss als Antrag mit einer Kategorie fest (Richtlinie, Ausgaben, Mitgliedschaft …). Mit der Eröffnung einer Abstimmung werden die geltenden Regeln eingefroren — wer abstimmen darf, die Schwelle, das Quorum —, sodass eine spätere Regeländerung nicht in einen früheren Entscheid zurückwirken kann.",
+        "p2": "Jede Stimme hält fest, wie sie nachgewiesen wurde: ein Klick eines angemeldeten Verwaltungsratsmitglieds (Protokoll von Solon) oder eine Signatur mit dem eigenen Schlüssel des Mitglieds (für alle überprüfbar). Solon ersetzt Ihre rechtlichen Pflichten nicht: Wo das Gesetz einen unterschriebenen Beschluss auf Papier verlangt, ist Solon das Protokoll dahinter, kein Ersatz."
+      }
+    },
+    "towns": {
+      "metaTitle": "Solon für Dörfer und Städte",
+      "kicker": "Für Dörfer und Städte",
+      "title": "Eine Versammlung, an der alle teilnehmen können. Ein Budget, das alle lesen können.",
+      "lede": "Die Landsgemeinde funktioniert, weil alle auf dem Platz sind. Solon bringt den Platz online — für Einwohnerinnen und Einwohner im Saal, zu Hause oder im Ausland.",
+      "problems": {
+        "p1": {
+          "title": "Nur einige können kommen",
+          "body": "Abendversammlungen wählen jene aus, die dabei sein können, nicht jene, die betroffen sind."
+        },
+        "p2": {
+          "title": "Budgets, denen niemand folgen kann",
+          "body": "Die Zahlen kommen als PDF; wohin das Geld geflossen ist, lässt sich nur erraten."
+        },
+        "p3": {
+          "title": "Anträge, die in der Kommission verloren gehen",
+          "body": "Die Idee einer Einwohnerin oder eines Einwohners verschwindet zwischen Sitzung und Protokoll."
+        }
+      },
+      "how": {
+        "h1": {
+          "title": "Alle dürfen Anträge stellen",
+          "body": "Einwohnerinnen und Einwohner mit einem Sitz bringen eine Frage ins Protokoll — so wie in Glarus alle Stimmberechtigten aus dem Ring heraus einen Antrag stellen dürfen."
+        },
+        "h2": {
+          "title": "Von überall abstimmen",
+          "body": "Ein Klick von zu Hause, neben der Abstimmung im Saal; jede Stimme wird nach den gleichen Regeln gezählt."
+        },
+        "h3": {
+          "title": "Offene Bücher",
+          "body": "Erfassen Sie die Konten der Gemeinde, und alle Einwohnerinnen und Einwohner sehen denselben Saldo."
+        },
+        "h4": {
+          "title": "In Ihrer Sprache",
+          "body": "Anträge und Ergebnisse in den Sprachen, die Ihre Einwohnerinnen und Einwohner sprechen."
+        }
+      },
+      "examples": {
+        "e1": "Das Budget für das nächste Jahr verabschieden",
+        "e2": "Zwischen drei Plänen für das Schulhaus wählen",
+        "e3": "Die Regeln für den Gemeindesaal festlegen",
+        "e4": "Zwei Kommissionen zusammenlegen"
+      },
+      "deeper": {
+        "p1": "Die Gemeindevorlage zählt Ja/Nein-Fragen mit einfachem Mehr und Quorum und verwendet Rangfolge- oder Zustimmungswahl, wenn es mehrere Möglichkeiten gibt — denn dort kann das einfache Mehr die Möglichkeit wählen, die die meisten auf den letzten Platz setzen (siehe die Seite zur Zählweise).",
+        "p2": "Solon ersetzt nicht das Recht, dem Ihre Gemeinde untersteht. Wo das kantonale oder nationale Recht festlegt, wie abgestimmt werden muss, führt Solon die Vernehmlassung, das Protokoll und die Bücher darum herum, und die amtliche Abstimmung bleibt dort, wo das Recht sie vorsieht."
+      }
+    },
+    "associations": {
+      "metaTitle": "Solon für Vereine und Genossenschaften",
+      "kicker": "Für Vereine und Genossenschaften",
+      "title": "Die Generalversammlung, richtig gemacht — mit halb so viel Arbeit.",
+      "lede": "Klubs, Vereine und Genossenschaften leben von Freiwilligen. Solon erledigt den Papierkram: die Abstimmung, die Auszählung und das Protokoll.",
+      "problems": {
+        "p1": {
+          "title": "Die Versammlung, zu der niemand kommt",
+          "body": "Das Quorum wird nicht erreicht, die Abstimmung verschoben, und der Vorstand entscheidet allein."
+        },
+        "p2": {
+          "title": "Protokoll Wochen später",
+          "body": "Aus dem Gedächtnis geschrieben, von einer freiwilligen Person, die lieber irgendetwas anderes täte."
+        },
+        "p3": {
+          "title": "Wer ist eigentlich Mitglied?",
+          "body": "Die Liste steckt in einer Tabelle, und niemand ist sicher, ob sie aktuell ist."
+        }
+      },
+      "how": {
+        "h1": {
+          "title": "Ihre Statuten als Regeln",
+          "body": "Beginnen Sie mit der Vereinsvorlage und legen Sie Ihre eigenen Quoren und Mehrheiten fest."
+        },
+        "h2": {
+          "title": "Die Mitglieder stimmen von zu Hause ab",
+          "body": "Die Versammlung findet gleichzeitig im Raum und online statt; jede Stimme wird gezählt."
+        },
+        "h3": {
+          "title": "Sofort im Protokoll",
+          "body": "Jeder Antrag und jedes Ergebnis steht im Protokoll, sobald entschieden ist."
+        },
+        "h4": {
+          "title": "Ein Mitgliederverzeichnis, dem Sie vertrauen können",
+          "body": "Ein Sitz pro Mitglied und ein klarer Nachweis, wer wann beigetreten ist."
+        }
+      },
+      "examples": {
+        "e1": "Den Vorstand wählen",
+        "e2": "Die Jahresrechnung genehmigen",
+        "e3": "Den Mitgliederbeitrag ändern",
+        "e4": "Die Statuten ändern"
+      },
+      "deeper": {
+        "p1": "Die Vereinsvorlage folgt dem Aufbau des Schweizer Vereins (Art. 60 ff. ZGB): die Vereinsversammlung als oberstes Organ, einfaches Mehr für ordentliche Geschäfte und eine höhere Hürde für Statutenänderungen.",
+        "p2": "Ob eine Abstimmung auf Solon Ihren Statuten und dem Gesetz genügt, hängt davon ab, was Ihre Statuten erlauben — viele lassen schriftliche oder elektronische Abstimmungen zu, manche nicht. Wir schauen Ihre Statuten vor Ihrem ersten echten Entscheid gemeinsam mit Ihnen an."
+      }
+    },
+    "communities": {
+      "metaTitle": "Solon für Gemeinschaften",
+      "kicker": "Für Gemeinschaften",
+      "title": "Faire Regeln und ein offenes Protokoll vom ersten Tag an.",
+      "lede": "Online-Gruppen, Wohngemeinschaften, Open-Source-Projekte, Kollektive: Gruppen, die rasch entstehen und gemeinsam entscheiden müssen, bevor jemand etwas aufgeschrieben hat.",
+      "problems": {
+        "p1": {
+          "title": "Die Gründerinnen und Gründer entscheiden alles",
+          "body": "Niemand hat es so gemeint, aber es gab nie andere Regeln."
+        },
+        "p2": {
+          "title": "Die lauteste Stimme gewinnt",
+          "body": "Ein Chatverlauf ist keine Abstimmung; wer am meisten schreibt, gibt die Richtung vor."
+        },
+        "p3": {
+          "title": "Kein guter Weg zu gehen",
+          "body": "Sind Mitglieder uneinig, bleibt nur, zu schweigen oder mit leeren Händen zu gehen."
+        }
+      },
+      "how": {
+        "h1": {
+          "title": "In einer Minute starten",
+          "body": "Gründen Sie die Organisation, nehmen Sie den ersten Sitz ein und laden Sie die anderen ein."
+        },
+        "h2": {
+          "title": "Wählen Sie, wie Sie zählen",
+          "body": "Konsent für ein kleines Team, Zustimmungs- oder Rangfolgewahl, wenn es viele Möglichkeiten gibt."
+        },
+        "h3": {
+          "title": "Die eigenen Regeln ändern",
+          "body": "Wächst die Gruppe, ändert sie ihre Regeln per Abstimmung — im Protokoll festgehalten."
+        },
+        "h4": {
+          "title": "Nehmen Sie Ihre Geschichte mit",
+          "body": "Das Protokoll gehört der Gruppe, und jeder Entscheid darin kann gelesen werden. Eine vollständige Kopie anderswohin mitzunehmen ist geplant."
+        }
+      },
+      "examples": {
+        "e1": "Einen Verhaltenskodex verabschieden",
+        "e2": "Wählen, wo man sich nächstes Jahr persönlich trifft",
+        "e3": "Einen kleinen Fonds verteilen",
+        "e4": "Ein neues Mitglied aufnehmen"
+      },
+      "deeper": {
+        "p1": "Die Kollektivvorlage bevorzugt Konsententscheide — ein Antrag ist angenommen, wenn niemand einen begründeten Einwand erhebt —, was zu kleinen Gruppen passt, die eng zusammenarbeiten. Wächst eine Gruppe, kann sie durch Änderung ihrer Regeln zu Mehrheits- oder Rangfolgewahl wechseln.",
+        "p2": "Gehen zu können ist ebenso wichtig wie mitreden zu können. Das Protokoll von Solon ist so angelegt, dass eine Gruppe oder ein Mitglied die eigene signierte Geschichte anderswohin mitnehmen und dort ohne Solon erneut prüfen lassen kann."
+      }
+    },
+    "networkStates": {
+      "metaTitle": "Solon für Netzwerkstaaten",
+      "kicker": "Für Netzwerkstaaten",
+      "title": "Governance-Infrastruktur für eine neue Art von Land.",
+      "lede": "Ein Netzwerkstaat beginnt als Online-Gemeinschaft und wächst hin zu Land und Anerkennung. Jeder Schritt auf diesem Weg ist eine Frage der Governance. Solon ist dafür gebaut, ihn vom ersten Mitglied an zu tragen.",
+      "definition": {
+        "title": "Was ein Netzwerkstaat ist",
+        "quote": "Ein Netzwerkstaat ist eine eng verbundene Online-Gemeinschaft mit der Fähigkeit zum gemeinsamen Handeln, die durch Crowdfunding Gebiete auf der ganzen Welt erwirbt und schliesslich die diplomatische Anerkennung bestehender Staaten erlangt.",
+        "cite": "Balaji Srinivasan: The Network State (2022)",
+        "body": "Srinivasans Weg führt von einer Start-up-Gesellschaft über eine Netzwerkunion zu einem Netzwerkstaat — «zuerst die Cloud, zuletzt das Land, aber nicht niemals Land». Noch wurde kein Netzwerkstaat anerkannt. Heute gibt es die frühen Stufen, und genau dort entscheidet die Governance, ob eine Gemeinschaft zusammenhält.",
+        "stance": "Solon ergreift für das Anliegen keiner Gemeinschaft Partei. Es ist neutrale Infrastruktur: dasselbe Regelwerk und dasselbe offene Protokoll für jede Gruppe, die sich selbst regieren will."
+      },
+      "path": {
+        "title": "Der Weg und was jeder Schritt braucht",
+        "s1": {
+          "step": "Eine Start-up-Gesellschaft gründen",
+          "needs": "Eine Gründungsurkunde und ein Mitgliederverzeichnis.",
+          "solon": "Gründen Sie die Organisation und nehmen Sie den ersten Sitz ein; jede spätere Aufnahme steht im Protokoll."
+        },
+        "s2": {
+          "step": "Sich für gemeinsames Handeln organisieren",
+          "needs": "Einen Weg, gemeinsam zu entscheiden, dem die Mitglieder vertrauen.",
+          "solon": "Anträge, Abstimmungen und Zählweisen, die die Gemeinschaft wählt — und per Abstimmung ändern kann."
+        },
+        "s3": {
+          "step": "Vertrauen offline und eine Wirtschaft online aufbauen",
+          "needs": "Offene Bücher und Geld, das sich ohne Bank bewegt.",
+          "solon": "Offene Kassen auf Solon; Zahlungen und Finanzierung über OrangeCat."
+        },
+        "s4": {
+          "step": "Orte durch Crowdfunding finanzieren",
+          "needs": "Gemeinsames Geld, das nur so ausgegeben wird, wie die Mitglieder entschieden haben.",
+          "solon": "Ausgaben, per Abstimmung beschlossen, über OrangeCat ausgeführt, mit Belegen im Protokoll."
+        },
+        "s5": {
+          "step": "Sie zu einem Archipel verbinden",
+          "needs": "Lokale Gruppen, die sich selbst regieren und manches gemeinsam entscheiden.",
+          "solon": "Gruppen von Gruppen: jeder Ort eine eigene Organisation, alle Mitglieder einer grösseren."
+        },
+        "s6": {
+          "step": "Eine Volkszählung on-chain durchführen",
+          "needs": "Eine Mitgliederzahl, die alle überprüfen können.",
+          "solon": "Ein signiertes Verzeichnis: Mitglieder, die ihren Sitz signieren, können gezählt werden, ohne einer Schreibstelle vertrauen zu müssen."
+        },
+        "s7": {
+          "step": "Anerkennung anstreben",
+          "needs": "Belege für eine legitime, rechenschaftspflichtige Selbstregierung.",
+          "solon": "Jahre von Entscheiden, die alle nachzählen können. Anerkennung ist politisch; mit dem Protokoll verdient sich eine Gemeinschaft das Gespräch."
+        }
+      },
+      "deeper": {
+        "p1": "Srinivasans eigene Definition enthält «a consensual government limited by a social smart contract» (eine Regierung im Einvernehmen, begrenzt durch einen sozialen Smart Contract). Solon geht mit dieser Formulierung bewusst nüchtern um: Die Regeln sind Daten, die die Mitglieder lesen und per Abstimmung ändern können, jeder Entscheid wird mit den Belegen zum Nachzählen veröffentlicht, und die Ausführenden — Geld und Arbeit — handeln nur auf einen überprüften Entscheid hin.",
+        "p2": "Zwei Warnungen aus der Geschichte. Eine Mehrheit kann falsch entscheiden, wer zählt — die Landsgemeinde von Appenzell Innerrhoden verweigerte den Frauen das Stimmrecht, bis 1990 ein Bundesgericht eingriff —, darum sind Entscheide über die Mitgliedschaft Menschen vorbehalten und werden vollständig protokolliert. Und Software ist keine Souveränität: Solon kann eine Gemeinschaft lesbar und rechenschaftspflichtig machen; eine Grenze verschieben kann es nicht."
+      }
+    },
+    "compare": {
+      "title": "Wie sich Solon je nach Gruppe unterscheidet",
+      "lede": "Dieselbe Maschine, andere Voreinstellungen. Jede Voreinstellung ist ein Ausgangspunkt, den Ihre Gruppe per Abstimmung ändert.",
+      "rows": {
+        "who": "Wer entscheidet",
+        "typical": "Typische Entscheide",
+        "count": "Wie die Stimmen gezählt werden",
+        "money": "Geld",
+        "law": "Das Recht darum herum"
+      },
+      "companies": {
+        "who": "Verwaltungsratsmitglieder und Aktionärinnen und Aktionäre, nach Aktien gewichtet, wo Ihre Statuten das vorsehen",
+        "typical": "Budgets, Ernennungen, Richtlinien, Kapital",
+        "count": "Mehrheiten und Quoren aus Ihren Statuten",
+        "money": "Firmenkonten, mit den Entscheiden abgeglichen",
+        "law": "Gesellschaftsrecht und Ihre Statuten; Solon ist das Protokoll hinter Ihren Beschlüssen"
+      },
+      "towns": {
+        "who": "Alle Einwohnerinnen und Einwohner mit einem Sitz",
+        "typical": "Budgets, lokale Regeln, Bauprojekte",
+        "count": "Mehrheit mit Quorum; Rangfolgewahl zwischen mehreren Möglichkeiten",
+        "money": "Die Konten der Gemeinde, offen für alle Einwohnerinnen und Einwohner",
+        "law": "Gemeinderecht und kantonales Recht bestimmen die amtliche Abstimmung; Solon führt die Vernehmlassung und die Bücher"
+      },
+      "associations": {
+        "who": "Mitglieder, je ein Sitz",
+        "typical": "Vorstandswahlen, Rechnung, Beiträge, Statuten",
+        "count": "Einfaches Mehr; eine höhere Hürde für die Statuten",
+        "money": "Die Konten des Vereins, an der Generalversammlung genehmigt",
+        "law": "Ihre Statuten und das Vereinsrecht (in der Schweiz Art. 60 ff. ZGB)"
+      },
+      "communities": {
+        "who": "Mitglieder, je ein Sitz",
+        "typical": "Verhaltenskodizes, gemeinsame Fonds, Aufnahmen",
+        "count": "Konsent für kleine Teams; Zustimmungs- oder Rangfolgewahl, wenn Sie wachsen",
+        "money": "Ein gemeinsamer Fonds, offen für alle Mitglieder",
+        "law": "Meist informell; Sie wählen, ob und wann Sie zu einer juristischen Person werden"
+      },
+      "networkStates": {
+        "who": "Mitglieder weltweit, wobei sich auch jeder Ort selbst regiert",
+        "typical": "Aufnahmen, Crowdfunding, Orte zum Bauen, die Verfassung",
+        "count": "Von der Gemeinschaft gewählt und per Abstimmung geändert; signierte Stimmen für das Wichtigste",
+        "money": "Offene Kassen und Crowdfunding über OrangeCat",
+        "law": "Jedes Mitglied lebt weiterhin unter dem Recht seines Orts; Anerkennung ist ein politischer Weg"
+      }
+    }
+  },
+  "Ideas": {
+    "metaTitle": "Die Ideen hinter Solon",
+    "metaDescription": "Solon steht auf alten Ideen: öffentliches Recht, offene Versammlungen, faires Zählen, Allmenden, Abwanderung und Widerspruch — und auf neuen wie dem Netzwerkstaat.",
+    "kicker": "Die Kunst und die Wissenschaft des Regierens",
+    "title": "Die Ideen hinter Solon",
+    "lede": "Nichts hier ist neu, und genau darum geht es. Seit Jahrtausenden arbeiten Menschen daran, gemeinsam zu entscheiden — auf Dorfplätzen, auf Märkten und neuerdings in öffentlichen Kassenbüchern und offenem Code. Solon baut auf dem auf, was sie gelernt haben.",
+    "meaning": "Was Solon daraus mitnimmt",
+    "source": "Quelle",
+    "solon": {
+      "era": "Athen, um 594 v. Chr.",
+      "title": "Solon: Gesetze, die alle lesen können",
+      "story": "Solon von Athen, dessen Namen dieses Projekt entlehnt, reformierte die Gesetze einer Stadt am Rand des Bürgerkriegs. Nach antiken Quellen befreite er Athener, die wegen Schulden versklavt worden waren, und liess die Gesetze auf Holztafeln schreiben, die öffentlich aufgestellt wurden, wo alle sie lesen konnten. Dann verliess er die Stadt für zehn Jahre, damit niemand ihn drängen konnte, sie zu ändern.",
+      "meaning": "Regeln müssen für die Menschen lesbar sein, die sie binden — und wer sie schreibt, muss auch selbst an sie gebunden sein.",
+      "note": "Unsere Quellen zu Solon sind spät entstanden und unvollständig; in der Geschichtsforschung sind die Einzelheiten noch umstritten."
+    },
+    "landsgemeinde": {
+      "era": "Schweiz, seit 1387",
+      "title": "Die Landsgemeinde: die ganze Gemeinschaft auf einem Platz",
+      "story": "In Glarus kommen die Bürgerinnen und Bürger seit mindestens 1387 unter freiem Himmel zusammen, um ihre Gesetze zu machen. Am Tag selbst dürfen alle sprechen und eine Änderung beantragen: 2006 fusionierte der Antrag eines Bürgers aus dem Ring fünfundzwanzig Gemeinden zu drei und ging damit weiter als der Vorschlag der Regierung. 2007 liess Glarus als erster Schweizer Kanton Sechzehnjährige über kantonale Angelegenheiten abstimmen.",
+      "story2": "Appenzell Innerrhoden hält seine eigene Landsgemeinde am letzten Sonntag im April ab; dort dürfen Männer noch heute einen Degen statt eines Stimmausweises vorzeigen. Sie ist auch die Warnung: Ihre Versammlung lehnte das Frauenstimmrecht ab, bis das Bundesgericht 1990 entschied, dass der Ausschluss der Frauen die Verfassung verletzt. 1991 stimmten die Frauen dort erstmals ab.",
+      "meaning": "Offene Versammlungen funktionieren. Und die erste Frage jeder Gruppe — wer zählt? — ist zu wichtig, um sie dem einfachen Mehr zu überlassen. Auf Solon sind Entscheide über die Mitgliedschaft allein Menschen vorbehalten und werden vollständig protokolliert.",
+      "caption": "Eine Landsgemeinde im späten achtzehnten Jahrhundert (Museum Appenzell)."
+    },
+    "counting": {
+      "era": "1785 und 1951",
+      "title": "Condorcet und Arrow: Das Zählen ist nie neutral",
+      "story": "1785 zeigte der Marquis de Condorcet, dass eine Gruppe A gegenüber B, B gegenüber C und C gegenüber A bevorzugen kann — selbst wenn die Präferenzen jedes einzelnen Mitglieds völlig widerspruchsfrei sind. 1951 bewies Kenneth Arrow, dass bei drei oder mehr Möglichkeiten keine Rangfolge-Wahlregel eine kurze Liste vernünftiger Fairnessbedingungen alle zugleich erfüllt.",
+      "meaning": "Wie man zählt, ist eine Wahl, und sie verändert das Ergebnis. Solon bietet sechs Methoden an, zeigt, was jede bewirkt, und hält fest, welche bei jedem Entscheid verwendet wurde.",
+      "note": "Arrows Theorem betrifft Rangfolgeverfahren; Bewertungsverfahren fallen nicht unter seine Bedingungen. Es bedeutet nicht, dass keine Abstimmung fair sein kann."
+    },
+    "ledger": {
+      "era": "2008",
+      "title": "Ein öffentliches Kassenbuch: prüfen statt vertrauen",
+      "story": "Am 31. Oktober 2008 veröffentlichte jemand unter dem Namen Satoshi Nakamoto ein neunseitiges Papier, das elektronisches Bargeld ohne vertrauenswürdige Drittpartei beschrieb. Jede Transaktion kommt in ein einziges öffentliches Verzeichnis, das nur wächst; jeder Block trägt den Hash des vorhergehenden Blocks, sodass das Umschreiben der Vergangenheit bedeutet, die ganze seither geleistete Arbeit neu zu leisten. Das Netzwerk startete am 3. Januar 2009. Niemand muss dem vertrauen, der das Verzeichnis führt: Alle können es prüfen.",
+      "meaning": "Eine mit einem Bitcoin-Schlüssel signierte Stimme wird mit ihrer Signatur veröffentlicht, sodass alle einen Entscheid nachzählen können, ohne Solon zu vertrauen, und jede Kopie eines Gesetzes, die Solon führt, trägt den Hash des Textes der herausgebenden Stelle. Als Nächstes: das ganze Protokoll verketten und in Bitcoin verankern, sodass nichts unbemerkt weggelassen werden kann.",
+      "note": "Solon nutzt die Art von Bitcoin, eine Nachricht zu signieren; es hält keine Coins und keine Schlüssel."
+    },
+    "openSource": {
+      "era": "1983 und 2005",
+      "title": "Regeln als Open Source",
+      "story": "1983 kündigte Richard Stallman das GNU-Projekt an und damit die Idee, dass alle die Regeln, denen ein Programm folgt, lesen, kopieren, ändern und weitergeben dürfen. 2005 machte git jede Änderung an einem Text zu einem festgehaltenen Schritt, der verglichen und rückgängig gemacht werden kann, und jede Kopie zu einem vollständigen Fork, der eigene Wege gehen oder wieder zusammengeführt werden kann. Millionen Menschen, von denen sich die meisten nie begegnet sind, schreiben heute so gemeinsam Regeln.",
+      "meaning": "Ein Gesetz in Solon ist Text mit einer Geschichte, kein PDF: jede Fassung, was sich geändert hat und der Hash, der es beweist. Als Nächstes: zu jedem Artikel eine Änderung als markierten Entwurf vorschlagen, den alle lesen können, und das gesamte Regelwerk einer Gruppe in eine neue Gruppe forken."
+    },
+    "ostrom": {
+      "era": "Nobelpreis, 2009",
+      "title": "Elinor Ostrom: Gemeinschaften können ihre Allmenden selbst verwalten",
+      "story": "Elinor Ostrom untersuchte Fischgründe, Wälder und Bewässerungssysteme, die Gemeinschaften über Generationen gut bewirtschaftet hatten, ohne dass ein Staat oder ein Markt sie übernahm. Sie fand acht gemeinsame Gestaltungsprinzipien: klare Grenzen; Regeln, die zu den örtlichen Bedingungen passen; die Betroffenen wirken an den Regeln mit; Überwachung; abgestufte Sanktionen; Wege zur Konfliktlösung; Anerkennung des Organisationsrechts von aussen; und verschachtelte Ebenen für grössere Systeme.",
+      "meaning": "Diese Prinzipien sind die Checkliste von Solon: ein klares Mitgliederverzeichnis, Regeln, die die Gruppe selbst schreibt und ändert, ein öffentliches Protokoll, das alle beobachten können, und — noch zu bauen — abgestufte Sanktionen, Streitbeilegung und Gruppen von Gruppen.",
+      "note": "Ostroms eigene Warnung: Es gibt keine Allheilmittel. Prinzipien, kein Rezept."
+    },
+    "exit": {
+      "era": "1956 und 1970",
+      "title": "Abwanderung und Widerspruch",
+      "story": "Albert Hirschman beobachtete, dass Mitglieder einer schwächelnden Organisation auf zwei Arten reagieren: gehen (Abwanderung) oder sich zu Wort melden (Widerspruch) — und dass Loyalität das Gehen hinauszögert und dem Widerspruch Zeit gibt zu wirken. Charles Tiebout modellierte, wie Menschen zwischen lokalen Regierungen wählen wie zwischen Gütern, eine Idee, die oft als Abstimmen mit den Füssen zusammengefasst wird.",
+      "meaning": "Widerspruch braucht einen Ort, an dem er gehört wird, und das Gehen muss möglich bleiben. Solon gibt den Mitgliedern eine Stimme im Protokoll — und ist so angelegt, dass ein Mitglied oder eine ganze Gruppe mit ihrer Geschichte gehen kann.",
+      "note": "Tiebouts Modell nimmt an, dass Menschen frei und ohne Kosten umziehen können; das wirkliche Leben ist schwieriger, und darum muss das Gehen bewusst ermöglicht werden."
+    },
+    "panarchy": {
+      "era": "1860 und 1974",
+      "title": "Panarchie und der Rahmen für Utopien",
+      "story": "1860 schlug der belgische Botaniker Paul-Émile de Puydt vor, dass Menschen ihre Regierung wählen können sollten, wie sie eine Versicherung wählen — ohne umzuziehen. Ein Jahrhundert später beschrieb der Philosoph Robert Nozick den Minimalstaat als «einen Rahmen für Utopien»: einen Ort, an dem Menschen Gemeinschaften nach eigenem Entwurf bilden und verlassen.",
+      "meaning": "Solon ergreift nicht Partei, welche Regeln die besten sind. Es ist Infrastruktur für beliebige Regeln, die eine Gruppe wählt — Konsens oder Mehrheit, Versammlung oder Verwaltungsrat."
+    },
+    "polycentric": {
+      "era": "930 bis heute",
+      "title": "Polyzentrisches Recht: mehr als eine Rechtsordnung zugleich",
+      "story": "Jahrhundertelang legten Kaufleute in ganz Europa ihre Streitigkeiten nach dem Kaufmannsrecht bei, Regeln, die sie neben dem Recht der Könige und Städte selbst schufen und untereinander durchsetzten. Das mittelalterliche Island hatte von 930 bis 1262 Gerichte und Gesetze, aber keinen König und keine Exekutive, und ein freier Mann konnte wählen, welcher Häuptling ihn vertrat, und seine Meinung ändern. In den 1970er-Jahren argumentierten Murray Rothbard und David Friedman, das Recht selbst könne von konkurrierenden Anbietern bereitgestellt werden, unter denen die Menschen wählen.",
+      "meaning": "Solon entscheidet nicht, wie viel Regierung richtig ist. Eine Gruppe kann viel Koordination oder fast keine wählen, eine Kommune oder ein Unternehmen; woran Solon festhält, ist, dass die Regeln öffentlich sind und die Mitglieder gehen können.",
+      "note": "In der Geschichtsforschung ist umstritten, wie unabhängig das Kaufmannsrecht von den königlichen Gerichten war, und auch Friedmans Lesart von Island ist umstritten."
+    },
+    "charterCities": {
+      "era": "2009",
+      "title": "Charter Cities: Neue Regeln brauchen Vertrauen",
+      "story": "Der Ökonom Paul Romer schlug vor, neue Städte unter neuen Chartas zu bauen — mit anderen, im Voraus festgelegten Regeln, für die sich Menschen entscheiden könnten, indem sie dorthin ziehen. Die ersten Versuche zeigten, wie viel von der Legitimität abhängt: In Honduras trat er 2012 aus der Transparenzkommission des Projekts zurück, nachdem Verträge ohne sie unterzeichnet worden waren.",
+      "meaning": "Neue Regeln funktionieren nur, wenn die Menschen, die unter ihnen leben, sehen können, wie sie gemacht und durchgesetzt werden. Transparenz ist kein Zusatzmerkmal; sie ist die Bedingung."
+    },
+    "networkState": {
+      "era": "2022",
+      "title": "Der Netzwerkstaat",
+      "story": "Balaji Srinivasans The Network State beschreibt Gemeinschaften, die sich online um einen gemeinsamen Zweck bilden, sich für gemeinsames Handeln organisieren, durch Crowdfunding Land auf der ganzen Welt erwerben und diplomatische Anerkennung anstreben — zuerst die Cloud, zuletzt das Land.",
+      "meaning": "Wenn Gemeinschaften online gegründet werden, brauchen sie vom ersten Tag an Governance: ein Mitgliederverzeichnis, Regeln, ein Protokoll und offene Bücher. Genau das ist Solon.",
+      "link": "Solon für Netzwerkstaaten"
+    },
+    "closing": {
+      "title": "Was Solon aus all dem mitnimmt",
+      "t1": "Regeln, die alle lesen, forken und per Abstimmung ändern können.",
+      "t2": "Eine Zählweise, die die Gruppe gewählt hat, jedes Mal auf die gleiche Weise angewendet.",
+      "t3": "Ein Protokoll, das nur wächst und das alle prüfen können.",
+      "t4": "Über die Mitgliedschaft entscheiden Menschen, nie eine Voreinstellung.",
+      "t5": "Die Tür bleibt offen: Sie können mit Ihrer Geschichte gehen."
+    }
+  },
+  "NewEra": {
+    "metaTitle": "Eine neue Ära der Selbstregierung — Solon",
+    "metaDescription": "Warum es neu möglich ist, sich selbst zu regieren: Kryptografie, offenes Geld, KI, Vernetzung, lokale Fertigung und Energie — und was die Technik noch immer nicht kann.",
+    "kicker": "Eine neue Ära",
+    "title": "Was einst ein Zentrum brauchte, braucht es nicht mehr.",
+    "lede": "Den grössten Teil der Geschichte brauchten ein paar Dinge eine zentrale Instanz: Aufzeichnungen führen, Geld verwahren, die Arbeit erledigen, Menschen verbinden, Dinge herstellen, Energie erzeugen. Eines nach dem anderen wird im Massstab einer Gemeinde möglich — oder einer über die Welt verstreuten Gruppe. Wenn diese Funktionen kein Zentrum mehr brauchen, braucht es auch die Governance nicht.",
+    "changed": "Was sich geändert hat",
+    "means": "Was es für das Regieren bedeutet",
+    "limit": "Die Grenze",
+    "records": {
+      "title": "Aufzeichnungen",
+      "changed": "Kryptografische Signaturen und öffentliche Kassenbücher erlauben es allen, eine Aufzeichnung zu prüfen, ohne dem zu vertrauen, der sie führt.",
+      "means": "Eine Abstimmung, ein Mitgliederverzeichnis oder eine Buchführung kann von jedem Mitglied überprüft werden — nicht nur von einer Schreibstelle.",
+      "limit": "Eine Signatur beweist, wer entschieden hat. Dass der Entscheid klug war, kann sie nicht beweisen."
+    },
+    "money": {
+      "title": "Geld",
+      "changed": "Bitcoin und das Lightning-Netzwerk erlauben es einer Gruppe, Geld zu halten und zu bewegen, ohne eine Bank zu fragen.",
+      "means": "Eine Gemeinschaft kann ihre Kasse offen führen und direkt bezahlen — über OrangeCat — nur so, wie ihre Mitglieder entschieden haben.",
+      "limit": "Die Steuern und Gesetze Ihres Wohnorts gelten weiterhin. Offenes Geld ist kein Weg an ihnen vorbei."
+    },
+    "work": {
+      "title": "Arbeit",
+      "changed": "KI-Agenten können entwerfen, übersetzen, zusammenfassen und prüfen — die Schreibarbeit, für die man früher ein Büro brauchte.",
+      "means": "Eine kleine Gruppe kann ihre Governance ohne bezahltes Personal richtig führen; die Agenten von Loki und Menschen führen die Entscheide aus.",
+      "limit": "Agenten schlagen vor; Menschen entscheiden. Manche Entscheide — wer dazugehört, und die Regeln selbst — sind Menschen vorbehalten."
+    },
+    "connection": {
+      "title": "Verbindung",
+      "changed": "Telefone und Satelliteninternet erreichen fast jeden Ort — ein Bergdorf, ein Schiff, einen anderen Kontinent.",
+      "means": "Eine Versammlung braucht nicht mehr alle im selben Raum. Die Mitglieder können teilnehmen, wo immer sie sind.",
+      "limit": "Abstimmen können ist nicht dasselbe wie teilnehmen. Gute Gestaltung muss die Teilnahme trotzdem leicht machen."
+    },
+    "making": {
+      "title": "Herstellen",
+      "changed": "3D-Druck und Fertigung im kleinen Massstab bringen einen Teil der Produktion näher zu den Menschen.",
+      "means": "Gemeinschaften können mehr von dem, was sie brauchen, vor Ort herstellen — und gemeinsam entscheiden, was sie herstellen.",
+      "limit": "Die meisten Dinge werden noch immer in grossen Fabriken hergestellt, und das wird noch lange so bleiben."
+    },
+    "energy": {
+      "title": "Energie",
+      "changed": "Lokale Solaranlagen und Batterien sind bereits verbreitet. Kleine modulare Reaktoren versprechen kompakte Kernkraft: Zwei erzeugen heute kommerziell Strom (in Russland und China); die ersten westlichen Anlagen sind im Bau.",
+      "means": "Gemeinschaften können mehr ihrer Energie selbst in der Hand haben — und werden sie gemeinsam regeln müssen.",
+      "limit": "Kleine Reaktoren sind im grossen Massstab noch nicht erprobt und nicht günstig. Das ist eine Richtung, kein Ziel, das erreicht ist."
+    },
+    "choose": {
+      "title": "Wählen Sie Ihre Regeln",
+      "body": "Wenn die Funktionen kein Zentrum mehr brauchen, können die Menschen, die unter den Regeln leben, sie selbst wählen — so einfach wie ein Vereinsbeitritt und so offen wie eine Landsgemeinde. Konsens oder Mehrheit, Versammlung oder Verwaltungsrat, ein Dorf oder ein Netzwerk über Kontinente hinweg: Solon liefert die Infrastruktur, nicht die Ideologie."
+    },
+    "cannot": {
+      "title": "Was die Technik nicht kann",
+      "c1": "Sie kann keine Souveränität verleihen. Anerkennung ist eine politische Tatsache, die man sich bei Menschen und Regierungen verdient.",
+      "c2": "Sie ersetzt nicht das Recht Ihres Wohnorts. Geschuldete Steuern bleiben geschuldet.",
+      "c3": "Sie kann einen Entscheid nicht klug machen — nur sichtbar, fair auszählbar und überprüfbar.",
+      "c4": "Sie kann niemanden zum Mitmachen bringen. Gestaltung kann es leichter machen; der Rest liegt bei der Gruppe."
+    },
+    "links": {
+      "platform": "Wie Solon, OrangeCat und Loki zusammenarbeiten",
+      "networkStates": "Solon für Netzwerkstaaten"
+    }
+  },
+  "Platform": {
+    "metaTitle": "Plattform — Solon, OrangeCat und Loki",
+    "metaDescription": "Ein Konto, drei Aufgaben: Solon entscheidet, OrangeCat hält und bewegt das Geld, Loki erledigt die Arbeit.",
+    "kicker": "Plattform",
+    "title": "Ein Konto. Drei Aufgaben.",
+    "lede": "Solon entscheidet. OrangeCat hält und bewegt das Geld. Loki erledigt die Arbeit. Jedes tut eine Sache, und jedes prüft die anderen.",
+    "solon": {
+      "name": "Solon",
+      "role": "Entscheidet",
+      "body": "Anträge, Abstimmungen, die Regeln und das Protokoll. Mit dem Geld oder der Arbeit der Gruppe geschieht nichts, was nicht hier entschieden wurde."
+    },
+    "orangecat": {
+      "name": "OrangeCat",
+      "role": "Hält und bewegt das Geld",
+      "body": "Wallets, Zahlungen und Finanzierung für Menschen und Gruppen. Es bewegt das Geld der Gruppe nur so, wie ein Entscheid es erlaubt hat."
+    },
+    "loki": {
+      "name": "Loki",
+      "role": "Erledigt die Arbeit",
+      "body": "KI-Agenten und Menschen, die einen Entscheid ausführen — und jeden Schritt ins Protokoll zurückmelden."
+    },
+    "story": {
+      "title": "Ein Entscheid, von Anfang bis Ende",
+      "lede": "Ein Dorf beschliesst, sein Dach zu reparieren. So soll es ablaufen, sobald die Produkte verbunden sind.",
+      "s1": "Eine Einwohnerin oder ein Einwohner beantragt die Reparatur auf Solon, mit beigelegter Offerte und genanntem Betrag.",
+      "s2": "Die Einwohnerinnen und Einwohner stimmen ab. Die Regeln, die das Dorf gewählt hat, bestimmen, wie gezählt wird und wie viele zustimmen müssen.",
+      "s3": "Der Entscheid geht an OrangeCat, das den Dachdecker vom Konto des Dorfes bezahlt — genau den beschlossenen Betrag und nicht mehr.",
+      "s4": "Loki hält die Arbeit auf Kurs: Termine, Erinnerungen, Fotos des fertigen Dachs.",
+      "s5": "Jeder Schritt wird ins Protokoll von Solon zurückgemeldet, wo alle sehen können, dass er wie beschlossen geschehen ist."
+    },
+    "today": {
+      "title": "Was heute funktioniert und was als Nächstes kommt",
+      "body": "Heute melden Sie sich mit einem Konto bei allen drei an, und OrangeCat prüft bereits die Entscheide von Solon, bevor es eine seiner eigenen Ausgabenlimiten anwendet. Der nächste Schritt sind Entscheide, die OrangeCat und Loki eine signierte Anweisung übergeben — und deren Bericht zurückerhalten."
+    },
+    "deeper": {
+      "title": "Belege, nicht Autorität",
+      "p1": "Kein Produkt gehorcht einfach einem anderen. Wenn Solon einen Entscheid veröffentlicht, prüfen OrangeCat und Loki ihn jeweils selbst nach: die Signaturen, wer abstimmen durfte, die Auszählung und dass der Inhalt nicht verändert wurde. Erst dann handeln sie. Ein Entscheid ist ein Beleg, den sie überprüfen können, kein Befehl, dem sie vertrauen müssen.",
+      "p2": "Das zählt, wenn etwas schiefgeht. Wären die Server von Solon kompromittiert, würde ein gefälschter Entscheid diese Prüfungen nicht bestehen. Würde eine Zahlung erfolgen, die kein Entscheid erlaubt hat, zeigte das Protokoll die Lücke."
+    },
+    "links": {
+      "security": "Sicherheit",
+      "api": "API und Integration",
+      "orangecat": "OrangeCat besuchen",
+      "loki": "Loki besuchen"
+    }
+  },
   "Places": {
     "kicker": "{level} · {pack}",
     "metaTitle": "{name} · {level}, {pack}",
@@ -1345,157 +1926,6 @@
       "swiss-law-audit": "Erlasse der Kantone: nur was das Projekt als sicher bezeichnet."
     }
   },
-  "Amend": {
-    "metaTitle": "Änderung vorschlagen",
-    "kicker": "Änderung vorschlagen",
-    "intro": "Schreiben Sie den Wortlaut dieses Erlasses so, wie er Ihrer Meinung nach lauten sollte. Solon zeigt Ihre Änderung als Gegenüberstellung zum veröffentlichten Text und bindet sie an genau diesen Text, sodass sie nie auf einen Wortlaut angewendet werden kann, den Sie nicht gesehen haben.",
-    "notLaw": "Ein Vorschlag auf Solon ist kein Gesetz. Die Unterstützung auf Solon belegt nur, dass Personen die Änderung wünschen; wie sie zu geltendem Recht wird, bestimmt der amtliche Weg.",
-    "signInFirst": "Melden Sie sich an, um Ihren Vorschlag einzureichen. Was Sie geschrieben haben, bleibt auf dieser Seite erhalten.",
-    "signIn": "Anmelden und einreichen",
-    "forkOf": "Sie gehen vom Vorschlag einer anderen Person aus. Ihrer wird als Alternative dazu eingereicht; beide bleiben festgehalten.",
-    "changeLabel": "Änderung {n}",
-    "chooseProvision": "Artikel",
-    "pickOne": "Artikel auswählen",
-    "operation": "Was soll mit dem Artikel geschehen?",
-    "ops": {
-      "replace": "Neu formulieren",
-      "repeal": "Aufheben",
-      "insert": "Einen neuen Artikel danach einfügen"
-    },
-    "asPublished": "Wie veröffentlicht",
-    "yourWording": "Ihr Wortlaut",
-    "newHeading": "Überschrift des neuen Artikels",
-    "newText": "Text des neuen Artikels",
-    "redline": "Ihre Änderung als Gegenüberstellung",
-    "loading": "Der Artikel wird gelesen …",
-    "loadFailed": "Der Artikel konnte nicht gelesen werden. Wählen Sie ihn erneut aus.",
-    "addChange": "Einen weiteren Artikel ändern",
-    "removeChange": "Diese Änderung verwerfen",
-    "title": "Titel",
-    "titleHint": "Eine Zeile, die sagt, was sich ändert, zum Beispiel «Hundesteuer halbieren».",
-    "rationale": "Begründung",
-    "rationaleHint": "Wem es nützt, was es kostet, was es behebt. Die Begründung überzeugt andere, den Vorschlag zu unterstützen.",
-    "dictate": "Sprechen statt tippen",
-    "stopDictating": "Fertig gesprochen",
-    "dictationProblems": {
-      "mic": "Hier kann kein Mikrofon verwendet werden.",
-      "silence": "Es wurde nichts gehört.",
-      "unavailable": "Die Spracheingabe ist im Moment nicht verfügbar.",
-      "fileTooLarge": "Die Aufnahme ist zu lang."
-    },
-    "submit": "Diesen Vorschlag einreichen",
-    "submitting": "Wird eingereicht …",
-    "problems": {
-      "stale_base": "Der veröffentlichte Text von {path} hat sich geändert, während Sie schrieben. Wählen Sie den Artikel erneut aus, um auf den geltenden Text hin zu schreiben.",
-      "unknown_path": "{path} ist in diesem Erlass nicht mehr enthalten.",
-      "duplicate_path": "{path} wird zweimal geändert; behalten Sie nur eine Änderung dafür.",
-      "no_effect": "Ihr Wortlaut von {path} ist derselbe wie der veröffentlichte Text.",
-      "unknown_anchor": "Der Artikel, nach dem eingefügt werden soll, ist in diesem Erlass nicht mehr enthalten."
-    },
-    "failed": "Der Vorschlag konnte nicht eingereicht werden: {reason}",
-    "amendment": {
-      "kicker": "Änderungsvorschlag",
-      "to": "Zu {act}",
-      "filed": "Fassung {revision}, eingereicht am {date}",
-      "current": "Verfasst auf den heute geltenden Text.",
-      "outdated": "Das Recht hat sich geändert, seit dieser Vorschlag verfasst wurde. Die Gegenüberstellung zeigt die Änderung gegenüber dem Text, auf den hin er verfasst wurde.",
-      "support": "{total, plural, =0 {Noch niemand unterstützt ihn} one {# Person unterstützt ihn} other {# Personen unterstützen ihn}}",
-      "supportSplit": "{account} angemeldet · {signed} mit eigenem Schlüssel signiert",
-      "supportButton": "Diesen Vorschlag unterstützen",
-      "withdrawButton": "Meine Unterstützung zurückziehen",
-      "youSupport": "Sie unterstützen diese Fassung.",
-      "signInToSupport": "Anmelden, um zu unterstützen",
-      "supportFailed": "Ihre Unterstützung konnte nicht festgehalten werden: {reason}",
-      "notLaw": "Ein Vorschlag auf Solon ist kein Gesetz. Die Unterstützung auf Solon belegt nur, dass Personen die Änderung wünschen; wie sie zu geltendem Recht wird, bestimmt der amtliche Weg.",
-      "changes": "Was er ändert",
-      "replaced": "Neu formuliert",
-      "repealed": "Aufgehoben",
-      "inserted": "Neuer Artikel",
-      "rationale": "Begründung",
-      "routes": "Wie dieses Recht amtlich geändert wird",
-      "noRoute": "Solon kennt den amtlichen Weg zur Änderung dieses Rechts noch nicht. Der Vorschlag wird trotzdem festgehalten; der Weg erscheint hier, sobald seine Quelle hinzugefügt ist.",
-      "routeBar": "{count} Unterschriften von {who}",
-      "routeWindowMonths": "innert {months} Monaten",
-      "routeWindowDays": "innert {days} Tagen",
-      "routeNoBar": "{who}; eine Mindestzahl von Unterschriften ist nicht vorgeschrieben",
-      "routeSource": "Quelle: {provision}, {title}",
-      "fork": "Eine Alternative verfassen",
-      "revisions": "Alle Fassungen",
-      "revisionRow": "Fassung {revision} · {date} · {support}",
-      "chain": "Jeder Vorschlag und jede Unterstützung ist ein Eintrag in einer einzigen Hashkette, die jede Person überprüfen kann.",
-      "chainLink": "Die Kette lesen",
-      "routeShare": "Unterschriften von {who} im Umfang von {percent} % von {of}",
-      "routeAlsoBy": "Auch ohne Unterschriften einzuleiten durch {who}",
-      "realHere": "Was es hier braucht, damit es Wirklichkeit wird",
-      "caseRoutes": "Wenn Sie selbst gebüsst wurden",
-      "caseRoutesIntro": "Diese Wege ändern das Gesetz nicht. Mit ihnen wehrt sich eine Person gegen eine Busse, die nach ihm ausgesprochen wurde.",
-      "openTo": {
-        "everyone": "Offen für alle: weder Bürgerrecht noch Stimmrecht nötig",
-        "voters": "Nur für Stimmberechtigte hier",
-        "members": "Eingereicht von einem Mitglied des Parlaments",
-        "person_concerned": "Für die betroffene Person",
-        "residents": "Für alle, die hier wohnen, auch ohne Stimmrecht"
-      },
-      "writeLetter": {
-        "petition": "Petition schreiben",
-        "single_initiative": "Einzelinitiative schreiben"
-      },
-      "routeOnline": "Online einreichen auf {site}"
-    },
-    "list": {
-      "metaTitle": "Vorgeschlagene Änderungen des Rechts",
-      "title": "Vorgeschlagene Änderungen",
-      "intro": "Änderungen des Rechts, das Solon führt, die Personen vorgeschlagen haben, die neuesten zuerst.",
-      "empty": "Hier hat noch niemand eine Änderung vorgeschlagen.",
-      "howTo": "Um eine vorzuschlagen, öffnen Sie einen Erlass und wählen Sie bei einem beliebigen Artikel «Änderung vorschlagen».",
-      "row": "Fassung {revision} · {support}",
-      "supporters": "{total, plural, =0 {noch keine Unterstützung} one {# Unterstützerin oder Unterstützer} other {# Unterstützerinnen und Unterstützer}}"
-    },
-    "act": {
-      "propose": "Änderung vorschlagen",
-      "proposals": "Vorgeschlagene Änderungen dieses Erlasses",
-      "noProposals": "Zu diesem Erlass hat noch niemand eine Änderung vorgeschlagen."
-    },
-    "consult": {
-      "title": "Überlegen Sie es sich genau",
-      "intro": "Fragen Sie, was Ihre Änderung bewirken würde, wer davon profitiert und wer Kosten trägt und wo etwas Ähnliches bereits gilt. Die Assistenz liest Ihren Entwurf, wie er vorliegt, nennt das Recht und die Studien, die sie findet, und ergreift keine Partei. Was Sie einreichen, bleibt Ihres.",
-      "placeholder": "Was würde diese Änderung bewirken?",
-      "starters": {
-        "one": "Was würde diese Änderung bewirken, und für wen?",
-        "two": "Wo gilt etwas Ähnliches bereits, und wie hat es sich bewährt?",
-        "three": "Wie könnte der Wortlaut klarer gefasst werden?"
-      },
-      "startersTitle": "Fragen für den Anfang"
-    },
-    "letter": {
-      "title": "Den Brief schreiben",
-      "back": "Zurück zum Vorschlag",
-      "none": "Für die Wege dieses Orts kann Solon noch keinen Brief entwerfen. Die Wege auf der Seite des Vorschlags sagen, an wen Sie sich wenden.",
-      "which": "Welcher Brief",
-      "voterQuestion": "Sind Sie Schweizerin oder Schweizer, stimmberechtigt und wohnen in {place}?",
-      "yes": "Ja",
-      "no": "Nein",
-      "notOpen": "Dann steht Ihnen die {route} nicht offen. Die {other} steht allen offen, mit oder ohne Schweizer Pass, und trägt denselben Vorschlag.",
-      "switchTo": "Stattdessen die {route} schreiben",
-      "to": "An",
-      "you": "Ihre Angaben",
-      "private": "Was Sie hier eingeben, bleibt auf diesem Gerät. Brief und PDF entstehen in Ihrem Browser; nichts davon wird an Solon gesendet oder gespeichert, und es ist weg, sobald Sie die Seite schliessen.",
-      "field": {
-        "name": "Vor- und Nachname",
-        "street": "Strasse und Nummer",
-        "town": "PLZ und Ort",
-        "email": "E-Mail (freiwillig)"
-      },
-      "preview": "Der Brief",
-      "addressSource": "Adresse, wie die Behörde sie veröffentlicht:",
-      "download": "PDF herunterladen",
-      "answerFirst": "Beantworten Sie zuerst die Frage oben, oder schreiben Sie die Petition.",
-      "fillFirst": "Geben Sie Name und Adresse ein, um es herunterzuladen.",
-      "failed": "Das PDF konnte in diesem Browser nicht erstellt werden. Den Text oben können Sie in einen eigenen Brief kopieren.",
-      "send": "Drucken, von Hand unterschreiben und an die Adresse oben senden oder dort abgeben. Sie senden ihn selbst; Solon sendet nichts in Ihrem Namen.",
-      "neutral": "Solon nimmt zum Vorschlag nicht Stellung. Die gezählte Unterstützung zeigt, dass Menschen die Änderung wollen; sie ist keine Unterschriftensammlung im Sinne des Gesetzes."
-    }
-  },
   "LostPassword": {
     "title": "Passwort verloren?",
     "lede": "Dieses Solon kann noch keine E-Mails senden. Ein Passwort lässt sich darum nicht per Link zurücksetzen.",
@@ -1779,6 +2209,157 @@
       "silence": "Es war nichts zu hören, darum ist das Mikrofon aus.",
       "microphone": "Das Mikrofon ist ausgefallen.",
       "noAnswer": "Es kam keine Antwort. Ihre Worte stehen im Chat, versuchen Sie es dort."
+    }
+  },
+  "Amend": {
+    "metaTitle": "Änderung vorschlagen",
+    "kicker": "Änderung vorschlagen",
+    "intro": "Schreiben Sie den Wortlaut dieses Erlasses so, wie er Ihrer Meinung nach lauten sollte. Solon zeigt Ihre Änderung als Gegenüberstellung zum veröffentlichten Text und bindet sie an genau diesen Text, sodass sie nie auf einen Wortlaut angewendet werden kann, den Sie nicht gesehen haben.",
+    "notLaw": "Ein Vorschlag auf Solon ist kein Gesetz. Die Unterstützung auf Solon belegt nur, dass Personen die Änderung wünschen; wie sie zu geltendem Recht wird, bestimmt der amtliche Weg.",
+    "signInFirst": "Melden Sie sich an, um Ihren Vorschlag einzureichen. Was Sie geschrieben haben, bleibt auf dieser Seite erhalten.",
+    "signIn": "Anmelden und einreichen",
+    "forkOf": "Sie gehen vom Vorschlag einer anderen Person aus. Ihrer wird als Alternative dazu eingereicht; beide bleiben festgehalten.",
+    "changeLabel": "Änderung {n}",
+    "chooseProvision": "Artikel",
+    "pickOne": "Artikel auswählen",
+    "operation": "Was soll mit dem Artikel geschehen?",
+    "ops": {
+      "replace": "Neu formulieren",
+      "repeal": "Aufheben",
+      "insert": "Einen neuen Artikel danach einfügen"
+    },
+    "asPublished": "Wie veröffentlicht",
+    "yourWording": "Ihr Wortlaut",
+    "newHeading": "Überschrift des neuen Artikels",
+    "newText": "Text des neuen Artikels",
+    "redline": "Ihre Änderung als Gegenüberstellung",
+    "loading": "Der Artikel wird gelesen …",
+    "loadFailed": "Der Artikel konnte nicht gelesen werden. Wählen Sie ihn erneut aus.",
+    "addChange": "Einen weiteren Artikel ändern",
+    "removeChange": "Diese Änderung verwerfen",
+    "title": "Titel",
+    "titleHint": "Eine Zeile, die sagt, was sich ändert, zum Beispiel «Hundesteuer halbieren».",
+    "rationale": "Begründung",
+    "rationaleHint": "Wem es nützt, was es kostet, was es behebt. Die Begründung überzeugt andere, den Vorschlag zu unterstützen.",
+    "dictate": "Sprechen statt tippen",
+    "stopDictating": "Fertig gesprochen",
+    "dictationProblems": {
+      "mic": "Hier kann kein Mikrofon verwendet werden.",
+      "silence": "Es wurde nichts gehört.",
+      "unavailable": "Die Spracheingabe ist im Moment nicht verfügbar.",
+      "fileTooLarge": "Die Aufnahme ist zu lang."
+    },
+    "submit": "Diesen Vorschlag einreichen",
+    "submitting": "Wird eingereicht …",
+    "problems": {
+      "stale_base": "Der veröffentlichte Text von {path} hat sich geändert, während Sie schrieben. Wählen Sie den Artikel erneut aus, um auf den geltenden Text hin zu schreiben.",
+      "unknown_path": "{path} ist in diesem Erlass nicht mehr enthalten.",
+      "duplicate_path": "{path} wird zweimal geändert; behalten Sie nur eine Änderung dafür.",
+      "no_effect": "Ihr Wortlaut von {path} ist derselbe wie der veröffentlichte Text.",
+      "unknown_anchor": "Der Artikel, nach dem eingefügt werden soll, ist in diesem Erlass nicht mehr enthalten."
+    },
+    "failed": "Der Vorschlag konnte nicht eingereicht werden: {reason}",
+    "amendment": {
+      "kicker": "Änderungsvorschlag",
+      "to": "Zu {act}",
+      "filed": "Fassung {revision}, eingereicht am {date}",
+      "current": "Verfasst auf den heute geltenden Text.",
+      "outdated": "Das Recht hat sich geändert, seit dieser Vorschlag verfasst wurde. Die Gegenüberstellung zeigt die Änderung gegenüber dem Text, auf den hin er verfasst wurde.",
+      "support": "{total, plural, =0 {Noch niemand unterstützt ihn} one {# Person unterstützt ihn} other {# Personen unterstützen ihn}}",
+      "supportSplit": "{account} angemeldet · {signed} mit eigenem Schlüssel signiert",
+      "supportButton": "Diesen Vorschlag unterstützen",
+      "withdrawButton": "Meine Unterstützung zurückziehen",
+      "youSupport": "Sie unterstützen diese Fassung.",
+      "signInToSupport": "Anmelden, um zu unterstützen",
+      "supportFailed": "Ihre Unterstützung konnte nicht festgehalten werden: {reason}",
+      "notLaw": "Ein Vorschlag auf Solon ist kein Gesetz. Die Unterstützung auf Solon belegt nur, dass Personen die Änderung wünschen; wie sie zu geltendem Recht wird, bestimmt der amtliche Weg.",
+      "changes": "Was er ändert",
+      "replaced": "Neu formuliert",
+      "repealed": "Aufgehoben",
+      "inserted": "Neuer Artikel",
+      "rationale": "Begründung",
+      "routes": "Wie dieses Recht amtlich geändert wird",
+      "noRoute": "Solon kennt den amtlichen Weg zur Änderung dieses Rechts noch nicht. Der Vorschlag wird trotzdem festgehalten; der Weg erscheint hier, sobald seine Quelle hinzugefügt ist.",
+      "routeBar": "{count} Unterschriften von {who}",
+      "routeWindowMonths": "innert {months} Monaten",
+      "routeWindowDays": "innert {days} Tagen",
+      "routeNoBar": "{who}; eine Mindestzahl von Unterschriften ist nicht vorgeschrieben",
+      "routeSource": "Quelle: {provision}, {title}",
+      "fork": "Eine Alternative verfassen",
+      "revisions": "Alle Fassungen",
+      "revisionRow": "Fassung {revision} · {date} · {support}",
+      "chain": "Jeder Vorschlag und jede Unterstützung ist ein Eintrag in einer einzigen Hashkette, die jede Person überprüfen kann.",
+      "chainLink": "Die Kette lesen",
+      "routeShare": "Unterschriften von {who} im Umfang von {percent} % von {of}",
+      "routeAlsoBy": "Auch ohne Unterschriften einzuleiten durch {who}",
+      "realHere": "Was es hier braucht, damit es Wirklichkeit wird",
+      "caseRoutes": "Wenn Sie selbst gebüsst wurden",
+      "caseRoutesIntro": "Diese Wege ändern das Gesetz nicht. Mit ihnen wehrt sich eine Person gegen eine Busse, die nach ihm ausgesprochen wurde.",
+      "openTo": {
+        "everyone": "Offen für alle: weder Bürgerrecht noch Stimmrecht nötig",
+        "voters": "Nur für Stimmberechtigte hier",
+        "members": "Eingereicht von einem Mitglied des Parlaments",
+        "person_concerned": "Für die betroffene Person",
+        "residents": "Für alle, die hier wohnen, auch ohne Stimmrecht"
+      },
+      "writeLetter": {
+        "petition": "Petition schreiben",
+        "single_initiative": "Einzelinitiative schreiben"
+      },
+      "routeOnline": "Online einreichen auf {site}"
+    },
+    "list": {
+      "metaTitle": "Vorgeschlagene Änderungen des Rechts",
+      "title": "Vorgeschlagene Änderungen",
+      "intro": "Änderungen des Rechts, das Solon führt, die Personen vorgeschlagen haben, die neuesten zuerst.",
+      "empty": "Hier hat noch niemand eine Änderung vorgeschlagen.",
+      "howTo": "Um eine vorzuschlagen, öffnen Sie einen Erlass und wählen Sie bei einem beliebigen Artikel «Änderung vorschlagen».",
+      "row": "Fassung {revision} · {support}",
+      "supporters": "{total, plural, =0 {noch keine Unterstützung} one {# Unterstützerin oder Unterstützer} other {# Unterstützerinnen und Unterstützer}}"
+    },
+    "act": {
+      "propose": "Änderung vorschlagen",
+      "proposals": "Vorgeschlagene Änderungen dieses Erlasses",
+      "noProposals": "Zu diesem Erlass hat noch niemand eine Änderung vorgeschlagen."
+    },
+    "consult": {
+      "title": "Überlegen Sie es sich genau",
+      "intro": "Fragen Sie, was Ihre Änderung bewirken würde, wer davon profitiert und wer Kosten trägt und wo etwas Ähnliches bereits gilt. Die Assistenz liest Ihren Entwurf, wie er vorliegt, nennt das Recht und die Studien, die sie findet, und ergreift keine Partei. Was Sie einreichen, bleibt Ihres.",
+      "placeholder": "Was würde diese Änderung bewirken?",
+      "starters": {
+        "one": "Was würde diese Änderung bewirken, und für wen?",
+        "two": "Wo gilt etwas Ähnliches bereits, und wie hat es sich bewährt?",
+        "three": "Wie könnte der Wortlaut klarer gefasst werden?"
+      },
+      "startersTitle": "Fragen für den Anfang"
+    },
+    "letter": {
+      "title": "Den Brief schreiben",
+      "back": "Zurück zum Vorschlag",
+      "none": "Für die Wege dieses Orts kann Solon noch keinen Brief entwerfen. Die Wege auf der Seite des Vorschlags sagen, an wen Sie sich wenden.",
+      "which": "Welcher Brief",
+      "voterQuestion": "Sind Sie Schweizerin oder Schweizer, stimmberechtigt und wohnen in {place}?",
+      "yes": "Ja",
+      "no": "Nein",
+      "notOpen": "Dann steht Ihnen die {route} nicht offen. Die {other} steht allen offen, mit oder ohne Schweizer Pass, und trägt denselben Vorschlag.",
+      "switchTo": "Stattdessen die {route} schreiben",
+      "to": "An",
+      "you": "Ihre Angaben",
+      "private": "Was Sie hier eingeben, bleibt auf diesem Gerät. Brief und PDF entstehen in Ihrem Browser; nichts davon wird an Solon gesendet oder gespeichert, und es ist weg, sobald Sie die Seite schliessen.",
+      "field": {
+        "name": "Vor- und Nachname",
+        "street": "Strasse und Nummer",
+        "town": "PLZ und Ort",
+        "email": "E-Mail (freiwillig)"
+      },
+      "preview": "Der Brief",
+      "addressSource": "Adresse, wie die Behörde sie veröffentlicht:",
+      "download": "PDF herunterladen",
+      "answerFirst": "Beantworten Sie zuerst die Frage oben, oder schreiben Sie die Petition.",
+      "fillFirst": "Geben Sie Name und Adresse ein, um es herunterzuladen.",
+      "failed": "Das PDF konnte in diesem Browser nicht erstellt werden. Den Text oben können Sie in einen eigenen Brief kopieren.",
+      "send": "Drucken, von Hand unterschreiben und an die Adresse oben senden oder dort abgeben. Sie senden ihn selbst; Solon sendet nichts in Ihrem Namen.",
+      "neutral": "Solon nimmt zum Vorschlag nicht Stellung. Die gezählte Unterstützung zeigt, dass Menschen die Änderung wollen; sie ist keine Unterschriftensammlung im Sinne des Gesetzes."
     }
   },
   "Atlas": {
@@ -2919,6 +3500,104 @@
     "body": "Solon bleibt kostenlos lesbar: das Recht, die Statistiken und «Das Recht fragen». Jeden Erlass, jede Änderung und die Zahlen daneben vorzuhalten, ist nicht kostenlos. Wenn Ihnen das nützt, unterstützen Sie bitte Solon. Heute geht das als Bitcoin-Spende, nicht als Abonnement. Franken und Karten sind noch nicht möglich.",
     "footer": "Solon bleibt kostenlos lesbar. Wenn es Ihnen nützt, unterstützen Sie es bitte mit einer Bitcoin-Spende über OrangeCat.",
     "button": "Solon auf OrangeCat unterstützen"
+  },
+  "Proposed": {
+    "index": {
+      "kicker": "Orte",
+      "title": "Vorgeschlagene Orte",
+      "intro": "Vorschläge, dass sich ein Ort anders regiert: als eigener Staat, als neuer Teilstaat innerhalb seines Landes, über eine verschobene Grenze oder mit mehr Befugnissen. Was vorgeschlagen ist, was geschehen ist und der amtliche Weg, jeweils mit Quelle.",
+      "world": "Alle Orte",
+      "mapTitle": "Wo in Europa",
+      "mapLabel": "Karte von Europa mit den Gebieten aller vorgeschlagenen Orte darin",
+      "mapNote": "Gezeichnet nach den Umrissen, die der Globus von Solon verwendet (Natural Earth 1:10m). Vorschläge, die sich überschneiden, wie Venetien und Padanien, sind übereinander gezeichnet.",
+      "trail": "Wo Sie sind",
+      "births": "Wie jeder Staat seit 1990 entstanden ist und wann es friedlich blieb →"
+    },
+    "aim": {
+      "independence": "Unabhängigkeit",
+      "new_state": "Ein neuer Teilstaat innerhalb seines Landes",
+      "join_state": "Von einem Staat zu einem anderen wechseln",
+      "move_border": "Eine verschobene Grenze",
+      "autonomy": "Mehr Befugnisse innerhalb seines Landes",
+      "cross_border_region": "Eine Region über eine Grenze hinweg"
+    },
+    "status": {
+      "open": "Vorgeschlagen",
+      "achieved": "Erreicht"
+    },
+    "page": {
+      "metaTitle": "{name}, ein vorgeschlagener Ort — Solon",
+      "status": "Stand",
+      "latest": "Neustes Ereignis",
+      "events": "Erfasste Ereignisse",
+      "where": "Wo",
+      "mapLabel": "Karte von {name} innerhalb des Landes, in dem es liegt",
+      "record": "Was geschehen ist",
+      "routes": "Amtliche Wege, die ein Schritt nehmen könnte",
+      "related": "Überschneidende Vorschläge",
+      "partOf": "Teil eines grösseren Vorschlags:",
+      "contains": "Enthält:",
+      "alternative": "Steht in Konkurrenz zu:",
+      "ranked": "Wo Vorschläge um denselben Ort konkurrieren, bittet Solon die Menschen, die dort leben, sie in eine Rangfolge zu bringen, und zählt Unterstützende von anderswo getrennt.",
+      "parallelTitle": "Jetzt parallel aufbauen",
+      "parallelBody": "Eine auf Solon für diesen Ort gegründete Gruppe kann für jene, die mitmachen, tun, was ein Staat tut: eine Verfassung und Gesetze, ein Statistikamt, Register, Dokumente in eigenem Namen, Steuern, denen die Mitglieder zustimmen, ein Budget, Posten für Posten abgestimmt. Niemand muss mitmachen, und wer möchte, darf es.",
+      "startGroup": "Eine Gruppe für diesen Ort gründen",
+      "groupDescription": "Eine Gruppe, die sich für den Vorschlag organisiert: {name}.",
+      "places": "Die Orte, die er umfasst",
+      "groupsTitle": "Gruppen, die dafür arbeiten",
+      "noGroups": "Noch wurde dafür keine Gruppe gegründet. Die erste kann Ihre sein.",
+      "groupCounts": "{members, plural, one {# Mitglied} other {# Mitglieder}} · {open, plural, =0 {keine offenen Abstimmungen} one {# offene Abstimmung} other {# offene Abstimmungen}}",
+      "papersTitle": "Was zu regeln wäre",
+      "papersBody": "Jede Trennung, die friedlich blieb, hat dieselben Fragen beantwortet, meist vor der Abstimmung. Jede öffnet sich neben den Fällen, die sie beantwortet haben.",
+      "rankIntro": "Diese Vorschläge konkurrieren um denselben Ort: {options}. Eine Gruppe kann sie ihren Mitgliedern in einer einzigen Rangfolgewahl vorlegen.",
+      "rankIn": "In {group} in eine Rangfolge bringen",
+      "rankNoChange": "Keine Änderung",
+      "rankTitle": "Die für {name} vorgeschlagenen Zukünfte in eine Rangfolge bringen",
+      "rankBody": "Ordnen Sie diese nach Ihrer Präferenz: {options}. Lassen Sie weg, was Sie nicht unterstützen; Weggelassenes teilt sich den letzten Platz. Gezählt wird nach Borda, und daneben wird die Möglichkeit angezeigt, die jede andere im direkten Vergleich schlägt."
+    },
+    "onPlace": {
+      "title": "Für diesen Ort vorgeschlagen",
+      "intro": "Es wurde vorgeschlagen, dass sich dieser Ort anders regiert. Wo Vorschläge konkurrieren, wird jeder unter seinem eigenen Namen gezeigt; keiner ist der des Orts selbst."
+    }
+  },
+  "Lineage": {
+    "title": "Und davor?",
+    "intro": "Wer das Land von {name} regiert hat, Neuestes zuerst: {changes, plural, one {# Wechsel} other {# Wechsel}}, {peaceful} davon ohne Krieg.",
+    "span": "{from} bis {to}",
+    "since": "Seit {from}",
+    "how": {
+      "vote": "Durch Abstimmung",
+      "act": "Durch einen Parlamentsbeschluss",
+      "treaty": "Durch Vertrag",
+      "agreement": "Durch Übereinkunft",
+      "declaration": "Durch Erklärung",
+      "arbitration": "Durch Schiedsspruch",
+      "occupation": "Durch Besetzung",
+      "war": "Durch Krieg"
+    },
+    "births": "Wie jeder Staat seit 1990 entstanden ist und wann es friedlich blieb →",
+    "band": "Wer es seit 1900 regiert hat, als Zeitstreifen: Ein farbiger Rand kennzeichnet einen Wechsel ohne Krieg, ein roter Rand einen Wechsel durch Krieg oder Besetzung."
+  },
+  "HomeChange": {
+    "kicker": "Friedlicher Wandel",
+    "title": "Grenzen verschieben sich. Durch Abstimmung.",
+    "body": "Die Slowakei und Slowenien entstanden in denselben Jahren aus derselben Art von Föderation: die erste durch einen Parlamentsbeschluss, ohne ein Todesopfer, die zweite durch Krieg. Karten haben sich immer verändert. Auf Solon vereinbaren die Menschen eines Orts, wie sie regiert werden, und ändern es ohne Gewalt.",
+    "proposed": "Die Orte ansehen, die einen Wandel vorschlagen",
+    "births": "Wie jeder Staat seit 1990 entstanden ist",
+    "points": {
+      "history": {
+        "name": "Die Geschichte jedes Orts",
+        "body": "Wer sein Land früher regiert hat, Zeitabschnitt für Zeitabschnitt, und ob jeder Wechsel durch Abstimmung, Vertrag oder Krieg kam, mit der Quelle."
+      },
+      "papers": {
+        "name": "Die Scheidungspapiere",
+        "body": "Was eine Trennung regeln muss, von den Schulden über das Bürgerrecht bis dazu, wie eine spätere Änderung ablaufen würde, jeweils neben den Fällen, die es geregelt haben."
+      },
+      "groups": {
+        "name": "Gruppen, die entscheiden",
+        "body": "Gründen Sie eine Gruppe für einen vorgeschlagenen Ort, stellen Sie konkurrierende Zukünfte zur Rangfolgewahl und führen Sie ein Protokoll, das alle prüfen können."
+      }
+    }
   },
   "MyPlaces": {
     "title": "Meine Orte",

@@ -13,6 +13,10 @@ import { guideTexts } from "@/lib/config/guides/start-business";
 import { CONTEST_TOPICS, CONTESTS } from "@/lib/config/places/contested";
 import { RATES } from "@/lib/config/money";
 import { placesConfig } from "@/lib/config/places";
+import { PLACE_ADMINISTRATIONS, PLACE_TASKS } from "@/lib/config/services";
+import { EVENTS, PERMIT_NAMES, PROCESSES, REMEDIES } from "@/lib/config/services/zurich/processes";
+import { PROFILE_TEXTS } from "@/lib/config/services/zurich/profiles";
+import { SERVICE_TITLES_EN } from "@/lib/config/services/zurich/titles-en";
 import { EXAMPLE_AXES } from "@/lib/config/statistics/axes";
 import { DIMENSIONS } from "@/lib/config/statistics/dimensions";
 import { GAPS } from "@/lib/config/statistics/gaps";
@@ -61,6 +65,17 @@ export const CONFIG_TEXT_SETS: readonly {
   { key: "money", core: true, value: RATES.sources },
   { key: "budgets", core: true, value: [BUDGET_DOCUMENTS, COFOG, ESA_REVENUE, BUDGET_SCOPES] },
   { key: "guides.start-business", core: true, value: guideTexts() },
+  {
+    key: "services",
+    core: true,
+    value: [
+      [PLACE_TASKS, PLACE_ADMINISTRATIONS],
+      [PROCESSES, EVENTS, REMEDIES, PERMIT_NAMES, PROFILE_TEXTS],
+      // In German by the city itself; every other language is made from Solon's English title.
+      Object.values(SERVICE_TITLES_EN).map((en) => ({ en, de: "" })),
+    ],
+    citations: false,
+  },
 ];
 
 /**

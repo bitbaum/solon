@@ -6,8 +6,7 @@
  * sentence. All three are caught here instead of by a reader.
  */
 import { describe, expect, it } from "vitest";
-import { locales, type Locale } from "../routing";
-import { pendingFor } from "../pending";
+import { locales } from "../routing";
 import en from "../../../messages/en.json";
 import de from "../../../messages/de.json";
 import fr from "../../../messages/fr.json";
@@ -33,13 +32,7 @@ function leaves(tree: Tree, prefix = ""): Map<string, string> {
 
 const placeholders = (s: string) => [...s.matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort();
 
-const isPending = (locale: Locale, key: string) =>
-  pendingFor(locale).some((ns) => key.startsWith(`${ns}.`));
-
 const english = leaves(en);
-
-/** What a language must say: every English key outside its pending namespaces. */
-const sourceFor = (locale: Locale) => new Map([...english].filter(([k]) => !isPending(locale, k)));
 
 describe("message catalogs", () => {
   it("has a catalog for every declared locale", () => {
@@ -48,14 +41,10 @@ describe("message catalogs", () => {
 
   for (const locale of locales.filter((l) => l !== "en")) {
     describe(locale, () => {
-      const source = sourceFor(locale);
-      // A pending namespace may be filled in part (the route labels of `Amend`
-      // in zh/ja/ko): what is there is checked like the rest, only nothing
-      // is missing from it.
       const target = leaves(CATALOGS[locale]);
 
       it("has every key English has", () => {
-        const missing = [...source.keys()].filter((k) => !target.has(k));
+        const missing = [...english.keys()].filter((k) => !target.has(k));
         expect(missing).toEqual([]);
       });
 

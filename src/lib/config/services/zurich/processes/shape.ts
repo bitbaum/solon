@@ -62,6 +62,7 @@ export const federal = (act: string, ...articles: string[]) =>
   articles.map((article) => ({ authority: "ch", act, article }));
 
 const CITY = "https://www.stadt-zuerich.ch/de";
+export { CITY as CITY_PAGES };
 export const LIFE = `${CITY}/lebenslagen`;
 export const RESIDENTS = `${LIFE}/einwohner-services`;
 export const SUPPORT = `${LIFE}/unterstuetzung-und-beratung/finanzielle-unterstuetzung`;
