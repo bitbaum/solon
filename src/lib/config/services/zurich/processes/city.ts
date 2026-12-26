@@ -140,6 +140,10 @@ const MORE: Record<
     topic: "everyday",
     offices: ["passbuero"],
     steps: [
+      t(
+        "Lost or stolen? First report it at a police station in Switzerland. Take the loss report they give you to the passport office.",
+        "Verloren oder gestohlen? Zuerst auf einer Polizeistelle in der Schweiz melden. Die Verlustanzeige von dort im Passbüro vorweisen.",
+      ),
       t("Apply online.", "Online beantragen."),
       t(
         "Go to the passport office with your old document; photo and fingerprints are taken there.",
@@ -147,7 +151,7 @@ const MORE: Record<
       ),
     ],
     answerDays: 14,
-    words: "passport id card travel document Reisepass ID Ausweis",
+    words: "passport lost stolen id card travel document Reisepass ID Ausweis",
   },
 };
 

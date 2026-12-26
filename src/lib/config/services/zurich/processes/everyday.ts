@@ -3,6 +3,9 @@ import { CANTON, federal, link, PERMITS, t, type Process } from "./shape";
 
 const ROAD = `${CANTON}/mobilitaet`;
 
+const DISPOSAL =
+  "https://www.stadt-zuerich.ch/de/umwelt-und-energie/entsorgung/wo-und-wann-entsorgen";
+
 export const EVERYDAY: readonly Process[] = [
   {
     id: "dog",
@@ -242,5 +245,94 @@ export const EVERYDAY: readonly Process[] = [
     words:
       "violence victim abuse assault domestic violence hits me beats me threatens me häusliche Gewalt Opfer schlägt mich bedroht mich",
     source: `${CANTON}/sicherheit-justiz/opferhilfe/opferberatung.html`,
+  },
+  {
+    id: "bulky-waste",
+    topic: "everyday",
+    title: t("Getting rid of a sofa or other bulky waste", "Sperrgut entsorgen (Sofa, Möbel)"),
+    office: "Entsorgung + Recycling Zürich (ERZ)",
+    offices: ["entsorgung-recycling-zuerich"],
+    body: t(
+      "Furniture, mattresses and carpets do not go in the Züri-Sack. Bring them to a recycling centre or have them collected.",
+      "Möbel, Matratzen und Teppiche gehören nicht in den Züri-Sack. Bringen Sie sie in einen Recyclinghof oder lassen Sie sie abholen.",
+    ),
+    steps: [
+      t(
+        "On foot and free: the Mobile Recyclinghof stops at more than 30 places. One piece may weigh 40 kg and be 2.5 m long, a sofa 2 m. No cars.",
+        "Zu Fuss und gratis: Der Mobile Recyclinghof hält an über 30 Standorten. Ein Stück darf 40 kg schwer und 2,5 m lang sein, ein Sofa 2 m. Keine Autos.",
+      ),
+      t(
+        "By car: the recycling centres Looächer (Affoltern) and Werdhölzli (Altstetten), at least CHF 22.70, which covers up to 100 kg.",
+        "Mit dem Auto: Recyclinghof Looächer (Affoltern) oder Werdhölzli (Altstetten), mindestens Fr. 22.70, bis 100 kg inbegriffen.",
+      ),
+      t(
+        "Collected at home, for a fee: order by phone about 3 working days ahead, and put it on the pavement before 7 that morning.",
+        "Abholung zu Hause, kostenpflichtig: rund 3 Arbeitstage vorher telefonisch bestellen und am Abholtag vor 7 Uhr am Strassenrand bereitstellen.",
+      ),
+    ],
+    fee: t(
+      "Free at the Mobile Recyclinghof; from CHF 22.70 at a recycling centre",
+      "Gratis beim Mobilen Recyclinghof; ab Fr. 22.70 im Recyclinghof",
+    ),
+    links: [
+      link(
+        "Places and dates near you",
+        "Standorte und Termine",
+        `${DISPOSAL}/mobiler-recyclinghof.html`,
+      ),
+      link(
+        "Recycling centres and prices",
+        "Recyclinghöfe und Preise",
+        `${DISPOSAL}/recyclinghof.html`,
+      ),
+      link(
+        "Collection at home",
+        "Abholung zu Hause",
+        `${DISPOSAL}/abfuhr-sperrgut-metall-elektro-grubengut.html`,
+      ),
+    ],
+    words:
+      "sofa couch furniture mattress carpet bulky throw away old recycling centre Sperrgut Möbel Matratze Teppich Recyclinghof",
+    source:
+      "https://www.stadt-zuerich.ch/de/umwelt-und-energie/entsorgung/was-entsorgen/sperrgut.html",
+  },
+  {
+    id: "weapon-permit",
+    topic: "everyday",
+    title: t("Permit to buy a weapon", "Waffenerwerbsschein"),
+    office: "Stadtpolizei Zürich",
+    offices: ["stadtpolizei"],
+    body: t(
+      "Weapons that need a permit are bought only with one, from a dealer or a private person. In the city the Stadtpolizei decides, elsewhere your commune.",
+      "Bewilligungspflichtige Waffen gibt es nur mit Waffenerwerbsschein, beim Händler wie von Privaten. In der Stadt entscheidet die Stadtpolizei, sonst Ihre Wohngemeinde.",
+    ),
+    who: t(
+      "People aged 18 or over, with nothing in the criminal record that rules it out, who endanger neither themselves nor others and are not under full guardianship. Citizens of some countries are excluded.",
+      "Personen ab 18 Jahren ohne hinderlichen Eintrag im Strafregister, die weder sich noch andere gefährden und nicht unter umfassender Beistandschaft stehen. Angehörige einzelner Staaten sind ausgeschlossen.",
+    ),
+    steps: [
+      t(
+        "Answer the canton's questions online: they tell you whether you may, and which permit you need.",
+        "Den Fragebogen des Kantons beantworten: Er sagt, ob Sie dürfen und welche Bewilligung Sie brauchen.",
+      ),
+      t(
+        "Without Swiss citizenship or a C permit: get your home country's confirmation that you may buy that weapon there.",
+        "Ohne Schweizer Pass oder Ausweis C: die Bestätigung des Heimatstaats einholen, dass Sie die Waffe dort erwerben dürften.",
+      ),
+      t(
+        "Send the application to the Stadtpolizei, or through Suisse ePolice.",
+        "Das Gesuch bei der Stadtpolizei oder über Suisse ePolice einreichen.",
+      ),
+    ],
+    remedy: "authority",
+    links: [
+      link(
+        "Rules, questions and forms",
+        "Regeln, Fragebogen und Formulare",
+        `${CANTON}/sicherheit-justiz/delikte-praevention/waffen.html`,
+      ),
+    ],
+    words: "gun weapon firearm pistol rifle buy a gun Waffe Pistole Gewehr Waffenschein",
+    source: `${CANTON}/sicherheit-justiz/delikte-praevention/waffen.html`,
   },
 ];

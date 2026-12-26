@@ -6,17 +6,20 @@ import { ABOUT, conversation, instructions } from "@/lib/assistant/answer";
 import type { AssistantEvent } from "@/lib/assistant/events";
 import {
   dealingCards,
+  GOVERNMENT_TOOLS,
   isGovernment,
   likelyDealings,
   LOOK_IN_ZURICH,
   urgent,
+  writtenOut,
 } from "@/lib/assistant/government";
-import { PAGE_TEXT_CHARS, textPieces } from "@/lib/assistant/page";
+import { PAGE_TEXT_CHARS, textPieces, type KnownSource } from "@/lib/assistant/page";
 import { pageSources, siteHref } from "@/lib/assistant/page-facts";
 import { readPictures } from "@/lib/assistant/pictures";
 import { assistantTools, changeRoutes, nearest } from "@/lib/assistant/tools";
 import { selfOriginOf } from "@/lib/auth/actor";
-import { permitGuide } from "@/lib/government/permit-guide";
+import { permitGuide, permitsIn } from "@/lib/government/permit-guide";
+import { ZURICH_PATH } from "@/lib/government/zurich";
 import { assistantAttachmentsSchema, PICTURE_BODY_BYTES } from "@/lib/chat/attachments";
 import { readJsonBounded } from "@/lib/chat/body";
 import { chainFor, modelChoiceFields } from "@/lib/chat/model-choice";
@@ -35,6 +38,8 @@ const PICTURE_MS = 30_000;
 /** All the models together may take this long to look up, and to write. */
 const LOOK_UP_MS = 20_000;
 const WRITE_MS = 40_000;
+/** Where the steps can be given without a model, nobody waits that long for one. */
+const WRITE_DEALING_MS = 22_000;
 /** Sources shown when no answer passed the check. */
 const SHOWN_UNVERIFIED = 5;
 
@@ -124,7 +129,7 @@ export async function POST(req: Request) {
             }
           }
           emit({ type: "step", step: "search" });
-          const known = [
+          const known: KnownSource[] = [
             // A page that cannot be read again is no reason not to answer from the rest.
             ...(await pageSources(page, locale, asked).catch((error) => {
               console.error(
@@ -153,50 +158,71 @@ export async function POST(req: Request) {
             { asked, government },
           );
           const lookUp = within(LOOK_UP_MS);
-          const run = await gather({
-            question,
-            context,
+          const look = (from: KnownSource[], specs: unknown[], maxRounds: number) =>
+            gather({
+              question,
+              context,
+              known: from,
+              tools: { ...tools, specs },
+              web: tools.web === true,
+              maxRounds,
+              ...(government ? { hint: LOOK_IN_ZURICH } : {}),
+              call: (options) =>
+                complete({
+                  ...options,
+                  ...ask,
+                  signal: lookUp,
+                  feature: "assistant",
+                  timeoutMs: 10_000,
+                }),
+              onStep: (tool, args) =>
+                emit({
+                  type: "activity",
+                  tool,
+                  detail: String(
+                    args.query ??
+                      args.subject ??
+                      args.place ??
+                      args.metric ??
+                      args.key ??
+                      args.topic ??
+                      "",
+                  ),
+                }),
+            });
+          // On Zürich's pages one look at its own dealings and offices settles most questions; what
+          // the reader's own words name is added whatever the model chose. Only a question that
+          // neither they nor the page answers is looked for in the law and the rest of the site.
+          let run = await look(
             known,
-            tools,
-            web: tools.web === true,
-            // On Zürich's pages one look settles it, and a person with a problem waits half as long.
-            maxRounds: government ? 1 : 2,
-            ...(government ? { hint: LOOK_IN_ZURICH } : {}),
-            call: (options) =>
-              complete({
-                ...options,
-                ...ask,
-                signal: lookUp,
-                feature: "assistant",
-                timeoutMs: 10_000,
-              }),
-            onStep: (tool, args) =>
-              emit({
-                type: "activity",
-                tool,
-                detail: String(
-                  args.query ??
-                    args.subject ??
-                    args.place ??
-                    args.metric ??
-                    args.key ??
-                    args.topic ??
-                    "",
-                ),
-              }),
-          });
-          const sources = [...run.sources];
-          // No model chose a dealing: the ones whose own words the reader used.
-          if (government && !run.steps.length)
+            government ? GOVERNMENT_TOOLS : tools.specs,
+            government ? 1 : 2,
+          );
+          if (government) {
+            const found = [...run.sources];
             for (const s of likelyDealings(question, locale))
-              if (!sources.some((x) => x.text === s.text))
-                sources.push({ ...s, id: `F${sources.length + 1}` });
+              if (!found.some((x) => x.text === s.text))
+                found.push({ ...s, id: `F${found.length + 1}` });
+            run =
+              found.length > known.length || page.path !== ZURICH_PATH
+                ? { ...run, sources: found }
+                : await look(known, tools.specs, 1);
+          }
+          const { sources } = run;
           emit({
             type: "sources",
             sources: sources.map((s) => (s.href ? { ...s, href: siteHref(s.href) } : s)),
           });
           emit({ type: "step", step: "write" });
-          const writing = within(WRITE_MS);
+          // Help for someone being hurt first, then what was looked up, then the page.
+          // A letter the reader sent is answered by the dealing it was found to be about, or not at all.
+          const looked = sources.slice(known.length);
+          const plain = writtenOut(
+            files.length ? looked : [...urgent(question, locale), ...looked, ...known],
+            locale,
+            permitsIn(asked),
+          );
+          const writing = within(plain ? WRITE_DEALING_MS : WRITE_MS);
           const answer = await writeReport({
             question,
             context,
@@ -229,9 +255,14 @@ export async function POST(req: Request) {
             });
             return;
           }
-          console.warn("assistant: answer refused:", answer.problems.join("; ").slice(0, 500));
+          const why = answer.problems.join("; ").slice(0, 300);
+          console.warn("assistant: answer refused:", why);
+          if (plain) {
+            emit({ type: "written", ...plain, why });
+            return;
+          }
           const ids = nearest(sources, question, SHOWN_UNVERIFIED).map((s) => s.id);
-          emit({ type: "unverified", ids, cards: dealingCards(sources, ids, locale) });
+          emit({ type: "unverified", ids, cards: dealingCards(sources, ids, locale), why });
         })(),
         DEADLINE_MS,
       ),

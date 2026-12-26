@@ -2065,6 +2065,7 @@
     "rateLimited": "That was many questions at once. Please wait a few minutes.",
     "unavailable": "The free AI models are not available just now. With your own key, you can ask at once.",
     "unverified": "I have no answer that passed the check against the sources. This is what the sources say:",
+    "written": "The free AI did not answer just now. Here is how it is done, as this site has it:",
     "cards": "Do it here, step by step",
     "picture": "The picture could not be read. A brighter, sharper photo often helps, or type what it says."
   },

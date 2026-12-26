@@ -1,5 +1,12 @@
 import { describe, expect, it, vi } from "vitest";
-import { gather, MAX_SOURCES, writeReport, type ResearchTools, type ToolCall } from "../research";
+import {
+  gather,
+  MAX_SOURCES,
+  tidyCitations,
+  writeReport,
+  type ResearchTools,
+  type ToolCall,
+} from "../research";
 
 const tools = (): ResearchTools => ({
   specs: [],
@@ -87,6 +94,13 @@ describe("gathering sources", () => {
 });
 
 describe("writing the report", () => {
+  it("reads citations however a model writes them, and leaves other brackets alone", () => {
+    expect(tidyCitations("a 【F2】 b [F2-F4] c [F2; F3] d [F1, F2]")).toBe(
+      "a [F2] b [F2,F3,F4] c [F2,F3] d [F1,F2]",
+    );
+    expect(tidyCitations("[F2 – F3] [Form 5] [F9-F2]")).toBe("[F2,F3] [Form 5] [F9-F2]");
+  });
+
   const sources = [
     { id: "F1", text: "Estonia, 2025: 22%." },
     { id: "F2", text: "Switzerland, 2025: 41.4%." },

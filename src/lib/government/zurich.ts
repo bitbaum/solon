@@ -187,7 +187,7 @@ function build() {
 
 /** Words that say nothing about the matter: "How do I get a …". Without them the matter is what is searched. */
 const FILLER =
-  /(?<!\p{L})(how|do|does|i|can|to|the|a|an|my|me|in|of|for|get|want|need|where|what|is|zurich|zürich|please|with|about|wie|kann|ich|einen|eine|ein|mein|meine|meinen|der|die|das|den|wo|was|ist|für|bitte|möchte|will|brauche|apply|order|meinem|muss|zu|zum|zur|there|should|this|that|have|has|was|am|i'm)(?!\p{L})/giu;
+  /(?<!\p{L})(how|do|does|i|can|to|the|a|an|my|me|in|of|for|get|want|need|where|what|is|zurich|zürich|please|with|about|wie|kann|ich|einen|eine|ein|mein|meine|meinen|der|die|das|den|wo|was|ist|für|bitte|möchte|will|brauche|apply|order|meinem|muss|zu|zum|zur|there|should|this|that|have|has|was|am|i'm|got|yesterday|today|gestern|heute)(?!\p{L})/giu;
 
 /** What a person typed, as tasks, services and offices; a query in English is read in German too. */
 export function findInZurich(typed: string, locale: string): GovernmentFound {

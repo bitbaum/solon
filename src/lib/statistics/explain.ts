@@ -191,7 +191,10 @@ export function checkExplanation(
     problems.push(`it states numbers that are in no fact: ${[...unsupported].join(", ")}`);
   }
 
-  for (const paragraph of text.split(/\n\s*\n/).filter((p) => p.trim().length > 80)) {
+  // A line that leads into a list, or asks the reader something, states nothing to cite; its numbers
+  // are checked above like all others.
+  const states = (p: string) => p.trim().length > 80 && !/[:?：？]\**$/.test(p.trim());
+  for (const paragraph of text.split(/\n\s*\n/).filter(states)) {
     if (!handle.test(paragraph)) problems.push("a paragraph cites no fact");
     handle.lastIndex = 0;
   }

@@ -202,8 +202,51 @@ export const urgent = (question: string, locale: Locale): KnownSource[] => {
 /** The dealings whose own words are the reader's: what is shown when no model chose any. */
 export const likelyDealings = (question: string, locale: Locale): KnownSource[] =>
   findInZurich(question, locale)
-    .tasks.slice(0, 2)
+    .tasks.slice(0, 3)
     .flatMap((task) => dealingSources(processById(task.id)!, locale, permitsIn(question)));
+
+/** The dealings among these sources, in their order. */
+const dealingsIn = (sources: readonly { href?: string }[]): Process[] => {
+  const prefix = processPath("");
+  const ids = sources.flatMap((s) =>
+    s.href?.startsWith(prefix) ? s.href.slice(prefix.length) : [],
+  );
+  return [...new Set(ids)].flatMap((id) => processById(id) ?? []);
+};
+
+/**
+ * The answer as the pages themselves have it, for when no model wrote one that passed the check:
+ * what it is, the reader's permit, the steps, cost and time, and whom to call. Null where the
+ * sources hold no dealing.
+ */
+export function writtenOut(
+  sources: readonly { href?: string }[],
+  locale: Locale,
+  permits: readonly Permit[],
+): { text: string; cards: DealingCard[] } | null {
+  const dealings = dealingsIn(sources).slice(0, 2);
+  if (!dealings.length) return null;
+  const say = (text: TaskText) => textIn(text, locale);
+  const text = dealings.map((process) => {
+    const rules = permits.flatMap((permit) => {
+      const rule = ruleFor(process.permits, permit);
+      return rule ? [`**${say(PERMIT_NAMES[permit])}:** ${say(rule.text)}`] : [];
+    });
+    const office = process.offices.map(officeBySlug).find((o) => o?.phone);
+    return [
+      `**${say(process.title)}**`,
+      say(process.body),
+      ...rules,
+      process.steps.map((s, i) => `${i + 1}. ${say(s)}`).join("\n"),
+      [process.fee, process.time].flatMap((x) => (x ? [say(x)] : [])).join(" · "),
+      // One office of several for a district would be the wrong one for most readers.
+      office && process.offices.length <= 2 ? `${office.name}: ${office.phone}` : "",
+    ]
+      .filter(Boolean)
+      .join("\n\n");
+  });
+  return { text: text.join("\n\n"), cards: dealings.map((p) => cardOf(p, locale)) };
+}
 
 /** Runs one of Zürich's tools; null for a tool that is not one of them. */
 export function runGovernmentTool(
@@ -238,6 +281,15 @@ export function runGovernmentTool(
   return null;
 }
 
+function cardOf(process: Process, locale: Locale): DealingCard {
+  const detail = [process.time, process.fee].flatMap((x) => (x ? [textIn(x, locale)] : []));
+  return {
+    href: processPath(process.id),
+    title: textIn(process.title, locale),
+    ...(detail.length ? { detail: detail.join(" · ") } : {}),
+  };
+}
+
 /** The dealings an answer rests on, as the cards under it, in the order it names them. */
 export function dealingCards(
   sources: readonly { id: string; href?: string }[],
@@ -251,14 +303,6 @@ export function dealingCards(
   });
   return [...new Set(cited)].slice(0, MAX_DEALINGS).flatMap((id) => {
     const process = processById(id);
-    if (!process) return [];
-    const detail = [process.time, process.fee].flatMap((x) => (x ? [textIn(x, locale)] : []));
-    return [
-      {
-        href: processPath(id),
-        title: textIn(process.title, locale),
-        ...(detail.length ? { detail: detail.join(" · ") } : {}),
-      },
-    ];
+    return process ? [cardOf(process, locale)] : [];
   });
 }

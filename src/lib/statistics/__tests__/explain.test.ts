@@ -124,6 +124,19 @@ describe("checking an explanation against its facts", () => {
     expect(checkExplanation(long, facts).problems).toContain("a paragraph cites no fact");
   });
 
+  it("lets a line that leads into a list or asks the reader something go uncited, not its numbers", () => {
+    const one: BriefFact[] = [
+      { id: "F1", kind: "statement", params: { text: "The fee is 20 francs." } },
+    ];
+    const ends = (last: string) => checkExplanation(`The fee is 20 francs [F1].\n\n${last}`, one);
+    const long =
+      "In which district of the city do you live, so that I can name the office that is yours";
+    expect(ends(`${long}?`).ok).toBe(true);
+    expect(ends(`${long}:`).ok).toBe(true);
+    expect(ends(`${long}.`).ok).toBe(false);
+    expect(ends(`${long}, and did you pay 37 francs?`).ok).toBe(false);
+  });
+
   it("refuses a verdict on a place, in any of the five languages", () => {
     for (const word of [
       "an enemy of freedom",

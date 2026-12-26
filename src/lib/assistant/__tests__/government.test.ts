@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { PROCESSES } from "@/lib/config/services/zurich/processes";
+import { permitsIn } from "@/lib/government/permit-guide";
 import {
   dealingCards,
   dealingSources,
@@ -8,6 +9,7 @@ import {
   likelyDealings,
   runGovernmentTool,
   urgent,
+  writtenOut,
 } from "../government";
 
 const textOf = (sources: readonly { text: string }[]) => sources.map((s) => s.text).join("\n");
@@ -45,6 +47,36 @@ describe("what the assistant knows of Zürich's authorities", () => {
     const rules = textOf(got.sources!.filter((s) => s.text.includes("by residence permit")));
     expect(rules).toContain("N, asylum seeker: No.");
     expect(rules).not.toContain("C, settled");
+  });
+
+  it("writes every dealing out itself, with the rule of the reader's permit", () => {
+    for (const p of PROCESSES) {
+      const out = writtenOut(dealingSources(p, "en"), "en", [])!;
+      expect(out.text).toContain(p.steps[0]!.en);
+      expect(out.cards.map((c) => c.href)).toEqual([`/government/zurich/do/${p.id}`]);
+    }
+    const vote = PROCESSES.find((p) => p.id === "vote")!;
+    expect(writtenOut(dealingSources(vote, "en"), "en", ["n"])!.text).toContain(
+      "**N, asylum seeker:** Voting takes Swiss citizenship.",
+    );
+    expect(writtenOut([{ href: "/law" }], "en", [])).toBeNull();
+  });
+
+  it("knows the permit named in Russian", () => {
+    expect(permitsIn("Можно ли мне открыть кафе с разрешением F?")).toEqual(["f"]);
+    expect(permitsIn("у меня статус N")).toEqual(["n"]);
+  });
+
+  it("knows a sofa, a gun, a petition and a vote", () => {
+    const first = (q: string) => likelyDealings(q, "en")[0]?.href?.split("/").at(-1);
+    const all = (q: string) => likelyDealings(q, "en").map((s) => s.href?.split("/").at(-1));
+    expect(all("I'm moving to Zürich from Berlin next month")).toContain("move-from-abroad");
+    expect(first("I want to vote")).toBe("vote");
+    expect(first("old sofa")).toBe("bulky-waste");
+    expect(first("buy a gun")).toBe("weapon-permit");
+    expect(first("petition")).toBe("petition");
+    expect(first("I got fired yesterday")).toBe("unemployment");
+    expect(first("I lost my passport")).toBe("passport");
   });
 
   it("reads the ids however a free model writes them, and says when none exists", () => {

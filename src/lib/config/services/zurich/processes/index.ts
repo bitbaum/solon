@@ -3,6 +3,7 @@ import { ZURICH_CITY } from "../../zurich-city";
 import { ASSOCIATION } from "./association";
 import { BUSINESS } from "./business";
 import { CITY } from "./city";
+import { CIVIC } from "./civic";
 import { DISPUTES } from "./disputes";
 import { EVERYDAY } from "./everyday";
 import { FAMILY } from "./family";
@@ -17,9 +18,14 @@ export { REMEDIES } from "./remedies";
 export type { Process, Topic } from "./shape";
 
 const READ_ON = "2026-12-25";
+const READ_LATER = new Set([...CIVIC.map((p) => p.id), "bulky-waste", "weapon-permit"]);
 /** The day the pages behind a process were read. */
 export const readOnOf = (id: string): string =>
-  ZURICH_CITY.tasks.some((task) => task.id === id) ? ZURICH_CITY.readOn : READ_ON;
+  ZURICH_CITY.tasks.some((task) => task.id === id)
+    ? ZURICH_CITY.readOn
+    : READ_LATER.has(id)
+      ? "2026-12-26"
+      : READ_ON;
 export const TOPICS: readonly Topic[] = [
   "home",
   "family",
@@ -36,6 +42,7 @@ export const PROCESSES: readonly Process[] = [
   ...MONEY,
   ...RESIDENCE,
   ...EVERYDAY,
+  ...CIVIC,
   ...BUSINESS,
   ...ASSOCIATION,
   ...DISPUTES,
