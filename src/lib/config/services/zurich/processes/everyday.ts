@@ -1,5 +1,5 @@
 /** Dogs, driving, cars, and help after violence. Pages read on 2026-12-25. */
-import { CANTON, link, PERMITS, t, type Process } from "./shape";
+import { CANTON, federal, link, PERMITS, t, type Process } from "./shape";
 
 const ROAD = `${CANTON}/mobilitaet`;
 
@@ -109,29 +109,54 @@ export const EVERYDAY: readonly Process[] = [
       "Den Lernfahrausweis erhalten Sie nach bestandener Theorieprüfung und mit dem Mindestalter. Er ist befristet und lässt sich nicht verlängern.",
     ),
     who: t(
-      "Anyone who wants a licence for a category; at most two learner's permits per category.",
-      "Alle, die eine Kategorie erwerben wollen; höchstens zwei Lernfahrausweise pro Kategorie.",
+      "Anyone who has reached the minimum age, whatever their residence permit: every foreigner's permit counts as identification, also N, F and S. At most two learner's permits per category.",
+      "Alle, die das Mindestalter haben, mit jedem Aufenthaltsstatus: Jeder Ausländerausweis gilt als Identitätsnachweis, auch N, F und S. Höchstens zwei Lernfahrausweise pro Kategorie.",
     ),
+    bring: [
+      t(
+        "For a first application, handed in in person: your passport, ID or foreigner's permit, valid and with a photo",
+        "Beim ersten Gesuch, persönlich abzugeben: Pass, ID oder Ausländerausweis, gültig und mit Foto",
+      ),
+      t("An eye test from the last 24 months", "Einen Sehtest aus den letzten 24 Monaten"),
+      t(
+        "The certificate of a first-aid course from the last six years",
+        "Den Nachweis eines Nothilfekurses aus den letzten sechs Jahren",
+      ),
+    ],
     steps: [
-      t("Send the learner's application.", "Das Lernfahrgesuch einreichen."),
-      t("Pass the theory test.", "Die Theorieprüfung bestehen."),
+      t("Take the first-aid course and the eye test.", "Nothilfekurs und Sehtest machen."),
+      t(
+        "Send the learner's application. The first time, someone checks who you are, in person.",
+        "Das Lernfahrgesuch einreichen. Beim ersten Mal wird Ihre Identität persönlich geprüft.",
+      ),
+      t(
+        "Pass the theory test. From 1 January 2027 the traffic course comes before it.",
+        "Die Theorieprüfung bestehen. Ab 1. Januar 2027 kommt der Verkehrskundeunterricht vorher.",
+      ),
       t(
         "For a car: practise with someone at least 23 who has held a full licence for three years, an “L” on the car and the handbrake within their reach.",
         "Fürs Auto: mit einer Begleitperson üben, die mindestens 23 ist und seit drei Jahren den definitiven Ausweis hat, mit «L» am Auto und erreichbarer Handbremse.",
       ),
       t(
-        "Take the traffic course and the practical test.",
-        "Verkehrskunde und praktische Prüfung absolvieren.",
+        "Take the traffic course of 8 hours, if you have not yet, and the practical test.",
+        "Den Verkehrskundeunterricht von 8 Stunden absolvieren, falls noch nicht geschehen, und die praktische Prüfung.",
       ),
     ],
+    law: federal("741.51", "11"),
     links: [
       link(
         "Application and rules",
         "Gesuch und Regeln",
         `${ROAD}/fuehrerausweis-fahren-lernen/fahren-lernen/lernfahrausweis.html`,
       ),
+      link(
+        "What changes on 1 January 2027",
+        "Was sich am 1. Januar 2027 ändert",
+        "https://asa.ch/dienstleistungen/weg-zum-fuehrerausweis/",
+      ),
     ],
-    words: "learner driver driving licence theory test Fahrprüfung Autofahren lernen Führerausweis",
+    words:
+      "learner driver driving licence drive a car start driving theory test Fahrprüfung Autofahren lernen Führerausweis",
     source: `${ROAD}/fuehrerausweis-fahren-lernen/fahren-lernen/lernfahrausweis.html`,
   },
   {
@@ -214,7 +239,8 @@ export const EVERYDAY: readonly Process[] = [
       ),
       link("Counselling online", "Online-Beratung", "https://www.onlineopferberatung.ch/"),
     ],
-    words: "violence victim abuse assault domestic violence häusliche Gewalt Opfer",
+    words:
+      "violence victim abuse assault domestic violence hits me beats me threatens me häusliche Gewalt Opfer schlägt mich bedroht mich",
     source: `${CANTON}/sicherheit-justiz/opferhilfe/opferberatung.html`,
   },
 ];

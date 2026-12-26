@@ -67,6 +67,49 @@ describe("the assistant's route", () => {
     expect(body).toContain('"type":"done"');
   });
 
+  const letter = { kind: "image", name: "letter.jpg", mimeType: "image/jpeg", dataBase64: "QUJD" };
+
+  it("reads a photographed letter into words, and holds the answer to them", async () => {
+    mocks.complete
+      .mockResolvedValueOnce(reply("Steueramt: Bitte zahlen Sie Fr. 350 bis 15. Januar 2027."))
+      .mockResolvedValueOnce(reply("DONE"))
+      .mockResolvedValue(reply("They ask for Fr. 350 by 15. Januar 2027 [F1]."));
+    const body = await (
+      await POST(post({ ...ask("What do they want?"), page: { path: "/" }, attachments: [letter] }))
+    ).text();
+    expect(body).toContain("In the reader's file: Steueramt");
+    expect(body).toContain('"type":"done"');
+    const seen = mocks.complete.mock.calls[0]![0].messages[0].content;
+    expect(seen[1].image_url.url).toBe("data:image/jpeg;base64,QUJD");
+  });
+
+  it("says so when the picture cannot be read, and answers nothing else", async () => {
+    mocks.complete.mockRejectedValue(new Error("no model that sees"));
+    const body = await (await POST(post({ ...ask(), attachments: [letter] }))).text();
+    expect(body).toContain('"kind":"picture"');
+    expect(body).not.toContain('"type":"sources"');
+  });
+
+  it("on Zürich's pages: reads the dealing the model picks, and shows it as a card", async () => {
+    mocks.complete
+      .mockResolvedValueOnce({
+        text: "",
+        toolCalls: [{ id: "1", name: "zurich_dealings", args: '{"ids":["learner-permit"]}' }],
+        model: "free/model",
+      })
+      .mockResolvedValue(reply("Yes: your N permit is accepted as identification [F2]."));
+    const res = await POST(
+      post({
+        messages: [{ role: "user", content: "i wanna start driving a car. i have status n." }],
+        page: { path: "/government/zurich" },
+      }),
+    );
+    const body = await res.text();
+    expect(body).toContain("also N, F and S");
+    expect(body).toContain('"href":"/government/zurich/do/learner-permit"');
+    expect(mocks.complete).toHaveBeenCalledTimes(2);
+  });
+
   it("refuses another site's page, an empty question, and says when no model is there", async () => {
     expect((await POST(post(ask(), "https://evil.example"))).status).toBe(403);
     expect((await POST(post({ messages: [], page: { path: "/" } }))).status).toBe(400);

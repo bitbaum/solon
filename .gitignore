@@ -19,6 +19,8 @@
 
 # production
 /build
+# pdf.js, copied from the package by the build
+/public/pdfjs/
 
 
 # misc

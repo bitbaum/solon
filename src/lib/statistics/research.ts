@@ -93,18 +93,21 @@ export async function gather(input: {
   /** Said to the model beside the question: the conversation so far. */
   context?: string;
   maxRounds?: number;
+  /** Said to the model that looks things up, after its standing instructions. */
+  hint?: string;
   onStep?: (name: string, args: Record<string, unknown>) => void;
 }): Promise<ResearchRun> {
   const { call, tools } = input;
   const sources: ResearchSource[] = (input.known ?? []).map((s, i) => ({ ...s, id: `F${i + 1}` }));
   const limit = sources.length + MAX_SOURCES;
   const steps: ResearchRun["steps"] = [];
+  const look = input.hint ? `${LOOK(input.web)}\n\n${input.hint}` : LOOK(input.web);
   const messages: ChatMessage[] = [
     {
       role: "system",
       content: sources.length
-        ? `${LOOK(input.web)}\n\nAlready in hand, from the page the reader is on. If this settles the question, reply DONE at once:\n${sources.map((s) => `[${s.id}] ${s.text}`).join("\n")}`
-        : LOOK(input.web),
+        ? `${look}\n\nAlready in hand, from the page the reader is on. If this settles the question, reply DONE at once:\n${sources.map((s) => `[${s.id}] ${s.text}`).join("\n")}`
+        : look,
     },
     {
       role: "user",

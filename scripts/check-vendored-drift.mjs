@@ -26,13 +26,23 @@ const stripHeader = (text) => {
   return lines[0]?.startsWith("// VENDORED") ? lines.slice(HEADER_LINES).join("\n") : text;
 };
 
+/** GitHub is busy now and then (503, 429, a dropped line): that is not drift, so ask again. */
+async function get(url) {
+  for (let attempt = 1; ; attempt += 1) {
+    const res = await fetch(url).catch(() => null);
+    const busy = !res || res.status === 429 || res.status >= 500;
+    if (!busy || attempt === 4) return res;
+    await new Promise((done) => setTimeout(done, attempt * 5_000));
+  }
+}
+
 let drifted = 0;
 for (const { name, files } of PACKAGES) {
   for (const file of files) {
     const url = `${SOURCE}/${name}/src/${file}`;
-    const res = await fetch(url);
-    if (!res.ok) {
-      console.error(`❌ could not fetch ${url}: ${res.status}`);
+    const res = await get(url);
+    if (!res?.ok) {
+      console.error(`❌ could not fetch ${url}: ${res?.status ?? "no answer"}`);
       process.exit(2);
     }
     const upstream = (await res.text()).trim();

@@ -9,9 +9,8 @@ import {
   type ChatTransport,
   type ThinkingStep,
 } from "@bitbaum/chatkit/react";
-import type { AssistantEvent } from "@/lib/assistant/events";
+import type { AssistantEvent, DealingCard } from "@/lib/assistant/events";
 import { mayRead, PAGE_TEXT_CHARS, withoutLocale } from "@/lib/assistant/page";
-import { textAttachmentsOf } from "@/lib/chat/attachments";
 import { quietGuard } from "@/lib/chat/quiet-stream";
 
 /** The answer is written and checked before a word of it is sent, so the wait is longer than a stream's. */
@@ -23,12 +22,18 @@ const EXCERPT_CHARS = 220;
 export const PAGE_ID = "page-content";
 
 export interface AssistantWords {
-  step: (step: "search" | "write") => string;
+  step: (step: "picture" | "search" | "write") => string;
   tool: (tool: string, detail: string) => string;
   failed: string;
   rateLimited: string;
   unavailable: string;
   unverified: string;
+  picture: string;
+}
+
+/** What an answer carries besides chatkit's own fields; kept with the message. */
+export interface WithCards {
+  cards?: DealingCard[];
 }
 
 const clip = (text: string, n: number) =>
@@ -42,6 +47,13 @@ export function currentPage() {
     : undefined;
   return { path, search: window.location.search.slice(0, 2000), ...(text ? { text } : {}) };
 }
+
+/** The text without the citations named, and without what is left of an emptied bracket. */
+export const withoutMarks = (text: string, ids: ReadonlySet<string>): string =>
+  text.replace(/\s*\[(F\d+(?:\s*,\s*F\d+)*)\]/g, (whole, list: string) => {
+    const kept = list.split(/\s*,\s*/).filter((id) => !ids.has(id));
+    return kept.length === 0 ? "" : whole.replace(list, kept.join(","));
+  });
 
 export function assistantTransport(
   words: AssistantWords,
@@ -63,7 +75,7 @@ export function assistantTransport(
       body: JSON.stringify({
         messages,
         page: page(),
-        attachments: textAttachmentsOf(turn.attachments),
+        attachments: turn.attachments,
         locale,
         ...model.fields(),
       }),
@@ -82,6 +94,7 @@ export function assistantTransport(
     const steps: ThinkingStep[] = [];
     let content = "";
     let sources: { id: string; text: string; href?: string }[] = [];
+    let cards: DealingCard[] = [];
     let served: { model?: string; by?: "own" | "plan" | "free" } = {};
     const show = (label: string) => {
       steps.push({ label });
@@ -89,7 +102,9 @@ export function assistantTransport(
     };
     try {
       await readEventStream<AssistantEvent>(quietGuard(response.body, QUIET_MS), (event) => {
-        if (event.type === "error") throw new ChatTurnError(words.failed);
+        if (event.type === "error")
+          throw new ChatTurnError(event.kind === "picture" ? words.picture : words.failed);
+        if (event.type === "done" || event.type === "unverified") cards = event.cards;
         if (event.type === "step") show(words.step(event.step));
         if (event.type === "activity") show(words.tool(event.tool, event.detail));
         if (event.type === "sources") sources = event.sources;
@@ -111,17 +126,24 @@ export function assistantTransport(
       throw new ChatTurnError(words.failed);
     }
     if (!content.trim()) throw new ChatTurnError(words.failed);
+    // A dealing the answer rests on is a card under it: its mark after every step says nothing more.
+    const onCards = new Set(cards.map((card) => card.href));
+    const cardIds = new Set(sources.filter((s) => s.href && onCards.has(s.href)).map((s) => s.id));
+    content = withoutMarks(content, cardIds);
     const citations: NonNullable<ChatMessageData["citations"]> = Object.fromEntries(
-      sources.map(({ id, text, href }) => [
-        id,
-        { label: clip(text, LABEL_CHARS), detail: text, ...(href ? { href } : {}) },
-      ]),
+      sources
+        .filter((s) => !cardIds.has(s.id))
+        .map(({ id, text, href }) => [
+          id,
+          { label: clip(text, LABEL_CHARS), detail: text, ...(href ? { href } : {}) },
+        ]),
     );
     return {
       content,
       citations,
       thinking: { durationMs: Date.now() - started, steps },
       ...served,
+      ...(cards.length ? { cards } : {}),
     };
   };
 }

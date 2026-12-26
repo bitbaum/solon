@@ -4,6 +4,34 @@ What changed for the people who use Solon, newest first. Every entry comes
 from a merged pull request in this repository; the number in brackets is the
 one to read for the detail. Fixes get the same weight as features.
 
+## 2026-12-26
+
+### Added
+
+- **An assistant that knows how Zürich works** (`/government/zurich`). Say what you need as you would
+  say it, in any language, by typing or speaking, or photograph a letter from an office or add its PDF.
+  It answers from the written-out dealings: whether you can, with your residence permit, the steps,
+  the cost, and the page where it is done. {#zurich-assistant}
+- **Ask from any page, bottom right.** The assistant moved from the header to the corner of every page,
+  on a computer and on a phone, and can be spoken with. {#zurich-assistant}
+- **Learning to drive** says what to bring and that every foreigner's permit counts as identification,
+  also N, F and S, and what changes on 1 January 2027. {#zurich-processes}
+
+### Changed
+
+- **The Zürich page is shorter.** One box, what is happening in your life, everything step by step; the
+  city's forms, the offices and the rest open when asked for. {#zurich-government}
+
+### Fixed
+
+- **Five sentences that said more than is true.** What a break-in could reach (also email addresses and
+  scrambled passwords), what the accounts show (the balance, not where money went), who can change which
+  decisions are for people only (a group's people, by vote), and that a full copy of the record and the
+  payment through OrangeCat are planned.
+- **No more pages for half a sentence.** "I want to start driving, I have status N" listed companies and
+  kindergarten, and someone who wrote that they are being hit was shown family reunion. A page now has to
+  fit what was said, and help after violence comes first, with the numbers to call. {#zurich-assistant}
+
 ## 2026-12-25
 
 ### Added

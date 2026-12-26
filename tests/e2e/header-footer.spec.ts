@@ -1,6 +1,7 @@
 import { test, expect, type Page } from "@playwright/test";
 import { MENU, SITE_SECTIONS } from "../../src/lib/site-config";
 import en from "../../messages/en.json";
+import { brand } from "../../src/lib/brand/brand";
 
 /** A section's panel in sitekit's masthead: a native <details>, its <summary> the button. */
 const panel = (page: Page, label: string) =>
@@ -67,33 +68,31 @@ test.describe("Header & Footer", () => {
   });
 });
 
-test.describe("the assistant, on every page", () => {
+/** What the corner's button says and its panel is named. */
+const ASK = en.Assistant.open.replace("{brand}", brand.name);
+
+test.describe("the assistant, in the corner of every page", () => {
   for (const [path, width] of [
     ["/about", 1280],
     ["/about", 390],
-    ["/statistics/why", 390],
+    ["/statistics/why", 320],
+    ["/government/zurich", 390],
   ] as const) {
-    test(`opens beside ${path} at ${width}px and closes on Escape`, async ({ page }) => {
-      await page.setViewportSize({ width, height: 844 });
+    test(`opens on ${path} at ${width}px, bottom right, and closes on Escape`, async ({ page }) => {
+      const height = 844;
+      await page.setViewportSize({ width, height });
       await page.goto(path, { waitUntil: "networkidle" });
-      await page.locator("header").getByRole("button", { name: en.Assistant.open }).first().click();
-      const panel = page.getByRole("dialog", { name: en.Assistant.title });
+      const button = page.getByRole("button", { name: ASK });
+      const box = (await button.boundingBox())!;
+      expect(width - box.x - box.width).toBeLessThanOrEqual(32);
+      expect(height - box.y - box.height).toBeLessThanOrEqual(32);
+      await button.click();
+      const panel = page.getByRole("dialog", { name: ASK });
       await expect(panel.getByRole("textbox").first()).toBeVisible();
       await expect(panel.getByRole("button", { name: en.Chat.voice })).toBeVisible();
       await page.keyboard.press("Escape");
       await expect(panel).toBeHidden();
+      await expect(button).toBeVisible();
     });
   }
-
-  test("is in the phone menu where the bar has no room for it", async ({ page }) => {
-    await page.setViewportSize({ width: 320, height: 720 });
-    await page.goto("/about", { waitUntil: "networkidle" });
-    await page.locator("header .sk-grouped-menu summary").first().click();
-    await page
-      .locator("header")
-      .getByRole("button", { name: en.Assistant.open })
-      .filter({ visible: true })
-      .click();
-    await expect(page.getByRole("dialog", { name: en.Assistant.title })).toBeVisible();
-  });
 });

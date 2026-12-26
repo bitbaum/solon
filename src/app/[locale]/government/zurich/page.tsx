@@ -61,34 +61,31 @@ export default async function ZurichGovernmentPage({ params }: { params: Params 
             </Disclosure>
           ))}
         </section>
-        <section className="space-y-3" aria-labelledby="gov-topics">
-          <h2 id="gov-topics" className="headline text-2xl text-fg-primary">
-            {t("browse", { count: ZURICH_SERVICES.length })}
-          </h2>
-          {servicesByTopic(locale).map(({ topic, services }) => (
-            <Disclosure key={topic} title={<span lang="de">{topic}</span>} hint={services.length}>
-              <ServiceList services={services} />
-            </Disclosure>
-          ))}
-        </section>
-        <section className="space-y-3" aria-labelledby="gov-offices">
-          <h2 id="gov-offices" className="headline text-2xl text-fg-primary">
-            {t("browseOffices")}
-          </h2>
-          <p className="text-sm text-fg-secondary">
-            {t("allOffices", { count: ZURICH_OFFICES.length })}
-          </p>
-          {officesByLevel().map(({ level, offices }) => (
-            <Disclosure key={level} title={t(`level.${level}`)} hint={offices.length}>
-              <OfficeList offices={offices} />
-            </Disclosure>
-          ))}
-        </section>
-        <section className="space-y-3 text-sm text-fg-secondary" aria-labelledby="gov-digital">
-          <h2 id="gov-digital" className="headline text-2xl text-fg-primary">
-            {t("digital.title")}
-          </h2>
-          <p>{t("digital.body")}</p>
+        <Disclosure title={t("browse", { count: ZURICH_SERVICES.length })} hint={t("browseHint")}>
+          <div className="space-y-3">
+            {servicesByTopic(locale).map(({ topic, services }) => (
+              <Disclosure key={topic} title={<span lang="de">{topic}</span>} hint={services.length}>
+                <ServiceList services={services} />
+              </Disclosure>
+            ))}
+          </div>
+        </Disclosure>
+        <Disclosure
+          title={t("browseOffices")}
+          hint={t("allOffices", { count: ZURICH_OFFICES.length })}
+        >
+          <div className="space-y-3">
+            {officesByLevel().map(({ level, offices }) => (
+              <Disclosure key={level} title={t(`level.${level}`)} hint={offices.length}>
+                <OfficeList offices={offices} />
+              </Disclosure>
+            ))}
+          </div>
+        </Disclosure>
+        <Disclosure title={t("digital.title")}>
+          <p className="max-w-prose text-fg-secondary">{t("digital.body")}</p>
+        </Disclosure>
+        <section className="space-y-3 text-sm text-fg-secondary">
           <p>
             <Link href="/places/switzerland/zurich/bezirk-zurich/zurich" className={out}>
               {t("place")}

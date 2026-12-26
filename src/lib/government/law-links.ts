@@ -18,6 +18,7 @@ const ACTS: Record<string, string> = {
   "272": "ZPO",
   "281.1": "SchKG",
   "642.11": "DBG",
+  "741.51": "VZV",
   "830.1": "ATSG",
   "831.10": "AHVG",
   "831.30": "ELG",

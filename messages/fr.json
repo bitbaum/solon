@@ -338,7 +338,7 @@
       },
       "money": {
         "title": "Nous ne détenons jamais votre argent",
-        "body": "Solon observe les comptes que vous déclarez et montre où l'argent est allé. Il ne peut rien dépenser."
+        "body": "Solon observe les comptes que vous déclarez et montre à tous le même solde. Il ne peut rien dépenser."
       },
       "proof": {
         "title": "Une preuve quand il le faut",
@@ -473,7 +473,7 @@
     "lede": "La sécurité de Solon tient à ce qu'il ne peut pas faire : il ne détient pas d'argent, ne garde la clé de personne et ne peut pas réécrire ce qui s'est passé.",
     "money": {
       "title": "Nous ne détenons jamais votre argent",
-      "body": "Solon observe les comptes qu'un groupe déclare et montre où l'argent est allé. Aucun code ne peut dépenser.",
+      "body": "Solon observe les comptes qu'un groupe déclare et montre à tous le même solde. Aucun code ne peut dépenser.",
       "d1": "Une trésorerie est une adresse à observer — un libellé et une adresse, rien de plus",
       "d2": "Les soldes sont lus sur la blockchain publique, pas dans les chiffres de Solon"
     },
@@ -501,7 +501,7 @@
       "title": "Ce que cela vous apporte",
       "seize": {
         "title": "Rien à saisir",
-        "body": "S'introduire dans les serveurs de Solon ne rapporte ni clés ni argent — seulement des registres déjà publics."
+        "body": "S'introduire dans les serveurs de Solon ne rapporte ni clés ni argent. Outre les registres s'y trouvent les adresses e-mail des membres et leurs mots de passe sous forme brouillée ; choisissez donc un mot de passe que vous n'utilisez nulle part ailleurs."
       },
       "forge": {
         "title": "Rien à falsifier",
@@ -1431,10 +1431,9 @@
     }
   },
   "Assistant": {
-    "open": "Poser une question sur cette page",
-    "title": "Poser une question sur cette page",
+    "open": "Demander à {brand}",
     "close": "Fermer",
-    "placeholder": "Posez une question…",
+    "placeholder": "Posez votre question, ou ajoutez une lettre ou une photo…",
     "startersTitle": "Que voulez-vous vérifier ?",
     "starters": {
       "data": {
@@ -1451,11 +1450,17 @@
         "one": "Que puis-je faire avec {brand} ?",
         "two": "Comment proposer une modification de loi ?",
         "three": "Comment un groupe décide-t-il ensemble ici ?"
+      },
+      "dealing": {
+        "one": "Puis-je le faire, et par quoi commencer ?",
+        "two": "Combien cela coûte-t-il, et combien de temps faut-il ?",
+        "three": "Et si la réponse est non ?"
       }
     },
     "steps": {
       "search": "Lecture de la page et des sources",
-      "write": "Rédaction de la réponse et vérification de chaque chiffre"
+      "write": "Rédaction de la réponse et vérification de chaque chiffre",
+      "picture": "Lecture de votre image"
     },
     "toolDetail": "{tool} : {detail}",
     "tools": {
@@ -1469,14 +1474,18 @@
       "change_routes": "A lu les voies officielles pour changer une loi",
       "web_search": "Recherche sur le web",
       "web_read": "Page web lue",
-      "other": "Travail sur la question"
+      "other": "Travail sur la question",
+      "zurich_dealings": "Lu comment cela se fait à Zurich",
+      "zurich_offices": "Cherché le service compétent"
     },
-    "footnote": "Les réponses viennent de cette page et des sources de {brand}, et chaque chiffre y est vérifié. Le texte de la page est transmis au modèle d'IA qui répond.",
-    "footnotePrivate": "Les réponses viennent de ce que {brand} publie. Le contenu de vos propres pages n'est pas lu.",
+    "footnote": "Les réponses viennent de cette page et des sources de {brand}, et chaque chiffre y est vérifié. Le texte de la page est transmis au modèle d'IA qui répond. Les fichiers que vous ajoutez aussi.",
+    "footnotePrivate": "Les réponses viennent de ce que {brand} publie. Le contenu de vos propres pages n'est pas lu. Les fichiers que vous ajoutez aussi.",
     "failed": "Aucune réponse n'a pu être donnée. Votre question est conservée : réessayez.",
     "rateLimited": "Cela fait beaucoup de questions à la fois. Veuillez patienter quelques minutes.",
     "unavailable": "Les modèles d'IA gratuits ne sont pas disponibles pour le moment. Avec votre propre clé, vous pouvez demander tout de suite.",
-    "unverified": "Je n'ai pas de réponse qui ait passé la vérification avec les sources. Voici ce que disent les sources :"
+    "unverified": "Je n'ai pas de réponse qui ait passé la vérification avec les sources. Voici ce que disent les sources :",
+    "cards": "À faire ici, étape par étape",
+    "picture": "L'image n'a pas pu être lue. Une photo plus claire et plus nette aide souvent ; vous pouvez aussi recopier le texte."
   },
   "Chat": {
     "copy": "Copier",
@@ -1506,13 +1515,20 @@
     "attachMenu": {
       "title": "Ajouter au message",
       "close": "Fermer",
-      "files": "Fichier texte"
+      "files": "Fichier texte",
+      "camera": "Appareil photo",
+      "photos": "Photos",
+      "anyFile": "PDF ou fichier",
+      "any": "Ajouter une photo, un PDF ou un fichier"
     },
     "attachNotes": {
       "wrongType": "{name} : joignez un fichier texte (txt, md, csv ou json). Les images et les PDF ne sont pas lus ici.",
       "textTooLarge": "{name} est trop long (au plus {k}k caractères).",
       "unreadable": "Impossible de lire {name}.",
-      "tooMany": "Jusqu’à {max} fichiers."
+      "tooMany": "Jusqu’à {max} fichiers.",
+      "imageTooLarge": "{name} est trop volumineux.",
+      "wrongTypeAny": "{name} : joignez une photo, un PDF ou un fichier texte.",
+      "pagesLeftOut": "Les {shown} premières pages sur {all} ont été ajoutées."
     },
     "queue": "Mettre un message en attente…",
     "dismiss": "Masquer",
@@ -1596,6 +1612,20 @@
       "planTitle": "Un modèle plus puissant, sans clé",
       "planBody": "Prévu sous forme d'abonnement. Voyez ce qu'il coûtera et demandez à être averti de son ouverture.",
       "planAction": "Voir les offres"
+    },
+    "talk": {
+      "title": "Parler",
+      "listening": "J'écoute. Touchez quand vous avez fini.",
+      "thinking": "Recherche de la réponse…",
+      "speaking": "Touchez pour interrompre.",
+      "pressListening": "J'ai fini",
+      "pressSpeaking": "Arrêter la lecture et m'écouter",
+      "pressThinking": "La réponse arrive",
+      "end": "Terminer",
+      "again": "Parler à nouveau",
+      "silence": "Rien n'a été entendu ; le micro est coupé.",
+      "microphone": "Le micro s'est arrêté.",
+      "noAnswer": "Aucune réponse. Vos paroles sont dans la discussion ; réessayez là."
     }
   },
   "Amend": {

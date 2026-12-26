@@ -338,7 +338,7 @@
       },
       "money": {
         "title": "Wir halten nie Ihr Geld",
-        "body": "Solon beobachtet die Konten, die Sie angeben, und zeigt, wohin das Geld floss. Ausgeben kann es nichts."
+        "body": "Solon beobachtet die Konten, die Sie angeben, und zeigt allen denselben Kontostand. Ausgeben kann es nichts."
       },
       "proof": {
         "title": "Beweis, wenn Sie ihn brauchen",
@@ -473,7 +473,7 @@
     "lede": "Die Sicherheit von Solon kommt von dem, was es nicht kann: Es hält kein Geld, verwahrt niemandes Schlüssel und kann nicht umschreiben, was geschehen ist.",
     "money": {
       "title": "Wir halten nie Ihr Geld",
-      "body": "Solon beobachtet die Konten, die eine Gruppe angibt, und zeigt, wohin das Geld floss. Es gibt keinen Code, der ausgeben kann.",
+      "body": "Solon beobachtet die Konten, die eine Gruppe angibt, und zeigt allen denselben Kontostand. Es gibt keinen Code, der ausgeben kann.",
       "d1": "Eine Kasse ist eine Adresse zum Beobachten — eine Bezeichnung und eine Adresse, sonst nichts",
       "d2": "Kontostände werden von der öffentlichen Blockchain gelesen, nicht aus Zahlen von Solon"
     },
@@ -501,7 +501,7 @@
       "title": "Was Ihnen das bringt",
       "seize": {
         "title": "Nichts zu erbeuten",
-        "body": "Wer in die Server von Solon einbricht, findet weder Schlüssel noch Geld — nur Aufzeichnungen, die ohnehin öffentlich waren."
+        "body": "Wer in die Server von Solon einbricht, findet weder Schlüssel noch Geld. Neben den Aufzeichnungen liegen dort E-Mail-Adressen der Mitglieder und Passwörter in verschlüsselter Form; nehmen Sie darum eines, das Sie sonst nirgends brauchen."
       },
       "forge": {
         "title": "Nichts zu fälschen",
@@ -1582,10 +1582,9 @@
     }
   },
   "Assistant": {
-    "open": "Zu dieser Seite fragen",
-    "title": "Zu dieser Seite fragen",
+    "open": "{brand} fragen",
     "close": "Schliessen",
-    "placeholder": "Fragen oder Zahl prüfen…",
+    "placeholder": "Fragen Sie, oder fügen Sie einen Brief oder ein Foto an…",
     "startersTitle": "Was möchten Sie prüfen?",
     "starters": {
       "data": {
@@ -1602,11 +1601,17 @@
         "one": "Was kann ich mit {brand} tun?",
         "two": "Wie schlage ich eine Gesetzesänderung vor?",
         "three": "Wie entscheidet eine Gruppe hier gemeinsam?"
+      },
+      "dealing": {
+        "one": "Kann ich das, und was kommt zuerst?",
+        "two": "Was kostet es, und wie lange dauert es?",
+        "three": "Was, wenn die Antwort Nein ist?"
       }
     },
     "steps": {
       "search": "Liest die Seite und die Quellen",
-      "write": "Schreibt die Antwort und prüft jede Zahl"
+      "write": "Schreibt die Antwort und prüft jede Zahl",
+      "picture": "Ihr Bild wird gelesen"
     },
     "toolDetail": "{tool}: {detail}",
     "tools": {
@@ -1620,14 +1625,18 @@
       "change_routes": "Offizielle Wege zur Gesetzesänderung gelesen",
       "web_search": "Im Web gesucht",
       "web_read": "Eine Webseite gelesen",
-      "other": "An der Frage gearbeitet"
+      "other": "An der Frage gearbeitet",
+      "zurich_dealings": "Nachgelesen, wie es in Zürich geht",
+      "zurich_offices": "Nach der zuständigen Stelle gesucht"
     },
-    "footnote": "Antworten stützen sich auf diese Seite und {brand}s Quellen; jede Zahl wird daran geprüft. Der Text der Seite geht an das KI-Modell, das antwortet.",
-    "footnotePrivate": "Antworten stützen sich auf das, was {brand} veröffentlicht. Ihre eigenen Seiten werden nicht gelesen.",
+    "footnote": "Antworten stützen sich auf diese Seite und {brand}s Quellen; jede Zahl wird daran geprüft. Der Text der Seite geht an das KI-Modell, das antwortet. Dateien, die Sie anfügen, ebenso.",
+    "footnotePrivate": "Antworten stützen sich auf das, was {brand} veröffentlicht. Ihre eigenen Seiten werden nicht gelesen. Dateien, die Sie anfügen, ebenso.",
     "failed": "Gerade kam keine Antwort zustande. Ihre Frage bleibt erhalten: Versuchen Sie es erneut.",
     "rateLimited": "Das waren viele Fragen auf einmal. Bitte warten Sie einige Minuten.",
     "unavailable": "Die kostenlosen KI-Modelle sind gerade nicht verfügbar. Mit Ihrem eigenen Schlüssel können Sie sofort fragen.",
-    "unverified": "Ich habe keine Antwort, die der Prüfung anhand der Quellen standhält. Das sagen die Quellen:"
+    "unverified": "Ich habe keine Antwort, die der Prüfung anhand der Quellen standhält. Das sagen die Quellen:",
+    "cards": "Hier erledigen, Schritt für Schritt",
+    "picture": "Das Bild liess sich nicht lesen. Oft hilft ein helleres, schärferes Foto, oder Sie tippen ab, was darauf steht."
   },
   "Chat": {
     "copy": "Kopieren",
@@ -1657,13 +1666,20 @@
     "attachMenu": {
       "title": "Zur Nachricht hinzufügen",
       "close": "Schliessen",
-      "files": "Textdatei"
+      "files": "Textdatei",
+      "camera": "Kamera",
+      "photos": "Fotos",
+      "anyFile": "PDF oder Datei",
+      "any": "Foto, PDF oder Datei anfügen"
     },
     "attachNotes": {
       "wrongType": "{name}: Hängen Sie eine Textdatei an (txt, md, csv oder json). Bilder und PDFs werden hier nicht gelesen.",
       "textTooLarge": "{name} ist zu lang (höchstens {k}k Zeichen).",
       "unreadable": "{name} konnte nicht gelesen werden.",
-      "tooMany": "Bis zu {max} Dateien."
+      "tooMany": "Bis zu {max} Dateien.",
+      "imageTooLarge": "{name} ist zu gross.",
+      "wrongTypeAny": "{name}: Fügen Sie ein Foto, ein PDF oder eine Textdatei an.",
+      "pagesLeftOut": "Die ersten {shown} von {all} Seiten wurden angefügt."
     },
     "queue": "Nachricht vormerken…",
     "dismiss": "Ausblenden",
@@ -1747,6 +1763,20 @@
       "planTitle": "Ein stärkeres Modell, ohne Schlüssel",
       "planBody": "Als Abonnement geplant. Sehen Sie, was es kosten wird, und lassen Sie sich benachrichtigen, wenn es öffnet.",
       "planAction": "Angebote ansehen"
+    },
+    "talk": {
+      "title": "Sprechen",
+      "listening": "Ich höre zu. Tippen Sie, wenn Sie fertig sind.",
+      "thinking": "Die Antwort wird gesucht…",
+      "speaking": "Zum Unterbrechen tippen.",
+      "pressListening": "Ich bin fertig",
+      "pressSpeaking": "Vorlesen beenden und mir zuhören",
+      "pressThinking": "Die Antwort kommt gleich",
+      "end": "Beenden",
+      "again": "Nochmals sprechen",
+      "silence": "Es war nichts zu hören, darum ist das Mikrofon aus.",
+      "microphone": "Das Mikrofon ist ausgefallen.",
+      "noAnswer": "Es kam keine Antwort. Ihre Worte stehen im Chat, versuchen Sie es dort."
     }
   },
   "Atlas": {
@@ -3095,19 +3125,15 @@
     "title": "Zürichs Behörden an einem Ort",
     "lead": "Sagen Sie, was Sie brauchen oder was gerade passiert. Sie erhalten jeden Schritt, das Formular und die Stelle.",
     "ask": "Was brauchen Sie von den Behörden?",
-    "example": "Zum Beispiel: Meine Miete wurde erhöht",
+    "example": "Zum Beispiel: Ich will Auto fahren lernen",
     "examples": {
-      "moving": "Umzug melden",
-      "rent": "Mietzinserhöhung",
-      "childcare": "Kinderbetreuung",
-      "dog": "Hundeabgabe",
-      "job": "Stelle verloren"
+      "moving": "Ich ziehe um",
+      "rent": "Meine Miete wurde erhöht",
+      "driving": "Ich will Auto fahren lernen",
+      "job": "Ich habe meine Stelle verloren",
+      "letter": "Ich habe einen Brief bekommen, den ich nicht verstehe"
     },
-    "searching": "Wird gesucht …",
     "failed": "Die Suche hat nicht geklappt. Bitte versuchen Sie es in einer Minute noch einmal.",
-    "for": "«{need}»",
-    "nothing": "Zu diesen Worten wurde nichts gefunden. Versuchen Sie es mit der Sache selbst, etwa «Pass» oder «Parkkarte», oder schauen Sie in die Liste unten.",
-    "tasks": "So geht es",
     "services": "Online bei der Stadt erledigen",
     "offices": "Stellen",
     "askLaw": "Fragen, was das Gesetz sagt",
@@ -3163,7 +3189,6 @@
       "byHand": "Selbst schreiben",
       "gaps": "Füllen Sie die Stellen mit … aus, bevor Sie den Brief schicken."
     },
-    "events": "Was dazugehört",
     "life": "Was passiert gerade?",
     "all": "Alles Schritt für Schritt",
     "topic": {
@@ -3267,6 +3292,8 @@
       "sign": "Beide Personen unterschreiben beide Papiere. Damit besteht der Verein.",
       "failed": "Die Datei liess sich nicht erstellen. Versuchen Sie es noch einmal.",
       "note": "Die Bestimmungen folgen Art. 60 bis 79 des Zivilgesetzbuches. Namen werden auf Ihrem Gerät eingesetzt und nicht verschickt. Für einen steuerbefreiten Verein oder einen mit Angestellten oder viel Geld: vorher prüfen lassen."
-    }
+    },
+    "askNote": "Schreiben Sie, wie Sie es sagen würden, in jeder Sprache, sprechen Sie es, oder fotografieren Sie einen Brief. Eine kostenlose KI liest es und antwortet aus diesen Seiten. Lassen Sie Namen und Nummern weg, die Sie nicht teilen möchten.",
+    "browseHint": "Alles, was die Stadt selbst online entgegennimmt, nach Thema"
   }
 }

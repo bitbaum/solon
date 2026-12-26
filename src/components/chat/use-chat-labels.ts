@@ -11,13 +11,20 @@
  */
 
 import { useTranslations } from "next-intl";
-import type { ChatAppLabels, ComposerLabelOverrides, ThreadLabels } from "@bitbaum/chatkit/react";
+import type {
+  ChatAppLabels,
+  ComposerLabelOverrides,
+  ThreadLabels,
+  VoiceModeLabels,
+} from "@bitbaum/chatkit/react";
 
 export interface ChatLabels {
   thread: Partial<ThreadLabels>;
   composer: ComposerLabelOverrides;
   /** The chat app's own words: the list, New chat, Temporary chat, Rename. */
   app: Partial<ChatAppLabels>;
+  /** A spoken conversation (ChatApp `talk`). */
+  talk: Partial<VoiceModeLabels>;
 }
 
 export type Translate = ((key: string, values?: Record<string, string | number>) => string) & {
@@ -58,13 +65,18 @@ export function buildChatLabels(t: Translate): ChatLabels {
       attachMenu: {
         title: t("attachMenu.title"),
         close: t("attachMenu.close"),
-        sources: { files: t("attachMenu.files") },
+        sources: {
+          camera: t("attachMenu.camera"),
+          photos: t("attachMenu.photos"),
+          files: t("attachMenu.files"),
+        },
       },
       remove: (name) => t("attachRemove", { name }),
       attachNotes: {
         wrongType: (name) => t("attachNotes.wrongType", { name }),
         textTooLarge: (name, k) => t("attachNotes.textTooLarge", { name, k }),
         unreadable: (name) => t("attachNotes.unreadable", { name }),
+        imageTooLarge: (name) => t("attachNotes.imageTooLarge", { name }),
         tooMany: (max) => t("attachNotes.tooMany", { max }),
       },
       queue: t("queue"),
@@ -79,7 +91,24 @@ export function buildChatLabels(t: Translate): ChatLabels {
         busy: t("dictation.busy"),
       },
     },
+    talk: {
+      title: t("talk.title"),
+      listening: t("talk.listening"),
+      thinking: t("talk.thinking"),
+      speaking: t("talk.speaking"),
+      pressListening: t("talk.pressListening"),
+      pressSpeaking: t("talk.pressSpeaking"),
+      pressThinking: t("talk.pressThinking"),
+      end: t("talk.end"),
+      again: t("talk.again"),
+      ended: {
+        silence: t("talk.silence"),
+        microphone: t("talk.microphone"),
+        "no-answer": t("talk.noAnswer"),
+      },
+    },
     app: {
+      talk: t("talk.title"),
       chats: t("app.chats"),
       openChats: t("app.openChats"),
       closeChats: t("app.closeChats"),

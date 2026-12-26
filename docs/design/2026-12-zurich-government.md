@@ -38,8 +38,8 @@ runs it and opens a pull request. A read that brings back far fewer entries writ
 - **Thirty days before asking** is this site's suggestion where an office names no time, and says so.
 - **Not a government site, and it says so.** The submission itself happens on the official form.
 - **No people.** The canton's directory names 1,770 of them; an office's page needs the office.
-- **Nothing a person types is kept.** The search goes in the request's body and asks no model; the
-  letter never leaves the device.
+- **Nothing a person types is kept here.** The question goes to a free AI model, and the page says so;
+  the conversation stays in the browser. A letter written by hand never leaves the device.
 - **Email is not a formal submission.** Each page says so, because a deadline can be lost by it.
 - **Everyday law without a model** (`law/ask/everyday.ts`): rent, notice, work and debt questions go
   to verified articles by their words, and in Zürich to the office that hears them first.
@@ -59,3 +59,19 @@ runs it and opens a pull request. A read that brings back far fewer entries writ
   form assistant (`@bitbaum/ai-kit`), with chatkit's `Composer` for typing and speaking. The server owns
   the field list. Names and addresses are not fields, so no model is sent them.
 - **Papers** (`government/association.ts`): plain data in, a `Paper` out, made into a PDF in the browser.
+
+## The assistant instead of a search (2026-12-26)
+
+Matching words failed whole sentences: a person who wrote that they want to drive, and which permit they
+hold, was shown how to found a company. What a sentence means is a model's to say; what is true is not.
+
+- **The model picks, the pages answer** (`lib/assistant/government.ts`). Its tool lists all the dealings by
+  name; it chooses, and the steps, costs and permit rules come from the pages' data as numbered sources.
+  The answer is shown only when every number and citation in it holds. No vector index is needed for fifty
+  dealings that fit in one request; the law is another matter (roadmap: the law found by meaning).
+- **What must not depend on a model does not**: the numbers to call after violence, and what a permit allows
+  (`permit-guide.ts`), are in hand before any model is asked.
+- **A picture is read into words first** (`lib/assistant/pictures.ts`), by a free model that sees, and the
+  words are sources like any other. If it cannot be read the reader is told, and nothing else is answered.
+- **One conversation, two places.** The box on `/government/zurich` answers on the page; on the next page the
+  same conversation is in the corner (chatkit's `ChatCorner`), never in both at once.

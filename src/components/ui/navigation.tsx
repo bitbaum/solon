@@ -8,7 +8,6 @@ import Logo from "./logo";
 import AuthControl from "./auth-control";
 import { SiteLink, sitePath } from "./site-link";
 import { Link, usePathname } from "@/i18n/navigation";
-import AssistantButton from "@/components/assistant/assistant-button";
 import FindPalette from "@/components/site/find-palette";
 import LanguageSwitcher from "@/components/site/language-switcher";
 import ThemeToggle from "@/components/theme/theme-toggle";
@@ -120,8 +119,8 @@ export default function Navigation({
 
   // Find is sitekit's search slot (in the bar at every width) and Sign in is
   // pinned (never moved into the phone sheet). The bar's actions are the
-  // language select, the theme, the assistant and Hire; on a phone only the
-  // assistant stays in the bar (`barActionsNarrow="measure"`, while it fits; from 360px). The phone sheet
+  // language select, the theme and Hire, none of them on a phone (the
+  // assistant is in the bottom right corner of every page). The phone sheet
   // has its own list (`sheetActions`, first): Hire, Sign in, every language
   // as a button, the theme.
   const search = (
@@ -141,9 +140,6 @@ export default function Navigation({
       <span className="max-sm:hidden">
         <ThemeToggle labels={themeLabels} />
       </span>
-      <span className="max-[359.98px]:hidden">
-        <AssistantButton />
-      </span>
       <span className="solon-bar-compact max-sm:hidden">
         <Link href={HIRE_HREF} className="btn-frame min-h-11 w-full px-5">
           {t("hire")}
@@ -160,9 +156,6 @@ export default function Navigation({
         <Link href={HIRE_HREF} className="btn-frame-accent w-full">
           {t("hire")}
         </Link>
-      </span>
-      <span className="mt-1">
-        <AssistantButton named />
       </span>
       {authEnabled && (
         <span className="mt-1">

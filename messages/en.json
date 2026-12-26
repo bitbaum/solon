@@ -338,7 +338,7 @@
       },
       "money": {
         "title": "We never hold your money",
-        "body": "Solon watches the accounts you register and shows where money went. It cannot spend."
+        "body": "Solon watches the accounts you register and shows everyone the same balance. It cannot spend."
       },
       "proof": {
         "title": "Proof when you need it",
@@ -473,7 +473,7 @@
     "lede": "Solon's security comes from what it cannot do: it holds no money, keeps no one's keys, and cannot rewrite what happened.",
     "money": {
       "title": "We never hold your money",
-      "body": "Solon watches the accounts a group registers and shows where money went. There is no code path that can spend.",
+      "body": "Solon watches the accounts a group registers and shows everyone the same balance. There is no code path that can spend.",
       "d1": "A treasury is an address to observe — a label and an address, nothing more",
       "d2": "Balances are read from the public chain, not from Solon's own numbers"
     },
@@ -501,7 +501,7 @@
       "title": "What this buys you",
       "seize": {
         "title": "Nothing to seize",
-        "body": "Breaking into Solon's servers yields no keys and no money — only records that were already public."
+        "body": "Breaking into Solon's servers yields no keys and no money. Besides the records, there are members' email addresses and passwords in scrambled form, so use a password you use nowhere else."
       },
       "forge": {
         "title": "Nothing to forge",
@@ -711,7 +711,7 @@
         },
         "h3": {
           "title": "Open books",
-          "body": "Register the community's accounts and every resident sees the balance and where money went."
+          "body": "Register the community's accounts and every resident sees the same balance."
         },
         "h4": {
           "title": "In your language",
@@ -811,7 +811,7 @@
         },
         "h4": {
           "title": "Take your history with you",
-          "body": "The record belongs to the group: it can be exported and checked anywhere."
+          "body": "The record belongs to the group, and every decision in it can be read. Taking a full copy elsewhere is planned."
         }
       },
       "examples": {
@@ -1103,7 +1103,7 @@
     },
     "story": {
       "title": "One decision, start to finish",
-      "lede": "A village decides to repair its roof.",
+      "lede": "A village decides to repair its roof. This is how it is meant to run once the products are connected.",
       "s1": "A resident proposes the repair on Solon, with the quote attached and the amount stated.",
       "s2": "Residents vote. The rules the village chose decide how the count works and how many must agree.",
       "s3": "The decision goes to OrangeCat, which pays the roofer from the village's account — exactly the amount decided, and no more.",
@@ -2012,10 +2012,9 @@
     }
   },
   "Assistant": {
-    "open": "Ask about this page",
-    "title": "Ask about this page",
+    "open": "Ask {brand}",
     "close": "Close",
-    "placeholder": "Ask, or check a number…",
+    "placeholder": "Ask anything, or add a letter or photo…",
     "startersTitle": "What would you like to check?",
     "starters": {
       "data": {
@@ -2032,11 +2031,17 @@
         "one": "What can I do with {brand}?",
         "two": "How do I propose a change to a law?",
         "three": "How does a group decide together here?"
+      },
+      "dealing": {
+        "one": "Can I do this, and what comes first?",
+        "two": "What does it cost, and how long does it take?",
+        "three": "What if they say no?"
       }
     },
     "steps": {
       "search": "Reading the page and the sources",
-      "write": "Writing the answer and checking every number"
+      "write": "Writing the answer and checking every number",
+      "picture": "Reading your picture"
     },
     "toolDetail": "{tool}: {detail}",
     "tools": {
@@ -2050,14 +2055,18 @@
       "change_routes": "Read the official ways to change a law",
       "web_search": "Searched the web",
       "web_read": "Read a web page",
-      "other": "Worked on the question"
+      "other": "Worked on the question",
+      "zurich_dealings": "Read how it is done in Zürich",
+      "zurich_offices": "Looked for the office"
     },
-    "footnote": "Answers come from this page and {brand}'s sources, and every number is checked against them. The page's text goes to the AI model that answers.",
-    "footnotePrivate": "Answers come from what {brand} publishes. What is on your own pages is not read.",
+    "footnote": "Answers come from this page and {brand}'s sources, and every number is checked against them. The page's text goes to the AI model that answers. So do the files you add.",
+    "footnotePrivate": "Answers come from what {brand} publishes. What is on your own pages is not read. So do the files you add.",
     "failed": "No answer came just now. Your question is kept: press Try again.",
     "rateLimited": "That was many questions at once. Please wait a few minutes.",
     "unavailable": "The free AI models are not available just now. With your own key, you can ask at once.",
-    "unverified": "I have no answer that passed the check against the sources. This is what the sources say:"
+    "unverified": "I have no answer that passed the check against the sources. This is what the sources say:",
+    "cards": "Do it here, step by step",
+    "picture": "The picture could not be read. A brighter, sharper photo often helps, or type what it says."
   },
   "Chat": {
     "copy": "Copy",
@@ -2087,13 +2096,20 @@
     "attachMenu": {
       "title": "Add to message",
       "close": "Close",
-      "files": "Text file"
+      "files": "Text file",
+      "camera": "Camera",
+      "photos": "Photos",
+      "anyFile": "PDF or file",
+      "any": "Add a photo, PDF or file"
     },
     "attachNotes": {
       "wrongType": "{name}: attach a text file (txt, md, csv or json). Pictures and PDFs are not read here.",
       "textTooLarge": "{name} is too long (max {k}k characters).",
       "unreadable": "Could not read {name}.",
-      "tooMany": "Up to {max} files."
+      "tooMany": "Up to {max} files.",
+      "imageTooLarge": "{name} is too large.",
+      "wrongTypeAny": "{name}: attach a photo, a PDF or a text file.",
+      "pagesLeftOut": "The first {shown} of {all} pages were added."
     },
     "queue": "Queue a message…",
     "dismiss": "Dismiss",
@@ -2177,6 +2193,20 @@
       "planTitle": "A stronger model, without a key",
       "planBody": "Planned as a subscription. See what it will cost and ask to be told when it opens.",
       "planAction": "See the plans"
+    },
+    "talk": {
+      "title": "Talk",
+      "listening": "Listening. Tap once you have finished.",
+      "thinking": "Finding the answer…",
+      "speaking": "Tap to interrupt.",
+      "pressListening": "I have finished",
+      "pressSpeaking": "Stop reading aloud and listen to me",
+      "pressThinking": "The answer is on its way",
+      "end": "End",
+      "again": "Talk once more",
+      "silence": "Nothing was heard, so the microphone is off.",
+      "microphone": "The microphone has stopped.",
+      "noAnswer": "No answer came. What you said is in the chat; try there."
     }
   },
   "Amend": {
@@ -3774,19 +3804,15 @@
     "title": "Zürich's government, in one place",
     "lead": "Say what you need, or what is happening in your life. You get every step, the form and the office.",
     "ask": "What do you need from the authorities?",
-    "example": "For example: my landlord raised the rent",
+    "example": "For example: I want to learn to drive",
     "examples": {
-      "moving": "Moving house",
-      "rent": "Rent increase",
-      "childcare": "Childcare subsidy",
-      "dog": "Dog tax",
-      "job": "Lost my job"
+      "moving": "I'm moving house",
+      "rent": "My landlord raised the rent",
+      "driving": "I want to learn to drive",
+      "job": "I lost my job",
+      "letter": "I got a letter I don't understand"
     },
-    "searching": "Searching…",
     "failed": "The search did not work. Please try again in a minute.",
-    "for": "“{need}”",
-    "nothing": "Nothing found for these words. Try the thing itself, such as “passport” or “parking card”, or look through the list below.",
-    "tasks": "How it is done",
     "services": "Do it online with the city",
     "offices": "Offices",
     "askLaw": "Ask what the law says",
@@ -3842,7 +3868,6 @@
       "byHand": "Write it myself",
       "gaps": "Fill in the places marked … before you send it."
     },
-    "events": "What belongs to it",
     "life": "What is happening?",
     "all": "Everything, step by step",
     "topic": {
@@ -3946,6 +3971,8 @@
       "sign": "Both people sign both papers. With that, the association exists.",
       "failed": "The file could not be made. Try again.",
       "note": "The clauses follow Art. 60 to 79 of the Civil Code. Names are put in on your device and are not sent. For a charity that is to be tax-exempt, or one with staff or a lot of money, have them checked."
-    }
+    },
+    "askNote": "Write it as you would say it, in any language, speak it, or photograph a letter. A free AI reads it and answers from these pages. Leave out names and numbers you would rather not share.",
+    "browseHint": "Everything the city itself takes online, by subject"
   }
 }
