@@ -27,6 +27,8 @@ one to read for the detail. Fixes get the same weight as features.
 - **An answer even when no AI gives one.** The free models fail now and then. The assistant then gives
   the steps itself, word for word as the dealing's page has them, with the rule for the reader's permit
   and the number to call. What the reader's own words name is always looked at, whatever a model picks.
+- **The closest pages when no AI is there at all**: the reader's words are compared with every dealing's,
+  and shown as a guess. The answer no longer says what is allowed or forbidden unless a page does.
 - **Four more dealings in Zürich**: voting, handing in a petition (open to everyone, with any permit),
   getting rid of a sofa, and a permit to buy a weapon. A lost passport now starts with the police.
 - **Five sentences that said more than is true.** What a break-in could reach (also email addresses and

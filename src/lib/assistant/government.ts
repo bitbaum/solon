@@ -17,6 +17,7 @@ import {
 } from "@/lib/config/services/zurich/processes";
 import { permitsIn, VERDICTS } from "@/lib/government/permit-guide";
 import {
+  closestProcesses,
   eventById,
   findInZurich,
   officeBySlug,
@@ -199,11 +200,23 @@ export const urgent = (question: string, locale: Locale): KnownSource[] => {
   return help ? dealingSources(help, locale) : [];
 };
 
-/** The dealings whose own words are the reader's: what is shown when no model chose any. */
-export const likelyDealings = (question: string, locale: Locale): KnownSource[] =>
-  findInZurich(question, locale)
-    .tasks.slice(0, 3)
+/**
+ * The dealings whose own words are the reader's, whatever a model chose. The search forgives typing
+ * errors, so a word must be shared too: "vote" is not "Vater".
+ */
+export const likelyDealings = (question: string, locale: Locale): KnownSource[] => {
+  const shared = closestProcesses(question, 12, 0);
+  return findInZurich(question, locale)
+    .tasks.filter((task) => shared.includes(task.id))
+    .slice(0, 3)
     .flatMap((task) => dealingSources(processById(task.id)!, locale, permitsIn(question)));
+};
+
+/** The dealings that share the most words with the question: a guess, for when no model read it. */
+export const closestDealings = (question: string, locale: Locale): KnownSource[] =>
+  closestProcesses(question).flatMap((id) =>
+    dealingSources(processById(id)!, locale, permitsIn(question)),
+  );
 
 /** The dealings among these sources, in their order. */
 const dealingsIn = (sources: readonly { href?: string }[]): Process[] => {
@@ -216,36 +229,37 @@ const dealingsIn = (sources: readonly { href?: string }[]): Process[] => {
 
 /**
  * The answer as the pages themselves have it, for when no model wrote one that passed the check:
- * what it is, the reader's permit, the steps, cost and time, and whom to call. Null where the
- * sources hold no dealing.
+ * what it is, for whom, the reader's permit, the steps, cost and time, and whom to call. The first
+ * dealing in full, the next two as cards. Null where the sources hold none.
  */
 export function writtenOut(
   sources: readonly { href?: string }[],
   locale: Locale,
   permits: readonly Permit[],
 ): { text: string; cards: DealingCard[] } | null {
-  const dealings = dealingsIn(sources).slice(0, 2);
-  if (!dealings.length) return null;
+  const dealings = dealingsIn(sources).slice(0, 3);
+  const process = dealings[0];
+  if (!process) return null;
   const say = (text: TaskText) => textIn(text, locale);
-  const text = dealings.map((process) => {
-    const rules = permits.flatMap((permit) => {
-      const rule = ruleFor(process.permits, permit);
-      return rule ? [`**${say(PERMIT_NAMES[permit])}:** ${say(rule.text)}`] : [];
-    });
-    const office = process.offices.map(officeBySlug).find((o) => o?.phone);
-    return [
-      `**${say(process.title)}**`,
-      say(process.body),
-      ...rules,
-      process.steps.map((s, i) => `${i + 1}. ${say(s)}`).join("\n"),
-      [process.fee, process.time].flatMap((x) => (x ? [say(x)] : [])).join(" · "),
-      // One office of several for a district would be the wrong one for most readers.
-      office && process.offices.length <= 2 ? `${office.name}: ${office.phone}` : "",
-    ]
-      .filter(Boolean)
-      .join("\n\n");
+  const rules = permits.flatMap((permit) => {
+    const rule = ruleFor(process.permits, permit);
+    return rule ? [`**${say(PERMIT_NAMES[permit])}:** ${say(rule.text)}`] : [];
   });
-  return { text: text.join("\n\n"), cards: dealings.map((p) => cardOf(p, locale)) };
+  const office = process.offices.map(officeBySlug).find((o) => o?.phone);
+  const text = [
+    `**${say(process.title)}**`,
+    say(process.body),
+    process.who ? say(process.who) : "",
+    ...rules,
+    process.steps.map((s, i) => `${i + 1}. ${say(s)}`).join("\n"),
+    [process.fee, process.time].flatMap((x) => (x ? [say(x)] : [])).join(" · "),
+    // One office of several for a district would be the wrong one for most readers.
+    office && process.offices.length <= 2 ? `${office.name}: ${office.phone}` : "",
+  ];
+  return {
+    text: text.filter(Boolean).join("\n\n"),
+    cards: dealings.map((p) => cardOf(p, locale)),
+  };
 }
 
 /** Runs one of Zürich's tools; null for a tool that is not one of them. */

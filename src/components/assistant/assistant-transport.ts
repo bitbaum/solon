@@ -29,6 +29,7 @@ export interface AssistantWords {
   unavailable: string;
   unverified: string;
   written: string;
+  closest: string;
   picture: string;
 }
 
@@ -115,6 +116,7 @@ export function assistantTransport(
           if (event.model) model.answered(event.model);
         }
         if (event.type === "written") content = `${words.written}\n\n${event.text}`;
+        if (event.type === "closest") content = words.closest;
         if (event.type === "unverified")
           content = [
             words.unverified,

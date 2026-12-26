@@ -138,6 +138,28 @@ describe("the assistant's route", () => {
     expect(body).toContain("/government/zurich/do/unemployment");
   });
 
+  it("with no model at all, shows the closest pages, and never what the provider said", async () => {
+    mocks.complete.mockRejectedValue(new Error("429 in organization org_secret"));
+    const body = await (
+      await POST(inZurich("i wanna start driving a car. i have status n."))
+    ).text();
+    expect(body).toMatch(/"type":"closest","cards":\[\{"href":"[^"]*learner-permit"/);
+    expect(body).toContain("no model answered");
+    expect(body).not.toContain("org_secret");
+  });
+
+  it("writes out the dealing both the model and the reader's words name", async () => {
+    mocks.complete
+      .mockResolvedValueOnce({
+        text: "",
+        toolCalls: [{ id: "1", name: "zurich_dealings", args: '{"ids":["paternity","vote"]}' }],
+        model: "free/model",
+      })
+      .mockRejectedValue(new Error("every model failed"));
+    const body = await (await POST(inZurich("I want to vote"))).text();
+    expect(body).toMatch(/"type":"written","text":"\*\*Voting and elections/);
+  });
+
   it("looks in the law only when Zürich's own pages have nothing", async () => {
     mocks.complete.mockResolvedValue(reply("DONE"));
     await (await POST(inZurich("zzqx"))).text();

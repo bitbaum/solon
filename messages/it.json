@@ -1485,8 +1485,9 @@
     "unavailable": "I modelli di IA gratuiti non sono disponibili in questo momento. Con la Sua chiave può chiedere subito.",
     "unverified": "Non ho una risposta che abbia superato il controllo con le fonti. Ecco che cosa dicono le fonti:",
     "written": "L'IA gratuita non ha risposto in questo momento. Ecco come si procede, come riportato su questo sito:",
+    "closest": "L'IA gratuita non ha risposto in questo momento. Queste pagine si avvicinano di più a ciò che ha scritto:",
     "cards": "Da fare qui, passo per passo",
-    "picture": "Non è stato possibile leggere l'immagine. Spesso aiuta una foto più chiara e nitida, oppure trascriva il testo."
+    "picture": "Non è stato possibile leggere l'immagine in questo momento. Provi con una foto più chiara e nitida o riprovi più tardi, oppure trascriva il testo."
   },
   "Chat": {
     "copy": "Copia",
