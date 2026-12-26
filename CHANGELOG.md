@@ -8,6 +8,9 @@ one to read for the detail. Fixes get the same weight as features.
 
 ### Added
 
+- **An answer says when its official page has changed.** Every week the amounts, deadlines and dates under
+  `/government` are looked for on the offices' own pages. Where one is no longer there, the page and the
+  assistant say so and send you to the office's page first. {#government-watch}
 - **Where do you live?** (`/government`) Zürich, the rest of its canton, the rest of Switzerland, or
   Liechtenstein. Each shows what its own authorities decide together with everything decided above them,
   and says at each step who that is: the city, the canton or the whole country. {#government-levels}
@@ -56,6 +59,8 @@ one to read for the detail. Fixes get the same weight as features.
 
 ### Fixed
 
+- Moving to Zürich from elsewhere in Switzerland: the city had moved its page. The new one is linked, with the
+  fee, the papers to bring and what to do when no appointment is free in time.
 - **Finding the right page without an AI.** 89 questions as people type them, with slang, dialect and
   spelling mistakes, are now tried on every change; 14 of the first 85 used to lead to a wrong page or none.
 - **What a residence permit allows is not the whole answer.** Asked about opening a café with permit F,

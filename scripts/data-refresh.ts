@@ -65,6 +65,12 @@ export const GENERATORS: readonly Generator[] = [
     ],
     why: "Zürich's offices and online services, from the canton and the city; needs nothing before it",
   },
+  {
+    key: "government-check",
+    script: "government:check",
+    writes: ["data/government/watch.json"],
+    why: "whether the offices' pages still say what each dealing states; also run weekly on its own",
+  },
 ];
 
 const args = process.argv.slice(2);

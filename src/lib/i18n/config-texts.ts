@@ -14,6 +14,7 @@ import { CONTEST_TOPICS, CONTESTS } from "@/lib/config/places/contested";
 import { RATES } from "@/lib/config/money";
 import { placesConfig } from "@/lib/config/places";
 import { PLACE_ADMINISTRATIONS, PLACE_TASKS } from "@/lib/config/services";
+import { PAGE_CHANGED } from "@/lib/government/watch";
 import { GOVERNMENTS } from "@/lib/config/services/governments";
 import { EVENTS, PERMIT_NAMES, PROCESSES, REMEDIES } from "@/lib/config/services/zurich/processes";
 import { CANTON_MORE } from "@/lib/config/services/zurich/processes/canton-more";
@@ -81,7 +82,7 @@ export const CONFIG_TEXT_SETS: readonly {
     core: true,
     value: [
       [PLACE_TASKS, PLACE_ADMINISTRATIONS],
-      [TRANSLATED, EVENTS, REMEDIES, PERMIT_NAMES, PROFILE_TEXTS],
+      [TRANSLATED, PAGE_CHANGED, EVENTS, REMEDIES, PERMIT_NAMES, PROFILE_TEXTS],
       // In German by the city itself; every other language is made from Solon's English title.
       Object.values(SERVICE_TITLES_EN).map((en) => ({ en, de: "" })),
     ],

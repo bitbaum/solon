@@ -18,6 +18,10 @@ on:
   schedule:
     # The 4th of each month, 03:41 UTC.
     - cron: "41 3 4 * *"
+    # Mondays, 04:41 UTC: only whether the offices' pages still say what the dealings under
+    # /government state (scripts/government-check.ts). No pull request when nothing changed.
+    # A timer, because no push or merge can announce that an office changed a price.
+    - cron: "41 4 * * 1"
   workflow_dispatch:
     inputs:
       only:
@@ -52,14 +56,14 @@ jobs:
 
       - name: Run the generators
         env:
-          ONLY: ${{ inputs.only }}
+          ONLY: ${{ inputs.only || (github.event.schedule == '41 4 * * 1' && 'government-check') || '' }}
         run: |
           set -o pipefail
           [[ -z "$ONLY" || "$ONLY" =~ ^[a-z0-9,-]+$ ]] || { echo "only: generator keys, comma-separated"; exit 1; }
           only=""; [ -n "$ONLY" ] && only="--only $ONLY"
           # A failed generator keeps its files; the rest are still committed.
           pnpm run data:refresh $only 2>&1 | tee report.txt || true
-          pnpm exec prettier --write data/world data/places/world data/law src/lib/config/world/extras.json >/dev/null
+          pnpm exec prettier --write data/world data/places/world data/law data/government src/lib/config/world/extras.json >/dev/null
 
       - name: Open a pull request with what changed
         run: |
@@ -77,10 +81,10 @@ jobs:
             -m "pnpm run data:refresh; see the pull request for any generator that failed."
           git push origin "HEAD:$branch"
           {
-            echo "The monthly refresh of the generated datasets (\`.github/workflows/data-refresh.yml\`, \`pnpm run data:refresh\`)."
+            echo "The scheduled refresh of the generated datasets (\`.github/workflows/data-refresh.yml\`, \`pnpm run data:refresh\`)."
             echo
             git diff --stat HEAD~1 | tail -n 20 | sed 's/^/    /'
             echo
-            grep -E "^FAILED|every generator ran" report.txt || true
+            grep -E "^FAILED|^CHANGED|^UNREADABLE|every generator ran" report.txt || true
           } > body.md
           gh pr create --base main --head "$branch" --title "data: refresh $day" --body-file body.md

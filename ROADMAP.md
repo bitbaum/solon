@@ -86,6 +86,7 @@ authority that decides, and the record says so.
 - [x] The assistant knows every dealing: say it, type it or photograph the letter, and it answers from the pages, with the way to each; in the corner of every page {#zurich-assistant}
 - [x] Three levels, each with what it decides: the city, the canton and the whole of Switzerland, a place's page showing its own dealings and those of every level above it; the ones people need most that were missing {#government-levels}
 - [x] Liechtenstein, the whole country: residence, passport, family, work, tax, insurance, business and daily life, step by step {#government-liechtenstein}
+- [x] A weekly check that the offices' own pages still say what each dealing states, and a word to the reader where one no longer does {#government-watch}
 - [ ] A second canton and city, written as what differs there and nothing else {#government-next-canton}
 - [ ] The law found by meaning, not only by its words, so an everyday sentence reaches the article that settles it in any canton. Decided by a measurement: a set of everyday questions, each with the article that settles it, run against today's search; built if more than one in ten misses. It needs that question set, one reading of every provision by an open embedding model, and an index in the database Solon already has. No model has to be trained. Work and money for it can be given at Solon's OrangeCat project {#law-by-meaning}
 - [ ] The canton's own online services beside the city's

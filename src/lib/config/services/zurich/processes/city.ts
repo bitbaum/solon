@@ -34,11 +34,21 @@ const MORE: Record<
   "move-in": {
     topic: "home",
     offices: ["bevoelkerungsamt"],
+    bring: [
+      t("Passport or identity card", "Pass oder Identitätskarte"),
+      t("The lease", "Den Mietvertrag"),
+      t("Health insurance card of everyone who moves", "Krankenkassenkarte aller, die umziehen"),
+      t("Foreign nationals: foreigner's permit", "Ausländische Staatsangehörige: Ausländerausweis"),
+    ],
     steps: [
       t("Deregister at your old commune.", "Bei der bisherigen Gemeinde abmelden."),
       t(
         "Register within 14 days, online through eUmzugCH or at the Personenmeldeamt.",
         "Innert 14 Tagen anmelden, über eUmzugCH oder beim Personenmeldeamt.",
+      ),
+      t(
+        "No appointment free within 14 days? Book the next one and ask for more time with the contact form.",
+        "Kein Termin innert 14 Tagen frei? Den nächsten buchen und mit dem Kontaktformular eine Fristverlängerung beantragen.",
       ),
     ],
     services: ["42"],

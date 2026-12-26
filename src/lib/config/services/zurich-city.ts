@@ -49,8 +49,9 @@ export const ZURICH_CITY: PlaceTasks = {
         de: "Innerhalb von 14 Tagen anmelden. Online über eUmzugCH, wenn beide Gemeinden teilnehmen und Sie als volljährige Person Ihren Hauptwohnsitz verlegen; Drittstaatsangehörige müssen persönlich vorsprechen. Zuerst bei der bisherigen Gemeinde abmelden.",
       },
       time: { en: "Within 14 days", de: "Innerhalb von 14 Tagen" },
+      fee: { en: "CHF 40 per adult", de: "Fr. 40 pro erwachsene Person" },
       links: [{ label: { en: "eUmzugCH", de: "eUmzugCH" }, url: "https://www.eumzug.swiss" }],
-      source: `${SZ}/lebenslagen/einwohner-services/umziehen-melden/Zuzug-Innerkantonal.html`,
+      source: `${SZ}/lebenslagen/einwohner-services/umziehen-melden/zuzug-schweiz.html`,
     },
     {
       id: "move-from-abroad",
