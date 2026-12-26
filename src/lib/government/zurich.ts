@@ -189,6 +189,49 @@ function build() {
 const FILLER =
   /(?<!\p{L})(how|do|does|i|can|to|the|a|an|my|me|in|of|for|get|want|need|where|what|is|zurich|zürich|please|with|about|wie|kann|ich|einen|eine|ein|mein|meine|meinen|der|die|das|den|wo|was|ist|für|bitte|möchte|will|brauche|apply|order|meinem|muss|zu|zum|zur|there|should|this|that|have|has|was|am|i'm|got|yesterday|today|gestern|heute)(?!\p{L})/giu;
 
+/** The words of a text that name something: four letters are enough to know "driving" from "drive". */
+const namingWords = (text: string): string[] => [
+  ...new Set(
+    text
+      .replace(FILLER, " ")
+      .toLowerCase()
+      .split(/[^\p{L}]+/u)
+      .filter((w) => w.length > 2),
+  ),
+];
+const sameWord = (a: string, b: string): boolean =>
+  a === b ||
+  (Math.min(a.length, b.length) > 3 &&
+    Math.abs(a.length - b.length) < 4 &&
+    a.slice(0, 4) === b.slice(0, 4) &&
+    (a.startsWith(b.slice(0, -2)) || b.startsWith(a.slice(0, -2))));
+
+let vocabulary: { id: string; words: string[] }[] | null = null;
+/**
+ * The processes that share the most telling words with a sentence, for when no model could read it:
+ * a word few processes have counts for more. A guess, and shown as one.
+ */
+export function closestProcesses(question: string, limit = 3, atLeast = 1.5): string[] {
+  vocabulary ??= PROCESSES.map((p) => ({
+    id: p.id,
+    words: namingWords(`${p.title.en} ${p.title.de ?? ""} ${p.words ?? ""}`),
+  }));
+  const all = vocabulary;
+  const asked = namingWords(question.slice(0, 400)).flatMap((word) => {
+    const holds = all.filter((p) => p.words.some((w) => sameWord(w, word))).map((p) => p.id);
+    return holds.length ? [{ holds, weight: Math.log(all.length / holds.length) }] : [];
+  });
+  return all
+    .map(({ id }) => ({
+      id,
+      score: asked.reduce((sum, a) => sum + (a.holds.includes(id) ? a.weight : 0), 0),
+    }))
+    .filter((p) => p.score > atLeast)
+    .sort((a, b) => b.score - a.score)
+    .slice(0, limit)
+    .map((p) => p.id);
+}
+
 /** What a person typed, as tasks, services and offices; a query in English is read in German too. */
 export function findInZurich(typed: string, locale: string): GovernmentFound {
   searchers ??= build();

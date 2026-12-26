@@ -499,7 +499,8 @@ export const FAMILY: readonly Process[] = [
       ),
     ],
     services: ["85", "90"],
-    words: "death funeral burial cremation Tod gestorben Bestattung Beerdigung",
+    words:
+      "died dead passed away death funeral burial cremation Tod gestorben Bestattung Beerdigung",
     source: `${LIFE}/tod/vorgehen-todesfall.html`,
   },
   {

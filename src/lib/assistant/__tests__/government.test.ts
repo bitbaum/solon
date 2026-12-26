@@ -72,6 +72,7 @@ describe("what the assistant knows of Zürich's authorities", () => {
     const all = (q: string) => likelyDealings(q, "en").map((s) => s.href?.split("/").at(-1));
     expect(all("I'm moving to Zürich from Berlin next month")).toContain("move-from-abroad");
     expect(first("I want to vote")).toBe("vote");
+    expect(all("I want to vote")).not.toContain("paternity");
     expect(first("old sofa")).toBe("bulky-waste");
     expect(first("buy a gun")).toBe("weapon-permit");
     expect(first("petition")).toBe("petition");

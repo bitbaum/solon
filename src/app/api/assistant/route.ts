@@ -5,6 +5,7 @@ import { locales } from "@/i18n/routing";
 import { ABOUT, conversation, instructions } from "@/lib/assistant/answer";
 import type { AssistantEvent } from "@/lib/assistant/events";
 import {
+  closestDealings,
   dealingCards,
   GOVERNMENT_TOOLS,
   isGovernment,
@@ -57,6 +58,10 @@ const Body = z.object({
   locale: z.enum(locales).default("en"),
   ...modelChoiceFields,
 });
+
+/** Whether a look-up asked for this dealing by its id. */
+const names = (args: Record<string, unknown>, href = ""): boolean =>
+  JSON.stringify(args).includes(`"${href.split("/").at(-1)}"`);
 
 /**
  * The assistant on every page. It answers from the page the reader is on
@@ -198,15 +203,30 @@ export async function POST(req: Request) {
             government ? GOVERNMENT_TOOLS : tools.specs,
             government ? 1 : 2,
           );
+          /** What the reader's own words name, and, where nothing else was found, what they resemble. */
+          const named = government ? likelyDealings(question, locale) : [];
+          let guessed: KnownSource[] = [];
+          const withMore = (from: typeof run.sources, more: readonly KnownSource[]) => {
+            const all = [...from];
+            for (const s of more)
+              if (!all.some((x) => x.text === s.text)) all.push({ ...s, id: `F${all.length + 1}` });
+            return all;
+          };
           if (government) {
-            const found = [...run.sources];
-            for (const s of likelyDealings(question, locale))
-              if (!found.some((x) => x.text === s.text))
-                found.push({ ...s, id: `F${found.length + 1}` });
+            const found = withMore(run.sources, named);
             run =
               found.length > known.length || page.path !== ZURICH_PATH
                 ? { ...run, sources: found }
                 : await look(known, tools.specs, 1);
+          }
+          if (
+            page.path === ZURICH_PATH &&
+            run.sources.length === known.length &&
+            !files.length &&
+            !urgent(question, locale).length
+          ) {
+            guessed = closestDealings(question, locale);
+            run = { ...run, sources: withMore(run.sources, guessed) };
           }
           const { sources } = run;
           emit({
@@ -214,11 +234,18 @@ export async function POST(req: Request) {
             sources: sources.map((s) => (s.href ? { ...s, href: siteHref(s.href) } : s)),
           });
           emit({ type: "step", step: "write" });
-          // Help for someone being hurt first, then what was looked up, then the page.
+          // Help for someone being hurt first, then what both the model and the reader's words name,
+          // then either, then the page.
           // A letter the reader sent is answered by the dealing it was found to be about, or not at all.
           const looked = sources.slice(known.length);
+          const both = looked.filter(
+            (s) =>
+              named.some((n) => n.href === s.href) && run.steps.some((x) => names(x.args, s.href)),
+          );
           const plain = writtenOut(
-            files.length ? looked : [...urgent(question, locale), ...looked, ...known],
+            files.length
+              ? looked
+              : [...urgent(question, locale), ...both, ...named, ...looked, ...known],
             locale,
             permitsIn(asked),
           );
@@ -242,8 +269,12 @@ export async function POST(req: Request) {
             // The reader left: nobody to show anything to.
             if (signal.aborted) throw error;
             // No model wrote: what was found is still an answer worth showing.
-            const why = error instanceof Error ? error.message : "no model answered";
-            return { ok: false as const, problems: [why] };
+            console.warn(
+              "assistant: no model wrote:",
+              error instanceof Error ? error.message.slice(0, 500) : error,
+            );
+            // The reason is the provider's own words, with its account in them: it stays in the log.
+            return { ok: false as const, problems: ["no model answered"] };
           });
           if (answer.ok) {
             emit({
@@ -258,7 +289,11 @@ export async function POST(req: Request) {
           const why = answer.problems.join("; ").slice(0, 300);
           console.warn("assistant: answer refused:", why);
           if (plain) {
-            emit({ type: "written", ...plain, why });
+            emit(
+              guessed.length
+                ? { type: "closest", cards: plain.cards, why }
+                : { type: "written", ...plain, why },
+            );
             return;
           }
           const ids = nearest(sources, question, SHOWN_UNVERIFIED).map((s) => s.id);

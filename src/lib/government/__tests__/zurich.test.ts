@@ -5,6 +5,7 @@ import {
   everydayOffice,
   findInZurich,
   officeBySlug,
+  closestProcesses,
   officesByLevel,
   servicesByTopic,
   servicesOf,
@@ -133,5 +134,25 @@ describe("a letter to an office", () => {
     expect(mailtoFor("amt@example.ch", "Frage & Bitte", letter)).toContain(
       "subject=Frage%20%26%20Bitte",
     );
+  });
+});
+
+describe("the closest processes, for when no model reads the sentence", () => {
+  it.each([
+    ["i wanna start driving a car. i have status n.", "learner-permit"],
+    ["my mum died, what do I do", "death"],
+    ["can I get a dog", "dog"],
+    ["I can't pay my health insurance", "premium-reduction"],
+    ["how do I become swiss, 8 years here with a C permit", "naturalisation"],
+    ["I want to bring my wife and family here", "family-reunion"],
+    ["my landlord raised the rent", "rent-increase"],
+    ["schimmel in der wohnung, vermieter macht nichts", "home-defects"],
+    ["mein chef zahlt meinen lohn nicht", "wage-claim"],
+  ])("%s", (question, id) => {
+    expect(closestProcesses(question)).toContain(id);
+  });
+
+  it("guesses nothing where no word fits", () => {
+    expect(closestProcesses("zzqx qqq")).toEqual([]);
   });
 });
