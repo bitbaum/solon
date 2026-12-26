@@ -43,4 +43,17 @@ describe("what people ask, by place", () => {
     const likely = likelyDealings(question, "en", government).map((s) => s.href!.split("/").at(-1));
     expect(likely.length ? likely : closestProcesses(question, government)).toContain(id);
   });
+
+  // The first is shown at once, before any AI has read the question.
+  it.each([
+    ["liechtenstein", "I need to renew my passport, what does it cost?", "li-passport"],
+    ["liechtenstein", "extend my permit", "li-permit-renewal"],
+    ["switzerland", "I need to renew my passport", "ch-passport"],
+    ["zurich", "renew my passport", "passport"],
+    ["zurich", "extend my B permit", "residence-permit"],
+    ["zurich", "how to do my taxes", "tax-return"],
+  ])("%s: %s → %s first", (place, question, id) => {
+    const [first] = likelyDealings(question, "en", governmentOf(place)!);
+    expect(first?.href?.split("/").at(-1)).toBe(id);
+  });
 });

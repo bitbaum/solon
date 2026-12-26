@@ -69,7 +69,7 @@ export const RESIDENCE: readonly Process[] = [
       ),
     ],
     words:
-      "visa residence permit B permit L permit foreigner work permit renew Ausländerausweis B-Bewilligung verlängern",
+      "extend visa residence permit B permit L permit foreigner work permit renew Ausländerausweis B-Bewilligung verlängern",
     law: federal("142.20", "10", "33"),
     source: `${STAY}/aufenthalt-fuer-euefta-staatsangehoerige/auslaenderausweis-beantragen.html`,
   },
