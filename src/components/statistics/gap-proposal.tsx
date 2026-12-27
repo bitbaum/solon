@@ -1,4 +1,5 @@
 import type { Locale } from "@/i18n/routing";
+import { brand } from "@/lib/brand/brand";
 import { localized } from "@/lib/places/place-view";
 import type { Coverage, Office } from "@/lib/statistics/gaps";
 import type { StatisticsTranslator } from "./shared";
@@ -64,7 +65,7 @@ export default function GapProposal({
               </ul>
             </>
           )}
-          <p className="text-xs text-fg-tertiary">{t("gaps.proposalBy")}</p>
+          <p className="text-xs text-fg-tertiary">{t("gaps.proposalBy", { brand: brand.name })}</p>
         </div>
       )}
       {office && <OfficeContacts office={office} t={t} />}

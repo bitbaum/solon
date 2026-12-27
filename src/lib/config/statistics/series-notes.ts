@@ -330,8 +330,8 @@ export const SERIES_NOTES = defineSeriesNotes(
     },
     jobs("work.employed", { en: "", de: "" }),
     jobs("work.commuters_from_abroad", {
-      en: " The share is worked out by Solon from the office's two counts: people living abroad, divided by everyone employed.",
-      de: " Den Anteil rechnet Solon aus zwei Zählungen des Amtes: Personen mit Wohnsitz im Ausland, geteilt durch alle Beschäftigten.",
+      en: " The share is worked out here from the office's two counts: people living abroad, divided by everyone employed.",
+      de: " Der Anteil ist hier aus zwei Zählungen des Amtes gerechnet: Personen mit Wohnsitz im Ausland, geteilt durch alle Beschäftigten.",
     }),
     {
       source: LI_SERIES_KEY,
@@ -454,8 +454,8 @@ export const SERIES_NOTES = defineSeriesNotes(
     },
     cars("transport.cars", { en: "", de: "" }),
     cars("transport.electric_car_share", {
-      en: " The share is worked out by Solon from the office's two counts: electric cars, divided by all passenger cars.",
-      de: " Den Anteil rechnet Solon aus zwei Zählungen des Amtes: elektrische Personenwagen, geteilt durch alle Personenwagen.",
+      en: " The share is worked out here from the office's two counts: electric cars, divided by all passenger cars.",
+      de: " Der Anteil ist hier aus zwei Zählungen des Amtes gerechnet: elektrische Personenwagen, geteilt durch alle Personenwagen.",
     }),
   ],
   placesConfig,

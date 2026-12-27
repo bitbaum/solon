@@ -3000,7 +3000,7 @@
       "proposeBody": "Chiediamo al nostro ufficio di statistica di considerare la misura descritta in {url}, con gli elementi di accompagnamento e le salvaguardie ivi elencati.",
       "proposalTitle": "Come si potrebbe rilevare",
       "proposalWith": "Da aggiungere:",
-      "proposalBy": "Una proposta di Solon, da discutere; non è un giudizio sull'ufficio.",
+      "proposalBy": "Una proposta di {brand}, da discutere; non è un giudizio sull'ufficio.",
       "officeTitle": "A chi rivolgersi",
       "officePage": "Pagina dei contatti"
     },
@@ -3219,10 +3219,10 @@
       "report": "Avete visto una cifra che sembra sbagliata? Segnalatela con il pulsante «Feedback». Un errore confermato viene aggiunto all’elenco qui sopra e diventa un test."
     },
     "place": {
-      "metaDescription": "Tutte le statistiche di Solon su questo luogo ({place}): chi le pubblica, per quali anni, come si conta, i limiti e che cosa manca.",
+      "metaDescription": "Tutte le statistiche di {brand} su questo luogo ({place}): chi le pubblica, per quali anni, come si conta, i limiti e che cosa manca.",
       "title": "{place} nelle statistiche",
-      "intro": "{count, plural, one {# serie.} other {# serie.}} Ognuna indica chi la pubblica, gli anni coperti e quando Solon l'ha letta l'ultima volta. Aprendola si vede come si conta e quali sono i limiti.",
-      "introNone": "Solon non ha ancora nessuna serie per questo luogo: {place}. Ciò che manca è indicato sotto.",
+      "intro": "{count, plural, one {# serie.} other {# serie.}} Ognuna indica chi la pubblica, gli anni coperti e quando {brand} l'ha letta l'ultima volta. Aprendola si vede come si conta e quali sono i limiti.",
+      "introNone": "{brand} non ha ancora nessuna serie per questo luogo: {place}. Ciò che manca è indicato sotto.",
       "toGaps": "{count, plural, =0 {Che cosa manca} one {Che cosa manca: # misura} other {Che cosa manca: # misure}}",
       "back": "Altro su {place}",
       "rowHint": "{publisher} · {years} · letto il {date}",
@@ -3234,7 +3234,7 @@
       "openPublisher": "Le cifre dell'editore",
       "gapsTitle": "Che cosa manca",
       "gapsIntro": "Ciò che un altro paese pubblica e che qui ({place}) non è pubblicato o lo è solo in parte. Una lacuna non è una colpa: può dipendere da una scelta, da una legge o dai costi.",
-      "gapsNone": "Per questo luogo ({place}) non è ancora registrata nessuna lacuna. Vuol dire che Solon non ha guardato, non che non manchi nulla.",
+      "gapsNone": "Per questo luogo ({place}) non è ancora registrata nessuna lacuna. Vuol dire che {brand} non ha guardato, non che non manchi nulla.",
       "why": "Perché è importante",
       "now": "A che punto siamo",
       "elsewhere": "Dove è pubblicato",

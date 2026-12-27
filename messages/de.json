@@ -3000,7 +3000,7 @@
       "proposeBody": "Wir bitten unser statistisches Amt, das unter {url} beschriebene Mass zu prüfen, mit den dort genannten Begleitgrössen und Schutzvorkehrungen.",
       "proposalTitle": "Wie man es erheben könnte",
       "proposalWith": "Dazu gehört:",
-      "proposalBy": "Ein Vorschlag von Solon zur Diskussion, keine Aussage über das Amt.",
+      "proposalBy": "Ein Vorschlag von {brand} zur Diskussion, keine Aussage über das Amt.",
       "officeTitle": "Zuständige Stelle",
       "officePage": "Kontaktseite"
     },
@@ -3219,10 +3219,10 @@
       "report": "Eine Zahl gesehen, die falsch aussieht? Melden Sie sie über die Schaltfläche «Feedback». Ein bestätigter Fehler kommt in die Liste oben und wird zum Test."
     },
     "place": {
-      "metaDescription": "Alle Statistiken zu {place} auf Solon: wer sie veröffentlicht, für welche Jahre, wie gezählt wird, was sie begrenzt und was fehlt.",
+      "metaDescription": "Alle Statistiken zu {place} auf {brand}: wer sie veröffentlicht, für welche Jahre, wie gezählt wird, was sie begrenzt und was fehlt.",
       "title": "{place} in Statistiken",
-      "intro": "{count, plural, one {# Reihe.} other {# Reihen.}} Bei jeder steht, wer sie veröffentlicht, welche Jahre sie umfasst und wann Solon sie zuletzt gelesen hat. Beim Öffnen steht, wie gezählt wird und was die Zahl begrenzt.",
-      "introNone": "Solon hat noch keine Reihe zu {place}. Was bekanntermassen fehlt, steht unten.",
+      "intro": "{count, plural, one {# Reihe.} other {# Reihen.}} Bei jeder steht, wer sie veröffentlicht, welche Jahre sie umfasst und wann {brand} sie zuletzt gelesen hat. Beim Öffnen steht, wie gezählt wird und was die Zahl begrenzt.",
+      "introNone": "{brand} hat noch keine Reihe zu {place}. Was bekanntermassen fehlt, steht unten.",
       "toGaps": "{count, plural, =0 {Was fehlt} one {Was fehlt: # Statistik} other {Was fehlt: # Statistiken}}",
       "back": "Mehr über {place}",
       "rowHint": "{publisher} · {years} · gelesen am {date}",
@@ -3234,7 +3234,7 @@
       "openPublisher": "Die Zahlen des Herausgebers",
       "gapsTitle": "Was fehlt",
       "gapsIntro": "Was ein anderes Land veröffentlicht, {place} aber nicht oder nur zum Teil. Eine Lücke ist kein Vorwurf: Sie kann ein Entscheid, ein Gesetz oder eine Kostenfrage sein.",
-      "gapsNone": "Für {place} ist noch keine Lücke erfasst. Das heisst, dass Solon nicht nachgesehen hat, nicht dass nichts fehlt.",
+      "gapsNone": "Für {place} ist noch keine Lücke erfasst. Das heisst, dass {brand} nicht nachgesehen hat, nicht dass nichts fehlt.",
       "why": "Warum es wichtig ist",
       "now": "Stand heute",
       "elsewhere": "Wo es veröffentlicht wird",

@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import PlaceCatalogueView from "@/components/statistics/place-catalogue-view";
 import { toLocale } from "@/i18n/routing";
+import { brand } from "@/lib/brand/brand";
 import { placesConfig } from "@/lib/config/places";
 import { GAPS } from "@/lib/config/statistics/gaps";
 import { SERIES_NOTES } from "@/lib/config/statistics/series-notes";
@@ -45,7 +46,7 @@ export async function generateMetadata({ params }: { params: Params }) {
   const t = await getTranslations({ locale: found.locale, namespace: "Statistics" });
   return {
     title: t("place.title", { place: found.name }),
-    description: t("place.metaDescription", { place: found.name }),
+    description: t("place.metaDescription", { place: found.name, brand: brand.name }),
   };
 }
 

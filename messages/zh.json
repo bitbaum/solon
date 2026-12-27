@@ -3000,7 +3000,7 @@
       "proposeBody": "我们请求本国统计机构考虑{url}所述的指标，以及该处列出的配套内容和保障措施。",
       "proposalTitle": "可以如何收集",
       "proposalWith": "同时应提供：",
-      "proposalBy": "Solon 提出的建议，供讨论；并非对该机构的评价。",
+      "proposalBy": "{brand} 提出的建议，供讨论；并非对该机构的评价。",
       "officeTitle": "可以询问谁",
       "officePage": "联系页面"
     },
@@ -3219,10 +3219,10 @@
       "report": "看到看起来有误的数据？请通过“反馈”按钮告诉我们。经确认的错误会加入上方列表，并成为一项测试。"
     },
     "place": {
-      "metaDescription": "Solon 收录的关于{place}的全部统计：由谁发布、涵盖哪些年份、如何统计、有何局限，以及缺少什么。",
+      "metaDescription": "{brand} 收录的关于{place}的全部统计：由谁发布、涵盖哪些年份、如何统计、有何局限，以及缺少什么。",
       "title": "{place}的统计数据",
-      "intro": "{count, plural, other {# 个数列。}}每个数列都标明发布者、涵盖年份以及 Solon 最近一次读取的日期。打开即可查看统计方法和局限。",
-      "introNone": "Solon 尚无关于{place}的数列。已知缺少的内容列于下方。",
+      "intro": "{count, plural, other {# 个数列。}}每个数列都标明发布者、涵盖年份以及 {brand} 最近一次读取的日期。打开即可查看统计方法和局限。",
+      "introNone": "{brand} 尚无关于{place}的数列。已知缺少的内容列于下方。",
       "toGaps": "{count, plural, =0 {缺少什么} other {缺少什么：# 项}}",
       "back": "更多关于{place}",
       "rowHint": "{publisher} · {years} · 读取于{date}",
@@ -3234,7 +3234,7 @@
       "openPublisher": "发布者的数据",
       "gapsTitle": "缺少什么",
       "gapsIntro": "其他国家发布、而{place}没有发布或仅部分发布的统计。缺口并非过错：可能出于选择、法律或成本。",
-      "gapsNone": "尚未记录{place}的缺口。这表示 Solon 还没有查看，而不是什么都不缺。",
+      "gapsNone": "尚未记录{place}的缺口。这表示 {brand} 还没有查看，而不是什么都不缺。",
       "why": "为何重要",
       "now": "现状",
       "elsewhere": "哪里有发布",

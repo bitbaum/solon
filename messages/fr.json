@@ -3000,7 +3000,7 @@
       "proposeBody": "Nous demandons à notre office statistique d'examiner la mesure décrite à {url}, avec les éléments d'accompagnement et les garde-fous qui y sont listés.",
       "proposalTitle": "Comment on pourrait le collecter",
       "proposalWith": "À joindre:",
-      "proposalBy": "Une proposition de Solon, à discuter; ce n'est pas un jugement sur l'office.",
+      "proposalBy": "Une proposition de {brand}, à discuter; ce n'est pas un jugement sur l'office.",
       "officeTitle": "À qui s'adresser",
       "officePage": "Page de contact"
     },
@@ -3219,10 +3219,10 @@
       "report": "Vous avez vu un chiffre qui semble faux ? Dites-le-nous avec le bouton « Feedback ». Une erreur confirmée est ajoutée à la liste ci-dessus et devient un test."
     },
     "place": {
-      "metaDescription": "Toutes les statistiques sur ce lieu ({place}) dans Solon: qui les publie, pour quelles années, comment elles sont établies, leurs limites et ce qui manque.",
+      "metaDescription": "Toutes les statistiques sur ce lieu ({place}) dans {brand}: qui les publie, pour quelles années, comment elles sont établies, leurs limites et ce qui manque.",
       "title": "{place} en statistiques",
-      "intro": "{count, plural, one {# série.} other {# séries.}} Chacune indique qui la publie, les années couvertes et la date de la dernière lecture par Solon. Ouvrez-en une pour voir comment elle est établie et quelles sont ses limites.",
-      "introNone": "Solon n'a encore aucune série pour ce lieu: {place}. Ce qui manque est indiqué plus bas.",
+      "intro": "{count, plural, one {# série.} other {# séries.}} Chacune indique qui la publie, les années couvertes et la date de la dernière lecture par {brand}. Ouvrez-en une pour voir comment elle est établie et quelles sont ses limites.",
+      "introNone": "{brand} n'a encore aucune série pour ce lieu: {place}. Ce qui manque est indiqué plus bas.",
       "toGaps": "{count, plural, =0 {Ce qui manque} one {Ce qui manque: # mesure} other {Ce qui manque: # mesures}}",
       "back": "En savoir plus: {place}",
       "rowHint": "{publisher} · {years} · lu le {date}",
@@ -3234,7 +3234,7 @@
       "openPublisher": "Les chiffres de l'éditeur",
       "gapsTitle": "Ce qui manque",
       "gapsIntro": "Ce qu'un autre pays publie et qui n'est pas publié, ou seulement en partie, ici: {place}. Une lacune n'est pas une faute: elle peut tenir à un choix, à une loi ou au coût.",
-      "gapsNone": "Aucune lacune n'est encore notée pour ce lieu: {place}. Cela veut dire que Solon n'a pas regardé, pas que rien ne manque.",
+      "gapsNone": "Aucune lacune n'est encore notée pour ce lieu: {place}. Cela veut dire que {brand} n'a pas regardé, pas que rien ne manque.",
       "why": "Pourquoi c'est important",
       "now": "Où on en est",
       "elsewhere": "Où c'est publié",

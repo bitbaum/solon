@@ -2,6 +2,7 @@ import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
 import Disclosure from "@/components/ui/disclosure";
 import PageLayout from "@/components/ui/page-layout";
+import { brand } from "@/lib/brand/brand";
 import { UNITS } from "@/lib/config/places/units";
 import { cite } from "@/lib/i18n/config-catalog";
 import { placeHref } from "@/lib/places/place-href";
@@ -186,7 +187,11 @@ export default function PlaceCatalogueView({
     <PageLayout
       title={t("place.title", { place: name })}
       kicker={t("kicker")}
-      description={count > 0 ? t("place.intro", { count }) : t("place.introNone", { place: name })}
+      description={
+        count > 0
+          ? t("place.intro", { count, brand: brand.name })
+          : t("place.introNone", { place: name, brand: brand.name })
+      }
     >
       <div className="max-w-4xl space-y-10">
         <p className="flex flex-wrap gap-x-5 text-sm">
@@ -226,7 +231,7 @@ export default function PlaceCatalogueView({
             <p className="text-sm text-fg-secondary">
               {gaps.length > 0
                 ? t("place.gapsIntro", { place: name })
-                : t("place.gapsNone", { place: name })}
+                : t("place.gapsNone", { place: name, brand: brand.name })}
             </p>
           </div>
           {gaps.length > 0 && (

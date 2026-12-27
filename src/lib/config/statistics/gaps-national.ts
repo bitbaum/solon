@@ -4,6 +4,7 @@
  * office itself says; a proposal is Solon's own and says so. Written in English and in German,
  * the language of the places the lines are about.
  */
+import { brand } from "@/lib/brand/brand";
 import type { LocalizedText } from "@/lib/config/places/schema";
 
 const READ = "2026-12-27";
@@ -15,9 +16,8 @@ const ev = (publisher: string, url: string, expect: string[]) => ({
 });
 const country = (value: string) => ({ scheme: "iso_3166_1", value });
 
-const AUTHOR = "Solon's configuration (2026-12-27).";
-const PROPOSED =
-  "Solon's configuration (2026-12-27). A possibility stated for discussion; not a recommendation to the office and not a finding about it.";
+const AUTHOR = `${brand.name}'s configuration (2026-12-27).`;
+const PROPOSED = `${brand.name}'s configuration (2026-12-27). A possibility stated for discussion; not a recommendation to the office and not a finding about it.`;
 
 const LI_OFFICE = "li.amt-fuer-statistik";
 const LI_SOCIAL = "li.amt-fuer-soziale-dienste";

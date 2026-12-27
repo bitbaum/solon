@@ -3000,7 +3000,7 @@
       "proposeBody": "We ask our statistical office to consider the measure described at {url}, with the companions and safeguards listed there.",
       "proposalTitle": "How it could be collected",
       "proposalWith": "With it:",
-      "proposalBy": "A proposal by Solon, for discussion. It is not a finding about the office.",
+      "proposalBy": "A proposal by {brand}, for discussion. It is not a finding about the office.",
       "officeTitle": "Whom to ask",
       "officePage": "Contact page"
     },
@@ -3219,10 +3219,10 @@
       "report": "Seen a figure that looks wrong? Tell us with the Feedback button. A confirmed mistake is added to the list above and becomes a test."
     },
     "place": {
-      "metaDescription": "Every statistic Solon holds about {place}: who publishes it, for which years, how it is counted, what limits it, and what is missing.",
+      "metaDescription": "Every statistic {brand} holds about {place}: who publishes it, for which years, how it is counted, what limits it, and what is missing.",
       "title": "{place} in statistics",
-      "intro": "{count, plural, one {# series.} other {# series.}} Each says who publishes it, which years it covers and when Solon last read it. Open one to see how it is counted and what limits it.",
-      "introNone": "Solon holds no series for {place} yet. What is known to be missing is listed below.",
+      "intro": "{count, plural, one {# series.} other {# series.}} Each says who publishes it, which years it covers and when {brand} last read it. Open one to see how it is counted and what limits it.",
+      "introNone": "{brand} holds no series for {place} yet. What is known to be missing is listed below.",
       "toGaps": "{count, plural, =0 {What is missing} one {What is missing: # measure} other {What is missing: # measures}}",
       "back": "More about {place}",
       "rowHint": "{publisher} · {years} · read on {date}",
@@ -3234,7 +3234,7 @@
       "openPublisher": "The publisher's figures",
       "gapsTitle": "What is missing",
       "gapsIntro": "Measures that another country publishes and {place} does not, or only in part. A gap is not a fault: it can be a choice, a law or a question of cost.",
-      "gapsNone": "No gap is recorded for {place} yet. That means Solon has not looked, not that nothing is missing.",
+      "gapsNone": "No gap is recorded for {place} yet. That means {brand} has not looked, not that nothing is missing.",
       "why": "Why it matters",
       "now": "How it stands",
       "elsewhere": "Where it is published",
