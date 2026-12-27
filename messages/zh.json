@@ -1522,7 +1522,8 @@
       "trend": "自 {from} 起{label}",
       "source": "{publisher}，{year}",
       "highest": "{year} 年在 {count} 个国家中最高",
-      "lowest": "{year} 年在 {count} 个国家中最低"
+      "lowest": "{year} 年在 {count} 个国家中最低",
+      "all": "全部统计、来源及缺少的内容"
     },
     "change": {
       "title": "其法律如何修改",
@@ -2461,7 +2462,8 @@
       "placeSearch": "输入地点名称",
       "placeNone": "没有该名称且有数据的地点。",
       "placeFar": "与其他所有地点相差甚远。比较之前，请先确认该数据统计的内容。",
-      "placeFarOpen": "统计的内容"
+      "placeFarOpen": "统计的内容",
+      "placeOnly": "此处唯一有该数字的地点"
     },
     "metric": {
       "metaTitle": "{metric} · 统计",
@@ -2571,7 +2573,8 @@
       "plainTitle": "这意味着什么",
       "carefulTitle": "需注意",
       "eventsAllCount": "此指标的全部{count}个事件",
-      "versionsTitle": "{count, plural, other {这些年间法律有#个新版本}}"
+      "versionsTitle": "{count, plural, other {这些年间法律有#个新版本}}",
+      "publisherNational": "该数字由各国统计机构自行发布。定义依据欧盟统计局词汇表：{term}。"
     },
     "view": {
       "metaTitle": "已保存的视图 · {metric}",
@@ -2962,7 +2965,8 @@
         "published": "已发布",
         "restricted": "向研究人员提供",
         "not_collected": "未收集",
-        "barred_by_law": "法律禁止"
+        "barred_by_law": "法律禁止",
+        "partial": "部分发布"
       },
       "crossedWith": "交叉分类",
       "crossing": {
@@ -2993,7 +2997,12 @@
       "decides": "一个国家是否收集或发布某项指标，由其立法者和统计机构在宪法框架内决定。Solon 上的团体可以通过提案采取立场，或请求统计机构提供某项指标。",
       "propose": "提议一个立场",
       "proposeTitle": "关于衡量内容的立场：{topic}",
-      "proposeBody": "我们请求本国统计机构考虑{url}所述的指标，以及该处列出的配套内容和保障措施。"
+      "proposeBody": "我们请求本国统计机构考虑{url}所述的指标，以及该处列出的配套内容和保障措施。",
+      "proposalTitle": "可以如何收集",
+      "proposalWith": "同时应提供：",
+      "proposalBy": "Solon 提出的建议，供讨论；并非对该机构的评价。",
+      "officeTitle": "可以询问谁",
+      "officePage": "联系页面"
     },
     "why": {
       "metaTitle": "为何为每个地点提供法律和数字",
@@ -3208,6 +3217,28 @@
         "weak": "最薄弱的几行，是那些与相邻数据相比仍属合理的错误。只有不再相加吻合的总数或另一家发布机构才能发现它们，而目前只有部分数据具备其中之一。"
       },
       "report": "看到看起来有误的数据？请通过“反馈”按钮告诉我们。经确认的错误会加入上方列表，并成为一项测试。"
+    },
+    "place": {
+      "metaDescription": "Solon 收录的关于{place}的全部统计：由谁发布、涵盖哪些年份、如何统计、有何局限，以及缺少什么。",
+      "title": "{place}的统计数据",
+      "intro": "{count, plural, other {# 个数列。}}每个数列都标明发布者、涵盖年份以及 Solon 最近一次读取的日期。打开即可查看统计方法和局限。",
+      "introNone": "Solon 尚无关于{place}的数列。已知缺少的内容列于下方。",
+      "toGaps": "{count, plural, =0 {缺少什么} other {缺少什么：# 项}}",
+      "back": "更多关于{place}",
+      "rowHint": "{publisher} · {years} · 读取于{date}",
+      "provisional": "发布者将{year}年的数字标为初步或估计值。",
+      "methodology": "如何统计",
+      "reliability": "有何局限",
+      "noteSources": "查阅于：",
+      "openSeries": "所有年份的图表",
+      "openPublisher": "发布者的数据",
+      "gapsTitle": "缺少什么",
+      "gapsIntro": "其他国家发布、而{place}没有发布或仅部分发布的统计。缺口并非过错：可能出于选择、法律或成本。",
+      "gapsNone": "尚未记录{place}的缺口。这表示 Solon 还没有查看，而不是什么都不缺。",
+      "why": "为何重要",
+      "now": "现状",
+      "elsewhere": "哪里有发布",
+      "openGap": "比较所有地点"
     }
   },
   "Find": {

@@ -18,6 +18,7 @@ import {
   WORLD_BANK_KEY,
   WORLD_SUBDIVISIONS_KEY,
 } from "./world";
+import { LI_SERIES, LI_SERIES_KEY } from "./li-series";
 import { METRICS } from "./metrics";
 import { EUROSTAT_REGIONAL_PUBLISHER, REGIONAL_REQUESTS } from "./regional-metrics";
 import { UNITS } from "./units";
@@ -1151,6 +1152,27 @@ export const SOURCES: readonly SourceInput[] = [
         },
       ],
     },
+    packs: ["liechtenstein"],
+  },
+  {
+    // The office's own database, read table by table (li-series.ts). Its figures change through the
+    // year, a table at a time; a monthly read is ~40 small requests.
+    key: LI_SERIES_KEY,
+    publisher: "Amt für Statistik, Liechtenstein",
+    dataset: "eTab, statistical database of Liechtenstein",
+    homepage: "https://etab.llv.li/PXWeb/pxweb/de/eTab",
+    licence: "LicenseRef-li-official-act",
+    attribution: {
+      en: "Office of Statistics of Liechtenstein (Amt für Statistik), eTab",
+      de: "Amt für Statistik Liechtenstein, eTab",
+      fr: "Office de la statistique du Liechtenstein (Amt für Statistik), eTab",
+      it: "Ufficio di statistica del Liechtenstein (Amt für Statistik), eTab",
+      ru: "Статистическое управление Лихтенштейна (Amt für Statistik), eTab",
+    },
+    cadence: "0 4 20 * *",
+    adapter: "pxweb",
+    options: LI_SERIES.options,
+    pages: LI_SERIES.pages,
     packs: ["liechtenstein"],
   },
   {

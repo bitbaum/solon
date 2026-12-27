@@ -27,6 +27,8 @@ interface WorldRegionPageProps {
   hero: React.ReactNode;
   /** Its figures, where it has any (config: PROFILE_FIGURES). */
   figures?: readonly ProfileFigureView[];
+  /** The page that lists every series held for it, and what is missing. */
+  statisticsHref?: string | null;
   /** What changed in its law over the past year. */
   recent?: { total: number; changes: readonly RecentChange[] } | null;
   locale?: Locale;
@@ -46,6 +48,7 @@ export default function WorldRegionPage({
   profile,
   hero,
   figures = [],
+  statisticsHref = null,
   recent = null,
   locale = "en",
   t,
@@ -71,7 +74,13 @@ export default function WorldRegionPage({
           <PlaceRecentChanges recent={recent} law={law} place={name} locale={locale} t={t} />
         )}
 
-        <PlaceFigures figures={figures} place={name} locale={locale} t={t} />
+        <PlaceFigures
+          figures={figures}
+          place={name}
+          allHref={statisticsHref}
+          locale={locale}
+          t={t}
+        />
 
         {routesAlong(law).length > 0 && (
           <PlaceRoutes law={law} locale={locale} t={t} here={[name]} />

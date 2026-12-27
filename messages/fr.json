@@ -1522,7 +1522,8 @@
       "trend": "{label} depuis {from}",
       "source": "{publisher}, {year}",
       "highest": "Le plus élevé de {count} pays en {year}",
-      "lowest": "Le plus bas de {count} pays en {year}"
+      "lowest": "Le plus bas de {count} pays en {year}",
+      "all": "Toutes les statistiques, leurs sources et ce qui manque"
     },
     "change": {
       "title": "Comment son droit est modifié",
@@ -2461,7 +2462,8 @@
       "placeSearch": "Saisissez le nom d’un lieu",
       "placeNone": "Aucun lieu de ce nom n’a de chiffres ici.",
       "placeFar": "Loin de tous les autres lieux. Vérifiez ce que compte ce chiffre avant de le comparer.",
-      "placeFarOpen": "Ce qu’il compte"
+      "placeFarOpen": "Ce qu’il compte",
+      "placeOnly": "Le seul lieu avec ce chiffre ici"
     },
     "metric": {
       "metaTitle": "{metric} · Statistiques",
@@ -2571,7 +2573,8 @@
       "plainTitle": "Ce que cela veut dire",
       "carefulTitle": "Attention à",
       "eventsAllCount": "Les {count} événements pour cette mesure",
-      "versionsTitle": "{count, plural, one {# nouvelle version de la loi dans ces années} other {# nouvelles versions de la loi dans ces années}}"
+      "versionsTitle": "{count, plural, one {# nouvelle version de la loi dans ces années} other {# nouvelles versions de la loi dans ces années}}",
+      "publisherNational": "L'office statistique de chaque pays publie lui-même ce chiffre. La définition suit le glossaire d'Eurostat: {term}."
     },
     "view": {
       "metaTitle": "Vue enregistrée · {metric}",
@@ -2962,7 +2965,8 @@
         "published": "Publié",
         "restricted": "Accessible aux chercheurs",
         "not_collected": "Non collecté",
-        "barred_by_law": "Interdit par la loi"
+        "barred_by_law": "Interdit par la loi",
+        "partial": "Publié en partie"
       },
       "crossedWith": "Croisé avec",
       "crossing": {
@@ -2993,7 +2997,12 @@
       "decides": "C'est aux législateurs et à l'office d'un pays, dans le cadre de sa constitution, de décider s'il collecte ou publie une mesure. Un groupe sur Solon peut adopter une position, ou demander une mesure à un office, par une proposition.",
       "propose": "Proposer une position",
       "proposeTitle": "Position sur ce qui est mesuré : {topic}",
-      "proposeBody": "Nous demandons à notre office statistique d'examiner la mesure décrite à {url}, avec les éléments d'accompagnement et les garde-fous qui y sont listés."
+      "proposeBody": "Nous demandons à notre office statistique d'examiner la mesure décrite à {url}, avec les éléments d'accompagnement et les garde-fous qui y sont listés.",
+      "proposalTitle": "Comment on pourrait le collecter",
+      "proposalWith": "À joindre:",
+      "proposalBy": "Une proposition de Solon, à discuter; ce n'est pas un jugement sur l'office.",
+      "officeTitle": "À qui s'adresser",
+      "officePage": "Page de contact"
     },
     "why": {
       "metaTitle": "Pourquoi des lois et des chiffres, pour chaque lieu",
@@ -3208,6 +3217,28 @@
         "weak": "Les lignes les plus faibles sont les erreurs qui restent plausibles à côté de leurs voisins. Seul un total qui ne tombe plus juste ou un second éditeur peut les attraper, et seuls certains chiffres ont l’un ou l’autre pour l’instant."
       },
       "report": "Vous avez vu un chiffre qui semble faux ? Dites-le-nous avec le bouton « Feedback ». Une erreur confirmée est ajoutée à la liste ci-dessus et devient un test."
+    },
+    "place": {
+      "metaDescription": "Toutes les statistiques sur ce lieu ({place}) dans Solon: qui les publie, pour quelles années, comment elles sont établies, leurs limites et ce qui manque.",
+      "title": "{place} en statistiques",
+      "intro": "{count, plural, one {# série.} other {# séries.}} Chacune indique qui la publie, les années couvertes et la date de la dernière lecture par Solon. Ouvrez-en une pour voir comment elle est établie et quelles sont ses limites.",
+      "introNone": "Solon n'a encore aucune série pour ce lieu: {place}. Ce qui manque est indiqué plus bas.",
+      "toGaps": "{count, plural, =0 {Ce qui manque} one {Ce qui manque: # mesure} other {Ce qui manque: # mesures}}",
+      "back": "En savoir plus: {place}",
+      "rowHint": "{publisher} · {years} · lu le {date}",
+      "provisional": "L'éditeur indique que le chiffre de {year} est provisoire ou estimé.",
+      "methodology": "Comment c'est compté",
+      "reliability": "Ce qui en limite la portée",
+      "noteSources": "Lu dans:",
+      "openSeries": "Toutes les années, en graphique",
+      "openPublisher": "Les chiffres de l'éditeur",
+      "gapsTitle": "Ce qui manque",
+      "gapsIntro": "Ce qu'un autre pays publie et qui n'est pas publié, ou seulement en partie, ici: {place}. Une lacune n'est pas une faute: elle peut tenir à un choix, à une loi ou au coût.",
+      "gapsNone": "Aucune lacune n'est encore notée pour ce lieu: {place}. Cela veut dire que Solon n'a pas regardé, pas que rien ne manque.",
+      "why": "Pourquoi c'est important",
+      "now": "Où on en est",
+      "elsewhere": "Où c'est publié",
+      "openGap": "Comparer tous les lieux"
     }
   },
   "Find": {

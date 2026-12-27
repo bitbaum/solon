@@ -11,6 +11,7 @@ export default function Disclosure({
   open = false,
   id,
   className = "",
+  wide = false,
 }: {
   /**
    * On the summary, so a link to `#id` lands on the row and opens it (the
@@ -23,6 +24,8 @@ export default function Disclosure({
   children: React.ReactNode;
   open?: boolean;
   className?: string;
+  /** The title fills the row, for one that ends in a figure at the right edge. */
+  wide?: boolean;
 }) {
   return (
     <details
@@ -39,7 +42,7 @@ export default function Disclosure({
         >
           ›
         </span>
-        <span className="min-w-0">
+        <span className={wide ? "min-w-0 flex-1" : "min-w-0"}>
           <span className="block font-semibold text-fg-primary">{title}</span>
           {hint && <span className="block text-xs text-fg-tertiary">{hint}</span>}
         </span>

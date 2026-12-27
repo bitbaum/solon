@@ -88,6 +88,7 @@ export const withUnit = (value: number, unit: string, locale: string, digits = 1
 
 /** Where a place stands, said in words: the ends by name, the rest as a share of the others. */
 export function standingText(s: PlaceStanding, t: StatisticsTranslator): string {
+  if (s.of === 1) return t("index.placeOnly");
   if (s.of > 1 && s.rank === 1) return t("index.placeHighest", { of: s.of });
   if (s.of > 1 && s.above === 0) return t("index.placeLowest", { of: s.of });
   return t("index.placeAbove", { above: s.above, others: s.of - 1 });

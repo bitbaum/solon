@@ -12,10 +12,12 @@
  */
 import { writeFileSync } from "node:fs";
 import { BUDGET_DOCUMENTS } from "@/lib/config/budgets";
+import { LI_TAX_LAW } from "@/lib/config/places/li-tax-law";
 import { CONTESTS } from "@/lib/config/places/contested";
 import { GAPS } from "@/lib/config/statistics/gaps";
 import { METHODOLOGIES } from "@/lib/config/statistics/methodologies";
 import { STATISTIC_RECORDS } from "@/lib/config/statistics/records";
+import { SERIES_NOTES } from "@/lib/config/statistics/series-notes";
 import { collectEvidence, verifyEvidence } from "@/lib/statistics/verify-sources";
 
 async function main(): Promise<number> {
@@ -28,6 +30,12 @@ async function main(): Promise<number> {
     ),
     // The pages each responsible office's contact is read from: a changed address fails the check.
     ...GAPS.offices.map((o) => ({ key: `office:${o.key}`, body: o }) as never),
+    // The pages each held series' method and limits are read from.
+    ...SERIES_NOTES.map(
+      (n) => ({ key: `series:${n.source}:${n.metric ?? "*"}`, body: n }) as never,
+    ),
+    // The act the tax model's rates were copied from: an indexed tariff no longer says these amounts.
+    { key: "tax-law:li", body: LI_TAX_LAW } as never,
     // The words each side of a contested place is quoted in (design 2026-11-contested-law.md §4.3).
     ...CONTESTS.map((c) => ({ key: `contest:${c.place}`, body: c }) as never),
     // The budget laws budgets were read from (design 2026-11-budgets.md).

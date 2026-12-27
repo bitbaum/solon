@@ -74,7 +74,19 @@ describe("the national statistics sources", () => {
       placesConfig.sources.filter(
         (s) => s.adapter === adapter && JSON.stringify(s.options).includes(`"metric":"${metric}"`),
       );
-    for (const metric of placesConfig.metrics.filter((m) => m.statistic)) {
+    // A measure national offices publish has no reader of its own: any country's source may state
+    // it, each with the page it is checked on (`pages`), and at least one does.
+    const nationally = placesConfig.metrics.filter((m) => m.statistic?.series.read === "national");
+    for (const metric of nationally) {
+      const stating = placesConfig.sources.filter((s) => s.pages?.[metric.key]);
+      expect(stating.length, metric.key).toBeGreaterThan(0);
+      for (const s of stating) {
+        expect(readers(s.adapter, metric.key), `${s.key} ${metric.key}`).toContain(s);
+      }
+    }
+    for (const metric of placesConfig.metrics.filter(
+      (m) => m.statistic && !nationally.includes(m),
+    )) {
       expect(readers(metric.statistic!.series.read, metric.key), metric.key).toHaveLength(
         metric.retired ? 0 : 1,
       );

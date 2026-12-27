@@ -241,9 +241,11 @@ export const metricSchema = z.object({
            * statistic there is its metric alone; Eurostat's are built from the budget taxonomies
            * and, for a place's population, area and output, from regional-metrics.ts.
            * A figure is credited to this series where this adapter read it, else to the source
-           * that supplied it (a country's own statistics office).
+           * that supplied it (a country's own statistics office). `national` names no adapter: no
+           * one body reads it, so every figure is credited to its country's own office
+           * (national-metrics.ts), and `url` is the definition the offices' series are held to.
            */
-          read: z.enum(["worldbank_indicators", "oecd_sdmx", "eurostat_json"]),
+          read: z.enum(["worldbank_indicators", "oecd_sdmx", "eurostat_json", "national"]),
           /** The World Bank's database id for the series, when it is not the World Development Indicators (3: governance). */
           database: z.number().int().positive().optional(),
           /** What a published value is divided by to be stored: dollars kept in millions. */
@@ -292,6 +294,13 @@ export const sourceSchema = z.object({
   publisher: z.string().min(1),
   dataset: z.string().min(1),
   homepage: z.url(),
+  /**
+   * Where one dataset holds many series, each measure's own table: the publisher's code for it and
+   * its page for people, so a figure opens its table and not the publisher's front page.
+   */
+  pages: z
+    .record(metricKey, z.object({ code: z.string().min(1), page: z.url({ protocol: /^https$/ }) }))
+    .optional(),
   /** SPDX identifier; must be on the licence policy or the importer does not run. */
   licence: z.string().min(1),
   attribution: localizedTextSchema.optional(),

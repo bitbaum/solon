@@ -43,4 +43,42 @@ export const OFFICES = [
       },
     ],
   },
+  {
+    key: "li.amt-fuer-statistik",
+    place: { scheme: "iso_3166_1", value: "LI" },
+    name: "Amt für Statistik, Liechtenstein",
+    contacts: [
+      { kind: "page", value: "https://www.llv.li/de/landesverwaltung/amt-fuer-statistik" },
+      { kind: "email", value: "info.as@llv.li" },
+      { kind: "phone", value: "+423 236 68 76" },
+      { kind: "postal", value: "Äulestrasse 51 Postfach 684 9490 Vaduz" },
+    ],
+    evidence: [
+      {
+        publisher: "Amt für Statistik, Liechtenstein: Kontakt",
+        url: "https://www.llv.li/de/landesverwaltung/amt-fuer-statistik",
+        read: "2026-12-27",
+        expect: ["info.as@llv.li", "+423 236 68 76", "Äulestrasse 51 Postfach 684 9490 Vaduz"],
+      },
+    ],
+  },
+  {
+    key: "li.amt-fuer-soziale-dienste",
+    place: { scheme: "iso_3166_1", value: "LI" },
+    name: "Amt für Soziale Dienste, Liechtenstein",
+    contacts: [
+      { kind: "page", value: "https://www.llv.li/de/landesverwaltung/amt-fuer-soziale-dienste" },
+      { kind: "email", value: "info.asd@llv.li" },
+      { kind: "phone", value: "+423 236 72 72" },
+      { kind: "postal", value: "Postfach 684 9490 Vaduz" },
+    ],
+    evidence: [
+      {
+        publisher: "Amt für Soziale Dienste, Liechtenstein: Kontakt",
+        url: "https://www.llv.li/de/landesverwaltung/amt-fuer-soziale-dienste",
+        read: "2026-12-27",
+        expect: ["info.asd@llv.li", "+423 236 72 72", "Postfach 684 9490 Vaduz"],
+      },
+    ],
+  },
 ] as const;

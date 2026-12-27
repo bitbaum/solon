@@ -6,6 +6,7 @@
  * read is listed as unread.
  */
 import { defineGaps } from "@/lib/statistics/gaps";
+import { NATIONAL_COVERAGE, NATIONAL_TOPICS } from "./gaps-national";
 import { OFFICES } from "./offices";
 
 const READ = "2026-11-10";
@@ -122,6 +123,7 @@ export const GAPS = defineGaps({
       author:
         "Solon's configuration (version 1, 2026-11-10). Descriptive and not a recommendation to any office.",
     },
+    ...NATIONAL_TOPICS,
   ],
   coverage: [
     {
@@ -382,6 +384,7 @@ export const GAPS = defineGaps({
           "Solon's configuration (2026-11-11). A possibility stated for discussion; not a recommendation to the Office and not a finding about it.",
       },
     },
+    ...NATIONAL_COVERAGE,
   ],
   offices: OFFICES,
 });

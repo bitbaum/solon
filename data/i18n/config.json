@@ -7048,5 +7048,219 @@
     "zh": "政府总支出（百万欧元）",
     "ja": "政府支出の合計（百万ユーロ）",
     "ko": "정부 총지출(백만 유로)"
+  },
+  "National statistical offices": {
+    "de": "Nationale Statistikämter",
+    "fr": "Offices statistiques nationaux",
+    "it": "Uffici nazionali di statistica",
+    "ru": "Национальные статистические службы",
+    "zh": "各国统计机构",
+    "ja": "各国の統計局",
+    "ko": "각국 통계기관"
+  },
+  "Office of Statistics of Liechtenstein (Amt für Statistik), eTab": {
+    "zh": "列支敦士登统计局（Amt für Statistik），eTab",
+    "ja": "リヒテンシュタイン統計局（Amt für Statistik）、eTab",
+    "ko": "리히텐슈타인 통계청(Amt für Statistik), eTab"
+  },
+  "Population on 31 December": {
+    "zh": "12月31日人口",
+    "ja": "12月31日の人口",
+    "ko": "12월 31일 인구"
+  },
+  "Everyone who usually lives in the country on the last day of the year, as its statistical office counts them.": {
+    "zh": "一年最后一天通常居住在该国的所有人，按该国统计机构的统计。",
+    "ja": "年の最終日にその国に通常居住しているすべての人。その国の統計局の数え方による。",
+    "ko": "그해 마지막 날 그 나라에 통상 거주하는 모든 사람으로, 해당 통계기관이 집계한 수."
+  },
+  "Live births in a year": {
+    "zh": "一年内活产数",
+    "ja": "1年間の出生数",
+    "ko": "1년간 출생아 수"
+  },
+  "Children born alive during the year to residents of the country.": {
+    "zh": "当年由该国居民所生的活产婴儿。",
+    "ja": "その年に国内居住者から生きて生まれた子ども。",
+    "ko": "그해 그 나라 거주자에게서 살아서 태어난 아이."
+  },
+  "Deaths in a year": {
+    "zh": "一年内死亡数",
+    "ja": "1年間の死亡数",
+    "ko": "1년간 사망자 수"
+  },
+  "Residents of the country who died during the year, whatever the cause.": {
+    "zh": "当年死亡的该国居民，不论死因。",
+    "ja": "その年に死亡した国内居住者。死因は問わない。",
+    "ko": "원인과 관계없이 그해 사망한 그 나라 거주자."
+  },
+  "Net migration in a year": {
+    "zh": "一年内净迁移",
+    "ja": "1年間の純移動",
+    "ko": "1년간 순이동"
+  },
+  "People who moved into the country during the year minus people who moved out of it.": {
+    "zh": "当年迁入该国的人数减去迁出的人数。",
+    "ja": "その年に国内へ転入した人から国外へ転出した人を引いた数。",
+    "ko": "그해 그 나라로 들어온 사람에서 나간 사람을 뺀 수."
+  },
+  "Naturalisations in a year": {
+    "zh": "一年内入籍人数",
+    "ja": "1年間の国籍取得者数",
+    "ko": "1년간 귀화자 수"
+  },
+  "People who were granted the country's citizenship during the year, by any of the procedures its law offers.": {
+    "zh": "当年通过该国法律规定的任何程序获得该国国籍的人。",
+    "ja": "その年に、その国の法律が定めるいずれかの手続きで国籍を与えられた人。",
+    "ko": "그해 그 나라 법이 정한 절차 중 어느 하나로 국적을 받은 사람."
+  },
+  "People working in the country": {
+    "zh": "在该国工作的人数",
+    "ja": "国内で働く人",
+    "ko": "국내 취업자"
+  },
+  "People with a job in the country at the end of the year, full-time or part-time, wherever they live.": {
+    "zh": "年底在该国有工作的人，不论全职或兼职，也不论居住在哪里。",
+    "ja": "年末に国内で仕事に就いている人。フルタイムかパートタイムか、どこに住んでいるかは問わない。",
+    "ko": "연말에 그 나라에서 일자리가 있는 사람으로, 전일제·시간제와 거주지를 가리지 않는다."
+  },
+  "Workers who live abroad (share of all who work in the country)": {
+    "zh": "居住在国外的劳动者（占在该国工作者的比例）",
+    "ja": "国外に住む就業者（国内で働く人に占める割合）",
+    "ko": "국외 거주 취업자(국내 전체 취업자 중 비율)"
+  },
+  "Of everyone who works in the country, the share whose home is in another country.": {
+    "zh": "在该国工作的所有人中，家在另一个国家的人所占比例。",
+    "ja": "国内で働くすべての人のうち、住まいが他国にある人の割合。",
+    "ko": "그 나라에서 일하는 모든 사람 가운데 집이 다른 나라에 있는 사람의 비율."
+  },
+  "Registered unemployment (share of the labour force)": {
+    "zh": "登记失业率（占劳动力的比例）",
+    "ja": "登録失業率（労働力人口に占める割合）",
+    "ko": "등록 실업률(경제활동인구 중 비율)"
+  },
+  "People registered as unemployed with the public employment service, as a share of residents who work or are registered as unemployed; the average of the year's months.": {
+    "zh": "在公共就业服务机构登记失业的人，占工作或登记失业的居民的比例；为当年各月的平均值。",
+    "ja": "公共職業紹介機関に失業者として登録した人の、就業中または失業登録中の居住者に占める割合。その年の各月の平均。",
+    "ko": "공공 고용서비스에 실업자로 등록한 사람이 일하거나 실업 등록된 거주자에서 차지하는 비율로, 그해 각 달의 평균."
+  },
+  "Median gross monthly wage (Swiss francs)": {
+    "zh": "月总工资中位数（瑞士法郎）",
+    "ja": "月額総賃金の中央値（スイスフラン）",
+    "ko": "월 총임금 중앙값(스위스 프랑)"
+  },
+  "The gross monthly wage, counted as if full-time, that half of the employees in the country earn more than and half earn less than, in Swiss francs.": {
+    "zh": "按全职折算的月总工资：该国一半雇员高于此数，一半低于此数，以瑞士法郎计。",
+    "ja": "フルタイムに換算した月額総賃金。国内の雇用者の半数がこれより多く、半数がこれより少なく稼ぐ。スイスフラン建て。",
+    "ko": "전일제로 환산한 월 총임금으로, 그 나라 피고용자의 절반은 이보다 많이, 절반은 적게 번다. 스위스 프랑 기준."
+  },
+  "Gross domestic product (million Swiss francs)": {
+    "zh": "国内生产总值（百万瑞士法郎）",
+    "ja": "国内総生産（百万スイスフラン）",
+    "ko": "국내총생산(백만 스위스 프랑)"
+  },
+  "The value of everything produced in the country in a year, less what was used up to produce it, at that year's prices, in million Swiss francs.": {
+    "zh": "一年内该国生产的一切的价值，减去生产中消耗的部分，按当年价格计算，以百万瑞士法郎计。",
+    "ja": "1年間に国内で生産されたすべてのものの価値から、生産に使われた分を引いたもの。その年の価格による。百万スイスフラン。",
+    "ko": "1년 동안 그 나라에서 생산된 모든 것의 가치에서 생산에 쓰인 것을 뺀 값으로, 그해 가격 기준이며 단위는 백만 스위스 프랑."
+  },
+  "Direct exports of goods (million Swiss francs)": {
+    "zh": "货物直接出口（百万瑞士法郎）",
+    "ja": "財の直接輸出（百万スイスフラン）",
+    "ko": "상품 직접 수출(백만 스위스 프랑)"
+  },
+  "Goods declared at customs as leaving the country's customs territory in a year, in million Swiss francs. Services are not included, nor is trade inside a customs union the country belongs to.": {
+    "zh": "一年内在海关申报离开该国关税区的货物，以百万瑞士法郎计。不包括服务，也不包括该国所属关税同盟内部的贸易。",
+    "ja": "1年間にその国の関税地域を出るものとして税関に申告された財。百万スイスフラン。サービスと、その国が属する関税同盟内の取引は含まない。",
+    "ko": "1년 동안 그 나라 관세구역을 떠나는 것으로 세관에 신고된 상품으로, 단위는 백만 스위스 프랑. 서비스와 그 나라가 속한 관세동맹 내부 무역은 포함되지 않는다."
+  },
+  "Direct imports of goods (million Swiss francs)": {
+    "zh": "货物直接进口（百万瑞士法郎）",
+    "ja": "財の直接輸入（百万スイスフラン）",
+    "ko": "상품 직접 수입(백만 스위스 프랑)"
+  },
+  "Goods declared at customs as entering the country's customs territory in a year, in million Swiss francs. Services are not included, nor is trade inside a customs union the country belongs to.": {
+    "zh": "一年内在海关申报进入该国关税区的货物，以百万瑞士法郎计。不包括服务，也不包括该国所属关税同盟内部的贸易。",
+    "ja": "1年間にその国の関税地域に入るものとして税関に申告された財。百万スイスフラン。サービスと、その国が属する関税同盟内の取引は含まない。",
+    "ko": "1년 동안 그 나라 관세구역으로 들어오는 것으로 세관에 신고된 상품으로, 단위는 백만 스위스 프랑. 서비스와 그 나라가 속한 관세동맹 내부 무역은 포함되지 않는다."
+  },
+  "Health spending per person (Swiss francs)": {
+    "zh": "人均卫生支出（瑞士法郎）",
+    "ja": "1人当たり保健医療支出（スイスフラン）",
+    "ko": "1인당 보건 지출(스위스 프랑)"
+  },
+  "Everything spent in a year on health care for the country's residents, whoever pays (the state, insurers or patients), divided by the number of residents, in Swiss francs.": {
+    "zh": "一年内用于该国居民医疗保健的全部支出，不论由谁支付（国家、保险机构或患者），除以居民人数，以瑞士法郎计。",
+    "ja": "1年間に国内居住者の保健医療に使われたすべての支出を、誰が払うか（国、保険者、患者）を問わず居住者数で割ったもの。スイスフラン建て。",
+    "ko": "1년 동안 그 나라 거주자의 보건 의료에 쓰인 모든 지출을 누가 냈는지(국가, 보험자, 환자)와 관계없이 거주자 수로 나눈 값. 스위스 프랑 기준."
+  },
+  "Inequality of disposable income (Gini coefficient, 0 to 1)": {
+    "zh": "可支配收入不平等（基尼系数，0至1）",
+    "ja": "可処分所得の格差（ジニ係数、0〜1）",
+    "ko": "가처분소득 불평등(지니계수, 0~1)"
+  },
+  "How unevenly disposable household income, adjusted for household size, is spread over the residents: 0 if everyone had the same, 1 if one person had everything.": {
+    "zh": "按家庭规模调整后的家庭可支配收入在居民中分布的不均程度：人人相同为0，一人独占为1。",
+    "ja": "世帯規模で調整した世帯可処分所得が、居住者の間でどれほど不均等に分布しているか。全員が同じなら0、1人がすべてを持てば1。",
+    "ko": "가구 규모로 조정한 가구 가처분소득이 거주자 사이에 얼마나 고르지 않게 분포하는지를 나타낸다. 모두 같으면 0, 한 사람이 모두 가지면 1."
+  },
+  "Median disposable income a year, adjusted for household size (Swiss francs)": {
+    "zh": "年可支配收入中位数，按家庭规模调整（瑞士法郎）",
+    "ja": "年間可処分所得の中央値、世帯規模で調整（スイスフラン）",
+    "ko": "연간 가처분소득 중앙값, 가구 규모 조정(스위스 프랑)"
+  },
+  "What a household has left for spending and saving after taxes, social contributions and compulsory health insurance, adjusted for its size; half of the residents have more and half less, in Swiss francs a year.": {
+    "zh": "家庭在缴纳税款、社会保险费和强制医疗保险后可用于消费和储蓄的收入，按家庭规模调整；一半居民高于此数，一半低于此数，以每年瑞士法郎计。",
+    "ja": "税、社会保険料、強制健康保険を払った後に世帯が消費と貯蓄に使える額を、世帯規模で調整したもの。居住者の半数がこれより多く、半数がこれより少ない。年額、スイスフラン。",
+    "ko": "세금, 사회보험료, 의무 건강보험을 내고 가구가 소비와 저축에 쓸 수 있는 금액을 가구 규모로 조정한 값. 거주자의 절반은 이보다 많고 절반은 적다. 연간 스위스 프랑 기준."
+  },
+  "Net greenhouse gas emissions (thousand tonnes of CO₂ equivalent)": {
+    "zh": "温室气体净排放量（千吨二氧化碳当量）",
+    "ja": "温室効果ガスの純排出量（千トンCO₂換算）",
+    "ko": "온실가스 순배출량(천 톤 CO₂ 환산)"
+  },
+  "Greenhouse gases released in the country in a year, less what its forests and soils absorbed, every gas converted to the amount of carbon dioxide with the same warming effect.": {
+    "zh": "一年内在该国排放的温室气体，减去其森林和土壤吸收的量，各种气体均折算为具有相同增温效应的二氧化碳量。",
+    "ja": "1年間に国内で排出された温室効果ガスから、森林と土壌が吸収した分を引いたもの。各ガスは同じ温暖化効果を持つ二酸化炭素の量に換算。",
+    "ko": "1년 동안 그 나라에서 배출된 온실가스에서 숲과 토양이 흡수한 양을 뺀 값으로, 모든 기체를 같은 온난화 효과를 내는 이산화탄소 양으로 환산한다."
+  },
+  "Municipal waste per person (kg a year)": {
+    "zh": "人均城市垃圾（千克/年）",
+    "ja": "1人当たり都市ごみ（kg/年）",
+    "ko": "1인당 생활폐기물(kg/년)"
+  },
+  "Waste from households, and similar waste from businesses, collected in a year, recycled or not, divided by the number of residents.": {
+    "zh": "一年内收集的家庭垃圾和企业的类似垃圾，不论是否回收利用，除以居民人数。",
+    "ja": "1年間に収集された家庭ごみと事業所の同種のごみを、再利用の有無を問わず居住者数で割ったもの。",
+    "ko": "1년 동안 수거된 가정 폐기물과 사업장의 유사 폐기물을 재활용 여부와 관계없이 거주자 수로 나눈 값."
+  },
+  "Energy used per person (megawatt hours a year)": {
+    "zh": "人均能源使用量（兆瓦时/年）",
+    "ja": "1人当たりエネルギー使用量（MWh/年）",
+    "ko": "1인당 에너지 사용량(MWh/년)"
+  },
+  "All energy used or sold for use in the country in a year, from electricity to heating oil and petrol, divided by the number of residents.": {
+    "zh": "一年内在该国使用或为使用而出售的全部能源，从电力到取暖油和汽油，除以居民人数。",
+    "ja": "1年間に国内で使われた、または使用のために販売されたすべてのエネルギー（電力から灯油、ガソリンまで）を居住者数で割ったもの。",
+    "ko": "1년 동안 그 나라에서 사용되거나 사용 목적으로 판매된 모든 에너지(전기부터 난방유, 휘발유까지)를 거주자 수로 나눈 값."
+  },
+  "Registered passenger cars": {
+    "zh": "登记的乘用车",
+    "ja": "登録乗用車数",
+    "ko": "등록 승용차"
+  },
+  "Passenger cars registered in the country on the office's counting day in that year.": {
+    "zh": "当年统计机构清点日在该国登记的乘用车。",
+    "ja": "その年の統計局の集計日に国内で登録されていた乗用車。",
+    "ko": "그해 통계기관의 집계일에 그 나라에 등록된 승용차."
+  },
+  "Fully electric cars (share of registered passenger cars)": {
+    "zh": "纯电动汽车（占登记乘用车的比例）",
+    "ja": "完全電気自動車（登録乗用車に占める割合）",
+    "ko": "순수 전기차(등록 승용차 중 비율)"
+  },
+  "Of all passenger cars registered in the country, the share that run on electricity alone. Hybrids are not counted.": {
+    "zh": "在该国登记的所有乘用车中，仅靠电力行驶的比例。不计混合动力车。",
+    "ja": "国内で登録されたすべての乗用車のうち、電気だけで走る車の割合。ハイブリッド車は含まない。",
+    "ko": "그 나라에 등록된 모든 승용차 가운데 전기만으로 달리는 차의 비율. 하이브리드는 포함하지 않는다."
   }
 }

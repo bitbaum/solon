@@ -53,5 +53,8 @@ export function figureSource(
   if (series && (!source || source.adapter === series.read)) {
     return { publisher: series.publisher, page: seriesPageFor(metric, placeCode) };
   }
-  return { publisher: source?.publisher ?? sourceKey, page: source?.homepage ?? "" };
+  return {
+    publisher: source?.publisher ?? sourceKey,
+    page: source?.pages?.[metric.key]?.page ?? source?.homepage ?? "",
+  };
 }
