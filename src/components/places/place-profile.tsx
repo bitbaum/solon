@@ -43,6 +43,8 @@ interface PlaceProfileProps {
   hero: React.ReactNode;
   /** Its figures, where it has any (config: PROFILE_FIGURES). */
   figures?: readonly ProfileFigureView[];
+  /** The page that lists every series held for it, and what is missing. */
+  statisticsHref?: string | null;
   /** What changed in its law over the past year. */
   recent?: { total: number; changes: readonly RecentChange[] } | null;
   /** Its own figures among its peers and how it voted, where it has any. */
@@ -93,6 +95,7 @@ export default function PlaceProfile({
   profile = null,
   hero,
   figures = [],
+  statisticsHref = null,
   recent = null,
   local = null,
   people = null,
@@ -163,7 +166,13 @@ export default function PlaceProfile({
           <PlaceRecentChanges recent={recent} law={law} place={view.name} locale={locale} t={t} />
         )}
 
-        <PlaceFigures figures={figures} place={view.name} locale={locale} t={t} />
+        <PlaceFigures
+          figures={figures}
+          place={view.name}
+          allHref={statisticsHref}
+          locale={locale}
+          t={t}
+        />
 
         {local}
 

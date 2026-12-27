@@ -24,7 +24,40 @@ export const STATISTIC_THEMES: readonly StatisticTheme[] = [
       it: "Popolazione, territorio ed economia",
       ru: "Население, территория и экономика",
     },
-    prefixes: ["population.", "geography.", "economy.gdp", "economy.unemployment"],
+    prefixes: ["population.", "geography.", "economy.gdp", "economy.unemployment", "trade."],
+  },
+  {
+    key: "work",
+    label: {
+      en: "Work and income",
+      de: "Arbeit und Einkommen",
+      fr: "Travail et revenus",
+      it: "Lavoro e redditi",
+      ru: "Работа и доходы",
+    },
+    prefixes: ["work.", "income."],
+  },
+  {
+    key: "health",
+    label: {
+      en: "Health",
+      de: "Gesundheit",
+      fr: "Santé",
+      it: "Salute",
+      ru: "Здоровье",
+    },
+    prefixes: ["health."],
+  },
+  {
+    key: "environment",
+    label: {
+      en: "Environment, energy and transport",
+      de: "Umwelt, Energie und Verkehr",
+      fr: "Environnement, énergie et transports",
+      it: "Ambiente, energia e trasporti",
+      ru: "Экология, энергия и транспорт",
+    },
+    prefixes: ["environment.", "energy.", "transport."],
   },
   {
     key: "size",

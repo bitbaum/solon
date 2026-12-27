@@ -456,10 +456,12 @@ export default function MetricView(props: MetricViewProps) {
             )}
             <li className="flex flex-wrap items-center gap-x-3 px-4 py-2 text-fg-secondary">
               <span className="wrap-anywhere">
-                {t("metric.publisher", {
-                  publisher: cite(statistic.series.publisher, locale),
-                  code: statistic.series.code,
-                })}
+                {statistic.series.read === "national"
+                  ? t("metric.publisherNational", { term: statistic.series.code })
+                  : t("metric.publisher", {
+                      publisher: cite(statistic.series.publisher, locale),
+                      code: statistic.series.code,
+                    })}
               </span>
               <a
                 href={statistic.series.url}

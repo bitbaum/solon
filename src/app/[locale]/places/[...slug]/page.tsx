@@ -46,6 +46,8 @@ import { hyphenated } from "@/lib/places/world-slug-redirects";
 import PlaceResidents from "@/components/people/place-residents";
 import { peopleOfPlace } from "@/lib/people/store";
 import { countryPlaceId, loadProfileFigures } from "@/lib/places/profile-figures";
+import { GAPS } from "@/lib/config/statistics/gaps";
+import { catalogueHrefFor } from "@/lib/statistics/place-catalogue";
 import { recentChanges } from "@/lib/law/recent";
 import { WORLD_PACK } from "@/lib/config/places/countries/world";
 import PlaceCommuneData from "@/components/places/place-commune-data";
@@ -195,6 +197,7 @@ export default async function PlacePage({ params }: { params: Params }) {
       numbers.length > 0 || votes.length > 0
         ? ((await placeLabels(db, placesConfig, [view.id], locale)).get(view.id)?.code ?? null)
         : null;
+    const figures = await loadProfileFigures(db, placesConfig, view.id, locale);
     return (
       <PlaceProfile
         view={view}
@@ -204,7 +207,11 @@ export default async function PlacePage({ params }: { params: Params }) {
         budget={budget}
         profile={profile}
         hero={hero}
-        figures={await loadProfileFigures(db, placesConfig, view.id, locale)}
+        figures={figures}
+        statisticsHref={catalogueHrefFor(view.refs, {
+          hasFigures: figures.length > 0,
+          coverage: GAPS.coverage,
+        })}
         recent={await recentChanges(
           db,
           law.map((a) => a.key),
@@ -296,6 +303,7 @@ export default async function PlacePage({ params }: { params: Params }) {
       LAW_AUTHORITIES.some((a) => a.key === region.slug)
       ? await loadPlaceLaw(db, [region.slug], locale)
       : [];
+  const figures = await figuresOfRegion(region.code, locale);
   return (
     <WorldRegionPage
       name={name}
@@ -303,7 +311,11 @@ export default async function PlacePage({ params }: { params: Params }) {
       budget={await budgetLink(region, locale)}
       law={law}
       profile={profile}
-      figures={await figuresOfRegion(region.code, locale)}
+      figures={figures}
+      statisticsHref={catalogueHrefFor(region.code ? [`iso_3166_1:${region.code}`] : [], {
+        hasFigures: figures.length > 0,
+        coverage: GAPS.coverage,
+      })}
       recent={await recentChanges(
         db,
         law.map((a) => a.key),

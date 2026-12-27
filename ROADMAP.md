@@ -431,10 +431,17 @@ Changing the law
       with the people who will receive it (a decision for them, not for Solon)
 
 Statistics
-- [ ] A named list of series for Liechtenstein, each with its publisher and date. The World Bank's
-      series are read by the box's hourly worker again since 2026-12-01 (its API refused the box
-      from 2026-11-10, and the GitHub runner that read it instead stopped on 2026-11-15)
-- [ ] The tax model's rates read against the published tariff, with the article
+- [x] A named list of series for Liechtenstein, each with its publisher and date: `/statistics/place/li`
+      names each one's publisher and page, its years, the day it was last read, how it is counted and
+      what limits it. Twenty come from the Amt für Statistik's own database, two from tables it
+      publishes, the rest from the World Bank. The same page serves every place. Checks: `src/lib/statistics/__tests__/place-catalogue.test.ts`
+      loads the office's recorded answers through the importer and reads the list back;
+      `series-notes.test.ts` fails when a statistic has no publisher, page or note; the weekly
+      `pnpm run statistics:verify` reads every cited page again
+- [x] What Liechtenstein does not publish, or only in part, on the same page: why it matters, which
+      countries publish it, how it could be collected and whom to ask. Check: `gaps.test.ts`
+- [x] The tax model's rates read against the published tariff, with the article (SteG art. 5, 19
+      and 75). Check: `src/lib/config/places/__tests__/li-tax-law.test.ts`
 
 Keeping it true
 - [ ] The weekly sync demonstrably reads the nation and every commune, and a failure is reported,
@@ -735,6 +742,15 @@ payments; until then there is a waiting list.
 
 Import bank statements (camt.053) so every payment is matched against the
 decision that allowed it, for groups whose money is in a bank.
+
+### More of Liechtenstein's statistics {#li-statistics-more}
+
+The Amt für Statistik's database holds far more than the twenty series Solon reads. Next, when
+someone needs them: figures for each commune (population, homes, cars), the share of residents with
+another citizenship, turnout at elections and votes, tourism, education and rents. The two files
+still kept by hand (`fiscal-ratio.csv`, `government-expenditure.csv`) hold figures the same database
+publishes, so the reader could take them over. The notes and gaps are written in English and German;
+the other languages show the English.
 
 ### Deliberation
 

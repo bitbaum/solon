@@ -1522,7 +1522,8 @@
       "trend": "{from}以降の{label}",
       "source": "{publisher}、{year}年",
       "highest": "{year}年、{count}か国中で最も高い",
-      "lowest": "{year}年、{count}か国中で最も低い"
+      "lowest": "{year}年、{count}か国中で最も低い",
+      "all": "すべての統計、出典、欠けているもの"
     },
     "change": {
       "title": "法令の改正方法",
@@ -2461,7 +2462,8 @@
       "placeSearch": "場所の名前を入力",
       "placeNone": "その名前で数値のある場所はありません。",
       "placeFar": "ほかのどの場所からも大きく離れています。比べる前に、この数値が何を数えているかを確かめてください。",
-      "placeFarOpen": "数えているもの"
+      "placeFarOpen": "数えているもの",
+      "placeOnly": "ここでこの数値がある唯一の場所"
     },
     "metric": {
       "metaTitle": "{metric} · 統計",
@@ -2571,7 +2573,8 @@
       "plainTitle": "これが意味すること",
       "carefulTitle": "注意点",
       "eventsAllCount": "この指標に関する全{count}件の出来事",
-      "versionsTitle": "{count, plural, other {この期間の法律の新しい版：#件}}"
+      "versionsTitle": "{count, plural, other {この期間の法律の新しい版：#件}}",
+      "publisherNational": "この数値は各国の統計局が公表しています。定義はEurostatの用語集によります：{term}。"
     },
     "view": {
       "metaTitle": "保存した表示 · {metric}",
@@ -2962,7 +2965,8 @@
         "published": "公表",
         "restricted": "研究者が利用可能",
         "not_collected": "収集していない",
-        "barred_by_law": "法令で禁止"
+        "barred_by_law": "法令で禁止",
+        "partial": "一部公表"
       },
       "crossedWith": "掛け合わせ",
       "crossing": {
@@ -2993,7 +2997,12 @@
       "decides": "ある国がある指標を収集または公表するかどうかは、その国の憲法の範囲内で、立法者と統計機関が決めることです。Solon上のグループは、提案によって立場を採択したり、機関に指標を求めたりすることができます。",
       "propose": "立場を提案する",
       "proposeTitle": "何を測るかについての立場：{topic}",
-      "proposeBody": "私たちは統計機関に対し、{url}に記載された指標を、そこに示された付随事項と安全策とともに検討するよう求めます。"
+      "proposeBody": "私たちは統計機関に対し、{url}に記載された指標を、そこに示された付随事項と安全策とともに検討するよう求めます。",
+      "proposalTitle": "どう集められるか",
+      "proposalWith": "併せて示すもの：",
+      "proposalBy": "議論のための{brand}の提案であり、機関への評価ではありません。",
+      "officeTitle": "問い合わせ先",
+      "officePage": "連絡先ページ"
     },
     "why": {
       "metaTitle": "なぜ場所ごとに法令と数字なのか",
@@ -3208,6 +3217,28 @@
         "weak": "最も弱いのは、前後の値と比べてもっともらしいままの誤りです。それを見つけられるのは、合計が一致しなくなる場合か別の公表元がある場合だけで、そのどちらかがある数値はまだ一部に限られます。"
       },
       "report": "誤っているように見える数値を見つけましたか？「フィードバック」ボタンからお知らせください。確認された誤りは上の一覧に追加され、テストになります。"
+    },
+    "place": {
+      "metaDescription": "{brand}が持つ{place}の統計のすべて：公表元、対象年、数え方、限界、そして欠けているもの。",
+      "title": "統計で見る{place}",
+      "intro": "{count, plural, other {#系列。}}それぞれに公表元、対象年、{brand}が最後に読んだ日を示しています。開くと、数え方と限界がわかります。",
+      "introNone": "{brand}には{place}の系列がまだありません。欠けているとわかっているものを下に示します。",
+      "toGaps": "{count, plural, =0 {欠けているもの} other {欠けているもの：#件}}",
+      "back": "{place}について詳しく",
+      "rowHint": "{publisher} · {years} · {date}に確認",
+      "provisional": "公表元は{year}年の値を暫定値または推計値としています。",
+      "methodology": "数え方",
+      "reliability": "限界",
+      "noteSources": "参照元：",
+      "openSeries": "全年のグラフ",
+      "openPublisher": "公表元の数値",
+      "gapsTitle": "欠けているもの",
+      "gapsIntro": "他の国が公表していて、{place}では公表されていないか、一部しか公表されていない統計です。欠落は落ち度ではありません。選択、法律、費用が理由のこともあります。",
+      "gapsNone": "{place}の欠落はまだ記録されていません。{brand}がまだ調べていないという意味で、何も欠けていないという意味ではありません。",
+      "why": "なぜ重要か",
+      "now": "現状",
+      "elsewhere": "公表している国",
+      "openGap": "すべての場所を比べる"
     }
   },
   "Find": {

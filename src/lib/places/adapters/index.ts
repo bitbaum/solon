@@ -7,6 +7,7 @@ import { eurostatJsonAdapter } from "./eurostat-json";
 import { fixtureAdapter } from "./fixture";
 import { geojsonTiersAdapter } from "./geojson-tiers";
 import { oecdSdmxAdapter } from "./oecd-sdmx";
+import { pxwebAdapter } from "./pxweb";
 import { shapefileAreasAdapter } from "./shapefile-areas";
 import type { Adapter } from "./types";
 import { worldbankIndicatorsAdapter } from "./worldbank-indicators";
@@ -27,6 +28,7 @@ export const ADAPTERS: ReadonlyMap<string, Adapter> = new Map(
     worldbankIndicatorsAdapter,
     oecdSdmxAdapter,
     eurostatJsonAdapter,
+    pxwebAdapter,
   ].map((adapter) => [adapter.key, adapter as Adapter]),
 );
 

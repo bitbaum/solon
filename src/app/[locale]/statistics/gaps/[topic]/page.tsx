@@ -41,6 +41,7 @@ export default async function GapsTopicPage({ params }: { params: Params }) {
     <GapsTopic
       topic={topic}
       coverage={GAPS.coverage}
+      offices={GAPS.offices}
       solonPlaces={solonPlaceIds()}
       locale={locale}
       selfUrl={selfUrl}

@@ -1522,7 +1522,8 @@
       "trend": "{label} seit {from}",
       "source": "{publisher}, {year}",
       "highest": "Höchster Wert von {count} Ländern im Jahr {year}",
-      "lowest": "Tiefster Wert von {count} Ländern im Jahr {year}"
+      "lowest": "Tiefster Wert von {count} Ländern im Jahr {year}",
+      "all": "Alle Statistiken, ihre Quellen und was fehlt"
     },
     "change": {
       "title": "Wie sein Recht geändert wird",
@@ -2461,7 +2462,8 @@
       "placeSearch": "Name eines Ortes eingeben",
       "placeNone": "Kein Ort dieses Namens hat hier Zahlen.",
       "placeFar": "Weit weg von allen anderen Orten. Prüfen Sie, was die Zahl zählt, bevor Sie sie vergleichen.",
-      "placeFarOpen": "Was sie zählt"
+      "placeFarOpen": "Was sie zählt",
+      "placeOnly": "Der einzige Ort mit dieser Zahl hier"
     },
     "metric": {
       "metaTitle": "{metric} · Statistik",
@@ -2571,7 +2573,8 @@
       "plainTitle": "Was das heisst",
       "carefulTitle": "Vorsicht bei",
       "eventsAllCount": "Alle {count} Ereignisse zu dieser Kennzahl",
-      "versionsTitle": "{count, plural, one {# neue Fassung des Gesetzes in diesen Jahren} other {# neue Fassungen des Gesetzes in diesen Jahren}}"
+      "versionsTitle": "{count, plural, one {# neue Fassung des Gesetzes in diesen Jahren} other {# neue Fassungen des Gesetzes in diesen Jahren}}",
+      "publisherNational": "Das Statistikamt jedes Landes veröffentlicht diese Zahl selbst. Die Definition folgt dem Glossar von Eurostat: {term}."
     },
     "view": {
       "metaTitle": "Gespeicherte Ansicht · {metric}",
@@ -2962,7 +2965,8 @@
         "published": "Veröffentlicht",
         "restricted": "Für Forschende zugänglich",
         "not_collected": "Nicht erhoben",
-        "barred_by_law": "Gesetzlich untersagt"
+        "barred_by_law": "Gesetzlich untersagt",
+        "partial": "Teilweise veröffentlicht"
       },
       "crossedWith": "Aufgeschlüsselt nach",
       "crossing": {
@@ -2993,7 +2997,12 @@
       "decides": "Ob ein Land ein Mass erhebt oder veröffentlicht, entscheiden seine Gesetzgeber und sein Amt im Rahmen seiner Verfassung. Eine Gruppe auf Solon kann per Antrag eine Haltung beschliessen oder ein Amt um ein Mass bitten.",
       "propose": "Eine Haltung vorschlagen",
       "proposeTitle": "Haltung zu dem, was gemessen wird: {topic}",
-      "proposeBody": "Wir bitten unser statistisches Amt, das unter {url} beschriebene Mass zu prüfen, mit den dort genannten Begleitgrössen und Schutzvorkehrungen."
+      "proposeBody": "Wir bitten unser statistisches Amt, das unter {url} beschriebene Mass zu prüfen, mit den dort genannten Begleitgrössen und Schutzvorkehrungen.",
+      "proposalTitle": "Wie man es erheben könnte",
+      "proposalWith": "Dazu gehört:",
+      "proposalBy": "Ein Vorschlag von {brand} zur Diskussion, keine Aussage über das Amt.",
+      "officeTitle": "Zuständige Stelle",
+      "officePage": "Kontaktseite"
     },
     "why": {
       "metaTitle": "Warum Gesetze und Zahlen, für jeden Ort",
@@ -3208,6 +3217,28 @@
         "weak": "Die schwächsten Zeilen sind Fehler, die neben ihren Nachbarn plausibel bleiben. Nur ein Total, das nicht mehr aufgeht, oder ein zweiter Herausgeber kann sie finden, und erst einige Zahlen haben eines von beiden."
       },
       "report": "Eine Zahl gesehen, die falsch aussieht? Melden Sie sie über die Schaltfläche «Feedback». Ein bestätigter Fehler kommt in die Liste oben und wird zum Test."
+    },
+    "place": {
+      "metaDescription": "Alle Statistiken zu {place} auf {brand}: wer sie veröffentlicht, für welche Jahre, wie gezählt wird, was sie begrenzt und was fehlt.",
+      "title": "{place} in Statistiken",
+      "intro": "{count, plural, one {# Reihe.} other {# Reihen.}} Bei jeder steht, wer sie veröffentlicht, welche Jahre sie umfasst und wann {brand} sie zuletzt gelesen hat. Beim Öffnen steht, wie gezählt wird und was die Zahl begrenzt.",
+      "introNone": "{brand} hat noch keine Reihe zu {place}. Was bekanntermassen fehlt, steht unten.",
+      "toGaps": "{count, plural, =0 {Was fehlt} one {Was fehlt: # Statistik} other {Was fehlt: # Statistiken}}",
+      "back": "Mehr über {place}",
+      "rowHint": "{publisher} · {years} · gelesen am {date}",
+      "provisional": "Der Herausgeber bezeichnet die Zahl für {year} als provisorisch oder geschätzt.",
+      "methodology": "Wie gezählt wird",
+      "reliability": "Was die Zahl begrenzt",
+      "noteSources": "Nachgelesen in:",
+      "openSeries": "Alle Jahre als Diagramm",
+      "openPublisher": "Die Zahlen des Herausgebers",
+      "gapsTitle": "Was fehlt",
+      "gapsIntro": "Was ein anderes Land veröffentlicht, {place} aber nicht oder nur zum Teil. Eine Lücke ist kein Vorwurf: Sie kann ein Entscheid, ein Gesetz oder eine Kostenfrage sein.",
+      "gapsNone": "Für {place} ist noch keine Lücke erfasst. Das heisst, dass {brand} nicht nachgesehen hat, nicht dass nichts fehlt.",
+      "why": "Warum es wichtig ist",
+      "now": "Stand heute",
+      "elsewhere": "Wo es veröffentlicht wird",
+      "openGap": "Alle Orte vergleichen"
     }
   },
   "Find": {

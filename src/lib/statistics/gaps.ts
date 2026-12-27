@@ -22,6 +22,8 @@ export const COVERAGE_STATUSES = [
   "published",
   /** Collected, available only to approved researchers or on request. */
   "restricted",
+  /** Part of it is published: another country's figure stands in, or the statistic is being built. */
+  "partial",
   /** An office could collect it but does not, as far as its own pages say. */
   "not_collected",
   /** The law bars collecting or using the category. */
@@ -31,7 +33,7 @@ export const COVERAGE_STATUSES = [
 /** What a breakdown is crossed with, where it is published: the things a fair comparison needs. */
 export const CROSSINGS = ["age", "sex", "region", "income", "education", "offence_type"] as const;
 
-const evidenceSchema = z.object({
+export const evidenceSchema = z.object({
   publisher: z.string().min(1),
   url: z.url(),
   read: z.iso.date(),
@@ -245,6 +247,35 @@ export function gapsOf(topic: string, coverage: readonly Coverage[]): GapRow[] {
   }
   return rows;
 }
+
+/** A place's line that is not published in full, with its topic and the lines of the places that do publish it. */
+export interface PlaceGap {
+  topic: Topic;
+  line: Coverage;
+  published: Coverage[];
+}
+
+/** Everything one place does not publish in full, in the registry's order. */
+export function gapsAt(
+  place: string,
+  { topics, coverage }: { topics: readonly Topic[]; coverage: readonly Coverage[] },
+): PlaceGap[] {
+  return coverage
+    .filter((c) => placeId(c.place) === place && c.status !== "published")
+    .map((line) => ({
+      topic: topics.find((t) => t.key === line.topic)!,
+      line,
+      published: coverage.filter(
+        (c) => c.topic === line.topic && c.variant === line.variant && c.status === "published",
+      ),
+    }));
+}
+
+/** The office to ask about a line: the one its proposal names, else the one responsible. */
+export const officeFor = (
+  line: Pick<Coverage, "office" | "proposal">,
+  offices: readonly Office[],
+): Office | undefined => offices.find((o) => o.key === (line.proposal?.office ?? line.office));
 
 export const publishedWith = (c: Coverage, crossing: (typeof CROSSINGS)[number]) =>
   c.status === "published" && c.crossings.includes(crossing);

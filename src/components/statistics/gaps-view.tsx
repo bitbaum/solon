@@ -4,7 +4,16 @@ import PageLayout from "@/components/ui/page-layout";
 import { DEFAULT_CATEGORY, proposeHref } from "@/lib/domain/proposal-draft";
 import { localized } from "@/lib/places/place-view";
 import { gapPlaceName } from "@/lib/statistics/gap-places";
-import { gapsOf, placeId, topicHref, type Coverage, type Topic } from "@/lib/statistics/gaps";
+import {
+  gapsOf,
+  officeFor,
+  placeId,
+  topicHref,
+  type Coverage,
+  type Office,
+  type Topic,
+} from "@/lib/statistics/gaps";
+import GapProposal from "./gap-proposal";
 import type { StatisticsTranslator } from "./shared";
 
 const name = gapPlaceName;
@@ -62,6 +71,7 @@ export function GapsIndex({
 export function GapsTopic({
   topic,
   coverage,
+  offices,
   solonPlaces,
   locale,
   selfUrl,
@@ -70,6 +80,7 @@ export function GapsTopic({
 }: {
   topic: Topic;
   coverage: readonly Coverage[];
+  offices: readonly Office[];
   /** Places Solon models, shown as "not read" when no line covers them. */
   solonPlaces: readonly string[];
   locale: Locale;
@@ -199,6 +210,9 @@ export function GapsTopic({
                     </span>
                   ))}
                 </p>
+                {c.status !== "published" && (
+                  <GapProposal line={c} office={officeFor(c, offices)} locale={locale} t={t} />
+                )}
               </li>
             ))}
           </ul>

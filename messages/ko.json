@@ -1522,7 +1522,8 @@
       "trend": "{from} 이후 {label}",
       "source": "{publisher}, {year}",
       "highest": "{year}년 {count}개국 중 가장 높음",
-      "lowest": "{year}년 {count}개국 중 가장 낮음"
+      "lowest": "{year}년 {count}개국 중 가장 낮음",
+      "all": "모든 통계, 출처, 빠진 것"
     },
     "change": {
       "title": "법률을 개정하는 방법",
@@ -2461,7 +2462,8 @@
       "placeSearch": "장소 이름 입력",
       "placeNone": "그 이름으로 수치가 있는 장소가 없습니다.",
       "placeFar": "다른 모든 장소와 크게 떨어져 있습니다. 비교하기 전에 이 수치가 무엇을 세는지 확인하세요.",
-      "placeFarOpen": "무엇을 세는지"
+      "placeFarOpen": "무엇을 세는지",
+      "placeOnly": "여기에서 이 수치가 있는 유일한 장소"
     },
     "metric": {
       "metaTitle": "{metric} · 통계",
@@ -2571,7 +2573,8 @@
       "plainTitle": "이것이 의미하는 바",
       "carefulTitle": "주의할 점",
       "eventsAllCount": "이 지표의 사건 전체 {count}건",
-      "versionsTitle": "{count, plural, other {이 기간에 시행된 법률의 새 버전 #개}}"
+      "versionsTitle": "{count, plural, other {이 기간에 시행된 법률의 새 버전 #개}}",
+      "publisherNational": "이 수치는 각국 통계기관이 직접 발표합니다. 정의는 유로스타트 용어집을 따릅니다: {term}."
     },
     "view": {
       "metaTitle": "저장한 화면 · {metric}",
@@ -2962,7 +2965,8 @@
         "published": "발표됨",
         "restricted": "연구자에게 제공",
         "not_collected": "수집하지 않음",
-        "barred_by_law": "법으로 금지됨"
+        "barred_by_law": "법으로 금지됨",
+        "partial": "일부 발표"
       },
       "crossedWith": "교차 항목",
       "crossing": {
@@ -2993,7 +2997,12 @@
       "decides": "한 국가가 어떤 지표를 수집하거나 발표할지는 헌법의 테두리 안에서 그 국가의 입법자와 통계청이 정합니다. Solon의 그룹은 제안을 통해 입장을 채택하거나 통계청에 지표를 요청할 수 있습니다.",
       "propose": "입장 제안하기",
       "proposeTitle": "측정 대상에 관한 입장: {topic}",
-      "proposeBody": "우리는 통계청에 {url}에 설명된 지표를, 그곳에 나열된 함께 있어야 할 자료 및 보호 장치와 함께 검토해 줄 것을 요청합니다."
+      "proposeBody": "우리는 통계청에 {url}에 설명된 지표를, 그곳에 나열된 함께 있어야 할 자료 및 보호 장치와 함께 검토해 줄 것을 요청합니다.",
+      "proposalTitle": "어떻게 수집할 수 있나",
+      "proposalWith": "함께 제시할 것:",
+      "proposalBy": "논의를 위한 {brand}의 제안이며 기관에 대한 평가가 아닙니다.",
+      "officeTitle": "문의할 곳",
+      "officePage": "연락처 페이지"
     },
     "why": {
       "metaTitle": "왜 장소마다 법과 숫자를 함께 보나",
@@ -3208,6 +3217,28 @@
         "weak": "가장 약한 행은 이웃 값과 비교해 그럴듯하게 남는 오류들입니다. 합계가 더 이상 맞지 않거나 다른 발행 기관이 있어야만 잡아낼 수 있는데, 아직 일부 수치에만 둘 중 하나가 있습니다."
       },
       "report": "틀려 보이는 수치를 발견했나요? 피드백 버튼으로 알려 주세요. 확인된 오류는 위 목록에 추가되어 테스트가 됩니다."
+    },
+    "place": {
+      "metaDescription": "{brand}이 가진 {place} 통계 전체: 발표 기관, 대상 연도, 집계 방법, 한계, 그리고 빠진 것.",
+      "title": "통계로 보는 {place}",
+      "intro": "{count, plural, other {계열 #개.}} 각각 발표 기관, 대상 연도, {brand}이 마지막으로 읽은 날짜를 밝힙니다. 열면 집계 방법과 한계를 볼 수 있습니다.",
+      "introNone": "{brand}에는 아직 {place} 계열이 없습니다. 빠진 것으로 알려진 항목은 아래에 있습니다.",
+      "toGaps": "{count, plural, =0 {빠진 것} other {빠진 것: #개}}",
+      "back": "{place} 더 보기",
+      "rowHint": "{publisher} · {years} · {date} 확인",
+      "provisional": "발표 기관은 {year}년 수치를 잠정치 또는 추정치로 표시합니다.",
+      "methodology": "집계 방법",
+      "reliability": "한계",
+      "noteSources": "확인한 자료:",
+      "openSeries": "전체 연도 그래프",
+      "openPublisher": "발표 기관의 수치",
+      "gapsTitle": "빠진 것",
+      "gapsIntro": "다른 나라는 발표하지만 {place}에서는 발표하지 않거나 일부만 발표하는 통계입니다. 공백은 잘못이 아닙니다. 선택, 법률 또는 비용 때문일 수 있습니다.",
+      "gapsNone": "{place}의 공백은 아직 기록되지 않았습니다. {brand}이 아직 살펴보지 않았다는 뜻이며, 빠진 것이 없다는 뜻은 아닙니다.",
+      "why": "왜 중요한가",
+      "now": "현재 상황",
+      "elsewhere": "발표하는 곳",
+      "openGap": "모든 장소 비교"
     }
   },
   "Find": {

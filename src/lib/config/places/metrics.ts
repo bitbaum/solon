@@ -1,5 +1,6 @@
 import { BUDGET_METRICS } from "@/lib/config/budgets/metrics";
 import { COUNTRY_METRICS } from "./country-metrics";
+import { NATIONAL_METRICS } from "./national-metrics";
 import { REGIONAL_METRICS } from "./regional-metrics";
 import type { MetricInput } from "./schema";
 import { ALL_LEVELS_SCOPE, wgiMetric } from "./statistic-templates";
@@ -1068,6 +1069,7 @@ export const METRICS: readonly MetricInput[] = [
 
   // Every country's basic figures from the World Bank (src/lib/config/places/country-metrics.ts).
   ...COUNTRY_METRICS,
+  ...NATIONAL_METRICS,
 
   // A place's population, area and output from Eurostat, for countries and their regions alike
   // (src/lib/config/places/regional-metrics.ts).

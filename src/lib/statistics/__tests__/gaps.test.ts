@@ -4,7 +4,16 @@ import { countryOf } from "@/lib/config/world/countries";
 import { buildGapsBrief } from "../gaps-brief";
 import { checkExplanation } from "../explain";
 import { gapPlaceName, solonPlaceIds } from "../gap-places";
-import { defineGaps, findTopic, gapsOf, placeId, topicHref, topicSlug } from "../gaps";
+import {
+  defineGaps,
+  findTopic,
+  gapsAt,
+  gapsOf,
+  officeFor,
+  placeId,
+  topicHref,
+  topicSlug,
+} from "../gaps";
 
 const topic = {
   key: "t.x",
@@ -103,6 +112,34 @@ describe("the shipped registry", () => {
       else expect(gapPlaceName(id, "en"), id).not.toBe(id);
       expect(c.evidence.length).toBeGreaterThan(0);
     }
+  });
+
+  it("gives every measure a place lacks a reason, a country that has it, a proposal and an office to ask", () => {
+    const lacking = new Set(
+      GAPS.coverage.filter((c) => c.status !== "published").map((c) => placeId(c.place)),
+    );
+    expect(lacking).toContain("LI");
+    for (const { topic: t, line: l, published } of [...lacking].flatMap((p) => gapsAt(p, GAPS))) {
+      const id = `${placeId(l.place)} ${t.key}`;
+      expect(t.purposes.length, id).toBeGreaterThan(0);
+      if (l.status === "barred_by_law") continue; // a law's answer, not an office's gap
+      expect(published.length, id).toBeGreaterThan(0);
+      expect(
+        published.every((c) => c.evidence[0]!.url.startsWith("https://")),
+        id,
+      ).toBe(true);
+      expect(l.proposal?.author, id).toMatch(/not a (recommendation|finding)/);
+      expect(officeFor(l, GAPS.offices)?.contacts.length, id).toBeGreaterThan(0);
+    }
+  });
+
+  it("is written in German for the places that read German, the Swiss way", () => {
+    for (const { topic: t, line: l } of gapsAt("LI", GAPS)) {
+      for (const text of [t.label, t.question, l.summary, l.proposal!.collect]) {
+        expect(text.de, t.key).toBeTruthy();
+      }
+    }
+    expect(JSON.stringify(GAPS)).not.toContain("ß");
   });
 
   it("lays out the objections beside the purposes, and lists the companions a breakdown needs", () => {

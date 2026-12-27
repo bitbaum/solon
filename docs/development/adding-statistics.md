@@ -31,7 +31,8 @@ Commands (all under `pnpm run`):
      central government must say so; a federal country will otherwise look
      small beside a unitary one);
    - `series`: `publisher`, `code`, `url`, `read` (the adapter that reads it:
-     `worldbank_indicators` or `oecd_sdmx`), and for SDMX `measure`, `key` (with
+     `worldbank_indicators` or `oecd_sdmx`; `national` for a measure each country's
+     own office publishes, below), and for SDMX `measure`, `key` (with
      `{iso3}` where a country goes) and `match` where a flow holds several series
      under one measure; a World Bank series outside the WDI names its `database`
      (`3` for the Worldwide Governance Indicators);
@@ -69,8 +70,37 @@ Commands (all under `pnpm run`):
    statistic's page. Read the numbers against the publisher's page. If two
    countries look alike or unlike for a reason of scope, the scope sentence is
    wrong or missing.
-7. **Place it.** Add the metric key to a layer of a dimension in
+7. **Say how it is counted.** Every source that states a statistic needs a line in
+   `src/lib/config/statistics/series-notes.ts`: the publisher's method and what limits the
+   figure, in English and in the language of the places it covers, each with the page it was
+   read on. Add a line for one measure (or one place) where the publisher says more. A test
+   fails for a statistic without one; `statistics:verify` reads the pages again.
+8. **Place it.** Add the metric key to a layer of a dimension in
    `src/lib/config/statistics/dimensions.ts`, or leave it unplaced on purpose.
+
+### A series a national office publishes
+
+Some measures no international body reads for every country (registered unemployment, a median
+wage in the country's own currency). They are in `src/lib/config/places/national-metrics.ts` with
+`read: "national"`: one shared definition, and any country's source may state it. To add a country:
+
+1. Read the office's licence and its database. An office that runs PxWeb needs no code: the
+   `pxweb` adapter takes the table, the office's own labels for each dimension, and the metric
+   (`li-series.ts` is the example). Labels, never codes: a code is a row number and moves.
+2. Give each metric the page a person checks it on, in the source's `pages`.
+3. Write the notes (step 7 above), and save the office's real answers as the fixture.
+
+### The page of one place, and what it lacks
+
+`/statistics/place/<code>` lists every series held for a place with its publisher, page, years,
+the day it was last read and its notes, then what the place does not publish. The code is the ISO
+3166-1 code (`li`) or, for a place without one, `wikidata-q…`. It exists for every place with a
+series or a recorded gap; there is nothing to build for a new country.
+
+A gap is a line in `src/lib/config/statistics/gaps*.ts`: a topic (the question and why it
+matters), a line for the place that lacks it (`not_collected`, `partial`, `restricted` or
+`barred_by_law`, in the office's own terms), a line for each country that publishes it, a
+proposal signed as Solon's, and the responsible office's published contact (`offices.ts`).
 
 ## 2. Add an event
 

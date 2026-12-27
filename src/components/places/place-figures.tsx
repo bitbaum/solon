@@ -25,15 +25,18 @@ function formatFigure(figure: ProfileFigureView, locale: string): string {
 export default function PlaceFigures({
   figures,
   place,
+  allHref = null,
   locale,
   t,
 }: {
   figures: readonly ProfileFigureView[];
   place: string;
+  /** The page that lists every series held for the place, and what is missing. */
+  allHref?: string | null;
   locale: string;
   t: PlacesTranslator;
 }) {
-  if (figures.length === 0) return null;
+  if (figures.length === 0 && !allHref) return null;
   // Placed among the countries (a country with figures most countries report), or read beside
   // the other places that hold the same series (a region, or figures few countries have).
   const ranked = figures.some((f) => f.position !== null);
@@ -103,9 +106,11 @@ export default function PlaceFigures({
         <h2 id="place-figures" className="headline text-2xl text-fg-primary">
           {t("figures.title")}
         </h2>
-        <p className="mt-2 text-sm text-fg-secondary">
-          {t(ranked ? "figures.intro" : "figures.introPart", { place })}
-        </p>
+        {figures.length > 0 && (
+          <p className="mt-2 text-sm text-fg-secondary">
+            {t(ranked ? "figures.intro" : "figures.introPart", { place })}
+          </p>
+        )}
       </div>
       {/* The first group answers; the others are a row each until asked for. */}
       {first && (
@@ -125,6 +130,11 @@ export default function PlaceFigures({
           {grid(rows)}
         </Disclosure>
       ))}
+      {allHref && (
+        <Link href={allHref} className="btn-secondary min-h-11">
+          {t("figures.all")}
+        </Link>
+      )}
     </section>
   );
 }
