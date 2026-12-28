@@ -12,6 +12,7 @@ import { snapshotDir } from "./snapshots";
 
 const START_DELAY_MS = 2 * 60_000;
 const EVERY_MS = 60 * 60_000;
+const AFTER_ERROR_MS = 10 * 60_000;
 const sleep = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms).unref?.());
 
 const started = globalThis as unknown as { solonSnapshotJobs?: boolean };
@@ -30,6 +31,7 @@ export function startSnapshotJobs(env: Record<string, string | undefined> = proc
   void (async () => {
     await sleep(START_DELAY_MS);
     for (;;) {
+      let wait = EVERY_MS;
       try {
         const release = await lock();
         if (!release) setMoveStatus({ state: "locked" });
@@ -47,9 +49,10 @@ export function startSnapshotJobs(env: Record<string, string | undefined> = proc
         }
       } catch (error) {
         setMoveStatus({ state: "error", lastError: plainError(error) });
-        console.log(`[snapshots] move stopped (${moveStatus().lastError}); again in an hour`);
+        console.log(`[snapshots] move stopped (${moveStatus().lastError}); again in ten minutes`);
+        wait = AFTER_ERROR_MS;
       }
-      await sleep(EVERY_MS);
+      await sleep(wait);
     }
   })();
 }

@@ -6,13 +6,12 @@
  *
  * It uses the account of the PHOTOS_S3_* settings and a bucket of its own,
  * `solon-sources` unless SNAPSHOTS_S3_BUCKET names another. Never the photos
- * bucket: that one has a public address.
+ * bucket: that one has a public address. The bucket is made by hand, private, and
+ * the account's key is allowed to use it: the key itself may not make one.
  */
 import type { S3Client } from "@aws-sdk/client-s3";
 
 export interface SnapshotBucket {
-  /** Makes sure the bucket is there; creates it (private) when it is not. */
-  ready(): Promise<void>;
   /** The gzipped bytes held for a key, or null. */
   get(key: string): Promise<Buffer | null>;
   put(key: string, gzipped: Buffer): Promise<void>;
@@ -53,15 +52,6 @@ export function snapshotBucket(
     }));
   const objectKey = (key: string) => `snapshots/${key}.gz`;
   return {
-    async ready() {
-      const { HeadBucketCommand, CreateBucketCommand } = await sdk();
-      try {
-        await (await s3()).send(new HeadBucketCommand({ Bucket }));
-      } catch (error) {
-        if (!missing(error)) throw error;
-        await (await s3()).send(new CreateBucketCommand({ Bucket }));
-      }
-    },
     async get(key) {
       const { GetObjectCommand } = await sdk();
       try {
