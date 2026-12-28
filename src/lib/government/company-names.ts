@@ -4,7 +4,7 @@
  * company already entered (OR 951); how clearly, the register decides. So this
  * shows the names that stand in the way or close by, and never says "allowed".
  */
-import { firm } from "./company";
+import { firmAs } from "./company";
 
 const ENDPOINT = "https://register.ld.admin.ch/query";
 const TIMEOUT_MS = 12_000;
@@ -21,7 +21,7 @@ export interface CompanyNames {
 
 /** The part of a name that tells companies apart: without its legal form, in small letters. */
 export const coreOf = (name: string) =>
-  firm(name)
+  firmAs(name, "company")
     .replace(/ GmbH$/, "")
     .toLowerCase();
 const LEGAL_FORM = /[\s,]+(gmbh|ag|sa|sàrl|sarl|sagl|ltd\.?|llc|kg|klg|ef)$/iu;

@@ -1,11 +1,15 @@
 import { describe, expect, it, vi } from "vitest";
 import {
   carriesSurname,
-  firm,
+  firmAs,
+  minutes,
   missing,
   ownersOf,
   ownersReport,
   papersOf,
+  partnersMissing,
+  partnersPapers,
+  reportsHere,
   soleMissing,
   soleRegistration,
   type CompanyInput,
@@ -25,6 +29,8 @@ const ana: Founder = {
 };
 const ben: Founder = { ...ana, name: "Ben Muster", origin: "Italien", pays: "5000", runs: false };
 const company: CompanyInput = {
+  kind: "company",
+  half: false,
   name: "Nordlicht",
   purpose: "die Entwicklung von Software.",
   seat: "Zürich",
@@ -41,8 +47,8 @@ const paper = (c: CompanyInput, key: string) => papersOf(c).find((x) => x.key ==
 
 describe("a GmbH's papers", () => {
   it("names the form once, however it was typed", () => {
-    expect(firm("Nordlicht")).toBe("Nordlicht GmbH");
-    expect(firm(" Nordlicht  gmbh ")).toBe("Nordlicht GmbH");
+    expect(firmAs("Nordlicht", "company")).toBe("Nordlicht GmbH");
+    expect(firmAs(" Nordlicht  gmbh ", "company")).toBe("Nordlicht GmbH");
   });
 
   it("puts what the law asks for into the articles (OR 776)", () => {
@@ -93,6 +99,86 @@ describe("a GmbH's papers", () => {
     };
     expect(ownersOf(five)).toEqual([]);
     expect(text(ownersReport(five))).toContain("oberste Mitglied des leitenden Organs");
+  });
+});
+
+describe("a company as an owner", () => {
+  const holding: Founder = {
+    ...ana,
+    firm: true,
+    name: "Muster Holding AG",
+    origin: "CHE-123.456.789",
+    home: "Zug",
+    born: "",
+    runs: true,
+  };
+  const owned: CompanyInput = { ...company, founders: [holding, ben, { ...ana, pays: "100" }] };
+  it("owns, but neither runs the company nor needs a birthday", () => {
+    expect(missing({ ...owned, founders: [holding, { ...ben, pays: "5000" }] })).toContain(
+      "manager",
+    );
+    expect(missing(owned)).toEqual([]);
+    const t = text(paper(owned, "notary"));
+    expect(t).toContain("CHE-123.456.789), mit Sitz in Zug");
+    expect(t).toContain("Für jede beteiligte Gesellschaft");
+    expect(paper(owned, "register").signatures).toEqual([["Ana Beispiel", "Geschäftsführung"]]);
+  });
+  it("cannot be reported with the registration: somebody stands behind it (TJPG 11)", () => {
+    expect(papersOf(owned).map((x) => x.key)).toEqual(["statutes", "notary", "register"]);
+    expect(text(paper(owned, "register"))).not.toContain("wirtschaftlich berechtigten");
+  });
+});
+
+describe("an AG's papers", () => {
+  const ag: CompanyInput = {
+    ...company,
+    kind: "ag",
+    half: true,
+    founders: [
+      { ...ana, pays: "60000" },
+      { ...ben, pays: "40000", runs: true },
+    ],
+  };
+  it("asks for CHF 100,000 of capital, of which half may wait", () => {
+    expect(missing(ag)).toEqual([]);
+    expect(missing({ ...ag, founders: company.founders })).toContain("capital");
+    const t = text(paper(ag, "statutes"));
+    expect(t).toContain("«Nordlicht AG» besteht mit Sitz in Zürich eine Aktiengesellschaft");
+    expect(t).toContain("1000 Namenaktien mit einem Nennwert von je CHF 100.–");
+    expect(t).toContain("im Betrag von CHF 50'000.– einbezahlt");
+    expect(t).not.toMatch(/Stammanteil|Stammkapital|Gesellschafterversammlung|Geschäftsführung/);
+  });
+  it("adds the board's minutes and leaves the shareholders out of the register (HRegV 43, 45)", () => {
+    expect(papersOf(ag).map((x) => x.key)).toEqual([
+      "statutes",
+      "notary",
+      "minutes",
+      "register",
+      "owners",
+    ]);
+    expect(text(minutes(ag))).toContain("Ana Beispiel übernimmt das Präsidium.");
+    expect(text(paper(ag, "register"))).not.toMatch(/600|Gesellschafter/);
+  });
+  it("reports owners with the registration only if they sit on the board", () => {
+    expect(reportsHere(ag)).toBe(true);
+    expect(reportsHere({ ...ag, founders: [ag.founders[0]!, { ...ben, pays: "40000" }] })).toBe(
+      false,
+    );
+  });
+});
+
+describe("a partnership", () => {
+  const pair = { ...company, from: "2027-03-01", founders: [ana, { ...ben, pays: "" }] };
+  it("writes the agreement and a registration everybody signs (OR 556)", () => {
+    expect(partnersMissing(pair)).toEqual([]);
+    const [agreement, entry] = partnersPapers(pair);
+    expect(text(agreement!.paper)).toContain("Ben Muster: Arbeit");
+    expect(text(agreement!.paper)).toContain("mit ihrem ganzen Vermögen für alle Schulden");
+    expect(text(entry!.paper)).toContain("Firma: Nordlicht KlG");
+    expect(entry!.paper.signatures).toHaveLength(2);
+  });
+  it("needs two people and a day", () => {
+    expect(partnersMissing({ ...pair, founders: [ana], from: "" })).toEqual(["pair", "from"]);
   });
 });
 

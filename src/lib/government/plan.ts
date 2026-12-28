@@ -5,7 +5,7 @@
  * It runs in the reader's browser, where their answers stay.
  */
 import type { FormTarget } from "@bitbaum/ai-kit/forms";
-import type { Term } from "@/lib/config/services/life-event";
+import type { Condition, Term } from "@/lib/config/services/life-event";
 import { addDays } from "./days";
 
 /** An event as a reader sees it, in their language: all a browser needs, so it loads no register. */
@@ -21,6 +21,8 @@ export interface PlanStepView {
   if?: Readonly<Record<string, readonly string[]>>;
   due?: { from?: Term; by?: Term };
   letter?: { subject: string; text: string; to?: readonly string[]; email?: string };
+  /** The page that writes this step's papers. */
+  papers?: string;
 }
 export interface PlanView {
   /** `<place>/<event>`: what the reader's own file knows it by. */
@@ -34,9 +36,18 @@ export interface PlanView {
   questions: {
     id: string;
     ask: string;
+    hint?: string;
     several: boolean;
     options: { id: string; label: string }[];
+    if?: Condition;
   }[];
+  choice?: {
+    id: string;
+    title: string;
+    options: { id: string; label: string; gist: string }[];
+    rules: { option: string; if: Condition; why: string }[];
+  };
+  facts: { label: string; of: { if: Condition; text: string }[] }[];
   steps: PlanStepView[];
   form: Pick<FormTarget, "key" | "fields">;
 }
@@ -63,6 +74,62 @@ export const isFor = (step: Pick<PlanStepView, "if">, answers: Answers): boolean
     ([question, wanted]) =>
       !answers[question]?.length || answers[question].some((a) => wanted.includes(a)),
   );
+
+/** Whether the answers say so: a question that was not answered meets nothing. */
+export const isMet = (condition: Condition, answers: Answers): boolean =>
+  Object.entries(condition).every(([q, wanted]) => answers[q]?.some((a) => wanted.includes(a)));
+
+/** What the answers lead to, and why; the reader's own choice stands over it. */
+export function chosen(choice: PlanView["choice"], answers: Answers) {
+  if (!choice) return null;
+  const rule = choice.rules.find((r) => isMet(r.if, answers));
+  const own = answers[choice.id]?.[0];
+  const option = choice.options.find((o) => o.id === (own ?? rule?.option));
+  if (!option) return null;
+  return {
+    option,
+    why: option.id === rule?.option ? rule.why : option.gist,
+    suggested: rule?.option,
+  };
+}
+/** The reader's day, asked after the questions. */
+export const DAY = "day";
+type Asking = Pick<PlanView, "questions" | "choice">;
+/**
+ * The answers that count, with what they lead to among them: one given to a
+ * question that an earlier answer has since ruled out no longer does, and of
+ * a list nobody is asked for, nothing is true.
+ */
+export function counted({ questions, choice }: Asking, answers: Answers): Answers {
+  const own = choice && answers[choice.id];
+  const withForm = (known: Answers): Answers => {
+    const it = chosen(choice, own ? { ...known, [choice!.id]: own } : known);
+    return choice && it ? { ...known, [choice.id]: [it.option.id] } : known;
+  };
+  let known: Answers = {};
+  for (const q of questions) {
+    if (isFor(q, withForm(known))) {
+      if (answers[q.id]) known = { ...known, [q.id]: answers[q.id]! };
+    } else if (q.several) known = { ...known, [q.id]: [NONE] };
+  }
+  return withForm(known);
+}
+/** What is asked of this person, in order: a question their answers rule out is not. */
+export function askedOf(plan: Asking, answers: Answers): string[] {
+  const known = counted(plan, answers);
+  return [...plan.questions.filter((q) => isFor(q, known)).map((q) => q.id), DAY];
+}
+/** The first they have neither answered nor passed over (an empty answer); null when all is said. */
+export const firstOpen = (
+  asked: readonly string[],
+  { answers, day }: { answers: Answers; day?: string },
+): string | null => asked.find((id) => !answers[id] && !(id === DAY && day)) ?? null;
+/** The lines that sum the plan up, as far as the answers tell. */
+export const factsOf = (facts: PlanView["facts"], answers: Answers) =>
+  facts.flatMap(({ label, of }) => {
+    const said = of.find((f) => isMet(f.if, answers));
+    return said ? [{ label, text: said.text }] : [];
+  });
 
 /** Whether every question a step depends on has been answered. */
 const isSure = (step: Pick<PlanStepView, "if">, answers: Answers): boolean =>
@@ -130,7 +197,7 @@ export function comingDay(day: string, today: string, past = false): string {
 
 /** What a model wrote into the form, as answers: only options the questions have. */
 export function answersFrom(
-  questions: PlanView["questions"],
+  questions: readonly { id: string; options: readonly { id: string }[] }[],
   values: Readonly<Record<string, unknown>>,
 ): Answers {
   return Object.fromEntries(

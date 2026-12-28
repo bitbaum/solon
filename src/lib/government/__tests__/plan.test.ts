@@ -7,8 +7,13 @@ import {
   addMonths,
   answered,
   answersFrom,
+  askedOf,
+  chosen,
   comingDay,
+  counted,
+  factsOf,
   filled,
+  firstOpen,
   isFor,
   nextOf,
   planOf,
@@ -33,23 +38,6 @@ const find = (place: string, answers: Answers, id: string) =>
   plan(place, answers).find((p) => p.step.id === id)!;
 
 describe("a person's own plan", () => {
-  it("takes a founder through the bank, the notary and the register, each in its place", () => {
-    const steps = (place: string, answers: Answers) => {
-      const g = governmentOf(place)!;
-      const view = planView(g, eventById(g, "starting-a-business")!, "en")!;
-      return planOf(view.steps, { answers, day: DAY, done: [] }, TODAY).map((p) => p.step.id);
-    };
-    const company = steps("zurich", { form: ["company"], who: ["own"], with: ["none"] });
-    const outside = company.filter((id) => ["papers", "bank", "notary", "register"].includes(id));
-    expect(outside).toEqual(["papers", "bank", "notary", "register"]);
-    expect(company).not.toContain("permit");
-    expect(company).not.toContain("sole-business");
-    const alone = steps("zurich", { form: ["sole"], who: ["other"], with: ["sales"] });
-    expect(alone).toEqual(expect.arrayContaining(["permit", "sole-business", "ahv", "vat"]));
-    expect(alone).not.toContain("notary");
-    expect(steps("vaduz", { form: ["company"], who: ["own"] })).toContain("found");
-  });
-
   it("counts days and months from the reader's day", () => {
     expect(addMonths("2027-03-01", -3)).toBe("2026-12-01");
     expect(addMonths("2027-05-31", -3)).toBe("2027-02-28");
@@ -197,5 +185,112 @@ describe("a plan in the reader's file", () => {
     expect(text).toContain("DTSTART;VALUE=DATE:20270301\r\nDTEND;VALUE=DATE:20270302");
     expect(text).toContain("DTEND;VALUE=DATE:20280101");
     expect(text).toContain("SUMMARY:One\\; two\r\nDESCRIPTION:x\\ny");
+  });
+});
+
+describe("founding a business", () => {
+  const view = (place: string) => {
+    const g = governmentOf(place)!;
+    return planView(g, eventById(g, "starting-a-business")!, "en")!;
+  };
+  const zurich = view("zurich");
+  const form = (answers: Answers, plan = zurich) =>
+    chosen(plan.choice, counted(plan, answers))?.option.id;
+  const steps = (answers: Answers, plan = zurich) =>
+    planOf(plan.steps, { answers: counted(plan, answers), day: DAY_ONE, done: [] }, TODAY).map(
+      (p) => p.step.id,
+    );
+  const DAY_ONE = "2027-06-01";
+  const DESK = { what: ["desk"], now: ["none"], who: ["own"], with: ["none"] };
+
+  it.each<[string, Answers, string | undefined]>([
+    ["nothing said yet", {}, undefined],
+    ["alone with little risk", { alone: ["me"], risk: ["small"] }, "sole"],
+    ["alone and unsure of everything", { alone: ["me"], risk: [], money: [] }, "sole"],
+    ["alone, safe, with money", { alone: ["me"], risk: ["shield"], money: ["cash"] }, "company"],
+    ["alone, safe, without money", { alone: ["me"], risk: ["shield"], money: ["no"] }, "sole"],
+    ["friends with little risk", { alone: ["us"], risk: ["small"] }, "partners"],
+    ["friends without the capital", { alone: ["us"], risk: ["shield"], money: ["no"] }, "partners"],
+    ["friends with machines", { alone: ["us"], risk: ["shield"], money: ["things"] }, "company"],
+    ["investors", { alone: ["us"], risk: ["shield"], money: ["investors"] }, "ag"],
+    ["a holding", { alone: ["firm"] }, "company"],
+    ["a holding without money", { alone: ["firm"], money: ["no"] }, "company"],
+    ["a club", { what: ["cause"] }, "club"],
+    ["the reader's own choice", { alone: ["me"], risk: ["small"], form: ["ag"] }, "ag"],
+  ])("tells which form fits: %s", (_, answers, expected) => {
+    expect(form(answers)).toBe(expected);
+  });
+
+  it("forgets an answer to a question that no longer applies", () => {
+    const changed = { alone: ["me"], risk: ["small"], money: ["investors"] };
+    expect(form(changed)).toBe("sole");
+    expect(askedOf(zurich, changed)).not.toContain("money");
+    expect(askedOf(zurich, { what: ["cause"] })).toEqual(["what", "day"]);
+  });
+
+  it("asks one thing after the other, and passes over what is unsure", () => {
+    const asked = askedOf(zurich, {});
+    expect(firstOpen(asked, { answers: {} })).toBe("what");
+    expect(firstOpen(asked, { answers: { what: [] } })).toBe("alone");
+    expect(firstOpen(["what", "day"], { answers: { what: ["cause"] }, day: DAY_ONE })).toBeNull();
+  });
+
+  it("takes a GmbH through papers, bank, notary and register, each in its place", () => {
+    const own = steps({ ...DESK, alone: ["us"], risk: ["shield"], money: ["cash"], live: ["yes"] });
+    const outside = own.filter((id) => ["papers", "bank", "notary", "register"].includes(id));
+    expect(outside).toEqual(["papers", "bank", "notary", "register"]);
+    for (const other of ["permit", "sole-business", "signer", "things", "owners-behind", "cover"])
+      expect(own).not.toContain(other);
+  });
+
+  it("has a way for every other case, never a wall", () => {
+    const shield = { ...DESK, alone: ["us"], risk: ["shield"] };
+    const things = steps({ ...shield, money: ["things"], live: ["abroad"] });
+    expect(things).toEqual(expect.arrayContaining(["things", "signer", "notary"]));
+    expect(things).not.toContain("papers");
+    const holding = steps({ ...DESK, alone: ["firm"], money: ["cash"], live: ["yes"] });
+    expect(holding).toEqual(expect.arrayContaining(["firm-papers", "papers", "owners-behind"]));
+    expect(holding).not.toContain("owners");
+    expect(steps({ ...shield, money: ["investors"] })).toEqual(
+      expect.arrayContaining(["papers-ag", "bank"]),
+    );
+    expect(steps({ ...DESK, alone: ["us"], risk: ["small"] })).toEqual(
+      expect.arrayContaining(["partner-papers", "register-partners", "ahv", "cover"]),
+    );
+    expect(
+      steps({ ...DESK, alone: ["me"], risk: ["small"], now: ["young", "rav", "job"] }),
+    ).toEqual(expect.arrayContaining(["young", "rav", "job", "sole-business"]));
+    expect(steps({ what: ["cause"] })).toEqual(["association"]);
+  });
+
+  it.each([
+    ["food", ["restaurant", "food-control"]],
+    ["market", ["travelling", "food-control"]],
+    ["health", ["health-permit"]],
+    ["children", ["children-permit"]],
+    ["driving", ["driving-permit"]],
+    ["strict", ["strict-permit"]],
+    ["build", ["electric"]],
+    ["else", ["check-trade"]],
+  ])("knows the permit for %s", (what, permits) => {
+    const mine = steps({ ...DESK, what: [what], alone: ["me"], risk: ["small"] });
+    expect(mine).toEqual(expect.arrayContaining(permits));
+  });
+
+  it("sums up cost, time and permit for every form and trade", () => {
+    const [trade] = zurich.questions;
+    for (const { id } of trade!.options)
+      for (const { id: chosenForm } of zurich.choice!.options)
+        expect(
+          factsOf(zurich.facts, { what: [id], form: [chosenForm] }).length,
+          `${id} ${chosenForm}`,
+        ).toBe(3);
+  });
+
+  it("goes the simple way in Vaduz", () => {
+    const vaduz = view("vaduz");
+    expect(form({ alone: ["us"] }, vaduz)).toBe("company");
+    expect(form({ alone: ["me"], risk: ["small"] }, vaduz)).toBe("sole");
+    expect(steps({ alone: ["us"], who: ["own"] }, vaduz)).toContain("found");
   });
 });

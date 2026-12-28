@@ -4085,10 +4085,6 @@
       "note": "The clauses follow Art. 60 to 79 of the Civil Code. Names are put in on your device and are not sent. For a charity that is to be tax-exempt, or one with staff or a lot of money, have them checked."
     },
     "company": {
-      "title": "Check the name, make the papers",
-      "titleSole": "Write the registration",
-      "lead": "Say what the company does and who founds it. You get every paper in German, for a founding with money only.",
-      "leadSole": "You need this only for the commercial register. Say what you do, and the registration is written for you.",
       "example": "Example: Nordlicht, we build websites for restaurants",
       "exampleSole": "Example: I repair bicycles in Wiedikon",
       "name": "Name of the company",
@@ -4102,12 +4098,10 @@
       "checkFailed": "The register does not answer just now. Try again in a moment.",
       "purpose": "What it does, in German",
       "purposeHint": "Wide enough for what you may do next: changing it later costs a notary again.",
-      "where": "Where it is",
       "seat": "Commune",
       "street": "Street and number",
       "town": "Postcode and town",
-      "careOf": "At somebody else's address: whose?",
-      "careOfHint": "Leave empty if the address is your own.",
+      "careOf": "Whose address is it?",
       "founder": "Founder {number}",
       "owner": "Owner",
       "person": "First and last name, as in the passport",
@@ -4123,26 +4117,28 @@
       "remove": "Remove",
       "add": "Add a founder",
       "capital": "Paid in together: CHF {sum}. The law asks for at least CHF {least}.",
-      "jointly": "Two managers always sign together",
+      "jointly": "Always two together",
       "noAudit": "No audit: ten full-time posts or fewer, and all founders agree",
       "bank": "Bank that holds the capital",
       "bankHint": "Leave empty if you do not know it yet.",
       "missing": "Still missing",
       "ready": "Everything is there. Read each paper before you use it.",
       "failed": "The file could not be made. Try again.",
-      "note": "For a plain founding: people as founders, money only, all shares alike. The notary checks everything and may use a deed of their own. With special rights, patents or things instead of money, or a firm that deals in land, ask the notary first. Names, birthdays and addresses stay on this device.",
+      "note": "For a founding with money only and all shares alike. The notary checks everything and may use a deed of their own. For special rights or things instead of money, ask the notary first.",
       "noteSole": "The signature has to be certified: by a notary, a Gemeindeammannamt, or at the register's counter. Your name and address stay on this device.",
       "gap": {
         "name": "The company's name",
         "surname": "A name with your surname in it",
         "purpose": "What it does",
         "address": "Commune, street, and postcode with town",
-        "people": "Name, origin and home of everyone, and for a GmbH the date of birth",
+        "people": "Name, origin and home of everyone, and for a GmbH or an AG the date of birth",
         "shares": "An amount for each founder, in steps of CHF 100",
-        "capital": "At least CHF 20,000 together",
+        "capital": "At least CHF {least} together",
         "manager": "Somebody who runs the company",
         "resident": "One manager who lives in Switzerland",
-        "two": "A second manager, if two sign together"
+        "two": "A second manager, if two sign together",
+        "pair": "A second person: a partnership needs two",
+        "from": "The day you start together"
       },
       "paper": {
         "statutes": {
@@ -4168,18 +4164,84 @@
         "sole": {
           "use": "Sign it at the counter, or have the signature certified first.",
           "get": "Download the registration"
+        },
+        "minutes": {
+          "use": "The board signs this after the notary's appointment. The register asks for it.",
+          "get": "Download the board's minutes"
+        },
+        "agreement": {
+          "use": "For yourselves: who gives what, who decides, and how one of you can leave.",
+          "get": "Download the agreement"
+        },
+        "partners": {
+          "use": "All of you sign it at the counter, or have the signatures certified first.",
+          "get": "Download the registration"
         }
-      }
+      },
+      "screen": {
+        "idea": {
+          "title": "What will the company do?",
+          "sole": "What do you do?"
+        },
+        "name": {
+          "title": "What is it called?",
+          "sole": "What is your business called?"
+        },
+        "where": {
+          "title": "Where is it?",
+          "sole": "Where do you work from?"
+        },
+        "people": {
+          "title": "Who founds it?",
+          "sole": "Who are you?"
+        },
+        "rules": {
+          "title": "Who may sign?",
+          "sole": "Who may sign?"
+        },
+        "papers": {
+          "title": "Your papers",
+          "sole": "Your registration"
+        }
+      },
+      "purposeHintFree": "In a few words. You can change it later for a small fee.",
+      "elsewhere": "It is somebody else's address",
+      "homeHint": "The commune; abroad, the town and the country",
+      "isFirm": "This owner is a company, not a person",
+      "firmName": "Name of that company, as registered",
+      "uid": "Its number in the register",
+      "uidHint": "Swiss: the UID, CHE-123.456.789. Others: the number in their own register.",
+      "firmHome": "Its seat; abroad, with the country",
+      "brings": "Puts in, in francs",
+      "bringsHint": "Leave empty if it is work, not money.",
+      "runsAg": "Sits on the board and signs",
+      "alike": "Everybody pays the same",
+      "signAlone": "Each may sign alone",
+      "signAloneWhy": "Quick. Right if you are alone or trust each other fully.",
+      "jointlyWhy": "Safer. Nobody can bind the company alone.",
+      "half": "Pay in half now and owe the rest",
+      "paidNow": "To pay in now: CHF {sum}.",
+      "from": "When do you start together?",
+      "kept": "What you type is kept on this device only, so you can go on later. Only the sentence you say above goes to an AI.",
+      "clear": "Delete what I typed",
+      "behind": "The report on the owners is not among these papers: an owner is a company, or does not appear in the register. Report who stands behind it on EasyGov within a month of the entry. Your plan has this step.",
+      "notePartners": "The agreement is between you and goes to no office. Read it together and change what does not fit. All of you sign both papers; the signatures on the registration have to be certified, or made at the register's counter.",
+      "papersFor": {
+        "sole": "The registration of your sole business",
+        "partners": "The papers for your partnership",
+        "company": "The papers for your GmbH",
+        "ag": "The papers for your AG"
+      },
+      "papersLead": "A few short questions, and you can download them.",
+      "toPlan": "Back to my steps"
     },
     "askNote": "Write it as you would say it, in any language, speak it, or photograph a letter. A free AI reads it and answers from these pages. Leave out names and numbers you would rather not share.",
     "browseHint": "Everything the city itself takes online, by subject",
     "plan": {
       "yours": "Your answers",
       "change": "Change it: “it's 5 March, not the 1st”",
-      "steps": "Your steps",
-      "next": "Next: {step}.",
+      "steps": "After that",
       "progress": "{done} of {all} done",
-      "open": "Answer these for your exact list: {questions}",
       "by": "By {date}",
       "from": "From {date}",
       "between": "From {from} to {by}",
@@ -4199,7 +4261,27 @@
       "copy": "Copy",
       "copied": "Copied",
       "onDevice": "Your answers stay on this device. Nothing goes to an office from here: you check everything and send it yourself.",
-      "restart": "Start over"
+      "restart": "Start over",
+      "place": "Question {at} of {of}",
+      "back": "Back",
+      "go": "Next",
+      "unsure": "I don't know, go on",
+      "say": "Or say it all in one sentence",
+      "toSteps": "Skip the questions and show the steps",
+      "others": "Choose something else",
+      "nextStep": "Do this next",
+      "allDone": "Everything is done.",
+      "yoursHint": "Look at them or change one",
+      "unanswered": "Not answered",
+      "edit": "Change",
+      "editWith": "Change: {question}",
+      "undone": "Not done yet",
+      "undoneWith": "Not done yet: {step}",
+      "write": "Write the papers",
+      "see": "Show me how",
+      "ways": "Other ways to do it, compared",
+      "waysHint": "What each costs, and when it is better",
+      "simplerLaw": "Propose a simpler law"
     },
     "most": "What most people come for",
     "help": {

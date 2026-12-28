@@ -8756,5 +8756,461 @@
     "zh": "需要改建的场所",
     "ja": "改装する店舗や部屋",
     "ko": "개조할 공간"
+  },
+  "A few short questions, one tap each. Then you know what fits you, what it costs and what to do first. The papers are written for you.": {
+    "fr": "Quelques questions courtes, une touche chacune. Vous savez ensuite ce qui vous convient, ce que cela coûte et par où commencer. Les documents sont rédigés pour vous.",
+    "it": "Poche brevi domande, un tocco ciascuna. Poi sapete che cosa fa per voi, quanto costa e da dove cominciare. I documenti vengono scritti per voi.",
+    "ru": "Несколько коротких вопросов, по одному нажатию. Затем вы знаете, что вам подходит, сколько это стоит и с чего начать. Документы составляются за вас.",
+    "zh": "几个简短问题，每题点一下。然后您就知道什么适合您、要花多少钱、先做什么。文件会替您写好。",
+    "ja": "短い質問に一つずつタップで答えるだけ。何が合うか、費用、最初にすることがわかります。書類はこちらで作ります。",
+    "ko": "짧은 질문 몇 가지, 한 번씩만 누르면 됩니다. 무엇이 맞는지, 비용이 얼마인지, 먼저 무엇을 할지 알 수 있습니다. 서류는 대신 써 드립니다."
+  },
+  "What will you do?": {
+    "fr": "Que ferez-vous ?",
+    "it": "Che cosa farete?",
+    "ru": "Чем вы будете заниматься?",
+    "zh": "您打算做什么？",
+    "ja": "何をしますか？",
+    "ko": "무엇을 하실 건가요?"
+  },
+  "Office work, advice, software, design": {
+    "fr": "Bureau, conseil, logiciels, graphisme",
+    "it": "Ufficio, consulenza, software, grafica",
+    "ru": "Офис, консультации, программы, дизайн",
+    "zh": "办公、咨询、软件、设计",
+    "ja": "事務、相談、ソフトウェア、デザイン",
+    "ko": "사무, 상담, 소프트웨어, 디자인"
+  },
+  "A shop, also online": {
+    "fr": "Un magasin, aussi en ligne",
+    "it": "Un negozio, anche online",
+    "ru": "Магазин, в том числе онлайн",
+    "zh": "商店，包括网店",
+    "ja": "店、ネットショップも",
+    "ko": "가게, 온라인도 포함"
+  },
+  "Market stall or food truck": {
+    "fr": "Stand de marché ou food truck",
+    "it": "Bancarella o food truck",
+    "ru": "Рыночный прилавок или фудтрак",
+    "zh": "集市摊位或餐车",
+    "ja": "市場の屋台やキッチンカー",
+    "ko": "시장 노점 또는 푸드트럭"
+  },
+  "Building, repairs, electrical work": {
+    "fr": "Construction, réparations, électricité",
+    "it": "Edilizia, riparazioni, elettricità",
+    "ru": "Стройка, ремонт, электрика",
+    "zh": "建筑、维修、电工",
+    "ja": "建築、修理、電気工事",
+    "ko": "건축, 수리, 전기 공사"
+  },
+  "Hair, beauty, massage": {
+    "fr": "Coiffure, beauté, massage",
+    "it": "Capelli, bellezza, massaggi",
+    "ru": "Волосы, красота, массаж",
+    "zh": "美发、美容、按摩",
+    "ja": "美容、ヘア、マッサージ",
+    "ko": "미용, 머리, 마사지"
+  },
+  "Treating or nursing people": {
+    "fr": "Soigner ou traiter des personnes",
+    "it": "Curare o assistere persone",
+    "ru": "Лечить людей или ухаживать за ними",
+    "zh": "医疗或护理",
+    "ja": "人の治療や看護",
+    "ko": "사람을 치료하거나 간호"
+  },
+  "Looking after children": {
+    "fr": "Garder des enfants",
+    "it": "Accudire bambini",
+    "ru": "Присматривать за детьми",
+    "zh": "照看孩子",
+    "ja": "子どもを預かる",
+    "ko": "아이 돌보기"
+  },
+  "Driving people": {
+    "fr": "Transporter des personnes",
+    "it": "Trasportare persone",
+    "ru": "Возить людей",
+    "zh": "载客",
+    "ja": "人を車で運ぶ",
+    "ko": "사람 태우기"
+  },
+  "Security, lending out staff, managing money": {
+    "fr": "Sécurité, location de personnel, gestion d'argent",
+    "it": "Sicurezza, prestito di personale, gestione di denaro",
+    "ru": "Охрана, аренда персонала, управление деньгами",
+    "zh": "保安、劳务派遣、资金管理",
+    "ja": "警備、人材派遣、お金の運用",
+    "ko": "경비, 인력 파견, 자금 관리"
+  },
+  "A club or a good cause, no profit": {
+    "fr": "Une association ou une bonne cause, sans profit",
+    "it": "Un'associazione o una buona causa, senza profitto",
+    "ru": "Клуб или доброе дело, без прибыли",
+    "zh": "社团或公益，不营利",
+    "ja": "クラブや社会のため、利益なし",
+    "ko": "모임이나 좋은 일, 이익 없음"
+  },
+  "Something else": {
+    "fr": "Autre chose",
+    "it": "Qualcos'altro",
+    "ru": "Другое",
+    "zh": "其他",
+    "ja": "その他",
+    "ko": "그 밖의 일"
+  },
+  "Who will own it?": {
+    "fr": "À qui appartiendra l'entreprise ?",
+    "it": "Di chi sarà l'azienda?",
+    "ru": "Кому это будет принадлежать?",
+    "zh": "归谁所有？",
+    "ja": "誰のものになりますか？",
+    "ko": "누구의 것이 되나요?"
+  },
+  "Just me": {
+    "fr": "À moi seul",
+    "it": "Solo mia",
+    "ru": "Только мне",
+    "zh": "只归我",
+    "ja": "自分だけ",
+    "ko": "나만의 것"
+  },
+  "Me and other people": {
+    "fr": "À moi et à d'autres personnes",
+    "it": "Mia e di altre persone",
+    "ru": "Мне и другим людям",
+    "zh": "归我和其他人",
+    "ja": "自分とほかの人",
+    "ko": "나와 다른 사람들"
+  },
+  "A company, wholly or in part": {
+    "fr": "À une société, en tout ou en partie",
+    "it": "Di una società, in tutto o in parte",
+    "ru": "Компании, полностью или частично",
+    "zh": "全部或部分归一家公司",
+    "ja": "会社（全部または一部）",
+    "ko": "회사가 전부 또는 일부"
+  },
+  "What could it cost if it goes wrong?": {
+    "fr": "Que coûterait un échec ?",
+    "it": "Quanto costa se va male?",
+    "ru": "Во что обойдётся неудача?",
+    "zh": "万一失败，会损失多少？",
+    "ja": "うまくいかなかったら、いくらかかりますか？",
+    "ko": "잘못되면 얼마나 들까요?"
+  },
+  "Think of rent, wages, loans, or damage at a customer's.": {
+    "fr": "Pensez au loyer, aux salaires, aux crédits ou à un dégât chez un client.",
+    "it": "Pensate all'affitto, ai salari, ai prestiti o a un danno presso un cliente.",
+    "ru": "Подумайте об аренде, зарплатах, кредитах или ущербе у клиента.",
+    "zh": "想想房租、工资、贷款，或给客户造成的损失。",
+    "ja": "家賃、給料、借入れ、お客様への損害などを考えてください。",
+    "ko": "임대료, 임금, 대출, 고객에게 끼친 손해를 생각해 보세요."
+  },
+  "Little. I could pay it myself": {
+    "fr": "Peu. Je pourrais le payer moi-même",
+    "it": "Poco. Potrei pagarlo io",
+    "ru": "Немного. Я могу заплатить сам(а)",
+    "zh": "不多，我自己付得起",
+    "ja": "少し。自分で払えます",
+    "ko": "조금. 내가 낼 수 있어요"
+  },
+  "A lot. My own money must stay safe": {
+    "fr": "Beaucoup. Mon argent privé doit être protégé",
+    "it": "Molto. Il mio denaro privato deve restare al sicuro",
+    "ru": "Дорого. Мои личные деньги должны быть защищены",
+    "zh": "很多，我的私人财产要受保护",
+    "ja": "多額。自分のお金は守りたい",
+    "ko": "많이. 내 개인 돈은 지켜야 해요"
+  },
+  "Can you put in CHF 20,000?": {
+    "fr": "Pouvez-vous apporter CHF 20'000 ?",
+    "it": "Potete mettere CHF 20'000?",
+    "ru": "Можете ли вы внести 20 000 франков?",
+    "zh": "您能投入 20,000 瑞士法郎吗？",
+    "ja": "CHF 20,000 を出せますか？",
+    "ko": "CHF 20,000를 낼 수 있나요?"
+  },
+  "It stays the company's money. After the founding, it may spend it.": {
+    "fr": "Cela reste l'argent de la société. Après la fondation, elle peut le dépenser.",
+    "it": "Resta denaro della società. Dopo la fondazione può spenderlo.",
+    "ru": "Это остаются деньги компании. После учреждения она может их тратить.",
+    "zh": "这仍是公司的钱。设立后公司可以使用。",
+    "ja": "これは会社のお金のままです。設立後は会社が使えます。",
+    "ko": "회사 돈으로 남습니다. 설립 뒤에는 회사가 쓸 수 있습니다."
+  },
+  "Yes, in money": {
+    "fr": "Oui, en argent",
+    "it": "Sì, in denaro",
+    "ru": "Да, деньгами",
+    "zh": "可以，用现金",
+    "ja": "はい、お金で",
+    "ko": "네, 돈으로"
+  },
+  "Yes, but in things": {
+    "fr": "Oui, mais en biens",
+    "it": "Sì, ma in beni",
+    "ru": "Да, но вещами",
+    "zh": "可以，但用实物",
+    "ja": "はい、ただし物で",
+    "ko": "네, 하지만 물건으로"
+  },
+  "Yes, CHF 50,000 or more, and I want investors": {
+    "fr": "Oui, CHF 50'000 ou plus, et je veux des investisseurs",
+    "it": "Sì, CHF 50'000 o più, e voglio investitori",
+    "ru": "Да, 50 000 франков или больше, и мне нужны инвесторы",
+    "zh": "可以，50,000 瑞士法郎或更多，并且想要投资者",
+    "ja": "はい、CHF 50,000 以上。投資家も募りたい",
+    "ko": "네, CHF 50,000 이상이고 투자자를 원해요"
+  },
+  "No": {
+    "fr": "Non",
+    "it": "No",
+    "ru": "Нет",
+    "zh": "不能",
+    "ja": "いいえ",
+    "ko": "아니요"
+  },
+  "What is true today?": {
+    "fr": "Qu'est-ce qui est vrai aujourd'hui ?",
+    "it": "Che cosa è vero oggi?",
+    "ru": "Что верно сейчас?",
+    "zh": "目前哪些情况符合？",
+    "ja": "今、当てはまるものは？",
+    "ko": "지금 해당하는 것은?"
+  },
+  "I have a job and keep it": {
+    "fr": "J'ai un emploi et je le garde",
+    "it": "Ho un lavoro e lo tengo",
+    "ru": "У меня есть работа, и я её сохраняю",
+    "zh": "我有工作并会保留",
+    "ja": "仕事があり、続けます",
+    "ko": "직장이 있고 계속 다녀요"
+  },
+  "I am out of work": {
+    "fr": "Je suis au chômage",
+    "it": "Sono senza lavoro",
+    "ru": "Я без работы",
+    "zh": "我失业了",
+    "ja": "失業中です",
+    "ko": "실업 중이에요"
+  },
+  "The business exists already": {
+    "fr": "L'entreprise existe déjà",
+    "it": "L'attività esiste già",
+    "ru": "Дело уже существует",
+    "zh": "生意已经在做了",
+    "ja": "事業はすでにあります",
+    "ko": "사업이 이미 있어요"
+  },
+  "I am under 18": {
+    "fr": "J'ai moins de 18 ans",
+    "it": "Ho meno di 18 anni",
+    "ru": "Мне меньше 18 лет",
+    "zh": "我未满 18 岁",
+    "ja": "18 歳未満です",
+    "ko": "18세 미만이에요"
+  },
+  "Does one of you who will sign live in Switzerland?": {
+    "fr": "L'une des personnes qui signeront habite-t-elle en Suisse ?",
+    "it": "Qualcuno di voi che firmerà vive in Svizzera?",
+    "ru": "Живёт ли в Швейцарии кто-то из тех, кто будет подписывать?",
+    "zh": "签字人中有人住在瑞士吗？",
+    "ja": "署名する人の中に、スイスに住んでいる人はいますか？",
+    "ko": "서명할 사람 중 스위스에 사는 사람이 있나요?"
+  },
+  "The law asks for one such person.": {
+    "fr": "La loi exige une telle personne.",
+    "it": "La legge chiede una persona così.",
+    "ru": "Закон требует одного такого человека.",
+    "zh": "法律要求有这样一位。",
+    "ja": "法律で一人必要です。",
+    "ko": "법은 그런 사람 한 명을 요구합니다."
+  },
+  "Yes": {
+    "fr": "Oui",
+    "it": "Sì",
+    "ru": "Да",
+    "zh": "是",
+    "ja": "はい",
+    "ko": "네"
+  },
+  "Selling alcohol": {
+    "fr": "Vente d'alcool",
+    "it": "Vendita di alcolici",
+    "ru": "Продажа алкоголя",
+    "zh": "销售酒类",
+    "ja": "お酒の販売",
+    "ko": "술 판매"
+  },
+  "Buying and selling land or houses": {
+    "fr": "Achat et vente de terrains ou de maisons",
+    "it": "Compravendita di terreni o case",
+    "ru": "Купля-продажа земли или домов",
+    "zh": "买卖土地或房屋",
+    "ja": "土地や家の売買",
+    "ko": "토지나 집 사고팔기"
+  },
+  "What fits you": {
+    "fr": "Ce qui vous convient",
+    "it": "Che cosa fa per voi",
+    "ru": "Что вам подходит",
+    "zh": "适合您的形式",
+    "ja": "あなたに合う形",
+    "ko": "나에게 맞는 것"
+  },
+  "No capital and no notary. You are liable with everything you own.": {
+    "fr": "Ni capital ni notaire. Vous répondez avec tout ce que vous possédez.",
+    "it": "Né capitale né notaio. Rispondete con tutto ciò che possedete.",
+    "ru": "Без капитала и нотариуса. Вы отвечаете всем своим имуществом.",
+    "zh": "无需资本和公证。您以全部财产承担责任。",
+    "ja": "資本金も公証人も不要。全財産で責任を負います。",
+    "ko": "자본금도 공증도 필요 없습니다. 모든 재산으로 책임집니다."
+  },
+  "A partnership (Kollektivgesellschaft)": {
+    "fr": "Une société en nom collectif",
+    "it": "Una società in nome collettivo",
+    "ru": "Полное товарищество (Kollektivgesellschaft)",
+    "zh": "合伙企业（Kollektivgesellschaft）",
+    "ja": "合名会社（Kollektivgesellschaft）",
+    "ko": "합명회사(Kollektivgesellschaft)"
+  },
+  "Two or more people, no capital, no notary. Each is liable for all debts.": {
+    "fr": "Deux personnes ou plus, ni capital ni notaire. Chacune répond de toutes les dettes.",
+    "it": "Due o più persone, né capitale né notaio. Ognuna risponde di tutti i debiti.",
+    "ru": "Двое или больше, без капитала и нотариуса. Каждый отвечает по всем долгам.",
+    "zh": "两人或以上，无需资本和公证。每人对全部债务负责。",
+    "ja": "二人以上。資本金も公証人も不要。各自がすべての借金に責任を負います。",
+    "ko": "두 명 이상, 자본금도 공증도 없음. 각자 모든 빚을 책임집니다."
+  },
+  "A limited company (GmbH)": {
+    "fr": "Une société à responsabilité limitée (Sàrl)",
+    "it": "Una società a garanzia limitata (Sagl)",
+    "ru": "Общество с ограниченной ответственностью (GmbH)",
+    "zh": "有限责任公司（GmbH）",
+    "ja": "有限会社（GmbH）",
+    "ko": "유한회사(GmbH)"
+  },
+  "Only the company's money is at stake, not yours. It needs capital.": {
+    "fr": "Seul l'argent de la société est engagé, pas le vôtre. Il faut un capital.",
+    "it": "È in gioco solo il denaro della società, non il vostro. Serve un capitale.",
+    "ru": "Рискуют только деньги компании, а не ваши. Нужен капитал.",
+    "zh": "只有公司的钱承担风险，不是您的。需要资本。",
+    "ja": "責任を負うのは会社のお金だけ。資本金が必要です。",
+    "ko": "회사 돈만 책임지고 내 돈은 아닙니다. 자본금이 필요합니다."
+  },
+  "A company with shares (AG)": {
+    "fr": "Une société par actions (SA)",
+    "it": "Una società per azioni (SA)",
+    "ru": "Акционерное общество (AG)",
+    "zh": "股份公司（AG）",
+    "ja": "株式会社（AG）",
+    "ko": "주식회사(AG)"
+  },
+  "Like a GmbH, with more capital. Shares change hands easily, and owners are not named in the register.": {
+    "fr": "Comme une Sàrl, avec plus de capital. Les actions changent facilement de mains, et les propriétaires ne figurent pas au registre.",
+    "it": "Come una Sagl, con più capitale. Le azioni passano facilmente di mano e i proprietari non figurano nel registro.",
+    "ru": "Как GmbH, но с большим капиталом. Акции легко переходят из рук в руки, а владельцы не указаны в реестре.",
+    "zh": "与 GmbH 类似，但资本更多。股份容易转让，所有者不出现在登记册中。",
+    "ja": "GmbH に似ていますが、資本金はより多く必要。株は売買しやすく、所有者は登記に載りません。",
+    "ko": "GmbH와 비슷하지만 자본금이 더 많습니다. 주식은 쉽게 넘길 수 있고 소유자는 등기에 나오지 않습니다."
+  },
+  "An association (Verein)": {
+    "fr": "Une association",
+    "it": "Un'associazione",
+    "ru": "Объединение (Verein)",
+    "zh": "协会（Verein）",
+    "ja": "協会（Verein）",
+    "ko": "협회(Verein)"
+  },
+  "For a purpose that is not profit. Written statutes are enough.": {
+    "fr": "Pour un but sans profit. Des statuts écrits suffisent.",
+    "it": "Per uno scopo senza profitto. Bastano statuti scritti.",
+    "ru": "Для цели без прибыли. Достаточно письменного устава.",
+    "zh": "用于非营利目的。有书面章程即可。",
+    "ja": "利益を目的としないもの。書面の規約だけで足ります。",
+    "ko": "이익이 목적이 아닌 일. 서면 정관이면 충분합니다."
+  },
+  "You do not want a profit. An association costs nothing, needs no notary, and its members are not liable for its debts.": {
+    "fr": "Vous ne cherchez pas de profit. Une association ne coûte rien, n'a pas besoin de notaire, et ses membres ne répondent pas de ses dettes.",
+    "it": "Non cercate un profitto. Un'associazione non costa nulla, non richiede un notaio e i membri non rispondono dei suoi debiti.",
+    "ru": "Вам не нужна прибыль. Объединение ничего не стоит, нотариус не нужен, и участники не отвечают по его долгам.",
+    "zh": "您不求盈利。协会不花钱，无需公证，会员不对其债务负责。",
+    "ja": "利益を求めないなら協会です。費用も公証人も不要で、会員は借金の責任を負いません。",
+    "ko": "이익을 원하지 않으시네요. 협회는 비용도 공증도 필요 없고, 회원은 빚을 책임지지 않습니다."
+  },
+  "Investors are used to it: shares are easy to sell, and only the company is liable.": {
+    "fr": "Les investisseurs la connaissent : les actions se vendent facilement, et seule la société répond.",
+    "it": "Gli investitori la conoscono: le azioni si vendono facilmente e risponde solo la società.",
+    "ru": "Инвесторы к ней привыкли: акции легко продать, и отвечает только компания.",
+    "zh": "投资者熟悉这种形式：股份容易出售，只有公司承担责任。",
+    "ja": "投資家になじみのある形です。株は売りやすく、責任を負うのは会社だけです。",
+    "ko": "투자자에게 익숙한 형태입니다. 주식은 팔기 쉽고 회사만 책임집니다."
+  },
+  "A company may own a GmbH, wholly or in part. It cannot own a sole business or join a partnership.": {
+    "fr": "Une société peut posséder une Sàrl, en tout ou en partie. Elle ne peut ni avoir une entreprise individuelle ni entrer dans une société en nom collectif.",
+    "it": "Una società può possedere una Sagl, in tutto o in parte. Non può avere una ditta individuale né entrare in una società in nome collettivo.",
+    "ru": "Компания может владеть GmbH полностью или частично. Единоличным делом владеть и вступить в товарищество она не может.",
+    "zh": "公司可以全部或部分拥有 GmbH，但不能拥有个体企业，也不能加入合伙企业。",
+    "ja": "会社は GmbH の全部または一部を持てます。個人事業を持つことや合名会社に加わることはできません。",
+    "ko": "회사는 GmbH를 전부 또는 일부 가질 수 있습니다. 개인 사업을 갖거나 합명회사에 들어갈 수는 없습니다."
+  },
+  "Your own money stays safe: only the company is liable. You have the capital it needs.": {
+    "fr": "Votre argent privé reste protégé : seule la société répond. Vous avez le capital nécessaire.",
+    "it": "Il vostro denaro privato resta al sicuro: risponde solo la società. Avete il capitale necessario.",
+    "ru": "Ваши личные деньги защищены: отвечает только компания. Нужный капитал у вас есть.",
+    "zh": "您的私人财产受保护：只有公司承担责任。您有所需资本。",
+    "ja": "自分のお金は守られます。責任を負うのは会社だけ。必要な資本金もあります。",
+    "ko": "내 개인 돈은 안전합니다. 회사만 책임집니다. 필요한 자본금도 있습니다."
+  },
+  "A GmbH needs CHF 20,000. Start alone, insure the big risks, and turn it into a GmbH once the money is there.": {
+    "fr": "Une Sàrl demande CHF 20'000. Commencez seul, assurez les gros risques, et passez à la Sàrl quand l'argent est là.",
+    "it": "Una Sagl richiede CHF 20'000. Cominciate da soli, assicurate i rischi grandi e passate alla Sagl quando ci sarà il denaro.",
+    "ru": "Для GmbH нужно 20 000 франков. Начните в одиночку, застрахуйте крупные риски и перейдите к GmbH, когда появятся деньги.",
+    "zh": "GmbH 需要 20,000 瑞士法郎。先独自开始，为重大风险投保，等有了钱再转为 GmbH。",
+    "ja": "GmbH には CHF 20,000 が必要です。まず一人で始め、大きなリスクには保険をかけ、お金ができたら GmbH に変えましょう。",
+    "ko": "GmbH에는 CHF 20,000가 필요합니다. 혼자 시작해 큰 위험은 보험에 들고, 돈이 생기면 GmbH로 바꾸세요."
+  },
+  "A GmbH needs CHF 20,000. Together you can start without it, but each of you is liable for all debts. Insure the big risks, and choose each other well.": {
+    "fr": "Une Sàrl demande CHF 20'000. Ensemble, vous pouvez commencer sans, mais chacun répond de toutes les dettes. Assurez les gros risques et choisissez-vous bien.",
+    "it": "Una Sagl richiede CHF 20'000. Insieme potete cominciare senza, ma ognuno risponde di tutti i debiti. Assicurate i rischi grandi e sceglietevi bene.",
+    "ru": "Для GmbH нужно 20 000 франков. Вместе можно начать и без них, но каждый отвечает по всем долгам. Застрахуйте крупные риски и хорошо выбирайте друг друга.",
+    "zh": "GmbH 需要 20,000 瑞士法郎。你们可以不用这笔钱一起开始，但每人都对全部债务负责。请为重大风险投保，并慎重选择伙伴。",
+    "ja": "GmbH には CHF 20,000 が必要です。なくても一緒に始められますが、各自がすべての借金に責任を負います。大きなリスクには保険をかけ、相手をよく選んでください。",
+    "ko": "GmbH에는 CHF 20,000가 필요합니다. 없이도 함께 시작할 수 있지만 각자 모든 빚을 책임집니다. 큰 위험은 보험에 들고 서로를 잘 고르세요."
+  },
+  "You are alone and risk little. This is the simplest way: no capital, no notary, and you can start today.": {
+    "fr": "Vous êtes seul et risquez peu. C'est la voie la plus simple : ni capital ni notaire, et vous pouvez commencer aujourd'hui.",
+    "it": "Siete soli e rischiate poco. È la via più semplice: né capitale né notaio, e potete cominciare oggi.",
+    "ru": "Вы один и рискуете немногим. Это самый простой путь: без капитала и нотариуса, начать можно сегодня.",
+    "zh": "您独自经营，风险很小。这是最简单的方式：无需资本和公证，今天就能开始。",
+    "ja": "一人でリスクも小さいので、これが一番簡単です。資本金も公証人も不要で、今日から始められます。",
+    "ko": "혼자이고 위험이 적습니다. 가장 쉬운 길입니다. 자본금도 공증도 없이 오늘 시작할 수 있습니다."
+  },
+  "You are several and risk little. No capital and no notary, but each of you is liable for all debts.": {
+    "fr": "Vous êtes plusieurs et risquez peu. Ni capital ni notaire, mais chacun répond de toutes les dettes.",
+    "it": "Siete in più e rischiate poco. Né capitale né notaio, ma ognuno risponde di tutti i debiti.",
+    "ru": "Вас несколько, и риск невелик. Без капитала и нотариуса, но каждый отвечает по всем долгам.",
+    "zh": "你们有几个人，风险很小。无需资本和公证，但每人都对全部债务负责。",
+    "ja": "複数人でリスクは小さいですね。資本金も公証人も不要ですが、各自がすべての借金に責任を負います。",
+    "ko": "여러 명이고 위험이 적습니다. 자본금도 공증도 없지만 각자 모든 빚을 책임집니다."
+  },
+  "Your own money stays safe: only the company is liable. It needs CHF 20,000 of capital.": {
+    "fr": "Votre argent privé reste protégé : seule la société répond. Il faut CHF 20'000 de capital.",
+    "it": "Il vostro denaro privato resta al sicuro: risponde solo la società. Servono CHF 20'000 di capitale.",
+    "ru": "Ваши личные деньги защищены: отвечает только компания. Нужен капитал 20 000 франков.",
+    "zh": "您的私人财产受保护：只有公司承担责任。需要 20,000 瑞士法郎资本。",
+    "ja": "自分のお金は守られます。責任を負うのは会社だけ。資本金 CHF 20,000 が必要です。",
+    "ko": "내 개인 돈은 안전합니다. 회사만 책임집니다. 자본금 CHF 20,000가 필요합니다."
+  },
+  "Alone, this is the simplest way to begin. You can turn it into a GmbH later.": {
+    "fr": "Seul, c'est le début le plus simple. Vous pourrez passer à la Sàrl plus tard.",
+    "it": "Da soli è l'inizio più semplice. Potrete passare alla Sagl più tardi.",
+    "ru": "В одиночку это самое простое начало. Позже можно перейти к GmbH.",
+    "zh": "独自经营，这是最简单的开始。以后可以转为 GmbH。",
+    "ja": "一人なら、これが一番簡単な始め方です。後で GmbH に変えられます。",
+    "ko": "혼자라면 가장 쉬운 시작입니다. 나중에 GmbH로 바꿀 수 있습니다."
   }
 }

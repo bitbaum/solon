@@ -1,7 +1,6 @@
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import AssociationMaker from "@/components/government/association-maker";
-import CompanyMaker from "@/components/government/company-maker";
 import { HelperList } from "@/components/government/help-list";
 import OfficeLetter from "@/components/government/office-letter";
 import OfficeList from "@/components/government/office-list";
@@ -31,6 +30,7 @@ import {
   eventsWith,
   governmentOf,
   levelOf,
+  papersPath,
   placePath,
   processById,
   processIn,
@@ -241,7 +241,15 @@ export default async function ProcessPage({ params }: { params: Params }) {
         )}
         {process.maker === "association" && <AssociationMaker />}
         {(process.maker === "company" || process.maker === "sole") && (
-          <CompanyMaker kind={process.maker} />
+          <section className="space-y-3" aria-labelledby="do-make">
+            <h2 id="do-make" className={heading}>
+              {t(`company.papersFor.${process.maker}`)}
+            </h2>
+            <p className="text-fg-secondary">{t("company.papersLead")}</p>
+            <Link href={papersPath(government, process.maker)} className="btn-secondary min-h-11">
+              {t("plan.write")}
+            </Link>
+          </section>
         )}
         {process.next && (
           <section className="space-y-2" aria-labelledby="do-next">
