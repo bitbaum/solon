@@ -130,6 +130,14 @@
     "ja": "N許可（庇護申請者）で働く",
     "ko": "N 허가(망명 신청자)로 일하기"
   },
+  "A letter from your landlord": {
+    "fr": "Une lettre de votre bailleur",
+    "it": "Una lettera del locatore",
+    "ru": "Письмо от арендодателя",
+    "zh": "房东的来信",
+    "ja": "大家さんからの手紙",
+    "ko": "집주인에게서 온 편지"
+  },
   "A name, a purpose, and how it will be paid for": {
     "fr": "Un nom, un but et la manière dont elle sera financée",
     "it": "Un nome, uno scopo e come sarà finanziata",
@@ -1662,6 +1670,14 @@
     "ja": "州の手数料規定により、許可の種類に応じて異なります",
     "ko": "칸톤 수수료 규정에 따르며, 허가 종류에 따라 다름"
   },
+  "By which day must you file or pay?": {
+    "fr": "Jusqu'à quand devez-vous déposer ou payer ?",
+    "it": "Entro quando deve inoltrare o pagare?",
+    "ru": "До какого дня нужно подать или заплатить?",
+    "zh": "您必须在哪天之前申报或付款？",
+    "ja": "いつまでに提出または支払いが必要ですか？",
+    "ko": "언제까지 신고하거나 납부해야 하나요?"
+  },
   "C, settled": {
     "fr": "C, établissement",
     "it": "C, domicilio",
@@ -2665,6 +2681,22 @@
     "ja": "すべて少なくとも二部：役所用に一式、相手方ごとに一式",
     "ko": "모든 서류를 최소 두 부씩: 사무소용 한 부, 상대방 한 명당 한 부"
   },
+  "Example: my return is due on 31 March and I won't make it": {
+    "fr": "Exemple : ma déclaration est due le 31 mars et je n'y arriverai pas",
+    "it": "Esempio: la mia dichiarazione scade il 31 marzo e non ce la faccio",
+    "ru": "Пример: декларацию нужно подать до 31 марта, я не успеваю",
+    "zh": "例如：我的报税表3月31日到期，我来不及",
+    "ja": "例：申告書の期限は3月31日ですが、間に合いません",
+    "ko": "예: 신고서 기한이 3월 31일인데 맞출 수 없어요"
+  },
+  "Example: on 20 December I got a letter that my rent goes up": {
+    "fr": "Exemple : le 20 décembre, j'ai reçu une lettre annonçant une hausse de loyer",
+    "it": "Esempio: il 20 dicembre ho ricevuto una lettera che annuncia un aumento della pigione",
+    "ru": "Пример: 20 декабря пришло письмо о повышении аренды",
+    "zh": "例如：12月20日我收到涨租通知",
+    "ja": "例：12月20日に家賃値上げの手紙が届きました",
+    "ko": "예: 12월 20일에 임대료를 올린다는 편지를 받았어요"
+  },
   "Example: we move to Wiedikon on 1 March, with a dog": {
     "fr": "Exemple : nous déménageons à Wiedikon le 1er mars, avec un chien",
     "it": "Esempio: traslochiamo a Wiedikon il 1° marzo, con un cane",
@@ -3549,6 +3581,30 @@
     "zh": "只要您及时提出申请，并有适合全家居住的住房，丈夫、妻子或登记伴侣以及 18 岁以下子女可以来与您团聚。",
     "ja": "配偶者または登録パートナーと18歳未満の子どもは、期限内に申請し、全員が住むのに適した住居があれば、呼び寄せることができます。",
     "ko": "배우자 또는 등록 파트너와 18세 미만 자녀는 기한 안에 신청하고 가족 모두에게 알맞은 집이 있으면 함께 올 수 있습니다."
+  },
+  "I cannot pay the bill": {
+    "fr": "Je ne peux pas payer la facture",
+    "it": "Non posso pagare la fattura",
+    "ru": "Я не могу оплатить счёт",
+    "zh": "我付不起账单",
+    "ja": "請求額を払えない",
+    "ko": "청구액을 낼 수 없어요"
+  },
+  "I must move out": {
+    "fr": "On a résilié mon bail",
+    "it": "Ho ricevuto la disdetta",
+    "ru": "Меня просят съехать",
+    "zh": "我被要求搬走",
+    "ja": "退去を求められた",
+    "ko": "집을 비워야 해요"
+  },
+  "I want a lower rent": {
+    "fr": "Je veux un loyer plus bas",
+    "it": "Voglio una pigione più bassa",
+    "ru": "Я хочу платить меньше",
+    "zh": "我想降低房租",
+    "ja": "家賃を下げてほしい",
+    "ko": "임대료를 낮추고 싶어요"
   },
   "Identity check CHF 20": {
     "fr": "Contrôle d'identité CHF 20",
@@ -6705,6 +6761,14 @@
     "ja": "確定申告と期限の延長",
     "ko": "세금 신고와 신고 기한 연장"
   },
+  "Tax: more time, or instalments": {
+    "fr": "Impôts : plus de temps ou paiement échelonné",
+    "it": "Imposte: più tempo o rate",
+    "ru": "Налоги: отсрочка или рассрочка",
+    "zh": "税务：延期或分期付款",
+    "ja": "税金：期限の延長または分割払い",
+    "ko": "세금: 기한 연장 또는 분할 납부"
+  },
   "Tell the Umwelt- und Gesundheitsschutz when the premises are ready; the authorities inspect them together.": {
     "fr": "Annoncez à l'Umwelt- und Gesundheitsschutz (protection de l'environnement et de la santé) quand les locaux sont prêts ; les autorités les inspectent ensemble.",
     "it": "Avvisi l'Umwelt- und Gesundheitsschutz quando i locali sono pronti; le autorità li ispezionano insieme.",
@@ -7050,6 +7114,14 @@
     "ja": "日取り、書類、その後に変わること。",
     "ko": "날짜, 서류, 그리고 그 뒤에 달라지는 것."
   },
+  "The day has passed": {
+    "fr": "Le délai est passé",
+    "it": "Il termine è scaduto",
+    "ru": "Срок уже прошёл",
+    "zh": "期限已过",
+    "ja": "期限が過ぎた",
+    "ko": "기한이 지났어요"
+  },
   "The day you get notice": {
     "fr": "Le jour du congé",
     "it": "Il giorno in cui riceve la disdetta",
@@ -7324,6 +7396,38 @@
     "ja": "戸籍役場が子どもを登録し、その後、証明書を送ります。国外の書類がそろっていない間は、時間がかかることがあります。",
     "ko": "호적 사무소가 아이를 등록한 뒤 증명서를 보냅니다. 해외 서류가 빠져 있으면 더 오래 걸릴 수 있습니다."
   },
+  "The rent goes up": {
+    "fr": "Le loyer augmente",
+    "it": "La pigione aumenta",
+    "ru": "Аренда повышается",
+    "zh": "房租上涨",
+    "ja": "家賃が上がる",
+    "ko": "임대료가 올라요"
+  },
+  "The rent goes up, you must move out, or you want to pay less: your last day, the form and the letter.": {
+    "fr": "Le loyer augmente, vous devez partir ou vous voulez payer moins : votre dernier jour, le formulaire et la lettre.",
+    "it": "La pigione aumenta, deve lasciare l'alloggio o vuole pagare meno: il Suo ultimo giorno, il modulo e la lettera.",
+    "ru": "Аренда растёт, вас просят съехать или вы хотите платить меньше: последний день, форма и письмо.",
+    "zh": "涨租、被要求搬走或想少付房租：最后期限、表格和信函。",
+    "ja": "家賃の値上げ、退去の通知、家賃を下げたい場合：最終期限、書式、手紙。",
+    "ko": "임대료가 오르거나, 나가야 하거나, 덜 내고 싶을 때: 마지막 날, 양식, 편지."
+  },
+  "The return is not ready, the day has passed, or the bill is too high: what to do, by when, with the letter.": {
+    "fr": "La déclaration n'est pas prête, le délai est passé ou la facture est trop élevée : que faire, jusqu'à quand, avec la lettre.",
+    "it": "La dichiarazione non è pronta, il termine è scaduto o la fattura è troppo alta: cosa fare, entro quando, con la lettera.",
+    "ru": "Декларация не готова, срок прошёл или счёт слишком большой: что делать, до какого дня и готовое письмо.",
+    "zh": "报税表没准备好、期限已过或账单太高：该做什么、何时之前做，并附信函。",
+    "ja": "申告書が間に合わない、期限が過ぎた、請求額が高すぎる：何をいつまでにするか、手紙付きで。",
+    "ko": "신고서가 준비되지 않았거나, 기한이 지났거나, 청구액이 너무 클 때: 무엇을 언제까지 할지, 편지와 함께."
+  },
+  "The return will not be ready": {
+    "fr": "La déclaration ne sera pas prête",
+    "it": "La dichiarazione non sarà pronta",
+    "ru": "Декларация не будет готова",
+    "zh": "报税表来不及完成",
+    "ja": "申告書が間に合わない",
+    "ko": "신고서가 준비되지 않아요"
+  },
   "The rules": {
     "fr": "Les règles",
     "it": "Le regole",
@@ -7445,6 +7549,14 @@
     "zh": "您有更简便的途径：请查看简化入籍。",
     "ja": "より簡単な方法があります。簡易帰化をご覧ください。",
     "ko": "더 간편한 절차가 있습니다. 간이 귀화를 살펴보세요."
+  },
+  "They refused a lower rent": {
+    "fr": "La baisse a été refusée",
+    "it": "La riduzione è stata rifiutata",
+    "ru": "В снижении аренды отказали",
+    "zh": "降租被拒绝",
+    "ja": "値下げを断られた",
+    "ko": "인하를 거절당했어요"
   },
   "They tell you your rights, find an emergency shelter, a lawyer or therapy, and help with claims.": {
     "fr": "On vous informe de vos droits, on vous trouve un hébergement d'urgence, un avocat ou une thérapie, et on vous aide à faire valoir vos prétentions.",
@@ -7794,6 +7906,14 @@
     "ja": "あなたと周りの人の助けになること",
     "ko": "나와 주변 사람에게 도움이 되는 것"
   },
+  "What is it?": {
+    "fr": "De quoi s'agit-il ?",
+    "it": "Di che cosa si tratta?",
+    "ru": "О чём речь?",
+    "zh": "是什么情况？",
+    "ja": "どのような件ですか？",
+    "ko": "어떤 일인가요?"
+  },
   "What to arrange before the birth, in the first days and in the first months.": {
     "fr": "Ce qu'il faut organiser avant la naissance, les premiers jours et les premiers mois.",
     "it": "Cosa organizzare prima della nascita, nei primi giorni e nei primi mesi.",
@@ -7841,6 +7961,14 @@
     "zh": "您所知道的逝者意愿：土葬或火化、地点、仪式",
     "ja": "故人の希望についてわかっていること：土葬か火葬か、場所、葬儀の内容",
     "ko": "고인의 뜻에 대해 알고 있는 것: 매장 또는 화장, 장소, 의식"
+  },
+  "When did the letter reach you, or when do you send yours?": {
+    "fr": "Quand avez-vous reçu la lettre, ou quand envoyez-vous la vôtre ?",
+    "it": "Quando ha ricevuto la lettera, o quando invia la Sua?",
+    "ru": "Когда вы получили письмо или когда отправляете своё?",
+    "zh": "您何时收到信，或何时寄出您的信？",
+    "ja": "手紙はいつ届きましたか、またはいつ送りますか？",
+    "ko": "편지를 언제 받았나요, 또는 언제 보내나요?"
   },
   "When do you move?": {
     "fr": "Quand déménagez-vous ?",

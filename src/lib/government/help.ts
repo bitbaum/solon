@@ -54,6 +54,7 @@ export interface HelperView {
   id: string;
   name: string;
   official: boolean;
+  business: boolean;
   does: string;
   terms: string | null;
   when: string | null;
@@ -66,6 +67,7 @@ export const helperView = (h: Helper, locale: string): HelperView => ({
   id: h.id,
   name: h.name,
   official: h.official ?? false,
+  business: h.business ?? false,
   does: textIn(h.does, locale),
   terms: h.terms ? textIn(h.terms, locale) : null,
   when: h.when ? textIn(h.when, locale) : null,

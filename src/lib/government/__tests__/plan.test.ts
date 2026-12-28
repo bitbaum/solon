@@ -130,6 +130,9 @@ describe("a person's own plan", () => {
     expect(comingDay("2023-04-01", "2026-12-28")).toBe("2027-04-01");
     expect(comingDay("2026-12-01", "2026-12-28")).toBe("2026-12-01");
     expect(comingDay("2027-03-01", "2026-12-28")).toBe("2027-03-01");
+    // A letter that came is behind us: "20 December" said in January was last month.
+    expect(comingDay("2027-12-20", "2027-01-10", true)).toBe("2026-12-20");
+    expect(comingDay("2027-01-12", "2027-01-10", true)).toBe("2027-01-12");
   });
 
   it("leaves a gap in a letter where something is not known", () => {

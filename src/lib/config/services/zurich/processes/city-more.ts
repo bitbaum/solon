@@ -387,4 +387,96 @@ export const CITY_MORE: readonly Process[] = [
     source: `${ARRIVING}/deutsch-lernen.html`,
     readOn: "2026-12-26",
   },
+  {
+    id: "civil-papers",
+    topic: "family",
+    title: t(
+      "Birth, marriage, family and death certificates",
+      "Geburts-, Ehe- und Todesurkunde, Familienausweis, Heimatschein",
+    ),
+    office: "Zivilstandsamt der Stadt Zürich",
+    offices: ["bevoelkerungsamt"],
+    body: t(
+      "Order them online from the registry office of the place where it happened: the city's for a birth, wedding or death in Zürich.",
+      "Online beim Zivilstandsamt des Ortes bestellen, wo es geschehen ist: bei jenem der Stadt für Geburt, Heirat oder Todesfall in Zürich.",
+    ),
+    who: t(
+      "Birth, marriage and death: whoever needs proof of one that took place in Zürich. The family certificate shows the spouses and their children; foreign nationals get one only after a marriage, birth or similar event in Switzerland since 2006. The Heimatschein is for Swiss citizens.",
+      "Geburt, Ehe und Tod: wer ein Ereignis in Zürich belegen muss. Der Familienausweis zeigt die Eheleute und ihre Kinder; ausländische Personen erhalten ihn nur, wenn sie seit 2006 in der Schweiz ein Zivilstandsereignis hatten. Der Heimatschein ist für Schweizer Staatsangehörige.",
+    ),
+    steps: [
+      t(
+        "Choose the paper below. Born in Zollikerberg, Schlieren or Horgen? Then that place's registry office has it.",
+        "Unten das Dokument wählen. In Zollikerberg, Schlieren oder Horgen geboren? Dann hat es das dortige Zivilstandsamt.",
+      ),
+      t(
+        "For another country, take the international version: it is valid there too.",
+        "Fürs Ausland die internationale Fassung nehmen: Sie gilt auch dort.",
+      ),
+      t(
+        "A newborn's certificate does not come by itself: order it once the hospital has sent the form with the name.",
+        "Die Urkunde eines Neugeborenen kommt nicht von selbst: bestellen, sobald das Spital das Formular Namensgebung geschickt hat.",
+      ),
+    ],
+    fee: t(
+      "CHF 30 each, family certificate CHF 40, plus CHF 1.20 postage",
+      "Je Fr. 30, Familienausweis Fr. 40, plus Fr. 1.20 Versand",
+    ),
+    time: t(
+      "Birth certificates usually leave within 4 working days, for newborns within 2 to 4 weeks",
+      "Geburtsurkunden gehen normalerweise innert 4 Arbeitstagen weg, für Neugeborene innert 2 bis 4 Wochen",
+    ),
+    links: [
+      link(
+        "Birth certificate",
+        "Geburtsurkunde",
+        "https://www.stadt-zuerich.ch/geburtsurkunde-international",
+      ),
+      link("Marriage certificate", "Eheurkunde", "https://www.stadt-zuerich.ch/eheurkunde"),
+      link("Family certificate", "Familienausweis", "https://www.stadt-zuerich.ch/familienausweis"),
+      link("Death certificate", "Todesurkunde", "https://www.stadt-zuerich.ch/todesurkunde"),
+      link("Certificate of origin", "Heimatschein", "https://www.stadt-zuerich.ch/heimatschein"),
+    ],
+    services: ["93"],
+    words:
+      "birth certificate marriage certificate death certificate family book certificate of origin civil status document copy Geburtsurkunde Geburtsschein Eheurkunde Heiratsurkunde Todesurkunde Familienausweis Familienbüchlein Heimatschein Zivilstandsamt Urkunde",
+    source: "https://www.stadt-zuerich.ch/geburtsurkunde-international",
+    readOn: "2026-12-28",
+  },
+  {
+    id: "rent-room",
+    topic: "everyday",
+    title: t("Renting a room from the city", "Raum der Stadt mieten"),
+    office: "Stadt Zürich",
+    offices: [],
+    body: t(
+      "The city lets rooms of every size, from a playgroup room to a sports hall, for private parties, meetings and sports events.",
+      "Die Stadt vermietet Räume jeder Grösse, vom Spielgruppenraum bis zur Sporthalle, für private Feiern, Sitzungen und Sportanlässe.",
+    ),
+    steps: [
+      t(
+        "Choose a room in the city's overview, by kind and part of town.",
+        "In der Übersicht der Stadt einen Raum wählen, nach Art und Stadtkreis.",
+      ),
+      t(
+        "Ask at the address given for that room: each has its own price and rules.",
+        "Bei der dort genannten Stelle anfragen: Jeder Raum hat eigene Preise und Regeln.",
+      ),
+      t(
+        "Something outdoors, on streets or squares, needs a permit instead.",
+        "Für einen Anlass draussen, auf Strassen oder Plätzen, braucht es stattdessen eine Bewilligung.",
+      ),
+    ],
+    links: [
+      link(
+        "The city's rooms",
+        "Räume der Stadt",
+        "https://www.stadt-zuerich.ch/de/stadtleben/zusammenleben/raumvermietung.html",
+      ),
+    ],
+    words:
+      "rent hire room hall venue party birthday meeting club gym sports hall Raum mieten Saal Raumvermietung Fest Geburtstag Sitzungszimmer Turnhalle Vereinslokal",
+    source: "https://www.stadt-zuerich.ch/de/stadtleben/zusammenleben/raumvermietung.html",
+    readOn: "2026-12-28",
+  },
 ];

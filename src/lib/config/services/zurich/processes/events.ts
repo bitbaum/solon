@@ -1,10 +1,13 @@
 /** What happens in a life in Zürich, and every dealing with the authorities it brings (../../life-event.ts). */
 import { say, step, type LifeEvent } from "../../life-event";
+import { LANDLORD, TAX_TIME } from "../letters";
 import { MOVING } from "../moving";
 import { t } from "./shape";
 
 export const EVENTS: readonly LifeEvent[] = [
   MOVING,
+  TAX_TIME,
+  LANDLORD,
   {
     id: "having-a-baby",
     title: t("Having a baby", "Ein Kind bekommen"),

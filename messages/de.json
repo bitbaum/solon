@@ -4020,7 +4020,7 @@
     "browseHint": "Alles, was die Stadt selbst online entgegennimmt, nach Thema",
     "plan": {
       "yours": "Ihre Antworten",
-      "change": "Ändern: «Es ist der 5. März, und wir haben einen Hund»",
+      "change": "Ändern: «Es ist der 5. März, nicht der 1.»",
       "steps": "Ihre Schritte",
       "next": "Als Nächstes: {step}.",
       "progress": "{done} von {all} erledigt",
@@ -4052,6 +4052,7 @@
       "lead": "Vereine, Kirchen und Stiftungen, die helfen, wo es kein Amt tut, oder schneller, zusammen mit dem, was Ihnen von den Behörden zusteht.",
       "beside": "Wer sonst noch hilft",
       "official": "Von den Behörden",
+      "business": "Ein Unternehmen, gegen Bezahlung. Niemand kann sich hier einen Platz kaufen.",
       "changed": "Die Website wurde geändert, seit wir sie gelesen haben. Bitte zuerst dort nachsehen.",
       "note": "Von der Website jeder Organisation, gelesen am {date}. Diese Seite gehört zu keiner von ihnen. Schauen Sie vor dem Weg dort nach: An Feiertagen gelten andere Zeiten. Stimmt etwas nicht oder fehlt etwas? Schreiben Sie an"
     },

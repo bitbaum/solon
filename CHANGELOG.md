@@ -15,6 +15,14 @@ one to read for the detail. Fixes get the same weight as features.
 
 ### Added
 
+- **A letter with a date on it, handled.** Say "my return is due on 31 March and I won't make it" or "I got a rent
+  increase on 20 December", or tap it, at `/government/zurich/life/tax-time` and `/landlord-letter`, and the same for
+  Vaduz: your last day, the office's own form and the finished letter for more tax time, instalments, the reasons
+  for a notice or a lower rent. {#government-plan-more}
+- Certificates of birth, marriage, family and death, the land register, and renting a hall from the city or the
+  commune, for Zürich and Vaduz: many people want them and they were missing.
+- Someone to fill in your tax return, free, cheap or from a firm at its published price, and how to help others
+  yourself. A firm is marked as one, and nobody can pay to be listed.
 - **Start from what you need, not from which government is responsible.** `/government/zurich` and
   `/government/vaduz` begin with your question and with what most people come for, in the order of the National
   E-Government Study 2025. Which level decides is on each page, and nobody has to know it first. New among them:

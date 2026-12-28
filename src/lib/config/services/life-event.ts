@@ -21,6 +21,8 @@ export interface StepLetter {
   text: string;
   /** Who gets it; absent where only the reader knows (their landlord). */
   to?: readonly string[];
+  /** Where the office takes it by email. */
+  email?: string;
 }
 
 export interface EventStep {
@@ -52,6 +54,8 @@ export interface PlanQuestion {
 export interface PlanAsk {
   /** What the reader's day is: "When do you move in?" */
   day: TaskText;
+  /** Whether that day is usually over: a letter that came, not a move to come. */
+  past?: boolean;
   /** What someone might say, in one sentence. */
   example: TaskText;
   questions: readonly PlanQuestion[];

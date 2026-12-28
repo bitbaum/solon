@@ -20,7 +20,7 @@ export interface PlanStepView {
   links: { label: string; url: string }[];
   if?: Readonly<Record<string, readonly string[]>>;
   due?: { from?: Term; by?: Term };
-  letter?: { subject: string; text: string; to?: readonly string[] };
+  letter?: { subject: string; text: string; to?: readonly string[]; email?: string };
 }
 export interface PlanView {
   /** `<place>/<event>`: what the reader's own file knows it by. */
@@ -28,6 +28,8 @@ export interface PlanView {
   title: string;
   href: string;
   day: string;
+  /** Whether that day is usually over. */
+  past: boolean;
   example: string;
   questions: {
     id: string;
@@ -116,11 +118,13 @@ export const filled = (text: string, values: Readonly<Record<string, string | un
 const JUST_MOVED = 90;
 /**
  * The day a model read from a sentence, never left in a year that is over: "1 April" said in
- * December is next April. Someone may have moved last month, so a recent day stays.
+ * December is next April. Someone may have moved last month, so a recent day stays. Where the day
+ * is `past`, a letter that came, the last such day is meant.
  */
-export function comingDay(day: string, today: string): string {
+export function comingDay(day: string, today: string, past = false): string {
   let coming = day;
   while (coming < addDays(today, -JUST_MOVED)) coming = addMonths(coming, 12);
+  if (past) while (coming > addDays(today, JUST_MOVED)) coming = addMonths(coming, -12);
   return coming;
 }
 

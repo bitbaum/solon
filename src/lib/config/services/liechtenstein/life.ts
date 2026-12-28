@@ -24,6 +24,80 @@ const ASV_NAME = "Amt für Strassenverkehr";
 
 export const LIFE: readonly Process[] = [
   {
+    id: "li-civil-papers",
+    topic: "family",
+    title: t(
+      "Birth, marriage, family and death certificates",
+      "Geburtsschein, Eheschein, Todesschein, Familienregisterauszug, Heimatschein",
+    ),
+    office: ZSA_NAME,
+    offices: ["li-zivilstandsamt"],
+    body: t(
+      "Order them online from the Zivilstandsamt. A birth, marriage or death abroad has to be recognised there first.",
+      "Bestellen Sie sie online beim Zivilstandsamt. Eine Geburt, Heirat oder ein Todesfall im Ausland muss dort zuerst anerkannt werden.",
+    ),
+    steps: [
+      t("Choose the paper on the ordering page.", "Auf der Bestellseite das Dokument wählen."),
+      t(
+        "It happened abroad? Ask there for the recognition of the foreign event.",
+        "Im Ausland geschehen? Dort die Anerkennung des ausländischen Zivilstandsereignisses beantragen.",
+      ),
+      t(
+        "Questions: info.zsa@llv.li or +423 236 69 29.",
+        "Fragen: info.zsa@llv.li oder +423 236 69 29.",
+      ),
+    ],
+    links: [link("Order a paper", "Dokumente bestellen", `${ZSA}/dokumente-bestellen`)],
+    words:
+      "birth certificate marriage certificate death certificate family register extract certificate of origin civil status Geburtsschein Geburtsurkunde Eheschein Todesschein Familienregisterauszug Heimatschein Zivilstandsamt Urkunde",
+    source: `${ZSA}/dokumente-bestellen`,
+    readOn: "2026-12-28",
+  },
+  {
+    id: "li-land-register",
+    topic: "home",
+    title: t(
+      "Land register: extract, and transferring a plot",
+      "Grundbuch: Auszug und Übertragung",
+    ),
+    office: "Amt für Justiz, Grundbuch",
+    offices: ["li-amt-fuer-justiz"],
+    body: t(
+      "Order an extract online from the Amt für Justiz. Giving or selling a plot needs a written contract, certified signatures, the land-transfer authority's approval and the entry in the register.",
+      "Bestellen Sie den Auszug online beim Amt für Justiz. Wer ein Grundstück schenkt oder verkauft, braucht einen schriftlichen Vertrag, beglaubigte Unterschriften, die Genehmigung der Grundverkehrsbehörde und den Eintrag im Grundbuch.",
+    ),
+    steps: [
+      t(
+        "Only an extract: use the order form on the land register's page.",
+        "Nur ein Auszug: das Bestellformular auf der Seite des Grundbuchs nutzen.",
+      ),
+      t(
+        "A transfer: have the contract drawn up, best by a lawyer, and the signatures certified by a notary, the commune, the Landgericht or the Amt für Justiz.",
+        "Eine Übertragung: den Vertrag aufsetzen lassen, am besten durch eine Anwältin oder einen Anwalt, und die Unterschriften beglaubigen lassen: Notariat, Gemeinde, Landgericht oder Amt für Justiz.",
+      ),
+      t(
+        "Send it with the application to the Grundverkehrsbehörde. Once it agrees, the land register makes the entry.",
+        "Mit dem Antragsformular der Grundverkehrsbehörde vorlegen. Nach der Genehmigung trägt das Grundbuch die Änderung ein.",
+      ),
+    ],
+    links: [
+      link(
+        "Land register: order an extract",
+        "Grundbuch: Auszug bestellen",
+        `${LLV}/landesverwaltung/amt-fuer-justiz/grundbuch-gb-`,
+      ),
+      link(
+        "Questions and answers",
+        "Fragen und Antworten",
+        `${LLV}/landesverwaltung/amt-fuer-justiz/grundbuch-gb-/fragen-und-antworten`,
+      ),
+    ],
+    words:
+      "land register extract owner property plot house gift sale mortgage notary Grundbuchauszug Grundbuch Eigentümer Grundstück Schenkung Verkauf Grundverkehr",
+    source: `${LLV}/landesverwaltung/amt-fuer-justiz/grundbuch-gb-/fragen-und-antworten`,
+    readOn: "2026-12-28",
+  },
+  {
     id: "li-residence",
     topic: "residence",
     title: t(

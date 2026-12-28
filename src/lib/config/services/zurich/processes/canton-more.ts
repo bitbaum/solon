@@ -554,4 +554,53 @@ export const CANTON_MORE: readonly Process[] = [
     source: `${CANTON}/familie/kindes-und-erwachsenenschutz.html`,
     readOn: "2026-12-26",
   },
+  {
+    id: "land-register",
+    topic: "home",
+    title: t(
+      "Land register: extract, and who owns a plot",
+      "Grundbuch: Auszug und Eigentümerauskunft",
+    ),
+    office: "Notariat und Grundbuchamt",
+    offices: [],
+    body: t(
+      "Who owns a plot in the canton you can look up free of charge on the canton's map. An extract from the register you order online from the notary's office of the area.",
+      "Wem ein Grundstück im Kanton gehört, sehen Sie kostenlos auf der Karte des Kantons. Einen Grundbuchauszug bestellen Sie online beim Notariat des Amtskreises.",
+    ),
+    who: t(
+      "Owners get their own extract. Anybody else needs the owner's authority or has to show an interest; the owner's name alone is open to all.",
+      "Eigentümerinnen und Eigentümer erhalten den Auszug für ihr Grundstück. Andere brauchen eine Vollmacht oder müssen ein Interesse nachweisen; der Name allein ist öffentlich.",
+    ),
+    steps: [
+      t(
+        "Only the owner's name: open the map “Eigentumsauskunft”, click the plot and confirm with the code sent to a Swiss mobile number.",
+        "Nur der Name: die Karte «Eigentumsauskunft» öffnen, das Grundstück anklicken und mit dem Code bestätigen, der auf eine Schweizer Mobilnummer kommt.",
+      ),
+      t(
+        "An extract: fill in the order form and say what it is for, such as a sale or a mortgage.",
+        "Ein Auszug: das Bestellformular ausfüllen und den Zweck angeben, etwa Verkauf oder Hypothek.",
+      ),
+      t(
+        "Ask first what it costs: a detailed extract can be expensive.",
+        "Vorher nach den Kosten fragen: Ein ausführlicher Auszug kann teuer sein.",
+      ),
+    ],
+    law: federal("210", "970"),
+    links: [
+      link(
+        "Order an extract",
+        "Auszug bestellen",
+        "https://www.notariate-zh.ch/de/grundbuch/auszugsbestellung",
+      ),
+      link(
+        "Who owns a plot",
+        "Eigentumsabfrage",
+        "https://www.notariate-zh.ch/de/grundbuch/elektronische-eigentumsabfrage",
+      ),
+    ],
+    words:
+      "land register extract owner property plot house mortgage deed notary Grundbuchauszug Grundbuch Eigentümer Grundstück Notariat Hypothek Schuldbrief",
+    source: "https://www.notariate-zh.ch/de/grundbuch/auszugsbestellung",
+    readOn: "2026-12-28",
+  },
 ];

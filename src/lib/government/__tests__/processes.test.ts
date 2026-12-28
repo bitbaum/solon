@@ -67,7 +67,7 @@ describe("life events", () => {
   const EVERY = GOVERNMENTS.flatMap((g) => (g.events ?? []).map((e) => [g, e] as const));
 
   it("lead only to dealings that hold in the place, and say something at each step", () => {
-    expect(EVENTS.length).toBe(10);
+    expect(EVENTS.length).toBe(12);
     for (const [g, event] of EVERY) {
       expect(both(event.title) && both(event.lead)).toBe(true);
       for (const s of event.steps) {

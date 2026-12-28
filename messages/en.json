@@ -4020,7 +4020,7 @@
     "browseHint": "Everything the city itself takes online, by subject",
     "plan": {
       "yours": "Your answers",
-      "change": "Change it: “it's 5 March, and we have a dog”",
+      "change": "Change it: “it's 5 March, not the 1st”",
       "steps": "Your steps",
       "next": "Next: {step}.",
       "progress": "{done} of {all} done",
@@ -4052,6 +4052,7 @@
       "lead": "Associations, churches and foundations that help where no office does, or sooner, together with what the authorities owe you.",
       "beside": "Who else helps",
       "official": "From the authorities",
+      "business": "A business, for a fee. Nobody can pay to be listed here.",
       "changed": "Its page has changed since we read it. Please check there first.",
       "note": "From each organisation's own page, read on {date}. This site does not belong to any of them. Before you set out, look at their page: hours change on holidays. Something wrong or missing? Write to"
     },

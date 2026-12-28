@@ -24,7 +24,7 @@ export function planForm(government: Government, event: LifeEvent, plan: PlanAsk
         name: "day",
         label: plan.day.en,
         type: "date",
-        hint: "Only if the person names a day; without a year, the next such day after today",
+        hint: `Only if the person names a day; without a year, the ${plan.past ? "last such day before" : "next such day after"} today`,
       },
       ...plan.questions.map((q) => ({
         name: q.id,
@@ -63,6 +63,7 @@ export function planView(
     title: `${say(event.title)}: ${say(government.place)}`,
     href: eventPath(government, event.id),
     day: say(plan.day),
+    past: plan.past ?? false,
     example: say(plan.example),
     questions: plan.questions.map((q) => ({
       id: q.id,

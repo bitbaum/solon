@@ -17,7 +17,17 @@ import {
   OWN,
   TELL_OTHERS,
 } from "../moving";
+import { INCREASE, landlordQuestions, NOTICE } from "../landlord";
 import { link, t, type Process } from "../process";
+import {
+  CANNOT_PAY,
+  instalments,
+  LATE,
+  moreTime,
+  NOT_READY,
+  TAX_QUESTIONS,
+  tooLate,
+} from "../tax-time";
 import type { Office } from "../zurich/parse";
 
 const VADUZ = "https://www.vaduz.li";
@@ -26,6 +36,7 @@ const TAX = `${VADUZ}/politik-verwaltung/verwaltung/bereiche/steuern`;
 const POLICE = `${VADUZ}/politik-verwaltung/verwaltung/bereiche/gemeindepolizei`;
 const BUILDING = `${VADUZ}/politik-verwaltung/verwaltung/abteilungen/baurecht-und-raumplanung`;
 const SUPPORT = `${VADUZ}/service/foerderungen`;
+const VENUES = `${VADUZ}/politik-verwaltung/verwaltung/abteilungen/veranstaltungsstaetten`;
 const WASTE = `${VADUZ}/wohnen-umwelt/abfallentsorgung`;
 const PARKING = `${VADUZ}/wohnen-umwelt/umwelt-mobilitaet/parken-ladestationen`;
 const LLV = "https://www.llv.li/de";
@@ -190,6 +201,35 @@ export const VADUZ_OWN: readonly Process[] = [
     words:
       "tax return deadline extension instalment cannot pay Steuererklärung Fristverlängerung Fristerstreckung Ratenzahlung Abzahlung Vorauszahlung",
     source: TAX,
+    readOn: READ_ON,
+  },
+  {
+    id: "vaduz-rooms",
+    topic: "everyday",
+    title: t("Renting a hall from the commune", "Saal der Gemeinde mieten"),
+    office: "Veranstaltungsstätten Vaduz",
+    offices: [],
+    body: t(
+      "You can rent the Vaduzer-Saal, the Spoerry multi-purpose hall, the Rathaussaal and the Rathausplatz for events.",
+      "Der Vaduzer-Saal, die Mehrzweckhalle Spoerry, der Rathaussaal und der Rathausplatz können für Veranstaltungen gemietet werden.",
+    ),
+    steps: [
+      t(
+        "Look at the rooms, from the seminar room to the big hall, on vaduzer-saal.li.",
+        "Die Räume ansehen, vom Seminarraum bis zum grossen Saal, auf vaduzer-saal.li.",
+      ),
+      t(
+        "Read the rules of use (Benutzungsrichtlinie) and ask the commune whether your day is free.",
+        "Die Benutzungsrichtlinie lesen und die Gemeinde fragen, ob Ihr Datum frei ist.",
+      ),
+    ],
+    links: [
+      link("The rooms", "Die Räume", "https://www.vaduzer-saal.li/"),
+      link("Whom to ask, and the rules", "Kontakt und Benutzungsrichtlinie", VENUES),
+    ],
+    words:
+      "rent hire room hall venue party event meeting Raum mieten Saal Vaduzer-Saal Rathaussaal Spoerry Veranstaltung Fest",
+    source: VENUES,
     readOn: READ_ON,
   },
   {
@@ -713,7 +753,102 @@ const MOVING: LifeEvent = {
     },
   ],
 };
-export const VADUZ_EVENTS: readonly LifeEvent[] = [MOVING];
+const TAX_OFFICE = ["Gemeinde Vaduz, Steuern", "Rathaus, Städtle 6", "9490 Vaduz"];
+const TAX_MAIL = "steuern@vaduz.li";
+const TAX_LINKS = [link("Tax office and its forms", "Steuern und Formulare", TAX)];
+const TAX_TIME: LifeEvent = {
+  id: "tax-time",
+  title: t("Tax: more time, or instalments", "Steuern: mehr Zeit oder Raten"),
+  lead: t(
+    "The return is not ready, the day has passed, or the bill is too high: what to do, by when, with the letter.",
+    "Die Erklärung ist nicht fertig, die Frist vorbei oder die Rechnung zu hoch: was zu tun ist, bis wann, mit dem Brief.",
+  ),
+  plan: TAX_QUESTIONS,
+  steps: [
+    {
+      id: "more-time",
+      title: t("Ask for more time in writing", "Schriftlich mehr Zeit verlangen"),
+      when: t("Before the day on your return", "Vor dem Datum auf der Steuererklärung"),
+      note: t(
+        "Give a reason. You can get at most five months; for more than one month you first pay 80% of last year's tax. It counts only once the commune has confirmed it in writing.",
+        "Mit Begründung. Höchstens fünf Monate; für mehr als einen Monat zahlen Sie zuerst 80 % der Vorjahressteuer. Es gilt erst, wenn die Gemeinde es schriftlich bestätigt hat.",
+      ),
+      if: { what: [NOT_READY] },
+      due: { by: { days: 0 } },
+      links: TAX_LINKS,
+      letter: moreTime(TAX_OFFICE, TAX_MAIL),
+    },
+    {
+      id: "too-late",
+      title: t("Write at once, with the reason", "Sofort schreiben, mit dem Grund"),
+      when: t("Now", "Jetzt"),
+      note: t(
+        "More time has to be asked for before the day, so nothing is certain now. Say why, and send the return as soon as you can: whoever files late despite a reminder can be fined and have their tax estimated.",
+        "Mehr Zeit muss man vor dem Datum verlangen, sicher ist jetzt also nichts. Den Grund nennen und die Erklärung so rasch wie möglich einreichen: Wer trotz Mahnung zu spät ist, kann gebüsst und nach Ermessen eingeschätzt werden.",
+      ),
+      if: { what: [LATE] },
+      links: TAX_LINKS,
+      letter: tooLate(TAX_OFFICE, TAX_MAIL),
+    },
+    {
+      process: "li-tax-return",
+      when: t("Before the new day", "Vor Ablauf der neuen Frist"),
+      if: { what: [NOT_READY, LATE] },
+    },
+    {
+      process: "vaduz-tax",
+      title: t("Propose instalments", "Ratenzahlung vorschlagen"),
+      when: t("Before the bill is due", "Bevor die Rechnung fällig ist"),
+      note: t(
+        "Up to 12 instalments, online or with the letter here. Late interest is 4%.",
+        "Bis zu 12 Raten, online oder mit dem Brief hier. Der Verzugszins beträgt 4 %.",
+      ),
+      if: { what: [CANNOT_PAY] },
+      due: { by: { days: 0 } },
+      letter: instalments(TAX_OFFICE, TAX_MAIL),
+    },
+  ],
+};
+const FOUR_WEEKS = t("Within 4 weeks of receiving it", "Innert 4 Wochen nach Erhalt");
+const LANDLORD: LifeEvent = {
+  id: "landlord-letter",
+  title: t("A letter from your landlord", "Post von der Vermieterschaft"),
+  lead: t(
+    "The rent goes up or you must move out: whether it is valid, and your last day to contest it.",
+    "Die Miete steigt oder Ihnen wurde gekündigt: ob es gültig ist und bis wann Sie es anfechten können.",
+  ),
+  plan: landlordQuestions([INCREASE, NOTICE]),
+  steps: [
+    {
+      id: "increase",
+      process: "li-tenancy",
+      title: t("Contest the rent increase at the court", "Mieterhöhung beim Landgericht anfechten"),
+      when: FOUR_WEEKS,
+      note: t(
+        "First look whether it is valid: in writing, with a date and with reasons.",
+        "Zuerst prüfen, ob sie gültig ist: schriftlich, mit Datum und Begründung.",
+      ),
+      if: { what: [INCREASE] },
+      due: { by: { days: 28 } },
+    },
+    {
+      id: "notice",
+      process: "li-tenancy",
+      title: t(
+        "Contest the notice, or ask for more time, at the court",
+        "Kündigung beim Landgericht anfechten oder Erstreckung verlangen",
+      ),
+      when: FOUR_WEEKS,
+      note: t(
+        "First look whether it is valid: in writing, three months to the end of a month unless the contract says otherwise, and sent separately to you and your spouse.",
+        "Zuerst prüfen, ob sie gültig ist: schriftlich, drei Monate auf ein Monatsende, wenn der Vertrag nichts anderes sagt, und Ihnen und Ihrem Ehegatten separat zugestellt.",
+      ),
+      if: { what: [NOTICE] },
+      due: { by: { days: 28 } },
+    },
+  ],
+};
+export const VADUZ_EVENTS: readonly LifeEvent[] = [MOVING, TAX_TIME, LANDLORD];
 
 const office = (
   slug: string,
