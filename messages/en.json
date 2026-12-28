@@ -4196,7 +4196,8 @@
           "sole": "Who are you?"
         },
         "rules": {
-          "title": "Who may sign?"
+          "title": "Who may sign?",
+          "sole": "Who may sign?"
         },
         "papers": {
           "title": "Your papers",

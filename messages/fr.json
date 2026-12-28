@@ -4196,7 +4196,8 @@
           "sole": "Qui êtes-vous ?"
         },
         "rules": {
-          "title": "Qui peut signer ?"
+          "title": "Qui peut signer ?",
+          "sole": "Qui peut signer ?"
         },
         "papers": {
           "title": "Vos documents",

@@ -22,7 +22,10 @@ function planWith(place: string, asked: string) {
 
 export async function generateMetadata({ params }: { params: Params }) {
   const { locale, place, kind } = await params;
-  const t = await getTranslations({ locale, namespace: "Government.company" });
+  const t = await getTranslations({
+    locale: toLocale(locale),
+    namespace: "Government.company",
+  });
   const found = planWith(place, kind);
   return found ? { title: t(`papersFor.${found.kind}`) } : {};
 }

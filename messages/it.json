@@ -4196,7 +4196,8 @@
           "sole": "Chi siete?"
         },
         "rules": {
-          "title": "Chi può firmare?"
+          "title": "Chi può firmare?",
+          "sole": "Chi può firmare?"
         },
         "papers": {
           "title": "I vostri documenti",
