@@ -15,6 +15,7 @@ import { RATES } from "@/lib/config/money";
 import { placesConfig } from "@/lib/config/places";
 import { PLACE_ADMINISTRATIONS, PLACE_TASKS } from "@/lib/config/services";
 import { PAGE_CHANGED } from "@/lib/government/watch";
+import type { LifeEvent } from "@/lib/config/services/life-event";
 import { GOVERNMENTS } from "@/lib/config/services/governments";
 import { EVENTS, PERMIT_NAMES, PROCESSES, REMEDIES } from "@/lib/config/services/zurich/processes";
 import { CANTON_MORE } from "@/lib/config/services/zurich/processes/canton-more";
@@ -55,6 +56,8 @@ export function textsIn(value: unknown, out: ConfigText[] = []): ConfigText[] {
  */
 const LATER: readonly unknown[] = [...CANTON_MORE, ...CITY_MORE];
 const TRANSLATED = PROCESSES.filter((p) => !LATER.includes(p));
+/** Of an event that is a plan, what a reader answers is in every language; its steps are later texts. */
+const asked = (e: LifeEvent) => (e.plan ? { title: e.title, lead: e.lead, plan: e.plan } : e);
 
 /** The configuration's texts, by the set they belong to. `core` sets are shown on translated pages. */
 export const CONFIG_TEXT_SETS: readonly {
@@ -82,7 +85,7 @@ export const CONFIG_TEXT_SETS: readonly {
     core: true,
     value: [
       [PLACE_TASKS, PLACE_ADMINISTRATIONS],
-      [TRANSLATED, PAGE_CHANGED, EVENTS, REMEDIES, PERMIT_NAMES, PROFILE_TEXTS],
+      [TRANSLATED, PAGE_CHANGED, EVENTS.map(asked), REMEDIES, PERMIT_NAMES, PROFILE_TEXTS],
       // In German by the city itself; every other language is made from Solon's English title.
       Object.values(SERVICE_TITLES_EN).map((en) => ({ en, de: "" })),
     ],
@@ -91,7 +94,11 @@ export const CONFIG_TEXT_SETS: readonly {
   {
     key: "services.more",
     core: false,
-    value: [LATER, GOVERNMENTS.filter((g) => g.level === "country").map((g) => g.processes)],
+    value: [
+      LATER,
+      GOVERNMENTS.flatMap((g) => g.events ?? []).map((e) => (e.plan ? e : [])),
+      GOVERNMENTS.flatMap((g) => g.processes).filter((p) => !PROCESSES.includes(p)),
+    ],
     citations: false,
   },
 ];

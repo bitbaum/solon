@@ -1,0 +1,134 @@
+/**
+ * A person's own plan for something that happens in their life: which steps
+ * are theirs, by when, and what comes next. Pure and the same for every event
+ * and every place; what the steps are is data (config/services/life-event.ts).
+ * It runs in the reader's browser, where their answers stay.
+ */
+import type { FormTarget } from "@bitbaum/ai-kit/forms";
+import type { Term } from "@/lib/config/services/life-event";
+import { addDays } from "./days";
+
+/** An event as a reader sees it, in their language: all a browser needs, so it loads no register. */
+export interface PlanStepView {
+  id: string;
+  when: string;
+  title: string;
+  href: string | null;
+  body: string | null;
+  note: string | null;
+  bring: string[];
+  links: { label: string; url: string }[];
+  if?: Readonly<Record<string, readonly string[]>>;
+  due?: { from?: Term; by?: Term };
+  letter?: { subject: string; text: string; to?: readonly string[] };
+}
+export interface PlanView {
+  /** `<place>/<event>`: what the reader's own file knows it by. */
+  key: string;
+  title: string;
+  href: string;
+  day: string;
+  example: string;
+  questions: {
+    id: string;
+    ask: string;
+    several: boolean;
+    options: { id: string; label: string }[];
+  }[];
+  steps: PlanStepView[];
+  form: Pick<FormTarget, "key" | "fields">;
+}
+
+/** By question, what was answered; a question that is absent was not answered. */
+export type Answers = Readonly<Record<string, readonly string[]>>;
+
+/** So many months later; the last day of a shorter month. Pure. */
+export function addMonths(day: string, months: number): string {
+  const [y, m, d] = day.split("-").map(Number) as [number, number, number];
+  const last = new Date(Date.UTC(y, m - 1 + months + 1, 0));
+  last.setUTCDate(Math.min(d, last.getUTCDate()));
+  return last.toISOString().slice(0, 10);
+}
+export function termDay(day: string, term: Term): string {
+  if ("days" in term) return addDays(day, term.days);
+  if ("months" in term) return addMonths(day, term.months);
+  return `${Number(day.slice(0, 4)) + 1}-${term.nextYear}`;
+}
+
+/** Whether a step is for this person: only an answer can rule it out. */
+export const isFor = (step: Pick<PlanStepView, "if">, answers: Answers): boolean =>
+  Object.entries(step.if ?? {}).every(
+    ([question, wanted]) =>
+      !answers[question]?.length || answers[question].some((a) => wanted.includes(a)),
+  );
+
+/** `open` where no date is known yet, `later` where it is too early to do it. */
+export type StepState = "done" | "late" | "now" | "later" | "open";
+export interface Planned {
+  step: PlanStepView;
+  from: string | null;
+  by: string | null;
+  state: StepState;
+}
+
+/** The steps that are this person's, in the order of their dates. */
+export function planOf(
+  steps: readonly PlanStepView[],
+  { answers, day, done }: { answers: Answers; day?: string; done: readonly string[] },
+  today: string,
+): Planned[] {
+  const mine = steps
+    .filter((step) => isFor(step, answers))
+    .map((step): Planned => {
+      const from = day && step.due?.from ? termDay(day, step.due.from) : null;
+      const by = day && step.due?.by ? termDay(day, step.due.by) : null;
+      const state = done.includes(step.id)
+        ? "done"
+        : by && by < today
+          ? "late"
+          : from && from > today
+            ? "later"
+            : day
+              ? "now"
+              : "open";
+      return { step, from, by, state };
+    });
+  // A step without a date of its own belongs to the day itself.
+  const at = (p: Planned) => p.by ?? p.from ?? day!;
+  return day ? mine.sort((a, b) => at(a).localeCompare(at(b))) : mine;
+}
+export const nextOf = (planned: readonly Planned[]): Planned | null =>
+  planned.find((p) => p.state !== "done") ?? null;
+
+/** A letter with the reader's own day and addresses in it; what is missing stays "…". */
+export const filled = (text: string, values: Readonly<Record<string, string | undefined>>) =>
+  text.replace(/\{(\w+)\}/g, (_, key: string) => values[key]?.trim() || "…");
+
+/** What a model wrote into the form, as answers: only options the questions have. */
+export function answersFrom(
+  questions: PlanView["questions"],
+  values: Readonly<Record<string, unknown>>,
+): Answers {
+  return Object.fromEntries(
+    questions.flatMap(({ id, options }) => {
+      const said = [values[id]].flat().filter((v) => options.some((o) => o.id === v)) as string[];
+      return said.length ? [[id, said]] : [];
+    }),
+  );
+}
+/** The answers after a tap on an option: a second tap takes it back, and "none" stands alone. */
+export function answered(
+  { id, several }: Pick<PlanView["questions"][number], "id" | "several">,
+  option: string,
+  answers: Answers,
+): Answers {
+  const had = answers[id] ?? [];
+  const now = had.includes(option)
+    ? had.filter((o) => o !== option)
+    : several && option !== NONE
+      ? [...had.filter((o) => o !== NONE), option]
+      : [option];
+  return { ...answers, [id]: now };
+}
+/** The option of a question with several answers that says none of them is true. */
+export const NONE = "none";

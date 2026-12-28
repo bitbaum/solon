@@ -3906,7 +3906,8 @@
       "remember": "Name und Adresse auf diesem Gerät merken",
       "example": "Beispiel: Brauche ich das?",
       "byHand": "Selbst schreiben",
-      "gaps": "Füllen Sie die Stellen mit … aus, bevor Sie den Brief schicken."
+      "gaps": "Füllen Sie die Stellen mit … aus, bevor Sie den Brief schicken.",
+      "to": "An: Name und Adresse, je eine Zeile"
     },
     "life": "Was passiert gerade?",
     "all": "Alles Schritt für Schritt",
@@ -3968,7 +3969,9 @@
       "reopen": "Noch offen",
       "remove": "Entfernen",
       "onDevice": "Alles hier liegt nur in diesem Browser. Wer die Browserdaten löscht, löscht auch das; kein anderes Gerät hat es.",
-      "forget": "Alles hier löschen"
+      "forget": "Alles hier löschen",
+      "next": "Als Nächstes: {step}.",
+      "nextBy": "Bis {date}."
     },
     "notOfficialShort": "Diese Seite ist keine Behörde. Die Seiten der Stellen sind bei jedem Schritt verlinkt.",
     "say": {
@@ -4013,6 +4016,34 @@
       "note": "Die Bestimmungen folgen Art. 60 bis 79 des Zivilgesetzbuches. Namen werden auf Ihrem Gerät eingesetzt und nicht verschickt. Für einen steuerbefreiten Verein oder einen mit Angestellten oder viel Geld: vorher prüfen lassen."
     },
     "askNote": "Schreiben Sie, wie Sie es sagen würden, in jeder Sprache, sprechen Sie es, oder fotografieren Sie einen Brief. Eine kostenlose KI liest es und antwortet aus diesen Seiten. Lassen Sie Namen und Nummern weg, die Sie nicht teilen möchten.",
-    "browseHint": "Alles, was die Stadt selbst online entgegennimmt, nach Thema"
+    "browseHint": "Alles, was die Stadt selbst online entgegennimmt, nach Thema",
+    "plan": {
+      "yours": "Ihre Antworten",
+      "change": "Ändern: «Es ist der 5. März, und wir haben einen Hund»",
+      "steps": "Ihre Schritte",
+      "next": "Als Nächstes: {step}.",
+      "progress": "{done} von {all} erledigt",
+      "open": "Für Ihre genaue Liste noch beantworten: {questions}",
+      "by": "Bis {date}",
+      "from": "Ab {date}",
+      "between": "Vom {from} bis {by}",
+      "late": "Überfällig:",
+      "done": "Erledigt",
+      "doneWith": "Erledigt: {step}",
+      "bring": "Was Sie bereithalten",
+      "letter": "Der Brief, bereit zum Versenden",
+      "calendar": "Alle Termine in meinen Kalender",
+      "details": "Ihre Angaben, zum Kopieren in jedes Formular",
+      "detailsHint": "Alte und neue Adresse, Umzugstag",
+      "oldAddress": "Jetzige Adresse",
+      "newAddress": "Neue Adresse",
+      "newOne": "Neue Adresse: {field}",
+      "addMine": "Name und jetzige Adresse eintragen",
+      "changeMine": "Name und jetzige Adresse ändern",
+      "copy": "Kopieren",
+      "copied": "Kopiert",
+      "onDevice": "Ihre Antworten bleiben auf diesem Gerät. Von hier geht nichts an ein Amt: Sie prüfen alles und senden es selbst.",
+      "restart": "Neu beginnen"
+    }
   }
 }

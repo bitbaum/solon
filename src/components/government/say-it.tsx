@@ -18,11 +18,17 @@ export default function SayIt({
   form,
   filled,
   placeholder,
+  change,
+  undoable = true,
 }: {
   form: UseAiForm;
   /** Whether there is something to change already. */
   filled: boolean;
   placeholder: string;
+  /** What the box says once there is something to change; the letter's words where absent. */
+  change?: string;
+  /** False where what was filled in is shown, and changed, by a tap beside the box. */
+  undoable?: boolean;
 }) {
   const t = useTranslations("Government.say");
   const labels = useChatLabels();
@@ -37,7 +43,7 @@ export default function SayIt({
     <div className="space-y-2" data-say-it>
       <Composer
         ariaLabel={t("label")}
-        placeholder={filled ? t("change") : placeholder}
+        placeholder={filled ? (change ?? t("change")) : placeholder}
         voice={{ transcribeUrl: "/api/transcribe" }}
         labels={labels.composer}
         onSend={(text) => {
@@ -49,7 +55,7 @@ export default function SayIt({
         <p className="text-sm text-fg-primary">
           {form.busy ? t("writing") : state === "start" ? null : t(state)}
         </p>
-        {form.canUndo && !form.busy && (
+        {undoable && form.canUndo && !form.busy && (
           <button
             type="button"
             onClick={form.undo}

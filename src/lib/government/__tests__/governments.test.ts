@@ -27,8 +27,15 @@ describe("who decides what", () => {
     expect(levelOf("crisis").id).toBe("switzerland");
   });
 
+  it("gives Vaduz its own dealings and the country's, and tells moving for itself", () => {
+    expect(lineOf(of("vaduz")).map((g) => g.id)).toEqual(["vaduz", "liechtenstein"]);
+    expect(ids("vaduz")).toEqual(expect.arrayContaining(["vaduz-move", "li-passport"]));
+    expect(ids("vaduz")).not.toContain("li-move");
+    expect(ids("liechtenstein")).not.toContain("vaduz-move");
+  });
+
   it("keeps the city's dealings from people who live elsewhere", () => {
-    for (const place of ["canton-zurich", "switzerland", "liechtenstein"])
+    for (const place of ["canton-zurich", "switzerland", "liechtenstein", "vaduz"])
       expect(
         ids(place).filter((id) => cityOnly.includes(id)),
         place,
@@ -81,6 +88,7 @@ describe("who decides what", () => {
       lacking("switzerland", ["de", "fr", "it"]).filter((x) => !x.startsWith("crisis")),
     ).toEqual([]);
     expect(lacking("liechtenstein", ["de"])).toEqual([]);
+    expect(lacking("vaduz", ["de"])).toEqual([]);
   });
 });
 
@@ -89,7 +97,10 @@ describe("whose authorities a question is about", () => {
     ["/government/zurich", "I need a passport", "zurich"],
     ["/government/canton-zurich", "Anmeldung in Zürich", "canton-zurich"],
     ["/government/switzerland", "I live in Zürich and want a dog", "zurich"],
-    ["/government/zurich", "how do I move to Vaduz", "liechtenstein"],
+    ["/government/zurich", "how do I move to Vaduz", "vaduz"],
+    ["/government/zurich", "how do I move to Schaan", "liechtenstein"],
+    ["/government/liechtenstein", "a dog in Vaduz", "vaduz"],
+    ["/government/vaduz", "passport for Liechtenstein", "vaduz"],
     ["/government/liechtenstein", "tax return", "liechtenstein"],
     ["/places/switzerland/bern/x", "tax return", "switzerland"],
     ["/places/switzerland/zurich/bezirk-winterthur/winterthur", "tax return", "canton-zurich"],

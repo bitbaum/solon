@@ -13,6 +13,15 @@ one to read for the detail. Fixes get the same weight as features.
 
 ### Added
 
+- **Moving house, as your own plan, in Zürich and Vaduz.** Say it once ("we move to Wiedikon on 1 March, with a
+  dog") or tap the answers at `/government/zurich/life/moving-here`: every step that is yours, in order, with its
+  date, the papers, the form, the letter to the landlord and one for everyone else, and all dates for your calendar.
+  Tick off what is done; the place's page and your file then say what comes next. Your answers stay on your device
+  and nothing is sent to an office for you. {#government-plan}
+- **Vaduz has pages of its own** at `/government/vaduz`: fifteen dealings the commune decides itself, from
+  registering and tax by instalments to the money it pays back for bus passes, sport and music, beside everything
+  Liechtenstein decides. {#government-vaduz}
+
 - **South Ossetia's statistics, with whose account each figure is.** `/statistics/place/wikidata-q23427`
   lists thirteen series from its State Statistics Office's compendium for 2025: population, births,
   deaths, jobs, wages, GDP, the state budget and the aid from Russia in it, registered crime, physicians.

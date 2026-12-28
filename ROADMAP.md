@@ -87,6 +87,9 @@ authority that decides, and the record says so.
 - [x] Three levels, each with what it decides: the city, the canton and the whole of Switzerland, a place's page showing its own dealings and those of every level above it; the ones people need most that were missing {#government-levels}
 - [x] Liechtenstein, the whole country: residence, passport, family, work, tax, insurance, business and daily life, step by step {#government-liechtenstein}
 - [x] A weekly check that the offices' own pages still say what each dealing states, and a word to the reader where one no longer does {#government-watch}
+- [x] Vaduz as a commune of its own, beside what the country decides {#government-vaduz}
+- [x] Moving house as a person's own plan: said once, then each step with its date, papers, form and letter, kept on their device; the same engine for every life event and every commune {#government-plan}
+- [ ] The same plan for more tax time and for a rent increase {#government-plan-more}
 - [ ] A second canton and city, written as what differs there and nothing else {#government-next-canton}
 - [ ] The law found by meaning, not only by its words, so an everyday sentence reaches the article that settles it in any canton. Decided by a measurement: a set of everyday questions, each with the article that settles it, run against today's search; built if more than one in ten misses. It needs that question set, one reading of every provision by an open embedding model, and an index in the database Solon already has. No model has to be trained. Work and money for it can be given at Solon's OrangeCat project {#law-by-meaning}
 - [ ] The canton's own online services beside the city's
