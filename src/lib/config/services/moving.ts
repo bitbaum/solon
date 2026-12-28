@@ -65,8 +65,16 @@ export const movingQuestions = (words: {
       id: "lease",
       ask: t("Your old lease?", "Ihr alter Mietvertrag?"),
       options: [
-        { id: "open", label: t("Still to be ended", "Noch zu kündigen") },
-        { id: "ended", label: t("Ended, or none", "Gekündigt oder keiner") },
+        {
+          id: "open",
+          label: t("Still to be ended", "Noch zu kündigen"),
+          means: "they still have to give notice",
+        },
+        {
+          id: "ended",
+          label: t("Ended, or none", "Gekündigt oder keiner"),
+          means: "they have already given notice, or have no lease",
+        },
       ],
     },
   ],
