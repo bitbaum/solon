@@ -44,6 +44,8 @@ import type { KnownSource } from "./page";
 /** A tool's source is cut at 1200 characters (research.ts): a longer dealing is several sources. */
 const PIECE_CHARS = 1100;
 const MAX_DEALINGS = 4;
+/** Organisations told in an answer no model wrote; the page has them all. */
+const HELPERS_WRITTEN = 3;
 
 /** Someone is being hurt: the page with the numbers to call is in hand before any model thinks. */
 const HURT =
@@ -223,7 +225,7 @@ export function dealingSources(
 /** Who helps with a need, each as they say it themselves. */
 const needSources = (n: NeedOf, locale: Locale, government: Government): KnownSource[] =>
   pieces(
-    `${textIn(n.need.title, locale)}, who helps beside the authorities`,
+    `${textIn(n.need.title, locale)}, who helps beside the authorities (name each with when, where and its number)`,
     n.helpers.map((helper) => {
       const h = helperView(helper, locale);
       return `${[
@@ -244,6 +246,25 @@ export const helpSaid = (question: string, locale: Locale, government: Governmen
   needsSaid(government, question)
     .slice(0, 2)
     .flatMap((n) => needSources(n, locale, government));
+/**
+ * The first need the words name, as its page has it: whom to go to, when and where. Said before the
+ * dealing when no model wrote, so that nobody without a bed reads about savings limits first.
+ */
+export function helpWritten(
+  question: string,
+  locale: Locale,
+  government: Government,
+): string | null {
+  const said = needsSaid(government, question)[0];
+  if (!said) return null;
+  const lines = said.helpers.slice(0, HELPERS_WRITTEN).map((helper) => {
+    const h = helperView(helper, locale);
+    return `- ${[`**${h.name}:** ${h.does}`, h.terms, h.when, h.where && `${h.where}.`, h.phone]
+      .filter(Boolean)
+      .join(" ")}`;
+  });
+  return `**${textIn(said.need.title, locale)}**\n\n${lines.join("\n")}`;
+}
 /** The way to it, shown with the answer. */
 export const helpCards = (
   question: string,

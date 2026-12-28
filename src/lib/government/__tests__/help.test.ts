@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { helpCards, helpSaid, likelyDealings } from "@/lib/assistant/government";
+import { helpCards, helpSaid, helpWritten, likelyDealings } from "@/lib/assistant/government";
 import { MOST_NEEDED, NEEDS } from "@/lib/config/services/help";
 import { GOVERNMENTS, governmentOf, processById, ZURICH } from "../governments";
 import { HELPERS, helpersOf, mostNeeded, needsOf, needsSaid, needsWith } from "../help";
@@ -86,6 +86,16 @@ describe("a need in a person's own words", () => {
     expect(likelyDealings("I'm hungry", "en", at("vaduz"))[0]!.href).toBe(
       "/government/vaduz/do/li-social-help",
     );
+  });
+});
+
+describe("an answer no model wrote", () => {
+  it("tells somebody without a bed where to go tonight", () => {
+    const text = helpWritten("Мне негде ночевать сегодня", "ru", ZURICH)!;
+    expect(text).toContain("Rosengartenstrasse");
+    expect(text).toContain("20:30");
+    expect(text).toContain("043 244 74 88");
+    expect(helpWritten("how do I register my dog", "en", ZURICH)).toBeNull();
   });
 });
 

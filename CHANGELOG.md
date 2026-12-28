@@ -22,7 +22,8 @@ one to read for the detail. Fixes get the same weight as features.
 - **Who helps beside the authorities.** Something to eat, a bed for tonight, debts, a doctor without insurance,
   the landlord, papers, violence at home and more, each on a short page such as `/government/zurich/help/food`:
   Essen für Alle, Café Yucca, Pfuusbus, Meditrina, the debt advice centre and others, with who may come, when,
-  where and the number to call, and then what the authorities owe you. The same organisations stand on the pages
+  where and the number to call, and then what the authorities owe you. When no free AI answers, the assistant
+  still says these first. The same organisations stand on the pages
   of the dealings they bear on, and the assistant names them. A weekly check reads their pages again. {#government-help}
 - **Moving house, as your own plan, in Zürich and Vaduz.** Say it once ("we move to Wiedikon on 1 March, with a
   dog") or tap the answers at `/government/zurich/life/moving-here`: every step that is yours, in order, with its
