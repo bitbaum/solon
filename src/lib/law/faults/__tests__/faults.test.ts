@@ -1,12 +1,13 @@
 import { describe, expect, it } from "vitest";
 import { LAW_AUTHORITIES } from "@/lib/config/law";
 import { faultSource } from "@/lib/config/law/fault-sources";
-import { faultCounts, faultsAt, faultsOfAct, LAW_FAULTS } from "..";
+import { faultCounts, faultsAt, faultsOfAct, LAW_FAULTS, LAW_QUESTIONS } from "..";
 import { asArticle, faultOf } from "../check";
 import { citationsOf, namesOf } from "../cite";
 import { code, letterCode } from "../lean";
 import { articlesOfFile, readArticle } from "../read";
-import { FAULT_KINDS } from "../types";
+import { basesOf, goneBodiesIn, issueOf } from "../old-rules";
+import { FAULT_KINDS, FAULT_REASONS, isQuestion } from "../types";
 
 describe("the structure of an article", () => {
   it("reads paragraphs, letters and what is repealed", () => {
@@ -122,7 +123,9 @@ describe("the errors Solon shows", () => {
       expect(places.has(f.authority), f.id).toBe(true);
       expect(FAULT_KINDS, f.id).toContain(f.kind);
       expect(faultSource(f.source), f.id).toBeDefined();
-      expect(Boolean(f.act && f.article && (f.words || f.note)), f.id).toBe(true);
+      // A preamble has no number: what a law rests on names the other act instead.
+      expect(Boolean(f.act && (f.article || f.words)), f.id).toBe(true);
+      expect(Boolean(f.words || f.note || f.quote), f.id).toBe(true);
     }
     expect(new Set(LAW_FAULTS.map((f) => f.id)).size).toBe(LAW_FAULTS.length);
     expect(faultCounts().reduce((n, [, c]) => n + c, 0)).toBe(LAW_FAULTS.length);
@@ -133,5 +136,37 @@ describe("the errors Solon shows", () => {
     expect(faultsAt(faults, "art_63a").map((f) => f.words)).toEqual(["Art. 13 Abs. 2a"]);
     expect(faultsAt(faults, "art_63")).toEqual([]);
     expect(faultsOfAct("li", null)).toEqual([]);
+  });
+});
+
+describe("laws left behind", () => {
+  it("reads what an ordinance rests on, and not what amended it", () => {
+    expect(
+      basesOf(
+        "Aufgrund von Art. 11 des Besoldungsgesetzes vom 22. November 1990, LGBl. 1991 Nr. 6 , in der Fassung des Gesetzes vom 18. September 2003, LGBl. 2003 Nr. 217, verordnet die Regierung: Art. 1 LGBl. 1950 Nr. 1",
+      ),
+    ).toEqual(["1991.006"]);
+    expect(basesOf("Dem Beschluss erteile Ich Meine Zustimmung")).toEqual([]);
+  });
+
+  it("finds an act under the number of its issue, and keeps the fourth act of a year", () => {
+    expect(issueOf("1972.032.002")).toBe("1972.032");
+    expect(issueOf("1926.004")).toBe("1926.004");
+  });
+
+  it("knows the offices that are gone, each only where it is", () => {
+    expect(goneBodiesIn("den schweizerischen PTT-Betrieben", "ch")).toEqual(["ptt"]);
+    expect(goneBodiesIn("Zustimmung der Vormundschaftsbehörde", "ch")).toEqual(["guardianship"]);
+    expect(goneBodiesIn("Zustimmung der Vormundschaftsbehörde", "li")).toEqual([]);
+    expect(goneBodiesIn("Bigamie", "ch")).toEqual([]);
+  });
+
+  it("keeps questions apart from errors, and gives each its words and reason", () => {
+    expect(LAW_FAULTS.some(isQuestion)).toBe(false);
+    expect(LAW_QUESTIONS.length).toBeGreaterThan(0);
+    for (const q of LAW_QUESTIONS) {
+      expect(q.quote).toBeTruthy();
+      expect(FAULT_REASONS).toContain(q.why);
+    }
   });
 });

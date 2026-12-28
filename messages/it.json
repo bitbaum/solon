@@ -1944,7 +1944,7 @@
     "withWords": "{kind}: {words}",
     "proposeFix": "Proporre la correzione",
     "foundBy": "Trovato da {name}",
-    "inAct": "{count, plural, one {# errore trovato in questo atto} other {# errori trovati in questo atto}}",
+    "inAct": "{count, plural, one {# punto da esaminare in questo atto} other {# punti da esaminare in questo atto}}",
     "inArticle": "{article}: {kind}",
     "allOfPlace": "Tutti gli errori trovati: {place}",
     "sourcesTitle": "Chi li ha trovati, e come",
@@ -1956,12 +1956,34 @@
       "languages-differ": "Le versioni linguistiche divergono",
       "numbering": "La numerazione è sbagliata",
       "wording": "Una svista nel testo",
-      "outdated": "Superato"
+      "outdated": "Superato",
+      "basis-gone": "Si basa su una legge non più in vigore",
+      "gone-body": "Nomina un ufficio o un'azienda che non esiste più",
+      "contradiction": "Due regole che non concordano",
+      "unequal": "Casi simili, termini diversi",
+      "other-times": "Parole di un'altra epoca"
     },
     "sources": {
       "solon": "Gli atti propri del Liechtenstein: ogni rinvio il cui atto è certo, verificato in Lean; ogni errore è stato poi letto da un modello di IA insieme all’articolo cui rinvia.",
       "lean-ch-law": "Atti federali svizzeri: solo ciò che la verifica del progetto ha confermato. I refusi sono omessi.",
-      "swiss-law-audit": "Atti cantonali: solo ciò che il progetto definisce certo."
+      "swiss-law-audit": "Atti cantonali: solo ciò che il progetto definisce certo.",
+      "solon-old": "Atti basati su una legge abrogata, che nominano un ufficio scomparso o che non concordano: trovati con regole fisse, poi letti uno a uno da un modello di IA. Il diritto proprio del Liechtenstein è stato esaminato per intero, quello di Confederazione, Cantone e Città solo per certi nomi. Non significa che uno di questi atti sia nullo."
+    },
+    "questionsTitle": "Ha ancora senso?",
+    "questionsIntro": "Sono domande, non errori: regole che non concordano o che vengono da un'altra epoca. Giudicate voi e, se volete, proponete una modifica.",
+    "today": "In vigore oggi: {act}",
+    "why": {
+      "twoAges": "Secondo l'ordinanza del 1964 un negozio non può vendere alcol a chi ha meno di 18 anni. La legge sulla gioventù del 2008 vieta birra e vino solo sotto i 16. A 17 anni si può comprare una birra?",
+      "twoPeriods": "Nella stessa legge si ricorre alla stessa commissione entro 30 giorni in un caso ed entro 14 in un altro. C'è un motivo?",
+      "madhouse": "Il divieto nomina i ricoverati nei «manicomi». Chi intende oggi, e un negozio può chiederlo?",
+      "poorhouse": "Le regole del 1941 parlano di ospizi per poveri. Per quali case valgono oggi?",
+      "workShy": "La costituzione chiede allo Stato di adoperarsi per il miglioramento delle persone «restie al lavoro». Che cosa significa oggi?",
+      "wrongNumber": "Altre ordinanze citano la legge sulla caccia del 30 gennaio 1962 come LGBl. 1962 Nr. 4.",
+      "ptt": "Le PTT svizzere sono state divise in Posta e Swisscom nel 1998.",
+      "biga": "L'UFIAML (BIGA) è confluito in un altro ufficio federale nel 1998; nel 1999 è seguita la SECO.",
+      "buwal": "L'ufficio si chiama Ufficio federale dell'ambiente (UFAM) dal 2006.",
+      "guardianship": "Dal 2013 se ne occupa l'autorità di protezione dei minori e degli adulti (APMA).",
+      "insuranceCourt": "Il Tribunale federale delle assicurazioni fa parte del Tribunale federale dal 2007."
     }
   },
   "LawNumbers": {

@@ -24,6 +24,11 @@ one to read for the detail. Fixes get the same weight as features.
 
 ### Added
 
+- **Does this still make sense?** `/law/errors` now also asks about rules that do not agree or come from another time:
+  in Liechtenstein a shop may sell no beer to anyone under 18, while the youth law forbids drinking it only under 16.
+  And it lists laws made under a law that is no longer in force, and laws that send people to an office that is gone,
+  in Liechtenstein, Swiss federal law, the canton and the city of Zürich, each with the law's exact words.
+  {#laws-that-disagree}
 - **Every place opens with "What do you need?"** The page of every town, region and country now begins with its
   photograph (the Earth's where there is none), the question, a box to say or write it in, and buttons. Where a place's
   dealings are written out the buttons open them; elsewhere they ask the assistant. `/zurich` and `/vaduz` are the

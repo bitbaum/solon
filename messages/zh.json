@@ -1944,7 +1944,7 @@
     "withWords": "{kind}：{words}",
     "proposeFix": "提出修正建议",
     "foundBy": "发现者：{name}",
-    "inAct": "{count, plural, other {在本法令中发现 # 处错误}}",
+    "inAct": "{count, plural, other {此法规中有 # 处值得注意}}",
     "inArticle": "{article}：{kind}",
     "allOfPlace": "发现的全部错误：{place}",
     "sourcesTitle": "由谁发现，如何发现",
@@ -1956,12 +1956,34 @@
       "languages-differ": "各语言版本不一致",
       "numbering": "编号有误",
       "wording": "措辞有误",
-      "outdated": "已过时"
+      "outdated": "已过时",
+      "basis-gone": "依据的法律已不再有效",
+      "gone-body": "提到已不存在的机构",
+      "contradiction": "两条规则不一致",
+      "unequal": "情况相似，期限不同",
+      "other-times": "另一个时代的用语"
     },
     "sources": {
       "solon": "列支敦士登本国法令：凡能确定所属法令的引用均用 Lean 检查；每处错误随后由人工智能模型对照所引条文阅读。",
       "lean-ch-law": "瑞士联邦法令：仅收录该项目自身复核确认的内容，不含打字错误。",
-      "swiss-law-audit": "各州法令：仅收录该项目认定为确定的内容。"
+      "swiss-law-audit": "各州法令：仅收录该项目认定为确定的内容。",
+      "solon-old": "依据已废止法律、提到已消失机构或彼此不一致的法规：先由固定规则找出，再由人工智能模型逐条阅读。列支敦士登本国法律已全部检索，瑞士联邦、州和市的法律只按某些名称检索。这并不表示其中任何法规无效。"
+    },
+    "questionsTitle": "这还合理吗？",
+    "questionsIntro": "这些是问题，不是错误：彼此不一致的规则，或来自另一个时代的规则。请自行判断，也可以提出修改。",
+    "today": "现行法律：{act}",
+    "why": {
+      "twoAges": "按1964年的条例，商店不得向18岁以下的人出售酒类。2008年的青少年法只禁止16岁以下饮用啤酒和葡萄酒。17岁能买啤酒吗？",
+      "twoPeriods": "同一部法律中，向同一委员会申诉，一处期限为30天，另一处为14天。有理由吗？",
+      "madhouse": "禁令提到“疯人院”里的人。今天指的是谁？商店可以询问吗？",
+      "poorhouse": "1941年的规定提到济贫院。今天适用于哪些机构？",
+      "workShy": "宪法要求国家努力改造“不愿工作”的人。这在今天意味着什么？",
+      "wrongNumber": "其他条例引用1962年1月30日的狩猎法时写作 LGBl. 1962 Nr. 4。",
+      "ptt": "瑞士 PTT 于1998年拆分为邮政和 Swisscom。",
+      "biga": "BIGA 于1998年并入另一联邦局，1999年成立 SECO。",
+      "buwal": "该机构自2006年起称为联邦环境局（BAFU）。",
+      "guardianship": "自2013年起由儿童与成人保护机构（KESB）负责。",
+      "insuranceCourt": "联邦保险法院自2007年起并入联邦最高法院。"
     }
   },
   "LawNumbers": {

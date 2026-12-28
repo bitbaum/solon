@@ -2,7 +2,7 @@ import { brand } from "@/lib/brand/brand";
 
 /** Who found the errors shown, how, and on which day's text. The licence of each is met by naming it here. */
 export interface FaultSource {
-  key: string;
+  key: "solon" | "solon-old" | "lean-ch-law" | "swiss-law-audit";
   name: string;
   url: string;
   licence: string;
@@ -31,6 +31,13 @@ export const FAULT_SOURCES: readonly FaultSource[] = [
     url: "https://github.com/bitbaum/solon/tree/main/formal/law",
     licence: "",
     checkedOn: "2026-11-04",
+  },
+  {
+    key: "solon-old",
+    name: brand.name,
+    url: "https://github.com/bitbaum/solon/tree/main/data/law/faults",
+    licence: "",
+    checkedOn: "2026-12-28",
   },
 ];
 

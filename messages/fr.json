@@ -1944,7 +1944,7 @@
     "withWords": "{kind} : {words}",
     "proposeFix": "Proposer la correction",
     "foundBy": "Trouvée par {name}",
-    "inAct": "{count, plural, one {# erreur trouvée dans cet acte} other {# erreurs trouvées dans cet acte}}",
+    "inAct": "{count, plural, one {# point à examiner dans cet acte} other {# points à examiner dans cet acte}}",
     "inArticle": "{article} : {kind}",
     "allOfPlace": "Toutes les erreurs trouvées : {place}",
     "sourcesTitle": "Qui les a trouvées, et comment",
@@ -1956,12 +1956,34 @@
       "languages-differ": "Les versions linguistiques divergent",
       "numbering": "La numérotation est fausse",
       "wording": "Une erreur de rédaction",
-      "outdated": "Dépassé"
+      "outdated": "Dépassé",
+      "basis-gone": "Se fonde sur une loi qui n'est plus en vigueur",
+      "gone-body": "Nomme un service ou une entreprise qui n'existe plus",
+      "contradiction": "Deux règles qui ne s'accordent pas",
+      "unequal": "Des cas semblables, des délais différents",
+      "other-times": "Des mots d'une autre époque"
     },
     "sources": {
       "solon": "Les actes propres au Liechtenstein : chaque renvoi dont l’acte est certain, vérifié en Lean ; chaque erreur a ensuite été lue par un modèle d’IA avec l’article visé.",
       "lean-ch-law": "Actes fédéraux suisses : seulement ce que la vérification du projet a confirmé. Les fautes de frappe sont omises.",
-      "swiss-law-audit": "Actes cantonaux : seulement ce que le projet qualifie de certain."
+      "swiss-law-audit": "Actes cantonaux : seulement ce que le projet qualifie de certain.",
+      "solon-old": "Des actes fondés sur une loi abrogée, qui nomment un service disparu ou qui ne s'accordent pas : trouvés par des règles fixes, puis lus un à un par un modèle d'IA. Le droit propre du Liechtenstein a été parcouru en entier, celui de la Confédération, du canton et de la ville seulement pour certains noms. Cela ne dit pas qu'un de ces actes soit nul."
+    },
+    "questionsTitle": "Est-ce que cela a encore un sens ?",
+    "questionsIntro": "Ce sont des questions, pas des erreurs : des règles qui ne s'accordent pas ou qui viennent d'une autre époque. Jugez vous-même et proposez un changement si vous le souhaitez.",
+    "today": "En vigueur aujourd'hui : {act}",
+    "why": {
+      "twoAges": "Selon l'ordonnance de 1964, un magasin ne peut vendre d'alcool à personne de moins de 18 ans. La loi sur la jeunesse de 2008 n'interdit la bière et le vin qu'avant 16 ans. Peut-on acheter une bière à 17 ans ?",
+      "twoPeriods": "Dans la même loi, on recourt à la même commission dans les 30 jours dans un cas et dans les 14 jours dans un autre. Y a-t-il une raison ?",
+      "madhouse": "L'interdiction vise les pensionnaires d'« asiles de fous ». Qui vise-t-elle aujourd'hui, et un magasin peut-il le demander ?",
+      "poorhouse": "Les règles de 1941 parlent d'hospices pour pauvres. Quels établissements visent-elles aujourd'hui ?",
+      "workShy": "La constitution demande à l'État d'œuvrer à l'amendement des personnes « réfractaires au travail ». Que doit-on comprendre aujourd'hui ?",
+      "wrongNumber": "D'autres ordonnances citent la loi sur la chasse du 30 janvier 1962 sous LGBl. 1962 Nr. 4.",
+      "ptt": "Les PTT suisses ont été séparés en Poste et Swisscom en 1998.",
+      "biga": "L'OFIAMT (BIGA) a été intégré à un autre office fédéral en 1998 ; le SECO a suivi en 1999.",
+      "buwal": "Cet office s'appelle Office fédéral de l'environnement (OFEV) depuis 2006.",
+      "guardianship": "Depuis 2013, c'est l'autorité de protection de l'enfant et de l'adulte (APEA) qui en est chargée.",
+      "insuranceCourt": "Le Tribunal fédéral des assurances fait partie du Tribunal fédéral depuis 2007."
     }
   },
   "LawNumbers": {

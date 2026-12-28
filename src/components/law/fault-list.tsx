@@ -10,6 +10,8 @@ import FaultNote from "./fault-note";
 
 interface FaultListProps {
   faults: PlacedFault[];
+  /** Matters of judgement, on the first page only. */
+  questions: PlacedFault[];
   total: number;
   /** Authority key, or null for every place. */
   place: string | null;
@@ -21,6 +23,7 @@ interface FaultListProps {
 /** The errors of every place or one, each with the article it stands in and the way to propose the fix. */
 export default async function FaultList({
   faults,
+  questions,
   total,
   place,
   page,
@@ -33,6 +36,35 @@ export default async function FaultList({
   const names = await readerAuthorityNames();
   const href = (n: number) =>
     `/law/errors?${new URLSearchParams({ ...(place ? { place } : {}), page: String(n) })}`;
+  const row = (fault: PlacedFault) => {
+    const where = [authorityName(names, fault.authority), fault.act].join(" · ");
+    const at = fault.path ? `?at=${encodeURIComponent(fault.path)}#${fault.path}` : "";
+    return (
+      <li key={fault.id} className="space-y-2 p-4">
+        <p className="break-words font-medium text-fg-primary">
+          {fault.actId ? (
+            <Link href={`/law/${fault.actId}${at}`} className="underline">
+              {fault.title ?? fault.act}
+            </Link>
+          ) : (
+            fault.act
+          )}
+        </p>
+        <p className="text-sm text-fg-secondary">
+          {fault.article ? [where, t("article", { number: fault.article })].join(" · ") : where}
+        </p>
+        <FaultNote fault={fault} />
+        {fault.actId && fault.path && (
+          <Link
+            href={`/law/${fault.actId}/amend?at=${encodeURIComponent(fault.path)}`}
+            className="inline-flex min-h-11 items-center text-sm font-medium text-fg-primary underline"
+          >
+            {t("proposeFix")}
+          </Link>
+        )}
+      </li>
+    );
+  };
   return (
     <PageLayout title={t("title")} kicker={law("index.kicker")}>
       <div className="max-w-3xl space-y-8">
@@ -56,38 +88,20 @@ export default async function FaultList({
           </button>
         </form>
 
+        {questions.length > 0 && (
+          <section className="space-y-3">
+            <h2 className="font-semibold text-fg-primary">{t("questionsTitle")}</h2>
+            <p className="text-fg-secondary">{t("questionsIntro")}</p>
+            <ul className="divide-y divide-default rounded-surface border border-default bg-surface-base">
+              {questions.map(row)}
+            </ul>
+          </section>
+        )}
+
         <section className="space-y-3">
           <h2 className="font-semibold text-fg-primary">{t("count", { count: total })}</h2>
           <ul className="divide-y divide-default rounded-surface border border-default bg-surface-base">
-            {faults.map((fault) => {
-              const where = [authorityName(names, fault.authority), fault.act].join(" · ");
-              const at = fault.path ? `?at=${encodeURIComponent(fault.path)}#${fault.path}` : "";
-              return (
-                <li key={fault.id} className="space-y-2 p-4">
-                  <p className="break-words font-medium text-fg-primary">
-                    {fault.actId ? (
-                      <Link href={`/law/${fault.actId}${at}`} className="underline">
-                        {fault.title ?? fault.act}
-                      </Link>
-                    ) : (
-                      fault.act
-                    )}
-                  </p>
-                  <p className="text-sm text-fg-secondary">
-                    {where} · {t("article", { number: fault.article })}
-                  </p>
-                  <FaultNote fault={fault} />
-                  {fault.actId && fault.path && (
-                    <Link
-                      href={`/law/${fault.actId}/amend?at=${encodeURIComponent(fault.path)}`}
-                      className="inline-flex min-h-11 items-center text-sm font-medium text-fg-primary underline"
-                    >
-                      {t("proposeFix")}
-                    </Link>
-                  )}
-                </li>
-              );
-            })}
+            {faults.map(row)}
           </ul>
           {pages > 1 && (
             <nav
@@ -122,9 +136,7 @@ export default async function FaultList({
                 <a href={s.url} className="font-medium text-fg-primary underline" rel="noopener">
                   {s.name}
                 </a>
-                <p className="text-fg-secondary">
-                  {t(`sources.${s.key as "solon" | "lean-ch-law" | "swiss-law-audit"}`)}
-                </p>
+                <p className="text-fg-secondary">{t(`sources.${s.key}`)}</p>
                 <p className="text-fg-tertiary">
                   {[t("checkedOn", { date: formatDay(s.checkedOn, locale) }), s.licence]
                     .filter(Boolean)

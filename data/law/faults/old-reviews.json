@@ -1,0 +1,15 @@
+{
+  "about": "Hits of the rules in src/lib/law/faults/old-rules.ts that are no findings, each read on 2026-12-28. Key: act:kind.",
+  "notFindings": {
+    "111.111:basis-gone": "Cites an amendment to the Princely House's family contract, not an act of its own.",
+    "111.112:basis-gone": "Cites an amendment to the Princely House's family contract, not an act of its own.",
+    "151.011:basis-gone": "Cites the amendment that brought in the provision; the act itself is named and in force.",
+    "173.101.1:basis-gone": "Names two amendments whose entry into force it waited for; its basis is in force.",
+    "174.12:gone-body": "The article is repealed; only its heading is left.",
+    "212.101.1:basis-gone": "The Partnerschaftsgesetz of 2024 is named beside the Ehegesetz, which is in force; not checked further.",
+    "217.0:basis-gone": "Tells how the commercial code came into force in 1865; its basis is in force.",
+    "232.21:basis-gone": "Carries out the Geneva Conventions, which are a treaty.",
+    "451.016:basis-gone": "The number is wrong, the act is in force: listed as missing-reference.",
+    "831.401.11:basis-gone": "Cites the amendment of the ABGB that brought in the provision."
+  }
+}

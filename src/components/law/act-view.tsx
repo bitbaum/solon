@@ -213,10 +213,13 @@ export default async function ActViewPage({
             <ul className="space-y-2 text-sm">
               {faults.map((fault) => {
                 const path = contents.find((c) => faultsAt([fault], c.path).length > 0)?.path;
-                const label = errors("inArticle", {
-                  article: errors("article", { number: fault.article }),
-                  kind: errors(`kinds.${fault.kind}`),
-                });
+                const kind = errors(`kinds.${fault.kind}`);
+                const label = fault.article
+                  ? errors("inArticle", {
+                      article: errors("article", { number: fault.article }),
+                      kind,
+                    })
+                  : kind;
                 return (
                   <li key={fault.id}>
                     {path ? (
