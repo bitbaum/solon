@@ -12,6 +12,7 @@ import {
   type CountryGuide,
   type GuideFee,
 } from "@/lib/config/guides/start-business";
+import { eventPath, ZURICH } from "@/lib/government/governments";
 import { CAUSIUS_URL } from "@/lib/places/needs";
 import { cite } from "@/lib/i18n/config-catalog";
 
@@ -142,6 +143,16 @@ export default async function StartABusinessPage({
           );
         })}
       </nav>
+
+      {region === "CH-ZH" && (
+        <Link
+          href={eventPath(ZURICH, "starting-a-business")}
+          className="mt-6 flex min-h-11 max-w-2xl flex-col justify-center rounded-surface border border-strong bg-surface-base p-4"
+        >
+          <span className="font-semibold text-fg-primary">{t("plan")} →</span>
+          <span className="text-sm text-fg-secondary">{t("planHint")}</span>
+        </Link>
+      )}
 
       <h2 className="mt-10 text-xl font-semibold text-fg-primary">{t("ways")}</h2>
       <ul className="mt-4 grid grid-cols-[minmax(0,1fr)] gap-4 md:grid-cols-2 xl:grid-cols-3">

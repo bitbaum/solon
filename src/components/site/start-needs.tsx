@@ -75,7 +75,7 @@ export default function StartNeeds({ places }: { places: readonly StartPlace[] }
           <GovernmentFinder key={place.id} about={place.href} examples={false} />
           <ul className="grid gap-3 sm:grid-cols-2" data-tiles>
             {place.tiles.map(({ key, href }) => (
-              <li key={key}>
+              <li key={key} className="sm:last:odd:col-span-2">
                 <Link href={href} className="btn-secondary min-h-14 w-full text-lg">
                   {t(`tiles.${key}`)}
                 </Link>

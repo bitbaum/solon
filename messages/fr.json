@@ -1955,7 +1955,7 @@
     "tenth": "Le dixième le plus long des actes contient {share} de tout le texte.",
     "agreed": "S’y ajoutent les traités et accords avec d’autres : {acts}, sur {pages} pages.",
     "kindsTitle": "Quel type d’acte",
-    "kindRow": "{kind} ({acts})",
+    "kindRow": "{acts} · {kind}",
     "kindsCaption": "Pages, et part de toutes les pages : {place}",
     "decadesTitle": "Quand ils ont été créés",
     "decadesCaption": "Actes en vigueur selon l’année de leur numéro officiel. Les modifications ultérieures ne sont pas comptées.",
@@ -3579,6 +3579,8 @@
     "helpTitle": "Le faire avec de l’aide",
     "helpBody": "Causius, l’agent juridique de la flotte, ouvre un dossier ({place}) : il lit ces règles pour votre situation, tient les délais et rédige les formulaires. Vous décidez de ce qui est envoyé ; l’acte du notaire et l’inscription au registre restent de leur ressort.",
     "helpOpen": "Ouvrir un dossier dans Causius",
+    "plan": "Votre plan pour Zurich",
+    "planHint": "Vos dates, la vérification du nom et tous les papiers, écrits pour vous.",
     "officialHelp": "Aide officielle : <link>{name} ↗</link>. {note}",
     "compareTitle": "La même chose ailleurs",
     "compareLead": "Ce que la création demande à chaque fondateur, compté de la même façon partout où Solon a un guide : les étapes, les offices concernés et les frais que les offices publient. Une étape d’autorisation, que seuls certains fondateurs franchissent, n’est pas comptée.",
@@ -4082,6 +4084,93 @@
       "failed": "Le fichier n'a pas pu être créé. Réessayez.",
       "note": "Les clauses suivent les art. 60 à 79 du Code civil. Les noms sont insérés sur votre appareil et ne sont pas envoyés. Pour une organisation d'utilité publique qui doit être exonérée d'impôt, ou qui a du personnel ou beaucoup d'argent, faites-les vérifier."
     },
+    "company": {
+      "title": "Vérifier le nom, créer les papiers",
+      "titleSole": "Écrire l’inscription",
+      "lead": "Dites ce que fait l’entreprise et qui la fonde. Vous recevez tous les papiers en allemand, pour une fondation en argent seulement.",
+      "leadSole": "Il ne vous faut cela que pour le registre du commerce. Dites ce que vous faites, et l’inscription est écrite pour vous.",
+      "example": "Exemple : Nordlicht, nous créons des sites pour des restaurants",
+      "exampleSole": "Exemple : je répare des vélos à Wiedikon",
+      "name": "Nom de l’entreprise",
+      "nameAs": "Dans les papiers : {name}",
+      "nameHintSole": "Il doit contenir votre nom de famille : « Velo Müller »",
+      "check": "Le nom est-il libre ?",
+      "checking": "Recherche dans le registre…",
+      "free": "Aucune entreprise de ce nom n’a été trouvée. C’est le registre qui décide à la fin.",
+      "taken": "Ce nom est pris. Choisissez-en un autre.",
+      "close": "Pas pris à la lettre près, mais ceux-ci sont proches. Le registre peut refuser un nom trop semblable.",
+      "checkFailed": "Le registre ne répond pas en ce moment. Réessayez dans un instant.",
+      "purpose": "Ce qu’elle fait, en allemand",
+      "purposeHint": "Assez large pour la suite : tout changement repasse par un notaire.",
+      "where": "Où elle se trouve",
+      "seat": "Commune",
+      "street": "Rue et numéro",
+      "town": "Code postal et localité",
+      "careOf": "À l’adresse d’un tiers : chez qui ?",
+      "careOfHint": "Laissez vide si l’adresse est la vôtre.",
+      "founder": "Fondateur ou fondatrice {number}",
+      "owner": "Titulaire",
+      "person": "Prénom et nom, comme dans le passeport",
+      "origin": "Lieu d’origine ou nationalité",
+      "originHint": "Suisse : le lieu d’origine du passeport. Sinon : la nationalité.",
+      "home": "Habite à",
+      "born": "Date de naissance",
+      "bornHint": "Pour le notaire et l’annonce des ayants droit. Le registre ne la publie pas.",
+      "pays": "Verse, en francs",
+      "paysHint": "Un multiple de 100",
+      "runs": "Dirige l’entreprise et signe pour elle",
+      "resident": "Habite en Suisse",
+      "remove": "Retirer",
+      "add": "Ajouter une personne",
+      "capital": "Versé ensemble : CHF {sum}. La loi demande au moins CHF {least}.",
+      "jointly": "Deux gérants signent toujours ensemble",
+      "noAudit": "Pas de révision : dix postes à plein temps au plus, et tous sont d’accord",
+      "bank": "Banque où se trouve le capital",
+      "bankHint": "Laissez vide si vous ne le savez pas encore.",
+      "missing": "Il manque encore",
+      "ready": "Tout y est. Lisez chaque papier avant de l’utiliser.",
+      "failed": "Le fichier n’a pas pu être créé. Réessayez.",
+      "note": "Pour une fondation simple : des personnes, de l’argent seulement, des parts égales en droits. Le notaire vérifie tout et peut prendre son propre acte. Droits spéciaux, brevets ou objets au lieu d’argent, ou commerce de terrains : demandez d’abord au notaire. Noms, dates de naissance et adresses restent sur cet appareil.",
+      "noteSole": "La signature doit être légalisée : par un notaire, un Gemeindeammannamt ou au guichet du registre. Votre nom et votre adresse restent sur cet appareil.",
+      "gap": {
+        "name": "Le nom de l’entreprise",
+        "surname": "Un nom avec votre nom de famille",
+        "purpose": "Ce qu’elle fait",
+        "address": "Commune, rue, code postal et localité",
+        "people": "Nom, origine et domicile de chacun, et pour une GmbH la date de naissance",
+        "shares": "Un montant par personne, par tranches de CHF 100",
+        "capital": "Au moins CHF 20’000 ensemble",
+        "manager": "Quelqu’un qui dirige l’entreprise",
+        "resident": "Un gérant qui habite en Suisse",
+        "two": "Un deuxième gérant, si deux signent ensemble"
+      },
+      "paper": {
+        "statutes": {
+          "use": "Pour la banque et le notaire : les règles de l’entreprise.",
+          "get": "Télécharger les statuts"
+        },
+        "notary": {
+          "use": "À envoyer par e-mail à un notaire, avec les statuts. Tout ce qu’il faut pour l’acte s’y trouve.",
+          "get": "Télécharger le mandat au notaire"
+        },
+        "register": {
+          "use": "À signer seulement chez le notaire ou au guichet du registre.",
+          "get": "Télécharger l’inscription"
+        },
+        "owners": {
+          "use": "À mettre dans la même enveloppe. Ce n’est pas public.",
+          "get": "Télécharger l’annonce des ayants droit"
+        },
+        "domicile": {
+          "use": "La personne qui vous prête l’adresse signe ceci.",
+          "get": "Télécharger la déclaration d’adresse"
+        },
+        "sole": {
+          "use": "À signer au guichet, ou faites d’abord légaliser la signature.",
+          "get": "Télécharger l’inscription"
+        }
+      }
+    },
     "askNote": "Écrivez comme vous le diriez, dans n'importe quelle langue, dites-le à voix haute, ou photographiez une lettre. Une IA gratuite le lit et répond à partir de ces pages. Laissez de côté les noms et les numéros que vous préférez ne pas partager.",
     "browseHint": "Tout ce que la ville elle-même accepte en ligne, par sujet",
     "plan": {
@@ -4137,7 +4226,8 @@
         "business": "En dessous de 100 000 francs de chiffre d’affaires par an, aucune inscription au registre du commerce n’est nécessaire. Au-dessus, si, sauf pour les professions libérales et l’agriculture.",
         "debts": "L’extrait lui-même ne vient que de l’office des poursuites. Cet article dit qui peut en demander un. Le bailleur se contentera peut-être d’autre chose : une référence de l’ancien bailleur, ou quelqu’un qui se porte garant. Demandez.",
         "marriage": "Devant la loi, seul l’état civil peut vous marier. La fête, et qui la mène, vous appartiennent. Un mariage religieux doit venir après le mariage civil.",
-        "divorce": "Seul un tribunal peut prononcer le divorce. Mais vous pouvez d’abord vous mettre d’accord sur tout, seuls ou avec une médiation, et apporter la convention."
+        "divorce": "Seul un tribunal peut prononcer le divorce. Mais vous pouvez d’abord vous mettre d’accord sur tout, seuls ou avec une médiation, et apporter la convention.",
+        "company": "Une GmbH n’existe qu’une fois inscrite au registre du commerce, et seul l’acte d’un notaire y mène. Sous votre propre nom, vous pouvez travailler dès aujourd’hui sans l’un ni l’autre."
       }
     },
     "effort": {
@@ -4332,6 +4422,7 @@
       "moving": "Je déménage",
       "travel": "Je veux voyager",
       "job": "J’ai perdu mon travail",
+      "business": "Je veux créer une entreprise",
       "food": "J’ai besoin de manger",
       "safety": "Je ne me sens pas en sécurité",
       "sleep": "Je n’ai nulle part où dormir"
