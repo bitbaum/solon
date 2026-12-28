@@ -17,16 +17,14 @@ const options = {
 
 function memoryBucket(opts: { mangle?: boolean; down?: boolean } = {}) {
   const objects = new Map<string, Buffer>();
-  let made = 0;
   const bucket: SnapshotBucket = {
-    ready: async () => void made++,
     get: async (key) => objects.get(key) ?? null,
     put: async (key, gzipped) => {
       if (opts.down) throw new Error("no answer from https://account.example/solon-sources");
       objects.set(key, opts.mangle ? gzipped.subarray(1) : gzipped);
     },
   };
-  return { bucket, objects, made: () => made };
+  return { bucket, objects };
 }
 
 const put = async (dir: string, text: string) => {
@@ -94,12 +92,6 @@ describe("moveSnapshots", () => {
     expect(moveStatus()).toMatchObject({ state: "done", damaged: 1, filesLeft: 1 });
     expect(await readdir(join(dir, "ab"))).toHaveLength(2);
     expect(await readdir(join(dir, "geometry"))).toHaveLength(1);
-  });
-
-  it("asks nothing of the bucket when there is nothing to move", async () => {
-    const { bucket, made } = memoryBucket();
-    await moveSnapshots(bucket, await tmp(), options);
-    expect(made()).toBe(0);
   });
 });
 
