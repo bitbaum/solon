@@ -103,7 +103,7 @@ export default function PlaceHero({
         : "min-h-[78svh]";
   // A long word is set smaller, so that a phone never breaks it.
   const longName = title.split(/[\s-]+/).some((word) => word.length > 10);
-  const under = ask && (facts.length > 0 || primary || secondary);
+  const under = ask && (line || facts.length > 0 || primary || secondary);
   return (
     <>
       <section className={`dark relative flex overflow-hidden bg-surface-page ${height}`}>
