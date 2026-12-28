@@ -41,8 +41,5 @@ test("somebody can be asked to confirm an address, without an office", async ({ 
   await expect(page.getByRole("button", { name: "Ask somebody to confirm it" })).toBeVisible();
   await page.getByRole("link", { name: "Confirm where somebody lives" }).click();
   // Whoever was asked signs up and comes back to the same question.
-  await expect(page.getByRole("link", { name: "Sign up" }).last()).toHaveAttribute(
-    "href",
-    /for%3Daddress|for=address/,
-  );
+  await expect(page.locator('main a[href*="/sign-up"]')).toHaveAttribute("href", /for%3Daddress/);
 });
