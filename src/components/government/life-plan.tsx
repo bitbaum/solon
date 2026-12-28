@@ -88,11 +88,10 @@ export default function LifePlan({ plan }: { plan: PlanView }) {
         key: plan.key,
         title: plan.title,
         href: plan.href,
-        steps: planOf(plan.steps, after, today()).map(({ step, by }) => ({
-          id: step.id,
-          title: step.title,
-          ...(by && { by }),
-        })),
+        // Only what is certainly theirs is said on other pages.
+        steps: planOf(plan.steps, after, today())
+          .filter((p) => p.sure)
+          .map(({ step, by }) => ({ id: step.id, title: step.title, ...(by && { by }) })),
       };
     });
 

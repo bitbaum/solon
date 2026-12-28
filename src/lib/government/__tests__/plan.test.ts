@@ -3,7 +3,16 @@ import { calendar } from "../days";
 import { eventById, governmentOf, GOVERNMENTS } from "../governments";
 import { nextStep, officePath as pathInFile, readFile, type SavedPlan } from "../my-file";
 import { officePath } from "../offices";
-import { addMonths, answered, answersFrom, filled, isFor, planOf, type Answers } from "../plan";
+import {
+  addMonths,
+  answered,
+  answersFrom,
+  filled,
+  isFor,
+  nextOf,
+  planOf,
+  type Answers,
+} from "../plan";
 import { PLAN_FORMS, planView } from "../plan-view";
 
 const moving = (place: string, locale = "en") => {
@@ -76,6 +85,22 @@ describe("a person's own plan", () => {
       expect(open.map((p) => p.step.id)).toEqual(steps.map((s) => s.id));
       expect(new Set(open.map((p) => p.state))).toEqual(new Set(["open"]));
     }
+  });
+
+  it("calls nothing overdue, or next, that an answer could still rule out", () => {
+    const unsaid = plan("zurich", { from: ["here"] });
+    const lease = unsaid.find((p) => p.step.id === "lease")!;
+    expect([lease.by, lease.sure, lease.state]).toEqual(["2026-12-01", false, "now"]);
+    expect(nextOf(unsaid)?.step.id).toBe("electricity");
+    expect(nextOf(plan("zurich", { from: ["here"], lease: ["open"] }))?.step.id).toBe("lease");
+  });
+
+  it("tells the model what every answer means, not only its name", () => {
+    for (const { key, fields } of PLAN_FORMS)
+      for (const { name, options, hint } of fields)
+        for (const o of options ?? []) expect(hint, `${key} ${name}`).toContain(`${o.value}: `);
+    const vaduz = PLAN_FORMS.find((f) => f.key === "vaduz/moving-here")!;
+    expect(vaduz.fields.find((f) => f.name === "from")!.hint).toContain("Feldkirch");
   });
 
   it("takes one answer, or several, and none of them", () => {

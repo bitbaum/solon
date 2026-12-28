@@ -30,6 +30,12 @@ export const MOVING: LifeEvent = {
     away: t("Away from Zürich", "Weg von Zürich"),
     own: t("Swiss", "Schweiz"),
     free: t("EU or EFTA", "EU oder EFTA"),
+    means: {
+      country: "the old home is in another Swiss commune, such as Bern, Basel or Winterthur",
+      abroad: "the old home is outside Switzerland, Liechtenstein included",
+      own: "Swiss citizens only",
+      free: "citizens of an EU country, Norway, Iceland or Liechtenstein",
+    },
     example: t(
       "Example: we move to Wiedikon on 1 March, with a dog",
       "Beispiel: Wir ziehen am 1. März nach Wiedikon, mit Hund",

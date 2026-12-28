@@ -561,6 +561,14 @@ const MOVING: LifeEvent = {
     away: t("Away from Vaduz", "Weg von Vaduz"),
     own: t("Liechtenstein", "Liechtenstein"),
     free: t("Switzerland or EEA", "Schweiz oder EWR"),
+    means: {
+      country:
+        "the old home is in one of Liechtenstein's ten other communes: Balzers, Triesen, Triesenberg, Schaan, Planken, Eschen, Mauren, Gamprin, Ruggell, Schellenberg",
+      abroad:
+        "the old home is outside Liechtenstein, also just across the border: Feldkirch, Buchs, Sargans, anywhere in Austria or Switzerland",
+      own: "Liechtenstein citizens only",
+      free: "citizens of Switzerland or an EEA country, such as Austrians and Germans",
+    },
     example: t(
       "Example: I move from Feldkirch to Vaduz on 1 March, with a car",
       "Beispiel: Ich ziehe am 1. März von Feldkirch nach Vaduz, mit Auto",

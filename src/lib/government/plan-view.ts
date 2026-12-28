@@ -31,11 +31,15 @@ export function planForm(government: Government, event: LifeEvent, plan: PlanAsk
         label: q.ask.en,
         type: q.several ? ("multiselect" as const) : ("select" as const),
         options: q.options.map((o) => ({ value: o.id, label: o.label.en })),
+        hint: q.options
+          .map((o) => `${o.id}: ${o.label.en}${o.means ? ` (${o.means})` : ""}`)
+          .join("; "),
       })),
     ],
     instructions: [
       "The person may write in any language.",
       "Answer only what they said or what follows from it with certainty; leave every other field empty.",
+      "A passport follows only from a nationality or passport they state, never from where they live or their language.",
       `They live in or are moving to or from ${government.place.en}. A quarter of it is part of it.`,
     ],
   };

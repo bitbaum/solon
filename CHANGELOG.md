@@ -8,6 +8,8 @@ one to read for the detail. Fixes get the same weight as features.
 
 ### Fixed
 
+- A moving plan filled from a sentence knows that Feldkirch is abroad and an Austrian needs a permit for Vaduz, and
+  calls a step overdue only once the reader's answers say it is theirs.
 - The weekly look at the offices' own pages took an hour and did not say that the city of Zürich's site answers
   no data centre. The city's pages are now checked separately, and any other site that falls silent is reported.
 
