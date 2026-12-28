@@ -234,38 +234,65 @@ async function measure(db: Database, authority: string) {
   return { numbers, jurisdictionId: rows.find((r) => r.jurisdictionId)?.jurisdictionId ?? null };
 }
 
+type MeasuredPlace = PlaceNumbers & {
+  level: ComparedPlace["level"];
+  jurisdictionId: string | null;
+};
+
 /** Every measured place, one after another so the database is never asked for all at once. */
-export async function loadLawNumbers(
+async function measurePlaces(
   db: Database,
-  authorities: readonly string[] = measuredAuthorities(),
-): Promise<ComparedPlace[]> {
-  const series = await loadSeriesFor(db, placesConfig, [POPULATION, COMMUNE_POPULATION], "en");
-  const pointsOf = (metric: string, id: string | null) =>
-    series.get(metric)?.find((s) => s.jurisdictionId === id)?.points ?? [];
-  const out: ComparedPlace[] = [];
+  authorities: readonly string[],
+): Promise<MeasuredPlace[]> {
+  const out: MeasuredPlace[] = [];
   for (const key of authorities) {
-    const { numbers, jurisdictionId } = await measure(db, key);
-    if (numbers.acts === 0) continue;
     const level = levelOf(LAW_AUTHORITIES.find((a) => a.key === key)!);
     if (level === "union" || level === "shared") continue;
-    const yearly = pointsOf(POPULATION, jurisdictionId);
-    const latest = yearly.at(-1) ?? pointsOf(COMMUNE_POPULATION, jurisdictionId).at(-1);
-    out.push({
-      ...numbers,
-      level,
-      population: latest ? { value: latest.value, year: latest.year } : null,
-      growth: growthOf(yearly),
-    });
+    const { numbers, jurisdictionId } = await measure(db, key);
+    if (numbers.acts > 0) out.push({ ...numbers, level, jurisdictionId });
   }
   return out;
 }
 
+type Populations = Map<string, PlaceSeries[]>;
+const loadPopulations = (db: Database): Promise<Populations> =>
+  loadSeriesFor(db, placesConfig, [POPULATION, COMMUNE_POPULATION], "en");
+
+/** Pure: each place with how many people live there and how that changed. */
+export function withPopulation(
+  places: readonly MeasuredPlace[],
+  series: Populations,
+): ComparedPlace[] {
+  return places.map(({ jurisdictionId, ...place }) => {
+    const pointsOf = (metric: string) =>
+      series.get(metric)?.find((s) => s.jurisdictionId === jurisdictionId)?.points ?? [];
+    const yearly = pointsOf(POPULATION);
+    const latest = yearly.at(-1) ?? pointsOf(COMMUNE_POPULATION).at(-1);
+    return {
+      ...place,
+      population: latest ? { value: latest.value, year: latest.year } : null,
+      growth: growthOf(yearly),
+    };
+  });
+}
+
+export const loadLawNumbers = async (
+  db: Database,
+  authorities: readonly string[] = measuredAuthorities(),
+): Promise<ComparedPlace[]> =>
+  withPopulation(await measurePlaces(db, authorities), await loadPopulations(db));
+
 /** Measuring reads every article, and the law changes about once a week (kept.ts). */
-const NUMBERS_FRESH_MS = 12 * 60 * 60_000;
-let measured: (() => Promise<ComparedPlace[]>) | null = null;
-export function lawNumbersNow(db: Database): Promise<ComparedPlace[]> {
-  measured ??= kept(() => loadLawNumbers(db), NUMBERS_FRESH_MS);
-  return measured();
+const MEASURED_FRESH_MS = 12 * 60 * 60_000;
+/** Kept apart and for less: figures arrive on their own clock, some minutes after a deploy. */
+const POPULATION_FRESH_MS = 10 * 60_000;
+let measured: (() => Promise<MeasuredPlace[]>) | null = null;
+let populations: (() => Promise<Populations>) | null = null;
+export async function lawNumbersNow(db: Database): Promise<ComparedPlace[]> {
+  measured ??= kept(() => measurePlaces(db, measuredAuthorities()), MEASURED_FRESH_MS);
+  populations ??= kept(() => loadPopulations(db), POPULATION_FRESH_MS);
+  const [places, series] = await Promise.all([measured(), populations()]);
+  return withPopulation(places, series);
 }
 
 /** Measured once after a start, so no reader waits for it. */
