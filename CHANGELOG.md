@@ -27,6 +27,7 @@ one to read for the detail. Fixes get the same weight as features.
 - **"Do you need the state for this?"** on the pages for founding an association, a will, a care directive, a dispute,
   a sole business, a debt extract, marrying and divorce: no, only partly, or yes, with the article of law.
 - A printed page is only the page: no menu, no footer, no floating buttons.
+
 - **A letter with a date on it, handled.** Say "my return is due on 31 March and I won't make it" or "I got a rent
   increase on 20 December", or tap it, at `/government/zurich/life/tax-time` and `/landlord-letter`, and the same for
   Vaduz: your last day, the office's own form and the finished letter for more tax time, instalments, the reasons
@@ -981,7 +982,8 @@ one to read for the detail. Fixes get the same weight as features.
   recommended it or opposed it, what was claimed about its effect and what critics said (kept
   apart from what happened, each with who said it), and what the numbers did around it. Five
   events are loaded, each with the pages they were read on: Estonia's rise of the income tax
-  rate from 20% to 22%, the US Tax Cuts and Jobs Act, two Swiss firearms ballots (2011 and 2019) and the 1982 Kennesaw gun ordinance. {#stats-events} {#stats-event-numbers}
+  rate from 20% to 22%, the US Tax Cuts and Jobs Act, two Swiss firearms ballots (2011 and
+  2019) and the 1982 Kennesaw gun ordinance. {#stats-events} {#stats-event-numbers}
 
 - **Maps, scatter plots and your own axes.** Each statistic has a world map shaded by its
   latest values; any two measures can be set against each other in a scatter plot; every
@@ -1340,7 +1342,8 @@ one to read for the detail. Fixes get the same weight as features.
 - **Zürich's laws can be read from the canton's own collection.** The loading
   tool takes each Zürich act's current version from ZH-Lex, the canton's PDF, with
   the day the canton says it took effect, and retires the first-pass reading of the
-  same act. The constitution comes in at 139 articles, in force since 1 January 2006. Production is not loaded yet. (#285)
+  same act. The constitution comes in at 139 articles, in force since 1 January
+  2006. Production is not loaded yet. (#285)
 - **Liechtenstein's laws are in the register.** The 3,407 acts in force in the
   Government's Systematic Register (statutes, ordinances, notices, decrees and
   treaties) are listed with their LR number, their title and the Landesgesetzblatt
