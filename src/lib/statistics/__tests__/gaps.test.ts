@@ -289,4 +289,26 @@ describe("places a gap line can be about", () => {
     expect(line.proposal?.office).toBe("so.state-statistics-office");
     expect(line.evidence.every((e) => e.unchecked || e.expect.length > 0)).toBe(true);
   });
+
+  it("gives South Ossetia every line in Russian, from a page a program reads, beside a neighbour that publishes", () => {
+    const lines = GAPS.coverage.filter((c) => c.place.value === "Q23427");
+    expect(lines.length).toBeGreaterThanOrEqual(7);
+    for (const l of lines) {
+      const id = `${l.topic} ${l.variant}`;
+      expect(l.summary.ru, id).toBeTruthy();
+      expect(l.proposal?.collect.ru, id).toBeTruthy();
+      expect(l.office, id).toBe("so.state-statistics-office");
+      expect(
+        l.evidence.every((e) => !e.unchecked && e.expect.length > 0),
+        id,
+      ).toBe(true);
+      const elsewhere = gapsOf(l.topic, GAPS.coverage).find((r) => r.place === "wikidata:Q23427");
+      expect(elsewhere?.publishedElsewhere.length, id).toBeGreaterThan(0);
+    }
+    const near = GAPS.coverage.filter(
+      (c) => c.status === "published" && ["GE", "XK"].includes(c.place.value),
+    );
+    expect(new Set(near.map((c) => c.topic)).size).toBeGreaterThanOrEqual(6);
+    expect(near.every((c) => c.summary.ru)).toBe(true);
+  });
 });

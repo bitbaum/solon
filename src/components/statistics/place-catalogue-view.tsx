@@ -66,6 +66,32 @@ function SeriesRow({
               <h4 className="font-medium text-fg-primary">{t("place.reliability")}</h4>
               <p>{localized(s.note.reliability, locale)}</p>
             </div>
+            {s.note.others.length > 0 && (
+              <div>
+                <h4 className="font-medium text-fg-primary">{t("place.others")}</h4>
+                <ul className="space-y-2">
+                  {s.note.others.map((o) => (
+                    <li key={o.publisher}>
+                      <span className="font-medium text-fg-primary">
+                        {cite(o.publisher, locale)}
+                      </span>
+                      {": "}
+                      {localized(o.says, locale)}{" "}
+                      <span className="text-xs text-fg-tertiary">
+                        {o.evidence.map((e, i) => (
+                          <span key={e.url}>
+                            {i > 0 && " · "}
+                            <a href={e.url} className="underline" rel="noopener">
+                              {e.publisher}
+                            </a>
+                          </span>
+                        ))}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
             <p className="text-xs text-fg-tertiary">
               {t("place.noteSources")}{" "}
               {s.note.evidence.map((e, i) => (

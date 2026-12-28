@@ -7,7 +7,10 @@ import { loadBudgetsOf } from "@/lib/budgets/read";
 import { summarize } from "@/lib/budgets/summary";
 import { readerMoney } from "@/lib/site/reader-money";
 import { db } from "@/lib/db/client";
+import { placesConfig } from "@/lib/config/places";
+import { GAPS } from "@/lib/config/statistics/gaps";
 import { contestView } from "@/lib/places/contest-view";
+import { cataloguePathIfAny } from "@/lib/statistics/place-catalogue";
 import { findAct } from "@/lib/statistics/read";
 
 export const dynamic = "force-dynamic";
@@ -60,6 +63,14 @@ export default async function ContestedPlacePage({
       summary: side.holder ? summarize(await loadBudgetsOf(db, side.holder)) : null,
     })),
   );
+  const statistics = await Promise.all(
+    view.sides.map(async (side) => ({
+      side,
+      href: side.holder
+        ? await cataloguePathIfAny(db, placesConfig, side.holder, GAPS.coverage)
+        : null,
+    })),
+  );
   const [t, tb] = await Promise.all([
     getTranslations({ locale, namespace: "Places" }),
     getTranslations({ locale, namespace: "Budgets" }),
@@ -69,6 +80,7 @@ export default async function ContestedPlacePage({
       view={view}
       actIds={actIds}
       money={money}
+      statistics={statistics}
       display={await readerMoney(locale, (await searchParams).in)}
       locale={locale}
       t={t}
