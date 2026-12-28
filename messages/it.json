@@ -1953,7 +1953,7 @@
     "tenth": "Il decimo più lungo degli atti contiene il {share} di tutto il testo.",
     "agreed": "Si aggiungono trattati e accordi con altri: {acts}, su {pages} pagine.",
     "kindsTitle": "Che tipo di atto",
-    "kindRow": "{kind} ({acts})",
+    "kindRow": "{acts} · {kind}",
     "kindsCaption": "Pagine e quota di tutte le pagine: {place}",
     "decadesTitle": "Quando sono nati",
     "decadesCaption": "Atti in vigore secondo l’anno del loro numero ufficiale. Le modifiche successive non sono contate.",
@@ -3575,6 +3575,8 @@
     "helpTitle": "Farlo con un aiuto",
     "helpBody": "Causius, l’agente giuridico della flotta, apre un caso ({place}): legge queste regole per la sua situazione, rispetta le scadenze e redige i moduli. Decide lei che cosa viene inviato; l’atto del notaio e l’iscrizione nel registro restano di loro competenza.",
     "helpOpen": "Aprire un caso in Causius",
+    "plan": "Il Suo piano per Zurigo",
+    "planHint": "Le Sue date, la verifica del nome e tutti i documenti, scritti per Lei.",
     "officialHelp": "Aiuto ufficiale: <link>{name} ↗</link>. {note}",
     "compareTitle": "La stessa cosa altrove",
     "compareLead": "Che cosa chiede l’avvio a ogni fondatore, contato allo stesso modo in ogni luogo per cui Solon ha una guida: passi, uffici con cui trattare e gli emolumenti che gli uffici pubblicano. Un passo di permesso, che solo alcuni fondatori compiono, non è contato.",
@@ -4078,6 +4080,93 @@
       "failed": "Non è stato possibile creare il file. Riprovi.",
       "note": "Le clausole seguono gli art. 60-79 del Codice civile. I nomi vengono inseriti sul Suo dispositivo e non vengono inviati. Per un'associazione di pubblica utilità che deve essere esentata dalle imposte, o per una con personale o molto denaro, le faccia verificare."
     },
+    "company": {
+      "title": "Verificare il nome, creare i documenti",
+      "titleSole": "Scrivere la notificazione",
+      "lead": "Dica che cosa fa la ditta e chi la fonda. Riceve tutti i documenti in tedesco, per una costituzione solo in denaro.",
+      "leadSole": "Le serve solo per il registro di commercio. Dica che cosa fa, e la notificazione è scritta per Lei.",
+      "example": "Esempio: Nordlicht, creiamo siti per ristoranti",
+      "exampleSole": "Esempio: riparo biciclette a Wiedikon",
+      "name": "Nome della ditta",
+      "nameAs": "Nei documenti: {name}",
+      "nameHintSole": "Deve contenere il Suo cognome: «Velo Müller»",
+      "check": "Il nome è libero?",
+      "checking": "Ricerca nel registro…",
+      "free": "Nessuna ditta con questo nome trovata. Alla fine decide il registro.",
+      "taken": "Questo nome è già preso. Ne scelga un altro.",
+      "close": "Non è preso alla lettera, ma questi sono simili. Il registro può rifiutare un nome troppo simile.",
+      "checkFailed": "Il registro non risponde in questo momento. Riprovi tra poco.",
+      "purpose": "Che cosa fa, in tedesco",
+      "purposeHint": "Abbastanza ampio per il futuro: ogni modifica richiede di nuovo un notaio.",
+      "where": "Dove si trova",
+      "seat": "Comune",
+      "street": "Via e numero",
+      "town": "NPA e località",
+      "careOf": "Presso l’indirizzo di altri: di chi?",
+      "careOfHint": "Lasci vuoto se l’indirizzo è Suo.",
+      "founder": "Fondatore o fondatrice {number}",
+      "owner": "Titolare",
+      "person": "Nome e cognome come nel passaporto",
+      "origin": "Luogo d’origine o cittadinanza",
+      "originHint": "Svizzera: il luogo d’origine nel passaporto. Altrimenti la cittadinanza.",
+      "home": "Abita a",
+      "born": "Data di nascita",
+      "bornHint": "Per il notaio e la notifica dei titolari. Il registro non la pubblica.",
+      "pays": "Versa, in franchi",
+      "paysHint": "Un multiplo di 100",
+      "runs": "Dirige la ditta e firma per essa",
+      "resident": "Abita in Svizzera",
+      "remove": "Togliere",
+      "add": "Aggiungere una persona",
+      "capital": "Versati insieme: CHF {sum}. La legge chiede almeno CHF {least}.",
+      "jointly": "Due gerenti firmano sempre insieme",
+      "noAudit": "Nessuna revisione: al massimo dieci posti a tempo pieno, e tutti sono d’accordo",
+      "bank": "Banca presso cui si trova il capitale",
+      "bankHint": "Lasci vuoto se non lo sa ancora.",
+      "missing": "Manca ancora",
+      "ready": "C’è tutto. Legga ogni documento prima di usarlo.",
+      "failed": "Non è stato possibile creare il file. Riprovi.",
+      "note": "Per una costituzione semplice: persone, solo denaro, quote con gli stessi diritti. Il notaio verifica tutto e può usare un proprio atto. Con diritti speciali, brevetti o cose al posto del denaro, o una ditta che commercia terreni, chieda prima al notaio. Nomi, date di nascita e indirizzi restano su questo dispositivo.",
+      "noteSole": "La firma va autenticata: da un notaio, da un Gemeindeammannamt o allo sportello del registro. Nome e indirizzo restano su questo dispositivo.",
+      "gap": {
+        "name": "Il nome della ditta",
+        "surname": "Un nome con il Suo cognome",
+        "purpose": "Che cosa fa",
+        "address": "Comune, via, NPA e località",
+        "people": "Nome, origine e domicilio di tutti, e per una GmbH la data di nascita",
+        "shares": "Un importo per persona, a passi di CHF 100",
+        "capital": "Insieme almeno CHF 20’000",
+        "manager": "Qualcuno che dirige la ditta",
+        "resident": "Un gerente che abita in Svizzera",
+        "two": "Un secondo gerente, se firmano in due"
+      },
+      "paper": {
+        "statutes": {
+          "use": "Per la banca e il notaio: le regole della ditta.",
+          "get": "Scaricare lo statuto"
+        },
+        "notary": {
+          "use": "Da inviare per e-mail a un notaio, con lo statuto. Contiene tutto ciò che serve all’atto.",
+          "get": "Scaricare l’incarico al notaio"
+        },
+        "register": {
+          "use": "Da firmare solo dal notaio o allo sportello del registro.",
+          "get": "Scaricare la notificazione"
+        },
+        "owners": {
+          "use": "Da mettere nella stessa busta. Non è pubblica.",
+          "get": "Scaricare la notifica dei titolari"
+        },
+        "domicile": {
+          "use": "Chi Le presta l’indirizzo firma questo.",
+          "get": "Scaricare la dichiarazione d’indirizzo"
+        },
+        "sole": {
+          "use": "Da firmare allo sportello, o faccia prima autenticare la firma.",
+          "get": "Scaricare la notificazione"
+        }
+      }
+    },
     "askNote": "Scriva come lo direbbe, in qualsiasi lingua, lo dica a voce o fotografi una lettera. Un'IA gratuita lo legge e risponde a partire da queste pagine. Ometta nomi e numeri che preferisce non condividere.",
     "browseHint": "Tutto ciò che la città stessa accetta online, per argomento",
     "plan": {
@@ -4132,7 +4221,8 @@
         "business": "Sotto i 100 000 franchi di cifra d’affari all’anno non serve l’iscrizione nel registro di commercio. Sopra sì, tranne che per le libere professioni e l’agricoltura.",
         "debts": "L’estratto viene solo dall’ufficio d’esecuzione. Questo articolo dice chi può chiederne uno. Al locatore può forse bastare altro: una referenza del locatore precedente, o qualcuno che garantisce per Lei. Chieda.",
         "marriage": "Per la legge può sposarvi solo l’ufficio di stato civile. La festa, e chi la guida, la decidete voi. Un matrimonio religioso deve venire dopo quello civile.",
-        "divorce": "Solo un tribunale può sciogliere un matrimonio. Ma potete prima accordarvi su tutto, da soli o con una mediazione, e portare l’accordo."
+        "divorce": "Solo un tribunale può sciogliere un matrimonio. Ma potete prima accordarvi su tutto, da soli o con una mediazione, e portare l’accordo.",
+        "company": "Una GmbH esiste solo una volta iscritta nel registro di commercio, e ci si arriva solo con l’atto di un notaio. Con il Suo nome può lavorare da oggi senza l’uno né l’altro."
       }
     }
   },

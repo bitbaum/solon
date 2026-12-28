@@ -53,7 +53,7 @@ export interface Process extends PlaceTask {
   /** The day its pages were read, where the list it is in does not say. */
   readOn?: string;
   /** The papers this page writes with the reader. */
-  maker?: "association";
+  maker?: "association" | "company" | "sole";
   /** Other words people use for it, for the search. */
   words?: string;
 }

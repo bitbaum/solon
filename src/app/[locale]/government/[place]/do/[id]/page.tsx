@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import AssociationMaker from "@/components/government/association-maker";
+import CompanyMaker from "@/components/government/company-maker";
 import { HelperList } from "@/components/government/help-list";
 import OfficeLetter from "@/components/government/office-letter";
 import OfficeList from "@/components/government/office-list";
@@ -227,6 +228,9 @@ export default async function ProcessPage({ params }: { params: Params }) {
           </section>
         )}
         {process.maker === "association" && <AssociationMaker />}
+        {(process.maker === "company" || process.maker === "sole") && (
+          <CompanyMaker kind={process.maker} />
+        )}
         {process.next && (
           <section className="space-y-2" aria-labelledby="do-next">
             <h2 id="do-next" className={heading}>

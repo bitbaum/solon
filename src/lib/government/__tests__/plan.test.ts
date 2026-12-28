@@ -33,6 +33,23 @@ const find = (place: string, answers: Answers, id: string) =>
   plan(place, answers).find((p) => p.step.id === id)!;
 
 describe("a person's own plan", () => {
+  it("takes a founder through the bank, the notary and the register, each in its place", () => {
+    const steps = (place: string, answers: Answers) => {
+      const g = governmentOf(place)!;
+      const view = planView(g, eventById(g, "starting-a-business")!, "en")!;
+      return planOf(view.steps, { answers, day: DAY, done: [] }, TODAY).map((p) => p.step.id);
+    };
+    const company = steps("zurich", { form: ["company"], who: ["own"], with: ["none"] });
+    const outside = company.filter((id) => ["papers", "bank", "notary", "register"].includes(id));
+    expect(outside).toEqual(["papers", "bank", "notary", "register"]);
+    expect(company).not.toContain("permit");
+    expect(company).not.toContain("sole-business");
+    const alone = steps("zurich", { form: ["sole"], who: ["other"], with: ["sales"] });
+    expect(alone).toEqual(expect.arrayContaining(["permit", "sole-business", "ahv", "vat"]));
+    expect(alone).not.toContain("notary");
+    expect(steps("vaduz", { form: ["company"], who: ["own"] })).toContain("found");
+  });
+
   it("counts days and months from the reader's day", () => {
     expect(addMonths("2027-03-01", -3)).toBe("2026-12-01");
     expect(addMonths("2027-05-31", -3)).toBe("2027-02-28");

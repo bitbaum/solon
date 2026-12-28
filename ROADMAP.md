@@ -83,6 +83,7 @@ authority that decides, and the record says so.
 - [x] A person's own file: details for letters and what they wait for, on their device only {#zurich-file}
 - [x] What a residence permit changes about starting something, answered on the page {#zurich-permits}
 - [x] An association's statutes and founding minutes, written with the founders {#zurich-association}
+- [x] Found a company in Zürich: a dated plan, the name checked in the federal register, and every paper of a simple GmbH or a sole business written; bank, notary and register explained step by step. Vaduz has the plan {#found-a-company}
 - [x] Letters to an office from a spoken or typed sentence, in any language {#zurich-letters}
 - [x] The assistant knows every dealing: say it, type it or photograph the letter, and it answers from the pages, with the way to each; in the corner of every page {#zurich-assistant}
 - [x] Three levels, each with what it decides: the city, the canton and the whole of Switzerland, a place's page showing its own dealings and those of every level above it; the ones people need most that were missing {#government-levels}
