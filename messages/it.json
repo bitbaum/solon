@@ -1954,7 +1954,7 @@
     "agreed": "Si aggiungono trattati e accordi con altri: {acts}, su {pages} pagine.",
     "kindsTitle": "Che tipo di atto",
     "kindRow": "{kind} ({acts})",
-    "kindsCaption": "Quota di tutte le pagine per tipo di atto: {place}",
+    "kindsCaption": "Pagine e quota di tutte le pagine: {place}",
     "decadesTitle": "Quando sono nati",
     "decadesCaption": "Atti in vigore secondo l’anno del loro numero ufficiale. Le modifiche successive non sono contate.",
     "longestTitle": "Gli atti più lunghi",

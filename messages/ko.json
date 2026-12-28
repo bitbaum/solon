@@ -1954,7 +1954,7 @@
     "agreed": "이 밖에 다른 곳과 맺은 조약과 협정이 {acts}건, {pages}쪽 있습니다.",
     "kindsTitle": "법령의 종류",
     "kindRow": "{kind} ({acts})",
-    "kindsCaption": "법령 종류별 전체 쪽수 비율: {place}",
+    "kindsCaption": "쪽수와 전체 쪽수에서 차지하는 비율: {place}",
     "decadesTitle": "처음 만들어진 때",
     "decadesCaption": "공식 번호의 연도에 따른 현행 법령 수. 이후의 개정은 세지 않았습니다.",
     "longestTitle": "가장 긴 법령",

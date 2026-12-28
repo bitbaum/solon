@@ -1954,7 +1954,7 @@
     "agreed": "此外还有与他方订立的条约和协议：{acts} 部，共 {pages} 页。",
     "kindsTitle": "法规类型",
     "kindRow": "{kind}（{acts}）",
-    "kindsCaption": "按法规类型划分的页数占比：{place}",
+    "kindsCaption": "页数及占全部页数的比例：{place}",
     "decadesTitle": "最初制定的时间",
     "decadesCaption": "按官方编号中的年份统计现行法规，不计后来的修改。",
     "longestTitle": "最长的法规",

@@ -1954,7 +1954,7 @@
     "agreed": "Treaties and agreements with others come on top: {acts}, on {pages} pages.",
     "kindsTitle": "What kind of law",
     "kindRow": "{kind} ({acts})",
-    "kindsCaption": "Share of all pages, by kind of law: {place}",
+    "kindsCaption": "Pages, and share of all pages: {place}",
     "decadesTitle": "When they were first made",
     "decadesCaption": "Laws in force by the year in their official number. Later changes are not counted.",
     "longestTitle": "The longest laws",

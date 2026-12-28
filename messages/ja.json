@@ -1954,7 +1954,7 @@
     "agreed": "このほかに、他者との条約や協定が {acts} 件、{pages} ページあります。",
     "kindsTitle": "法令の種類",
     "kindRow": "{kind}（{acts}）",
-    "kindsCaption": "法令の種類別に見た全ページの割合：{place}",
+    "kindsCaption": "ページ数と全ページに占める割合：{place}",
     "decadesTitle": "最初に作られた時期",
     "decadesCaption": "公式番号の年による現行法令の件数。その後の改正は数えていません。",
     "longestTitle": "最も長い法令",

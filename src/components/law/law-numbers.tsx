@@ -1,4 +1,4 @@
-import { BarChart, ShareBars, StatTiles } from "@bitbaum/chartkit/react";
+import { BarChart, StatTiles } from "@bitbaum/chartkit/react";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
@@ -118,11 +118,13 @@ export default async function LawNumbers({ places, chosen, locale, action }: Law
           <h2 id="kinds" className="font-semibold text-fg-primary">
             {t("kindsTitle")}
           </h2>
-          <ShareBars
+          <BarChart
             rows={chosen.kinds.map((k) => ({
               label: t("kindRow", { kind: law(`kinds.${k.kind}`), acts: whole.format(k.acts) }),
+              value: pagesOf(k.characters),
               share: k.characters / chosen.characters,
             }))}
+            locale={locale}
             caption={t("kindsCaption", { place: name })}
           />
         </section>

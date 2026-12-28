@@ -1954,7 +1954,7 @@
     "agreed": "Dazu kommen Verträge und Vereinbarungen mit anderen: {acts}, auf {pages} Seiten.",
     "kindsTitle": "Welche Art von Erlass",
     "kindRow": "{kind} ({acts})",
-    "kindsCaption": "Anteil an allen Seiten nach Art des Erlasses: {place}",
+    "kindsCaption": "Seiten und Anteil an allen Seiten: {place}",
     "decadesTitle": "Wann sie entstanden sind",
     "decadesCaption": "Geltende Erlasse nach dem Jahr in ihrer amtlichen Nummer. Spätere Änderungen sind nicht gezählt.",
     "longestTitle": "Die längsten Erlasse",
