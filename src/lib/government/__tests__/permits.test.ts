@@ -138,6 +138,9 @@ describe("forms filled by speaking", () => {
       "association.purpose",
       "association.seat",
       "association.fee",
+      "company.name",
+      "company.purpose",
+      "company.seat",
     ]);
   });
 });

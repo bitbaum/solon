@@ -1955,7 +1955,7 @@
     "tenth": "Das längste Zehntel der Erlasse enthält {share} des ganzen Textes.",
     "agreed": "Dazu kommen Verträge und Vereinbarungen mit anderen: {acts}, auf {pages} Seiten.",
     "kindsTitle": "Welche Art von Erlass",
-    "kindRow": "{kind} ({acts})",
+    "kindRow": "{acts} · {kind}",
     "kindsCaption": "Seiten und Anteil an allen Seiten: {place}",
     "decadesTitle": "Wann sie entstanden sind",
     "decadesCaption": "Geltende Erlasse nach dem Jahr in ihrer amtlichen Nummer. Spätere Änderungen sind nicht gezählt.",
@@ -3579,6 +3579,8 @@
     "helpTitle": "Mit Unterstützung erledigen",
     "helpBody": "Causius, der juristische Agent der Flotte, eröffnet einen Fall ({place}): Er liest diese Regeln für Ihre Lage, hält die Fristen ein und entwirft die Formulare. Sie entscheiden, was gesendet wird; die Urkunde der Notarin oder des Notars und der Registereintrag bleiben bei ihnen.",
     "helpOpen": "Einen Fall in Causius eröffnen",
+    "plan": "Ihr Plan für Zürich",
+    "planHint": "Ihre Termine, die Namensprüfung und alle Papiere, fertig geschrieben.",
     "officialHelp": "Amtliche Hilfe: <link>{name} ↗</link>. {note}",
     "compareTitle": "Dasselbe anderswo",
     "compareLead": "Was die Gründung von allen Gründerinnen und Gründern verlangt, überall gleich gezählt, wo Solon eine Anleitung hat: Schritte, beteiligte Ämter und die Gebühren, die die Ämter veröffentlichen. Ein Bewilligungsschritt, den nur manche brauchen, wird nicht gezählt.",
@@ -4082,6 +4084,93 @@
       "failed": "Die Datei liess sich nicht erstellen. Versuchen Sie es noch einmal.",
       "note": "Die Bestimmungen folgen Art. 60 bis 79 des Zivilgesetzbuches. Namen werden auf Ihrem Gerät eingesetzt und nicht verschickt. Für einen steuerbefreiten Verein oder einen mit Angestellten oder viel Geld: vorher prüfen lassen."
     },
+    "company": {
+      "title": "Namen prüfen, Papiere erstellen",
+      "titleSole": "Die Anmeldung schreiben",
+      "lead": "Sagen Sie, was die Firma macht und wer sie gründet. Sie erhalten alle Papiere auf Deutsch, für eine Gründung nur mit Geld.",
+      "leadSole": "Sie brauchen das nur für das Handelsregister. Sagen Sie, was Sie machen, und die Anmeldung wird für Sie geschrieben.",
+      "example": "Beispiel: Nordlicht, wir bauen Websites für Restaurants",
+      "exampleSole": "Beispiel: Ich repariere Velos in Wiedikon",
+      "name": "Name der Firma",
+      "nameAs": "In den Papieren: {name}",
+      "nameHintSole": "Er muss Ihren Familiennamen enthalten: «Velo Müller»",
+      "check": "Ist der Name frei?",
+      "checking": "Wird im Register gesucht …",
+      "free": "Keine Firma mit diesem Namen gefunden. Am Ende entscheidet das Handelsregister.",
+      "taken": "Dieser Name ist vergeben. Wählen Sie einen anderen.",
+      "close": "Nicht genau so vergeben, aber diese sind ähnlich. Das Register kann einen zu ähnlichen Namen ablehnen.",
+      "checkFailed": "Das Register antwortet gerade nicht. Versuchen Sie es gleich noch einmal.",
+      "purpose": "Was sie macht",
+      "purposeHint": "Weit genug für das, was noch kommt: Eine Änderung kostet wieder ein Notariat.",
+      "where": "Wo sie ist",
+      "seat": "Gemeinde",
+      "street": "Strasse und Nummer",
+      "town": "Postleitzahl und Ort",
+      "careOf": "An fremder Adresse: bei wem?",
+      "careOfHint": "Leer lassen, wenn es Ihre eigene Adresse ist.",
+      "founder": "Gründer/in {number}",
+      "owner": "Inhaber/in",
+      "person": "Vor- und Nachname wie im Pass",
+      "origin": "Heimatort oder Staatsangehörigkeit",
+      "originHint": "Schweiz: der Heimatort im Pass. Sonst die Staatsangehörigkeit.",
+      "home": "Wohnt in",
+      "born": "Geburtsdatum",
+      "bornHint": "Für das Notariat und die Meldung der Eigentümer. Das Register veröffentlicht es nicht.",
+      "pays": "Zahlt ein, in Franken",
+      "paysHint": "Ein Vielfaches von 100",
+      "runs": "Führt die Firma und unterschreibt für sie",
+      "resident": "Wohnt in der Schweiz",
+      "remove": "Entfernen",
+      "add": "Weitere Person",
+      "capital": "Zusammen einbezahlt: Fr. {sum}. Das Gesetz verlangt mindestens Fr. {least}.",
+      "jointly": "Immer zwei Geschäftsführende unterschreiben gemeinsam",
+      "noAudit": "Keine Revision: höchstens zehn Vollzeitstellen, und alle sind einverstanden",
+      "bank": "Bank, bei der das Kapital liegt",
+      "bankHint": "Leer lassen, wenn Sie es noch nicht wissen.",
+      "missing": "Es fehlt noch",
+      "ready": "Alles ist da. Lesen Sie jedes Papier, bevor Sie es brauchen.",
+      "failed": "Die Datei konnte nicht erstellt werden. Versuchen Sie es noch einmal.",
+      "note": "Für eine einfache Gründung: Personen gründen, nur mit Geld, alle Anteile gleich. Das Notariat prüft alles und nimmt vielleicht eine eigene Urkunde. Bei Sonderrechten, Patenten oder Sachen statt Geld oder einer Firma, die mit Grundstücken handelt, zuerst das Notariat fragen. Namen, Geburtstage und Adressen bleiben auf diesem Gerät.",
+      "noteSole": "Die Unterschrift muss beglaubigt sein: durch ein Notariat, ein Gemeindeammannamt oder am Schalter des Handelsregisters. Name und Adresse bleiben auf diesem Gerät.",
+      "gap": {
+        "name": "Der Name der Firma",
+        "surname": "Ein Name mit Ihrem Familiennamen",
+        "purpose": "Was sie macht",
+        "address": "Gemeinde, Strasse sowie Postleitzahl und Ort",
+        "people": "Name, Herkunft und Wohnort aller, bei der GmbH auch das Geburtsdatum",
+        "shares": "Ein Betrag pro Person, in Schritten von Fr. 100",
+        "capital": "Zusammen mindestens Fr. 20'000",
+        "manager": "Jemand, der die Firma führt",
+        "resident": "Eine geschäftsführende Person mit Wohnsitz in der Schweiz",
+        "two": "Eine zweite geschäftsführende Person, wenn zwei gemeinsam unterschreiben"
+      },
+      "paper": {
+        "statutes": {
+          "use": "Für die Bank und das Notariat: die Regeln der Firma.",
+          "get": "Statuten herunterladen"
+        },
+        "notary": {
+          "use": "Mit den Statuten einem Notariat mailen. Darin steht alles, was die Urkunde braucht.",
+          "get": "Auftrag an das Notariat herunterladen"
+        },
+        "register": {
+          "use": "Erst beim Notariat oder am Schalter des Registers unterschreiben.",
+          "get": "Anmeldung herunterladen"
+        },
+        "owners": {
+          "use": "In den gleichen Umschlag legen. Sie ist nicht öffentlich.",
+          "get": "Meldung der Eigentümer herunterladen"
+        },
+        "domicile": {
+          "use": "Wer Ihnen die Adresse gibt, unterschreibt das.",
+          "get": "Erklärung zur Adresse herunterladen"
+        },
+        "sole": {
+          "use": "Am Schalter unterschreiben oder die Unterschrift vorher beglaubigen lassen.",
+          "get": "Anmeldung herunterladen"
+        }
+      }
+    },
     "askNote": "Schreiben Sie, wie Sie es sagen würden, in jeder Sprache, sprechen Sie es, oder fotografieren Sie einen Brief. Eine kostenlose KI liest es und antwortet aus diesen Seiten. Lassen Sie Namen und Nummern weg, die Sie nicht teilen möchten.",
     "browseHint": "Alles, was die Stadt selbst online entgegennimmt, nach Thema",
     "plan": {
@@ -4137,7 +4226,8 @@
         "business": "Unter 100’000 Franken Umsatz im Jahr brauchen Sie keinen Eintrag im Handelsregister. Darüber schon, ausser in freien Berufen und in der Landwirtschaft.",
         "debts": "Den Auszug selbst gibt nur das Betreibungsamt. Dieser Artikel sagt, wer einen verlangen darf. Vielleicht genügt der Vermieterschaft etwas anderes: eine Referenz der letzten Vermieterschaft oder jemand, der für Sie bürgt. Fragen Sie.",
         "marriage": "Vor dem Gesetz kann Sie nur das Zivilstandsamt trauen. Das Fest, und wer es leitet, bestimmen Sie. Eine religiöse Trauung muss nach der zivilen kommen.",
-        "divorce": "Nur ein Gericht kann eine Ehe scheiden. Aber Sie können sich vorher selbst über alles einigen, allein oder mit einer Mediation, und die Vereinbarung mitbringen."
+        "divorce": "Nur ein Gericht kann eine Ehe scheiden. Aber Sie können sich vorher selbst über alles einigen, allein oder mit einer Mediation, und die Vereinbarung mitbringen.",
+        "company": "Eine GmbH besteht erst mit dem Eintrag im Handelsregister, und dorthin führt nur die Urkunde eines Notariats. Unter Ihrem eigenen Namen können Sie ab heute ohne beides arbeiten."
       }
     },
     "effort": {
@@ -4332,6 +4422,7 @@
       "moving": "Ich ziehe um",
       "travel": "Ich möchte reisen",
       "job": "Ich habe die Stelle verloren",
+      "business": "Ich will eine Firma gründen",
       "food": "Ich brauche etwas zu essen",
       "safety": "Ich fühle mich nicht sicher",
       "sleep": "Ich habe keinen Schlafplatz"

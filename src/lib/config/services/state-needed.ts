@@ -9,7 +9,16 @@ import { federal } from "./process";
  * on 2026-12-28 (ZGB and OR as of 2026-01-01, ZPO and SchKG as of 2025-01-01).
  */
 export interface StateNeeded {
-  key: "association" | "will" | "care" | "claim" | "business" | "debts" | "marriage" | "divorce";
+  key:
+    | "association"
+    | "will"
+    | "care"
+    | "claim"
+    | "business"
+    | "company"
+    | "debts"
+    | "marriage"
+    | "divorce";
   answer: "no" | "partly" | "yes";
   law: readonly ProvisionRef[];
 }
@@ -23,6 +32,7 @@ export const STATE_NEEDED: Readonly<Record<string, StateNeeded>> = {
   "care-directive": { key: "care", answer: "partly", law: federal("210", "361", "363") },
   "small-claim": { key: "claim", answer: "no", law: federal("272", "354", "361", "387") },
   "sole-business": { key: "business", answer: "partly", law: federal("220", "931") },
+  gmbh: { key: "company", answer: "yes", law: federal("220", "777", "779") },
   "debt-extract": debts,
   "ch-debts": debts,
   marry: { key: "marriage", answer: "yes", law: federal("210", "97") },

@@ -1,6 +1,6 @@
 import { valueScale } from "@bitbaum/chartkit";
 import { Link } from "@/i18n/navigation";
-import { labelledPoints, type ScatterPoint } from "@/lib/statistics/compare";
+import { labelledPoints, NAME_TO_THE_LEFT, type ScatterPoint } from "@/lib/statistics/compare";
 import Disclosure from "./disclosure";
 
 interface ScatterPlotProps {
@@ -30,7 +30,8 @@ const pct = (v: number, min: number, max: number) =>
  * the page's and never shrinks; colours come from the chart tokens. Every
  * point is a link that names itself when pointed at or tabbed to; only the
  * points at the edges, where names do not run into each other, are named at
- * rest. The same numbers are a table beneath.
+ * rest, and on a phone only the page's own place: there is no room for more.
+ * The same numbers are a table beneath.
  */
 export default function ScatterPlot({
   points,
@@ -107,7 +108,7 @@ export default function ScatterPlot({
                     }}
                   />
                   <span
-                    className={`absolute top-1/2 -translate-y-1/2 whitespace-nowrap rounded-control text-sm text-fg-primary group-hover:block group-hover:bg-surface-overlay group-focus-visible:block group-focus-visible:bg-surface-overlay ${left > 70 ? "right-full px-1" : "left-full px-1"} ${named.has(p.code) ? "" : "hidden"}`}
+                    className={`absolute top-1/2 -translate-y-1/2 whitespace-nowrap rounded-control text-sm text-fg-primary group-hover:block group-hover:bg-surface-overlay group-focus-visible:block group-focus-visible:bg-surface-overlay ${left > NAME_TO_THE_LEFT ? "right-full px-1" : "left-full px-1"} ${p.code === focus ? "" : named.has(p.code) ? "hidden sm:block" : "hidden"}`}
                   >
                     {p.name}
                   </span>

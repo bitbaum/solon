@@ -1,6 +1,7 @@
 /** What happens in a life in Zürich, and every dealing with the authorities it brings (../../life-event.ts). */
 import { say, step, type LifeEvent } from "../../life-event";
 import { LANDLORD, TAX_TIME } from "../letters";
+import { FOUNDING } from "../founding";
 import { MOVING } from "../moving";
 import { t } from "./shape";
 
@@ -84,39 +85,7 @@ export const EVENTS: readonly LifeEvent[] = [
       ),
     ],
   },
-  {
-    id: "starting-a-business",
-    title: t("Starting a business", "Eine Firma gründen"),
-    lead: t(
-      "Choose the form first; the rest follows from it.",
-      "Zuerst die Rechtsform wählen, daraus folgt der Rest.",
-    ),
-    steps: [
-      say(
-        t("First, without a Swiss passport", "Zuerst, ohne Schweizer Pass"),
-        t(
-          "Check what your permit allows: each page below answers it for your permit.",
-          "Prüfen, was Ihr Ausweis erlaubt: Jede Seite unten beantwortet es für Ihren Ausweis.",
-        ),
-      ),
-      step(t("Alone, simple and cheap", "Allein, einfach und günstig"), "sole-business"),
-      step(
-        t("Limited liability, or with partners", "Beschränkte Haftung oder zu mehreren"),
-        "gmbh",
-      ),
-      step(t("Together, not for profit", "Gemeinsam, ohne Gewinnziel"), "association"),
-      step(t("With food or drink", "Mit Essen oder Getränken"), "restaurant"),
-      step(
-        t(
-          "When you convert premises or change their use",
-          "Beim Umbau oder einer neuen Nutzung von Räumen",
-        ),
-        "building-permit",
-      ),
-      step(t("For events outdoors", "Für Anlässe im Freien"), "public-event"),
-      step(t("Every year", "Jedes Jahr"), "tax-return"),
-    ],
-  },
+  FOUNDING,
   {
     id: "renting",
     title: t("Renting a home", "Eine Wohnung mieten"),
