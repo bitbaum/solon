@@ -22,6 +22,12 @@ one to read for the detail. Fixes get the same weight as features.
 
 ### Added
 
+- **Prove where you live, or that you pay your rent, without an office.** `/certificates/ask/address` and `/rent` hand
+  a ready message to your messenger; the landlord, flatmate or neighbour confirms it in a few answers, and you get a
+  certificate anybody can check. It stands above the office's paper on the pages for proof of residence and the debt
+  extract, and in the assistant's answers. Such a confirmation is on no public list. {#confirm-each-other}
+- The front page opens on the Earth again, with the question and the box on the photograph, and shows six things people
+  do among themselves without an office.
 - **Founding a business, made easy for everybody.** One short question at a time, each a tap, and "I don't know" is an
   answer too. Nobody has to know a legal form: say who owns it, what could go wrong and what you can put in, and the
   page says what fits (alone, a partnership, a GmbH, an AG or an association), why, what it costs, how long it takes

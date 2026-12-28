@@ -14,6 +14,7 @@ export const CLIENT_NAMESPACES = [
   "Atlas",
   "Capabilities",
   "Certificates",
+  "Confirm",
   "Chat",
   "Credits",
   "Find",

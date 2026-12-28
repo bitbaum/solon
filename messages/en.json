@@ -4523,6 +4523,18 @@
       "decide": {
         "title": "Decide together",
         "body": "Run your group, house or association under your own rules."
+      },
+      "address": {
+        "title": "Prove where I live",
+        "body": "My landlord or a neighbour confirms it. Anybody can check it."
+      },
+      "rent": {
+        "title": "Show that I pay my rent",
+        "body": "My landlord says so, for the next one to read."
+      },
+      "association": {
+        "title": "Found an association",
+        "body": "The statutes and the minutes are written for you. No office has to agree."
       }
     },
     "rule": {
@@ -4531,5 +4543,28 @@
       "change": "Change a rule",
       "find": "Find a law"
     }
+  },
+  "Confirm": {
+    "address": {
+      "message": "Would you confirm that I live here? It is free and takes a few answers:",
+      "giveTitle": "Confirm where somebody lives",
+      "who": "Name and address, for example: Anna Muster, Seestrasse 1, 8002 Zürich",
+      "instead": "Ask your landlord, a flatmate or a neighbour. They confirm it here, and you can show it to anybody."
+    },
+    "rent": {
+      "message": "Would you confirm that I paid the rent on time? It is free and takes a few answers:",
+      "giveTitle": "Confirm that somebody paid the rent",
+      "who": "Name and the time, for example: Anna Muster, May 2023 to today",
+      "instead": "Your landlord, now or before, confirms that the rent came on time. The next one can check it."
+    },
+    "step1": "Send the message to somebody who knows.",
+    "step2": "They answer a few questions here and send you a link.",
+    "step3": "Show it. Anybody can check it and call whoever confirmed it.",
+    "send": "Ask somebody to confirm it",
+    "copied": "Copied. Paste it into a message.",
+    "accepts": "Whoever you show it to decides whether it is enough. An office may still want its own paper.",
+    "official": "The office’s own paper",
+    "without": "Without the office",
+    "giveLead": "You were asked to confirm something you know yourself. Your name and how to reach you stand on it, so that anybody can ask you. First, sign up: it is free."
   }
 }

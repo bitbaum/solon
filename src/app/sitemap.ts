@@ -1,3 +1,4 @@
+import { askPath, CONFIRM_IDS } from "@/lib/certificates/confirm";
 import type { MetadataRoute } from "next";
 import { sql } from "drizzle-orm";
 import { LAW_AUTHORITIES } from "@/lib/config/law";
@@ -37,6 +38,7 @@ export default async function sitemap(props: {
       { url: `${SITE}/law` },
       { url: `${SITE}/government` },
       { url: `${SITE}/certificates` },
+      ...CONFIRM_IDS.map((id) => ({ url: `${SITE}${askPath(id)}` })),
       ...GOVERNMENTS.flatMap((g) => [
         placePath(g),
         helpPath(g),

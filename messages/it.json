@@ -4523,6 +4523,18 @@
       "decide": {
         "title": "Decidere insieme",
         "body": "Gestisca il Suo gruppo, la Sua casa o la Sua associazione con regole proprie."
+      },
+      "address": {
+        "title": "Dimostrare dove abito",
+        "body": "Lo conferma il locatore o un vicino. Chiunque può verificarlo."
+      },
+      "rent": {
+        "title": "Mostrare che pago l’affitto",
+        "body": "Lo conferma il mio locatore, il prossimo può leggerlo."
+      },
+      "association": {
+        "title": "Fondare un’associazione",
+        "body": "Statuto e verbale vengono scritti per Lei. Nessun ufficio deve approvare."
       }
     },
     "rule": {
@@ -4531,5 +4543,28 @@
       "change": "Cambiare una regola",
       "find": "Trovare una legge"
     }
+  },
+  "Confirm": {
+    "address": {
+      "message": "Può confermare che abito qui? È gratis e bastano poche risposte:",
+      "giveTitle": "Confermare dove abita una persona",
+      "who": "Nome e indirizzo, per esempio: Anna Muster, Seestrasse 1, 8002 Zürich",
+      "instead": "Chieda al locatore, a un coinquilino o a un vicino. Lo confermano qui e Lei può mostrarlo a chiunque."
+    },
+    "rent": {
+      "message": "Può confermare che ho pagato l’affitto puntualmente? È gratis e bastano poche risposte:",
+      "giveTitle": "Confermare che una persona ha pagato l’affitto",
+      "who": "Nome e periodo, per esempio: Anna Muster, da maggio 2023 a oggi",
+      "instead": "Il locatore, attuale o precedente, conferma che l’affitto arrivava puntuale. Il prossimo può verificarlo."
+    },
+    "step1": "Mandi il messaggio a chi lo sa.",
+    "step2": "Quella persona risponde qui a poche domande e Le manda un link.",
+    "step3": "Lo mostri. Chiunque può verificarlo e chiamare chi ha confermato.",
+    "send": "Chiedere una conferma",
+    "copied": "Copiato. Lo incolli in un messaggio.",
+    "accepts": "Chi lo riceve decide se basta. Un ufficio può comunque volere il proprio documento.",
+    "official": "Il documento dell’ufficio",
+    "without": "Senza ufficio",
+    "giveLead": "Le hanno chiesto di confermare una cosa che sa di persona. Vi compaiono il Suo nome e come raggiungerLa, così chiunque può chiedere. Prima si registri: è gratis."
   }
 }

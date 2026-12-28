@@ -5,7 +5,7 @@
  * whoever gave it.
  */
 import { randomBytes } from "node:crypto";
-import { and, asc, desc, eq, isNull, sql } from "drizzle-orm";
+import { and, asc, desc, eq, isNull, sql, notInArray } from "drizzle-orm";
 import {
   certificateAcceptors,
   certificateKinds,
@@ -13,6 +13,7 @@ import {
   certifiers,
 } from "@/lib/db/certificates-schema";
 import type { Database } from "@/lib/db/client";
+import { CONFIRM_TITLES } from "./confirm";
 import {
   cleanAsks,
   cleanLine,
@@ -98,10 +99,16 @@ const kindsFrom = (db: Database) =>
     .from(certificateKinds)
     .innerJoin(certifiers, eq(certifiers.id, certificateKinds.certifierId));
 
-/** Everything a person can ask for today, the most given first. */
+/** Everything a person can ask a stranger for today, the most given first. */
 export const openKinds = (db: Database): Promise<Kind[]> =>
   kindsFrom(db)
-    .where(and(eq(certificateKinds.closed, false), eq(certifiers.hidden, false)))
+    .where(
+      and(
+        eq(certificateKinds.closed, false),
+        eq(certifiers.hidden, false),
+        notInArray(certificateKinds.title, [...CONFIRM_TITLES]),
+      ),
+    )
     .orderBy(desc(kindColumns.given), asc(certificateKinds.title))
     .limit(200);
 

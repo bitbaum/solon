@@ -22,6 +22,7 @@ import {
 } from "@/lib/config/services/zurich/processes";
 import { profileOf } from "@/lib/config/services/zurich/profiles";
 import Effort from "@/components/government/effort";
+import { askPath, CONFIRMS, confirmText } from "@/lib/certificates/confirm";
 import { EFFORT } from "@/lib/config/services/effort";
 import { STATE_NEEDED } from "@/lib/config/services/state-needed";
 import { lawLinks } from "@/lib/government/law-links";
@@ -70,6 +71,8 @@ export default async function ProcessPage({ params }: { params: Params }) {
   const remedy = process.remedy ? REMEDIES[process.remedy] : null;
   const stateNeeded = STATE_NEEDED[process.id];
   const effort = EFFORT[process.id];
+  const confirm = CONFIRMS[process.id];
+  const tc = await getTranslations({ locale, namespace: "Confirm" });
   const [law, remedyLaw, stateLaw, effortLaw] = await Promise.all([
     lawLinks(process.law ?? []),
     lawLinks(remedy?.law ?? []),
@@ -154,6 +157,21 @@ export default async function ProcessPage({ params }: { params: Params }) {
             </div>
           ))}
         </dl>
+        {confirm && (
+          <section
+            className="space-y-4 rounded-surface border-2 border-strong bg-surface-base p-5 sm:p-6"
+            aria-labelledby="do-without"
+            data-without-office
+          >
+            <h2 id="do-without" className={heading}>
+              {tc("without")}
+            </h2>
+            <p className="text-lg text-fg-primary">{tc(`${confirm}.instead`)}</p>
+            <Link href={askPath(confirm)} className="btn-primary min-h-14 text-lg">
+              {confirmText(confirm, locale).title}
+            </Link>
+          </section>
+        )}
         {start && (
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
             <a href={start.url} {...outside} className="btn-primary min-h-11">

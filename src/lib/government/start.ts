@@ -1,4 +1,5 @@
 /** What the front page offers to press, for each city that is built out: a thing people say, and where it is done. */
+import { askPath } from "@/lib/certificates/confirm";
 import { textIn } from "@/lib/config/services/types";
 import {
   eventPath,
@@ -30,11 +31,25 @@ const TILES = [
 }[];
 export type TileKey = (typeof TILES)[number]["key"];
 
+/** What people do among themselves here, with nobody's leave. */
+export type WithoutKey = "address" | "rent" | "certificates" | "association" | "help" | "decide";
+const without = (g: Government): { key: WithoutKey; href: string }[] => [
+  { key: "address", href: askPath("address") },
+  { key: "rent", href: askPath("rent") },
+  { key: "certificates", href: "/certificates" },
+  ...(processIn(g, "association")
+    ? [{ key: "association" as const, href: processPath("association") }]
+    : []),
+  { key: "help", href: helpPath(g) },
+  { key: "decide", href: "/decide" },
+];
+
 export interface StartPlace {
   id: string;
   name: string;
   href: string;
   tiles: { key: TileKey; href: string }[];
+  without: { key: WithoutKey; href: string }[];
 }
 
 const wayTo = (g: Government, tile: (typeof TILES)[number]): string | null => {
@@ -56,4 +71,5 @@ export const startPlaces = (locale: string): StartPlace[] =>
       const href = wayTo(g, tile);
       return href ? [{ key: tile.key, href }] : [];
     }),
+    without: without(g),
   }));

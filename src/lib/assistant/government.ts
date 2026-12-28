@@ -39,6 +39,7 @@ import {
   type NeedOf,
 } from "@/lib/government/help";
 import { officeBySlug, officePath, processesOf } from "@/lib/government/offices";
+import { askPath, CONFIRMS, confirmText } from "@/lib/certificates/confirm";
 import { PAGE_CHANGED, pageChanged } from "@/lib/government/watch";
 import type { ToolResult } from "@/lib/statistics/research";
 import type { DealingCard } from "./events";
@@ -533,6 +534,14 @@ function cardOf(process: Process, locale: Locale, at: Government): DealingCard {
   };
 }
 
+/** Where people can confirm it for each other, that comes before the office's paper. */
+const confirmCard = (id: string, locale: Locale): DealingCard[] => {
+  const confirm = CONFIRMS[id];
+  if (!confirm) return [];
+  const { title, lead } = confirmText(confirm, locale);
+  return [{ href: askPath(confirm), title, detail: lead }];
+};
+
 /** The cards of these dealings, each with the plan that takes a person through it. */
 function cardsOf(
   dealings: readonly { process: Process; at: Government }[],
@@ -547,6 +556,7 @@ function cardsOf(
         detail: textIn(e.lead, locale),
       }));
   const cards = dealings.flatMap(({ process, at }) => [
+    ...confirmCard(process.id, locale),
     ...plans(at, process.id, "answers"),
     cardOf(process, locale, at),
     ...plans(at, process.id, "beside"),

@@ -100,6 +100,9 @@ authority that decides, and the record says so.
 - [x] The front page starts with what a person needs, whoever helps with it {#start-needs}
 - [x] What a matter takes from a person, counted, and every demand in it questioned: the first five {#effort}
 - [ ] The same for every matter on the list, and the totals going down {#effort-all}
+- [x] People confirm an address and paid rent for each other, without an office {#confirm-each-other}
+- [ ] The same matter side by side in places that do it with fewer trips, papers, francs and days {#effort-elsewhere}
+- [ ] More that works without an office, end to end: settling a dispute by a person both sides choose {#without-office-dispute}
 - [ ] A second canton and city, written as what differs there and nothing else {#government-next-canton}
 - [ ] The law found by meaning, not only by its words, so an everyday sentence reaches the article that settles it in any canton. Decided by a measurement: a set of everyday questions, each with the article that settles it, run against today's search; built if more than one in ten misses. It needs that question set, one reading of every provision by an open embedding model, and an index in the database Solon already has. No model has to be trained. Work and money for it can be given at Solon's OrangeCat project {#law-by-meaning}
 - [ ] The canton's own online services beside the city's

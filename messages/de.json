@@ -4523,6 +4523,18 @@
       "decide": {
         "title": "Gemeinsam entscheiden",
         "body": "Führen Sie Ihre Gruppe, Ihr Haus oder Ihren Verein nach eigenen Regeln."
+      },
+      "address": {
+        "title": "Zeigen, wo ich wohne",
+        "body": "Vermieterschaft oder Nachbarn bestätigen es. Alle können es prüfen."
+      },
+      "rent": {
+        "title": "Zeigen, dass ich die Miete zahle",
+        "body": "Meine Vermieterschaft bestätigt es, die nächste kann es lesen."
+      },
+      "association": {
+        "title": "Einen Verein gründen",
+        "body": "Statuten und Protokoll werden für Sie geschrieben. Kein Amt muss zustimmen."
       }
     },
     "rule": {
@@ -4531,5 +4543,28 @@
       "change": "Eine Regel ändern",
       "find": "Ein Gesetz finden"
     }
+  },
+  "Confirm": {
+    "address": {
+      "message": "Bestätigen Sie mir, dass ich hier wohne? Es ist gratis und braucht nur ein paar Antworten:",
+      "giveTitle": "Bestätigen, wo jemand wohnt",
+      "who": "Name und Adresse, zum Beispiel: Anna Muster, Seestrasse 1, 8002 Zürich",
+      "instead": "Fragen Sie Vermieterschaft, Mitbewohnende oder Nachbarn. Sie bestätigen es hier, und Sie können es allen zeigen."
+    },
+    "rent": {
+      "message": "Bestätigen Sie mir, dass ich die Miete pünktlich bezahlt habe? Es ist gratis und braucht nur ein paar Antworten:",
+      "giveTitle": "Bestätigen, dass jemand die Miete gezahlt hat",
+      "who": "Name und Zeit, zum Beispiel: Anna Muster, Mai 2023 bis heute",
+      "instead": "Ihre jetzige oder frühere Vermieterschaft bestätigt, dass die Miete pünktlich kam. Die nächste kann es prüfen."
+    },
+    "step1": "Schicken Sie die Nachricht jemandem, der es weiss.",
+    "step2": "Die Person beantwortet hier ein paar Fragen und schickt Ihnen einen Link.",
+    "step3": "Zeigen Sie ihn. Alle können ihn prüfen und bei der Person nachfragen.",
+    "send": "Jemanden um Bestätigung bitten",
+    "copied": "Kopiert. Fügen Sie es in eine Nachricht ein.",
+    "accepts": "Wem Sie es zeigen, entscheidet selbst, ob es genügt. Ein Amt will vielleicht trotzdem sein eigenes Papier.",
+    "official": "Das Papier vom Amt",
+    "without": "Ohne Amt",
+    "giveLead": "Sie wurden gebeten, etwas zu bestätigen, das Sie selbst wissen. Ihr Name und wie man Sie erreicht stehen darauf, damit man nachfragen kann. Melden Sie sich zuerst an: Es ist gratis."
   }
 }

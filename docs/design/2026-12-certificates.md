@@ -55,3 +55,14 @@ only partly, or yes. Each was read in the act itself.
 
 Results beyond given and stopped, a list of known certifiers outside, and the step from "this works
 without the state" to proposing the change of the law that still asks for it.
+
+## Confirming for each other (2026-12-28)
+
+The first parallel way that works from the wish to the paper: whoever needs it sends a ready message,
+whoever knows it answers who they are and for whom (`confirm.ts`), and the certificate goes back as a
+link. No new tables: a confirmation is a certificate whose words are written already.
+
+- A landlord who confirms one address offers nothing to strangers, so these are on no list.
+- The name and the address are typed by whoever confirms, never carried in the link that asks.
+- Who paid is "nobody", and whether the law wants another paper is "unsure": a neighbour cannot know.
+- Whoever it is shown to decides whether it is enough, and the page says so before anything is sent.
