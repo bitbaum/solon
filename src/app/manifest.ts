@@ -12,7 +12,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: en.Meta.title,
     short_name: "Solon",
     // The home page's hero, as everywhere Solon describes itself.
-    description: en.Home.hero.lede,
+    description: en.Start.lead,
     start_url: "/",
     scope: "/",
     display: "standalone",

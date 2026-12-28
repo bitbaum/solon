@@ -19,7 +19,15 @@ const EXAMPLES = ["moving", "rent", "driving", "job", "food", "letter"] as const
  * site's assistant answers here, on the page; a reader who follows one of its
  * links finds the same conversation in the corner of the next page.
  */
-export default function GovernmentFinder() {
+export default function GovernmentFinder({
+  about,
+  examples = true,
+}: {
+  /** The government's page, where the box stands on another. */
+  about?: string;
+  /** Things to press under the box; a page that has its own leaves them out. */
+  examples?: boolean;
+}) {
   const t = useTranslations("Government");
   const composer = useAssistantComposer();
   const [first, setFirst] = useState<FirstMessage | null>(null);
@@ -35,6 +43,7 @@ export default function GovernmentFinder() {
       <div className="solon-chat" data-government-finder>
         <AssistantChat
           first={first}
+          about={about}
           onFollow={() => {
             // The corner takes the conversation over once this page is gone.
             if (window.matchMedia("(min-width: 48rem)").matches) setTimeout(openAssistant, 600);
@@ -50,18 +59,20 @@ export default function GovernmentFinder() {
         {...composer}
         onSend={(text, attachments) => setFirst({ text, attachments })}
       />
-      <div className="flex flex-wrap gap-2">
-        {EXAMPLES.map((key) => (
-          <button
-            key={key}
-            type="button"
-            onClick={() => setFirst({ text: t(`examples.${key}`) })}
-            className="btn-secondary min-h-11"
-          >
-            {t(`examples.${key}`)}
-          </button>
-        ))}
-      </div>
+      {examples && (
+        <div className="flex flex-wrap gap-2">
+          {EXAMPLES.map((key) => (
+            <button
+              key={key}
+              type="button"
+              onClick={() => setFirst({ text: t(`examples.${key}`) })}
+              className="btn-secondary min-h-11"
+            >
+              {t(`examples.${key}`)}
+            </button>
+          ))}
+        </div>
+      )}
       <p className="text-sm text-fg-secondary">{t("askNote")}</p>
     </div>
   );

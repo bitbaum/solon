@@ -56,6 +56,9 @@ describe("a need in a person's own words", () => {
     ["zurich", "ich weiss nicht wo ich heute schlafen kann", "sleep"],
     ["zurich", "у меня нет страховки, нужен врач", "doctor"],
     ["zurich", "ich habe Schulden", "money"],
+    ["zurich", "I don't feel safe walking home at night", "safety"],
+    ["zurich", "ein Mann verfolgt mich", "safety"],
+    ["vaduz", "I need a bodyguard", "safety"],
     ["vaduz", "I can't pay my debts", "money"],
     ["vaduz", "wir wollen uns scheiden lassen", "separation"],
   ])("%s: %s", (place, words, need) => {

@@ -167,7 +167,9 @@
   "help-ohne-krankenkasse": { "holds": [] },
   "help-pfuusbus": { "holds": ["15. april", "15. november", "18 jahr", "says Uetlibergstrasse"] },
   "help-pro-senectute": { "holds": [] },
+  "help-protectas": { "holds": [] },
   "help-schuldenberatung": { "holds": ["says 043 333 36 86", "says 10.00", "says 13.00"] },
+  "help-securitas": { "holds": [] },
   "help-sieber-beratung": {
     "holds": [
       "says 044 537 58 10",
@@ -178,6 +180,8 @@
       "says Konradstrasse 62"
     ]
   },
+  "help-skif-plan": { "holds": [] },
+  "help-skif-protector": { "holds": [] },
   "help-spaz": { "holds": ["says 043 960 87 77"] },
   "help-tax-counter": { "holds": ["says 044 412 33 11", "says Werdstrasse 75"] },
   "help-tax-info-shop": { "holds": ["25 jahr"] },

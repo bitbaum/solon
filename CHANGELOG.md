@@ -15,6 +15,16 @@ one to read for the detail. Fixes get the same weight as features.
 
 ### Added
 
+- **The front page asks "What do you need?"** Say it, write it or photograph a letter, or press one of eight things
+  people say most: a letter from the landlord, taxes, moving, travel, a lost job, food, safety, a place to sleep. It
+  follows where you live (Zürich, Vaduz, or an honest "not built yet"). Below: what works without an office, and the
+  way to change a rule. How groups decide moved, whole, to `/decide`. {#start-needs}
+- **What it takes from you**, on the pages for a passport, moving in, proof of residence, a debt extract and a lost
+  driving licence: trips, papers and signatures today and what could be, every demand questioned (what is it for, is
+  it needed, what else would do) with the article of law, and one button to propose the simpler way. {#effort}
+- **Feeling safe** is a need like food or sleep: the police's number first, then who helps for nothing, then firms
+  that charge, Skif among them, marked as made by the same people as this site.
+
 - **The law in numbers.** `/law/numbers` counts the laws of Liechtenstein, Switzerland, every canton and the communes
   held: how many, how many pages, how long it would take to read them, the longest ones and, for Liechtenstein, when
   they were made. It sets places side by side and asks two questions of the 26 cantons: do more people mean more law,

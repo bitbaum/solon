@@ -33,6 +33,8 @@ export interface Helper {
   official?: true;
   /** A firm that charges for it. Its price stands on its own page and in `terms`; nobody pays to be listed. */
   business?: true;
+  /** Made by the people who make this site, which the page says. */
+  ours?: true;
   does: TaskText;
   /** Who may come, what to bring, what it costs. */
   terms?: TaskText;
@@ -173,6 +175,21 @@ export const NEEDS = [
     },
     ["victim-support", "ch-violence", "li-emergency"],
     /domestic (violence|abuse)|women'?s (shelter|refuge)|frauenhaus|häusliche gewalt|violences? (conjugale|domestique)|violenza domestica|домашн\p{L}* насили|家暴|家庭暴力|家庭内暴力|가정 ?폭력/iu,
+  ),
+  need(
+    "safety",
+    {
+      en: "To feel safe",
+      de: "Mich sicher fühlen",
+      fr: "Me sentir en sécurité",
+      it: "Sentirmi al sicuro",
+      ru: "Чувствовать себя в безопасности",
+      zh: "感到安全",
+      ja: "安心して過ごしたい",
+      ko: "안전하다고 느끼기",
+    },
+    ["report-theft", "vaduz-police", "victim-support", "ch-violence", "li-emergency"],
+    /(feel|am|is|be|keep me|stay) (un)?safe\b|afraid (at home|to go|of (him|her|them|my|someone))|stalk(ed|er|ing)|follow(s|ed|ing) me|body ?guard|security (guard|service|company)|burgl|break-?in|nicht sicher|fühle mich .{0,20}sicher|verfolgt mich|stalk(er|ing)|einbruch|sicherheitsdienst|personenschutz|en sécurité|me suit|cambriol|al sicuro|mi segue|небезопасно|преследу|不安全|跟踪|安全でない|ストーカー|안전하지|스토킹/iu,
   ),
   need(
     "talk",
@@ -317,7 +334,59 @@ const TISCHLEIN_GIVE: Helper = {
   source: "https://www.tischlein.ch/de/lebensmittel-spenden",
 };
 
+/** What a person can do themselves holds on both sides of the Rhine. */
+const SKIF_PLAN: Helper = {
+  id: "help-skif-plan",
+  name: "Skif",
+  needs: ["safety"],
+  ours: true,
+  does: t(
+    "Shows you what you can do yourself: for the way home, your flat, your phone, after a theft or when somebody follows you. Most steps cost nothing.",
+    "Zeigt, was Sie selbst tun können: für den Heimweg, die Wohnung, das Handy, nach einem Diebstahl oder wenn Ihnen jemand folgt. Das meiste kostet nichts.",
+  ),
+  terms: t(
+    "Free. The checklists need no account, a full plan does. New, still being tested.",
+    "Gratis. Die Checklisten brauchen kein Konto, ein ganzer Plan schon. Neu und noch im Test.",
+  ),
+  url: "https://skif.orangecat.ch/act",
+  source: "https://skif.orangecat.ch/act",
+};
+
 export const SWISS_HELPERS: readonly Helper[] = [
+  SKIF_PLAN,
+  {
+    id: "help-protectas",
+    name: "Protectas",
+    needs: ["safety"],
+    business: true,
+    does: t(
+      "Alarms, cameras and monitoring day and night for houses and flats in all of Switzerland.",
+      "Alarmanlagen, Kameras und Überwachung rund um die Uhr für Häuser und Wohnungen in der ganzen Schweiz.",
+    ),
+    terms: t(
+      "Its page names no price; ask for an offer.",
+      "Auf der Seite steht kein Preis; verlangen Sie eine Offerte.",
+    ),
+    url: "https://www.protectas.com/loesungen/sicherheitsdienst_unternehmen/sicherheit-privatpersonen-haushalt/",
+    source:
+      "https://www.protectas.com/loesungen/sicherheitsdienst_unternehmen/sicherheit-privatpersonen-haushalt/",
+  },
+  {
+    id: "help-securitas",
+    name: "Securitas",
+    needs: ["safety"],
+    business: true,
+    does: t(
+      "People who protect you when somebody threatens you: at home, on the way to school or on an outing.",
+      "Menschen, die Sie schützen, wenn Sie bedroht werden: zu Hause, auf dem Schulweg oder unterwegs.",
+    ),
+    terms: t(
+      "Its page names no price; ask for an offer.",
+      "Auf der Seite steht kein Preis; verlangen Sie eine Offerte.",
+    ),
+    url: "https://www.securitas.ch/angebot/schutzdienst/personenschutz/",
+    source: "https://www.securitas.ch/angebot/schutzdienst/personenschutz/",
+  },
   TISCHLEIN_DECK_DICH,
   {
     id: "help-caritas-markt",
@@ -650,6 +719,23 @@ export const ZURICH_HELPERS: readonly Helper[] = [
 /** The city's own services that need no application. */
 export const ZURICH_CITY_HELPERS: readonly Helper[] = [
   {
+    id: "help-skif-protector",
+    name: "Skif Protector",
+    needs: ["safety"],
+    business: true,
+    ours: true,
+    does: t(
+      "Somebody calm and vetted who goes with you: on the way home, for an evening or on a difficult day.",
+      "Jemand Ruhiges und Geprüftes, der Sie begleitet: auf dem Heimweg, abends oder in einer schwierigen Zeit.",
+    ),
+    terms: t(
+      "New. There is no fixed price: you get one for your request. Nobody can come at once, so ask early.",
+      "Neu. Es gibt keinen festen Preis: Sie bekommen einen für Ihre Anfrage. Sofort kann niemand kommen, fragen Sie früh.",
+    ),
+    url: "https://skif.orangecat.ch/protectors",
+    source: "https://skif.orangecat.ch/protectors",
+  },
+  {
     id: "help-notschlafstellen",
     name: "Notschlafstellen der Stadt Zürich",
     needs: ["sleep"],
@@ -716,6 +802,7 @@ export const ZURICH_CITY_HELPERS: readonly Helper[] = [
 ];
 
 export const LIECHTENSTEIN_HELPERS: readonly Helper[] = [
+  SKIF_PLAN,
   TISCHLEIN_DECK_DICH,
   {
     id: "help-li-caritas",

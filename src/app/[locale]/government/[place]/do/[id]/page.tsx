@@ -21,6 +21,8 @@ import {
   ruleFor,
 } from "@/lib/config/services/zurich/processes";
 import { profileOf } from "@/lib/config/services/zurich/profiles";
+import Effort from "@/components/government/effort";
+import { EFFORT } from "@/lib/config/services/effort";
 import { STATE_NEEDED } from "@/lib/config/services/state-needed";
 import { lawLinks } from "@/lib/government/law-links";
 import {
@@ -66,10 +68,12 @@ export default async function ProcessPage({ params }: { params: Params }) {
   const say = (text: TaskText) => textIn(text, locale);
   const remedy = process.remedy ? REMEDIES[process.remedy] : null;
   const stateNeeded = STATE_NEEDED[process.id];
-  const [law, remedyLaw, stateLaw] = await Promise.all([
+  const effort = EFFORT[process.id];
+  const [law, remedyLaw, stateLaw, effortLaw] = await Promise.all([
     lawLinks(process.law ?? []),
     lawLinks(remedy?.law ?? []),
     lawLinks(stateNeeded?.law ?? []),
+    Promise.all((effort?.asked ?? []).map((a) => lawLinks(a.law ?? []))),
   ]);
   const answers: PermitAnswer[] = await Promise.all(
     RESIDENCE_PERMITS.flatMap((permit) => {
@@ -160,6 +164,14 @@ export default async function ProcessPage({ params }: { params: Params }) {
               </a>
             ))}
           </div>
+        )}
+        {effort && (
+          <Effort
+            effort={effort}
+            cost={process.fee ? say(process.fee) : null}
+            time={process.time ? say(process.time) : null}
+            law={effortLaw}
+          />
         )}
         {stateNeeded && (
           <section

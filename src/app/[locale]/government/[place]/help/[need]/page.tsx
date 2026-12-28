@@ -37,6 +37,11 @@ export default async function NeedPage({ params }: { params: Params }) {
   return (
     <PageLayout kicker={name} title={need.title}>
       <div className="max-w-3xl space-y-10" data-need={need.id}>
+        {(need.id === "safety" || need.id === "violence") && (
+          <a href="tel:117" className="btn-primary min-h-14 w-full text-lg" data-danger>
+            {t("help.danger")}
+          </a>
+        )}
         <HelperList helpers={need.helpers} />
         {need.tasks.length > 0 && (
           <section className="space-y-3" aria-labelledby="need-official">

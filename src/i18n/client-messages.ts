@@ -41,6 +41,7 @@ export const CLIENT_NAMESPACES = [
   "Profiles",
   "Security",
   "Site",
+  "Start",
   "Status",
   "UseCases",
   "Wish",
