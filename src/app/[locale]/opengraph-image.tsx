@@ -82,7 +82,7 @@ export default async function OGImage({ params }: { params: Promise<{ locale: st
         <div
           style={{ marginTop: 28, fontSize: 28, lineHeight: 1.35, color: MUTED, maxWidth: 1040 }}
         >
-          {line(t("lede"))}
+          {line(t("lead"))}
         </div>
       </div>
 

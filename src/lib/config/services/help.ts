@@ -189,7 +189,7 @@ export const NEEDS = [
       ko: "안전하다고 느끼기",
     },
     ["report-theft", "vaduz-police", "victim-support", "ch-violence", "li-emergency"],
-    /(feel|am|is|be|keep me|stay) (un)?safe\b|afraid (at home|to go|of (him|her|them|my|someone))|stalk(ed|er|ing)|follow(s|ed|ing) me|body ?guard|security (guard|service|company)|burgl|break-?in|nicht sicher|fühle mich .{0,20}sicher|verfolgt mich|stalk(er|ing)|einbruch|sicherheitsdienst|personenschutz|en sécurité|me suit|cambriol|al sicuro|mi segue|небезопасно|преследу|不安全|跟踪|安全でない|ストーカー|안전하지|스토킹/iu,
+    /(feel|am|is|be|keep me|stay) (un)?safe\b|afraid (at home|to go|of (him|her|them|my|someone))|stalk(ed|er|ing)|follow(s|ed|ing) me|body ?guard|security (guard|service|company)|burgl|break-?in|nicht sicher(?!,? ?(ob|wie|was|wer|wo|wann|welche|dass|we[gl]en))|fühle mich .{0,20}sicher|verfolgt mich|stalk(er|ing)|einbruch|sicherheitsdienst|personenschutz|en sécurité|me suit|cambriol|al sicuro|mi segue|небезопасно|преследу|不安全|跟踪|安全でない|ストーカー|안전하지|스토킹/iu,
   ),
   need(
     "talk",
