@@ -1,9 +1,11 @@
 /**
  * Measures no international body reads for every country: each is published by a country's own
  * statistical office, under one definition any office's series can be held to (Eurostat's
- * glossary, every page opened 2026-12-27). A country joins one by a source that reads its
- * office's series into the metric (li-series.ts was the first); how that office counts, and how
- * far its figure can be trusted, is said per source in config/statistics/series-notes.ts.
+ * glossary, every page opened 2026-12-27; where the glossary has no page for a measure, the
+ * international standard that defines it, opened 2026-12-28). A place joins one by a source that
+ * reads its office's series into the metric (li-series.ts was the first, so-series.ts the second);
+ * how that office counts, and how far its figure can be trusted, is said per source in
+ * config/statistics/series-notes.ts.
  *
  * Money is kept in the currency it is published in, one measure a currency, as the World Bank's
  * dollars are: a ranking across currencies would compare nothing.
@@ -11,6 +13,12 @@
 import type { LocalizedText, MetricInput } from "./schema";
 
 const GLOSSARY = "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Glossary:";
+
+/** The System of National Accounts 2008 (United Nations and others), by paragraph. */
+const SNA_2008 = "https://unstats.un.org/unsd/nationalaccount/docs/SNA2008.pdf";
+/** The International Classification of Crime for Statistical Purposes (UNODC, 2015). */
+const ICCS =
+  "https://www.unodc.org/documents/data-and-analysis/statistics/crime/ICCS/ICCS_English_2016_web.pdf";
 
 const WHOLE_COUNTRY: LocalizedText = {
   en: "The whole country, every region included. It says nothing about how the figure differs inside it.",
@@ -24,8 +32,8 @@ const national = (
   key: string,
   unit: MetricInput["unit"],
   plausible: { min: number; max: number },
-  /** The page of Eurostat's glossary that defines it. */
-  term: string,
+  /** The page of Eurostat's glossary that defines it, or the standard that does and where. */
+  term: string | { code: string; url: string },
   label: LocalizedText,
   definition: LocalizedText,
 ): MetricInput => ({
@@ -39,8 +47,8 @@ const national = (
     scope: WHOLE_COUNTRY,
     series: {
       publisher: "National statistical offices",
-      code: term.replaceAll("_", " "),
-      url: `${GLOSSARY}${term}`,
+      code: typeof term === "string" ? term.replaceAll("_", " ") : term.code,
+      url: typeof term === "string" ? `${GLOSSARY}${term}` : term.url,
       read: "national",
     },
   },
@@ -445,6 +453,169 @@ export const NATIONAL_METRICS: readonly MetricInput[] = [
       fr: "Parmi toutes les voitures immatriculées dans le pays, la part de celles qui roulent uniquement à l'électricité. Les hybrides ne sont pas comptées.",
       it: "Tra tutte le automobili immatricolate nel paese, la quota di quelle che vanno solo a elettricità. Le ibride non sono contate.",
       ru: "Доля автомобилей, работающих только на электричестве, среди всех зарегистрированных в стране. Гибриды не учитываются.",
+    },
+  ),
+
+  // Measures first read for a place whose office publishes in roubles (so-series.ts). Any office's
+  // series in the same currency joins them; a count joins whatever the currency.
+  national(
+    "work.registered_unemployed",
+    "count",
+    { min: 0, max: 100_000_000 },
+    "Registered_unemployment",
+    {
+      en: "People registered as unemployed at the end of the year",
+      de: "Als arbeitslos Gemeldete am Jahresende",
+      fr: "Personnes inscrites au chômage en fin d'année",
+      it: "Persone iscritte come disoccupate a fine anno",
+      ru: "Зарегистрированные безработные на конец года",
+    },
+    {
+      en: "People registered as unemployed with the public employment service on the last day of the year.",
+      de: "Bei der öffentlichen Arbeitsvermittlung am letzten Tag des Jahres als arbeitslos gemeldete Personen.",
+      fr: "Personnes inscrites au chômage auprès du service public de l'emploi le dernier jour de l'année.",
+      it: "Persone iscritte come disoccupate presso il servizio pubblico per l'impiego l'ultimo giorno dell'anno.",
+      ru: "Люди, состоящие на учёте в государственной службе занятости как безработные на последний день года.",
+    },
+  ),
+  national(
+    "work.mean_wage_rub",
+    "currency",
+    { min: 100, max: 10_000_000 },
+    "Earnings",
+    {
+      en: "Average monthly wage (roubles)",
+      de: "Durchschnittlicher Monatslohn (Rubel)",
+      fr: "Salaire mensuel moyen (roubles)",
+      it: "Salario mensile medio (rubli)",
+      ru: "Среднемесячная заработная плата (рубли)",
+    },
+    {
+      en: "The wages employers accrued to their employees in the year, before deductions, divided by the average number of employees and by twelve, in roubles.",
+      de: "Die von den Arbeitgebern im Jahr gutgeschriebenen Löhne vor Abzügen, geteilt durch die durchschnittliche Zahl der Beschäftigten und durch zwölf, in Rubel.",
+      fr: "Les salaires que les employeurs ont comptabilisés dans l'année, avant retenues, divisés par le nombre moyen de salariés et par douze, en roubles.",
+      it: "I salari maturati nell'anno presso i datori di lavoro, prima delle trattenute, divisi per il numero medio di dipendenti e per dodici, in rubli.",
+      ru: "Начисленная работодателями за год заработная плата до вычетов, делённая на среднесписочную численность работников и на двенадцать, в рублях.",
+    },
+  ),
+  national(
+    "economy.gdp_rub",
+    "none",
+    { min: 1, max: 1_000_000_000 },
+    "Gross_domestic_product_(GDP)",
+    {
+      en: "Gross domestic product (million roubles)",
+      de: "Bruttoinlandprodukt (Millionen Rubel)",
+      fr: "Produit intérieur brut (millions de roubles)",
+      it: "Prodotto interno lordo (milioni di rubli)",
+      ru: "Валовой внутренний продукт (млн рублей)",
+    },
+    {
+      en: "The value of everything produced in the country in a year, less what was used up to produce it, at that year's prices, in million roubles.",
+      de: "Der Wert aller im Land in einem Jahr hergestellten Waren und Dienstleistungen, abzüglich der dafür verbrauchten Vorleistungen, zu den Preisen dieses Jahres, in Millionen Rubel.",
+      fr: "La valeur de tout ce qui est produit dans le pays en une année, moins ce qui a été consommé pour le produire, aux prix de cette année, en millions de roubles.",
+      it: "Il valore di tutto ciò che è prodotto nel paese in un anno, meno quanto consumato per produrlo, ai prezzi di quell'anno, in milioni di rubli.",
+      ru: "Стоимость всего произведённого в стране за год за вычетом израсходованного на производство, в ценах этого года, в млн рублей.",
+    },
+  ),
+  national(
+    "economy.government.revenue_rub",
+    "none",
+    { min: 0, max: 1_000_000_000 },
+    { code: "SNA 2008, 22.8 (total revenue)", url: SNA_2008 },
+    {
+      en: "Public budget revenue (million roubles)",
+      de: "Einnahmen des öffentlichen Haushalts (Millionen Rubel)",
+      fr: "Recettes du budget public (millions de roubles)",
+      it: "Entrate del bilancio pubblico (milioni di rubli)",
+      ru: "Доходы государственного бюджета (млн рублей)",
+    },
+    {
+      en: "Everything the public budget took in during the year: taxes, fees and other income of its own, and what other governments gave it, in million roubles.",
+      de: "Alles, was der öffentliche Haushalt im Jahr eingenommen hat: Steuern, Gebühren und andere eigene Einnahmen sowie Zuwendungen anderer Regierungen, in Millionen Rubel.",
+      fr: "Tout ce que le budget public a encaissé dans l'année: impôts, redevances et autres recettes propres, ainsi que ce que d'autres gouvernements lui ont versé, en millions de roubles.",
+      it: "Tutto ciò che il bilancio pubblico ha incassato nell'anno: imposte, tariffe e altre entrate proprie, e quanto versato da altri governi, in milioni di rubli.",
+      ru: "Всё, что поступило в государственный бюджет за год: налоги, сборы и другие собственные доходы, а также средства, переданные другими правительствами, в млн рублей.",
+    },
+  ),
+  national(
+    "economy.government.aid_received_rub",
+    "none",
+    { min: 0, max: 1_000_000_000 },
+    { code: "SNA 2008, 8.128 (current international cooperation)", url: SNA_2008 },
+    {
+      en: "Aid from another government in the public budget (million roubles)",
+      de: "Hilfe einer anderen Regierung im öffentlichen Haushalt (Millionen Rubel)",
+      fr: "Aide d'un autre gouvernement dans le budget public (millions de roubles)",
+      it: "Aiuti di un altro governo nel bilancio pubblico (milioni di rubli)",
+      ru: "Помощь другого правительства в государственном бюджете (млн рублей)",
+    },
+    {
+      en: "The part of the public budget's revenue that another government gave without anything owed in return, in million roubles.",
+      de: "Der Teil der Einnahmen des öffentlichen Haushalts, den eine andere Regierung ohne Gegenleistung überwiesen hat, in Millionen Rubel.",
+      fr: "La part des recettes du budget public qu'un autre gouvernement a versée sans contrepartie, en millions de roubles.",
+      it: "La parte delle entrate del bilancio pubblico versata da un altro governo senza contropartita, in milioni di rubli.",
+      ru: "Часть доходов государственного бюджета, безвозмездно переданная другим правительством, в млн рублей.",
+    },
+  ),
+  national(
+    "economy.government.expenditure_rub",
+    "none",
+    { min: 0, max: 1_000_000_000 },
+    "Total_general_government_expenditure",
+    {
+      en: "Public budget expenditure (million roubles)",
+      de: "Ausgaben des öffentlichen Haushalts (Millionen Rubel)",
+      fr: "Dépenses du budget public (millions de roubles)",
+      it: "Spese del bilancio pubblico (milioni di rubli)",
+      ru: "Расходы государственного бюджета (млн рублей)",
+    },
+    {
+      en: "Everything the public budget spent during the year, on every function, in million roubles.",
+      de: "Alles, was der öffentliche Haushalt im Jahr ausgegeben hat, für sämtliche Aufgaben, in Millionen Rubel.",
+      fr: "Tout ce que le budget public a dépensé dans l'année, toutes fonctions confondues, en millions de roubles.",
+      it: "Tutto ciò che il bilancio pubblico ha speso nell'anno, per tutte le funzioni, in milioni di rubli.",
+      ru: "Всё, что государственный бюджет израсходовал за год по всем направлениям, в млн рублей.",
+    },
+  ),
+  national(
+    "crime.registered_offences",
+    "count",
+    { min: 0, max: 100_000_000 },
+    { code: "ICCS, the unit of classification", url: ICCS },
+    {
+      en: "Crimes registered in a year",
+      de: "Registrierte Straftaten pro Jahr",
+      fr: "Infractions enregistrées par an",
+      it: "Reati registrati all'anno",
+      ru: "Зарегистрированные преступления за год",
+    },
+    {
+      en: "Acts the police took on record during the year as criminal offences under the country's own criminal law.",
+      de: "Taten, die die Polizei im Jahr als Straftaten nach dem Strafrecht des Landes erfasst hat.",
+      fr: "Actes que la police a enregistrés dans l'année comme infractions selon le droit pénal du pays.",
+      it: "Atti che la polizia ha registrato nell'anno come reati secondo il diritto penale del paese.",
+      ru: "Деяния, взятые полицией на учёт за год как преступления по уголовному закону страны.",
+    },
+  ),
+  national(
+    "health.physicians",
+    "count",
+    { min: 0, max: 10_000_000 },
+    "Practising_physician",
+    {
+      en: "Physicians",
+      de: "Ärztinnen und Ärzte",
+      fr: "Médecins",
+      it: "Medici",
+      ru: "Врачи",
+    },
+    {
+      en: "Physicians working in the country's health services at the end of the year, as its statistical office counts them.",
+      de: "Ärztinnen und Ärzte, die am Jahresende im Gesundheitswesen des Landes arbeiten, wie das Statistikamt sie zählt.",
+      fr: "Médecins qui travaillent dans les services de santé du pays en fin d'année, tels que l'office statistique les compte.",
+      it: "Medici che lavorano nei servizi sanitari del paese a fine anno, come li conta l'ufficio di statistica.",
+      ru: "Врачи, работающие в здравоохранении страны на конец года, по подсчёту её статистической службы.",
     },
   ),
 ];

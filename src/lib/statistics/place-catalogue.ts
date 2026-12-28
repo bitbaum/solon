@@ -53,6 +53,34 @@ export function catalogueHrefFor(
   return known ? placeCataloguePath(place) : null;
 }
 
+/**
+ * Where a place's list of series is, when it would show something: a series held for the place
+ * or a gap recorded for it. Null for a place no address names and for one with neither, so a page
+ * that compares two places links each side's statistics only where there is something to read.
+ */
+export async function cataloguePathIfAny(
+  db: Database,
+  config: PlacesConfig,
+  place: { scheme: string; value: string },
+  coverage: readonly Coverage[],
+): Promise<string | null> {
+  const ref = `${place.scheme}:${place.value}`;
+  const [found] = rowsOf<{ held: boolean }>(
+    await db.execute(sql`
+      SELECT EXISTS (
+        SELECT 1 FROM facts f
+        JOIN jurisdiction_identifiers i ON i.jurisdiction_id = f.jurisdiction_id
+        WHERE i.scheme = ${place.scheme} AND i.value = ${place.value} AND i.superseded_at IS NULL
+          AND f.superseded_at IS NULL AND f.variant IS NULL AND f.value_numeric IS NOT NULL
+          AND f.metric_key IN (${sql.join(
+            statisticMetrics(config).map((m) => sql`${m.key}`),
+            sql`, `,
+          )})
+      ) AS held`),
+  );
+  return catalogueHrefFor([ref], { hasFigures: found?.held === true, coverage });
+}
+
 export interface HeldSeries {
   metric: Metric;
   publisher: string;

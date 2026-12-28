@@ -27,14 +27,14 @@ export const CAPABILITY_HREF: Partial<Record<CapabilityKey, string>> = {
 /**
  * South Ossetia, the worked example. "available" is on Solon's pages today;
  * "researched" was read from the publisher and written down in the research
- * note, not yet loaded; "planned" is not built.
+ * note, not yet loaded; "planned" is not built. Its statistics and its gaps
+ * are on `/statistics/place/wikidata-q23427` since 2026-12-28.
  */
 export const WORKED_EXAMPLE = [
   { key: "law", status: "available", href: "/places/south-ossetia" },
   { key: "budget", status: "available", href: "/budgets/south-ossetia" },
-  { key: "statistics", status: "researched" },
-  { key: "gaps", status: "researched" },
-  { key: "next", status: "planned", roadmap: "step-stats-place-gaps" },
+  { key: "statistics", status: "available", href: "/statistics/place/wikidata-q23427" },
+  { key: "gaps", status: "available", href: "/statistics/place/wikidata-q23427#gaps" },
 ] as const satisfies readonly {
   key: string;
   status: ItemStatus;

@@ -19,6 +19,7 @@ import {
   WORLD_SUBDIVISIONS_KEY,
 } from "./world";
 import { LI_SERIES, LI_SERIES_KEY } from "./li-series";
+import { SO_COMPENDIUM_POST, SO_SERIES, SO_SERIES_KEY } from "./so-series";
 import { METRICS } from "./metrics";
 import { EUROSTAT_REGIONAL_PUBLISHER, REGIONAL_REQUESTS } from "./regional-metrics";
 import { UNITS } from "./units";
@@ -2079,6 +2080,27 @@ export const SOURCES: readonly SourceInput[] = [
     // Nothing to fetch: the file is handed in (`places:import`) after each edit.
     cadence: "0 6 3 1 *",
     adapter: "fixture",
+    packs: ["south_ossetia"],
+  },
+  {
+    // Kept by hand from the yearly compendium of South Ossetia's State Statistics Office
+    // (so-series.ts): the office publishes a PDF each June and no database. The figures are
+    // the office's own account, said so on every series (config/statistics/series-notes.ts).
+    key: SO_SERIES_KEY,
+    publisher: "State Statistics Office of the Republic of South Ossetia",
+    dataset: "Statistical compendium for 2025 (Статистический сборник за 2025 год)",
+    homepage: SO_COMPENDIUM_POST,
+    licence: "LicenseRef-so-official-facts",
+    attribution: {
+      en: "State Statistics Office of the Republic of South Ossetia, Statistical compendium for 2025",
+      ru: "Управление государственной статистики Республики Южная Осетия, Статистический сборник за 2025 год",
+    },
+    // Nothing to fetch: the file is handed in (`places:import`) after each edit; the office
+    // publishes a year's compendium in June of the year after.
+    cadence: "0 6 3 7 *",
+    adapter: "csv_facts",
+    options: SO_SERIES.options,
+    pages: SO_SERIES.pages,
     packs: ["south_ossetia"],
   },
   {

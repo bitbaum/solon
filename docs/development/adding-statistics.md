@@ -90,6 +90,18 @@ wage in the country's own currency). They are in `src/lib/config/places/national
 2. Give each metric the page a person checks it on, in the source's `pages`.
 3. Write the notes (step 7 above), and save the office's real answers as the fixture.
 
+An office that publishes a yearly PDF and no database (South Ossetia's State Statistics Office) is
+kept by hand: one CSV under `data/places/<place>/`, a column a table row, the figures as printed,
+read by `csv_facts` and listed in `repo-files.ts` so a merge loads it (`so-series.ts` is the
+example). A cell the publisher leaves empty or prints inconsistently stays empty with
+`mayBeBlank: true` on its column: it is reported at import and never stored. A place without an
+ISO code is named by its Wikidata item in the `place` column.
+
+Where another authority counts, or says it does not count, the same territory, the note carries
+it in `others`: that publisher's name, what it says and the page, shown beside the series and never
+merged into it. Say whose account a figure is (a de facto authority's, unaudited) in `reliability`,
+in words a page states; "Solon found no …" is the honest form for an absence.
+
 ### The page of one place, and what it lacks
 
 `/statistics/place/<code>` lists every series held for a place with its publisher, page, years,

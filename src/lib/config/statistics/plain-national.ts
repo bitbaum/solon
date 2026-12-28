@@ -327,4 +327,133 @@ export const NATIONAL_PLAIN: Readonly<
       ru: "Это все машины на дорогах, включая старые. Доля среди новых машин это другой показатель; гибриды не учитываются.",
     },
   },
+
+  "work.registered_unemployed": {
+    plain: {
+      en: "How many people were on the employment service's list of the unemployed when the year ended.",
+      de: "Wie viele Menschen am Jahresende bei der Arbeitsvermittlung als arbeitslos gemeldet waren.",
+      fr: "Combien de personnes étaient inscrites au chômage auprès du service de l'emploi à la fin de l'année.",
+      it: "Quante persone erano iscritte come disoccupate presso il servizio per l'impiego alla fine dell'anno.",
+      ru: "Сколько людей состояло на учёте в службе занятости как безработные на конец года.",
+    },
+    careful: {
+      en: "It counts who registered, not who is without work: where registering brings little, few do. A change in the rules moves the figure without anyone finding a job.",
+      de: "Gezählt wird, wer sich gemeldet hat, nicht wer ohne Arbeit ist: Wo die Meldung wenig bringt, melden sich wenige. Eine Regeländerung verschiebt die Zahl, ohne dass jemand Arbeit findet.",
+      fr: "Il compte les inscrits, non les personnes sans travail: là où l'inscription apporte peu, peu s'inscrivent. Un changement de règles déplace le chiffre sans que personne ne trouve un emploi.",
+      it: "Conta chi si è iscritto, non chi è senza lavoro: dove iscriversi serve a poco, pochi lo fanno. Un cambio di regole sposta la cifra senza che nessuno trovi lavoro.",
+      ru: "Учитываются те, кто встал на учёт, а не все, кто без работы: где учёт мало что даёт, встают немногие. Изменение правил сдвигает число, хотя работу никто не нашёл.",
+    },
+  },
+  "work.mean_wage_rub": {
+    plain: {
+      en: "What an employee earns in a month on average, before deductions, in roubles.",
+      de: "Was Beschäftigte im Durchschnitt pro Monat verdienen, vor Abzügen, in Rubel.",
+      fr: "Ce qu'un salarié gagne en moyenne par mois, avant retenues, en roubles.",
+      it: "Quanto guadagna in media un dipendente al mese, prima delle trattenute, in rubli.",
+      ru: "Сколько в среднем получает работник в месяц до вычетов, в рублях.",
+    },
+    careful: {
+      en: "An average is pulled up by a few high wages; most people earn less than it. It covers employers that report, so informal work is left out.",
+      de: "Ein Durchschnitt wird von wenigen hohen Löhnen nach oben gezogen; die meisten verdienen weniger. Erfasst sind Arbeitgeber, die melden; informelle Arbeit fehlt.",
+      fr: "Une moyenne est tirée vers le haut par quelques hauts salaires; la plupart gagnent moins. Elle couvre les employeurs qui déclarent; le travail informel n'y figure pas.",
+      it: "Una media è spinta in alto da pochi salari elevati; la maggior parte guadagna meno. Copre i datori di lavoro che dichiarano; il lavoro informale resta fuori.",
+      ru: "Среднее завышают немногие высокие зарплаты; большинство получает меньше. Учтены работодатели, которые отчитываются; неформальная занятость не входит.",
+    },
+  },
+  "economy.gdp_rub": {
+    plain: {
+      en: "The value of everything produced in the country in a year, in roubles.",
+      de: "Der Wert von allem, was im Land in einem Jahr hergestellt wurde, in Rubel.",
+      fr: "La valeur de tout ce qui est produit dans le pays en une année, en roubles.",
+      it: "Il valore di tutto ciò che è prodotto nel paese in un anno, in rubli.",
+      ru: "Стоимость всего произведённого в стране за год, в рублях.",
+    },
+    careful: {
+      en: "It is at each year's prices, so part of any rise is inflation. How complete it is depends on the data the office has; read its own note.",
+      de: "Es ist zu den Preisen des jeweiligen Jahres gerechnet, ein Teil jedes Anstiegs ist also Teuerung. Wie vollständig es ist, hängt von den Daten des Amtes ab; siehe dessen eigenen Hinweis.",
+      fr: "Il est aux prix de chaque année: une partie de toute hausse est de l'inflation. Son exhaustivité dépend des données dont dispose l'office; voir sa propre note.",
+      it: "È ai prezzi di ciascun anno: parte di ogni aumento è inflazione. Quanto sia completo dipende dai dati di cui dispone l'ufficio; si veda la sua nota.",
+      ru: "Показатель в ценах каждого года, поэтому часть роста составляет инфляция. Насколько он полон, зависит от данных, которыми располагает служба; см. её собственное примечание.",
+    },
+  },
+  "economy.government.revenue_rub": {
+    plain: {
+      en: "How much money came into the public budget in the year, from every source, in roubles.",
+      de: "Wie viel Geld im Jahr in den öffentlichen Haushalt geflossen ist, aus allen Quellen, in Rubel.",
+      fr: "Combien d'argent est entré dans le budget public dans l'année, toutes sources confondues, en roubles.",
+      it: "Quanto denaro è entrato nel bilancio pubblico nell'anno, da tutte le fonti, in rubli.",
+      ru: "Сколько денег поступило в государственный бюджет за год из всех источников, в рублях.",
+    },
+    careful: {
+      en: "It includes what another government gave, so it is not what the place raises itself. Which budgets are counted (central, local, funds) is each place's own rule.",
+      de: "Enthalten ist auch, was eine andere Regierung überwiesen hat; es ist also nicht das, was der Ort selbst einnimmt. Welche Haushalte zählen (zentral, lokal, Fonds), regelt jeder Ort selbst.",
+      fr: "Il inclut ce qu'un autre gouvernement a versé: ce n'est donc pas ce que le lieu lève lui-même. Les budgets comptés (central, locaux, fonds) relèvent de la règle de chaque lieu.",
+      it: "Comprende quanto versato da un altro governo: non è dunque ciò che il luogo raccoglie da sé. Quali bilanci siano contati (centrale, locali, fondi) dipende dalla regola di ciascun luogo.",
+      ru: "Сюда входит и то, что передало другое правительство, так что это не собственные сборы. Какие бюджеты учтены (центральный, местные, фонды), каждое место определяет само.",
+    },
+  },
+  "economy.government.aid_received_rub": {
+    plain: {
+      en: "How much of the public budget's money was given by another government, in roubles.",
+      de: "Wie viel vom Geld des öffentlichen Haushalts von einer anderen Regierung stammt, in Rubel.",
+      fr: "Quelle part de l'argent du budget public a été donnée par un autre gouvernement, en roubles.",
+      it: "Quanta parte del denaro del bilancio pubblico è stata data da un altro governo, in rubli.",
+      ru: "Сколько денег государственного бюджета передано другим правительством, в рублях.",
+    },
+    careful: {
+      en: "It is what passed through the budget. What the giver spends directly (its own programmes, pensions it pays, troops it keeps) is not in it.",
+      de: "Es ist, was durch den Haushalt geflossen ist. Was der Geber direkt ausgibt (eigene Programme, von ihm bezahlte Renten, eigene Truppen), ist nicht enthalten.",
+      fr: "C'est ce qui est passé par le budget. Ce que le donateur dépense directement (ses propres programmes, les pensions qu'il verse, ses troupes) n'y figure pas.",
+      it: "È ciò che è passato dal bilancio. Quanto il donatore spende direttamente (programmi propri, pensioni che paga, truppe) non è compreso.",
+      ru: "Это то, что прошло через бюджет. То, что дающая сторона тратит напрямую (свои программы, выплачиваемые ею пенсии, содержание войск), сюда не входит.",
+    },
+  },
+  "economy.government.expenditure_rub": {
+    plain: {
+      en: "How much the public budget spent in the year, on everything, in roubles.",
+      de: "Wie viel der öffentliche Haushalt im Jahr ausgegeben hat, für alles, in Rubel.",
+      fr: "Combien le budget public a dépensé dans l'année, pour tout, en roubles.",
+      it: "Quanto ha speso il bilancio pubblico nell'anno, per tutto, in rubli.",
+      ru: "Сколько государственный бюджет израсходовал за год на всё, в рублях.",
+    },
+    careful: {
+      en: "It is at each year's prices. Which budgets are counted is each place's own rule, so compare a place with itself over time before comparing it with another.",
+      de: "Es ist zu den Preisen des jeweiligen Jahres gerechnet. Welche Haushalte zählen, regelt jeder Ort selbst; man vergleiche einen Ort zuerst mit sich selbst über die Zeit, dann mit anderen.",
+      fr: "Il est aux prix de chaque année. Les budgets comptés relèvent de la règle de chaque lieu: comparer un lieu avec lui-même dans le temps avant de le comparer à un autre.",
+      it: "È ai prezzi di ciascun anno. Quali bilanci siano contati dipende dalla regola di ciascun luogo: confrontare un luogo con se stesso nel tempo prima che con un altro.",
+      ru: "Показатель в ценах каждого года. Какие бюджеты учтены, каждое место определяет само, поэтому сначала стоит сравнивать место с самим собой во времени, а потом с другими.",
+    },
+  },
+  "crime.registered_offences": {
+    plain: {
+      en: "How many crimes the police took on record in the year.",
+      de: "Wie viele Straftaten die Polizei im Jahr erfasst hat.",
+      fr: "Combien d'infractions la police a enregistrées dans l'année.",
+      it: "Quanti reati la polizia ha registrato nell'anno.",
+      ru: "Сколько преступлений полиция взяла на учёт за год.",
+    },
+    careful: {
+      en: "It counts what was reported and recorded, not what happened: it moves with how willing people are to report and how the police record. What is a crime differs from one law to another.",
+      de: "Gezählt wird, was angezeigt und erfasst wurde, nicht was geschah: Die Zahl hängt davon ab, wie oft Menschen Anzeige erstatten und wie die Polizei erfasst. Was eine Straftat ist, unterscheidet sich von Recht zu Recht.",
+      fr: "Il compte ce qui a été signalé et enregistré, non ce qui s'est produit: il varie avec la propension à porter plainte et la manière d'enregistrer. Ce qui constitue une infraction diffère d'un droit à l'autre.",
+      it: "Conta ciò che è stato denunciato e registrato, non ciò che è accaduto: varia con la propensione a denunciare e con il modo di registrare. Che cosa sia un reato differisce da un diritto all'altro.",
+      ru: "Учитывается то, о чём заявили и что зарегистрировали, а не то, что произошло: число зависит от готовности заявлять и от практики учёта. Что считается преступлением, в разных законах определено по-разному.",
+    },
+  },
+  "health.physicians": {
+    plain: {
+      en: "How many physicians work in the country's health services.",
+      de: "Wie viele Ärztinnen und Ärzte im Gesundheitswesen des Landes arbeiten.",
+      fr: "Combien de médecins travaillent dans les services de santé du pays.",
+      it: "Quanti medici lavorano nei servizi sanitari del paese.",
+      ru: "Сколько врачей работает в здравоохранении страны.",
+    },
+    careful: {
+      en: "It is a head count, not full-time posts, and each office decides who counts (dentists, administrators). Set it against the population before comparing places.",
+      de: "Es ist eine Kopfzahl, keine Vollzeitstellen, und jedes Amt bestimmt, wer zählt (Zahnärzte, Verwaltung). Vor einem Vergleich von Orten ist sie auf die Bevölkerung zu beziehen.",
+      fr: "C'est un nombre de personnes, non d'équivalents plein temps, et chaque office décide qui compte (dentistes, administration). À rapporter à la population avant de comparer des lieux.",
+      it: "È un numero di persone, non di posti a tempo pieno, e ogni ufficio decide chi contare (dentisti, amministrativi). Va rapportato alla popolazione prima di confrontare i luoghi.",
+      ru: "Это число людей, а не ставок, и каждая служба сама решает, кого считать (стоматологи, администрация). Перед сравнением мест его нужно соотнести с населением.",
+    },
+  },
 };

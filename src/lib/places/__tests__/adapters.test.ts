@@ -328,6 +328,36 @@ describe("the canton of Zürich's municipal multipliers", () => {
   });
 });
 
+describe("South Ossetia's statistics office, kept by hand from its compendium", () => {
+  const skipped: { row: string; reason: string }[] = [];
+  const batch = mapSource(
+    "so-statistics-office",
+    new Uint8Array(
+      readFileSync(join(process.cwd(), "data/places/south-ossetia/statistics-office.csv")),
+    ),
+    skipped,
+  );
+  const fact = (metric: string, year: number) =>
+    batch.facts.find((f) => f.metricKey === metric && f.validFrom === `${year}-01-01`);
+
+  it("names the place by its Wikidata item and states money in millions as the metric says", () => {
+    expect(fact("population.on_31_december", 2025)?.jurisdiction).toEqual({
+      scheme: "wikidata",
+      value: "Q23427",
+    });
+    expect(fact("population.on_31_december", 2025)?.value).toBe(58801);
+    expect(fact("economy.government.aid_received_rub", 2025)?.value).toBeCloseTo(7490.3107, 4);
+  });
+
+  it("stores nothing for a cell the publisher leaves empty, and reports it", () => {
+    expect(fact("work.registered_unemployed", 2024)).toBeUndefined();
+    expect(fact("work.registered_unemployed", 2025)?.value).toBe(11);
+    expect(skipped.map((s) => s.row)).toContain("wikidata:Q23427 2024 work.registered_unemployed");
+    expect(skipped.every((s) => /states no value/.test(s.reason))).toBe(true);
+    expect(skipped).toHaveLength(2);
+  });
+});
+
 describe("swisstopo's postcode directory", () => {
   const SOURCE = "swisstopo-postcode-localities";
   const csv = fixture("postcode-localities-2026-09-30.csv");

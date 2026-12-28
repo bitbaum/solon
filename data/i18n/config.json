@@ -3579,7 +3579,7 @@
     "de": "Weltbank, World Development Indicators",
     "fr": "Banque mondiale, World Development Indicators",
     "it": "Banca mondiale, World Development Indicators",
-    "ru": "Всемирный банк, World Development Indicators",
+    "ru": "Всемирный банк, «Показатели мирового развития»",
     "zh": "世界银行，世界发展指标",
     "ja": "世界銀行、世界開発指標",
     "ko": "세계은행, 세계 개발 지표(World Development Indicators)"
@@ -7262,5 +7262,204 @@
     "zh": "在该国登记的所有乘用车中，仅靠电力行驶的比例。不计混合动力车。",
     "ja": "国内で登録されたすべての乗用車のうち、電気だけで走る車の割合。ハイブリッド車は含まない。",
     "ko": "그 나라에 등록된 모든 승용차 가운데 전기만으로 달리는 차의 비율. 하이브리드는 포함하지 않는다."
+  },
+  "State Statistics Office of the Republic of South Ossetia, Statistical compendium for 2025": {
+    "de": "Staatliches Statistikamt der Republik Südossetien, Statistisches Sammelwerk für 2025",
+    "fr": "Office national de statistique de la République d’Ossétie du Sud, Recueil statistique pour 2025",
+    "it": "Ufficio statale di statistica della Repubblica dell’Ossezia del Sud, Raccolta statistica per il 2025",
+    "zh": "南奥塞梯共和国国家统计局，《2025年统计汇编》",
+    "ja": "南オセチア共和国国家統計局『2025年統計集』",
+    "ko": "남오세티야 공화국 국가통계청, 2025년 통계집"
+  },
+  "State Statistics Office of the Republic of South Ossetia": {
+    "ru": "Управление государственной статистики Республики Южная Осетия",
+    "de": "Staatliches Statistikamt der Republik Südossetien",
+    "fr": "Office national de statistique de la République d’Ossétie du Sud",
+    "it": "Ufficio statale di statistica della Repubblica dell’Ossezia del Sud",
+    "zh": "南奥塞梯共和国国家统计局",
+    "ja": "南オセチア共和国国家統計局",
+    "ko": "남오세티야 공화국 국가통계청"
+  },
+  "National Statistics Office of Georgia (Geostat)": {
+    "ru": "Национальная статистическая служба Грузии (Грузстат)",
+    "de": "Nationales Statistikamt Georgiens (Geostat)",
+    "fr": "Office national de statistique de Géorgie (Geostat)",
+    "it": "Ufficio nazionale di statistica della Georgia (Geostat)"
+  },
+  "United Nations Secretary-General": {
+    "ru": "Генеральный секретарь Организации Объединённых Наций",
+    "de": "Generalsekretär der Vereinten Nationen",
+    "fr": "Secrétaire général des Nations Unies",
+    "it": "Segretario generale delle Nazioni Unite"
+  },
+  "Parliament of the Republic of South Ossetia": {
+    "ru": "Парламент Республики Южная Осетия",
+    "de": "Parlament der Republik Südossetien",
+    "fr": "Parlement de la République d’Ossétie du Sud",
+    "it": "Parlamento della Repubblica dell’Ossezia del Sud"
+  },
+  "People registered as unemployed at the end of the year": {
+    "zh": "年末登记失业人数",
+    "ja": "年末時点の登録失業者数",
+    "ko": "연말 등록 실업자 수"
+  },
+  "People registered as unemployed with the public employment service on the last day of the year.": {
+    "zh": "在当年最后一天于公共就业服务机构登记为失业的人数。",
+    "ja": "その年の最終日に公共職業安定機関に失業者として登録されている人の数。",
+    "ko": "그해 마지막 날 공공 고용 서비스에 실업자로 등록된 사람의 수."
+  },
+  "Average monthly wage (roubles)": {
+    "zh": "月平均工资（卢布）",
+    "ja": "平均月額賃金（ルーブル）",
+    "ko": "월평균 임금(루블)"
+  },
+  "The wages employers accrued to their employees in the year, before deductions, divided by the average number of employees and by twelve, in roubles.": {
+    "zh": "雇主当年为雇员计提的扣除前工资，除以平均雇员人数再除以十二，以卢布计。",
+    "ja": "雇用主がその年に従業員に計上した控除前の賃金を、平均従業員数と12で割ったもの（ルーブル）。",
+    "ko": "고용주가 그해 직원에게 지급하기로 계상한 공제 전 임금을 평균 직원 수와 12로 나눈 값(루블)."
+  },
+  "Gross domestic product (million roubles)": {
+    "zh": "国内生产总值（百万卢布）",
+    "ja": "国内総生産（百万ルーブル）",
+    "ko": "국내총생산(백만 루블)"
+  },
+  "The value of everything produced in the country in a year, less what was used up to produce it, at that year's prices, in million roubles.": {
+    "zh": "一年内国内生产的全部价值减去生产中消耗的部分，按当年价格计算，单位为百万卢布。",
+    "ja": "1年間に国内で生産されたすべての価値から、その生産に使われた分を差し引いたもの。その年の価格による（百万ルーブル）。",
+    "ko": "한 해 동안 국내에서 생산된 모든 것의 가치에서 생산에 쓰인 것을 뺀 값으로, 그해 가격 기준(백만 루블)."
+  },
+  "Public budget revenue (million roubles)": {
+    "zh": "公共预算收入（百万卢布）",
+    "ja": "公的予算の歳入（百万ルーブル）",
+    "ko": "공공 예산 수입(백만 루블)"
+  },
+  "Everything the public budget took in during the year: taxes, fees and other income of its own, and what other governments gave it, in million roubles.": {
+    "zh": "公共预算当年的全部收入：税收、规费和其他自有收入，以及其他政府给予的款项，单位为百万卢布。",
+    "ja": "公的予算がその年に受け取ったすべて：税、手数料その他の自己収入と、他の政府から受け取ったもの（百万ルーブル）。",
+    "ko": "공공 예산이 그해에 거둔 모든 것: 세금, 수수료 등 자체 수입과 다른 정부가 준 돈(백만 루블)."
+  },
+  "Aid from another government in the public budget (million roubles)": {
+    "zh": "公共预算中来自另一政府的援助（百万卢布）",
+    "ja": "公的予算に含まれる他の政府からの援助（百万ルーブル）",
+    "ko": "공공 예산에 포함된 다른 정부의 지원(백만 루블)"
+  },
+  "The part of the public budget's revenue that another government gave without anything owed in return, in million roubles.": {
+    "zh": "公共预算收入中由另一政府无偿给予的部分，单位为百万卢布。",
+    "ja": "公的予算の歳入のうち、他の政府が見返りなしに供与した部分（百万ルーブル）。",
+    "ko": "공공 예산 수입 가운데 다른 정부가 대가 없이 준 부분(백만 루블)."
+  },
+  "Public budget expenditure (million roubles)": {
+    "zh": "公共预算支出（百万卢布）",
+    "ja": "公的予算の歳出（百万ルーブル）",
+    "ko": "공공 예산 지출(백만 루블)"
+  },
+  "Everything the public budget spent during the year, on every function, in million roubles.": {
+    "zh": "公共预算当年在所有职能上的全部支出，单位为百万卢布。",
+    "ja": "公的予算がその年にすべての機能に支出した総額（百万ルーブル）。",
+    "ko": "공공 예산이 그해 모든 기능에 지출한 총액(백만 루블)."
+  },
+  "Crimes registered in a year": {
+    "zh": "一年内登记的犯罪数",
+    "ja": "1年間に登録された犯罪件数",
+    "ko": "한 해 동안 등록된 범죄 건수"
+  },
+  "Acts the police took on record during the year as criminal offences under the country's own criminal law.": {
+    "zh": "警方当年依照本国刑法登记为犯罪的行为。",
+    "ja": "警察がその年に自国の刑法上の犯罪として記録した行為。",
+    "ko": "경찰이 그해 자국 형법상 범죄로 기록한 행위."
+  },
+  "Physicians": {
+    "zh": "医生",
+    "ja": "医師",
+    "ko": "의사"
+  },
+  "Physicians working in the country's health services at the end of the year, as its statistical office counts them.": {
+    "zh": "年末在本国卫生服务机构工作的医生人数，按其统计机构的统计。",
+    "ja": "年末時点で国内の保健医療機関で働く医師の数（統計機関の集計による）。",
+    "ko": "연말에 그 나라 보건 서비스에서 일하는 의사 수(통계 기관 집계 기준)."
+  },
+  "Crime by a person's background": {
+    "ru": "Преступность в разрезе происхождения человека"
+  },
+  "Do people of different backgrounds appear in crime statistics at different rates once age, sex and circumstances are taken into account, and if so, what explains the difference?": {
+    "ru": "Различается ли доля людей разного происхождения в статистике преступности, если учесть возраст, пол и обстоятельства, и если да, чем объясняется разница?"
+  },
+  "To see whether a difference exists at all, in numbers, not in impressions: public argument about origin and crime runs on anecdote in any country whose offices publish nothing to check it against.": {
+    "ru": "Чтобы увидеть, есть ли различие вообще, в цифрах, а не по впечатлениям: в любой стране, где службы не публикуют данных для проверки, общественный спор о происхождении и преступности строится на отдельных случаях."
+  },
+  "To test explanations, not only show differences: a difference in raw counts that disappears when age, sex and income are held equal was about those, and a difference that persists needs another explanation. Only a breakdown crossed with them can tell the two apart.": {
+    "ru": "Чтобы проверять объяснения, а не только показывать различия: разница в исходных числах, исчезающая при равных возрасте, поле и доходе, объяснялась ими, а сохраняющаяся разница требует другого объяснения. Отличить одно от другого позволяет только разбивка с этими признаками."
+  },
+  "To find where integration or policy works and where it does not, by comparing the same group in different places and years, and cohorts of the same group over time.": {
+    "ru": "Чтобы находить, где интеграция или политика работают, а где нет, сравнивая одну и ту же группу в разных местах и в разные годы, а также когорты одной группы во времени."
+  },
+  "To catch error in both directions: a statistic that over-states a group is as much a failure of measurement as silence that hides one.": {
+    "ru": "Чтобы замечать ошибки в обе стороны: статистика, завышающая показатели группы, такой же провал измерения, как и молчание, которое их скрывает."
+  },
+  "Table STRAFNA3, \"Persons guilty in crimes by sex, age, country of origin and time\", published in the open StatBank with 75 countries of origin and time series from 2000, crossed with sex and four age groups.": {
+    "ru": "Таблица STRAFNA3 «Лица, признанные виновными в преступлениях, по полу, возрасту, стране происхождения и времени» опубликована в открытом банке данных StatBank: 75 стран происхождения, ряды с 2000 года, в разрезе пола и четырёх возрастных групп."
+  },
+  "A 2021 report on persons registered as suspected of offences, aged 15 or older, by domestic or foreign background: born in Sweden with both parents born in Sweden, with one parent born abroad, with both parents born abroad, or born abroad. It asks what share of each group was registered and how much of the difference is explained by the groups' age and sex distributions.": {
+    "ru": "Доклад 2021 года о лицах в возрасте 15 лет и старше, зарегистрированных как подозреваемые в преступлениях, по шведскому или иностранному происхождению: родившиеся в Швеции у двух родителей, родившихся в Швеции; с одним родителем, родившимся за границей; с двумя такими родителями; родившиеся за границей. В нём выясняется, какая доля каждой группы была зарегистрирована и какую часть разницы объясняют возрастной и половой состав групп."
+  },
+  "Charges and charged persons by immigration background, 2020–2023, as a rate per 1,000 inhabitants; immigrants and Norwegian-born persons with immigrant parents are taken together. SSB states that the tables are not fully adjusted for sex and age and gives separate rates for men aged 15 to 24, and that charges are not the share of persons charged, since one person can be charged more than once. An older SSB report (1992–2015) found that the over-representation shrinks when differences in sex and age composition are taken into account.": {
+    "ru": "Обвинения и обвиняемые по иммиграционному происхождению, 2020–2023 годы, в расчёте на 1 000 жителей; иммигранты и родившиеся в Норвегии у родителей-иммигрантов учитываются вместе. SSB указывает, что таблицы не полностью скорректированы по полу и возрасту, и приводит отдельные показатели для мужчин 15–24 лет, а также что число обвинений не равно доле обвиняемых, так как одному человеку могут предъявить несколько обвинений. Более ранний доклад SSB (1992–2015) показал, что превышение уменьшается при учёте различий в половом и возрастном составе."
+  },
+  "Table 81959NED, now discontinued (1999–2022): registered and arrested suspects distinguished by sex, age group, migration background and generation, in absolute numbers and per 10,000 persons of the chosen group. CBS is moving to a classification by origin that also counts the person's own country of birth.": {
+    "ru": "Таблица 81959NED, сейчас не обновляется (1999–2022): зарегистрированные и задержанные подозреваемые по полу, возрастной группе, миграционному происхождению и поколению, в абсолютных числах и на 10 000 человек выбранной группы. CBS переходит на классификацию по происхождению, учитывающую и страну рождения самого человека."
+  },
+  "The definition of each group, and that the figures are registered offences, not who offends.": {
+    "ru": "Определение каждой группы и указание на то, что это зарегистрированные преступления, а не сведения о том, кто их совершает."
+  },
+  "Age and sex always, with the occupation breakdown the Office already publishes.": {
+    "ru": "Всегда с возрастом и полом, вместе с разбивкой по занятию, которую Управление уже публикует."
+  },
+  "How fast prices rise": {
+    "ru": "Как быстро растут цены"
+  },
+  "How much more do the things households buy cost than a year ago, measured in the country itself?": {
+    "ru": "Насколько подорожало за год то, что покупают домохозяйства, по измерениям в самой стране?"
+  },
+  "Wages, rents and pensions are often adjusted by such an index, so it decides what many people receive or pay.": {
+    "ru": "По такому индексу часто пересматривают зарплаты, арендную плату и пенсии, поэтому от него зависит, сколько многие получают или платят."
+  },
+  "To tell a real rise in wages or in the economy from one that only follows prices.": {
+    "ru": "Чтобы отличать реальный рост зарплат или экономики от роста, который лишь следует за ценами."
+  },
+  "Switzerland publishes its own consumer price index every month.": {
+    "ru": "Швейцария ежемесячно публикует собственный индекс потребительских цен."
+  },
+  "Iceland, also a small country, collects prices itself and publishes its own index every month.": {
+    "ru": "Исландия, тоже небольшая страна, сама собирает цены и ежемесячно публикует собственный индекс."
+  },
+  "Whether the economy really grew": {
+    "ru": "Действительно ли выросла экономика"
+  },
+  "How much more did the economy produce than the year before, once higher prices are taken out?": {
+    "ru": "Насколько больше, чем годом ранее, произвела экономика, если исключить рост цен?"
+  },
+  "Without it a rise in GDP cannot be read: it may be more work done or only higher prices.": {
+    "ru": "Без этого рост ВВП нельзя истолковать: возможно, сделано больше, а возможно, лишь выросли цены."
+  },
+  "Austria publishes how much its GDP grew with price changes taken out, every quarter and every year.": {
+    "ru": "Австрия каждый квартал и каждый год публикует рост ВВП с исключённым изменением цен."
+  },
+  "What households go without": {
+    "ru": "От чего приходится отказываться домохозяйствам"
+  },
+  "How many people cannot afford things most take for granted, such as heating, a proper meal or an unexpected bill?": {
+    "ru": "Сколько людей не могут позволить себе то, что большинству кажется само собой разумеющимся: отопление, полноценное питание или непредвиденный счёт?"
+  },
+  "Income alone does not show who struggles: two households with the same income can have very different rents, debts or care costs.": {
+    "ru": "Один лишь доход не показывает, кому трудно: у двух домохозяйств с одинаковым доходом могут сильно различаться арендная плата, долги или расходы на уход."
+  },
+  "To see whether support reaches the people it is meant for, and to compare with neighbouring countries that ask the same questions.": {
+    "ru": "Чтобы видеть, доходит ли поддержка до тех, кому она предназначена, и сравнивать с соседними странами, где задают те же вопросы."
+  },
+  "Switzerland surveys the income and living conditions of its households every year (SILC).": {
+    "ru": "Швейцария ежегодно обследует доходы и условия жизни домохозяйств (SILC)."
+  },
+  "Austria publishes yearly how many people live in severe material and social deprivation, from administrative data and the EU-SILC survey.": {
+    "ru": "Австрия ежегодно публикует, сколько людей живёт в условиях серьёзных материальных и социальных лишений, по административным данным и обследованию EU-SILC."
   }
 }

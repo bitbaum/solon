@@ -4,6 +4,18 @@ What changed for the people who use Solon, newest first. Every entry comes
 from a merged pull request in this repository; the number in brackets is the
 one to read for the detail. Fixes get the same weight as features.
 
+## 2026-12-28
+
+### Added
+
+- **South Ossetia's statistics, with whose account each figure is.** `/statistics/place/wikidata-q23427`
+  lists thirteen series from its State Statistics Office's compendium for 2025: population, births,
+  deaths, jobs, wages, GDP, the state budget and the aid from Russia in it, registered crime, physicians.
+  Each says how it is counted and what limits it, and what Georgia's statistics office, the World Bank,
+  the United Nations and the Parliament's budget law say about the same thing. Below them: seven measures
+  the office does not publish, the places that do, and whom to ask. Linked from South Ossetia's page and
+  from its comparison with Georgia. {#contested-statistics}
+
 ## 2026-12-26
 
 ### Added

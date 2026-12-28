@@ -1454,6 +1454,12 @@
         "notRead": "No budget has been read for {side} yet.",
         "open": "The whole budget of {side}"
       },
+      "statistics": {
+        "title": "Each side's statistics",
+        "intro": "Each side counts through its own statistics office. The lists are kept apart: every figure names who published it, how it is counted and what limits it.",
+        "open": "Statistics of {side}: every series and what is missing",
+        "none": "No statistics are held for {side} yet."
+      },
       "proposeLaw": "Propose a change to the law of {side}",
       "introLayered": "Who governs {place}, who administers it and who regards it as part of its territory, each with the words that role rests on; then what each side's own text says on the same questions, quoted and sourced. Solon does not say which is right.",
       "forZones": "For: {zones}",
@@ -3087,13 +3093,9 @@
           "gaps": {
             "name": "What it does not measure",
             "body": "In the 2025 compendium, people found to have committed offences are counted by sex, age and occupation, not by citizenship, birthplace or origin, the breakdown Denmark publishes. Georgia's statistics office publishes no count of the population, and no other count from outside the territory was found."
-          },
-          "next": {
-            "name": "What would come next",
-            "body": "A page for South Ossetia listing these gaps, the comparable places that measure them, the office responsible, and what would have to come with a new measure (age and sex always, small counts left out), as a proposal people there can take up."
           }
         },
-        "note": "Researched, not yet loaded: the figures and gaps above were read from the publisher and written down, with every address and day, in Solon's <note>research note</note>. They are not on Solon's pages yet."
+        "note": "The figures and gaps above were read from the publisher; every address and day is written down in Solon's <note>research note</note>."
       },
       "honest": {
         "title": "How Solon keeps itself honest",
@@ -3229,6 +3231,7 @@
       "provisional": "The publisher marks the figure for {year} as provisional or estimated.",
       "methodology": "How it is counted",
       "reliability": "What limits it",
+      "others": "What other publishers say",
       "noteSources": "Read in:",
       "openSeries": "All years, as a chart",
       "openPublisher": "The publisher's figures",
