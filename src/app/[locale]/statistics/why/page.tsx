@@ -95,7 +95,6 @@ export default async function WhyPage({ params }: { params: Params }) {
                 body: t(`example.items.${item.key}.body`),
                 status: item.status,
                 ...("href" in item ? { href: item.href } : {}),
-                ...("roadmap" in item ? { roadmap: item.roadmap } : {}),
               }))}
               statusLabel={label}
             />
