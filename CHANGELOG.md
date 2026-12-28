@@ -8,8 +8,8 @@ one to read for the detail. Fixes get the same weight as features.
 
 ### Fixed
 
-- The weekly look at the offices' own pages also reads those of the city of Zürich: its site did not answer
-  where the check runs. A site that cannot be read at all is now reported.
+- The weekly look at the offices' own pages took an hour and did not say that the city of Zürich's site answers
+  no data centre. The city's pages are now checked separately, and any other site that falls silent is reported.
 
 ## 2026-12-26
 

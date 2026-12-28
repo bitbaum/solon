@@ -17,7 +17,6 @@ import {
   type Office,
 } from "@/lib/config/services/zurich/parse";
 import { ZURICH_COURT_OFFICES } from "@/lib/config/services/zurich/court-offices";
-import { publicPage } from "./lib/public-page";
 
 const OUT = "src/lib/config/services/zurich";
 const CANTON =
@@ -30,7 +29,10 @@ const DEBT = `${CITY}/de/lebenslagen/einwohner-services/betreibungen/betreibungs
 const NOT_AN_OFFICE = /\/(ueber|oeffnungszeiten|organigramm)\.html$/;
 
 async function get(url: string): Promise<Response> {
-  const response = await publicPage(url, 60_000);
+  const response = await fetch(url, {
+    headers: { "User-Agent": "Mozilla/5.0 (compatible; SolonBot; +https://solon.orangecat.ch)" },
+    signal: AbortSignal.timeout(60_000),
+  });
   if (!response.ok) throw new Error(`${response.status} ${url}`);
   return response;
 }
