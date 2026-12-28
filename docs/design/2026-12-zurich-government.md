@@ -143,3 +143,23 @@ place can use; helpers may be firms too.
   a lowest price and pass the visitor's details on to somebody else.
 - **Not read off a page:** whether a tenant in Liechtenstein can ask for a lower rent by a reference rate. The plan
   for Vaduz does not offer it.
+
+## What do you need? (2026-12-28)
+
+The front page is this page's question. Whoever helps comes second: an office, a firm, an association
+or the person alone. Firms are listed for nothing and say what they charge; what we make ourselves
+says so, and whoever helps for nothing stands before whoever charges.
+
+**Effort is counted, never estimated** (`src/lib/config/services/effort.ts`): trips to an office,
+papers and photos to find, signatures, beside the fee and the days the office itself names. Minutes
+are not given, because nobody has measured them. Each demand is questioned the same way:
+
+1. What is it for? The best reason there is for it, not the worst.
+2. Is it needed for that? Yes, partly or no, by the law where a law answers it.
+3. What else would do, by an office, a firm or the person?
+
+"Could be" is our view and the page says so. Two findings the law itself gives: the federal system
+already holds what the old passport says (AwG Art. 11), and communes must already pass a person's
+data on when they move (RHG Art. 10), yet the person appears in person and reports twice.
+
+`pnpm run government:list` adds the counts up; the number to bring down is the sum.

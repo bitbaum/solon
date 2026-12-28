@@ -5,6 +5,7 @@
  *   pnpm run government:list                 Zürich and Vaduz
  *   pnpm run government:list winterthur ...  any places, by their id
  */
+import { EFFORT } from "@/lib/config/services/effort";
 import { governmentOf } from "@/lib/government/governments";
 import { nextFor, wantedIn } from "@/lib/government/demand";
 
@@ -28,3 +29,12 @@ for (const { id, next } of places)
       .map((w) => `${w.demand.id} (${w.reach})`)
       .join(", ")}`,
   );
+
+const questioned = Object.values(EFFORT);
+const sum = (when: "now" | "could") =>
+  (["trips", "papers", "signatures"] as const)
+    .map((k) => `${questioned.reduce((n, e) => n + e[when][k], 0)} ${k}`)
+    .join(", ");
+console.log(
+  `\nWhat ${questioned.length} dealings take from a person: ${sum("now")}; could be ${sum("could")}`,
+);

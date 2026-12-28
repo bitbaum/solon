@@ -10,7 +10,7 @@ import { brand } from "@/lib/brand/brand";
 import { useSolonModel, type AnsweredBy } from "@/components/chat/use-solon-model";
 import { Link, usePathname } from "@/i18n/navigation";
 import { pageKind } from "@/lib/assistant/page";
-import { assistantTransport, type WithCards } from "./assistant-transport";
+import { assistantTransport, currentPage, type WithCards } from "./assistant-transport";
 import DealingCards from "./dealing-cards";
 
 const TOOLS = [
@@ -43,9 +43,12 @@ export interface FirstMessage {
  */
 export default function AssistantChat({
   first,
+  about,
   onFollow,
 }: {
   first?: FirstMessage;
+  /** The page whose matters are asked about, where that is not the one the reader is on. */
+  about?: string;
   /** A link of the chat was followed. */
   onFollow: () => void;
 }) {
@@ -53,7 +56,8 @@ export default function AssistantChat({
   const locale = useLocale();
   const labels = useChatLabels();
   const composer = useAssistantComposer();
-  const kind = pageKind(usePathname());
+  const path = usePathname();
+  const kind = pageKind(about ?? path);
   const store = useMemo(() => localConversationStore({ key: "solon-assistant" }), []);
   const model = useSolonModel();
   const { fields, answered } = model;
@@ -77,8 +81,9 @@ export default function AssistantChat({
         },
         locale,
         { fields, answered },
+        about ? () => ({ path: about, search: "" }) : currentPage,
       ),
-    [t, locale, fields, answered],
+    [t, locale, fields, answered, about],
   );
   return (
     <>

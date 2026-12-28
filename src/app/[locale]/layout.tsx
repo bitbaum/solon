@@ -33,9 +33,9 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale: toLocale(locale), namespace: "Meta" });
-  // What Solon is, said once: the home page's hero; search results and shared links repeat it.
-  const hero = await getTranslations({ locale: toLocale(locale), namespace: "Home.hero" });
-  const description = hero("lede");
+  // What Solon is, said once: the home page's own words; search results and shared links repeat it.
+  const start = await getTranslations({ locale: toLocale(locale), namespace: "Start" });
+  const description = start("lead");
   return {
     metadataBase: new URL(SITE_URL),
     title: t("title"),

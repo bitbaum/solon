@@ -15,6 +15,7 @@ export function HelperList({ helpers }: { helpers: readonly HelperView[] }) {
           <p className="font-semibold text-fg-primary">{h.name}</p>
           <p className="text-fg-primary">{h.does}</p>
           {h.business && <p className="text-sm text-fg-secondary">{t("business")}</p>}
+          {h.ours && <p className="text-sm text-fg-secondary">{t("ours")}</p>}
           {h.terms && <p className="text-sm text-fg-secondary">{h.terms}</p>}
           {h.when && <p className="text-sm text-fg-secondary">{h.when}</p>}
           {h.where && <address className="text-sm not-italic text-fg-secondary">{h.where}</address>}

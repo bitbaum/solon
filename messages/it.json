@@ -84,7 +84,8 @@
       "yourProfiles": "I Suoi profili",
       "groups": "Gruppi",
       "government": "Autorità",
-      "certificates": "Certificati"
+      "certificates": "Certificati",
+      "decide": "Decidere insieme"
     },
     "desc": {
       "whatYouCanDo": "Tutto ciò che c'è qui, in parole semplici, con un punto di partenza",
@@ -147,7 +148,8 @@
       "yourProfiles": "I nomi con cui parla in pubblico, uno o più",
       "groups": "Comunità scelte, ognuna con le sue regole",
       "government": "Ciò che Le serve, il modulo e l’ufficio: Zurigo, Svizzera, Liechtenstein",
-      "certificates": "Controllarne uno, ottenerne uno o darne uno. Possono farlo tutti"
+      "certificates": "Controllarne uno, ottenerne uno o darne uno. Possono farlo tutti",
+      "decide": "Come un gruppo propone, vota e realizza, alla luce del sole"
     },
     "accountIntro": "Con un account Solon si entra in un’organizzazione, si propone e si vota. Bastano un indirizzo e-mail e una password, o una passkey; con OrangeCat basta un clic."
   },
@@ -2148,7 +2150,9 @@
     "retry": "Riprova",
     "stop": "Stop",
     "working": "Un momento…",
+    "stillWorking": "Ci vuole più del solito. La risposta arriva.",
     "stopped": "Interrotto. Invia di nuovo il messaggio.",
+    "unanswered": "Nessuna risposta. La pagina è stata chiusa o la risposta si è interrotta.",
     "jump": "Vai all’ultimo messaggio",
     "failed": "Non ha funzionato.",
     "loading": "Caricamento della conversazione",
@@ -4116,7 +4120,9 @@
       "official": "Dalle autorità",
       "business": "Un'azienda, servizio a pagamento. Nessuno può pagare per essere elencato qui.",
       "changed": "La pagina è cambiata da quando l'abbiamo letta. Controllate prima lì.",
-      "note": "Dalla pagina di ogni organizzazione, letta il {date}. Questo sito non appartiene a nessuna di loro. Guardate la loro pagina prima di partire: nei giorni festivi gli orari cambiano. Manca qualcosa o c'è un errore? Scrivete a"
+      "note": "Dalla pagina di ogni organizzazione, letta il {date}. Nessuna appartiene a questo sito, salvo dove è indicato. Guardate la loro pagina prima di partire: nei giorni festivi gli orari cambiano. Manca qualcosa o c'è un errore? Scrivete a",
+      "ours": "Fatto dalle stesse persone di questo sito.",
+      "danger": "In pericolo adesso? Chiami la polizia: 117"
     },
     "elsewhere": "Abitate altrove?",
     "state": {
@@ -4134,6 +4140,22 @@
         "marriage": "Per la legge può sposarvi solo l’ufficio di stato civile. La festa, e chi la guida, la decidete voi. Un matrimonio religioso deve venire dopo quello civile.",
         "divorce": "Solo un tribunale può sciogliere un matrimonio. Ma potete prima accordarvi su tutto, da soli o con una mediazione, e portare l’accordo."
       }
+    },
+    "effort": {
+      "title": "Che cosa Le chiede",
+      "now": "Oggi",
+      "could": "Potrebbe essere",
+      "trips": "Visite allo sportello",
+      "papers": "Documenti e foto da trovare",
+      "signatures": "Firme",
+      "why": "Perché lo chiedono?",
+      "needed": {
+        "yes": "Necessario.",
+        "partly": "Necessario solo in parte.",
+        "no": "Non necessario."
+      },
+      "view": "Che cosa è necessario e che cosa sarebbe possibile è la nostra opinione. L’ufficio può vederla diversamente.",
+      "change": "Semplificarlo: proporlo"
     }
   },
   "Certificates": {
@@ -4295,5 +4317,47 @@
     "ready": "Il certificato è pronto",
     "readyNext": "Lo stampi, o invii il link alla persona.",
     "paper": "Certificato"
+  },
+  "Start": {
+    "title": "Di che cosa ha bisogno?",
+    "line2": "Lo dica e basta.",
+    "lead": "Lo dica, lo scriva o fotografi una lettera. Riceve il prossimo passo, chiunque aiuti: un ufficio, una ditta o un vicino.",
+    "live": "Vivo a",
+    "elsewhere": "Altrove",
+    "elsewhereText": "Il Suo comune non è ancora pronto. Può già leggere il diritto del Suo luogo e fargli domande.",
+    "places": "Trovare il mio luogo",
+    "law": "Chiedere al diritto",
+    "tiles": {
+      "landlord": "Una lettera del locatore",
+      "tax": "Le mie tasse",
+      "moving": "Cambio casa",
+      "travel": "Voglio viaggiare",
+      "job": "Ho perso il lavoro",
+      "food": "Ho bisogno di mangiare",
+      "safety": "Non mi sento al sicuro",
+      "sleep": "Non so dove dormire"
+    },
+    "more": "Tutto il resto",
+    "without": {
+      "title": "Si può anche senza ufficio",
+      "help": {
+        "title": "Aiuto da altri",
+        "body": "Associazioni, ditte e volontari che danno da mangiare, proteggono, consigliano e visitano."
+      },
+      "certificates": {
+        "title": "Certificati da chiunque",
+        "body": "Mostri che cosa sa fare, o verifichi che cosa sanno fare gli altri."
+      },
+      "decide": {
+        "title": "Decidere insieme",
+        "body": "Gestisca il Suo gruppo, la Sua casa o la Sua associazione con regole proprie."
+      }
+    },
+    "rule": {
+      "title": "Una regola La infastidisce?",
+      "body": "Dica quale. Vede perché esiste, chi può cambiarla e come chiederlo.",
+      "change": "Cambiare una regola",
+      "find": "Trovare una legge"
+    }
   }
 }

@@ -29,7 +29,10 @@ export const needsOf = (government: Government): NeedOf[] => {
   const all = helpersOf(government);
   return NEEDS.map((need) => ({
     need,
-    helpers: all.filter((h) => h.needs.includes(need.id)),
+    // Who helps for nothing comes before who charges for it.
+    helpers: all
+      .filter((h) => h.needs.includes(need.id))
+      .sort((a, b) => Number(a.business ?? false) - Number(b.business ?? false)),
   })).filter((n) => n.helpers.length > 0);
 };
 export const needIn = (government: Government, id: string): NeedOf | null =>
@@ -55,6 +58,7 @@ export interface HelperView {
   name: string;
   official: boolean;
   business: boolean;
+  ours: boolean;
   does: string;
   terms: string | null;
   when: string | null;
@@ -68,6 +72,7 @@ export const helperView = (h: Helper, locale: string): HelperView => ({
   name: h.name,
   official: h.official ?? false,
   business: h.business ?? false,
+  ours: h.ours ?? false,
   does: textIn(h.does, locale),
   terms: h.terms ? textIn(h.terms, locale) : null,
   when: h.when ? textIn(h.when, locale) : null,

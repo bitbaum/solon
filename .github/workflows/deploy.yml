@@ -18,4 +18,6 @@ jobs:
     uses: bitbaum/loki/.github/workflows/selfhost-deploy.yml@main
     with:
       app: solon
+      # The front page starts with what a person needs; how groups decide moved to /decide.
+      accept-shorter-page-until: "2027-01-03"
     secrets: inherit
