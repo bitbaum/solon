@@ -3,7 +3,7 @@
  * (src/lib/statistics/gaps.ts): each line says what the office's compendium for 2025 prints, in
  * its own terms, and rests on words read in it on 2026-12-28. The topics another place already
  * has a line for (prices, real GDP, living conditions, crime by background) are reused, not
- * rewritten; three are new and open to any place. A proposal is Solon's own and says so. Written
+ * rewritten; three are new and open to any place. A proposal is this site's own and says so. Written
  * in English and in Russian, the language the office publishes in.
  */
 import { brand } from "@/lib/brand/brand";

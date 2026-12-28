@@ -20,7 +20,7 @@ interface ContestPageProps {
   locale: string;
   /** Each side's budget, when Solon holds one. */
   money: readonly { side: ContestSideView; summary: BudgetSummary | null }[];
-  /** Each side's list of series and gaps, where Solon holds one. */
+  /** Each side's list of series and gaps, where one is held. */
   statistics: readonly { side: ContestSideView; href: string | null }[];
   /** How money is shown to the reader. */
   display: MoneyDisplay;
