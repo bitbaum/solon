@@ -38,6 +38,11 @@ const csvFactsOptions = z
           variantColumn: column.optional(),
           /** A column in percent has 100 here. */
           divideBy: z.number().positive().default(1),
+          /**
+           * The publisher leaves some years of this figure out (a table printed with "…"): an
+           * empty cell is then not stored and is reported, instead of failing the file.
+           */
+          mayBeBlank: z.boolean().default(false),
         }),
       )
       .min(1),
@@ -114,6 +119,10 @@ export const csvFactsAdapter: Adapter<Rows, CsvFactsOptions> = {
           throw new Error(`${where}: no variant in ${fact.variantColumn}`);
         }
         const raw = row[fact.column];
+        if (fact.mayBeBlank && raw !== undefined && raw.trim() === "") {
+          skip(`${label} ${fact.metric}`, `the source states no value (${fact.column} is empty)`);
+          continue;
+        }
         const value = Number(raw);
         if (raw === undefined || raw.trim() === "" || !Number.isFinite(value)) {
           throw new Error(`${where}: ${fact.column} is not a number ("${raw ?? ""}")`);

@@ -102,6 +102,7 @@ substance; it never says which side is right (design:
 
 - [x] Every place the world list marks as claimed has a comparison page and its place pages link to it; South Ossetia and Georgia compared on six questions (territory, who may propose a law, taxes, citizenship, moving and leaving, defence), each quote checked weekly {#contested-p1}
 - [x] What each side's public budget rests on, from its own budget law, with what the figures say by arithmetic about spending the same without what was received (South Ossetia 2023: 81% of revenue was aid from the Russian Federation) {#contested-ledger}
+- [x] South Ossetia's statistics on the page every place has (`/statistics/place/wikidata-q23427`): thirteen series from its State Statistics Office's compendium for 2025 (population, births, deaths, migration, jobs, registered unemployment, wages, GDP, the state budget with the aid in it, registered crime, physicians), each with its table, its years, the day it was read, how it is counted and what limits it, as the administering authorities' own account; beside them what Geostat, the World Bank, the United Nations and the Parliament's budget law say about the same quantities, each under its own name; seven measures the office does not publish with the places that do (Georgia, Kosovo, Denmark and others), a proposal and the office's contact; linked from its place page and from the comparison with Georgia, in Russian and English, the other languages for labels and measures. Checks: `src/lib/statistics/__tests__/place-catalogue.test.ts` loads the file through the importer and reads the list back; `series-notes.test.ts` and `gaps.test.ts` fail on a series without a note or a gap without a place that publishes it; the weekly `pnpm run statistics:verify` reads every cited page again {#contested-statistics}
 - [x] South Ossetia's official route: a bill reaches the Parliament through any one deputy (Constitution, Art. 69); "propose a change" on every held article of the comparison {#contested-route}
 - [ ] The codes the South Ossetian Parliament publishes as Word files read into articles, so the Tax Code can be amended article by article (design: `docs/design/2026-11-from-comparison-to-change.md` §4) {#contested-codes}
 - [x] Proposing in the reader's language: the propose-a-change pages in Russian, French and Italian as well as German; "propose" on a comparison opens each side's law, not an organization's form; the claimant's quotes read in the reader's language {#contested-propose-law}
@@ -750,6 +751,25 @@ someone needs them: figures for each commune (population, homes, cars), the shar
 another citizenship, turnout at elections and votes, tourism, education and rents. The two files
 still kept by hand (`fiscal-ratio.csv`, `government-expenditure.csv`) hold figures the same database
 publishes, so the reader could take them over. The notes and gaps are written in English and German;
+the other languages show the English.
+
+### More of South Ossetia's statistics {#so-statistics-more}
+
+The compendium holds far more than the thirteen series read: education, health (20 pages),
+agriculture, industry, trade, prices of single goods, pensions, the census of 2015 by nationality,
+and most tables by district. Next, when someone needs them: a reader that takes the tables from the
+PDF by position instead of a file kept by hand, so the quarterly compendia and the years before
+2021 (annual compendia from 2015) load as revisions; the districts' figures on their own pages;
+the aid's share of revenue as a derived figure that names its inputs; the series on South
+Ossetia's place page as cards. Other publishers found and not yet loaded as figures: the plan
+figures of each budget law (2025 and 2026 read, parliamentrso.org), the laws on the budget's
+execution for 2019 to 2022 as a series, the registered displaced persons Georgia's agencies and
+the United Nations report for all of Georgia (no figure for the territory alone was found on a
+page a program can read), and what the International Crisis Group (2010) and Toal and O'Loughlin
+(2013) wrote about how contested the population figures were before the census. Not reached from
+Solon's reader on 2026-12-28: Rosstat, Russia's finance and economy ministries, Georgia's agency
+for displaced persons, the IMF. The shared definitions say "the country"; a wording that fits a
+place whose status is disputed is still to be chosen. The gap texts are in English and Russian,
 the other languages show the English.
 
 ### Deliberation

@@ -218,6 +218,8 @@ jobs:
           envf=/opt/solon/shared/.env; [ -f "$envf" ] || envf=/opt/solon/app/.env
           set -a
           eval "$(grep -E '^(DATABASE_URL|PLACES_SNAPSHOT_DIR)=' "$envf")"
+          # A re-cut reads sources that have moved to object storage (snapshot-bucket.ts).
+          eval "$(cat /opt/fleet/env "$envf" 2>/dev/null | grep -E '^(PHOTOS_S3_[A-Z_]+|SNAPSHOTS_S3_BUCKET)=' || true)"
           set +a
           export PLACES_SNAPSHOT_DIR="${PLACES_SNAPSHOT_DIR:-/opt/solon/shared/places-snapshots}"
           flag=""; [ "$DRY" = "true" ] && flag="--dry-run"

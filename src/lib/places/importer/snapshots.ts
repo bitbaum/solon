@@ -7,12 +7,17 @@
  * on 2026-11-11, on a disk it shares with every other site, and almost all of
  * it is XML, HTML and JSON. The key and the bytes handed back are unchanged:
  * compression is how the file is written, not what the snapshot is.
+ *
+ * The disk is only where a snapshot is written first: with object storage
+ * configured, the app moves each one into a private bucket (snapshot-move.ts)
+ * and a reader that misses it on the disk reads it there.
  */
 import { createHash } from "node:crypto";
 import { mkdir, readFile, rename, stat, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { promisify } from "node:util";
 import { gunzip, gzip } from "node:zlib";
+import { snapshotBucket, type SnapshotBucket } from "./snapshot-bucket";
 
 const gzipAsync = promisify(gzip);
 const gunzipAsync = promisify(gunzip);
@@ -41,7 +46,11 @@ const exists = async (path: string): Promise<boolean> =>
  * as it is (`scripts/snapshots-compress.ts` converts those).
  */
 export class FileSnapshotStore implements SnapshotStore {
-  constructor(private readonly dir: string) {}
+  constructor(
+    private readonly dir: string,
+    /** Where a snapshot is once it has left the disk; null: the disk is all there is. */
+    private readonly bucket: Pick<SnapshotBucket, "get"> | null = null,
+  ) {}
 
   async put(sha256: string, bytes: Uint8Array): Promise<string> {
     const key = `${sha256.slice(0, 2)}/${sha256}`;
@@ -66,7 +75,18 @@ export class FileSnapshotStore implements SnapshotStore {
       if ((error as NodeJS.ErrnoException).code !== "ENOENT") {
         throw error;
       }
-      return readFile(path);
+    }
+    try {
+      return await readFile(path);
+    } catch (error) {
+      if ((error as NodeJS.ErrnoException).code !== "ENOENT") {
+        throw error;
+      }
+      const moved = await this.bucket?.get(key);
+      if (!moved) {
+        throw error;
+      }
+      return gunzipAsync(moved);
     }
   }
 }
@@ -77,5 +97,5 @@ export const snapshotDir = (): string =>
 
 /** The store the app uses. */
 export function defaultSnapshotStore(): SnapshotStore {
-  return new FileSnapshotStore(snapshotDir());
+  return new FileSnapshotStore(snapshotDir(), snapshotBucket());
 }
