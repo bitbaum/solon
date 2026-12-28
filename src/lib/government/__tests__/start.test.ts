@@ -12,6 +12,7 @@ it("offers in each city only what is there, the same things where both have them
     "moving",
     "travel",
     "job",
+    "business",
     "food",
     "safety",
     "sleep",

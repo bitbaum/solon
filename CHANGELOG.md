@@ -8,6 +8,8 @@ one to read for the detail. Fixes get the same weight as features.
 
 ### Fixed
 
+- Charts of places no longer push the page sideways on a phone, and names on them no longer overlap there.
+- Zürich's page on founding a GmbH left out the report on who owns it and named an old waiting time.
 - A moving plan filled from a sentence knows that Feldkirch is abroad and an Austrian needs a permit for Vaduz, and
   calls a step overdue only once the reader's answers say it is theirs.
 - The weekly look at the offices' own pages took an hour and did not say that the city of Zürich's site answers
@@ -15,6 +17,12 @@ one to read for the detail. Fixes get the same weight as features.
 
 ### Added
 
+- **Found a company in Zürich.** "Starting a business" is now a plan: say what you want to start and when, and get
+  your own steps with dates. For a GmbH it checks the name in the federal register, and writes the articles, the order
+  to the notary, the registration, the report on the owners (law since 1 October 2026) and the address declaration.
+  The bank, the notary and the register remain outside, each with what to bring, where and what it costs. For a sole
+  business it writes the registration. Names, birthdays and addresses never leave the device. {#found-a-company}
+- **Starting a business in Vaduz** as a plan, with the simple founding that needs no notarised deed.
 - **The front page asks "What do you need?"** Say it, write it or photograph a letter, or press one of eight things
   people say most: a letter from the landlord, taxes, moving, travel, a lost job, food, safety, a place to sleep. It
   follows where you live (Zürich, Vaduz, or an honest "not built yet"). Below: what works without an office, and the

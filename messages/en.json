@@ -1955,7 +1955,7 @@
     "tenth": "The longest tenth of the laws holds {share} of all the text.",
     "agreed": "Treaties and agreements with others come on top: {acts}, on {pages} pages.",
     "kindsTitle": "What kind of law",
-    "kindRow": "{kind} ({acts})",
+    "kindRow": "{acts} · {kind}",
     "kindsCaption": "Pages, and share of all pages: {place}",
     "decadesTitle": "When they were first made",
     "decadesCaption": "Laws in force by the year in their official number. Later changes are not counted.",
@@ -3579,6 +3579,8 @@
     "helpTitle": "Do it with help",
     "helpBody": "Causius, the fleet’s legal agent, opens a case for {place}: it reads these rules for your situation, keeps the deadlines and drafts the forms. You decide what is sent; a notary’s deed and a register’s entry stay with them.",
     "helpOpen": "Open a case in Causius",
+    "plan": "Your plan for Zürich",
+    "planHint": "Your dates, the name check and every paper, written for you.",
     "officialHelp": "Official help: <link>{name} ↗</link>. {note}",
     "compareTitle": "The same thing elsewhere",
     "compareLead": "What starting asks of every founder, counted the same way in every place Solon has a guide for: steps, offices to deal with, and the fees the offices publish. A permit step, which only some founders take, is not counted.",
@@ -4082,6 +4084,93 @@
       "failed": "The file could not be made. Try again.",
       "note": "The clauses follow Art. 60 to 79 of the Civil Code. Names are put in on your device and are not sent. For a charity that is to be tax-exempt, or one with staff or a lot of money, have them checked."
     },
+    "company": {
+      "title": "Check the name, make the papers",
+      "titleSole": "Write the registration",
+      "lead": "Say what the company does and who founds it. You get every paper in German, for a founding with money only.",
+      "leadSole": "You need this only for the commercial register. Say what you do, and the registration is written for you.",
+      "example": "Example: Nordlicht, we build websites for restaurants",
+      "exampleSole": "Example: I repair bicycles in Wiedikon",
+      "name": "Name of the company",
+      "nameAs": "In the papers: {name}",
+      "nameHintSole": "It must carry your surname: “Velo Müller”",
+      "check": "Is the name free?",
+      "checking": "Looking in the register…",
+      "free": "No company with this name was found. The register decides in the end.",
+      "taken": "This name is taken. Choose another.",
+      "close": "Not taken letter for letter, but these are close. The register may refuse a name too like another.",
+      "checkFailed": "The register does not answer just now. Try again in a moment.",
+      "purpose": "What it does, in German",
+      "purposeHint": "Wide enough for what you may do next: changing it later costs a notary again.",
+      "where": "Where it is",
+      "seat": "Commune",
+      "street": "Street and number",
+      "town": "Postcode and town",
+      "careOf": "At somebody else's address: whose?",
+      "careOfHint": "Leave empty if the address is your own.",
+      "founder": "Founder {number}",
+      "owner": "Owner",
+      "person": "First and last name, as in the passport",
+      "origin": "Place of origin or nationality",
+      "originHint": "Swiss: the Heimatort in your passport. Others: the nationality.",
+      "home": "Lives in",
+      "born": "Date of birth",
+      "bornHint": "For the notary and the report on the owners. The register does not publish it.",
+      "pays": "Pays in, in francs",
+      "paysHint": "A multiple of 100",
+      "runs": "Runs the company and signs for it",
+      "resident": "Lives in Switzerland",
+      "remove": "Remove",
+      "add": "Add a founder",
+      "capital": "Paid in together: CHF {sum}. The law asks for at least CHF {least}.",
+      "jointly": "Two managers always sign together",
+      "noAudit": "No audit: ten full-time posts or fewer, and all founders agree",
+      "bank": "Bank that holds the capital",
+      "bankHint": "Leave empty if you do not know it yet.",
+      "missing": "Still missing",
+      "ready": "Everything is there. Read each paper before you use it.",
+      "failed": "The file could not be made. Try again.",
+      "note": "For a plain founding: people as founders, money only, all shares alike. The notary checks everything and may use a deed of their own. With special rights, patents or things instead of money, or a firm that deals in land, ask the notary first. Names, birthdays and addresses stay on this device.",
+      "noteSole": "The signature has to be certified: by a notary, a Gemeindeammannamt, or at the register's counter. Your name and address stay on this device.",
+      "gap": {
+        "name": "The company's name",
+        "surname": "A name with your surname in it",
+        "purpose": "What it does",
+        "address": "Commune, street, and postcode with town",
+        "people": "Name, origin and home of everyone, and for a GmbH the date of birth",
+        "shares": "An amount for each founder, in steps of CHF 100",
+        "capital": "At least CHF 20,000 together",
+        "manager": "Somebody who runs the company",
+        "resident": "One manager who lives in Switzerland",
+        "two": "A second manager, if two sign together"
+      },
+      "paper": {
+        "statutes": {
+          "use": "For the bank and the notary: the company's own rules.",
+          "get": "Download the articles"
+        },
+        "notary": {
+          "use": "Send this to a notary by email, with the articles. It holds all the deed needs.",
+          "get": "Download the order to the notary"
+        },
+        "register": {
+          "use": "Sign it only at the notary or at the register's counter.",
+          "get": "Download the registration"
+        },
+        "owners": {
+          "use": "Put this in the same envelope. It is not public.",
+          "get": "Download the report on the owners"
+        },
+        "domicile": {
+          "use": "Whoever lends you the address signs this.",
+          "get": "Download the address declaration"
+        },
+        "sole": {
+          "use": "Sign it at the counter, or have the signature certified first.",
+          "get": "Download the registration"
+        }
+      }
+    },
     "askNote": "Write it as you would say it, in any language, speak it, or photograph a letter. A free AI reads it and answers from these pages. Leave out names and numbers you would rather not share.",
     "browseHint": "Everything the city itself takes online, by subject",
     "plan": {
@@ -4138,7 +4227,8 @@
         "business": "Under 100,000 francs of sales a year you need no entry in the commercial register. Above that you do, except in the liberal professions and in farming.",
         "debts": "The extract itself comes only from the debt office. This article says who may ask for one. A landlord may be content with something else: a reference from your last landlord, or somebody who vouches for you. Ask.",
         "marriage": "Only the civil registry can marry you before the law. The celebration, and who leads it, is yours. A religious wedding must come after the civil one.",
-        "divorce": "Only a court can end a marriage. But you can agree on everything yourselves first, alone or with a mediator, and bring the agreement along."
+        "divorce": "Only a court can end a marriage. But you can agree on everything yourselves first, alone or with a mediator, and bring the agreement along.",
+        "company": "A GmbH exists only once it is in the commercial register, and only a notary's deed gets it there. You can work under your own name from today without either."
       }
     },
     "effort": {
@@ -4333,6 +4423,7 @@
       "moving": "I am moving",
       "travel": "I want to travel",
       "job": "I lost my job",
+      "business": "I want to start a business",
       "food": "I need food",
       "safety": "I do not feel safe",
       "sleep": "I have nowhere to sleep"

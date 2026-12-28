@@ -55,6 +55,8 @@ export interface PlacedPoint {
 /** A letter's width and a line's height, in per cent of a plot about 700 by 290 CSS px. */
 const LETTER = 1.15;
 const LINE = 8;
+/** A point farther right than this has its name on its left, so no name leaves the plot. */
+export const NAME_TO_THE_LEFT = 50;
 /** Half a drawn point, across and down, in the same per cent. */
 const DOT = { left: 0.9, top: 2 };
 
@@ -84,7 +86,7 @@ export function labelledPoints(
     if (out.size >= cap) break;
     // Drawn to the left of a point near the right edge, as the plot does.
     const width = 2 + p.name.length * LETTER;
-    const from = p.left > 70 ? p.left - width : p.left;
+    const from = p.left > NAME_TO_THE_LEFT ? p.left - width : p.left;
     const box = { from, to: from + width, top: p.top };
     const clash = placed.some(
       (q) => Math.abs(q.top - box.top) < LINE && box.from < q.to && q.from < box.to,
@@ -95,8 +97,8 @@ export function labelledPoints(
       (q) =>
         q.code !== p.code &&
         Math.abs(q.top - p.top) < LINE / 2 + DOT.top &&
-        q.left + DOT.left > (p.left > 70 ? from : p.left + 2) &&
-        q.left - DOT.left < (p.left > 70 ? p.left - 2 : box.to),
+        q.left + DOT.left > (p.left > NAME_TO_THE_LEFT ? from : p.left + 2) &&
+        q.left - DOT.left < (p.left > NAME_TO_THE_LEFT ? p.left - 2 : box.to),
     );
     if (clash || (covers && p.code !== focus)) continue;
     placed.push(box);

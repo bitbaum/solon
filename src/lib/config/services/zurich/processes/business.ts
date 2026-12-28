@@ -9,6 +9,7 @@ export const BUSINESS: readonly Process[] = [
   {
     id: "sole-business",
     topic: "business",
+    maker: "sole",
     permits: OWN_BUSINESS,
     title: t("Working for yourself (sole business)", "Einzelfirma gründen"),
     office: "Handelsregisteramt des Kantons Zürich; SVA Zürich",
@@ -46,6 +47,7 @@ export const BUSINESS: readonly Process[] = [
   {
     id: "gmbh",
     topic: "business",
+    maker: "company",
     permits: OWN_BUSINESS,
     title: t("Founding a limited company (GmbH)", "GmbH gründen"),
     office: "Handelsregisteramt des Kantons Zürich",
@@ -76,6 +78,10 @@ export const BUSINESS: readonly Process[] = [
         "Urkunde und Anmeldeformular dem Handelsregisteramt einreichen.",
       ),
       t(
+        "Report who holds 25 percent or more, with the registration or within a month of the entry: law since 1 October 2026.",
+        "Melden, wer 25 Prozent oder mehr hält, mit der Anmeldung oder innert eines Monats nach dem Eintrag: Pflicht seit dem 1. Oktober 2026.",
+      ),
+      t(
         "Before the first salary, your own included, register with a compensation office. Check VAT from CHF 100,000 turnover.",
         "Vor dem ersten Lohn, auch dem eigenen, bei einer Ausgleichskasse anmelden. Mehrwertsteuer ab Fr. 100'000 Umsatz prüfen.",
       ),
@@ -85,8 +91,8 @@ export const BUSINESS: readonly Process[] = [
       ),
     ],
     time: t(
-      "The register usually takes 7 to 10 days, longer around new year",
-      "Der Eintrag dauert üblicherweise 7 bis 10 Tage, zum Jahresende länger",
+      "The register checks for about a working week, then three working days; longer from May to July and November to January",
+      "Das Handelsregister prüft rund eine Arbeitswoche, dann drei Arbeitstage; von Mai bis Juli und November bis Januar länger",
     ),
     answerDays: 10,
     remedy: "authority",
@@ -99,7 +105,8 @@ export const BUSINESS: readonly Process[] = [
       ),
     ],
     words: "open found company limited start-up LLC incorporate business Firma gründen Startup",
-    law: federal("220", "773", "777", "779"),
+    law: [...federal("220", "773", "777", "779"), ...federal("955.3", "9", "11")],
+    readOn: "2026-12-28",
     source: `${FOUND}/gmbh-gruenden.html`,
   },
   {

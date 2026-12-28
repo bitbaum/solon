@@ -4,6 +4,7 @@
  * pages and Liechtenstein's law, read on 2026-12-28.
  */
 import type { LifeEvent } from "../life-event";
+import { FOUNDING } from "./founding";
 import {
   ABROAD,
   AWAY,
@@ -848,7 +849,7 @@ const LANDLORD: LifeEvent = {
     },
   ],
 };
-export const VADUZ_EVENTS: readonly LifeEvent[] = [MOVING, TAX_TIME, LANDLORD];
+export const VADUZ_EVENTS: readonly LifeEvent[] = [MOVING, FOUNDING, TAX_TIME, LANDLORD];
 
 const office = (
   slug: string,

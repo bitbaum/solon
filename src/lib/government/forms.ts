@@ -71,4 +71,36 @@ export const ASSOCIATION_FORM: FormTarget = {
   instructions: HONEST,
 };
 
-export const FORMS: readonly FormTarget[] = [LETTER_FORM, ASSOCIATION_FORM];
+export const COMPANY_FORM: FormTarget = {
+  key: "company",
+  name: "Founding a company in Switzerland",
+  fields: [
+    {
+      name: "name",
+      label: "Name of the company",
+      type: "text",
+      required: true,
+      maxLength: 120,
+      hint: "The name the person gives, without GmbH. If they give none: for a GmbH propose a short, distinctive one; for a sole business leave it empty, it must carry the owner's surname",
+    },
+    {
+      name: "purpose",
+      label: "Purpose",
+      type: "textarea",
+      required: true,
+      maxLength: 800,
+      hint: "What the company does, as a German noun phrase that continues 'Die Gesellschaft bezweckt: …', wide enough for what they may do next",
+    },
+    {
+      name: "seat",
+      label: "Commune",
+      type: "text",
+      maxLength: 80,
+      overridable: true,
+      hint: "Only the commune, never a quarter of a city: Wiedikon, Altstetten and Oerlikon are in Zürich",
+    },
+  ],
+  instructions: HONEST,
+};
+
+export const FORMS: readonly FormTarget[] = [LETTER_FORM, ASSOCIATION_FORM, COMPANY_FORM];
