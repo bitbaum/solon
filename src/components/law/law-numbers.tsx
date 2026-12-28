@@ -4,6 +4,7 @@ import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
 import ScatterPlot from "@/components/statistics/scatter-plot";
 import PageLayout from "@/components/ui/page-layout";
+import { brand } from "@/lib/brand/brand";
 import { authorityName, readerAuthorityNames } from "@/lib/law/authority-names";
 import {
   GROWTH_YEARS,
@@ -75,7 +76,7 @@ export default async function LawNumbers({ places, chosen, locale, action }: Law
   return (
     <PageLayout title={t("title")} kicker={law("index.kicker")}>
       <div className="max-w-3xl space-y-8">
-        <p className="text-fg-secondary">{t("intro")}</p>
+        <p className="text-fg-secondary">{t("intro", { brand: brand.name })}</p>
 
         <form action={action} method="get" className="space-y-3">
           <label htmlFor="numbers-place" className="block font-medium text-fg-primary">

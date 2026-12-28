@@ -1941,7 +1941,7 @@
     "title": "The law in numbers",
     "metaDescription": "How many laws a place has, how long they are and how old, for Liechtenstein, Switzerland, its cantons and communes.",
     "empty": "Nothing has been counted yet.",
-    "intro": "How many laws does a place have, how long would it take to read them, and do more laws help? Counted from the text of every law in force that Solon holds.",
+    "intro": "How many laws does a place have, how long would it take to read them, and do more laws help? Counted from the text of every law in force that {brand} holds.",
     "placeLabel": "Place",
     "show": "Show",
     "tiles": {

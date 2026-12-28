@@ -1941,7 +1941,7 @@
     "title": "Il diritto in cifre",
     "metaDescription": "Quante leggi ha un luogo, quanto sono lunghe e quanto vecchie: Liechtenstein, Svizzera, cantoni e comuni.",
     "empty": "Non è stato ancora contato nulla.",
-    "intro": "Quante leggi ha un luogo, quanto ci vorrebbe a leggerle, e avere più leggi aiuta? Contato sul testo di tutti gli atti in vigore che Solon possiede.",
+    "intro": "Quante leggi ha un luogo, quanto ci vorrebbe a leggerle, e avere più leggi aiuta? Contato sul testo di tutti gli atti in vigore che {brand} possiede.",
     "placeLabel": "Luogo",
     "show": "Mostra",
     "tiles": {

@@ -1941,7 +1941,7 @@
     "title": "Le droit en chiffres",
     "metaDescription": "Combien de lois a un lieu, leur longueur et leur âge : Liechtenstein, Suisse, cantons et communes.",
     "empty": "Rien n’a encore été compté.",
-    "intro": "Combien de lois a un lieu, combien de temps faudrait-il pour les lire, et plus de lois, est-ce utile ? Compté sur le texte de tous les actes en vigueur que Solon détient.",
+    "intro": "Combien de lois a un lieu, combien de temps faudrait-il pour les lire, et plus de lois, est-ce utile ? Compté sur le texte de tous les actes en vigueur que {brand} détient.",
     "placeLabel": "Lieu",
     "show": "Afficher",
     "tiles": {

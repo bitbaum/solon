@@ -25,7 +25,7 @@ import { authorityName, readerAuthorityNames } from "@/lib/law/authority-names";
 interface ActViewProps {
   act: ActView;
   page: number;
-  /** How long the version shown is, headings included; 0 when Solon holds no text. */
+  /** How long the version shown is, headings included; 0 when no text is held. */
   characters: number;
   /** Every provision's anchor and heading, so a reader can jump anywhere in the act. */
   contents: { path: string; heading: string }[];

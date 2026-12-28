@@ -1941,7 +1941,7 @@
     "title": "Das Recht in Zahlen",
     "metaDescription": "Wie viele Gesetze ein Ort hat, wie lang und wie alt sie sind: Liechtenstein, die Schweiz, ihre Kantone und Gemeinden.",
     "empty": "Es wurde noch nichts gezählt.",
-    "intro": "Wie viele Gesetze hat ein Ort, wie lange würde man daran lesen, und helfen mehr Gesetze? Gezählt am Text aller geltenden Erlasse, die Solon hat.",
+    "intro": "Wie viele Gesetze hat ein Ort, wie lange würde man daran lesen, und helfen mehr Gesetze? Gezählt am Text aller geltenden Erlasse, die {brand} hat.",
     "placeLabel": "Ort",
     "show": "Anzeigen",
     "tiles": {

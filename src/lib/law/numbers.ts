@@ -1,6 +1,6 @@
 /**
  * The law in numbers: how many acts a place has, how long they are, and what a
- * comparison of places may say about that. Measured from the text Solon holds,
+ * comparison of places may say about that. Measured from the text held,
  * never typed. One act counts once, in one language, however many it is
  * published in; treaties and agreements between places are counted apart from
  * the place's own law, because no single place wrote them.
@@ -18,7 +18,7 @@ import { levelOf } from "./places";
 
 /** Characters, spaces included, on a standard page. */
 export const PAGE_CHARACTERS = 1800;
-/** Solon's own assumption, said on the page: two minutes to read a page of law. */
+/** Our own assumption, said on the page: two minutes to read a page of law. */
 const MINUTES_PER_PAGE = 2;
 const LONGEST_SHOWN = 10;
 /** The countries whose law is measured so far, theirs and that of every place within them. */
