@@ -32,7 +32,8 @@ one to read for the detail. Fixes get the same weight as features.
   answer too. Nobody has to know a legal form: say who owns it, what could go wrong and what you can put in, and the
   page says what fits (alone, a partnership, a GmbH, an AG or an association), why, what it costs, how long it takes
   and whether your work needs a permit. Then one next step at a time. Every plan, moving house too, now works like
-  this. {#founding-made-easy}
+  this. Who is unsure about everything gets the simplest beginning and a short list, not every step there is.
+  {#founding-made-easy}
 - **Every kind of founding has a way through.** A company as an owner, several owners, an AG with half its capital paid
   in, nobody living in Switzerland, things instead of money, a business that runs already, a job beside it, no job, or
   under 18: each gets its own steps, and where a notary has to write the papers, a message ready to send. New papers:

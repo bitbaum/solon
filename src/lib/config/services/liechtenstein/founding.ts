@@ -114,6 +114,14 @@ export const FOUNDING: LifeEvent = {
             "Allein ist das der einfachste Anfang. Später können Sie zur GmbH wechseln.",
           ),
         },
+        {
+          option: SOLE,
+          if: {},
+          why: t(
+            "You are still unsure. Begin with the simplest way: it costs nothing, and you can change to another form later.",
+            "Sie sind noch unsicher. Fangen Sie mit dem einfachsten Weg an: Er kostet nichts, und Sie können später die Form wechseln.",
+          ),
+        },
       ],
     },
   }),

@@ -201,6 +201,18 @@ export default function LifePlan({ plan }: { plan: PlanView }) {
   if (asking)
     return (
       <div className="space-y-6" data-life-plan={plan.key}>
+        {place === 0 && (
+          <div className="space-y-3 border-b border-subtle pb-6">
+            <h2 className="font-semibold text-fg-primary">{t("say")}</h2>
+            <SayIt
+              form={form}
+              filled={Boolean(saved)}
+              placeholder={plan.example}
+              change={t("change")}
+              undoable={false}
+            />
+          </div>
+        )}
         <OneAtATime
           id={asking}
           at={place + 1}
@@ -263,20 +275,18 @@ export default function LifePlan({ plan }: { plan: PlanView }) {
             )}
           </div>
         </OneAtATime>
-        {place === 0 && (
-          <div className="space-y-3 border-t border-subtle pt-6">
-            <h2 className="font-semibold text-fg-primary">{t("say")}</h2>
-            <SayIt
-              form={form}
-              filled={Boolean(saved)}
-              placeholder={plan.example}
-              change={t("change")}
-              undoable={false}
-            />
-          </div>
-        )}
         <p className="text-sm">
-          <button type="button" className={ACTION} onClick={() => setAt("steps")}>
+          <button
+            type="button"
+            className={ACTION}
+            onClick={() => {
+              // The rest is passed over, so the steps are not every step there is.
+              keep((before) => ({
+                answers: { ...Object.fromEntries(asked.map((id) => [id, []])), ...before.answers },
+              }));
+              setAt("steps");
+            }}
+          >
             {t("toSteps")}
           </button>
         </p>

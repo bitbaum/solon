@@ -9212,5 +9212,21 @@
     "zh": "独自经营，这是最简单的开始。以后可以转为 GmbH。",
     "ja": "一人なら、これが一番簡単な始め方です。後で GmbH に変えられます。",
     "ko": "혼자라면 가장 쉬운 시작입니다. 나중에 GmbH로 바꿀 수 있습니다."
+  },
+  "You are still unsure. Begin with the simplest way: it costs nothing, and you can change to another form later.": {
+    "fr": "Vous hésitez encore. Commencez par la voie la plus simple : elle ne coûte rien, et vous pourrez changer de forme plus tard.",
+    "it": "Siete ancora incerti. Cominciate dalla via più semplice: non costa nulla e potrete cambiare forma più tardi.",
+    "ru": "Вы ещё не уверены. Начните с самого простого пути: он ничего не стоит, а форму можно сменить позже.",
+    "zh": "您还不确定。先从最简单的方式开始：不花钱，以后可以换成其他形式。",
+    "ja": "まだ迷っているなら、一番簡単な形から始めましょう。費用はかからず、後で形を変えられます。",
+    "ko": "아직 확실하지 않으시네요. 가장 쉬운 길로 시작하세요. 비용이 없고 나중에 형태를 바꿀 수 있습니다."
+  },
+  "Together, this is the simplest way to begin, but each of you is liable for all debts. You can turn it into a GmbH later.": {
+    "fr": "À plusieurs, c'est le début le plus simple, mais chacun répond de toutes les dettes. Vous pourrez passer à la Sàrl plus tard.",
+    "it": "Insieme è l'inizio più semplice, ma ognuno risponde di tutti i debiti. Potrete passare alla Sagl più tardi.",
+    "ru": "Вместе это самое простое начало, но каждый отвечает по всем долгам. Позже можно перейти к GmbH.",
+    "zh": "一起经营，这是最简单的开始，但每人都对全部债务负责。以后可以转为 GmbH。",
+    "ja": "一緒に始めるなら、これが一番簡単です。ただし各自がすべての借金に責任を負います。後で GmbH に変えられます。",
+    "ko": "함께라면 가장 쉬운 시작이지만 각자 모든 빚을 책임집니다. 나중에 GmbH로 바꿀 수 있습니다."
   }
 }
