@@ -7,6 +7,7 @@ import {
   addMonths,
   answered,
   answersFrom,
+  comingDay,
   filled,
   isFor,
   nextOf,
@@ -122,6 +123,13 @@ describe("a person's own plan", () => {
     // Who someone is and where they live is never asked of a model.
     for (const f of PLAN_FORMS)
       expect(f.fields.every((x) => ["date", "select", "multiselect"].includes(x.type))).toBe(true);
+  });
+
+  it("takes a day named without a year for the coming one, unless it was just now", () => {
+    expect(comingDay("2026-04-01", "2026-12-28")).toBe("2027-04-01");
+    expect(comingDay("2023-04-01", "2026-12-28")).toBe("2027-04-01");
+    expect(comingDay("2026-12-01", "2026-12-28")).toBe("2026-12-01");
+    expect(comingDay("2027-03-01", "2026-12-28")).toBe("2027-03-01");
   });
 
   it("leaves a gap in a letter where something is not known", () => {
