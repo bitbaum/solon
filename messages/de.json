@@ -68,6 +68,7 @@
       "law": "Einen Erlass finden",
       "lawAsk": "Das Recht fragen",
       "lawErrors": "Fehler im Gesetz",
+      "lawNumbers": "Das Recht in Zahlen",
       "lawCoverage": "Was Solon führt",
       "lawAmendments": "Änderungsvorschläge",
       "statistics": "Statistik",
@@ -129,6 +130,7 @@
       "law": "Jeden Erlass suchen: nach einem Wort, seiner Nummer oder dem Ort, wo er gilt",
       "lawAsk": "Eine Frage in einfachen Worten, beantwortet aus dem Recht, jede Bestimmung zitiert",
       "lawErrors": "Verweise ins Leere und abweichende Sprachfassungen, jeweils mit einem Weg, die Korrektur vorzuschlagen",
+      "lawNumbers": "Wie viele Gesetze ein Ort hat, wie lang sie sind und ob mehr Recht mit etwas zusammenhängt",
       "lawCoverage": "Welche Erlasse Solon führt, aus den Daten gezählt",
       "lawAmendments": "Änderungen, die jemand am Recht vorgeschlagen hat, mit Redline und Unterstützung",
       "statistics": "Das Recht neben den Zahlen: Reihen über die Zeit, jede mit ihrer Quelle und ihrem Gesetz",
@@ -1932,6 +1934,63 @@
       "lean-ch-law": "Erlasse des Bundes: nur was die Prüfung des Projekts bestätigt hat. Tippfehler sind weggelassen.",
       "swiss-law-audit": "Erlasse der Kantone: nur was das Projekt als sicher bezeichnet."
     }
+  },
+  "LawNumbers": {
+    "title": "Das Recht in Zahlen",
+    "metaDescription": "Wie viele Gesetze ein Ort hat, wie lang und wie alt sie sind: Liechtenstein, die Schweiz, ihre Kantone und Gemeinden.",
+    "empty": "Es wurde noch nichts gezählt.",
+    "intro": "Wie viele Gesetze hat ein Ort, wie lange würde man daran lesen, und helfen mehr Gesetze? Gezählt am Text aller geltenden Erlasse, die Solon hat.",
+    "placeLabel": "Ort",
+    "show": "Anzeigen",
+    "tiles": {
+      "acts": "geltende Erlasse",
+      "pages": "Seiten",
+      "hours": "Stunden, um alle zu lesen",
+      "median": "Seiten hat der mittlere Erlass"
+    },
+    "tenth": "Das längste Zehntel der Erlasse enthält {share} des ganzen Textes.",
+    "agreed": "Dazu kommen Verträge und Vereinbarungen mit anderen: {acts}, auf {pages} Seiten.",
+    "kindsTitle": "Welche Art von Erlass",
+    "kindRow": "{kind} ({acts})",
+    "kindsCaption": "Anteil an allen Seiten nach Art des Erlasses: {place}",
+    "decadesTitle": "Wann sie entstanden sind",
+    "decadesCaption": "Geltende Erlasse nach dem Jahr in ihrer amtlichen Nummer. Spätere Änderungen sind nicht gezählt.",
+    "longestTitle": "Die längsten Erlasse",
+    "pageCount": "{count, plural, one {# Seite} other {# Seiten}}",
+    "besideTitle": "Neben anderen Orten",
+    "perThousand": "Seiten je 1000 Personen",
+    "besideNote": "Ein kleiner Ort braucht viele der gleichen Gesetze wie ein grosser und hat deshalb mehr Seiten pro Person. Das allein sagt nichts darüber, wie gut er geführt wird.",
+    "size": {
+      "question": "Haben Kantone mit mehr Menschen mehr Recht?",
+      "none": "Kein klarer Zusammenhang: Die Zahl der Menschen in einem Kanton verrät nicht, wie viel Recht er hat.",
+      "more": "Insgesamt ja: Kantone mit mehr Menschen haben mehr Seiten Recht.",
+      "less": "Nein, eher umgekehrt: Kantone mit mehr Menschen haben weniger Seiten Recht.",
+      "x": "Menschen am 1. Januar",
+      "y": "Seiten Recht",
+      "caution": "Die Kantone regeln Verschiedenes selbst, und manche überlassen den Gemeinden mehr."
+    },
+    "growth": {
+      "question": "Ziehen Menschen in Kantone mit mehr Recht oder mit weniger?",
+      "none": "Kein klarer Zusammenhang: Wie viel Recht ein Kanton hat, verrät nicht, wie schnell er gewachsen ist.",
+      "more": "Kantone mit mehr Seiten Recht sind insgesamt schneller gewachsen.",
+      "less": "Kantone mit mehr Seiten Recht sind insgesamt langsamer gewachsen.",
+      "x": "Seiten Recht",
+      "y": "Veränderung der Bevölkerung in {years} Jahren",
+      "caution": "Dass zwei Dinge zusammen auftreten, heisst nicht, dass das eine das andere bewirkt. Auch Steuern, Arbeit, Mieten und Geburten zählen, und nichts davon ist hier herausgerechnet."
+    },
+    "linkCaption": "{places} Kantone. Rangkorrelation {rho}: 1 heisst immer gemeinsam, 0 gar nicht, −1 immer gegenläufig.",
+    "year": "Jahr",
+    "tableTitle": "Die Zahlen aller Kantone",
+    "howTitle": "Wie gezählt wird",
+    "how": {
+      "page": "Eine Seite sind 1800 Zeichen mit Leerzeichen. Die Lesezeit rechnet mit zwei Minuten pro Seite.",
+      "language": "Ein Erlass in mehreren Sprachen zählt einmal, auf Deutsch, wo es einen deutschen Text gibt. Französische und italienische Texte sind länger als deutsche.",
+      "lists": "Jeder Ort entscheidet selbst, was in seine Sammlung kommt. Manche führen einzelne Ausgabenbeschlüsse als Erlass, andere nicht. Die Zahl der Erlasse lässt sich deshalb schlechter vergleichen als die Zahl der Seiten.",
+      "pdf": "Erlasse, die es nur als PDF gibt, können etwas zu lang zählen, weil sich Kopfzeilen auf jeder Seite wiederholen. Tabellen und Formulare als Bild sind nicht gezählt.",
+      "population": "Bevölkerung: Eurostat für die Schweiz, ihre Kantone und Liechtenstein; für Schweizer Gemeinden das Bundesamt für Statistik."
+    },
+    "toErrors": "Gefundene Fehler in diesen Erlassen",
+    "ofAct": "{count, plural, one {Rund # Seite} other {Rund # Seiten}}, in {parts} Teilen."
   },
   "LostPassword": {
     "title": "Passwort verloren?",

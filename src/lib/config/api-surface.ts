@@ -151,6 +151,13 @@ export const API_ENDPOINTS: ApiEndpoint[] = [
     sample: () => "/api/v1/law/coverage",
   },
   {
+    method: "GET",
+    path: "/api/v1/law/numbers",
+    description:
+      "the law in numbers, for Liechtenstein, Switzerland, its cantons and the communes held: acts, characters, the longest acts, kinds, decades and population",
+    sample: () => "/api/v1/law/numbers",
+  },
+  {
     method: "POST",
     path: "/api/mcp",
     description:

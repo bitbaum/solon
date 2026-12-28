@@ -15,6 +15,10 @@ one to read for the detail. Fixes get the same weight as features.
 
 ### Added
 
+- **The law in numbers.** `/law/numbers` counts the laws of Liechtenstein, Switzerland, every canton and the communes
+  held: how many, how many pages, how long it would take to read them, the longest ones and, for Liechtenstein, when
+  they were made. It sets places side by side and asks two questions of the 26 cantons: do more people mean more law,
+  and do people move to cantons with more law or less? Each law's own page says how long it is. {#law-in-numbers}
 - **A letter with a date on it, handled.** Say "my return is due on 31 March and I won't make it" or "I got a rent
   increase on 20 December", or tap it, at `/government/zurich/life/tax-time` and `/landlord-letter`, and the same for
   Vaduz: your last day, the office's own form and the finished letter for more tax time, instalments, the reasons

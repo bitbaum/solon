@@ -1819,6 +1819,60 @@ export const SOURCES: readonly SourceInput[] = [
     packs: ["belgium"],
   },
   {
+    // Switzerland, each canton and Liechtenstein: population on 1 January, by NUTS 2024 code, the
+    // same dataset for all so they compare. A canton is a NUTS 3 region there; Eurostat's labels
+    // for the codes were read 2026-12-28. Eurostat publishes no GDP by canton.
+    key: "eurostat-regions-ch-li",
+    publisher: EUROSTAT_REGIONAL_PUBLISHER,
+    dataset: "Population on 1 January (demo_r_pjanaggr3) by NUTS region",
+    homepage: "https://ec.europa.eu/eurostat/web/regions/database",
+    licence: "LicenseRef-eurostat-reuse",
+    attribution: {
+      en: "Eurostat, regional statistics by NUTS region (demo_r_pjanaggr3)",
+      de: "Eurostat, Regionalstatistik nach NUTS-Regionen (demo_r_pjanaggr3)",
+      fr: "Eurostat, statistiques régionales par région NUTS (demo_r_pjanaggr3)",
+      it: "Eurostat, statistiche regionali per regione NUTS (demo_r_pjanaggr3)",
+      ru: "Евростат, региональная статистика по регионам NUTS (demo_r_pjanaggr3)",
+    },
+    cadence: "0 5 22 * *",
+    adapter: "eurostat_json",
+    options: {
+      geos: [
+        { code: "CH", place: { scheme: COUNTRY_SCHEME, value: "CH" } },
+        { code: "LI", place: { scheme: COUNTRY_SCHEME, value: "LI" } },
+        { code: "CH011", place: { scheme: "bfs_canton", value: "22" } },
+        { code: "CH012", place: { scheme: "bfs_canton", value: "23" } },
+        { code: "CH013", place: { scheme: "bfs_canton", value: "25" } },
+        { code: "CH021", place: { scheme: "bfs_canton", value: "2" } },
+        { code: "CH022", place: { scheme: "bfs_canton", value: "10" } },
+        { code: "CH023", place: { scheme: "bfs_canton", value: "11" } },
+        { code: "CH024", place: { scheme: "bfs_canton", value: "24" } },
+        { code: "CH025", place: { scheme: "bfs_canton", value: "26" } },
+        { code: "CH031", place: { scheme: "bfs_canton", value: "12" } },
+        { code: "CH032", place: { scheme: "bfs_canton", value: "13" } },
+        { code: "CH033", place: { scheme: "bfs_canton", value: "19" } },
+        { code: "CH040", place: { scheme: "bfs_canton", value: "1" } },
+        { code: "CH051", place: { scheme: "bfs_canton", value: "8" } },
+        { code: "CH052", place: { scheme: "bfs_canton", value: "14" } },
+        { code: "CH053", place: { scheme: "bfs_canton", value: "15" } },
+        { code: "CH054", place: { scheme: "bfs_canton", value: "16" } },
+        { code: "CH055", place: { scheme: "bfs_canton", value: "17" } },
+        { code: "CH056", place: { scheme: "bfs_canton", value: "18" } },
+        { code: "CH057", place: { scheme: "bfs_canton", value: "20" } },
+        { code: "CH061", place: { scheme: "bfs_canton", value: "3" } },
+        { code: "CH062", place: { scheme: "bfs_canton", value: "4" } },
+        { code: "CH063", place: { scheme: "bfs_canton", value: "5" } },
+        { code: "CH064", place: { scheme: "bfs_canton", value: "6" } },
+        { code: "CH065", place: { scheme: "bfs_canton", value: "7" } },
+        { code: "CH066", place: { scheme: "bfs_canton", value: "9" } },
+        { code: "CH070", place: { scheme: "bfs_canton", value: "21" } },
+      ],
+      fromYear: 2014,
+      requests: REGIONAL_REQUESTS.filter((r) => r.dataset === "demo_r_pjanaggr3"),
+    },
+    packs: ["switzerland", "liechtenstein"],
+  },
+  {
     // Brazil's places, from IBGE's localities API, read 2026-12-01: /estados, the 27 federative
     // units with their two-digit codes; /municipios, 5,571 municipal-level entries with their
     // seven-digit codes, each in the state its code begins with. Two entries are no municipality:

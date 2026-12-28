@@ -68,6 +68,7 @@
       "law": "Find a law",
       "lawAsk": "Ask the law",
       "lawErrors": "Errors in the law",
+      "lawNumbers": "The law in numbers",
       "lawCoverage": "What Solon holds",
       "lawAmendments": "Proposed changes",
       "statistics": "Statistics",
@@ -129,6 +130,7 @@
       "law": "Search every act by a word, its number or the place it applies",
       "lawAsk": "A question in plain words, answered from the law, every provision cited",
       "lawErrors": "References that lead nowhere and language versions that differ, each with a way to propose the fix",
+      "lawNumbers": "How many laws a place has, how long they are, and whether more law goes with anything",
       "lawCoverage": "Which laws Solon holds, counted from the data",
       "lawAmendments": "Changes anyone has proposed to the law, with a redline and their support",
       "statistics": "The law beside the numbers: series over time, each linked to its source and its law",
@@ -1932,6 +1934,63 @@
       "lean-ch-law": "Swiss federal acts: only what the project's own review confirmed. Typing slips are left out.",
       "swiss-law-audit": "Cantonal acts: only what the project calls certain."
     }
+  },
+  "LawNumbers": {
+    "title": "The law in numbers",
+    "metaDescription": "How many laws a place has, how long they are and how old, for Liechtenstein, Switzerland, its cantons and communes.",
+    "empty": "Nothing has been counted yet.",
+    "intro": "How many laws does a place have, how long would it take to read them, and do more laws help? Counted from the text of every law in force that Solon holds.",
+    "placeLabel": "Place",
+    "show": "Show",
+    "tiles": {
+      "acts": "laws in force",
+      "pages": "pages",
+      "hours": "hours to read them all",
+      "median": "pages in the middle law"
+    },
+    "tenth": "The longest tenth of the laws holds {share} of all the text.",
+    "agreed": "Treaties and agreements with others come on top: {acts}, on {pages} pages.",
+    "kindsTitle": "What kind of law",
+    "kindRow": "{kind} ({acts})",
+    "kindsCaption": "Share of all pages, by kind of law: {place}",
+    "decadesTitle": "When they were first made",
+    "decadesCaption": "Laws in force by the year in their official number. Later changes are not counted.",
+    "longestTitle": "The longest laws",
+    "pageCount": "{count, plural, one {# page} other {# pages}}",
+    "besideTitle": "Beside other places",
+    "perThousand": "pages per 1,000 people",
+    "besideNote": "A small place needs many of the same laws as a large one, so it has more pages for each person. That alone says nothing about how well it is run.",
+    "size": {
+      "question": "Do cantons with more people have more law?",
+      "none": "No clear link: how many people live in a canton does not tell you how much law it has.",
+      "more": "Yes, on the whole: cantons with more people have more pages of law.",
+      "less": "No, rather the reverse: cantons with more people have fewer pages of law.",
+      "x": "People on 1 January",
+      "y": "Pages of law",
+      "caution": "Cantons decide different things themselves, and some leave more to their communes."
+    },
+    "growth": {
+      "question": "Do people move to cantons with more law, or with less?",
+      "none": "No clear link: how much law a canton has does not tell you how fast it grew.",
+      "more": "Cantons with more pages of law grew faster, on the whole.",
+      "less": "Cantons with more pages of law grew more slowly, on the whole.",
+      "x": "Pages of law",
+      "y": "Change in population over {years} years",
+      "caution": "Two things going together does not mean that one causes the other. Tax, jobs, rents and births matter too, and none of them is taken out here."
+    },
+    "linkCaption": "{places} cantons. Rank correlation {rho}: 1 means they always go together, 0 not at all, −1 always opposite.",
+    "year": "Year",
+    "tableTitle": "Every canton’s figures",
+    "howTitle": "How this is counted",
+    "how": {
+      "page": "A page is 1,800 characters, spaces included. Reading time assumes two minutes a page.",
+      "language": "A law published in several languages counts once, in German where there is a German text. French and Italian texts run longer than German ones.",
+      "lists": "Each place decides what goes into its collection. Some list single spending decisions as laws, others do not, so the number of laws compares less well than the number of pages.",
+      "pdf": "Laws published only as PDF can count a little long, because headers repeat on every page. Tables and forms shown as pictures are not counted.",
+      "population": "Population: Eurostat for Switzerland, its cantons and Liechtenstein; for Swiss communes the Federal Statistical Office."
+    },
+    "toErrors": "Errors found in these laws",
+    "ofAct": "{count, plural, one {About # page} other {About # pages}}, in {parts} parts."
   },
   "LostPassword": {
     "title": "Lost your password?",
