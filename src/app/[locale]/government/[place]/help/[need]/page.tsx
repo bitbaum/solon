@@ -7,7 +7,7 @@ import { Link } from "@/i18n/navigation";
 import { toLocale } from "@/i18n/routing";
 import { textIn } from "@/lib/config/services/types";
 import { governmentOf, placePath } from "@/lib/government/governments";
-import { helpPath, needIn, needView } from "@/lib/government/help";
+import { dangerLine, helpPath, needIn, needView } from "@/lib/government/help";
 
 type Params = Promise<{ locale: string; place: string; need: string }>;
 
@@ -34,12 +34,17 @@ export default async function NeedPage({ params }: { params: Params }) {
   const name = textIn(government.place, locale);
   const t = await getTranslations({ locale, namespace: "Government" });
   const need = needView(found, locale, government);
+  const danger = dangerLine(government, need.id, locale);
   return (
     <PageLayout kicker={name} title={need.title}>
       <div className="max-w-3xl space-y-10" data-need={need.id}>
-        {(need.id === "safety" || need.id === "violence") && (
-          <a href="tel:117" className="btn-primary min-h-14 w-full text-lg" data-danger>
-            {t("help.danger")}
+        {danger && (
+          <a
+            href={`tel:${government.help.police}`}
+            className="btn-primary min-h-14 w-full text-lg"
+            data-danger
+          >
+            {danger}
           </a>
         )}
         <HelperList helpers={need.helpers} />

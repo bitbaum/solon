@@ -8,6 +8,10 @@ one to read for the detail. Fixes get the same weight as features.
 
 ### Fixed
 
+- A need said plainly ("I'm hungry and have no money") is answered at once with who helps, when and where, instead of
+  waiting for a model. Where somebody may be in danger the police's number comes first.
+- An answer about a rent increase, a move or a tax return offers the plan with the dates and letters, not only the page
+  that explains it.
 - A moving plan filled from a sentence knows that Feldkirch is abroad and an Austrian needs a permit for Vaduz, and
   calls a step overdue only once the reader's answers say it is theirs.
 - The weekly look at the offices' own pages took an hour and did not say that the city of Zürich's site answers

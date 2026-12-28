@@ -19,6 +19,8 @@ import { closestProcesses, dealingsFor, findIn } from "@/lib/government/find";
 import {
   dealingsOf,
   eventById,
+  eventPath,
+  eventsOf,
   governmentAt,
   levelOf,
   processById,
@@ -27,6 +29,7 @@ import {
   type Government,
 } from "@/lib/government/governments";
 import {
+  dangerLine,
   dealingsFor as dealingsForNeed,
   helperView,
   helpPath,
@@ -225,20 +228,24 @@ export function dealingSources(
 /** Who helps with a need, each as they say it themselves. */
 const needSources = (n: NeedOf, locale: Locale, government: Government): KnownSource[] =>
   pieces(
-    `${textIn(n.need.title, locale)}, who helps beside the authorities (name each with when, where and its number)`,
-    n.helpers.map((helper) => {
-      const h = helperView(helper, locale);
-      return `${[
-        `${h.name}${h.official ? " (a public service)" : ""}: ${h.does}`,
-        h.terms,
-        h.when,
-        h.where && `Where: ${h.where}.`,
-        h.phone && `Phone: ${h.phone}.`,
-        h.changed && "Its page has changed since; check there first.",
-      ]
-        .filter(Boolean)
-        .join(" ")}`;
-    }),
+    `${textIn(n.need.title, locale)} (${textIn(government.place, locale)})`,
+    [
+      ...n.helpers.map((helper) => {
+        const h = helperView(helper, locale);
+        return `${[
+          `${h.name}${h.official ? " (a public service)" : ""}: ${h.does}`,
+          h.terms,
+          h.when,
+          h.where && `Where: ${h.where}.`,
+          h.phone && `Phone: ${h.phone}.`,
+          h.changed && "Its page has changed since; check there first.",
+        ]
+          .filter(Boolean)
+          .join(" ")}`;
+      }),
+      // Said to the model, and last: a reader sees how a source begins.
+      "(These help beside the authorities. Name each with when, where and its number.)",
+    ],
     helpPath(government, n.need.id),
   );
 /** The help a person's own words ask for, in hand before any model thinks. */
@@ -263,7 +270,34 @@ export function helpWritten(
       .filter(Boolean)
       .join(" ")}`;
   });
-  return `**${textIn(said.need.title, locale)}**\n\n${lines.join("\n")}`;
+  const danger = dangerLine(government, said.need.id, locale);
+  return [danger && `**${danger}**`, `**${textIn(said.need.title, locale)}**`, lines.join("\n")]
+    .filter(Boolean)
+    .join("\n\n");
+}
+
+/** Longer than this, or a question, and the words ask for more than the need they name. */
+const SAID_IN = 90;
+const ASKS =
+  /[?？]|(?<!\p{L})(how|what|when|where|which|who|why|can|do|does|is|are|should|wie|was|wann|wo|wohin|welche\p{L}*|wer|warum|kann|darf|muss|soll|gibt es|comment|quand|où|quel\p{L}*|qui|pourquoi|puis-je|come|quando|dove|quale|chi|perché|posso|как|что|когда|где|куда|кто|почему|можно|можем|могу ли)(?!\p{L})|吗|什么|哪|怎么|ですか|ますか|どこ|어디|어떻게|나요|까요/iu;
+/**
+ * "I'm hungry and have no money" asks nothing that the page does not already answer: whom to go to,
+ * when and where, at once and without a model. Null for a question, which one reads.
+ */
+export function needAnswered(
+  question: string,
+  named: readonly KnownSource[],
+  locale: Locale,
+  government: Government,
+): { text: string; cards: DealingCard[] } | null {
+  if (question.length > SAID_IN || ASKS.test(question) || permitsIn(question).length) return null;
+  const text = helpWritten(question, locale, government);
+  if (!text) return null;
+  const cards = [
+    ...helpCards(question, locale, government),
+    ...cardsOf(dealingsIn(named).slice(0, 2), locale),
+  ];
+  return { text, cards };
 }
 /** The way to it, shown with the answer. */
 export const helpCards = (
@@ -417,7 +451,7 @@ export function writtenOut(
   ];
   return {
     text: text.filter(Boolean).join("\n\n"),
-    cards: dealings.map(({ process, at }) => cardOf(process, locale, at)),
+    cards: cardsOf(dealings, locale),
   };
 }
 
@@ -499,6 +533,27 @@ function cardOf(process: Process, locale: Locale, at: Government): DealingCard {
   };
 }
 
+/** The cards of these dealings, each with the plan that takes a person through it. */
+function cardsOf(
+  dealings: readonly { process: Process; at: Government }[],
+  locale: Locale,
+): DealingCard[] {
+  const plans = (at: Government, id: string, how: "answers" | "beside") =>
+    eventsOf(at)
+      .filter((e) => e[how]?.includes(id))
+      .map((e) => ({
+        href: eventPath(at, e.id),
+        title: textIn(e.title, locale),
+        detail: textIn(e.lead, locale),
+      }));
+  const cards = dealings.flatMap(({ process, at }) => [
+    ...plans(at, process.id, "answers"),
+    cardOf(process, locale, at),
+    ...plans(at, process.id, "beside"),
+  ]);
+  return cards.filter((c, i) => cards.findIndex((x) => x.href === c.href) === i);
+}
+
 /** The dealings an answer rests on, as the cards under it, in the order it names them. */
 export function dealingCards(
   sources: readonly { id: string; href?: string }[],
@@ -506,7 +561,5 @@ export function dealingCards(
   locale: Locale,
 ): DealingCard[] {
   const cited = ids.flatMap((id) => sources.find((s) => s.id === id) ?? []);
-  return dealingsIn(cited)
-    .slice(0, MAX_DEALINGS)
-    .map(({ process, at }) => cardOf(process, locale, at));
+  return cardsOf(dealingsIn(cited).slice(0, MAX_DEALINGS), locale);
 }

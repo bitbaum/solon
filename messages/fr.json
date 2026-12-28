@@ -4121,8 +4121,7 @@
       "business": "Une entreprise, service payant. Personne ne peut payer pour figurer ici.",
       "changed": "Sa page a changé depuis notre lecture. Vérifiez d'abord là-bas.",
       "note": "D'après la page de chaque organisation, lue le {date}. Aucune n'appartient à ce site, sauf mention contraire. Regardez leur page avant de partir : les horaires changent les jours fériés. Une erreur, un oubli ? Écrivez à",
-      "ours": "Fait par les mêmes personnes que ce site.",
-      "danger": "En danger maintenant ? Appelez la police : 117"
+      "ours": "Fait par les mêmes personnes que ce site."
     },
     "elsewhere": "Vous habitez ailleurs ?",
     "state": {

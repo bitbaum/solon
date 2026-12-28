@@ -41,6 +41,7 @@ export const MOVING: LifeEvent = {
       "Beispiel: Wir ziehen am 1. März nach Wiedikon, mit Hund",
     ),
   }),
+  answers: ["move-within", "move-out", "ch-move", "ch-leaving", "move-in", "move-from-abroad"],
   steps: [
     endLease(
       t(

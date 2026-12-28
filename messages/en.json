@@ -4121,8 +4121,7 @@
       "business": "A business, for a fee. Nobody can pay to be listed here.",
       "changed": "Its page has changed since we read it. Please check there first.",
       "note": "From each organisation's own page, read on {date}. None of them belongs to this site, except where it says so. Before you set out, look at their page: hours change on holidays. Something wrong or missing? Write to",
-      "ours": "Made by the people who make this site.",
-      "danger": "In danger now? Call the police: 117"
+      "ours": "Made by the people who make this site."
     },
     "elsewhere": "Do you live somewhere else?",
     "state": {
