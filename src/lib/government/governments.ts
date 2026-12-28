@@ -5,9 +5,10 @@
  * the reader is in, so the way back leads to where they came from.
  */
 import { GOVERNMENTS, type Government } from "@/lib/config/services/governments";
+import type { LifeEvent } from "@/lib/config/services/life-event";
 import type { Process, Topic } from "@/lib/config/services/process";
 import { textIn } from "@/lib/config/services/types";
-import { TOPICS, type LifeEvent } from "@/lib/config/services/zurich/processes";
+import { TOPICS } from "@/lib/config/services/zurich/processes";
 
 export { GOVERNMENTS, type Government };
 

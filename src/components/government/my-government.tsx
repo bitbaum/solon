@@ -22,6 +22,7 @@ import {
 import type { LetterWriter } from "@/lib/law/amend/letter";
 import { download } from "./download";
 import OfficeLetter from "./office-letter";
+import PlanRows from "./plan-rows";
 
 const FIELDS = [
   ["name", "name"],
@@ -165,6 +166,11 @@ export default function MyGovernment() {
   const heading = "headline text-2xl text-fg-primary";
   return (
     <div className="max-w-3xl space-y-10" data-my-government>
+      {file.plans.length > 0 && (
+        <div className="space-y-3">
+          <PlanRows plans={file.plans} />
+        </div>
+      )}
       <section className="space-y-4" aria-labelledby="mine-cases">
         <h2 id="mine-cases" className={heading}>
           {t("cases")}
@@ -186,7 +192,7 @@ export default function MyGovernment() {
         <p className="text-sm text-fg-secondary">{t("detailsLead")}</p>
         <Details key={file.writer ? "saved" : "new"} saved={file.writer} />
       </section>
-      {(file.writer || file.cases.length > 0) && (
+      {(file.writer || file.cases.length > 0 || file.plans.length > 0) && (
         <section className="space-y-2 text-sm text-fg-secondary">
           <p>{t("onDevice")}</p>
           <button type="button" className="btn-secondary min-h-11" onClick={forgetFile}>

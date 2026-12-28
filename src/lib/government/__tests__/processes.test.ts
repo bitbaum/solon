@@ -6,7 +6,14 @@ import {
   SERVICE_OFFICES,
 } from "@/lib/config/services/zurich/profiles";
 import type { TaskText } from "@/lib/config/services/types";
-import { eventsWith, GOVERNMENTS, processesByTopic, dealingsOf, ZURICH } from "../governments";
+import {
+  eventsWith,
+  GOVERNMENTS,
+  processesByTopic,
+  processIn,
+  dealingsOf,
+  ZURICH,
+} from "../governments";
 import {
   officeBySlug,
   officeOf,
@@ -57,17 +64,39 @@ describe("the processes written out", () => {
 });
 
 describe("life events", () => {
-  it("lead only to processes that exist, and say something at each step", () => {
+  const EVERY = GOVERNMENTS.flatMap((g) => (g.events ?? []).map((e) => [g, e] as const));
+
+  it("lead only to dealings that hold in the place, and say something at each step", () => {
     expect(EVENTS.length).toBe(10);
-    const ids = new Set(PROCESSES.map((p) => p.id));
-    for (const event of EVENTS) {
+    for (const [g, event] of EVERY) {
       expect(both(event.title) && both(event.lead)).toBe(true);
       for (const s of event.steps) {
-        expect(both(s.when)).toBe(true);
-        expect(s.process ? ids.has(s.process) : Boolean(s.note && both(s.note))).toBe(true);
+        for (const text of [s.when, s.note, s.title, ...(s.bring ?? [])])
+          if (text) expect(both(text), `${g.id} ${text.en}`).toBe(true);
+        if (s.process) expect(processIn(g, s.process), `${g.id} ${s.process}`).not.toBeNull();
+        else expect(Boolean(s.note), `${g.id} ${s.when.en}`).toBe(true);
       }
     }
     expect(eventsWith(ZURICH, "kindergarten").map((e) => e.id)).toContain("having-a-baby");
+  });
+
+  it("ask only what a step depends on, and depend only on what is asked", () => {
+    for (const [g, event] of EVERY) {
+      const named = event.steps.map((s) => s.id ?? s.process);
+      if (event.plan) expect(new Set(named).size, `${g.id}/${event.id}`).toBe(named.length);
+      const options = (event.plan?.questions ?? []).flatMap((q) =>
+        q.options.map((o) => `${q.id}=${o.id}`),
+      );
+      const used = event.steps.flatMap((s) =>
+        Object.entries(s.if ?? {}).flatMap(([q, wanted]) => wanted.map((o) => `${q}=${o}`)),
+      );
+      expect(used.filter((u) => !options.includes(u))).toEqual([]);
+      for (const q of event.plan?.questions ?? [])
+        expect(
+          used.some((u) => u.startsWith(`${q.id}=`)),
+          q.id,
+        ).toBe(true);
+    }
   });
 });
 

@@ -3906,7 +3906,8 @@
       "remember": "Mémoriser mon nom et mon adresse sur cet appareil",
       "example": "Exemple : ai-je besoin d'un permis ?",
       "byHand": "Rédiger moi-même",
-      "gaps": "Complétez les endroits marqués … avant de l'envoyer."
+      "gaps": "Complétez les endroits marqués … avant de l'envoyer.",
+      "to": "À : nom et adresse, une ligne chacun"
     },
     "life": "Que se passe-t-il ?",
     "all": "Tout, étape par étape",
@@ -3968,7 +3969,9 @@
       "reopen": "Toujours en attente",
       "remove": "Retirer",
       "onDevice": "Tout cela se trouve uniquement dans ce navigateur. Effacer les données du navigateur le supprime, et aucun autre appareil ne l'a.",
-      "forget": "Tout supprimer ici"
+      "forget": "Tout supprimer ici",
+      "next": "Prochaine étape : {step}.",
+      "nextBy": "Jusqu'au {date}."
     },
     "notOfficialShort": "Ce site n'est pas une autorité. Les pages des services sont liées à chaque étape.",
     "say": {
@@ -4013,6 +4016,34 @@
       "note": "Les clauses suivent les art. 60 à 79 du Code civil. Les noms sont insérés sur votre appareil et ne sont pas envoyés. Pour une organisation d'utilité publique qui doit être exonérée d'impôt, ou qui a du personnel ou beaucoup d'argent, faites-les vérifier."
     },
     "askNote": "Écrivez comme vous le diriez, dans n'importe quelle langue, dites-le à voix haute, ou photographiez une lettre. Une IA gratuite le lit et répond à partir de ces pages. Laissez de côté les noms et les numéros que vous préférez ne pas partager.",
-    "browseHint": "Tout ce que la ville elle-même accepte en ligne, par sujet"
+    "browseHint": "Tout ce que la ville elle-même accepte en ligne, par sujet",
+    "plan": {
+      "yours": "Vos réponses",
+      "change": "Modifier : « c'est le 5 mars, et nous avons un chien »",
+      "steps": "Vos démarches",
+      "next": "Prochaine étape : {step}.",
+      "progress": "{done} sur {all} faites",
+      "open": "Pour votre liste exacte, répondez encore : {questions}",
+      "by": "Jusqu'au {date}",
+      "from": "Dès le {date}",
+      "between": "Du {from} au {by}",
+      "late": "En retard :",
+      "done": "Fait",
+      "doneWith": "Fait : {step}",
+      "bring": "À préparer",
+      "letter": "La lettre, prête à envoyer",
+      "calendar": "Mettre toutes les dates dans mon agenda",
+      "details": "Vos données, à copier dans tout formulaire",
+      "detailsHint": "Ancienne et nouvelle adresse, jour du déménagement",
+      "oldAddress": "Adresse actuelle",
+      "newAddress": "Nouvelle adresse",
+      "newOne": "Nouvelle adresse : {field}",
+      "addMine": "Ajouter votre nom et votre adresse actuelle",
+      "changeMine": "Modifier votre nom et votre adresse actuelle",
+      "copy": "Copier",
+      "copied": "Copié",
+      "onDevice": "Vos réponses restent sur cet appareil. Rien n'est envoyé d'ici à un office : vous vérifiez tout et l'envoyez vous-même.",
+      "restart": "Recommencer"
+    }
   }
 }

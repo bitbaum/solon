@@ -66,6 +66,14 @@
     "ja": "バーやレストランの場合：店の責任者に電話してください。警察は、その夜の営業を中止させることができます。",
     "ko": "술집이나 식당: 운영자에게 전화하세요. 경찰은 그날 밤 영업을 중단시킬 수 있습니다."
   },
+  "A car or a driving licence": {
+    "fr": "Une voiture ou un permis de conduire",
+    "it": "Un'auto o una licenza di condurre",
+    "ru": "Машина или водительские права",
+    "zh": "汽车或驾照",
+    "ja": "車または運転免許",
+    "ko": "자동차 또는 운전면허"
+  },
   "A card or TWINT": {
     "fr": "Une carte ou TWINT",
     "it": "Una carta o TWINT",
@@ -89,6 +97,14 @@
     "zh": "涉及金钱、邻里或遗产的纠纷",
     "ja": "お金、近隣、相続をめぐる争い",
     "ko": "돈, 이웃 또는 상속을 둘러싼 분쟁"
+  },
+  "A dog": {
+    "fr": "Un chien",
+    "it": "Un cane",
+    "ru": "Собака",
+    "zh": "狗",
+    "ja": "犬",
+    "ko": "개"
   },
   "A few weeks to about three months": {
     "fr": "De quelques semaines à environ trois mois",
@@ -450,6 +466,14 @@
     "zh": "动物保护和动物疫病，以及咬过人的狗。",
     "ja": "動物保護と動物の感染症、人をかんだ犬の対応。",
     "ko": "동물 보호와 가축 전염병, 사람이나 동물을 문 개."
+  },
+  "Another country": {
+    "fr": "Autre pays",
+    "it": "Altro Paese",
+    "ru": "Другая страна",
+    "zh": "其他国家",
+    "ja": "その他の国",
+    "ko": "다른 나라"
   },
   "Answer the canton's questions online: they tell you whether you may, and which permit you need.": {
     "fr": "Répondez en ligne aux questions du canton : elles vous indiquent si vous le pouvez et quel permis il vous faut.",
@@ -1340,6 +1364,14 @@
     "ja": "犬と一緒に義務の講習を受けてください。",
     "ko": "개와 함께 의무 교육 과정을 이수하세요."
   },
+  "Away from Zürich": {
+    "fr": "Quitter Zurich",
+    "it": "Via da Zurigo",
+    "ru": "Из Цюриха",
+    "zh": "搬离苏黎世",
+    "ja": "チューリッヒから転出",
+    "ko": "취리히를 떠남"
+  },
   "B or L, from the EU or EFTA": {
     "fr": "B ou L, de l'UE ou de l'AELE",
     "it": "B o L, dall'UE o dall'AELS",
@@ -1853,6 +1885,14 @@
     "zh": "儿童托管：补助和信息",
     "ja": "保育：補助金と情報",
     "ko": "보육: 지원금과 정보"
+  },
+  "Children": {
+    "fr": "Enfants",
+    "it": "Figli",
+    "ru": "Дети",
+    "zh": "孩子",
+    "ja": "子ども",
+    "ko": "아이"
   },
   "Children and young people: call or write to 147, day and night, free and confidential.": {
     "fr": "Enfants et jeunes : appelez le 147 ou écrivez-y, jour et nuit, gratuitement et en toute confidentialité.",
@@ -2374,6 +2414,14 @@
     "ja": "EU・EFTA国籍の方",
     "ko": "EU 및 EFTA 국민"
   },
+  "EU or EFTA": {
+    "fr": "UE ou AELE",
+    "it": "UE o AELS",
+    "ru": "ЕС или ЕАСТ",
+    "zh": "欧盟或欧洲自由贸易联盟",
+    "ja": "EUまたはEFTA",
+    "ko": "EU 또는 EFTA"
+  },
   "EUR 85.15 one-off registration fee (adjusted yearly for inflation; amount as stated on 2026-12-01). Invoiced by e-mail; cash payment is not possible.": {
     "de": "Einmalige Eintragungsgebühr von EUR 85.15 (jährlich der Teuerung angepasst; Betrag wie am 2026-12-01 angegeben). Rechnung per E-Mail; Barzahlung ist nicht möglich.",
     "fr": "EUR 85.15 d'émolument d'inscription unique (adapté chaque année à l'inflation ; montant indiqué au 01.12.2026). Facturé par e-mail ; le paiement en espèces n'est pas possible.",
@@ -2464,6 +2512,14 @@
     "zh": "居住在本州、已收到解雇通知、已提出辞职或全部或部分失业的雇员。",
     "ja": "州内に住み、解雇の通知を受けた、自分から退職を申し出た、または全部もしくは一部の仕事を失っている会社員。",
     "ko": "칸톤에 사는 직장인으로, 해고 통지를 받았거나 스스로 사직을 통지했거나 전부 또는 일부 실업 상태인 사람."
+  },
+  "Ended, or none": {
+    "fr": "Résilié, ou aucun",
+    "it": "Disdetto, o nessuno",
+    "ru": "Расторгнут или его нет",
+    "zh": "已解约或没有",
+    "ja": "解約済み、またはなし",
+    "ko": "해지했거나 없음"
   },
   "Energy, public transport and water": {
     "fr": "Énergie, transports publics et eau",
@@ -2608,6 +2664,14 @@
     "zh": "所有材料至少两份：一份给调解机构，另外每个对方当事人各一份",
     "ja": "すべて少なくとも二部：役所用に一式、相手方ごとに一式",
     "ko": "모든 서류를 최소 두 부씩: 사무소용 한 부, 상대방 한 명당 한 부"
+  },
+  "Example: we move to Wiedikon on 1 March, with a dog": {
+    "fr": "Exemple : nous déménageons à Wiedikon le 1er mars, avec un chien",
+    "it": "Esempio: traslochiamo a Wiedikon il 1° marzo, con un cane",
+    "ru": "Пример: мы переезжаем в Видикон 1 марта, с собакой",
+    "zh": "例如：我们3月1日搬到Wiedikon，带一只狗",
+    "ja": "例：3月1日に犬とWiedikonへ引っ越します",
+    "ko": "예: 3월 1일에 개와 함께 Wiedikon으로 이사해요"
   },
   "Exchanging a foreign driving licence": {
     "fr": "Échanger un permis de conduire étranger",
@@ -4181,6 +4245,14 @@
     "ja": "国外からの転入（アムステルダム市）",
     "ko": "해외에서 전입(암스테르담시)"
   },
+  "Moving house": {
+    "fr": "Déménager",
+    "it": "Traslocare",
+    "ru": "Переезд",
+    "zh": "搬家",
+    "ja": "引っ越し",
+    "ko": "이사"
+  },
   "Moving to Zürich": {
     "fr": "S'installer à Zurich",
     "it": "Trasferirsi a Zurigo",
@@ -4359,6 +4431,14 @@
     "zh": "夜间噪音",
     "ja": "夜間の騒音",
     "ko": "야간 소음"
+  },
+  "None of these": {
+    "fr": "Rien de tout cela",
+    "it": "Niente di questo",
+    "ru": "Ничего из этого",
+    "zh": "以上都没有",
+    "ja": "どれもない",
+    "ko": "해당 없음"
   },
   "Not for divorce, child maintenance, tenancy or insults: those go elsewhere.": {
     "fr": "Pas pour le divorce, les contributions d'entretien pour enfant, le bail ou les injures : ces affaires relèvent d'autres instances.",
@@ -6360,6 +6440,14 @@
     "ja": "手順ごとの説明",
     "ko": "단계별 안내"
   },
+  "Still to be ended": {
+    "fr": "Encore à résilier",
+    "it": "Ancora da disdire",
+    "ru": "Ещё нужно расторгнуть",
+    "zh": "尚未解约",
+    "ja": "まだ解約していない",
+    "ko": "아직 해지 전"
+  },
   "Streets, parks, waste and surveying.": {
     "fr": "Rues, parcs, déchets et mensuration.",
     "it": "Strade, parchi, rifiuti e misurazione ufficiale.",
@@ -6504,6 +6592,14 @@
     "zh": "可持续发展与能源转型、绿地与户外游戏、水务、文化遗产、食品战略、垃圾处理",
     "ja": "持続可能性とエネルギー転換、緑地と屋外遊び、水、文化遺産、食料戦略、廃棄物",
     "ko": "지속가능성과 에너지 전환, 녹지와 야외 놀이, 물, 문화유산, 식품 전략, 폐기물"
+  },
+  "Swiss": {
+    "fr": "Suisse",
+    "it": "Svizzero",
+    "ru": "Швейцария",
+    "zh": "瑞士",
+    "ja": "スイス",
+    "ko": "스위스"
   },
   "Swiss citizens aged 18 or over who live in the city. Foreigners cannot vote here, whatever their residence permit; a petition is open to everyone.": {
     "fr": "Les citoyennes et citoyens suisses de 18 ans ou plus habitant dans la ville. Les étrangers ne peuvent pas voter ici, quel que soit leur permis de séjour ; la pétition est ouverte à tous.",
@@ -7374,6 +7470,22 @@
     "ja": "期間、手数料、計算ツール",
     "ko": "처리 기간, 수수료, 계산기"
   },
+  "To Zürich, from abroad": {
+    "fr": "Vers Zurich, de l'étranger",
+    "it": "A Zurigo, dall'estero",
+    "ru": "В Цюрих из-за границы",
+    "zh": "从国外搬到苏黎世",
+    "ja": "国外からチューリッヒへ",
+    "ko": "외국에서 취리히로"
+  },
+  "To Zürich, from elsewhere in Switzerland": {
+    "fr": "Vers Zurich, d'ailleurs en Suisse",
+    "it": "A Zurigo, da altrove in Svizzera",
+    "ru": "В Цюрих из другого места в Швейцарии",
+    "zh": "从瑞士其他地方搬到苏黎世",
+    "ja": "スイスの他の場所からチューリッヒへ",
+    "ko": "스위스 다른 곳에서 취리히로"
+  },
   "To offer your home to tourists you need a registration number, which must appear in every listing, and a holiday rental permit. You may rent for at most 30 nights per calendar year (the city can set 15 or 0 nights in designated areas), and must report each rental's nights electronically to the city in advance. The number, the report and the permit are applied for through the city's electronic form.": {
     "de": "Um Ihre Wohnung an Touristinnen und Touristen anzubieten, brauchen Sie eine Registrierungsnummer, die in jedem Inserat stehen muss, und eine Bewilligung für die Ferienvermietung. Sie dürfen höchstens 30 Nächte pro Kalenderjahr vermieten (in bestimmten Gebieten kann die Stadt 15 oder 0 Nächte festlegen) und müssen die Nächte jeder Vermietung im Voraus elektronisch der Stadt melden. Nummer, Meldung und Bewilligung werden über das elektronische Formular der Stadt beantragt.",
     "fr": "Pour proposer votre logement à des touristes, il vous faut un numéro d'enregistrement, qui doit figurer dans chaque annonce, et une autorisation de location de vacances. Vous pouvez louer au maximum 30 nuits par année civile (la ville peut fixer 15 ou 0 nuits dans des zones désignées), et vous devez annoncer à l'avance à la ville, par voie électronique, les nuits de chaque location. Le numéro, l'annonce et l'autorisation se demandent au moyen du formulaire électronique de la ville.",
@@ -7666,6 +7778,14 @@
     "ja": "2027年1月1日から変わること",
     "ko": "2027년 1월 1일에 달라지는 것"
   },
+  "What comes with you?": {
+    "fr": "Qui ou quoi vous accompagne ?",
+    "it": "Chi o cosa viene con Lei?",
+    "ru": "Что или кто переезжает с вами?",
+    "zh": "谁或什么与您一起搬？",
+    "ja": "一緒に移るものは？",
+    "ko": "무엇이 함께 가나요?"
+  },
   "What helps, for you and those around you": {
     "fr": "Ce qui aide, pour vous et votre entourage",
     "it": "Cosa aiuta, per Lei e per chi Le sta vicino",
@@ -7722,6 +7842,14 @@
     "ja": "故人の希望についてわかっていること：土葬か火葬か、場所、葬儀の内容",
     "ko": "고인의 뜻에 대해 알고 있는 것: 매장 또는 화장, 장소, 의식"
   },
+  "When do you move?": {
+    "fr": "Quand déménagez-vous ?",
+    "it": "Quando trasloca?",
+    "ru": "Когда вы переезжаете?",
+    "zh": "您何时搬家？",
+    "ja": "いつ引っ越しますか？",
+    "ko": "언제 이사하세요?"
+  },
   "When someone dies": {
     "fr": "Lors d'un décès",
     "it": "Quando qualcuno muore",
@@ -7753,6 +7881,22 @@
     "zh": "租户与房东之间的每起纠纷都从这里开始：租金、解约、缺陷。它免费寻求达成协议。",
     "ja": "借主と貸主の争いは、家賃、解約、不具合のいずれも、ここから始まります。無料で合意を目指します。",
     "ko": "임차인과 임대인의 모든 분쟁이 시작되는 곳입니다: 임대료, 해지, 하자. 무료로 합의를 모색합니다."
+  },
+  "Which move is it?": {
+    "fr": "De quel déménagement s'agit-il ?",
+    "it": "Di quale trasloco si tratta?",
+    "ru": "Какой это переезд?",
+    "zh": "是哪种搬家？",
+    "ja": "どの引っ越しですか？",
+    "ko": "어떤 이사인가요?"
+  },
+  "Which passport do you have?": {
+    "fr": "Quel passeport avez-vous ?",
+    "it": "Quale passaporto ha?",
+    "ru": "Какой у вас паспорт?",
+    "zh": "您持哪国护照？",
+    "ja": "どの国のパスポートをお持ちですか？",
+    "ko": "어느 나라 여권을 가지고 계세요?"
   },
   "While you are well": {
     "fr": "Tant que vous allez bien",
@@ -7962,6 +8106,22 @@
     "zh": "抵达后 5 天内。如果您正在等待居留许可，则不受这 5 天的限制。",
     "ja": "到着から5日以内。滞在許可を待っている場合、この5日の期限は適用されません。",
     "ko": "도착 후 5일 이내. 체류 허가를 기다리는 중이라면 이 5일 기한은 적용되지 않습니다."
+  },
+  "Within Zürich": {
+    "fr": "Dans Zurich",
+    "it": "Dentro Zurigo",
+    "ru": "Внутри Цюриха",
+    "zh": "苏黎世市内",
+    "ja": "チューリッヒ市内",
+    "ko": "취리히 안에서"
+  },
+  "Within Zürich, to Zürich or away: your steps in order, with the dates, papers and letters.": {
+    "fr": "Dans Zurich, vers Zurich ou ailleurs : vos démarches dans l'ordre, avec les dates, les papiers et les lettres.",
+    "it": "Dentro Zurigo, verso Zurigo o altrove: i Suoi passi in ordine, con date, documenti e lettere.",
+    "ru": "По Цюриху, в Цюрих или из него: ваши шаги по порядку, с датами, документами и письмами.",
+    "zh": "在苏黎世市内搬家、搬来或搬离：按顺序列出您的步骤，附日期、材料和信件。",
+    "ja": "チューリッヒ市内、市へ、または市外への引っ越し：手順を順番に、日付・書類・手紙つきで。",
+    "ko": "취리히 안에서, 취리히로, 또는 취리히 밖으로: 할 일을 순서대로, 날짜와 서류, 편지까지."
   },
   "Within five years, 12 months for children over 12": {
     "fr": "Dans les cinq ans, 12 mois pour les enfants de plus de 12 ans",
@@ -8291,6 +8451,14 @@
     "zh": "房东向您发出解约通知",
     "ja": "貸主から解約を通知された",
     "ko": "집주인이 해지를 통지했을 때"
+  },
+  "Your old lease?": {
+    "fr": "Votre ancien bail ?",
+    "it": "Il Suo vecchio contratto d'affitto?",
+    "ru": "Ваш старый договор аренды?",
+    "zh": "您原来的租约？",
+    "ja": "今の賃貸契約は？",
+    "ko": "기존 임대 계약은?"
   },
   "Your reference or AHV number": {
     "fr": "Votre numéro de référence ou AVS",

@@ -343,6 +343,8 @@ a native speaker; their essays stay pending, as for every language.
   level above; `covers` names the general ones it tells for itself. A new canton or city is only what differs
   there. Facts come from the office's own page, with the day it was read (`readOn`). Texts are in English and the
   languages of the place itself.
+- A life event becomes the reader's own dated plan by giving it a `plan` and its steps `if` and `due`
+  (`config/services/life-event.ts`); a new commune adds steps as data and no code (Vaduz: `liechtenstein/vaduz.ts`).
 - `data/government/watch.json` says which offices' pages no longer state what a dealing does (`lost`, `gone`);
   a weekly job fills it, and the dealing's own page warns its reader. Before other work on `/government`, read
   those sources again, correct the texts, then `pnpm run government:check --only <ids>`. Still right but worded

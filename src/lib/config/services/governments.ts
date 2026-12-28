@@ -9,14 +9,16 @@
  * here; until it is written, its people have what holds in the whole country.
  */
 import { LIFE, LIFE_OFFICES } from "./liechtenstein/life";
+import { VADUZ_EVENTS, VADUZ_OFFICES, VADUZ_OWN } from "./liechtenstein/vaduz";
 import { WORK, WORK_OFFICES } from "./liechtenstein/work";
+import type { LifeEvent } from "./life-event";
 import type { Process } from "./process";
 import { EVERYWHERE } from "./switzerland/everywhere";
 import { FEDERAL, FEDERAL_OFFICES } from "./switzerland/federal";
 import { VIOLENCE } from "./switzerland/violence";
 import type { TaskText } from "./types";
 import type { Office } from "./zurich/parse";
-import { EVENTS, PROCESSES, type LifeEvent } from "./zurich/processes";
+import { EVENTS, PROCESSES } from "./zurich/processes";
 import { CANTON_IDS, SWISS_IDS } from "./zurich/processes/levels";
 
 export interface Government {
@@ -188,6 +190,47 @@ export const GOVERNMENTS: readonly Government[] = [
     help: { crisis: "crisis", violence: "ch-violence" },
   },
   {
+    id: "vaduz",
+    path: "liechtenstein/oberland/vaduz",
+    level: "city",
+    within: "liechtenstein",
+    place: {
+      en: "Vaduz",
+      de: "Vaduz",
+      ru: "Вадуц",
+      zh: "瓦杜兹",
+      ja: "ファドゥーツ",
+      ko: "파두츠",
+    },
+    name: {
+      en: "Commune of Vaduz",
+      de: "Gemeinde Vaduz",
+      fr: "Commune de Vaduz",
+      it: "Comune di Vaduz",
+      ru: "Община Вадуц",
+      zh: "瓦杜兹市镇",
+      ja: "ファドゥーツ自治体",
+      ko: "파두츠 자치단체",
+    },
+    hint: {
+      en: "The commune and the country together",
+      de: "Gemeinde und Land zusammen",
+      fr: "La commune et le pays ensemble",
+      it: "Il Comune e il Paese insieme",
+      ru: "Община и страна вместе",
+      zh: "市镇和国家合在一处",
+      ja: "自治体と国をまとめて",
+      ko: "자치단체와 나라를 한곳에",
+    },
+    processes: VADUZ_OWN,
+    covers: ["li-move"],
+    events: VADUZ_EVENTS,
+    offices: VADUZ_OFFICES,
+    readOn: "2026-12-28",
+    named: /vaduz|вадуц|瓦杜兹|ファドゥーツ|파두츠/iu,
+    help: { crisis: "li-emergency", violence: "li-emergency" },
+  },
+  {
     id: "liechtenstein",
     path: "liechtenstein",
     level: "country",
@@ -221,7 +264,7 @@ export const GOVERNMENTS: readonly Government[] = [
     offices: [...LIFE_OFFICES, ...WORK_OFFICES],
     readOn: "2026-12-26",
     named:
-      /liechtenstein|лихтенштейн|列支敦士登|リヒテンシュタイン|리히텐슈타인|\b(vaduz|schaan|balzers|triesen(berg)?|eschen|mauren|planken|gamprin|ruggell|schellenberg)\b/iu,
+      /liechtenstein|лихтенштейн|列支敦士登|リヒテンシュタイン|리히텐슈타인|\b(schaan|balzers|triesen(berg)?|eschen|mauren|planken|gamprin|ruggell|schellenberg)\b/iu,
     help: { crisis: "li-emergency", violence: "li-emergency" },
   },
 ];

@@ -5,12 +5,13 @@ import { firstToAnswer } from "@/lib/chat/first-to-answer";
 import { chainFor } from "@/lib/chat/model-choice";
 import { checkAssistantRequest, clientIp } from "@/lib/chat/rate-limit";
 import { FORMS } from "@/lib/government/forms";
+import { PLAN_FORMS } from "@/lib/government/plan-view";
 
 export const maxDuration = 60;
 const CALL_MS = 25_000;
 
 const fill = createFormAssistHandler({
-  targets: FORMS,
+  targets: [...FORMS, ...PLAN_FORMS],
   authorize: async (request) => {
     if (request.headers.get("origin") !== selfOriginOf(request))
       return { ok: false, status: 403, error: "Request origin was not recognized." };
@@ -41,7 +42,7 @@ const fill = createFormAssistHandler({
   },
 });
 
-/** What a person said, as the fields of a letter or an association (forms.ts). Nothing is kept. */
+/** What a person said, as the fields of a letter, an association (forms.ts) or a plan (plan-view.ts). Nothing is kept. */
 export async function POST(req: Request): Promise<Response> {
   const read = await readJsonBounded(req, 24_000);
   if (!read.ok) return Response.json({ ok: false, error: "That is too long." }, { status: 400 });

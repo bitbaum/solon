@@ -3906,7 +3906,8 @@
       "remember": "Remember my name and address on this device",
       "example": "Example: do I need a permit?",
       "byHand": "Write it myself",
-      "gaps": "Fill in the places marked … before you send it."
+      "gaps": "Fill in the places marked … before you send it.",
+      "to": "To: name and address, one line each"
     },
     "life": "What is happening?",
     "all": "Everything, step by step",
@@ -3968,7 +3969,9 @@
       "reopen": "Still open",
       "remove": "Remove",
       "onDevice": "All of this is only in this browser. Clearing the browser's data deletes it, and no other device has it.",
-      "forget": "Delete everything here"
+      "forget": "Delete everything here",
+      "next": "Next: {step}.",
+      "nextBy": "By {date}."
     },
     "notOfficialShort": "This site is not an authority. The offices' own pages are linked on each step.",
     "say": {
@@ -4013,6 +4016,34 @@
       "note": "The clauses follow Art. 60 to 79 of the Civil Code. Names are put in on your device and are not sent. For a charity that is to be tax-exempt, or one with staff or a lot of money, have them checked."
     },
     "askNote": "Write it as you would say it, in any language, speak it, or photograph a letter. A free AI reads it and answers from these pages. Leave out names and numbers you would rather not share.",
-    "browseHint": "Everything the city itself takes online, by subject"
+    "browseHint": "Everything the city itself takes online, by subject",
+    "plan": {
+      "yours": "Your answers",
+      "change": "Change it: “it's 5 March, and we have a dog”",
+      "steps": "Your steps",
+      "next": "Next: {step}.",
+      "progress": "{done} of {all} done",
+      "open": "Answer these for your exact list: {questions}",
+      "by": "By {date}",
+      "from": "From {date}",
+      "between": "From {from} to {by}",
+      "late": "Overdue:",
+      "done": "Done",
+      "doneWith": "Done: {step}",
+      "bring": "What to have ready",
+      "letter": "The letter, ready to send",
+      "calendar": "Put all dates in my calendar",
+      "details": "Your details, to copy into any form",
+      "detailsHint": "Old and new address, day of the move",
+      "oldAddress": "Address now",
+      "newAddress": "New address",
+      "newOne": "New address: {field}",
+      "addMine": "Add your name and present address",
+      "changeMine": "Change your name and present address",
+      "copy": "Copy",
+      "copied": "Copied",
+      "onDevice": "Your answers stay on this device. Nothing goes to an office from here: you check everything and send it yourself.",
+      "restart": "Start over"
+    }
   }
 }

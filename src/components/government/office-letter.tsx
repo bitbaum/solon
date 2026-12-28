@@ -25,12 +25,16 @@ export default function OfficeLetter({
   email,
   about = "",
   message = "",
+  ready = false,
 }: {
-  recipient: string[];
+  /** Empty where only the reader knows it, such as their landlord: then they type it. */
+  recipient: readonly string[];
   email: string | null;
   /** The subject and message to start from. */
   about?: string;
   message?: string;
+  /** The message is whole and holds the reader's addresses, so no model is asked to change it. */
+  ready?: boolean;
 }) {
   const t = useTranslations("Government.write");
   const file = useFileText();
@@ -47,15 +51,22 @@ export default function OfficeLetter({
   const subject = form.text("subject");
   const text = form.text("text");
   const [byHand, setByHand] = useState(false);
+  const [to, setTo] = useState("");
+  const addressee = useMemo(
+    () => (recipient.length > 0 ? recipient : to.split("\n").filter((l) => l.trim())),
+    [recipient, to],
+  );
   const open = byHand || Boolean(text);
   const [said, setSaid] = useState<"copied" | "failed" | null>(null);
   const letter = useMemo(
-    () => officeLetter({ recipient, writer, subject, text, day: today() }),
-    [recipient, writer, subject, text],
+    () => officeLetter({ recipient: addressee, writer, subject, text, day: today() }),
+    [addressee, writer, subject, text],
   );
-  const ready = Boolean(subject.trim() && text.trim());
+  const written = Boolean(subject.trim() && text.trim());
   const complete =
-    ready && Boolean(writer.name.trim() && writer.street.trim() && writer.town.trim());
+    written &&
+    addressee.length > 0 &&
+    Boolean(writer.name.trim() && writer.street.trim() && writer.town.trim());
 
   async function toPdf() {
     setSaid(null);
@@ -92,7 +103,7 @@ export default function OfficeLetter({
 
   return (
     <div className="space-y-4" data-office-letter>
-      <SayIt form={form} filled={Boolean(text)} placeholder={t("example")} />
+      {!ready && <SayIt form={form} filled={Boolean(text)} placeholder={t("example")} />}
       {!open && (
         <button
           type="button"
@@ -104,6 +115,18 @@ export default function OfficeLetter({
       )}
       {open && (
         <>
+          {recipient.length === 0 && (
+            <label className="flex flex-col gap-1 text-sm text-fg-secondary">
+              {t("to")}
+              <textarea
+                value={to}
+                onChange={(e) => setTo(e.target.value)}
+                rows={3}
+                maxLength={400}
+                className="field"
+              />
+            </label>
+          )}
           <label className="flex flex-col gap-1 text-sm text-fg-secondary">
             {t("subject")}
             <input
@@ -155,12 +178,12 @@ export default function OfficeLetter({
             <button
               type="button"
               onClick={copy}
-              disabled={!ready}
+              disabled={!written}
               className="btn-secondary min-h-11"
             >
               {t("copy")}
             </button>
-            {email && ready && (
+            {email && written && (
               <a href={mailtoFor(email, subject, letter)} className="btn-secondary min-h-11">
                 {t("mail")}
               </a>

@@ -91,3 +91,20 @@ each says whose it is. So a dog in Zürich is the city's, a driving test the can
   act for it, as at customs.
 - `/government` asks "Where do you live?". The assistant answers for the place of the page, or for the one the
   question names.
+
+## A life event as the reader's own plan (2026-12-28)
+
+A list of what moving house involves still left the work to the reader: which of it is mine, by when, and what do I
+write. An event with a `plan` (`src/lib/config/services/life-event.ts`) asks a few questions and works that out.
+
+- **The engine knows no place and no event** (`src/lib/government/plan.ts`, pure, run in the browser). A step says for
+  whom it is (`if`) and when (`due`, in days or months from the reader's day). Dates, order, what is overdue, what is
+  next, the calendar and the gaps in a letter follow from that.
+- **Another commune is only its own steps.** The questions, the letters and the steps no office is part of are shared
+  (`config/services/moving.ts`); Zürich's are in `zurich/moving.ts`, Vaduz's in `liechtenstein/vaduz.ts`.
+- **Only an answer rules a step out.** Whoever has said nothing sees every step, so nothing is hidden by a guess.
+- **Said once.** The questions are themselves the fields of the form a model fills from a sentence; it can choose
+  only among their options. Name and address are not among them. All answers stay in the reader's file on the device.
+- **It speaks up first**: the next step of each plan is at the top of the place's page and of the reader's file.
+- **Nothing is submitted.** The reader checks and sends. Offices' forms are opened on the offices' own sites, with
+  the reader's details ready to copy.

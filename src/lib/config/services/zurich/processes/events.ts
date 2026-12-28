@@ -1,73 +1,10 @@
-/**
- * What happens in a life, and every dealing with the authorities it brings,
- * in order. A step is one of the processes with when to do it, or a sentence
- * of its own where no office is involved.
- */
-import type { TaskText } from "../../types";
+/** What happens in a life in Zürich, and every dealing with the authorities it brings (../../life-event.ts). */
+import { say, step, type LifeEvent } from "../../life-event";
+import { MOVING } from "../moving";
 import { t } from "./shape";
 
-export interface EventStep {
-  when: TaskText;
-  /** The id of a process (index.ts). */
-  process?: string;
-  /** Why it matters here, or the step itself when it is no process. */
-  note?: TaskText;
-}
-export interface LifeEvent {
-  id: string;
-  title: TaskText;
-  lead: TaskText;
-  steps: readonly EventStep[];
-}
-
-const step = (when: TaskText, process: string, note?: TaskText): EventStep => ({
-  when,
-  process,
-  ...(note && { note }),
-});
-const say = (when: TaskText, note: TaskText): EventStep => ({ when, note });
-
 export const EVENTS: readonly LifeEvent[] = [
-  {
-    id: "moving-here",
-    title: t("Moving to Zürich", "Nach Zürich ziehen"),
-    lead: t(
-      "From abroad or from another commune: the first year, in order.",
-      "Aus dem Ausland oder einer anderen Gemeinde: das erste Jahr der Reihe nach.",
-    ),
-    steps: [
-      step(
-        t("Within 14 days, from abroad", "Innert 14 Tagen, aus dem Ausland"),
-        "move-from-abroad",
-      ),
-      step(
-        t("Within 14 days, from another commune", "Innert 14 Tagen, aus einer anderen Gemeinde"),
-        "move-in",
-      ),
-      step(
-        t(
-          "Foreign nationals, at the same visit",
-          "Ausländische Staatsangehörige, beim gleichen Besuch",
-        ),
-        "residence-permit",
-      ),
-      step(t("Within three months", "Innert drei Monaten"), "health-insurance"),
-      step(
-        t("Children: as soon as you have an address", "Kinder: sobald Sie eine Adresse haben"),
-        "kindergarten",
-      ),
-      step(t("With a dog: within ten days", "Mit Hund: innert zehn Tagen"), "dog"),
-      step(t("With a car", "Mit Auto"), "register-car"),
-      step(t("Within 12 months", "Innert 12 Monaten"), "driving-licence-exchange"),
-      step(
-        t(
-          "By 31 March of the next year, or as the tax office writes to you",
-          "Bis 31. März des Folgejahres oder wie das Steueramt schreibt",
-        ),
-        "tax-return",
-      ),
-    ],
-  },
+  MOVING,
   {
     id: "having-a-baby",
     title: t("Having a baby", "Ein Kind bekommen"),

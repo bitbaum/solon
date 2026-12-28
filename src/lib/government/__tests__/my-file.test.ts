@@ -18,16 +18,18 @@ describe("a person's own file", () => {
     expect(readFile(JSON.stringify({ writer, cases: [sent()] }))).toEqual({
       writer,
       cases: [sent()],
+      plans: [],
     });
   });
 
   it("leaves out what is broken and never fails", () => {
     for (const json of [null, undefined, "", "[]", "{", '{"cases":3}', "null"])
-      expect(readFile(json)).toEqual({ writer: null, cases: [] });
+      expect(readFile(json)).toEqual({ writer: null, cases: [], plans: [] });
     const bad = [sent({ dueOn: "soon" }), { id: "b" }, null, sent({ recipient: [3 as never] })];
     expect(readFile(JSON.stringify({ writer: { name: 1 }, cases: bad }))).toEqual({
       writer: null,
       cases: [],
+      plans: [],
     });
   });
 

@@ -7,6 +7,10 @@
  */
 import { deviceStore } from "@/lib/device-store";
 import type { LetterWriter } from "@/lib/law/amend/letter";
+import { addDays, calendar, isDay, today } from "./days";
+import type { Answers } from "./plan";
+
+export { addDays, today };
 
 /** Something sent to an authority, and when an answer is due. */
 export interface Case {
@@ -26,35 +30,75 @@ export interface Case {
   dueOn: string;
   answeredOn?: string;
 }
+/** A plan the reader has begun (plan.ts): what they answered and did, and its dates as last worked out. */
+export interface SavedPlan {
+  /** `<place>/<event>`. */
+  key: string;
+  title: string;
+  href: string;
+  day?: string;
+  answers: Answers;
+  done: string[];
+  /** The address they move to, for their letters and forms. */
+  street?: string;
+  town?: string;
+  /** Their steps in order, so what comes next can be said on any page. */
+  steps: { id: string; title: string; by?: string }[];
+}
 export interface MyFile {
   writer: LetterWriter | null;
   cases: Case[];
+  plans: SavedPlan[];
 }
 
-/** The page of an office kept in the file: its slug begins with the country's letters outside Zürich. */
-export const officePath = (slug: string): string =>
-  `/government/${slug.startsWith("li-") ? "liechtenstein" : slug.startsWith("ch-") ? "switzerland" : "zurich"}/${slug}`;
+/** Outside Zürich an office's slug begins with its government's letters. */
+const HOMES = { "li-": "liechtenstein", "ch-": "switzerland", "vaduz-": "vaduz" };
+/** The page of an office kept in the file, without the register the pages have. */
+export const officePath = (slug: string): string => {
+  const home = Object.entries(HOMES).find(([start]) => slug.startsWith(start))?.[1];
+  return `/government/${home ?? "zurich"}/${slug}`;
+};
 
 const CASES_MAX = 100;
-const DAY = /^\d{4}-\d{2}-\d{2}$/;
+const PLANS_MAX = 20;
 /** Days to wait before asking where the office states none: this site's suggestion, not a legal term. */
 export const ASK_AFTER_DAYS = 30;
 
 const store = deviceStore("solon.my-government");
 const isText = (v: unknown, max = 300): v is string => typeof v === "string" && v.length <= max;
-const isDay = (v: unknown): v is string =>
-  isText(v, 10) && DAY.test(v) && !Number.isNaN(Date.parse(v));
+const isTexts = (v: unknown): v is string[] => Array.isArray(v) && v.every((x) => isText(x));
+const listOf = (v: unknown): unknown[] => (Array.isArray(v) ? v : []);
 
+function readPlan(p: Partial<SavedPlan> | null): SavedPlan[] {
+  if (!isText(p?.key) || !isText(p.title) || !isText(p.href) || !p.href.startsWith("/")) return [];
+  const answers = Object.entries(p.answers ?? {}).filter(([, a]) => isTexts(a));
+  return [
+    {
+      key: p.key,
+      title: p.title,
+      href: p.href,
+      ...(isDay(p.day) && { day: p.day }),
+      ...(isText(p.street) && { street: p.street }),
+      ...(isText(p.town) && { town: p.town }),
+      answers: Object.fromEntries(answers),
+      done: isTexts(p.done) ? p.done : [],
+      steps: (listOf(p.steps) as SavedPlan["steps"]).filter(
+        (s) => isText(s?.id) && isText(s.title) && (s.by === undefined || isDay(s.by)),
+      ),
+    },
+  ];
+}
 /** What was stored, with anything that is not ours left out. Pure. */
 export function readFile(json: string | null | undefined): MyFile {
   try {
-    const saved = JSON.parse(json ?? "{}") as { writer?: unknown; cases?: unknown };
+    const saved = JSON.parse(json ?? "{}") as Record<string, unknown>;
     const w = saved.writer as Partial<LetterWriter> | null | undefined;
     const writer =
       w && isText(w.name) && isText(w.street) && isText(w.town)
         ? { name: w.name, street: w.street, town: w.town, email: isText(w.email) ? w.email : "" }
         : null;
-    const cases = (Array.isArray(saved.cases) ? (saved.cases as Partial<Case>[]) : [])
+    const plans = (listOf(saved.plans) as SavedPlan[]).flatMap(readPlan).slice(0, PLANS_MAX);
+    const cases = (listOf(saved.cases) as Partial<Case>[])
       .filter(
         (c): c is Case =>
           isText(c?.id) &&
@@ -64,27 +108,13 @@ export function readFile(json: string | null | undefined): MyFile {
           isDay(c.sentOn) &&
           isDay(c.dueOn) &&
           (c.answeredOn === undefined || isDay(c.answeredOn)) &&
-          Array.isArray(c.recipient) &&
-          c.recipient.every((l) => isText(l)),
+          isTexts(c.recipient),
       )
       .slice(0, CASES_MAX);
-    return { writer, cases };
+    return { writer, cases, plans };
   } catch {
-    return { writer: null, cases: [] };
+    return { writer: null, cases: [], plans: [] };
   }
-}
-
-/** A day so many days later. Pure. */
-export function addDays(day: string, days: number): string {
-  const d = new Date(`${day}T00:00:00Z`);
-  d.setUTCDate(d.getUTCDate() + days);
-  return d.toISOString().slice(0, 10);
-}
-
-/** Today in the reader's own time zone, yyyy-mm-dd. */
-export function today(d = new Date()): string {
-  const pad = (n: number) => String(n).padStart(2, "0");
-  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
 }
 
 export type CaseState = "waiting" | "late" | "answered";
@@ -112,28 +142,25 @@ export const answerCase = (id: string, answeredOn: string | undefined) =>
   }));
 export const removeCase = (id: string) =>
   change((f) => ({ ...f, cases: f.cases.filter((c) => c.id !== id) }));
+/** Changes a plan as it is stored now, so two quick changes do not lose each other; it then comes first. */
+export const editPlan = (key: string, edit: (before: SavedPlan | undefined) => SavedPlan) =>
+  change((f) => ({
+    ...f,
+    plans: [edit(f.plans.find((p) => p.key === key)), ...f.plans.filter((p) => p.key !== key)],
+  }));
+export const removePlan = (key: string) =>
+  change((f) => ({ ...f, plans: f.plans.filter((p) => p.key !== key) }));
+/** The first step of a plan that is not done. Pure. */
+export const nextStep = ({ steps, done }: SavedPlan) =>
+  steps.find((s) => !done.includes(s.id)) ?? null;
 export const forgetFile = () => store.write(null);
 
 /** The stored file as text; undefined until the browser is read. Parse it with readFile in a memo. */
 export const useFileText = store.useText;
 
-const escaped = (s: string) => s.replace(/[\\;,]/g, (m) => `\\${m}`).replace(/\r?\n/g, "\\n");
 /** An all-day reminder for any calendar, on the day the answer is due. Pure. */
-export function reminder(c: Case, summary: string): string {
-  const compact = (day: string) => day.replace(/-/g, "");
-  return [
-    "BEGIN:VCALENDAR",
-    "VERSION:2.0",
-    "PRODID:-//government-file//EN",
-    "BEGIN:VEVENT",
-    `UID:${c.id}@government-file`,
-    `DTSTAMP:${compact(c.sentOn)}T000000Z`,
-    `DTSTART;VALUE=DATE:${compact(c.dueOn)}`,
-    `DTEND;VALUE=DATE:${compact(addDays(c.dueOn, 1))}`,
-    `SUMMARY:${escaped(summary)}`,
-    `DESCRIPTION:${escaped([c.title, c.office].join("\n"))}`,
-    "END:VEVENT",
-    "END:VCALENDAR",
-    "",
-  ].join("\r\n");
-}
+export const reminder = (c: Case, summary: string): string =>
+  calendar(
+    [{ id: c.id, day: c.dueOn, summary, description: [c.title, c.office].join("\n") }],
+    c.sentOn,
+  );
