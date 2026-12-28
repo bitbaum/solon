@@ -96,6 +96,7 @@ export const MENU: MenuSection[] = [
     href: "/governance",
     children: [
       { key: "governance", href: "/governance" },
+      { key: "decide", href: "/decide" },
       { key: "decisions", href: "/proposals" },
       { key: "propose", href: "/propose" },
       { key: "certificates", href: "/certificates" },
@@ -153,6 +154,7 @@ export const SITE_SECTIONS: { key: SectionKey; children: NavLink[] }[] = [
     key: "governance",
     children: [
       { key: "governance", href: "/governance" },
+      { key: "decide", href: "/decide" },
       { key: "ideas", href: "/governance/ideas" },
       { key: "newEra", href: "/governance/new-era" },
       { key: "methods", href: "/governance/methods" },

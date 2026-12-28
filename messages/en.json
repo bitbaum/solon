@@ -84,7 +84,8 @@
       "yourProfiles": "Your profiles",
       "groups": "Groups",
       "government": "Dealing with the authorities",
-      "certificates": "Certificates"
+      "certificates": "Certificates",
+      "decide": "Decide together"
     },
     "desc": {
       "whatYouCanDo": "Everything here, in plain words, with a start",
@@ -147,7 +148,8 @@
       "yourProfiles": "The names you speak under in public, one or several",
       "groups": "Communities people chose, each with its own rules",
       "government": "What you need, the form and the office: Zürich, Switzerland, Liechtenstein",
-      "certificates": "Check one, get one, or give one to somebody. Anybody can"
+      "certificates": "Check one, get one, or give one to somebody. Anybody can",
+      "decide": "How a group proposes, votes and carries it out, in the open"
     },
     "accountIntro": "A Solon account is how you join an organisation, propose and vote. An email address and a password, or a passkey, is enough; if you have OrangeCat, one click signs you in."
   },
@@ -2148,7 +2150,9 @@
     "retry": "Try again",
     "stop": "Stop",
     "working": "One moment…",
+    "stillWorking": "Still working. This one takes longer than usual.",
     "stopped": "Stopped. Send the message again.",
+    "unanswered": "This was not answered. The page closed or the answer stopped before it was done.",
     "jump": "Jump to the latest message",
     "failed": "That did not go through.",
     "loading": "Loading conversation",
@@ -4205,7 +4209,9 @@
       "official": "From the authorities",
       "business": "A business, for a fee. Nobody can pay to be listed here.",
       "changed": "Its page has changed since we read it. Please check there first.",
-      "note": "From each organisation's own page, read on {date}. This site does not belong to any of them. Before you set out, look at their page: hours change on holidays. Something wrong or missing? Write to"
+      "note": "From each organisation's own page, read on {date}. None of them belongs to this site, except where it says so. Before you set out, look at their page: hours change on holidays. Something wrong or missing? Write to",
+      "ours": "Made by the people who make this site.",
+      "danger": "In danger now? Call the police: 117"
     },
     "elsewhere": "Do you live somewhere else?",
     "state": {
@@ -4224,6 +4230,22 @@
         "divorce": "Only a court can end a marriage. But you can agree on everything yourselves first, alone or with a mediator, and bring the agreement along.",
         "company": "A GmbH exists only once it is in the commercial register, and only a notary's deed gets it there. You can work under your own name from today without either."
       }
+    },
+    "effort": {
+      "title": "What it takes from you",
+      "now": "Today",
+      "could": "Could be",
+      "trips": "Trips to an office",
+      "papers": "Papers and photos to find",
+      "signatures": "Signatures",
+      "why": "Why do they ask for this?",
+      "needed": {
+        "yes": "Needed.",
+        "partly": "Only partly needed.",
+        "no": "Not needed."
+      },
+      "view": "What is needed and what could be is our view. The office may see it differently.",
+      "change": "Make this simpler: propose it"
     }
   },
   "Certificates": {
@@ -4385,5 +4407,47 @@
     "ready": "The certificate is ready",
     "readyNext": "Print it, or send the link to the person.",
     "paper": "Certificate"
+  },
+  "Start": {
+    "title": "What do you need?",
+    "line2": "Just say it.",
+    "lead": "Say it, write it, or photograph a letter. You get the next step, whoever helps with it: an office, a firm or a neighbour.",
+    "live": "I live in",
+    "elsewhere": "Somewhere else",
+    "elsewhereText": "Your town is not built yet. You can still read the law where you live and ask it questions.",
+    "places": "Find my place",
+    "law": "Ask the law",
+    "tiles": {
+      "landlord": "A letter from my landlord",
+      "tax": "My taxes",
+      "moving": "I am moving",
+      "travel": "I want to travel",
+      "job": "I lost my job",
+      "food": "I need food",
+      "safety": "I do not feel safe",
+      "sleep": "I have nowhere to sleep"
+    },
+    "more": "Everything else",
+    "without": {
+      "title": "It also works without an office",
+      "help": {
+        "title": "Help from others",
+        "body": "Associations, firms and volunteers who feed, protect, advise and visit people."
+      },
+      "certificates": {
+        "title": "Certificates from anybody",
+        "body": "Show what you can do, or check what others can do."
+      },
+      "decide": {
+        "title": "Decide together",
+        "body": "Run your group, house or association under your own rules."
+      }
+    },
+    "rule": {
+      "title": "Annoyed by a rule?",
+      "body": "Say which one. You see why it exists, who can change it and how to ask for it.",
+      "change": "Change a rule",
+      "find": "Find a law"
+    }
   }
 }

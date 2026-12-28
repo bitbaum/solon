@@ -84,7 +84,8 @@
       "yourProfiles": "Vos profils",
       "groups": "Groupes",
       "government": "Autorités",
-      "certificates": "Certificats"
+      "certificates": "Certificats",
+      "decide": "Décider ensemble"
     },
     "desc": {
       "whatYouCanDo": "Tout ce qui existe ici, en mots simples, avec un point de départ",
@@ -147,7 +148,8 @@
       "yourProfiles": "Les noms sous lesquels vous parlez en public, un ou plusieurs",
       "groups": "Des communautés choisies, chacune avec ses règles",
       "government": "Ce qu’il vous faut, le formulaire et le service : Zurich, Suisse, Liechtenstein",
-      "certificates": "En vérifier un, en obtenir un ou en donner un. Tout le monde peut le faire"
+      "certificates": "En vérifier un, en obtenir un ou en donner un. Tout le monde peut le faire",
+      "decide": "Comment un groupe propose, vote et met en œuvre, au grand jour"
     },
     "accountIntro": "Un compte Solon permet de rejoindre une organisation, de proposer et de voter. Une adresse e-mail et un mot de passe, ou une clé d’accès, suffisent ; avec OrangeCat, un clic vous connecte."
   },
@@ -2148,7 +2150,9 @@
     "retry": "Réessayer",
     "stop": "Stop",
     "working": "Un instant…",
+    "stillWorking": "C’est plus long que d’habitude. La réponse arrive.",
     "stopped": "Interrompu. Renvoyez le message.",
+    "unanswered": "Pas de réponse. La page a été fermée ou la réponse s’est interrompue.",
     "jump": "Aller au dernier message",
     "failed": "Cela n’a pas fonctionné.",
     "loading": "Chargement de la conversation",
@@ -4205,7 +4209,9 @@
       "official": "De la part des autorités",
       "business": "Une entreprise, service payant. Personne ne peut payer pour figurer ici.",
       "changed": "Sa page a changé depuis notre lecture. Vérifiez d'abord là-bas.",
-      "note": "D'après la page de chaque organisation, lue le {date}. Ce site n'appartient à aucune d'elles. Regardez leur page avant de partir : les horaires changent les jours fériés. Une erreur, un oubli ? Écrivez à"
+      "note": "D'après la page de chaque organisation, lue le {date}. Aucune n'appartient à ce site, sauf mention contraire. Regardez leur page avant de partir : les horaires changent les jours fériés. Une erreur, un oubli ? Écrivez à",
+      "ours": "Fait par les mêmes personnes que ce site.",
+      "danger": "En danger maintenant ? Appelez la police : 117"
     },
     "elsewhere": "Vous habitez ailleurs ?",
     "state": {
@@ -4224,6 +4230,22 @@
         "divorce": "Seul un tribunal peut prononcer le divorce. Mais vous pouvez d’abord vous mettre d’accord sur tout, seuls ou avec une médiation, et apporter la convention.",
         "company": "Une GmbH n’existe qu’une fois inscrite au registre du commerce, et seul l’acte d’un notaire y mène. Sous votre propre nom, vous pouvez travailler dès aujourd’hui sans l’un ni l’autre."
       }
+    },
+    "effort": {
+      "title": "Ce que cela vous demande",
+      "now": "Aujourd’hui",
+      "could": "Serait possible",
+      "trips": "Visites au guichet",
+      "papers": "Papiers et photos à trouver",
+      "signatures": "Signatures",
+      "why": "Pourquoi le demande-t-on ?",
+      "needed": {
+        "yes": "Nécessaire.",
+        "partly": "Nécessaire en partie seulement.",
+        "no": "Pas nécessaire."
+      },
+      "view": "Ce qui est nécessaire et ce qui serait possible est notre avis. L’office peut voir les choses autrement.",
+      "change": "Simplifier cela : le proposer"
     }
   },
   "Certificates": {
@@ -4385,5 +4407,47 @@
     "ready": "Le certificat est prêt",
     "readyNext": "Imprimez-le, ou envoyez le lien à la personne.",
     "paper": "Certificat"
+  },
+  "Start": {
+    "title": "De quoi avez-vous besoin ?",
+    "line2": "Dites-le, tout simplement.",
+    "lead": "Dites-le, écrivez-le ou photographiez une lettre. Vous recevez la prochaine étape, qui que ce soit qui aide : un office, une entreprise ou des voisins.",
+    "live": "J’habite à",
+    "elsewhere": "Ailleurs",
+    "elsewhereText": "Votre commune n’est pas encore prête. Vous pouvez déjà lire le droit de votre lieu et l’interroger.",
+    "places": "Trouver mon lieu",
+    "law": "Interroger le droit",
+    "tiles": {
+      "landlord": "Une lettre de mon bailleur",
+      "tax": "Mes impôts",
+      "moving": "Je déménage",
+      "travel": "Je veux voyager",
+      "job": "J’ai perdu mon travail",
+      "food": "J’ai besoin de manger",
+      "safety": "Je ne me sens pas en sécurité",
+      "sleep": "Je n’ai nulle part où dormir"
+    },
+    "more": "Tout le reste",
+    "without": {
+      "title": "Cela marche aussi sans office",
+      "help": {
+        "title": "L’aide des autres",
+        "body": "Des associations, des entreprises et des bénévoles qui nourrissent, protègent, conseillent et visitent."
+      },
+      "certificates": {
+        "title": "Des certificats donnés par tous",
+        "body": "Montrez ce que vous savez faire, ou vérifiez ce que d’autres savent faire."
+      },
+      "decide": {
+        "title": "Décider ensemble",
+        "body": "Gérez votre groupe, votre immeuble ou votre association selon vos propres règles."
+      }
+    },
+    "rule": {
+      "title": "Une règle vous agace ?",
+      "body": "Dites laquelle. Vous voyez pourquoi elle existe, qui peut la changer et comment le demander.",
+      "change": "Changer une règle",
+      "find": "Trouver une loi"
+    }
   }
 }

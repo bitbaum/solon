@@ -84,7 +84,8 @@
       "yourProfiles": "Ihre Profile",
       "groups": "Gruppen",
       "government": "Behörden",
-      "certificates": "Zertifikate"
+      "certificates": "Zertifikate",
+      "decide": "Gemeinsam entscheiden"
     },
     "desc": {
       "whatYouCanDo": "Alles hier, in einfachen Worten, mit einem Anfang",
@@ -147,7 +148,8 @@
       "yourProfiles": "Die Namen, unter denen Sie öffentlich sprechen, einer oder mehrere",
       "groups": "Gemeinschaften, die Menschen gewählt haben, jede mit eigenen Regeln",
       "government": "Was Sie brauchen, das Formular und das Amt: Zürich, Schweiz, Liechtenstein",
-      "certificates": "Eines prüfen, eines bekommen oder eines geben. Alle können das"
+      "certificates": "Eines prüfen, eines bekommen oder eines geben. Alle können das",
+      "decide": "Wie eine Gruppe vorschlägt, abstimmt und umsetzt, für alle sichtbar"
     },
     "accountIntro": "Mit einem Solon-Konto treten Sie einer Organisation bei, stellen Anträge und stimmen ab. Eine E-Mail-Adresse und ein Passwort oder ein Passkey genügen; mit OrangeCat meldet Sie ein Klick an."
   },
@@ -2148,7 +2150,9 @@
     "retry": "Nochmals versuchen",
     "stop": "Stopp",
     "working": "Einen Moment…",
+    "stillWorking": "Es dauert länger als sonst. Die Antwort kommt noch.",
     "stopped": "Abgebrochen. Sende die Nachricht erneut.",
+    "unanswered": "Darauf kam keine Antwort. Die Seite wurde geschlossen, oder die Antwort brach ab.",
     "jump": "Zur neuesten Nachricht",
     "failed": "Das hat nicht geklappt.",
     "loading": "Gespräch wird geladen",
@@ -4205,7 +4209,9 @@
       "official": "Von den Behörden",
       "business": "Ein Unternehmen, gegen Bezahlung. Niemand kann sich hier einen Platz kaufen.",
       "changed": "Die Website wurde geändert, seit wir sie gelesen haben. Bitte zuerst dort nachsehen.",
-      "note": "Von der Website jeder Organisation, gelesen am {date}. Diese Seite gehört zu keiner von ihnen. Schauen Sie vor dem Weg dort nach: An Feiertagen gelten andere Zeiten. Stimmt etwas nicht oder fehlt etwas? Schreiben Sie an"
+      "note": "Von der Website jeder Organisation, gelesen am {date}. Keine gehört zu dieser Seite, ausser wo es dabeisteht. Schauen Sie vor dem Weg dort nach: An Feiertagen gelten andere Zeiten. Stimmt etwas nicht oder fehlt etwas? Schreiben Sie an",
+      "ours": "Von denselben Leuten wie diese Seite.",
+      "danger": "Jetzt in Gefahr? Rufen Sie die Polizei: 117"
     },
     "elsewhere": "Wohnen Sie anderswo?",
     "state": {
@@ -4224,6 +4230,22 @@
         "divorce": "Nur ein Gericht kann eine Ehe scheiden. Aber Sie können sich vorher selbst über alles einigen, allein oder mit einer Mediation, und die Vereinbarung mitbringen.",
         "company": "Eine GmbH besteht erst mit dem Eintrag im Handelsregister, und dorthin führt nur die Urkunde eines Notariats. Unter Ihrem eigenen Namen können Sie ab heute ohne beides arbeiten."
       }
+    },
+    "effort": {
+      "title": "Was es Sie kostet",
+      "now": "Heute",
+      "could": "Möglich wäre",
+      "trips": "Gänge aufs Amt",
+      "papers": "Papiere und Fotos, die Sie suchen müssen",
+      "signatures": "Unterschriften",
+      "why": "Warum verlangen sie das?",
+      "needed": {
+        "yes": "Nötig.",
+        "partly": "Nur zum Teil nötig.",
+        "no": "Nicht nötig."
+      },
+      "view": "Was nötig ist und was möglich wäre, ist unsere Sicht. Das Amt sieht es vielleicht anders.",
+      "change": "Das einfacher machen: vorschlagen"
     }
   },
   "Certificates": {
@@ -4385,5 +4407,47 @@
     "ready": "Das Zertifikat ist fertig",
     "readyNext": "Drucken Sie es, oder schicken Sie der Person den Link.",
     "paper": "Zertifikat"
+  },
+  "Start": {
+    "title": "Was brauchen Sie?",
+    "line2": "Sagen Sie es einfach.",
+    "lead": "Sagen Sie es, schreiben Sie es, oder fotografieren Sie einen Brief. Sie bekommen den nächsten Schritt, egal wer hilft: ein Amt, eine Firma oder jemand nebenan.",
+    "live": "Ich wohne in",
+    "elsewhere": "Anderswo",
+    "elsewhereText": "Ihr Ort ist noch nicht gebaut. Das Recht an Ihrem Wohnort können Sie trotzdem lesen und befragen.",
+    "places": "Meinen Ort finden",
+    "law": "Das Recht fragen",
+    "tiles": {
+      "landlord": "Ein Brief der Vermieterschaft",
+      "tax": "Meine Steuern",
+      "moving": "Ich ziehe um",
+      "travel": "Ich möchte reisen",
+      "job": "Ich habe die Stelle verloren",
+      "food": "Ich brauche etwas zu essen",
+      "safety": "Ich fühle mich nicht sicher",
+      "sleep": "Ich habe keinen Schlafplatz"
+    },
+    "more": "Alles andere",
+    "without": {
+      "title": "Es geht auch ohne Amt",
+      "help": {
+        "title": "Hilfe von anderen",
+        "body": "Vereine, Firmen und Freiwillige, die Menschen verpflegen, schützen, beraten und besuchen."
+      },
+      "certificates": {
+        "title": "Zertifikate von allen",
+        "body": "Zeigen Sie, was Sie können, oder prüfen Sie, was andere können."
+      },
+      "decide": {
+        "title": "Gemeinsam entscheiden",
+        "body": "Führen Sie Ihre Gruppe, Ihr Haus oder Ihren Verein nach eigenen Regeln."
+      }
+    },
+    "rule": {
+      "title": "Ärgert Sie eine Regel?",
+      "body": "Sagen Sie, welche. Sie sehen, warum es sie gibt, wer sie ändern kann und wie Sie das verlangen.",
+      "change": "Eine Regel ändern",
+      "find": "Ein Gesetz finden"
+    }
   }
 }

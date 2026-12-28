@@ -51,11 +51,18 @@ describe("who helps beside the authorities", () => {
 });
 
 describe("a need in a person's own words", () => {
+  it("does not take being unsure for being unsafe", () => {
+    expect(said("zurich", "Ich bin nicht sicher, ob ich eine Bewilligung brauche")).toEqual([]);
+  });
+
   it.each([
     ["zurich", "I'm hungry and have no money for food", "food"],
     ["zurich", "ich weiss nicht wo ich heute schlafen kann", "sleep"],
     ["zurich", "у меня нет страховки, нужен врач", "doctor"],
     ["zurich", "ich habe Schulden", "money"],
+    ["zurich", "I don't feel safe walking home at night", "safety"],
+    ["zurich", "ein Mann verfolgt mich", "safety"],
+    ["vaduz", "I need a bodyguard", "safety"],
     ["vaduz", "I can't pay my debts", "money"],
     ["vaduz", "wir wollen uns scheiden lassen", "separation"],
   ])("%s: %s", (place, words, need) => {
