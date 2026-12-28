@@ -126,7 +126,6 @@ export async function moveSnapshots(
     }
   }
   setMoveStatus({ state: "running", damaged: 0, filesLeft: files.length });
-  if (files.length > 0) await bucket.ready();
   let failedInARow = 0;
   for (let i = 0; i < files.length; i += o.atOnce) {
     const batch = files.slice(i, i + o.atOnce);
