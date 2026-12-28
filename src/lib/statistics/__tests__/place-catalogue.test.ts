@@ -7,6 +7,8 @@ import { drizzle } from "drizzle-orm/pglite";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { placesConfig } from "@/lib/config/places";
 import { LI_SERIES_KEY } from "@/lib/config/places/li-series";
+import { SO_SERIES_KEY } from "@/lib/config/places/so-series";
+import { PLACES_REPO_FILES } from "@/lib/config/places/repo-files";
 import { GAPS } from "@/lib/config/statistics/gaps";
 import { SERIES_NOTES } from "@/lib/config/statistics/series-notes";
 import type { Database } from "@/lib/db/client";
@@ -25,6 +27,7 @@ import {
 
 const LI = { scheme: "iso_3166_1", value: "LI" } as const;
 const SOUTH_OSSETIA = { scheme: "wikidata", value: "Q23427" } as const;
+const NOWHERE = { scheme: "wikidata", value: "Q999999999" } as const;
 
 describe("a place's address", () => {
   it("is the same for a country with an ISO code and one without, and reads back", () => {
@@ -51,6 +54,7 @@ describe("a place's address", () => {
 /** Solon's own migrations on an in-memory Postgres, the shipped source loaded by the real importer. */
 describe("what a place's page lists", () => {
   const pg = new PGlite();
+  let soReport: Awaited<ReturnType<typeof runImport>>;
   const db = drizzle(pg, {
     schema: { ...governanceSchema, ...placesSchema },
   }) as unknown as Database;
@@ -100,6 +104,32 @@ describe("what a place's page lists", () => {
       });
       expect(report.status, a.url).toBe("applied");
     }
+    // A place with no ISO code, its office's figures kept by hand as a file of this repository.
+    const ossetia = randomUUID();
+    await db.insert(placesSchema.jurisdictions).values({
+      id: ossetia,
+      origin: "state",
+      slugPath: "south-ossetia",
+    });
+    await db.insert(placesSchema.jurisdictionIdentifiers).values({
+      jurisdictionId: ossetia,
+      ...SOUTH_OSSETIA,
+      sourceId: source,
+    });
+    const file = PLACES_REPO_FILES.find((f) => f.source === SO_SERIES_KEY)!.file;
+    soReport = await runImport(db, {
+      config: placesConfig,
+      sourceKey: SO_SERIES_KEY,
+      retrieval: {
+        url: null,
+        retrievedAt: new Date("2026-12-28T08:00:00Z"),
+        bytes: new Uint8Array(readFileSync(join(process.cwd(), file))),
+      },
+      snapshots: {
+        put: async (sha) => `test/${sha}`,
+        get: async () => new Uint8Array(),
+      },
+    });
   }, 120_000);
   afterAll(() => pg.close());
 
@@ -121,8 +151,49 @@ describe("what a place's page lists", () => {
     expect([gdp.from, gdp.to]).toEqual([2013, 2024]);
   });
 
+  it("lists a place without an ISO code the same way, from its own office's file", async () => {
+    expect(soReport.problems).toEqual([]);
+    expect(soReport.status).toBe("applied");
+    // The two cells the compendium leaves unusable are reported, never stored as a number.
+    expect(soReport.skipped.map((x) => x.row).sort()).toEqual([
+      "wikidata:Q23427 2021 population.net_migration",
+      "wikidata:Q23427 2024 work.registered_unemployed",
+    ]);
+    const found = await loadPlaceCatalogue(db, placesConfig, SERIES_NOTES, SOUTH_OSSETIA);
+    expect(found!.slugPath).toBe("south-ossetia");
+    const series = found!.themes.flatMap((t) => t.series);
+    expect(series.map((s) => s.metric.key).sort()).toEqual(
+      Object.keys(placesConfig.sources.find((s) => s.key === SO_SERIES_KEY)!.pages!).sort(),
+    );
+    for (const s of series) {
+      expect(s.publisher, s.metric.key).toBe(
+        "State Statistics Office of the Republic of South Ossetia",
+      );
+      expect(s.page, s.metric.key).toMatch(/^https:\/\/ugosstat\.ru\/.+\.pdf#page=\d+$/);
+      expect(s.readOn, s.metric.key).toBe("2026-12-28");
+      expect([s.from <= 2022, s.to], s.metric.key).toEqual([true, 2025]);
+      // Each says whose account it is, in English and in the language the office publishes in.
+      expect(s.note?.methodology.ru && s.note.reliability.ru, s.metric.key).toBeTruthy();
+      expect(s.note?.methodology.en && s.note.reliability.en, s.metric.key).toBeTruthy();
+      expect(s.note!.metric, s.metric.key).toBe(s.metric.key);
+    }
+    const value = (key: string) => series.find((s) => s.metric.key === key)!.value;
+    // As printed in the compendium for 2025: tables 1.1, 9 and 17.1 (money held in millions).
+    expect(value("population.on_31_december")).toBe(58801);
+    expect(value("economy.gdp_rub")).toBeCloseTo(8732.9416, 4);
+    expect(value("economy.government.revenue_rub")).toBeCloseTo(9535.8902, 4);
+    expect(value("economy.government.aid_received_rub")).toBeCloseTo(7490.3107, 4);
+    // Where another authority counts the same territory, its statement stands beside the series.
+    const people = series.find((s) => s.metric.key === "population.on_31_december")!;
+    expect(people.note!.others.map((o) => o.publisher)).toContain(
+      "National Statistics Office of Georgia (Geostat)",
+    );
+    const migration = series.find((s) => s.metric.key === "population.net_migration")!;
+    expect([migration.from, migration.to]).toEqual([2022, 2025]);
+  });
+
   it("holds nothing for a place it does not know", async () => {
-    expect(await loadPlaceCatalogue(db, placesConfig, SERIES_NOTES, SOUTH_OSSETIA)).toBeNull();
+    expect(await loadPlaceCatalogue(db, placesConfig, SERIES_NOTES, NOWHERE)).toBeNull();
     const rows = await db.execute(sql`SELECT count(*)::int AS n FROM facts`);
     expect(Number((rows as unknown as { rows: { n: number }[] }).rows[0]!.n)).toBeGreaterThan(400);
   });

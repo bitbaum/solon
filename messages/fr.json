@@ -3229,6 +3229,7 @@
       "provisional": "L'éditeur indique que le chiffre de {year} est provisoire ou estimé.",
       "methodology": "Comment c'est compté",
       "reliability": "Ce qui en limite la portée",
+      "others": "Ce que disent d’autres éditeurs",
       "noteSources": "Lu dans:",
       "openSeries": "Toutes les années, en graphique",
       "openPublisher": "Les chiffres de l'éditeur",

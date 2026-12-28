@@ -3229,6 +3229,7 @@
       "provisional": "公表元は{year}年の値を暫定値または推計値としています。",
       "methodology": "数え方",
       "reliability": "限界",
+      "others": "他の公表機関の説明",
       "noteSources": "参照元：",
       "openSeries": "全年のグラフ",
       "openPublisher": "公表元の数値",

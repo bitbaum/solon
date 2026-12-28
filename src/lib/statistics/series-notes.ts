@@ -20,6 +20,20 @@ export const seriesNoteSchema = z.object({
   /** What limits it: coverage, breaks in the series, estimates, what it leaves out. */
   reliability: localizedTextSchema,
   evidence: z.array(evidenceSchema).min(1),
+  /**
+   * What another publisher says about the same quantity for the same place: its own figure, or
+   * that it has none and why. Each is shown beside the note under its publisher's name and is
+   * never merged with the series: where two authorities count one territory, a reader sees both.
+   */
+  others: z
+    .array(
+      z.object({
+        publisher: z.string().min(1),
+        says: localizedTextSchema,
+        evidence: z.array(evidenceSchema).min(1),
+      }),
+    )
+    .default([]),
 });
 export type SeriesNote = z.infer<typeof seriesNoteSchema>;
 
@@ -43,7 +57,8 @@ export function defineSeriesNotes(
     if (n.metric && !config.metrics.some((m) => m.key === n.metric)) {
       throw new Error(`the note "${id}" names no measure of the registry`);
     }
-    if (n.evidence.some((e) => !e.unchecked && e.expect.length === 0)) {
+    const cited = [...n.evidence, ...n.others.flatMap((o) => o.evidence)];
+    if (cited.some((e) => !e.unchecked && e.expect.length === 0)) {
       throw new Error(`the note "${id}" must name the words it relies on`);
     }
   }

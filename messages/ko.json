@@ -3229,6 +3229,7 @@
       "provisional": "발표 기관은 {year}년 수치를 잠정치 또는 추정치로 표시합니다.",
       "methodology": "집계 방법",
       "reliability": "한계",
+      "others": "다른 발표 기관의 설명",
       "noteSources": "확인한 자료:",
       "openSeries": "전체 연도 그래프",
       "openPublisher": "발표 기관의 수치",
