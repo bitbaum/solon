@@ -15,13 +15,26 @@ import { LAW_ANSWERS, PAYERS, showCode } from "@/lib/certificates/rules";
 import type { OwnKind } from "@/lib/certificates/store";
 import { readSaid, saidStore } from "@/lib/certificates/said";
 import { CERTIFICATES_PATH } from "@/lib/certificates/wish";
+import type { ConfirmText } from "@/lib/certificates/confirm";
 import { BIG } from "./look";
 import Questions from "./questions";
 
 /** Writes down something this person checks. The first time it also asks who they are. */
-function NewKind({ first, done }: { first: boolean; done: (id: string) => void }) {
+function NewKind({
+  first,
+  confirm,
+  done,
+}: {
+  first: boolean;
+  confirm?: ConfirmText;
+  done: (id: string) => void;
+}) {
   const t = useTranslations("Certificates");
-  const said = readSaid(saidStore.useText());
+  const written = readSaid(saidStore.useText());
+  // Whether the law wants a paper besides is not for a landlord or a neighbour to say.
+  const said = confirm
+    ? { what: confirm.what, asks: confirm.asks, price: t("free"), law: "unsure" }
+    : { ...written, law: undefined };
   const ask = (key: "name" | "reach" | "what" | "asks" | "price" | "law") => ({
     key,
     ask: t(`q.${key}`),
@@ -29,7 +42,9 @@ function NewKind({ first, done }: { first: boolean; done: (id: string) => void }
     short: t(`short.${key}`),
   });
   const known = Object.fromEntries(
-    Object.entries({ what: said.what, asks: said.asks, price: said.price }).filter(([, v]) => v),
+    Object.entries({ what: said.what, asks: said.asks, price: said.price, law: said.law }).filter(
+      ([, v]) => v,
+    ),
   ) as Record<string, string>;
   return (
     <Questions
@@ -57,7 +72,7 @@ function NewKind({ first, done }: { first: boolean; done: (id: string) => void }
           law: v.law ?? "",
         });
         if ("problem" in saved) return saved.problem;
-        saidStore.write(null);
+        if (!confirm) saidStore.write(null);
         done(saved.ok);
         return null;
       }}
@@ -65,12 +80,26 @@ function NewKind({ first, done }: { first: boolean; done: (id: string) => void }
   );
 }
 
-function GiveTo({ kind, done }: { kind: OwnKind; done: (code: string) => void }) {
+function GiveTo({
+  kind,
+  confirm,
+  done,
+}: {
+  kind: OwnKind;
+  confirm?: ConfirmText;
+  done: (code: string) => void;
+}) {
   const t = useTranslations("Certificates");
   return (
     <Questions
+      known={confirm ? { paid: "nobody" } : {}}
       questions={[
-        { key: "who", ask: t("q.who"), hint: t("qHint.who"), short: t("short.who") },
+        {
+          key: "who",
+          ask: t("q.who"),
+          hint: confirm?.who ?? t("qHint.who"),
+          short: t("short.who"),
+        },
         {
           key: "saw",
           ask: t("q.saw"),
@@ -155,12 +184,23 @@ function Sure({
 type Doing = { new: true } | { giving: string } | null;
 
 /** For whoever checks others: give a certificate, write down something new, see and stop the old ones. */
-export default function Give({ kinds }: { kinds: OwnKind[] | null }) {
+export default function Give({
+  kinds,
+  confirm,
+}: {
+  kinds: OwnKind[] | null;
+  /** Somebody was asked to confirm one thing: the page starts there. */
+  confirm?: ConfirmText;
+}) {
   const t = useTranslations("Certificates");
   const format = useFormatter();
   const router = useRouter();
   const open = (kinds ?? []).filter((k) => !k.closed);
-  const [doing, setDoing] = useState<Doing>(null);
+  const [doing, setDoing] = useState<Doing>(() => {
+    if (!confirm) return null;
+    const before = open.find((k) => k.title === confirm.what);
+    return before ? { giving: before.id } : { new: true };
+  });
   const day = (d: string) =>
     format.dateTime(new Date(`${d}T12:00:00Z`), { dateStyle: "long", timeZone: "UTC" });
   const back = (
@@ -174,7 +214,11 @@ export default function Give({ kinds }: { kinds: OwnKind[] | null }) {
     return (
       <div className="space-y-10">
         <p className="text-lg text-fg-secondary">{giving.title}</p>
-        <GiveTo kind={giving} done={(code) => router.push(`${CERTIFICATES_PATH}/${code}?new=1`)} />
+        <GiveTo
+          kind={giving}
+          confirm={giving.title === confirm?.what ? confirm : undefined}
+          done={(code) => router.push(`${CERTIFICATES_PATH}/${code}?new=1`)}
+        />
         {back}
       </div>
     );
@@ -190,6 +234,7 @@ export default function Give({ kinds }: { kinds: OwnKind[] | null }) {
       <div className="space-y-10">
         <NewKind
           first={!kinds}
+          confirm={confirm}
           done={(id) => {
             router.refresh();
             setDoing({ giving: id });

@@ -4441,6 +4441,18 @@
       "decide": {
         "title": "Décider ensemble",
         "body": "Gérez votre groupe, votre immeuble ou votre association selon vos propres règles."
+      },
+      "address": {
+        "title": "Prouver où j’habite",
+        "body": "Mon bailleur ou un voisin le confirme. Chacun peut le vérifier."
+      },
+      "rent": {
+        "title": "Montrer que je paie mon loyer",
+        "body": "Mon bailleur le confirme, le suivant peut le lire."
+      },
+      "association": {
+        "title": "Fonder une association",
+        "body": "Les statuts et le procès-verbal sont écrits pour vous. Aucun office ne doit approuver."
       }
     },
     "rule": {
@@ -4449,5 +4461,28 @@
       "change": "Changer une règle",
       "find": "Trouver une loi"
     }
+  },
+  "Confirm": {
+    "address": {
+      "message": "Pouvez-vous confirmer que j’habite ici ? C’est gratuit, il suffit de quelques réponses :",
+      "giveTitle": "Confirmer où quelqu’un habite",
+      "who": "Nom et adresse, par exemple : Anna Muster, Seestrasse 1, 8002 Zürich",
+      "instead": "Demandez à votre bailleur, un colocataire ou un voisin. Ils le confirment ici, et vous pouvez le montrer à tous."
+    },
+    "rent": {
+      "message": "Pouvez-vous confirmer que j’ai payé le loyer à temps ? C’est gratuit, il suffit de quelques réponses :",
+      "giveTitle": "Confirmer que quelqu’un a payé son loyer",
+      "who": "Nom et période, par exemple : Anna Muster, de mai 2023 à aujourd’hui",
+      "instead": "Votre bailleur, actuel ou ancien, confirme que le loyer arrivait à temps. Le suivant peut le vérifier."
+    },
+    "step1": "Envoyez le message à quelqu’un qui le sait.",
+    "step2": "Cette personne répond ici à quelques questions et vous envoie un lien.",
+    "step3": "Montrez-le. Chacun peut le vérifier et appeler la personne qui a confirmé.",
+    "send": "Demander une confirmation",
+    "copied": "Copié. Collez-le dans un message.",
+    "accepts": "La personne à qui vous le montrez décide si cela suffit. Un office peut quand même vouloir son propre papier.",
+    "official": "Le papier de l’office",
+    "without": "Sans l’office",
+    "giveLead": "On vous demande de confirmer une chose que vous savez vous-même. Votre nom et vos coordonnées y figurent, pour que chacun puisse vous poser des questions. Inscrivez-vous d’abord : c’est gratuit."
   }
 }

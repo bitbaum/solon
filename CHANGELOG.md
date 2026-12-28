@@ -21,6 +21,12 @@ one to read for the detail. Fixes get the same weight as features.
 
 ### Added
 
+- **Prove where you live, or that you pay your rent, without an office.** `/certificates/ask/address` and `/rent` hand
+  a ready message to your messenger; the landlord, flatmate or neighbour confirms it in a few answers, and you get a
+  certificate anybody can check. It stands above the office's paper on the pages for proof of residence and the debt
+  extract, and in the assistant's answers. Such a confirmation is on no public list. {#confirm-each-other}
+- The front page opens on the Earth again, with the question and the box on the photograph, and shows six things people
+  do among themselves without an office.
 - **Found a company in Zürich.** "Starting a business" is now a plan: say what you want to start and when, and get
   your own steps with dates. For a GmbH it checks the name in the federal register, and writes the articles, the order
   to the notary, the registration, the report on the owners (law since 1 October 2026) and the address declaration.

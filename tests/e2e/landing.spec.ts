@@ -9,7 +9,7 @@ test("the front page asks what a person needs, for the place they live in", asyn
   await expect(start.getByRole("textbox")).toBeVisible();
 
   await start.getByRole("button", { name: "Vaduz" }).click();
-  const safety = start.getByRole("link", { name: "I do not feel safe" });
+  const safety = page.locator("main").getByRole("link", { name: "I do not feel safe" });
   await expect(safety).toHaveAttribute("href", "/government/vaduz/help/safety");
   await expect(page.locator("main").getByRole("link", { name: "Change a rule" })).toBeVisible();
 
@@ -30,4 +30,19 @@ test("how groups decide has its own page", async ({ page }) => {
   await expect(
     page.getByRole("heading", { name: "Any group that decides together." }),
   ).toBeVisible();
+});
+
+test("somebody can be asked to confirm an address, without an office", async ({ page }) => {
+  await page.goto("/government/zurich/do/residence-confirmation", {
+    waitUntil: "domcontentloaded",
+  });
+  await page.locator("[data-without-office]").getByRole("link").click();
+  await expect(page).toHaveURL(/\/certificates\/ask\/address$/);
+  await expect(page.getByRole("button", { name: "Ask somebody to confirm it" })).toBeVisible();
+  await page.getByRole("link", { name: "Confirm where somebody lives" }).click();
+  // Whoever was asked signs up and comes back to the same question.
+  await expect(page.getByRole("link", { name: "Sign up" }).last()).toHaveAttribute(
+    "href",
+    /for%3Daddress|for=address/,
+  );
 });

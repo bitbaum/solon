@@ -87,6 +87,11 @@ export default async function CertificatePage({
           <Fact label={t("checkedBy")}>
             <WhoChecks by={c.kind.by} />
           </Fact>
+          {c.kind.by.reach && (
+            <Fact label={t("reachThem")}>
+              <span className="[overflow-wrap:anywhere]">{c.kind.by.reach}</span>
+            </Fact>
+          )}
           <Fact label={t("givenOn")}>{day(c.givenOn)}</Fact>
           <Fact label={t("short.paid")}>{t(`payer.${c.paidBy}`)}</Fact>
           <Fact label={t("code")}>

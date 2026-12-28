@@ -56,7 +56,7 @@ describe("what the assistant knows of Zürich's authorities", () => {
     for (const p of PROCESSES) {
       const out = writtenOut(dealingSources(p, "en", ZURICH), "en", [])!;
       expect(out.text).toContain(p.steps[0]!.en);
-      const dealings = out.cards.map((c) => c.href).filter((href) => !href.includes("/life/"));
+      const dealings = out.cards.map((c) => c.href).filter((href) => href.includes("/do/"));
       expect(dealings).toEqual([`/government/zurich/do/${p.id}`]);
     }
     const vote = PROCESSES.find((p) => p.id === "vote")!;
