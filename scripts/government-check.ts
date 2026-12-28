@@ -22,12 +22,14 @@ import {
 } from "@/lib/government/watch";
 import { readable } from "@/lib/government/watch-page";
 import { pageText } from "@/lib/statistics/verify-sources";
+import { askSilentSitesAgain, publicPage } from "./lib/public-page";
 
 const FILE = "data/government/watch.json";
 const PACE_MS = 700;
-const TIMEOUT_MS = 20_000;
 /** Sites read side by side. */
 const SITES = 8;
+/** From so many pages on, a site none of which answers is reported as such. */
+const WHOLE_SITE = 5;
 /** So many of a site's facts gone at once is a new way of building pages, not new rules. */
 const REBUILT = 0.4;
 function bySiteOf<T>(items: readonly T[], site: (item: T) => string): Map<string, T[]> {
@@ -41,12 +43,7 @@ async function read(url: string): Promise<Page> {
   for (let attempt = 0; attempt < 2; attempt++) {
     if (attempt) await pause(4000 * attempt);
     try {
-      const response = await fetch(url, {
-        headers: {
-          "user-agent": "Mozilla/5.0 (compatible; Solon source verifier; solon.orangecat.ch)",
-        },
-        signal: AbortSignal.timeout(TIMEOUT_MS),
-      });
+      const response = await publicPage(url);
       if (response.status === 404 || response.status === 410) {
         if (attempt) return "gone";
         continue;
@@ -85,6 +82,7 @@ async function main(): Promise<number> {
     await Promise.all(Array.from({ length: SITES }, reader));
   };
   await readAll([...new Set(chosen.flatMap(pagesOf))]);
+  askSilentSitesAgain();
   // What did not answer in the crowd is asked once more at the end.
   await readAll([...pages].flatMap(([url, page]) => (page === "unread" ? [url] : [])));
 
@@ -130,6 +128,10 @@ async function main(): Promise<number> {
   }
   const unread = [...pages].flatMap(([url, page]) => (page === "unread" ? [url] : []));
   for (const url of unread) console.log(`not read today: ${url}`);
+  // One page not read is a bad moment; a whole site is a check that is not taking place.
+  for (const [site, theirs] of bySiteOf([...pages.keys()], (url) => new URL(url).host))
+    if (theirs.length >= WHOLE_SITE && theirs.every((url) => pages.get(url) === "unread"))
+      console.log(`SITE UNREAD ${site}: none of its ${theirs.length} pages answered`);
   const facts = chosen.reduce((n, d) => n + factsOf(d).length, 0);
   const watched = chosen.reduce((n, d) => n + seen.get(d.id)!.holds.length, 0);
   console.log(

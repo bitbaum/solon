@@ -4,6 +4,13 @@ What changed for the people who use Solon, newest first. Every entry comes
 from a merged pull request in this repository; the number in brackets is the
 one to read for the detail. Fixes get the same weight as features.
 
+## 2026-12-28
+
+### Fixed
+
+- The weekly look at the offices' own pages also reads those of the city of Zürich: its site did not answer
+  where the check runs. A site that cannot be read at all is now reported.
+
 ## 2026-12-26
 
 ### Added

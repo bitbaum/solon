@@ -54,6 +54,24 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
 
+      # Some offices, the city of Zürich among them, do not answer GitHub's computers. What they
+      # leave unanswered is asked from our own server (scripts/lib/public-page.ts).
+      - name: Open the way through our server
+        env:
+          SSH_KEY: ${{ secrets.HETZNER_SSH_PRIVATE_KEY }}
+        run: |
+          IP=167.233.22.31
+          mkdir -p ~/.ssh && chmod 700 ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/id && chmod 600 ~/.ssh/id
+          ssh-keyscan -H "$IP" >> ~/.ssh/known_hosts 2>/dev/null
+          if ssh -i ~/.ssh/id -f -N -D 127.0.0.1:1080 -o BatchMode=yes -o ExitOnForwardFailure=yes \
+            -o ServerAliveInterval=30 "ubuntu@$IP"; then
+            echo "PUBLIC_PAGE_PROXY=socks5h://127.0.0.1:1080" >> "$GITHUB_ENV"
+          else
+            echo "::warning::no way through our server; some offices will stay unread"
+          fi
+          rm -f ~/.ssh/id
+
       - name: Run the generators
         env:
           ONLY: ${{ inputs.only || (github.event.schedule == '41 4 * * 1' && 'government-check') || '' }}
@@ -85,6 +103,10 @@ jobs:
             echo
             git diff --stat HEAD~1 | tail -n 20 | sed 's/^/    /'
             echo
-            grep -E "^FAILED|^CHANGED|^UNREADABLE|every generator ran" report.txt || true
+            grep -E "^FAILED|^CHANGED|^UNREADABLE|^SITE UNREAD|every generator ran" report.txt || true
           } > body.md
           gh pr create --base main --head "$branch" --title "data: refresh $day" --body-file body.md
+
+      - name: Say so when a whole site could not be read
+        if: always()
+        run: if grep "^SITE UNREAD" report.txt; then exit 1; fi
