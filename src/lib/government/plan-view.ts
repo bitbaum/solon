@@ -1,6 +1,6 @@
 /** A life event with a plan as the reader's browser gets it: in their language, with the links worked out. */
 import type { FormTarget } from "@bitbaum/ai-kit/forms";
-import type { LifeEvent, PlanAsk, PlanQuestion } from "@/lib/config/services/life-event";
+import type { LifeEvent, PlanAsk } from "@/lib/config/services/life-event";
 import { textIn } from "@/lib/config/services/types";
 import {
   eventPath,
@@ -16,14 +16,10 @@ import type { PlanView } from "./plan";
 /** What the reader's own file knows a plan by. */
 export const planKey = (government: Government, event: LifeEvent) => `${government.id}/${event.id}`;
 
-/** The choice as a question: only for who names what they want. */
-const asField = ({ id, title, options }: NonNullable<PlanAsk["choice"]>): PlanQuestion => ({
-  id,
-  ask: { en: `${title.en} (only if they name one of these themselves)` },
-  options,
-});
-
-/** What someone says about their move, as answers: the questions themselves are the fields. */
+/**
+ * What someone says about their move, as answers: the questions themselves are the fields. What
+ * the answers lead to is not one of them: it follows from the rules, never from a model.
+ */
 export function planForm(government: Government, event: LifeEvent, plan: PlanAsk): FormTarget {
   return {
     key: planKey(government, event),
@@ -35,7 +31,7 @@ export function planForm(government: Government, event: LifeEvent, plan: PlanAsk
         type: "date",
         hint: `Only if the person names a day; without a year, the ${plan.past ? "last such day before" : "next such day after"} today`,
       },
-      ...[...plan.questions, ...(plan.choice ? [asField(plan.choice)] : [])].map((q) => ({
+      ...plan.questions.map((q) => ({
         name: q.id,
         label: q.ask.en,
         type: q.several ? ("multiselect" as const) : ("select" as const),

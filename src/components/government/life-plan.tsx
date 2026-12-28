@@ -125,7 +125,7 @@ export default function LifePlan({ plan }: { plan: PlanView }) {
       keep((before) => ({
         answers: {
           ...before.answers,
-          ...answersFrom([...plan.questions, ...(plan.choice ? [plan.choice] : [])], said),
+          ...answersFrom(plan.questions, said),
         },
         ...(isDay(said.day) && { day: comingDay(said.day, now, plan.past) }),
       }));
