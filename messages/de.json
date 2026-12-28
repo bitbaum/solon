@@ -1954,7 +1954,7 @@
     "agreed": "Dazu kommen Verträge und Vereinbarungen mit anderen: {acts}, auf {pages} Seiten.",
     "kindsTitle": "Welche Art von Erlass",
     "kindRow": "{kind} ({acts})",
-    "kindsCaption": "Anteil an allen Seiten nach Art des Erlasses: {place}",
+    "kindsCaption": "Seiten und Anteil an allen Seiten: {place}",
     "decadesTitle": "Wann sie entstanden sind",
     "decadesCaption": "Geltende Erlasse nach dem Jahr in ihrer amtlichen Nummer. Spätere Änderungen sind nicht gezählt.",
     "longestTitle": "Die längsten Erlasse",
@@ -1988,6 +1988,7 @@
       "page": "Eine Seite sind 1800 Zeichen mit Leerzeichen. Die Lesezeit rechnet mit zwei Minuten pro Seite.",
       "language": "Ein Erlass in mehreren Sprachen zählt einmal, auf Deutsch, wo es einen deutschen Text gibt. Französische und italienische Texte sind länger als deutsche.",
       "lists": "Jeder Ort entscheidet selbst, was in seine Sammlung kommt. Manche führen einzelne Ausgabenbeschlüsse als Erlass, andere nicht. Die Zahl der Erlasse lässt sich deshalb schlechter vergleichen als die Zahl der Seiten.",
+      "names": "Listen, die in einem Erlass stehen, zählen mit. In Liechtenstein sind rund 2700 Seiten eine einzige Liste von Personen, die wegen der Ukraine mit Sanktionen belegt sind; der Schweizer Text dieser Verordnung hat insgesamt 162 Seiten.",
       "pdf": "Erlasse, die es nur als PDF gibt, können etwas zu lang zählen, weil sich Kopfzeilen auf jeder Seite wiederholen. Tabellen und Formulare als Bild sind nicht gezählt.",
       "population": "Bevölkerung: Eurostat für die Schweiz, ihre Kantone und Liechtenstein; für Schweizer Gemeinden das Bundesamt für Statistik."
     },

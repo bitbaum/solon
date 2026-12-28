@@ -5,6 +5,9 @@ import LawNumbers from "@/components/law/law-numbers";
 import { db } from "@/lib/db/client";
 import { lawNumbersNow } from "@/lib/law/numbers";
 
+/** The place shown before a reader picks one: the first whose whole law was read. */
+const FIRST_PLACE = "li";
+
 export const dynamic = "force-dynamic";
 
 type Params = Promise<{ locale: string }>;
@@ -28,7 +31,11 @@ export default async function LawNumbersPage({
   setRequestLocale(locale);
   const { place } = await searchParams;
   const places = await lawNumbersNow(db);
-  const chosen = places.find((p) => p.authority === place) ?? places[0] ?? null;
+  const chosen =
+    places.find((p) => p.authority === place) ??
+    places.find((p) => p.authority === FIRST_PLACE) ??
+    places[0] ??
+    null;
   return (
     <LawNumbers
       places={places}

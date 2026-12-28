@@ -6,6 +6,7 @@ import {
   median,
   pagesOf,
   placeNumbers,
+  withPopulation,
   type MeasuredAct,
 } from "../numbers";
 
@@ -78,6 +79,42 @@ describe("linkBetween", () => {
   it("says nothing of a handful of places, or of a measure that never changes", () => {
     expect(linkBetween(line.slice(0, 5))).toBeNull();
     expect(linkBetween(line.map((p) => ({ x: p.x, y: 1 })))).toBeNull();
+  });
+});
+
+describe("withPopulation", () => {
+  it("joins people by place, and a place with none keeps its law", () => {
+    const place = (authority: string, jurisdictionId: string | null) => ({
+      ...placeNumbers(authority, [act("a", 1800)]),
+      level: "region" as const,
+      jurisdictionId,
+    });
+    const series = (jurisdictionId: string, points: [number, number][]) => ({
+      jurisdictionId,
+      code: jurisdictionId,
+      name: jurisdictionId,
+      slugPath: null,
+      points: points.map(([year, value]) => ({ year, value, quality: "normal" as const })),
+      source: { key: "s", url: null, retrievedAt: "2026-12-28", publisher: "p", page: "p" },
+    });
+    const [zh, ur] = withPopulation(
+      [place("zh", "j1"), place("ur", null)],
+      new Map([
+        [
+          "population.on_1_january",
+          [
+            series("j1", [
+              [2015, 100],
+              [2025, 120],
+            ]),
+          ],
+        ],
+      ]),
+    );
+    expect(zh!.population).toEqual({ value: 120, year: 2025 });
+    expect(zh!.growth).toBeCloseTo(0.2);
+    expect(zh).not.toHaveProperty("jurisdictionId");
+    expect(ur).toMatchObject({ acts: 1, population: null, growth: null });
   });
 });
 

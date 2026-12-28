@@ -1954,7 +1954,7 @@
     "agreed": "S’y ajoutent les traités et accords avec d’autres : {acts}, sur {pages} pages.",
     "kindsTitle": "Quel type d’acte",
     "kindRow": "{kind} ({acts})",
-    "kindsCaption": "Part de toutes les pages, par type d’acte : {place}",
+    "kindsCaption": "Pages, et part de toutes les pages : {place}",
     "decadesTitle": "Quand ils ont été créés",
     "decadesCaption": "Actes en vigueur selon l’année de leur numéro officiel. Les modifications ultérieures ne sont pas comptées.",
     "longestTitle": "Les actes les plus longs",
@@ -1988,6 +1988,7 @@
       "page": "Une page fait 1800 signes, espaces compris. Le temps de lecture suppose deux minutes par page.",
       "language": "Un acte publié en plusieurs langues compte une fois, en allemand s’il existe un texte allemand. Les textes français et italiens sont plus longs que les allemands.",
       "lists": "Chaque lieu décide de ce qui entre dans son recueil. Certains y mettent des décisions de dépense isolées, d’autres non : le nombre d’actes se compare donc moins bien que le nombre de pages.",
+      "names": "Les listes imprimées dans un acte comptent aussi. Au Liechtenstein, environ 2700 pages sont une seule liste de personnes sanctionnées à cause de l’Ukraine ; le texte suisse de cette ordonnance compte 162 pages en tout.",
       "pdf": "Les actes publiés seulement en PDF peuvent compter un peu trop, car les en-têtes se répètent à chaque page. Les tableaux et formulaires en image ne sont pas comptés.",
       "population": "Population : Eurostat pour la Suisse, ses cantons et le Liechtenstein ; pour les communes suisses, l’Office fédéral de la statistique."
     },

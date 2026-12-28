@@ -1954,7 +1954,7 @@
     "agreed": "Treaties and agreements with others come on top: {acts}, on {pages} pages.",
     "kindsTitle": "What kind of law",
     "kindRow": "{kind} ({acts})",
-    "kindsCaption": "Share of all pages, by kind of law: {place}",
+    "kindsCaption": "Pages, and share of all pages: {place}",
     "decadesTitle": "When they were first made",
     "decadesCaption": "Laws in force by the year in their official number. Later changes are not counted.",
     "longestTitle": "The longest laws",
@@ -1988,6 +1988,7 @@
       "page": "A page is 1,800 characters, spaces included. Reading time assumes two minutes a page.",
       "language": "A law published in several languages counts once, in German where there is a German text. French and Italian texts run longer than German ones.",
       "lists": "Each place decides what goes into its collection. Some list single spending decisions as laws, others do not, so the number of laws compares less well than the number of pages.",
+      "names": "Lists printed inside a law count too. In Liechtenstein about 2,700 pages are one list of people under sanctions over Ukraine; the Swiss text of that ordinance has 162 pages in all.",
       "pdf": "Laws published only as PDF can count a little long, because headers repeat on every page. Tables and forms shown as pictures are not counted.",
       "population": "Population: Eurostat for Switzerland, its cantons and Liechtenstein; for Swiss communes the Federal Statistical Office."
     },
