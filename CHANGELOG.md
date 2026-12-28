@@ -8,6 +8,7 @@ one to read for the detail. Fixes get the same weight as features.
 
 ### Fixed
 
+- Charts of places no longer push the page sideways on a phone, and names on them no longer overlap there.
 - Zürich's page on founding a GmbH left out the report on who owns it and named an old waiting time.
 - A moving plan filled from a sentence knows that Feldkirch is abroad and an Austrian needs a permit for Vaduz, and
   calls a step overdue only once the reader's answers say it is theirs.
