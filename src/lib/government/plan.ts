@@ -94,11 +94,15 @@ export function chosen(choice: PlanView["choice"], answers: Answers) {
 }
 /** The reader's day, asked after the questions. */
 export const DAY = "day";
+/** What "I don't know" comes to: the answer that claims nothing, where there is one. */
+const passedOver = ({ several, options }: PlanView["questions"][number]): readonly string[] =>
+  several ? [NONE] : options.some((o) => o.id === ELSE) ? [ELSE] : [];
 type Asking = Pick<PlanView, "questions" | "choice">;
 /**
  * The answers that count, with what they lead to among them: one given to a
- * question that an earlier answer has since ruled out no longer does, and of
- * a list nobody is asked for, nothing is true.
+ * question that an earlier answer has since ruled out no longer does. Of a
+ * list that was not asked, or passed over, nothing is true; and who cannot say
+ * which, where "something else" is offered, has something else.
  */
 export function counted({ questions, choice }: Asking, answers: Answers): Answers {
   const own = choice && answers[choice.id];
@@ -109,7 +113,8 @@ export function counted({ questions, choice }: Asking, answers: Answers): Answer
   let known: Answers = {};
   for (const q of questions) {
     if (isFor(q, withForm(known))) {
-      if (answers[q.id]) known = { ...known, [q.id]: answers[q.id]! };
+      const said = answers[q.id];
+      if (said) known = { ...known, [q.id]: said.length ? said : passedOver(q) };
     } else if (q.several) known = { ...known, [q.id]: [NONE] };
   }
   return withForm(known);
@@ -223,3 +228,5 @@ export function answered(
 }
 /** The option of a question with several answers that says none of them is true. */
 export const NONE = "none";
+/** The option for whoever finds nothing that fits. */
+const ELSE = "else";

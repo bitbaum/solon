@@ -204,7 +204,8 @@ describe("founding a business", () => {
   const DESK = { what: ["desk"], now: ["none"], who: ["own"], with: ["none"] };
 
   it.each<[string, Answers, string | undefined]>([
-    ["nothing said yet", {}, undefined],
+    ["nothing said yet", {}, "sole"],
+    ["friends and unsure of the rest", { alone: ["us"], risk: [], money: [] }, "partners"],
     ["alone with little risk", { alone: ["me"], risk: ["small"] }, "sole"],
     ["alone and unsure of everything", { alone: ["me"], risk: [], money: [] }, "sole"],
     ["alone, safe, with money", { alone: ["me"], risk: ["shield"], money: ["cash"] }, "company"],
@@ -233,6 +234,19 @@ describe("founding a business", () => {
     expect(firstOpen(asked, { answers: {} })).toBe("what");
     expect(firstOpen(asked, { answers: { what: [] } })).toBe("alone");
     expect(firstOpen(["what", "day"], { answers: { what: ["cause"] }, day: DAY_ONE })).toBeNull();
+  });
+
+  it("gives whoever knows nothing the simplest beginning and a short list", () => {
+    const passed = Object.fromEntries(zurich.questions.map((q) => [q.id, []]));
+    expect(steps(passed)).toEqual([
+      "permit",
+      "check-trade",
+      "sole-business",
+      "ahv",
+      "cover",
+      "books",
+      "tax-return",
+    ]);
   });
 
   it("takes a GmbH through papers, bank, notary and register, each in its place", () => {

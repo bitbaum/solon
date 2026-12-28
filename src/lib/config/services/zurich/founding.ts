@@ -482,6 +482,22 @@ export const FOUNDING: LifeEvent = {
             "Allein ist das der einfachste Anfang. Später können Sie zur GmbH wechseln.",
           ),
         },
+        {
+          option: PARTNERS,
+          if: { alone: [TOGETHER] },
+          why: t(
+            "Together, this is the simplest way to begin, but each of you is liable for all debts. You can turn it into a GmbH later.",
+            "Zusammen ist das der einfachste Anfang, aber jede Person haftet für alle Schulden. Später können Sie zur GmbH wechseln.",
+          ),
+        },
+        {
+          option: SOLE,
+          if: {},
+          why: t(
+            "You are still unsure. Begin with the simplest way: it costs nothing, and you can change to another form later.",
+            "Sie sind noch unsicher. Fangen Sie mit dem einfachsten Weg an: Er kostet nichts, und Sie können später die Form wechseln.",
+          ),
+        },
       ],
     },
   }),
@@ -829,6 +845,7 @@ export const FOUNDING: LifeEvent = {
     },
     {
       process: "sole-business",
+      title: t("Choose a name and start working", "Namen wählen und anfangen"),
       when: t("On your first day", "Am ersten Tag"),
       note: t(
         "Your business exists once you start working. Its name must carry your surname.",
