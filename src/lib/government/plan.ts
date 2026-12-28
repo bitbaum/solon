@@ -62,12 +62,18 @@ export const isFor = (step: Pick<PlanStepView, "if">, answers: Answers): boolean
       !answers[question]?.length || answers[question].some((a) => wanted.includes(a)),
   );
 
+/** Whether every question a step depends on has been answered. */
+const isSure = (step: Pick<PlanStepView, "if">, answers: Answers): boolean =>
+  Object.keys(step.if ?? {}).every((question) => answers[question]?.length);
+
 /** `open` where no date is known yet, `later` where it is too early to do it. */
 export type StepState = "done" | "late" | "now" | "later" | "open";
 export interface Planned {
   step: PlanStepView;
   from: string | null;
   by: string | null;
+  /** Whether it is theirs by what they answered, not only for want of an answer. */
+  sure: boolean;
   state: StepState;
 }
 
@@ -82,23 +88,25 @@ export function planOf(
     .map((step): Planned => {
       const from = day && step.due?.from ? termDay(day, step.due.from) : null;
       const by = day && step.due?.by ? termDay(day, step.due.by) : null;
+      const sure = isSure(step, answers);
       const state = done.includes(step.id)
         ? "done"
-        : by && by < today
+        : sure && by && by < today
           ? "late"
           : from && from > today
             ? "later"
             : day
               ? "now"
               : "open";
-      return { step, from, by, state };
+      return { step, from, by, sure, state };
     });
   // A step without a date of its own belongs to the day itself.
   const at = (p: Planned) => p.by ?? p.from ?? day!;
   return day ? mine.sort((a, b) => at(a).localeCompare(at(b))) : mine;
 }
+/** The first that is certainly theirs and not done. */
 export const nextOf = (planned: readonly Planned[]): Planned | null =>
-  planned.find((p) => p.state !== "done") ?? null;
+  planned.find((p) => p.state !== "done" && p.sure) ?? null;
 
 /** A letter with the reader's own day and addresses in it; what is missing stays "…". */
 export const filled = (text: string, values: Readonly<Record<string, string | undefined>>) =>

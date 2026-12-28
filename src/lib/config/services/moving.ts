@@ -24,6 +24,8 @@ export const movingQuestions = (words: {
   away: TaskText;
   own: TaskText;
   free: TaskText;
+  /** For the model that reads a sentence: which places and which passports are which. */
+  means: { country: string; abroad: string; own: string; free: string };
   example: TaskText;
 }): PlanAsk => ({
   day: t("When do you move?", "Wann ziehen Sie um?"),
@@ -34,8 +36,8 @@ export const movingQuestions = (words: {
       ask: t("Which move is it?", "Welcher Umzug ist es?"),
       options: [
         { id: HERE, label: words.here },
-        { id: COUNTRY, label: words.country },
-        { id: ABROAD, label: words.abroad },
+        { id: COUNTRY, label: words.country, means: words.means.country },
+        { id: ABROAD, label: words.abroad, means: words.means.abroad },
         { id: AWAY, label: words.away },
       ],
     },
@@ -43,9 +45,9 @@ export const movingQuestions = (words: {
       id: "who",
       ask: t("Which passport do you have?", "Welchen Pass haben Sie?"),
       options: [
-        { id: OWN, label: words.own },
-        { id: FREE, label: words.free },
-        { id: OTHER, label: t("Another country", "Anderes Land") },
+        { id: OWN, label: words.own, means: words.means.own },
+        { id: FREE, label: words.free, means: words.means.free },
+        { id: OTHER, label: t("Another country", "Anderes Land"), means: "any other nationality" },
       ],
     },
     {

@@ -46,7 +46,8 @@ export interface PlanQuestion {
   ask: TaskText;
   /** Whether several answers can be true at once. */
   several?: boolean;
-  options: readonly { id: string; label: TaskText }[];
+  /** `means`: what a model must know to choose it, where the label leaves room for a mistake. */
+  options: readonly { id: string; label: TaskText; means?: string }[];
 }
 export interface PlanAsk {
   /** What the reader's day is: "When do you move in?" */
