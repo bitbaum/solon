@@ -67,6 +67,10 @@ export interface LifeEvent {
   lead: TaskText;
   steps: readonly EventStep[];
   plan?: PlanAsk;
+  /** The dealings this plan takes a person through: an answer that names one offers the plan first. */
+  answers?: readonly string[];
+  /** The dealings it helps with in part, and is offered after. */
+  beside?: readonly string[];
 }
 
 export const step = (when: TaskText, process: string, note?: TaskText): EventStep => ({

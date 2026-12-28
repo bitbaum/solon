@@ -15,6 +15,7 @@ export const FOUNDING: LifeEvent = {
     "Your steps in order, with the dates and what each office asks for.",
     "Ihre Schritte der Reihe nach, mit Terminen und dem, was jede Stelle verlangt.",
   ),
+  answers: ["li-company", "li-business"],
   plan: foundingQuestions({
     own: t("Liechtenstein", "Liechtenstein"),
     free: t("Switzerland or EEA", "Schweiz oder EWR"),

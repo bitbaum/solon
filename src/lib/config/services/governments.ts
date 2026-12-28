@@ -53,8 +53,8 @@ export interface Government {
   readOn?: string;
   /** How a question names it. */
   named?: RegExp;
-  /** The dealings to show at once when someone may be in danger. */
-  help: { crisis: string; violence: string };
+  /** When someone may be in danger: the number of the police, and the dealings to show at once. */
+  help: { police: string; crisis: string; violence: string };
 }
 
 const zurich = (test: (id: string) => boolean) => PROCESSES.filter((p) => test(p.id));
@@ -112,7 +112,7 @@ export const GOVERNMENTS: readonly Government[] = [
     events: EVENTS,
     helpers: ZURICH_CITY_HELPERS,
     named: /z(ü|ue|u)ri(ch|go)?\b|цюрих|苏黎世|チューリッヒ|취리히/iu,
-    help: { crisis: "crisis", violence: "victim-support" },
+    help: { police: "117", crisis: "crisis", violence: "victim-support" },
   },
   {
     id: "canton-zurich",
@@ -159,7 +159,7 @@ export const GOVERNMENTS: readonly Government[] = [
       "ch-driving",
       "ch-violence",
     ],
-    help: { crisis: "crisis", violence: "victim-support" },
+    help: { police: "117", crisis: "crisis", violence: "victim-support" },
   },
   {
     id: "switzerland",
@@ -199,7 +199,7 @@ export const GOVERNMENTS: readonly Government[] = [
     offices: FEDERAL_OFFICES,
     helpers: SWISS_HELPERS,
     readOn: "2026-12-26",
-    help: { crisis: "crisis", violence: "ch-violence" },
+    help: { police: "117", crisis: "crisis", violence: "ch-violence" },
   },
   {
     id: "vaduz",
@@ -240,7 +240,7 @@ export const GOVERNMENTS: readonly Government[] = [
     offices: VADUZ_OFFICES,
     readOn: "2026-12-28",
     named: /vaduz|вадуц|瓦杜兹|ファドゥーツ|파두츠/iu,
-    help: { crisis: "li-emergency", violence: "li-emergency" },
+    help: { police: "117", crisis: "li-emergency", violence: "li-emergency" },
   },
   {
     id: "liechtenstein",
@@ -278,6 +278,6 @@ export const GOVERNMENTS: readonly Government[] = [
     readOn: "2026-12-26",
     named:
       /liechtenstein|лихтенштейн|列支敦士登|リヒテンシュタイン|리히텐슈타인|\b(schaan|balzers|triesen(berg)?|eschen|mauren|planken|gamprin|ruggell|schellenberg)\b/iu,
-    help: { crisis: "li-emergency", violence: "li-emergency" },
+    help: { police: "117", crisis: "li-emergency", violence: "li-emergency" },
   },
 ];

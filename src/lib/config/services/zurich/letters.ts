@@ -34,6 +34,7 @@ export const TAX_TIME: LifeEvent = {
     "Die Erklärung ist nicht fertig, die Frist vorbei oder die Rechnung zu hoch: was zu tun ist, bis wann, mit dem Brief.",
   ),
   plan: TAX_QUESTIONS,
+  beside: ["tax-return"],
   steps: [
     {
       id: "more-time",
@@ -107,6 +108,7 @@ export const LANDLORD: LifeEvent = {
     "Die Miete steigt, Ihnen wurde gekündigt oder Sie wollen weniger zahlen: Ihr letzter Tag, das Formular und der Brief.",
   ),
   plan: landlordQuestions([INCREASE, NOTICE, LOWER, REFUSED]),
+  answers: ["rent-increase", "rent-notice"],
   steps: [
     {
       process: "rent-increase",
