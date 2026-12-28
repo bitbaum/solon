@@ -125,3 +125,21 @@ should not have to; and private organisations fill what governments leave open, 
 - **Kept out:** organisations that only supply others (Schweizer Tafel brings food to more than 500 institutions and
   hands out none itself), and any whose page says neither where nor how to reach them.
 - **Not a recommendation and no contract:** nobody pays to be listed, and the page says it belongs to none of them.
+
+## Down the list (2026-12-28)
+
+Owner: make a list of what people need from every level of government, in order, and go down it, on parts any other
+place can use; helpers may be firms too.
+
+- **The list** is `src/lib/config/services/demand.ts`: 32 matters from the same study, each with how many per cent
+  have done it online and how many would like to. A high wish is a need nobody meets yet. `pnpm run government:list
+  [place ...]` prints how far each place is, read off its dealings and plans, and what to build next. Nothing about
+  progress is written down by hand. The study asks about online services, so poverty, illness and violence are in
+  the needs of `help.ts` instead.
+- **Two more plans** on the engine of the move: `tax-time` and `landlord-letter`. The questions and letters are shared
+  (`tax-time.ts`, `landlord.ts`); a place adds whom to write to, by when, and what its law asks. Zürich counts 30
+  days for the landlord's letter, Liechtenstein four weeks.
+- **Firms** may be listed as helpers (`business`) where their own page gives a price. Left out: pages that name only
+  a lowest price and pass the visitor's details on to somebody else.
+- **Not read off a page:** whether a tenant in Liechtenstein can ask for a lower rent by a reference rate. The plan
+  for Vaduz does not offer it.

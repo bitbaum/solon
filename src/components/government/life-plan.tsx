@@ -106,7 +106,7 @@ export default function LifePlan({ plan }: { plan: PlanView }) {
       const said = Object.fromEntries(changed.map((name) => [name, values[name]]));
       keep((before) => ({
         answers: { ...before.answers, ...answersFrom(plan.questions, said) },
-        ...(isDay(said.day) && { day: comingDay(said.day, now) }),
+        ...(isDay(said.day) && { day: comingDay(said.day, now, plan.past) }),
       }));
     },
   });
@@ -128,10 +128,12 @@ export default function LifePlan({ plan }: { plan: PlanView }) {
     old: oldAddress,
     new: newAddress,
   };
+  /** Whether a letter needs an address that is still to come: only a move has one. */
+  const moves = plan.steps.some((s) => s.letter?.text.includes("{new}"));
   const details = [
     [write("name"), file.writer?.name],
     [t("oldAddress"), oldAddress],
-    [t("newAddress"), newAddress],
+    [t("newAddress"), moves && newAddress],
     [plan.day, mine.day && mine.day.split("-").reverse().join(".")],
   ].filter((d): d is [string, string] => Boolean(d[1]));
   const open = [
@@ -294,7 +296,7 @@ export default function LifePlan({ plan }: { plan: PlanView }) {
                         <OfficeLetter
                           key={Object.values(inLetters).join("|")}
                           recipient={step.letter.to ?? NOBODY}
-                          email={null}
+                          email={step.letter.email ?? null}
                           about={filled(step.letter.subject, inLetters)}
                           message={filled(step.letter.text, inLetters)}
                           ready
@@ -314,31 +316,33 @@ export default function LifePlan({ plan }: { plan: PlanView }) {
         )}
       </section>
 
-      <Disclosure title={t("details")} hint={t("detailsHint")}>
+      <Disclosure title={t("details")} hint={moves ? t("detailsHint") : undefined}>
         <div className="space-y-4">
-          <div className="grid gap-3 sm:grid-cols-2">
-            {(
-              [
-                ["street", write("street")],
-                ["town", write("town")],
-              ] as const
-            ).map(([key, label]) => (
-              <label key={key} className="flex flex-col gap-1 text-sm text-fg-secondary">
-                {t("newOne", { field: label })}
-                <input
-                  type="text"
-                  value={mine[key] ?? ""}
-                  onChange={(e) => {
-                    const { value } = e.target;
-                    keep(() => ({ [key]: value }));
-                  }}
-                  maxLength={200}
-                  autoComplete="off"
-                  className="field min-h-11"
-                />
-              </label>
-            ))}
-          </div>
+          {moves && (
+            <div className="grid gap-3 sm:grid-cols-2">
+              {(
+                [
+                  ["street", write("street")],
+                  ["town", write("town")],
+                ] as const
+              ).map(([key, label]) => (
+                <label key={key} className="flex flex-col gap-1 text-sm text-fg-secondary">
+                  {t("newOne", { field: label })}
+                  <input
+                    type="text"
+                    value={mine[key] ?? ""}
+                    onChange={(e) => {
+                      const { value } = e.target;
+                      keep(() => ({ [key]: value }));
+                    }}
+                    maxLength={200}
+                    autoComplete="off"
+                    className="field min-h-11"
+                  />
+                </label>
+              ))}
+            </div>
+          )}
           {details.length > 0 && (
             <ul className="text-sm text-fg-primary">
               {details.map(([label, value]) => (

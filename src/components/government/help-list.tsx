@@ -14,6 +14,7 @@ export function HelperList({ helpers }: { helpers: readonly HelperView[] }) {
         <li key={h.id} className="space-y-1 py-4 text-base" data-helper={h.id}>
           <p className="font-semibold text-fg-primary">{h.name}</p>
           <p className="text-fg-primary">{h.does}</p>
+          {h.business && <p className="text-sm text-fg-secondary">{t("business")}</p>}
           {h.terms && <p className="text-sm text-fg-secondary">{h.terms}</p>}
           {h.when && <p className="text-sm text-fg-secondary">{h.when}</p>}
           {h.where && <address className="text-sm not-italic text-fg-secondary">{h.where}</address>}

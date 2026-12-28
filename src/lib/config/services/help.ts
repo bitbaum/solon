@@ -9,6 +9,7 @@
  * page (`source`), read on HELP_READ_ON; `pnpm run government:check` reads the
  * page again every week. Another place is a list of its own organisations.
  */
+import { DEMAND } from "./demand";
 import { t } from "./process";
 import type { TaskText } from "./types";
 
@@ -30,6 +31,8 @@ export interface Helper {
   needs: readonly NeedId[];
   /** A public service that is nobody's application, such as an emergency shelter. */
   official?: true;
+  /** A firm that charges for it. Its price stands on its own page and in `terms`; nobody pays to be listed. */
+  business?: true;
   does: TaskText;
   /** Who may come, what to bring, what it costs. */
   terms?: TaskText;
@@ -238,6 +241,36 @@ export const NEEDS = [
     ],
     /pro senectute|(my|old|elderly) (mother|father|parents?|grand\p{L}+).{0,40}(help|care|alone)|(care|help) at home|spitex|mahlzeitendienst|hilfe (im alter|zu hause)|aide à domicile|aiuto a domicilio|пожил|уход на дому|养老|居家护理|介護|재가|노인 돌봄/iu,
   ),
+  need(
+    "taxes",
+    {
+      en: "Someone to fill in your tax return",
+      de: "Jemand, der die Steuererklärung ausfüllt",
+      fr: "Quelqu'un pour remplir la déclaration d'impôts",
+      it: "Qualcuno che compili la dichiarazione d'imposta",
+      ru: "Помощь с налоговой декларацией",
+      zh: "请人填写报税表",
+      ja: "確定申告書の記入を頼む",
+      ko: "세금 신고서 작성 도움",
+    },
+    ["tax-return", "ch-tax-return"],
+    /help (me )?(with|to do|fill\p{L}* (in|out)) (my |the )?tax|(someone|somebody|who can) .{0,20}\btax(es| return)|fill (in|out) (my |the )?tax return|steuererklärung .{0,20}(ausfüllen|helfen|machen lassen)|hilfe .{0,20}steuererklärung|remplir .{0,20}déclaration d'impôts|compilare .{0,20}dichiarazione d'imposta|(помо\p{L}*|заполнить).{0,20}налогов\p{L}* декларац/iu,
+  ),
+  need(
+    "give",
+    {
+      en: "To help others",
+      de: "Anderen helfen",
+      fr: "Aider les autres",
+      it: "Aiutare gli altri",
+      ru: "Помочь другим",
+      zh: "帮助他人",
+      ja: "人を助けたい",
+      ko: "다른 사람 돕기",
+    },
+    [],
+    /\bvolunteer|\bdonat(e|ing|ion)|(want|like) to help (others|people|the poor)|give (food|clothes) away|\bspenden\b|freiwillig(enarbeit| (helfen|arbeiten|mithelfen))|(anderen|menschen) helfen|bénévol|faire un don|volontariato|donare|волонт|пожертвова|志愿者|捐(款|赠)|ボランティア|寄付|자원봉사|기부/iu,
+  ),
 ] as const;
 export type NeedId = (typeof NEEDS)[number]["id"];
 
@@ -264,6 +297,24 @@ const TISCHLEIN_DECK_DICH: Helper = {
   ),
   url: TISCHLEIN,
   source: `${TISCHLEIN}/wie-funktioniert-eine-abgabestelle`,
+};
+
+/** It hands out food in Switzerland and in Liechtenstein, and takes help in both. */
+const TISCHLEIN_GIVE: Helper = {
+  id: "help-give-tischlein",
+  name: "Tischlein deck dich",
+  needs: ["give"],
+  does: t(
+    "Saves food and hands it to people in need, in all of Switzerland and Liechtenstein. Volunteers rescue food at the depots, run the places where it is given out, and drive.",
+    "Rettet Lebensmittel und gibt sie Menschen in Not, in der ganzen Schweiz und in Liechtenstein. Freiwillige retten Lebensmittel in den Lagern, führen die Abgabestellen und fahren.",
+  ),
+  terms: t(
+    "It takes gifts of food from five loaves to fifty pallets; nothing past its use-by date.",
+    "Nimmt Lebensmittelspenden von 5 Broten bis 50 Paletten; nichts über dem Verbrauchsdatum.",
+  ),
+  phone: "052 224 44 99",
+  url: "https://www.tischlein.ch/de/ueber-uns/jobs-und-engagement",
+  source: "https://www.tischlein.ch/de/lebensmittel-spenden",
 };
 
 export const SWISS_HELPERS: readonly Helper[] = [
@@ -320,6 +371,22 @@ export const SWISS_HELPERS: readonly Helper[] = [
     url: "https://www.143.ch/",
     source: "https://www.143.ch/",
   },
+  {
+    id: "help-give-schweizer-tafel",
+    name: "Schweizer Tafel",
+    needs: ["give"],
+    does: t(
+      "Collects good surplus food from shops every day and brings it to social institutions. You can drive along, give money, or, as a firm, have your surplus fetched free of charge.",
+      "Holt jeden Tag einwandfreie überschüssige Lebensmittel im Handel ab und bringt sie zu sozialen Einrichtungen. Sie können mitfahren, Geld spenden oder als Betrieb Überschüsse kostenlos abholen lassen.",
+    ),
+    terms: t(
+      "Driving along: a whole day at least once a month, Monday to Friday; drivers have held a category B licence for two years.",
+      "Mitfahren: mindestens einmal im Monat ein ganzer Tag, Montag bis Freitag; am Steuer seit zwei Jahren Führerausweis Kategorie B.",
+    ),
+    url: "https://schweizertafel.ch/de/mithelfen/freiwilligenarbeit/",
+    source: "https://schweizertafel.ch/de/mithelfen/freiwilligenarbeit/",
+  },
+  TISCHLEIN_GIVE,
 ];
 
 /** In the city of Zürich, for the whole canton: none of them says that it asks where a person lives. */
@@ -547,6 +614,37 @@ export const ZURICH_HELPERS: readonly Helper[] = [
     url: "https://pszh.ch/beratung/sozialberatung/",
     source: "https://pszh.ch/beratung/sozialberatung/",
   },
+  {
+    id: "help-tax-pro-senectute",
+    name: "Pro Senectute Kanton Zürich",
+    needs: ["taxes"],
+    does: t(
+      "Trained volunteers fill in the tax return for people from 60, at a service centre or from the papers you send by post.",
+      "Geschulte Freiwillige füllen die Steuererklärung für Menschen ab 60 aus, im Dienstleistungscenter oder mit den Unterlagen, die Sie per Post schicken.",
+    ),
+    terms: t(
+      "The price depends on income and wealth; its page has a calculator.",
+      "Der Preis richtet sich nach Einkommen und Vermögen; auf der Website gibt es einen Tarifrechner.",
+    ),
+    url: "https://pszh.ch/administration/steuererklaerungsdienst/",
+    source: "https://pszh.ch/administration/steuererklaerungsdienst/",
+  },
+  {
+    id: "help-tax-zkb",
+    name: "Zürcher Kantonalbank",
+    needs: ["taxes"],
+    business: true,
+    does: t(
+      "Its tax advisers fill in the return and deal with the tax office for you.",
+      "Die Steuerberatung der Bank füllt die Erklärung aus und regelt alles mit dem Steueramt.",
+    ),
+    terms: t(
+      "From CHF 500, with a home of your own from CHF 650, plus VAT.",
+      "Ab CHF 500, mit Eigenheim ab CHF 650, zuzüglich Mehrwertsteuer.",
+    ),
+    url: "https://www.zkb.ch/steuermandat",
+    source: "https://www.zkb.ch/steuermandat",
+  },
 ];
 
 /** The city's own services that need no application. */
@@ -583,6 +681,37 @@ export const ZURICH_CITY_HELPERS: readonly Helper[] = [
     ),
     url: "https://www.stadt-zuerich.ch/nkv",
     source: "https://www.stadt-zuerich.ch/nkv",
+  },
+  {
+    id: "help-tax-counter",
+    name: "Steueramt der Stadt Zürich, Schalter",
+    needs: ["taxes"],
+    official: true,
+    does: t(
+      "Fills in the return with you at the counter, free of charge, if you live on social assistance or an IV pension.",
+      "Füllt die Steuererklärung am Schalter kostenlos mit Ihnen aus, wenn Sie Sozialhilfe oder eine IV-Rente erhalten.",
+    ),
+    terms: t(
+      "So says the Salvation Army's advice centre in Zürich (April 2026). Call first.",
+      "Laut der Sozialberatung der Heilsarmee Zürich (April 2026). Rufen Sie vorher an.",
+    ),
+    where: "Werdstrasse 75, 8004 Zürich",
+    phone: "044 412 33 11",
+    url: "https://www.stadt-zuerich.ch/de/politik-und-verwaltung/stadtverwaltung/fd/sst.html",
+    source:
+      "https://sozialberatung-zuerich.heilsarmee.ch/wp-content/uploads/sites/151/2026/04/7.3.-Steuern-ausfuellen.pdf",
+  },
+  {
+    id: "help-tax-info-shop",
+    name: "Info Shop, OJA Zürich",
+    needs: ["taxes"],
+    does: t(
+      "Helps young people from 18 to 25 who live in the city to fill in their tax return, free of charge.",
+      "Hilft jungen Menschen von 18 bis 25 Jahren aus der Stadt kostenlos beim Ausfüllen der Steuererklärung.",
+    ),
+    terms: t("Make an appointment on its page.", "Termin über die Website vereinbaren."),
+    url: "https://www.info-shop.ch/tipps/steuererklaerung-ausfuellen/",
+    source: "https://www.info-shop.ch/tipps/steuererklaerung-ausfuellen/",
   },
 ];
 
@@ -688,21 +817,10 @@ export const LIECHTENSTEIN_HELPERS: readonly Helper[] = [
     url: "https://www.familienhilfe.li/",
     source: "https://www.familienhilfe.li/",
   },
+  TISCHLEIN_GIVE,
 ];
 
-/**
- * What people do with the authorities most, the most frequent first: for each, its dealing at
- * every level. From the National E-Government Study 2025 (Digital Public Services Switzerland and
- * SECO, p. 22 f.: what the population has already done online). Liechtenstein publishes no such
- * figures, so its people see the same order.
- */
-export const MOST_NEEDED: readonly (readonly string[])[] = [
-  ["tax-return", "ch-tax-return", "li-tax-return"],
-  ["ch-day-pass"],
-  ["debt-extract", "ch-debts", "li-debts"],
-  ["ch-criminal-record", "li-criminal-record"],
-  ["vehicle-inspection", "ch-driving", "li-car"],
-  ["residence-confirmation", "vaduz-certificates", "li-residence"],
-  ["parking-card", "vaduz-parking"],
-  ["premium-reduction", "ch-health-insurance", "li-premium-reduction"],
-];
+/** The first things a place's page offers, in the order of ./demand.ts: for each, its dealing at every level. */
+export const MOST_NEEDED: readonly (readonly string[])[] = DEMAND.filter((d) => d.front).map(
+  (d) => d.dealings,
+);
