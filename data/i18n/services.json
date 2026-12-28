@@ -7372,14 +7372,6 @@
     "ja": "オンラインのチェックリストにある図面と用紙",
     "ko": "온라인 점검표에 있는 도면과 서식"
   },
-  "The register usually takes 7 to 10 days, longer around new year": {
-    "fr": "L'inscription prend en général 7 à 10 jours, plus longtemps autour du Nouvel An",
-    "it": "L'iscrizione richiede di solito da 7 a 10 giorni, di più attorno a Capodanno",
-    "ru": "Внесение в реестр обычно занимает от 7 до 10 дней, в конце и начале года — дольше",
-    "zh": "登记通常需要 7 至 10 天，年底年初时更长",
-    "ja": "登記には通常7日から10日かかり、年末年始はさらに長くなります",
-    "ko": "등기는 보통 7~10일이 걸리며, 연말연시에는 더 걸립니다"
-  },
   "The registry checks it and writes to you to arrange an appointment.": {
     "fr": "L'office de l'état civil le vérifie et vous écrit pour fixer un rendez-vous.",
     "it": "L'ufficio dello stato civile lo controlla e Le scrive per fissare un appuntamento.",
@@ -8659,5 +8651,110 @@
     "zh": "eUmzugCH",
     "ja": "eUmzugCH",
     "ko": "eUmzugCH"
+  },
+  "The register checks for about a working week, then three working days; longer from May to July and November to January": {
+    "de": "Das Handelsregister prüft rund eine Arbeitswoche, dann drei Arbeitstage; von Mai bis Juli und November bis Januar länger",
+    "fr": "Le registre vérifie pendant environ une semaine ouvrable, puis trois jours ouvrables ; plus long de mai à juillet et de novembre à janvier",
+    "it": "Il registro verifica per circa una settimana lavorativa, poi tre giorni lavorativi; più a lungo da maggio a luglio e da novembre a gennaio",
+    "ru": "Реестр проверяет около одной рабочей недели, затем ещё три рабочих дня; дольше с мая по июль и с ноября по январь",
+    "zh": "登记处审核约一个工作周，之后再需三个工作日；五月至七月和十一月至一月更久",
+    "ja": "登記所の審査に約 1 週間（営業日）、その後 3 営業日。5 月から 7 月と 11 月から 1 月はさらにかかります",
+    "ko": "등기소 심사에 근무일로 약 일주일, 그다음 3근무일이 걸립니다. 5월~7월과 11월~1월에는 더 걸립니다"
+  },
+  "Report who holds 25 percent or more, with the registration or within a month of the entry: law since 1 October 2026.": {
+    "fr": "Annoncer qui détient 25 pour cent ou plus, avec l’inscription ou dans le mois qui la suit : obligatoire depuis le 1er octobre 2026.",
+    "it": "Notificare chi detiene il 25 per cento o più, con la notificazione o entro un mese dall’iscrizione: obbligo dal 1° ottobre 2026.",
+    "ru": "Сообщите, кто владеет 25 процентами или больше, вместе с заявлением или в течение месяца после записи: обязательно с 1 октября 2026 года.",
+    "zh": "申报持股 25% 或以上的人，可随登记申请一起，或在登记后一个月内：自 2026 年 10 月 1 日起为法定义务。",
+    "ja": "25% 以上を持つ人を、登記の申請と一緒に、または登記から 1 か月以内に届け出ます。2026 年 10 月 1 日からの義務です。",
+    "ko": "25% 이상을 가진 사람을 등기 신청과 함께 또는 등기 후 한 달 안에 신고하세요. 2026년 10월 1일부터 의무입니다."
+  },
+  "Your steps in order, with the dates and the papers written for you. For a GmbH you leave this site three times: for the bank, the notary and the register.": {
+    "fr": "Vos étapes dans l’ordre, avec les dates et les papiers écrits pour vous. Pour une GmbH, vous quittez ce site trois fois : pour la banque, le notaire et le registre.",
+    "it": "I Suoi passi in ordine, con le date e i documenti scritti per Lei. Per una GmbH lascia questo sito tre volte: per la banca, il notaio e il registro.",
+    "ru": "Ваши шаги по порядку, со сроками и готовыми бумагами. Для GmbH вы покидаете этот сайт трижды: ради банка, нотариуса и реестра.",
+    "zh": "按顺序列出您的步骤，附日期和写好的文件。设立 GmbH 时，您只需离开本站三次：去银行、公证处和登记处。",
+    "ja": "手順を順番に、日程と書類つきで示します。GmbH の場合、このサイトを離れるのは 3 回だけです：銀行、公証役場、登記所。",
+    "ko": "할 일을 순서대로, 날짜와 작성된 서류와 함께 보여 줍니다. GmbH라면 이 사이트를 세 번만 떠납니다: 은행, 공증인, 등기소."
+  },
+  "When do you want to start?": {
+    "fr": "Quand voulez-vous commencer ?",
+    "it": "Quando vuole iniziare?",
+    "ru": "Когда вы хотите начать?",
+    "zh": "您想什么时候开始？",
+    "ja": "いつ始めたいですか？",
+    "ko": "언제 시작하고 싶으세요?"
+  },
+  "Example: I want to open a software company with a friend on 1 March": {
+    "fr": "Exemple : je veux créer une entreprise de logiciels avec une amie le 1er mars",
+    "it": "Esempio: voglio aprire una ditta di software con un’amica il 1° marzo",
+    "ru": "Пример: я хочу 1 марта открыть с другом фирму по разработке программ",
+    "zh": "例如：我想在 3 月 1 日和朋友开一家软件公司",
+    "ja": "例：3 月 1 日に友人とソフトウェア会社を作りたい",
+    "ko": "예: 3월 1일에 친구와 소프트웨어 회사를 열고 싶어요"
+  },
+  "Which form?": {
+    "fr": "Quelle forme ?",
+    "it": "Quale forma?",
+    "ru": "Какая форма?",
+    "zh": "哪种形式？",
+    "ja": "どの形にしますか？",
+    "ko": "어떤 형태인가요?"
+  },
+  "Just me: simple and cheap": {
+    "fr": "Juste moi : simple et peu coûteux",
+    "it": "Solo io: semplice ed economico",
+    "ru": "Только я: просто и дёшево",
+    "zh": "只有我自己：简单便宜",
+    "ja": "自分だけ：簡単で安い",
+    "ko": "나 혼자: 간단하고 저렴함"
+  },
+  "A GmbH: only the company is liable": {
+    "fr": "Une GmbH : seule l’entreprise répond des dettes",
+    "it": "Una GmbH: risponde solo la ditta",
+    "ru": "GmbH: отвечает только фирма",
+    "zh": "GmbH：只由公司承担责任",
+    "ja": "GmbH：責任を負うのは会社だけ",
+    "ko": "GmbH: 회사만 책임을 집니다"
+  },
+  "What belongs to it?": {
+    "fr": "Qu’est-ce qui en fait partie ?",
+    "it": "Che cosa ne fa parte?",
+    "ru": "Что к этому относится?",
+    "zh": "包括哪些？",
+    "ja": "何が含まれますか？",
+    "ko": "무엇이 포함되나요?"
+  },
+  "Sales of CHF 100,000 a year or more": {
+    "fr": "Chiffre d’affaires de CHF 100 000 par an ou plus",
+    "it": "Fatturato di CHF 100 000 all’anno o più",
+    "ru": "Оборот от CHF 100 000 в год",
+    "zh": "年营业额 CHF 100,000 或以上",
+    "ja": "売上が年 CHF 100,000 以上",
+    "ko": "연 매출 CHF 100,000 이상"
+  },
+  "Employees": {
+    "fr": "Des employés",
+    "it": "Dipendenti",
+    "ru": "Сотрудники",
+    "zh": "员工",
+    "ja": "従業員",
+    "ko": "직원"
+  },
+  "Food or drink": {
+    "fr": "Nourriture ou boissons",
+    "it": "Cibo o bevande",
+    "ru": "Еда или напитки",
+    "zh": "食品或饮料",
+    "ja": "食べ物や飲み物",
+    "ko": "음식이나 음료"
+  },
+  "Premises to convert": {
+    "fr": "Des locaux à transformer",
+    "it": "Locali da trasformare",
+    "ru": "Помещение, которое надо перестроить",
+    "zh": "需要改建的场所",
+    "ja": "改装する店舗や部屋",
+    "ko": "개조할 공간"
   }
 }

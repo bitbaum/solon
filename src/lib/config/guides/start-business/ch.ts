@@ -73,7 +73,7 @@ const OFFICES: Record<
       fee: { amount: 420, currency: "CHF" },
       page: "https://www.zh.ch/de/wirtschaft-arbeit/handelsregister/gmbh/neu-eintragen-bareinlage.html",
     },
-    time: "About a working week to check, then three working days; longer from May to July and November to January",
+    time: "The register checks for about a working week, then three working days; longer from May to July and November to January",
     ahv: {
       name: "SVA Zürich",
       page: "https://svazurich.ch/ihr-anliegen/privatpersonen/anliegen-betrifft-ahv/selbstaendig-werden.html",
@@ -144,7 +144,7 @@ function stepsFor(region: string | null): GuideStep[] {
             office: office.name,
             forms: ["gmbh"] as string[],
             title: `File the founding with the commercial register (${office.name})`,
-            body: "The office asks for its application form, the founding deed, the statutes, the bank's certificate (unless the deed names the bank), each managing director's acceptance, a copy of their ID, a certified signature specimen, and the auditor's acceptance unless the founders opt out of the limited audit. Since 1 October 2026 the company also reports who holds 25 percent or more of it, with this filing or within a month of the entry. The office publishes sample statutes and deed. Zürich's notaries make no digital copy of a deed, so the original goes by post or to the counter. The company exists from its entry.",
+            body: "The office asks for its application form, the founding deed, the statutes, the bank's certificate (unless the deed names the bank), each managing director's acceptance, a copy of their ID, a certified signature specimen, and the auditor's acceptance unless the founders opt out of the limited audit. The office publishes sample statutes and deed. Zürich's notaries make no digital copy of a deed, so the original goes by post or to the counter. The company exists from its entry. Since 1 October 2026 the company also reports who holds 25 percent or more of it, with this filing or within a month of the entry.",
             fee: office.gmbh.fee,
             time: office.time,
             law: [HREGV("71"), { authority: "ch", act: "955.3", article: "11" }],
