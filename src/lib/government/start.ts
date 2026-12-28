@@ -18,6 +18,7 @@ const TILES = [
   { key: "moving", plan: "moving-here" },
   { key: "travel", dealings: ["passport", "li-passport"] },
   { key: "job", plan: "losing-a-job", dealings: ["unemployment", "li-unemployment"] },
+  { key: "business", plan: "starting-a-business" },
   { key: "food", need: "food" },
   { key: "safety", need: "safety" },
   { key: "sleep", need: "sleep" },
