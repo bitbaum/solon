@@ -8,6 +8,8 @@ one to read for the detail. Fixes get the same weight as features.
 
 ### Fixed
 
+- Saying your plan for a business in one sentence no longer lets the AI pick the legal form: it only notes what you
+  said, and the form follows from fixed rules.
 - Papers for a founding are kept on the device while you write them, so a closed page no longer loses them.
 - A need said plainly ("I'm hungry and have no money") is answered at once with who helps, when and where, instead of
   waiting for a model. Where somebody may be in danger the police's number comes first.

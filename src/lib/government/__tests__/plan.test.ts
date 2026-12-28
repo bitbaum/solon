@@ -222,6 +222,11 @@ describe("founding a business", () => {
     expect(form(answers)).toBe(expected);
   });
 
+  it("never lets a model choose the form: it follows from the answers", () => {
+    for (const { fields } of PLAN_FORMS.filter((f) => f.key.endsWith("starting-a-business")))
+      expect(fields.map((f) => f.name)).not.toContain("form");
+  });
+
   it("forgets an answer to a question that no longer applies", () => {
     const changed = { alone: ["me"], risk: ["small"], money: ["investors"] };
     expect(form(changed)).toBe("sole");
