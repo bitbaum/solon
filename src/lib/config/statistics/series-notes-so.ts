@@ -46,6 +46,63 @@ export const GEOSTAT_ON_THE_TERRITORY = {
   ],
 };
 
+/** What the World Bank says its series for Georgia cover; it lists no series for South Ossetia. */
+const WORLD_BANK_ON_THE_TERRITORY = {
+  publisher: "World Bank, World Development Indicators",
+  says: {
+    en: "The World Bank has no series for South Ossetia. Its note on Georgia says those figures include self-governed areas only, which mostly exclude Abkhazia and South Ossetia.",
+    ru: "У Всемирного банка нет рядов по Южной Осетии. В его примечании к данным по Грузии сказано, что они включают только территории под собственным управлением, то есть в основном без Абхазии и Южной Осетии.",
+  },
+  evidence: [
+    {
+      publisher: "World Bank: World Development Indicators, country notes for Georgia",
+      url: "https://api.worldbank.org/v2/sources/2/country/GEO/metadata?format=json",
+      read: READ,
+      expect: [
+        "Includes self-governed areas only, which mostly exclude Abkhazia and South Ossetia",
+      ],
+    },
+  ],
+};
+
+/** What the United Nations says about its own access, in the Secretary-General's yearly report. */
+const UN_ON_ACCESS = {
+  publisher: "United Nations Secretary-General",
+  says: {
+    en: "The Secretary-General's report of 4 May 2026 on displaced persons says the United Nations has lacked operational access to South Ossetia. It gives no population figure for the territory.",
+    ru: "В докладе Генерального секретаря от 4 мая 2026 года о перемещённых лицах сказано, что у Организации Объединённых Наций нет оперативного доступа в Южную Осетию. Численность населения территории в докладе не приводится.",
+  },
+  evidence: [
+    {
+      publisher: "United Nations: report of the Secretary-General A/80/729 (copy held by ecoi.net)",
+      url: "https://www.ecoi.net/en/file/local/2141384/n2610384.pdf",
+      read: READ,
+      expect: ["A/80/729", "the United Nations has lacked operational access to South Ossetia"],
+    },
+  ],
+};
+
+/** The plan the Parliament voted for the same year, beside the office's outturn. */
+const PARLIAMENT_BUDGET_2025 = {
+  publisher: "Parliament of the Republic of South Ossetia",
+  says: {
+    en: "The law on the State Budget for 2025, as the Parliament amended it on 14 November 2025, planned revenue of 9,262,286.38 thousand roubles, of it 7,319,686.80 in financial aid from the Russian Federation. That is the plan; the series here is what the statistics office reports as received.",
+    ru: "Закон о Государственном бюджете на 2025 год в редакции, принятой Парламентом 14 ноября 2025 года, предусматривал доходы в сумме 9 262 286,38 тыс. рублей, из них 7 319 686,80 — финансовая помощь Российской Федерации. Это план; ряд здесь — фактические поступления по данным статистического управления.",
+  },
+  evidence: [
+    {
+      publisher:
+        "Parliament of the Republic of South Ossetia: Law on amendments to the State Budget for 2025 (14 November 2025)",
+      url: "https://parliamentrso.org/node/5378",
+      read: READ,
+      expect: [
+        "на 2025 год в сумме 9 262 286,38 тыс.рублей",
+        "с учетом финансовой помощи Российской Федерации в сумме 7 319 686,80 тыс.рублей",
+      ],
+    },
+  ],
+};
+
 const note = (
   metric: string | undefined,
   methodology: { en: string; ru: string },
@@ -92,7 +149,7 @@ export const SO_SERIES_NOTES = [
       "Текущая оценка численности населения на 1 января рассчитывается на основании итогов Переписи населения",
       "К наличному населению относятся лица, находившиеся на момент Переписи населения на данной территории, включая временно проживающих",
     ],
-    { others: [GEOSTAT_ON_THE_TERRITORY] },
+    { others: [GEOSTAT_ON_THE_TERRITORY, WORLD_BANK_ON_THE_TERRITORY, UN_ON_ACCESS] },
   ),
   note(
     "population.births",
@@ -192,6 +249,7 @@ export const SO_SERIES_NOTES = [
       "нет необходимых статистических сведений для полного расчёта ВВП, применяется метод приближённого расчета (по источникам образования доходов)",
       "В отчетном 2025 г. в ФЗП включена з/п ИП, а в налоговые доходы не включены налоги на прибыль (доходы)",
     ],
+    { others: [WORLD_BANK_ON_THE_TERRITORY] },
   ),
   note(
     "economy.government.revenue_rub",
@@ -207,7 +265,7 @@ export const SO_SERIES_NOTES = [
       "Государственный бюджет объединяет республиканский и местные бюджеты",
       "Всего доходов госбюджета без финансовой помощи",
     ],
-    { evidence: [EXECUTION_LAW] },
+    { evidence: [EXECUTION_LAW], others: [PARLIAMENT_BUDGET_2025] },
   ),
   note(
     "economy.government.aid_received_rub",
@@ -220,6 +278,7 @@ export const SO_SERIES_NOTES = [
       ru: "По данным самой таблицы помощь составила 78,5% доходов в 2025 году (7 490 310,7 из 9 535 890,2 тыс. рублей) и 82,9% в 2021 году (7 290 354,0 из 8 795 675,2); доли посчитаны Solon. Это помощь, проходящая через данный бюджет: о том, что Российская Федерация расходует на территории напрямую, в сборнике данных нет.",
     },
     ["Финансовая помощь РЮО Российской Федерацией"],
+    { others: [PARLIAMENT_BUDGET_2025] },
   ),
   note(
     "economy.government.expenditure_rub",

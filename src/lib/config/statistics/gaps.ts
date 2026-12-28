@@ -7,7 +7,7 @@
  */
 import { defineGaps } from "@/lib/statistics/gaps";
 import { NATIONAL_COVERAGE, NATIONAL_TOPICS } from "./gaps-national";
-import { compendium, SO_COVERAGE, SO_TOPICS } from "./gaps-so";
+import { compendium, SO_COMPARATORS, SO_COVERAGE, SO_TOPICS } from "./gaps-so";
 import { OFFICES } from "./offices";
 
 const READ = "2026-11-10";
@@ -390,6 +390,7 @@ export const GAPS = defineGaps({
     },
     ...NATIONAL_COVERAGE,
     ...SO_COVERAGE,
+    ...SO_COMPARATORS,
   ],
   offices: OFFICES,
 });

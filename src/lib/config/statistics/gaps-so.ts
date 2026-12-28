@@ -376,3 +376,146 @@ export const SO_COVERAGE = [
     ],
   ),
 ];
+
+const GEOSTAT = "National Statistics Office of Georgia (Geostat)";
+const KAS = "Kosovo Agency of Statistics";
+const KAS_YEARBOOK = "https://askapi.rks-gov.net/Custom/4bd04f76-1e2b-444c-8dc1-86d3edf20225.pdf";
+
+const published = (
+  topicKey: string,
+  variant: string,
+  place: string,
+  publisher: string,
+  summary: LocalizedText,
+  evidence: ReturnType<typeof ev>,
+) => ({
+  topic: topicKey,
+  place: { scheme: "iso_3166_1", value: place },
+  variant,
+  status: "published",
+  publisher,
+  summary,
+  evidence: [evidence],
+});
+
+/**
+ * Places that publish what the lines above lack, each from its own office's page: Georgia, whose
+ * office works next door under the international standards, and Kosovo, a small place not every
+ * state recognises whose office is held to the European ones. Naming a place here says only that
+ * its office publishes the measure.
+ */
+export const SO_COMPARATORS = [
+  published(
+    "population.census",
+    "observed_census",
+    "XK",
+    KAS,
+    {
+      en: "Kosovo's census of 2011 was watched by an International Monitoring Operation that the Council of Europe and the European Commission set up, as its statistics agency's yearbook records.",
+      ru: "За переписью 2011 года в Косове наблюдала Международная операция по мониторингу, созданная Советом Европы и Европейской комиссией, как указано в ежегоднике статистического агентства.",
+    },
+    ev(
+      "Kosovo Agency of Statistics: Statistical Yearbook of the Republic of Kosovo 2021",
+      KAS_YEARBOOK,
+      [
+        "Census in Kosovo was monitored by the international community",
+        "The International Monitoring Operation (IMO) established in 2006 by the Council of Europe and the European Commission",
+      ],
+    ),
+  ),
+  published(
+    "work.labour_force",
+    "labour_force_survey",
+    "GE",
+    GEOSTAT,
+    {
+      en: "Georgia's office asks households in a Labour Force Survey by the International Labour Organization's definitions and publishes an unemployment rate every quarter. The survey does not cover South Ossetia.",
+      ru: "Статистическая служба Грузии опрашивает домохозяйства в обследовании рабочей силы по определениям Международной организации труда и каждый квартал публикует уровень безработицы. Южную Осетию обследование не охватывает.",
+    },
+    ev(
+      "Geostat: Labour Force Survey, methodology",
+      "https://geostat.ge/media/80099/geostat_labour_force_survey_en.html",
+      ["International Labour Organization (ILO)"],
+    ),
+  ),
+  published(
+    "work.labour_force",
+    "labour_force_survey",
+    "XK",
+    KAS,
+    {
+      en: "Kosovo's agency has run its Labour Force Survey without a break since 2012, by Eurostat's method.",
+      ru: "Статистическое агентство Косова с 2012 года непрерывно проводит обследование рабочей силы по методике Евростата.",
+    },
+    ev(
+      "Kosovo Agency of Statistics: Labour Force Survey 2024",
+      "https://askapi.rks-gov.net/Custom/da2c388e-d969-4e3f-a67a-c74a6eff81f8.pdf",
+      [
+        "Since 2012, the LFS has been conducted as a continuous survey",
+        "according to the Eurostat methodology",
+      ],
+    ),
+  ),
+  published(
+    "health.life_expectancy",
+    "life_table",
+    "GE",
+    GEOSTAT,
+    {
+      en: "Georgia's office publishes life expectancy at birth by sex, and deaths by cause under the international classification. Its figures do not cover South Ossetia.",
+      ru: "Статистическая служба Грузии публикует ожидаемую продолжительность жизни при рождении по полу и число умерших по причинам смерти по международной классификации. Южную Осетию её данные не охватывают.",
+    },
+    ev("Geostat: Deaths", "https://www.geostat.ge/en/modules/categories/320/deaths", [
+      "Life expectancy at births by sex",
+      "Number of deaths by chapters of ICD-10",
+    ]),
+  ),
+  published(
+    "prices.consumer_index",
+    "own_index",
+    "GE",
+    GEOSTAT,
+    {
+      en: "Georgia's office publishes a consumer price index every month, with the weights of its basket.",
+      ru: "Статистическая служба Грузии ежемесячно публикует индекс потребительских цен и веса потребительской корзины.",
+    },
+    ev(
+      "Geostat: Consumer Price Index",
+      "https://www.geostat.ge/en/modules/categories/26/cpi-inflation",
+      ["Consumer Price Index over the previous month", "Consumer Basket Weights"],
+    ),
+  ),
+  published(
+    "economy.real_gdp",
+    "price_adjusted",
+    "XK",
+    KAS,
+    {
+      en: "Kosovo's agency works out GDP two ways, from production and from spending, at current and at constant prices, every year and every quarter.",
+      ru: "Статистическое агентство Косова рассчитывает ВВП двумя методами — производственным и по расходам — в текущих и постоянных ценах, за год и за квартал.",
+    },
+    ev(
+      "Eurostat: National accounts (ESA 2010), reference metadata for Kosovo, compiled by the Kosovo Agency of Statistics",
+      "https://ec.europa.eu/eurostat/cache/metadata/EN/na10_esms_xk.htm",
+      [
+        "Compiling agency: Kosovo Agency of Statistics - KAS",
+        "GDP by production and Expenditure approach in current and constant prices in annual and quarterly bases",
+      ],
+    ),
+  ),
+  published(
+    "income.living_conditions",
+    "household_survey",
+    "GE",
+    GEOSTAT,
+    {
+      en: "Georgia's office publishes each year the share of the population under the absolute poverty line.",
+      ru: "Статистическая служба Грузии ежегодно публикует долю населения за чертой абсолютной бедности.",
+    },
+    ev(
+      "Geostat: Living conditions",
+      "https://www.geostat.ge/en/modules/categories/192/living-conditions",
+      ["Share of population under absolute poverty line, %"],
+    ),
+  ),
+];
