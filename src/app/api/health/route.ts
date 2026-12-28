@@ -3,6 +3,7 @@ import { NextResponse } from "next/server";
 import { foundingGaps, founderRule } from "@/lib/domain/founder";
 import { unfoundedOrganizations } from "@/lib/domain/membership";
 import { bucketIndexSize } from "@/lib/places/photo-bucket-index";
+import { moveStatus } from "@/lib/places/importer/snapshot-move";
 import { drainStatus } from "@/lib/places/photo-drain";
 import { requestCounts } from "@/lib/load-count";
 import { currentBusy, guardIsUp } from "@/lib/load-shed";
@@ -33,6 +34,8 @@ export function memoryMb(usage: NodeJS.MemoryUsage = process.memoryUsage()) {
 
 export async function GET() {
   const placePhotos = { drain: drainStatus(), inBucket: bucketIndexSize() };
+  // The sources' files on their way from the shared disk into object storage: from memory.
+  const sourceFiles = { ...moveStatus() };
   // How busy the process is and what it was asked for (load-shed.ts, load-count.ts): from memory.
   const busy = currentBusy();
   const load = {
@@ -51,6 +54,7 @@ export async function GET() {
       build: BUILD_SHA,
       warnings,
       placePhotos,
+      sourceFiles,
       load,
       memory: memoryMb(),
     });
@@ -61,6 +65,7 @@ export async function GET() {
       build: BUILD_SHA,
       warnings: ["founding check failed; see logs"],
       placePhotos,
+      sourceFiles,
       load,
       memory: memoryMb(),
     });
