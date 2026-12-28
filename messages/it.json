@@ -1454,6 +1454,12 @@
         "notRead": "Per {side} non è ancora stato letto alcun bilancio.",
         "open": "L'intero bilancio di {side}"
       },
+      "statistics": {
+        "title": "Le statistiche di ciascuna parte",
+        "intro": "Ciascuna parte conta con il proprio ufficio di statistica. Gli elenchi restano separati: ogni cifra indica chi l’ha pubblicata, come è contata e che cosa la limita.",
+        "open": "Statistiche di {side}: tutte le serie e che cosa manca",
+        "none": "Per {side} non sono ancora disponibili statistiche."
+      },
       "proposeLaw": "Proporre una modifica al diritto di {side}",
       "introLayered": "Chi governa {place}, chi lo amministra e chi lo considera parte del proprio territorio, ciascuno con le parole su cui quel ruolo si fonda; poi che cosa dice il testo di ciascuna parte sulle stesse domande, citato e con la fonte. Solon non dice chi abbia ragione.",
       "forZones": "Per: {zones}",

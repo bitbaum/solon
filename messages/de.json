@@ -1454,6 +1454,12 @@
         "notRead": "Für {side} wurde noch kein Haushalt gelesen.",
         "open": "Der ganze Haushalt von {side}"
       },
+      "statistics": {
+        "title": "Die Statistik jeder Seite",
+        "intro": "Jede Seite zählt mit ihrem eigenen Statistikamt. Die Listen bleiben getrennt: Jede Zahl nennt, wer sie veröffentlicht hat, wie gezählt wird und was sie einschränkt.",
+        "open": "Statistik von {side}: alle Reihen und was fehlt",
+        "none": "Für {side} liegen noch keine Statistiken vor."
+      },
       "proposeLaw": "Eine Änderung am Recht von {side} vorschlagen",
       "introLayered": "Wer {place} regiert, wer es verwaltet und wer es als Teil seines Gebiets betrachtet, jeweils mit den Worten, auf denen diese Rolle beruht; dann, was der eigene Text jeder Seite zu denselben Fragen sagt, zitiert und belegt. Solon sagt nicht, wer recht hat.",
       "forZones": "Für: {zones}",

@@ -8,6 +8,7 @@ import type { BudgetsTranslator } from "@/components/budgets/translator";
 import type { MoneyDisplay } from "@/lib/budgets/format";
 import type { BudgetSummary } from "@/lib/budgets/summary";
 import ContestMoney from "./contest-money";
+import ContestStatistics from "./contest-statistics";
 import { PlaceTrail } from "./place-head";
 import ShareButton from "./share-button";
 import type { PlacesTranslator } from "./translator";
@@ -19,6 +20,8 @@ interface ContestPageProps {
   locale: string;
   /** Each side's budget, when Solon holds one. */
   money: readonly { side: ContestSideView; summary: BudgetSummary | null }[];
+  /** Each side's list of series and gaps, where Solon holds one. */
+  statistics: readonly { side: ContestSideView; href: string | null }[];
   /** How money is shown to the reader. */
   display: MoneyDisplay;
   t: PlacesTranslator;
@@ -123,6 +126,7 @@ export default function ContestPage({
   view,
   actIds,
   money,
+  statistics,
   display,
   locale,
   t,
@@ -244,6 +248,8 @@ export default function ContestPage({
         ))}
 
         <ContestMoney sides={money} display={display} t={t} tb={tb} />
+
+        <ContestStatistics sides={statistics} t={t} />
 
         <section
           aria-labelledby="contest-act"

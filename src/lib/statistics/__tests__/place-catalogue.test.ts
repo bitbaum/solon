@@ -20,6 +20,7 @@ import { envelopeBytes } from "@/lib/places/importer/envelope";
 import recorded from "@/lib/places/__tests__/fixtures/liechtenstein/etab-2026-12-27.json";
 import {
   catalogueHrefFor,
+  cataloguePathIfAny,
   loadPlaceCatalogue,
   placeCataloguePath,
   placeFromSegment,
@@ -190,6 +191,25 @@ describe("what a place's page lists", () => {
     );
     const migration = series.find((s) => s.metric.key === "population.net_migration")!;
     expect([migration.from, migration.to]).toEqual([2022, 2025]);
+  });
+
+  it("is linked from a page that compares two places only where there is something to read", async () => {
+    const path = (place: { scheme: string; value: string }) =>
+      cataloguePathIfAny(db, placesConfig, place, []);
+    expect(await path(SOUTH_OSSETIA)).toBe("/statistics/place/wikidata-q23427");
+    expect(await path(LI)).toBe("/statistics/place/li");
+    expect(await path({ scheme: "iso_3166_1", value: "GE" })).toBeNull();
+    expect(await path(NOWHERE)).toBeNull();
+    // A place with nothing held is still linked once a gap is recorded for it.
+    expect(await cataloguePathIfAny(db, placesConfig, NOWHERE, GAPS.coverage)).toBeNull();
+    expect(
+      await cataloguePathIfAny(
+        db,
+        placesConfig,
+        { scheme: "iso_3166_1", value: "FR" },
+        GAPS.coverage,
+      ),
+    ).toBe("/statistics/place/fr");
   });
 
   it("holds nothing for a place it does not know", async () => {

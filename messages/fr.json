@@ -1454,6 +1454,12 @@
         "notRead": "Aucun budget n'a encore été lu pour {side}.",
         "open": "Tout le budget de {side}"
       },
+      "statistics": {
+        "title": "Les statistiques de chaque partie",
+        "intro": "Chaque partie compte avec son propre office statistique. Les listes restent séparées: chaque chiffre indique qui l’a publié, comment il est compté et ce qui le limite.",
+        "open": "Statistiques de {side}: toutes les séries et ce qui manque",
+        "none": "Aucune statistique n’est encore tenue pour {side}."
+      },
       "proposeLaw": "Proposer une modification du droit de {side}",
       "introLayered": "Qui gouverne {place}, qui l'administre et qui le considère comme faisant partie de son territoire, chacun avec les mots sur lesquels ce rôle repose ; puis ce que dit le texte propre à chaque partie sur les mêmes questions, cité et sourcé. Solon ne dit pas qui a raison.",
       "forZones": "Pour : {zones}",
