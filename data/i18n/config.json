@@ -6026,6 +6026,11 @@
     "ja": "共同体",
     "ko": "공동체"
   },
+  "Eurostat, regional statistics by NUTS region (demo_r_pjanaggr3)": {
+    "zh": "欧盟统计局，按 NUTS 地区划分的地区统计（demo_r_pjanaggr3、reg_area3、nama_10r_3gdp）",
+    "ja": "ユーロスタット、NUTS地域別の地域統計（demo_r_pjanaggr3、reg_area3、nama_10r_3gdp）",
+    "ko": "유럽연합 통계청(Eurostat), NUTS 지역별 지역 통계(demo_r_pjanaggr3)"
+  },
   "Eurostat, regional statistics by NUTS region (demo_r_pjanaggr3, reg_area3, nama_10r_3gdp)": {
     "zh": "欧盟统计局，按 NUTS 地区划分的地区统计（demo_r_pjanaggr3、reg_area3、nama_10r_3gdp）",
     "ja": "ユーロスタット、NUTS地域別の地域統計（demo_r_pjanaggr3、reg_area3、nama_10r_3gdp）",

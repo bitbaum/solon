@@ -48,6 +48,10 @@ export const ASSISTANT_LIMITS = {
   waitlist: 10,
   /** Making and changing one's public profiles. */
   profiles: 30,
+  /** Writing down what one checks, giving and stopping certificates. */
+  certificates: 60,
+  /** Looking up a certificate's code: people do it a few times, guessers never stop. */
+  certificateCheck: 30,
   /** Inviting, asking to join, taking a seat and leaving. */
   belonging: 30,
   /** A letter or a form written from what a person said: one short model call each. */

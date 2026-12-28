@@ -434,3 +434,11 @@ body {
   flex-wrap: wrap;
   column-gap: 1.5rem;
 }
+
+/* On paper a page is only itself: no menu, no footer, no buttons that float. */
+@media print {
+  body > :not(#page-content),
+  #page-content:has([data-result]) header {
+    display: none !important;
+  }
+}

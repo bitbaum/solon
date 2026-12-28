@@ -21,6 +21,7 @@ size (21,728 federal and cantonal texts in force, as LexFind counts them on
 - [x] The register of what exists for the Confederation, the 26 cantons and the intercantonal agreements: 33,441 acts (22,047 in force) with title and number, read from LexFind's list, and a coverage page counted from the data {#law-register}
 - [x] The register for Liechtenstein: the 3,412 acts of the Government's Systematic Register, named by LR number with the Landesgesetzblatt issue that published each {#law-register-li}
 - [ ] Each act's own page at the authority that publishes it, for the Swiss acts (built and tested; the production load is not done), and the communes in the register {#law-register-links}
+- [x] The law in numbers: how many laws Liechtenstein, Switzerland, each canton and the communes held have, how long they are, and what comparing the cantons says {#law-in-numbers}
 - [x] Federal text from Fedlex, every act in force, loaded in production; read again by the law sync {#law-federal}
 - [x] Liechtenstein text from gesetze.li, every act, loaded in production. Each act is dated by the day it was read, not yet by the in-force date Lilex prints beside each of its dated versions {#law-li}
 - [x] Cantonal text for all 26 cantons and the intercantonal agreements, loaded in production. Zürich is read from the canton's own publication with the canton's in-force date; the other 25 from each act's document, cut into articles and dated by the day it was read, until each has a reader of its own {#law-cantons}
@@ -92,6 +93,8 @@ authority that decides, and the record says so.
 - [x] What a person needs first, whichever government is responsible, and beside the authorities the associations, churches and foundations that help: for Zürich and Vaduz {#government-help}
 - [x] The same plan for more tax time, a tax bill that is too high, and a letter from the landlord {#government-plan-more}
 - [ ] Down the list of what people want: every matter many would like to do online taken from an explanation to a plan with dates and a letter, the most wanted first (`pnpm run government:list`) {#government-list}
+- [x] Certificates that anybody may give and anybody can check, beside the state's, usable by somebody who finds reading and forms hard {#certificates}
+- [ ] How certifiers do side by side, and from "this works without the state" to proposing the change of the law that still asks for it {#certificates-compare}
 - [ ] A second canton and city, written as what differs there and nothing else {#government-next-canton}
 - [ ] The law found by meaning, not only by its words, so an everyday sentence reaches the article that settles it in any canton. Decided by a measurement: a set of everyday questions, each with the article that settles it, run against today's search; built if more than one in ten misses. It needs that question set, one reading of every provision by an open embedding model, and an index in the database Solon already has. No model has to be trained. Work and money for it can be given at Solon's OrangeCat project {#law-by-meaning}
 - [ ] The canton's own online services beside the city's

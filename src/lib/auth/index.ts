@@ -31,9 +31,12 @@ export const { GET, POST, getSession, requireUser, authStatus, getAuth } = creat
   isDatabaseConfigured: () => dbConfigured(),
   getDatabase: () => getDb(),
   legacyIdentityProvider: "orangecat",
-  // A person's public profiles go with their account; loaded then, so sign-in does not carry them.
-  onAccountDeleted: async ({ userId }) =>
-    (await import("@/lib/people/store")).deleteProfilesOf(getDb(), userId),
+  // A person's public profiles go with their account, and nobody acts for their certificates
+  // any more; loaded then, so sign-in does not carry them.
+  onAccountDeleted: async ({ userId }) => {
+    await (await import("@/lib/people/store")).deleteProfilesOf(getDb(), userId);
+    await (await import("@/lib/certificates/store")).leaveCertifier(getDb(), userId);
+  },
 });
 
 const issuer = (process.env.ORANGECAT_OAUTH_ISSUER ?? "https://orangecat.ch").replace(/\/$/, "");
@@ -53,7 +56,13 @@ export interface SolonSession {
   actorId: string;
   /** The account system's own id, the one it names when the account is deleted. */
   accountId: string;
-  user: { name: string | null; email: string | null; image: string | null };
+  user: {
+    name: string | null;
+    email: string | null;
+    /** Whether they opened the link sent to that address. */
+    emailConfirmed: boolean;
+    image: string | null;
+  };
 }
 
 /**
@@ -71,6 +80,7 @@ export async function auth(): Promise<SolonSession | null> {
     user: {
       name: user.name || null,
       email: isDeliverable(user.email) ? user.email : null,
+      emailConfirmed: user.emailVerified === true,
       image: user.image ?? null,
     },
   };

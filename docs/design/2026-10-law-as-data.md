@@ -670,5 +670,3 @@ Liechtenstein, the Confederation, the canton and city of Zürich, its other comm
 - **Population** is one Eurostat dataset for all of them (`eurostat-regions-ch-li`). Eurostat has no GDP by canton;
   the Federal Statistical Office publishes it, and that is the next measure to add.
 - Measuring reads every article, so it runs once after a start and is kept for twelve hours.
-
-Next, in the plan: contradictions and rules without a reason, then who made a law and who gains by it.
