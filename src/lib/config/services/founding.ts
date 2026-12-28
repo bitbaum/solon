@@ -58,7 +58,8 @@ export const RISK: PlanQuestion = {
     {
       id: SMALL,
       label: t("Little. I could pay it myself", "Wenig. Das könnte ich selbst bezahlen"),
-      means: "low risk, few costs, no loans",
+      means:
+        "low risk, few costs, no loans, or they ask for a sole business or a partnership by name",
     },
     {
       id: SHIELD,
@@ -66,7 +67,8 @@ export const RISK: PlanQuestion = {
         "A lot. My own money must stay safe",
         "Viel. Mein privates Geld soll geschützt sein",
       ),
-      means: "they want limited liability, or have loans, staff, a lease or a real risk of damage",
+      means:
+        "they want limited liability, or have loans, staff, a lease or a real risk of damage, or ask for a GmbH, an AG or any limited company by name",
     },
   ],
 };
