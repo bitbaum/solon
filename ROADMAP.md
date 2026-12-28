@@ -100,6 +100,8 @@ authority that decides, and the record says so.
 - [ ] How certifiers do side by side, and from "this works without the state" to proposing the change of the law that still asks for it {#certificates-compare}
 - [x] The front page starts with what a person needs, whoever helps with it {#start-needs}
 - [x] What a matter takes from a person, counted, and every demand in it questioned: the first five {#effort}
+- [x] One sentence, one press: twelve matters where the finished message goes from the person's own mail, with no office's system needed {#say-it-once}
+- [ ] The same for every wanted matter an office takes by message; where only its own form counts, that form filled in from what the person said {#say-it-once-more}
 - [ ] The same for every matter on the list, and the totals going down {#effort-all}
 - [x] People confirm an address and paid rent for each other, without an office {#confirm-each-other}
 - [x] Every place opens with "What do you need?", at a short address where it has one {#every-place-lands}

@@ -30,6 +30,7 @@ import { selfOriginOf } from "@/lib/auth/actor";
 import { certificateHelp } from "@/lib/certificates/help";
 import { permitGuide, permitsIn } from "@/lib/government/permit-guide";
 import { governmentAbout, governmentAt, placePath } from "@/lib/government/governments";
+import { readyIn, readySaid } from "@/lib/government/ready";
 import { assistantAttachmentsSchema, PICTURE_BODY_BYTES } from "@/lib/chat/attachments";
 import { readJsonBounded } from "@/lib/chat/body";
 import { skippingSpent } from "@/lib/chat/cooldown";
@@ -159,6 +160,14 @@ export async function POST(req: Request) {
                 unread: t("unread"),
               }),
             });
+            return;
+          }
+          // Something one message settles: it is written for them, and no answer to read comes first.
+          const ready =
+            government && !attachments.length ? readySaid(question, government, locale) : null;
+          if (ready && !danger.length) {
+            const cards = writtenOut(named, locale, permitsIn(asked))?.cards ?? [];
+            emit({ type: "help", text: ready.does, cards, ready });
             return;
           }
           // A certificate's code, or wanting to give one, is a button away: no model is needed.
@@ -364,12 +373,14 @@ export async function POST(req: Request) {
             return { ok: false as const, problems: ["no model answered"] };
           });
           if (answer.ok) {
+            const cards = [...help, ...dealingCards(sources, answer.cited, locale)];
             emit({
               type: "done",
               text: answer.text,
               model: answer.model,
               by,
-              cards: [...help, ...dealingCards(sources, answer.cited, locale)],
+              cards,
+              ...readyIn(cards, government, locale),
             });
             return;
           }
@@ -388,6 +399,7 @@ export async function POST(req: Request) {
                       .filter(Boolean)
                       .join("\n\n"),
                     cards: [...help, ...plain.cards],
+                    ...readyIn(plain.cards, government, locale),
                     why,
                   },
             );

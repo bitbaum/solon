@@ -4024,7 +4024,8 @@
       "example": "Esempio: mi serve un permesso?",
       "byHand": "Scrivere da sé",
       "gaps": "Compili i punti segnati con … prima di inviarla.",
-      "to": "A: nome e indirizzo, una riga ciascuno"
+      "to": "A: nome e indirizzo, una riga ciascuno",
+      "read": "Leggi o modifica la lettera"
     },
     "life": "Cosa sta succedendo?",
     "all": "Tutto, passo per passo",
@@ -4375,6 +4376,32 @@
       },
       "view": "Che cosa è necessario e che cosa sarebbe possibile è la nostra opinione. L’ufficio può vederla diversamente.",
       "change": "Semplificarlo: proporlo"
+    },
+    "ready": {
+      "writing": "Lo stiamo scrivendo per Lei …",
+      "sign": "Pronto. La legge chiede la Sua firma: stampi, firmi, spedisca.",
+      "gaps": "Completi i punti segnati con … prima di inviare.",
+      "name": "Il Suo nome",
+      "mail": "Invia per e-mail",
+      "share": "Invia in altro modo",
+      "copied": "Copiato. Lo incolli dove scrive loro.",
+      "failed": "Non ha funzionato. Riprovi.",
+      "isSent": "L’ho inviato",
+      "sent": "Annotato su questo dispositivo. Senza risposta entro il {date}, chieda di nuovo.",
+      "mine": "Vedi il Suo dossier",
+      "change": "Cambia qualcosa",
+      "for": {
+        "landlord": "Pronto per il locatore",
+        "employer": "Pronto per il datore di lavoro",
+        "firm": "Pronto per l’azienda",
+        "office": "Pronto per l’ufficio"
+      },
+      "to": {
+        "landlord": "Locatore",
+        "employer": "Datore di lavoro",
+        "firm": "Azienda",
+        "office": "Ufficio"
+      }
     }
   },
   "Certificates": {

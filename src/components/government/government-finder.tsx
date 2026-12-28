@@ -23,11 +23,14 @@ const EXAMPLES = ["moving", "rent", "driving", "job", "food", "letter"] as const
 export default function GovernmentFinder({
   about,
   examples = true,
+  onPhoto = false,
 }: {
   /** The government's page, where the box stands on another. */
   about?: string;
   /** Things to press under the box; a page that has its own leaves them out. */
   examples?: boolean;
+  /** The box stands on a photograph, where words of its own are light in any theme. */
+  onPhoto?: boolean;
 }) {
   const t = useTranslations("Government");
   const composer = useAssistantComposer();
@@ -86,7 +89,7 @@ export default function GovernmentFinder({
           ))}
         </div>
       )}
-      <p className="text-sm text-fg-secondary">{t("askNote")}</p>
+      <p className={`text-sm text-fg-secondary ${onPhoto ? "dark" : ""}`}>{t("askNote")}</p>
     </div>
   );
 }

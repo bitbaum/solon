@@ -7,12 +7,13 @@ import { checkAssistantRequest, clientIp } from "@/lib/chat/rate-limit";
 import { CERTIFICATE_FORM } from "@/lib/certificates/wish";
 import { FORMS } from "@/lib/government/forms";
 import { PLAN_FORMS } from "@/lib/government/plan-view";
+import { READY_FORMS } from "@/lib/government/ready";
 
 export const maxDuration = 60;
 const CALL_MS = 25_000;
 
 const fill = createFormAssistHandler({
-  targets: [...FORMS, ...PLAN_FORMS, CERTIFICATE_FORM],
+  targets: [...FORMS, ...PLAN_FORMS, ...READY_FORMS, CERTIFICATE_FORM],
   authorize: async (request) => {
     if (request.headers.get("origin") !== selfOriginOf(request))
       return { ok: false, status: 403, error: "Request origin was not recognized." };
