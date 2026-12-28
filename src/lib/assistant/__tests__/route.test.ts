@@ -226,7 +226,7 @@ describe("the assistant's route", () => {
       mocks.complete.mock.calls[n]![0].tools?.map(
         (t: { function: { name: string } }) => t.function.name,
       );
-    expect(names(0)).toEqual(["dealings", "offices"]);
+    expect(names(0)).toEqual(["dealings", "helpers", "offices"]);
     expect(names(1)).toContain("search_law");
   });
 

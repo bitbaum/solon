@@ -14,6 +14,9 @@
   },
   "ch-criminal-record": { "holds": ["fr 17", "fr 20"] },
   "ch-customs": { "holds": ["17 jahr", "18 %", "2.6 %", "6 monat", "8.1 %", "fr 100", "fr 150"] },
+  "ch-day-pass": {
+    "holds": ["1 tag", "10 tag", "6 monat", "fr 39", "fr 52", "fr 59", "fr 66", "fr 88"]
+  },
   "ch-debts": { "holds": ["10 tag", "20 tag", "5 jahr", "fr 17"] },
   "ch-diploma": { "holds": ["10 monat", "4 monat", "fr 350", "fr 550"] },
   "ch-disability": { "holds": ["30 tag"] },
@@ -127,6 +130,53 @@
     ]
   },
   "health-insurance": { "holds": ["3 monat"] },
+  "help-143": { "holds": ["says 143"] },
+  "help-cafe-yucca": { "holds": ["says 043 244 74 88", "says Häringstrasse 20"] },
+  "help-caritas-markt": { "holds": [] },
+  "help-essen-fuer-alle": {
+    "holds": ["fr 5", "says 11.00", "says 16.00", "says Im Holzerhurd 60"]
+  },
+  "help-frauenhaus": { "holds": ["says 044 350 04 04"] },
+  "help-freiplatzaktion": { "holds": ["says 8.30", "says Dienerstrasse 59"] },
+  "help-incontro": { "holds": ["says 18.00", "says 19.15", "says Langstrasse 150"] },
+  "help-kaeltepatrouille": { "holds": ["1. november", "30. april", "says 079 916 18 10"] },
+  "help-kulturlegi": { "holds": ["70 %"] },
+  "help-li-caritas": { "holds": ["says 340 53 02", "says Landstrasse 25"] },
+  "help-li-familienhilfe": { "holds": ["says 236 00 66", "says Schwefelstrasse 14"] },
+  "help-li-frauenhaus": { "holds": ["says 380 02 03"] },
+  "help-li-infra": { "holds": [] },
+  "help-li-kulturlegi": { "holds": ["5 jahr"] },
+  "help-li-lanv": { "holds": ["says 399 38 38", "says Dorfstrasse 24"] },
+  "help-li-schulden": { "holds": ["says 340 53 04"] },
+  "help-meditrina": {
+    "holds": [
+      "says 044 360 28 72",
+      "says 12.00",
+      "says 13.30",
+      "says 17.00",
+      "says 9.00",
+      "says Weinbergstrasse 160"
+    ]
+  },
+  "help-mieterverband": { "holds": [] },
+  "help-nemo": { "holds": [] },
+  "help-notschlafstellen": { "holds": ["says 0.30", "says 20.30", "says Rosengartenstrasse"] },
+  "help-ohne-krankenkasse": { "holds": [] },
+  "help-pfuusbus": { "holds": ["15. april", "15. november", "18 jahr", "says Uetlibergstrasse"] },
+  "help-pro-senectute": { "holds": [] },
+  "help-schuldenberatung": { "holds": ["says 043 333 36 86", "says 10.00", "says 13.00"] },
+  "help-sieber-beratung": {
+    "holds": [
+      "says 044 537 58 10",
+      "says 11.00",
+      "says 13.30",
+      "says 15.00",
+      "says 8.30",
+      "says Konradstrasse 62"
+    ]
+  },
+  "help-spaz": { "holds": ["says 043 960 87 77"] },
+  "help-tischlein-deck-dich": { "holds": [] },
   "home-care": { "holds": ["fr 7.65"] },
   "home-defects": { "holds": [] },
   "inheritance": { "holds": ["3 monat", "60 tag", "8 woche", "fr 100", "fr 150", "fr 300"] },

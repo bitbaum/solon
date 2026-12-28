@@ -8,7 +8,12 @@
  * no dates in it: a check that finds nothing new changes nothing.
  */
 import watch from "../../../data/government/watch.json";
+import type { Helper } from "@/lib/config/services/help";
 import { t, type Process } from "@/lib/config/services/process";
+
+/** A dealing, or an organisation that helps beside the authorities. */
+export type Stated = Process | Helper;
+const isHelper = (d: Stated): d is Helper => "needs" in d;
 
 export interface Watched {
   /** The facts its pages have been seen to state. */
@@ -71,8 +76,13 @@ export function factsIn(german: string): string[] {
 /** Between a page's text and its scripts', where a number without its unit says nothing. */
 export const IN_SCRIPTS = "\u0001";
 
+/** A telephone number, a time or an address is looked for letter by letter, whatever stands between. */
+const WRITTEN = "says ";
+const bare = (text: string) => text.toLowerCase().replace(/[^\p{L}\d]/gu, "");
+
 /** Whether a page states a fact, however it writes it. */
 export function states(page: string, fact: string): boolean {
+  if (fact.startsWith(WRITTEN)) return bare(page).includes(bare(fact.slice(WRITTEN.length)));
   const has = (pattern: string) => new RegExp(pattern, "u").test(page);
   const amount = /^fr (.+)$/.exec(fact)?.[1]?.replace(".", "\\.");
   if (amount)
@@ -102,7 +112,21 @@ export function states(page: string, fact: string): boolean {
 }
 
 /** Everything a dealing says, in German: the language of nearly every page it rests on. */
-export const factsOf = (process: Process): string[] =>
+export const factsOf = (d: Stated): string[] =>
+  isHelper(d) ? factsOfHelper(d) : factsOfDealing(d);
+
+/** Where, when and on which number, beside what every text is read for. */
+const factsOfHelper = (h: Helper): string[] => {
+  const text = [h.does, h.terms, h.when].flatMap((x) => x?.de ?? []).join("\n");
+  const exact = [
+    ...(h.phone ? [h.phone.replace(/^\+\d+ /, "")] : []),
+    ...(h.where ? [h.where.split(/[,(]/)[0]!.trim()] : []),
+    ...[...text.matchAll(/\b\d{1,2}\.\d{2}\b/g)].map((m) => m[0]),
+  ];
+  return [...new Set([...factsIn(text), ...exact.map((x) => `${WRITTEN}${x}`)])];
+};
+
+const factsOfDealing = (process: Process): string[] =>
   factsIn(
     [
       process.body,
@@ -117,9 +141,11 @@ export const factsOf = (process: Process): string[] =>
       .join("\n"),
   );
 
-export const pagesOf = (process: Process): string[] => [
+export const pagesOf = (d: Stated): string[] => [
   ...new Set(
-    [process.source, ...process.links.map((l) => l.url)].map((u) => u.replace(/#.*$/, "")),
+    [d.source, ...(isHelper(d) ? [d.url] : d.links.map((l) => l.url))].map((u) =>
+      u.replace(/#.*$/, ""),
+    ),
   ),
 ];
 
@@ -130,7 +156,7 @@ export type Page = { text: string } | "gone" | "unread";
  * What is known of a dealing after its pages were read again. Nothing is held against it on a day
  * one of them could not be read.
  */
-export function look(process: Process, pages: readonly Page[], before?: Watched): Watched {
+export function look(process: Stated, pages: readonly Page[], before?: Watched): Watched {
   const facts = factsOf(process);
   const urls = pagesOf(process);
   const texts = pages.flatMap((page) => (typeof page === "object" ? [page.text] : []));
@@ -157,7 +183,7 @@ export const PAGE_CHANGED = t(
 
 const WATCH: Watch = watch;
 /** Whether an official page a dealing rests on has changed since it was written, for what it states today. */
-export function pageChanged(process: Process, known: Watch = WATCH): boolean {
+export function pageChanged(process: Stated, known: Watch = WATCH): boolean {
   const seen = known[process.id];
   if (!seen) return false;
   const facts = new Set(factsOf(process));

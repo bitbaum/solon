@@ -90,13 +90,12 @@ export function governmentAbout(path: string, question: string): Government {
   return countryOf(at) === countryOf(named) && at.level !== "country" ? at : named;
 }
 
-/** A process as a row: enough to know it is the right one, and who decides it. */
+/** A process as a row: enough to know it is the right one. Which authority decides is on its page. */
 export interface TaskView {
   id: string;
   href: string;
   title: string;
   body: string;
-  by: string;
   fee: string | null;
   time: string | null;
 }
@@ -111,7 +110,6 @@ export const taskView = (p: Process, locale: string, government: Government): Ta
   href: processPath(p.id, government),
   title: textIn(p.title, locale),
   body: textIn(p.body, locale),
-  by: textIn(levelOf(p.id).name, locale),
   fee: p.fee ? textIn(p.fee, locale) : null,
   time: p.time ? textIn(p.time, locale) : null,
 });

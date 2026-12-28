@@ -3,7 +3,10 @@ import { comparable } from "@/lib/statistics/verify-sources";
 import { digits, IN_SCRIPTS, plain, UNIT, WORDS } from "./watch";
 
 const text = (raw: string, contentType: string): string =>
-  comparable(plain(raw.replace(/&nbsp;|&#160;|&#8217;|&rsquo;/g, "'")), contentType).replace(
+  comparable(
+    plain(raw.replace(/&shy;|&#173;/g, "").replace(/&nbsp;|&#160;|&#8217;|&rsquo;/g, "'")),
+    contentType,
+  ).replace(
     new RegExp(`(${WORDS.join("|")})(?:e[mnrs]?)?(?=(?:arbeits|kalender|werk)?(?:${UNIT}))`, "g"),
     (word) => digits(word),
   );

@@ -17,6 +17,7 @@ import { PLACE_ADMINISTRATIONS, PLACE_TASKS } from "@/lib/config/services";
 import { PAGE_CHANGED } from "@/lib/government/watch";
 import type { LifeEvent } from "@/lib/config/services/life-event";
 import { GOVERNMENTS } from "@/lib/config/services/governments";
+import { NEEDS } from "@/lib/config/services/help";
 import { EVENTS, PERMIT_NAMES, PROCESSES, REMEDIES } from "@/lib/config/services/zurich/processes";
 import { CANTON_MORE } from "@/lib/config/services/zurich/processes/canton-more";
 import { CITY_MORE } from "@/lib/config/services/zurich/processes/city-more";
@@ -86,6 +87,7 @@ export const CONFIG_TEXT_SETS: readonly {
     value: [
       [PLACE_TASKS, PLACE_ADMINISTRATIONS],
       [TRANSLATED, PAGE_CHANGED, EVENTS.map(asked), REMEDIES, PERMIT_NAMES, PROFILE_TEXTS],
+      NEEDS.map((n) => n.title),
       // In German by the city itself; every other language is made from Solon's English title.
       Object.values(SERVICE_TITLES_EN).map((en) => ({ en, de: "" })),
     ],
@@ -96,6 +98,7 @@ export const CONFIG_TEXT_SETS: readonly {
     core: false,
     value: [
       LATER,
+      GOVERNMENTS.flatMap((g) => g.helpers ?? []),
       GOVERNMENTS.flatMap((g) => g.events ?? []).map((e) => (e.plan ? e : [])),
       GOVERNMENTS.flatMap((g) => g.processes).filter((p) => !PROCESSES.includes(p)),
     ],

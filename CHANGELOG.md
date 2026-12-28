@@ -15,6 +15,15 @@ one to read for the detail. Fixes get the same weight as features.
 
 ### Added
 
+- **Start from what you need, not from which government is responsible.** `/government/zurich` and
+  `/government/vaduz` begin with your question and with what most people come for, in the order of the National
+  E-Government Study 2025. Which level decides is on each page, and nobody has to know it first. New among them:
+  the communes' cheap rail day pass.
+- **Who helps beside the authorities.** Something to eat, a bed for tonight, debts, a doctor without insurance,
+  the landlord, papers, violence at home and more, each on a short page such as `/government/zurich/help/food`:
+  Essen für Alle, Café Yucca, Pfuusbus, Meditrina, the debt advice centre and others, with who may come, when,
+  where and the number to call, and then what the authorities owe you. The same organisations stand on the pages
+  of the dealings they bear on, and the assistant names them. A weekly check reads their pages again. {#government-help}
 - **Moving house, as your own plan, in Zürich and Vaduz.** Say it once ("we move to Wiedikon on 1 March, with a
   dog") or tap the answers at `/government/zurich/life/moving-here`: every step that is yours, in order, with its
   date, the papers, the form, the letter to the landlord and one for everyone else, and all dates for your calendar.

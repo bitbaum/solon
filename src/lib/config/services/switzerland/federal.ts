@@ -12,7 +12,67 @@ const AHV = "https://www.ahv-iv.ch";
 const BAZG = "https://www.bazg.admin.ch/de";
 const SERAFE = "https://www.serafe.ch/de";
 
+const DAY_PASS = "https://company.sbb.ch/de/angebote/dienstleistungen/spartageskarte-gemeinde.html";
+
 export const FEDERAL: readonly Process[] = [
+  {
+    id: "ch-day-pass",
+    topic: "everyday",
+    title: t(
+      "Buy a cheap rail day pass from your commune",
+      "Spartageskarte Gemeinde kaufen",
+      "Acheter une carte journalière dégriffée de la commune",
+      "Acquistare una carta giornaliera risparmio del Comune",
+    ),
+    office: "Ihre Gemeinde- oder Stadtverwaltung",
+    offices: [],
+    body: t(
+      "One day of travel in all of Switzerland, wherever the GA is valid, from CHF 39 with a Half Fare travelcard and CHF 52 without. Only communes and cities sell it, and it sells out.",
+      "Einen Tag lang durch die ganze Schweiz, überall wo das GA gilt: ab Fr. 39 mit Halbtax, ab Fr. 52 ohne. Nur Gemeinden und Städte verkaufen sie, und das Kontingent ist begrenzt.",
+      "Un jour de voyage dans toute la Suisse, partout où l'AG est valable, dès CHF 39 avec le demi-tarif et CHF 52 sans. Seules les communes et les villes la vendent, en nombre limité.",
+      "Un giorno di viaggio in tutta la Svizzera, ovunque valga l'AG, da CHF 39 con il metà prezzo e CHF 52 senza. La vendono solo Comuni e città, in numero limitato.",
+    ),
+    steps: [
+      t(
+        "Look up whether there are any left for your day.",
+        "Nachsehen, ob es für Ihren Reisetag noch welche gibt.",
+        "Regardez s'il en reste pour votre jour.",
+        "Guardate se ce ne sono ancora per il vostro giorno.",
+      ),
+      t(
+        "Ask your commune how it sells them: at the counter, by phone or by email. All draw on the same stock.",
+        "Bei der Gemeinde fragen, wie sie verkauft: am Schalter, telefonisch oder per E-Mail. Alle greifen auf dasselbe Kontingent zu.",
+        "Demandez à votre commune comment elle les vend : au guichet, par téléphone ou par e-mail. Toutes puisent dans le même contingent.",
+        "Chiedete al vostro Comune come le vende: allo sportello, per telefono o per e-mail. Tutti attingono allo stesso contingente.",
+      ),
+    ],
+    fee: t(
+      "2nd class CHF 39 with Half Fare, CHF 52 without; later CHF 59 and CHF 88. 1st class from CHF 66 and CHF 88",
+      "2. Klasse Fr. 39 mit Halbtax, Fr. 52 ohne; später Fr. 59 und Fr. 88. 1. Klasse ab Fr. 66 und Fr. 88",
+      "2e classe CHF 39 avec demi-tarif, CHF 52 sans ; plus tard CHF 59 et CHF 88. 1re classe dès CHF 66 et CHF 88",
+      "2a classe CHF 39 con metà prezzo, CHF 52 senza; più tardi CHF 59 e CHF 88. 1a classe da CHF 66 e CHF 88",
+    ),
+    time: t(
+      "From 6 months to 1 day before; the low price until 10 days before",
+      "Ab 6 Monate bis 1 Tag vorher; der tiefe Preis bis 10 Tage vorher",
+      "De 6 mois à 1 jour avant ; le prix bas jusqu'à 10 jours avant",
+      "Da 6 mesi a 1 giorno prima; il prezzo basso fino a 10 giorni prima",
+    ),
+    links: [
+      link(
+        "See what is left",
+        "Verfügbarkeit prüfen",
+        "https://www.spartageskarte-gemeinde.ch/",
+        "Voir les disponibilités",
+        "Vedere la disponibilità",
+      ),
+      link("How it works", "So funktioniert es", DAY_PASS, "Comment ça marche", "Come funziona"),
+    ],
+    words:
+      "SBB day pass train ticket cheap travel Tageskarte Gemeindetageskarte Bahn Zug billig carte journalière CFF carta giornaliera FFS",
+    readOn: "2026-12-28",
+    source: DAY_PASS,
+  },
   {
     id: "ch-criminal-record",
     topic: "everyday",

@@ -108,3 +108,20 @@ write. An event with a `plan` (`src/lib/config/services/life-event.ts`) asks a f
 - **It speaks up first**: the next step of each plan is at the top of the place's page and of the reader's file.
 - **Nothing is submitted.** The reader checks and sends. Offices' forms are opened on the offices' own sites, with
   the reader's details ready to copy.
+
+## Needs first, whoever helps (2026-12-28)
+
+Owner: a person who needs something done does not know whether it is the city, the canton or the Confederation, and
+should not have to; and private organisations fill what governments leave open, or do it better.
+
+- **What most people come for** is a measured order, not ours: the National E-Government Study 2025 (p. 22 f.) asks
+  the population what it has done online with an authority. Tax return 76 %, more time for it 56 %, rail day pass
+  52 %, debt-register extract 50 %, criminal record 47 %, vehicle inspection 46 %, proof of residence 39 %, parking
+  card 34 %, moving 28 %. It counts what is done online by people who use the internet for it, so it says little
+  about poverty, illness or violence: those are the needs of the second list. Liechtenstein publishes no such
+  figures.
+- **A need** names the dealings that answer it and shows them beside the organisations. An organisation belongs to
+  the level it works in and is inherited downwards, like a dealing.
+- **Kept out:** organisations that only supply others (Schweizer Tafel brings food to more than 500 institutions and
+  hands out none itself), and any whose page says neither where nor how to reach them.
+- **Not a recommendation and no contract:** nobody pays to be listed, and the page says it belongs to none of them.

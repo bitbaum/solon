@@ -3838,8 +3838,8 @@
     "busy": "The free AI is busy just now. The official ways are below. Try again in a minute, or use your own AI key."
   },
   "Government": {
-    "title": "{place}: every office in one place",
-    "lead": "Say what you need, or what is happening in your life. You get every step, the form and the office.",
+    "title": "{place}: what do you need?",
+    "lead": "Say it in your own words. You get the steps, the form and the right office, whoever is responsible, and who helps besides.",
     "ask": "What do you need from the authorities?",
     "example": "For example: I want to learn to drive",
     "examples": {
@@ -3847,7 +3847,8 @@
       "rent": "My landlord raised the rent",
       "driving": "I want to learn to drive",
       "job": "I lost my job",
-      "letter": "I got a letter I don't understand"
+      "letter": "I got a letter I don't understand",
+      "food": "I have no money for food"
     },
     "failed": "The search did not work. Please try again in a minute.",
     "services": "Do it online with the city",
@@ -4044,6 +4045,16 @@
       "copied": "Copied",
       "onDevice": "Your answers stay on this device. Nothing goes to an office from here: you check everything and send it yourself.",
       "restart": "Start over"
-    }
+    },
+    "most": "What most people come for",
+    "help": {
+      "title": "Help now, also from others",
+      "lead": "Associations, churches and foundations that help where no office does, or sooner, together with what the authorities owe you.",
+      "beside": "Who else helps",
+      "official": "From the authorities",
+      "changed": "Its page has changed since we read it. Please check there first.",
+      "note": "From each organisation's own page, read on {date}. This site does not belong to any of them. Before you set out, look at their page: hours change on holidays. Something wrong or missing? Write to"
+    },
+    "elsewhere": "Do you live somewhere else?"
   }
 }

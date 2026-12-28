@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import AssociationMaker from "@/components/government/association-maker";
+import { HelperList } from "@/components/government/help-list";
 import OfficeLetter from "@/components/government/office-letter";
 import OfficeList from "@/components/government/office-list";
 import PermitCheck, { type PermitAnswer } from "@/components/government/permit-check";
@@ -31,6 +32,7 @@ import {
   processIn,
   processPath,
 } from "@/lib/government/governments";
+import { needsWith, needView } from "@/lib/government/help";
 import { officeBySlug, officeView, servicesFor, serviceView } from "@/lib/government/offices";
 import { PAGE_CHANGED, pageChanged } from "@/lib/government/watch";
 import { CONTACT_EMAIL } from "@/lib/site-config";
@@ -87,6 +89,7 @@ export default async function ProcessPage({ params }: { params: Params }) {
   const offices = process.offices.flatMap((slug) => officeBySlug(slug) ?? []);
   const services = servicesFor(process).map((s) => serviceView(s, locale));
   const events = eventsWith(government, process.id);
+  const needs = needsWith(government, process.id).map((n) => needView(n, locale, government));
   // German: the office reads it.
   const subject = process.title.de ?? process.title.en;
   const sentTo: SentOffice[] = offices.map((o) => ({
@@ -188,6 +191,22 @@ export default async function ProcessPage({ params }: { params: Params }) {
             ))}
           </ol>
         </section>
+        {needs.length > 0 && (
+          <section className="space-y-3" aria-labelledby="do-help" data-more-help>
+            <h2 id="do-help" className={heading}>
+              {t("help.beside")}
+            </h2>
+            {needs.map((need) => (
+              <Disclosure
+                key={need.id}
+                title={need.title}
+                hint={need.helpers.map((h) => h.name).join(" · ")}
+              >
+                <HelperList helpers={need.helpers} />
+              </Disclosure>
+            ))}
+          </section>
+        )}
         {process.maker === "association" && <AssociationMaker />}
         {process.next && (
           <section className="space-y-2" aria-labelledby="do-next">

@@ -3838,8 +3838,8 @@
     "busy": "L'IA gratuita è occupata. Le vie ufficiali sono qui sotto. Riprovi tra un minuto o usi la Sua chiave IA."
   },
   "Government": {
-    "title": "{place}: tutte le autorità in un unico posto",
-    "lead": "Dica cosa Le serve o cosa sta succedendo nella Sua vita. Riceve ogni passo, il modulo e l'ufficio.",
+    "title": "{place}: di cosa avete bisogno?",
+    "lead": "Ditelo con parole vostre. Ricevete i passi, il modulo e l'ufficio giusto, chiunque sia competente, e chi altro aiuta.",
     "ask": "Cosa Le serve dalle autorità?",
     "example": "Per esempio: voglio imparare a guidare",
     "examples": {
@@ -3847,7 +3847,8 @@
       "rent": "La mia pigione è stata aumentata",
       "driving": "Voglio imparare a guidare",
       "job": "Ho perso il lavoro",
-      "letter": "Ho ricevuto una lettera che non capisco"
+      "letter": "Ho ricevuto una lettera che non capisco",
+      "food": "Non ho soldi per mangiare"
     },
     "failed": "La ricerca non ha funzionato. Riprovi tra un minuto.",
     "services": "Fare online con la città",
@@ -4044,6 +4045,16 @@
       "copied": "Copiato",
       "onDevice": "Le Sue risposte restano su questo dispositivo. Da qui non parte nulla verso un ufficio: Lei controlla tutto e lo invia da sé.",
       "restart": "Ricominciare"
-    }
+    },
+    "most": "Ciò di cui la maggior parte ha bisogno",
+    "help": {
+      "title": "Aiuto subito, anche da altri",
+      "lead": "Associazioni, chiese e fondazioni che aiutano dove nessun ufficio lo fa, o prima, insieme a ciò che le autorità vi devono.",
+      "beside": "Chi altro aiuta",
+      "official": "Dalle autorità",
+      "changed": "La pagina è cambiata da quando l'abbiamo letta. Controllate prima lì.",
+      "note": "Dalla pagina di ogni organizzazione, letta il {date}. Questo sito non appartiene a nessuna di loro. Guardate la loro pagina prima di partire: nei giorni festivi gli orari cambiano. Manca qualcosa o c'è un errore? Scrivete a"
+    },
+    "elsewhere": "Abitate altrove?"
   }
 }

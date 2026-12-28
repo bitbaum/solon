@@ -3838,8 +3838,8 @@
     "busy": "L'IA gratuite est occupée. Les voies officielles sont ci-dessous. Réessayez dans une minute, ou utilisez votre propre clé d'IA."
   },
   "Government": {
-    "title": "{place} : toutes les autorités au même endroit",
-    "lead": "Dites ce dont vous avez besoin, ou ce qui se passe dans votre vie. Vous obtenez chaque étape, le formulaire et le service.",
+    "title": "{place} : de quoi avez-vous besoin ?",
+    "lead": "Dites-le avec vos mots. Vous obtenez les étapes, le formulaire et le bon service, quel que soit le responsable, et qui d'autre peut aider.",
     "ask": "De quoi avez-vous besoin auprès des autorités ?",
     "example": "Par exemple : je veux apprendre à conduire",
     "examples": {
@@ -3847,7 +3847,8 @@
       "rent": "Mon loyer a été augmenté",
       "driving": "Je veux apprendre à conduire",
       "job": "J'ai perdu mon emploi",
-      "letter": "J'ai reçu une lettre que je ne comprends pas"
+      "letter": "J'ai reçu une lettre que je ne comprends pas",
+      "food": "Je n'ai pas d'argent pour manger"
     },
     "failed": "La recherche n'a pas fonctionné. Veuillez réessayer dans une minute.",
     "services": "Régler en ligne auprès de la ville",
@@ -4044,6 +4045,16 @@
       "copied": "Copié",
       "onDevice": "Vos réponses restent sur cet appareil. Rien n'est envoyé d'ici à un office : vous vérifiez tout et l'envoyez vous-même.",
       "restart": "Recommencer"
-    }
+    },
+    "most": "Ce que la plupart viennent faire",
+    "help": {
+      "title": "De l'aide tout de suite, aussi par d'autres",
+      "lead": "Associations, Églises et fondations qui aident là où aucun service ne le fait, ou plus vite, avec ce que les autorités vous doivent.",
+      "beside": "Qui d'autre aide",
+      "official": "De la part des autorités",
+      "changed": "Sa page a changé depuis notre lecture. Vérifiez d'abord là-bas.",
+      "note": "D'après la page de chaque organisation, lue le {date}. Ce site n'appartient à aucune d'elles. Regardez leur page avant de partir : les horaires changent les jours fériés. Une erreur, un oubli ? Écrivez à"
+    },
+    "elsewhere": "Vous habitez ailleurs ?"
   }
 }

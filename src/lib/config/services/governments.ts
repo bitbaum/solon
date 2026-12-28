@@ -8,6 +8,13 @@
  * So another canton or city is a file of what is different there and one entry
  * here; until it is written, its people have what holds in the whole country.
  */
+import {
+  LIECHTENSTEIN_HELPERS,
+  SWISS_HELPERS,
+  ZURICH_CITY_HELPERS,
+  ZURICH_HELPERS,
+  type Helper,
+} from "./help";
 import { LIFE, LIFE_OFFICES } from "./liechtenstein/life";
 import { VADUZ_EVENTS, VADUZ_OFFICES, VADUZ_OWN } from "./liechtenstein/vaduz";
 import { WORK, WORK_OFFICES } from "./liechtenstein/work";
@@ -38,6 +45,8 @@ export interface Government {
   /** Dealings of the levels above that this one tells for itself. */
   covers?: readonly string[];
   events?: readonly LifeEvent[];
+  /** Organisations that help here where an authority does not, or sooner. */
+  helpers?: readonly Helper[];
   /** Offices that are in no directory of their own. */
   offices?: readonly Office[];
   /** The day those offices' pages were read. */
@@ -101,6 +110,7 @@ export const GOVERNMENTS: readonly Government[] = [
       "ch-naturalisation",
     ],
     events: EVENTS,
+    helpers: ZURICH_CITY_HELPERS,
     named: /z(ü|ue|u)ri(ch|go)?\b|цюрих|苏黎世|チューリッヒ|취리히/iu,
     help: { crisis: "crisis", violence: "victim-support" },
   },
@@ -140,6 +150,7 @@ export const GOVERNMENTS: readonly Government[] = [
       ko: "빈터투어, 우스터 등 다른 모든 지역",
     },
     processes: zurich((id) => CANTON_IDS.has(id)),
+    helpers: ZURICH_HELPERS,
     covers: [
       "ch-health-insurance",
       "ch-unemployment",
@@ -186,6 +197,7 @@ export const GOVERNMENTS: readonly Government[] = [
     },
     processes: [...EVERYWHERE, ...FEDERAL, VIOLENCE, ...zurich((id) => SWISS_IDS.has(id))],
     offices: FEDERAL_OFFICES,
+    helpers: SWISS_HELPERS,
     readOn: "2026-12-26",
     help: { crisis: "crisis", violence: "ch-violence" },
   },
@@ -262,6 +274,7 @@ export const GOVERNMENTS: readonly Government[] = [
     },
     processes: [...LIFE, ...WORK],
     offices: [...LIFE_OFFICES, ...WORK_OFFICES],
+    helpers: LIECHTENSTEIN_HELPERS,
     readOn: "2026-12-26",
     named:
       /liechtenstein|лихтенштейн|列支敦士登|リヒテンシュタイン|리히텐슈타인|\b(schaan|balzers|triesen(berg)?|eschen|mauren|planken|gamprin|ruggell|schellenberg)\b/iu,

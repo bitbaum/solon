@@ -12,7 +12,7 @@ const AssistantChat = dynamic(() => import("@/components/assistant/assistant-cha
   ssr: false,
 });
 
-const EXAMPLES = ["moving", "rent", "driving", "job", "letter"] as const;
+const EXAMPLES = ["moving", "rent", "driving", "job", "food", "letter"] as const;
 
 /**
  * "What do you need?": typed, spoken, or a letter held to the camera. The
