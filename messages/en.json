@@ -1944,7 +1944,7 @@
     "withWords": "{kind}: {words}",
     "proposeFix": "Propose the fix",
     "foundBy": "Found by {name}",
-    "inAct": "{count, plural, one {# error found in this act} other {# errors found in this act}}",
+    "inAct": "{count, plural, one {# thing to look at in this act} other {# things to look at in this act}}",
     "inArticle": "{article}: {kind}",
     "allOfPlace": "All errors found: {place}",
     "sourcesTitle": "Who found them, and how",
@@ -1956,12 +1956,34 @@
       "languages-differ": "The language versions differ",
       "numbering": "The numbering is wrong",
       "wording": "A slip in the wording",
-      "outdated": "Out of date"
+      "outdated": "Out of date",
+      "basis-gone": "Made under a law that is no longer in force",
+      "gone-body": "Names an office or company that no longer exists",
+      "contradiction": "Two rules that do not agree",
+      "unequal": "Like cases, different periods",
+      "other-times": "Words from another time"
     },
     "sources": {
       "solon": "Liechtenstein's own acts: every reference whose act is certain, checked in Lean; each error then read by an AI model with the article it points to.",
       "lean-ch-law": "Swiss federal acts: only what the project's own review confirmed. Typing slips are left out.",
-      "swiss-law-audit": "Cantonal acts: only what the project calls certain."
+      "swiss-law-audit": "Cantonal acts: only what the project calls certain.",
+      "solon-old": "Laws that rest on a repealed law, name an office that is gone, or do not agree: found by fixed rules, then read one by one by an AI model. Liechtenstein's own law was searched whole, Swiss, cantonal and city law only for certain names. It does not say that any of these laws is void."
+    },
+    "questionsTitle": "Does this still make sense?",
+    "questionsIntro": "These are questions, not errors: rules that do not agree, or that come from another time. Judge for yourself, and propose a change if you like.",
+    "today": "In force today: {act}",
+    "why": {
+      "twoAges": "Under the ordinance of 1964 a shop may sell no alcohol to anyone under 18. The youth law of 2008 forbids beer and wine only under 16. May a 17-year-old buy a beer?",
+      "twoPeriods": "In the same act, the same commission is appealed to within 30 days in one case and within 14 in another. Is there a reason?",
+      "madhouse": "The ban names people in “madhouses”. Whom does it mean today, and may a shop ask?",
+      "poorhouse": "The rules of 1941 speak of poorhouses. Which homes do they bind today?",
+      "workShy": "The constitution asks the State to work for the improvement of “work-shy” people. What should that mean today?",
+      "wrongNumber": "Other ordinances cite the hunting law of 30 January 1962 as LGBl. 1962 Nr. 4.",
+      "ptt": "The Swiss PTT was split into the Post and Swisscom in 1998.",
+      "biga": "The BIGA was merged into another federal office in 1998; the SECO followed in 1999.",
+      "buwal": "The office has been called BAFU, Federal Office for the Environment, since 2006.",
+      "guardianship": "Since 2013 the child and adult protection authority (KESB) has done this work.",
+      "insuranceCourt": "The Federal Insurance Court has been part of the Federal Supreme Court since 2007."
     }
   },
   "LawNumbers": {

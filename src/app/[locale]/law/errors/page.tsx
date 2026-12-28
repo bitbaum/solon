@@ -3,7 +3,7 @@ import { getPathname } from "@/i18n/navigation";
 import { toLocale } from "@/i18n/routing";
 import FaultList from "@/components/law/fault-list";
 import { db } from "@/lib/db/client";
-import { FAULTS_PER_PAGE, LAW_FAULTS, placeFaults } from "@/lib/law/faults";
+import { FAULTS_PER_PAGE, LAW_FAULTS, LAW_QUESTIONS, placeFaults } from "@/lib/law/faults";
 
 export const dynamic = "force-dynamic";
 
@@ -31,13 +31,14 @@ export default async function LawErrorsPage({
   const chosen = place ? LAW_FAULTS.filter((f) => f.authority === place) : LAW_FAULTS;
   const pages = Math.max(1, Math.ceil(chosen.length / FAULTS_PER_PAGE));
   const page = Math.min(pages, Math.max(1, Number.parseInt(query.page ?? "1", 10) || 1));
-  const faults = await placeFaults(
-    db,
-    chosen.slice((page - 1) * FAULTS_PER_PAGE, page * FAULTS_PER_PAGE),
-  );
+  const [faults, questions] = await Promise.all([
+    placeFaults(db, chosen.slice((page - 1) * FAULTS_PER_PAGE, page * FAULTS_PER_PAGE)),
+    placeFaults(db, page > 1 ? [] : LAW_QUESTIONS.filter((f) => !place || f.authority === place)),
+  ]);
   return (
     <FaultList
       faults={faults}
+      questions={questions}
       total={chosen.length}
       place={place}
       page={page}

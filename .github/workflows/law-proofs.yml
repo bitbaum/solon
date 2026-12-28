@@ -11,7 +11,9 @@ on:
       - "formal/law/**"
       - "src/lib/law/faults/**"
       - "scripts/law-faults.ts"
+      - "scripts/law-old-rules.ts"
       - "data/law/faults/li*.json"
+      - "data/law/faults/old*.json"
       - ".github/workflows/law-proofs.yml"
   workflow_dispatch:
 
@@ -42,6 +44,9 @@ jobs:
       # Node runs the script through tsx alone: the check uses no other package.
       - name: The list is what the check finds
         run: npx --yes tsx@4 scripts/law-faults.ts li --from law --lean proofs
+
+      - name: Every hit of the rules for old law has been read
+        run: npx --yes tsx@4 scripts/law-old-rules.ts --from law
 
       # From Lean's own release, by its published sum: the organisation allows no Lean action.
       - name: Lean

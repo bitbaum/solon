@@ -4,6 +4,13 @@ Written by `scripts/law-faults.ts`, shown at `/law/errors` and beside each artic
 
 - `li.json`: Liechtenstein, found here. Method and limits: `formal/law/README.md`.
 - `li-reviews.json`: broken references that are no errors, with the reason.
+- `old.json`: laws that rest on a repealed law, name an office that is gone, do not agree or speak of
+  another time; found by fixed rules (`src/lib/law/faults/old-rules.ts`) in Liechtenstein's own law and
+  by searching the text Solon holds of the Confederation, the canton and the city of Zürich, then read
+  one by one by an AI model on 2026-12-28, not by a lawyer. Treaties, transitional provisions and the
+  publishers' footnotes are left out. For Switzerland the search is not complete. A law that rests on
+  a repealed one is not said to be void. `scripts/law-old-rules.ts` checks the hits and the quotes.
+- `old-reviews.json`: hits that are no findings, with the reason.
 - `ch.json`: Switzerland, taken over on 2026-12-24 from two open projects, reduced to the act, the
   article, the kind and the finder's own sentence:
   - federal acts from [swissspidy/lean-ch-law](https://github.com/swissspidy/lean-ch-law)

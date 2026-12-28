@@ -1,19 +1,24 @@
-/** The errors found in the text of the law, for the pages and the API. Data: data/law/faults, written by scripts/law-faults.ts. */
+/** The errors found in the text of the law, for the pages and the API. Data: data/law/faults, written by scripts/law-faults.ts and kept by scripts/law-old-rules.ts. */
 import { sql } from "drizzle-orm";
 import type { Database } from "@/lib/db/client";
 import { anchorsFor } from "@/lib/law/ask/refs";
 import ch from "../../../../data/law/faults/ch.json";
 import li from "../../../../data/law/faults/li.json";
-import type { LawFault } from "./types";
+import old from "../../../../data/law/faults/old.json";
+import { isQuestion, type LawFault } from "./types";
 
 export type { LawFault, LawFaultKind } from "./types";
 
-export const LAW_FAULTS = [...li, ...ch] as LawFault[];
+const FOUND = [...old, ...li, ...ch] as LawFault[];
+/** What is wrong whoever reads it. */
+export const LAW_FAULTS = FOUND.filter((f) => !isQuestion(f));
+/** What is a matter of judgement, and shown as a question. */
+export const LAW_QUESTIONS = FOUND.filter(isQuestion);
 
 export const FAULTS_PER_PAGE = 40;
 
 export const faultsOfAct = (authority: string, number: string | null): LawFault[] =>
-  number ? LAW_FAULTS.filter((f) => f.authority === authority && f.act === number) : [];
+  number ? FOUND.filter((f) => f.authority === authority && f.act === number) : [];
 
 /** The errors that stand in one provision, by the publisher's anchor. */
 export const faultsAt = (faults: readonly LawFault[], path: string): LawFault[] =>

@@ -1944,7 +1944,7 @@
     "withWords": "{kind}: {words}",
     "proposeFix": "Korrektur vorschlagen",
     "foundBy": "Gefunden von {name}",
-    "inAct": "{count, plural, one {# Fehler in diesem Erlass gefunden} other {# Fehler in diesem Erlass gefunden}}",
+    "inAct": "{count, plural, one {# Auffälligkeit in diesem Erlass} other {# Auffälligkeiten in diesem Erlass}}",
     "inArticle": "{article}: {kind}",
     "allOfPlace": "Alle gefundenen Fehler: {place}",
     "sourcesTitle": "Wer sie gefunden hat, und wie",
@@ -1956,12 +1956,34 @@
       "languages-differ": "Die Sprachfassungen weichen voneinander ab",
       "numbering": "Die Nummerierung stimmt nicht",
       "wording": "Versehen im Wortlaut",
-      "outdated": "Überholt"
+      "outdated": "Überholt",
+      "basis-gone": "Stützt sich auf ein Gesetz, das nicht mehr in Kraft ist",
+      "gone-body": "Nennt eine Stelle, die es nicht mehr gibt",
+      "contradiction": "Zwei Regeln, die nicht zusammenpassen",
+      "unequal": "Ähnliche Fälle, verschiedene Fristen",
+      "other-times": "Worte aus einer anderen Zeit"
     },
     "sources": {
       "solon": "Liechtensteins eigene Erlasse: jeder Verweis, dessen Erlass feststeht, in Lean geprüft; jeden Fehler hat danach ein KI-Modell mit dem Artikel gelesen, auf den er verweist.",
       "lean-ch-law": "Erlasse des Bundes: nur was die Prüfung des Projekts bestätigt hat. Tippfehler sind weggelassen.",
-      "swiss-law-audit": "Erlasse der Kantone: nur was das Projekt als sicher bezeichnet."
+      "swiss-law-audit": "Erlasse der Kantone: nur was das Projekt als sicher bezeichnet.",
+      "solon-old": "Erlasse, die sich auf ein aufgehobenes Gesetz stützen, eine verschwundene Stelle nennen oder nicht zusammenpassen: mit festen Regeln gefunden, dann einzeln von einem KI-Modell gelesen. Liechtensteins eigenes Recht wurde ganz durchsucht, das Recht von Bund, Kanton und Stadt nur nach bestimmten Namen. Dass einer dieser Erlasse ungültig sei, ist damit nicht gesagt."
+    },
+    "questionsTitle": "Ergibt das noch Sinn?",
+    "questionsIntro": "Das sind Fragen, keine Fehler: Regeln, die nicht zusammenpassen oder aus einer anderen Zeit stammen. Urteilen Sie selbst, und schlagen Sie eine Änderung vor, wenn Sie möchten.",
+    "today": "Heute in Kraft: {act}",
+    "why": {
+      "twoAges": "Nach der Verordnung von 1964 darf ein Laden niemandem unter 18 Alkohol verkaufen. Das Jugendgesetz von 2008 verbietet Bier und Wein nur unter 16. Darf man mit 17 ein Bier kaufen?",
+      "twoPeriods": "Im selben Gesetz gilt für die Beschwerde an dieselbe Kommission einmal eine Frist von 30 und einmal von 14 Tagen. Gibt es dafür einen Grund?",
+      "madhouse": "Das Verbot nennt Insassen von «Irrenhäusern». Wen meint es heute, und darf ein Laden danach fragen?",
+      "poorhouse": "Die Regeln von 1941 sprechen von Armenhäusern. Für welche Häuser gelten sie heute?",
+      "workShy": "Die Verfassung verlangt vom Staat, die Besserung «arbeitsscheuer» Personen anzustreben. Was soll das heute heissen?",
+      "wrongNumber": "Andere Verordnungen nennen für das Jagdgesetz vom 30. Januar 1962 LGBl. 1962 Nr. 4.",
+      "ptt": "Die schweizerischen PTT wurden 1998 in Post und Swisscom aufgeteilt.",
+      "biga": "Das BIGA ging 1998 in einem anderen Bundesamt auf; 1999 folgte das SECO.",
+      "buwal": "Das Amt heisst seit 2006 Bundesamt für Umwelt (BAFU).",
+      "guardianship": "Seit 2013 ist dafür die Kindes- und Erwachsenenschutzbehörde (KESB) zuständig.",
+      "insuranceCourt": "Das Eidgenössische Versicherungsgericht gehört seit 2007 zum Bundesgericht."
     }
   },
   "LawNumbers": {
