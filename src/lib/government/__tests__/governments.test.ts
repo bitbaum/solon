@@ -65,7 +65,9 @@ describe("who decides what", () => {
 
   it("has whom to call in each place, and names only its offices", () => {
     for (const g of GOVERNMENTS) {
-      for (const id of Object.values(g.help)) expect(processIn(g, id), id).not.toBeNull();
+      expect(g.help.police, g.id).toMatch(/^\d{3}$/);
+      for (const id of [g.help.crisis, g.help.violence])
+        expect(processIn(g, id), id).not.toBeNull();
       const own = new Set(officesIn(g).map((o) => o.slug));
       for (const p of g.processes)
         for (const slug of p.offices) expect(own.has(slug), `${p.id} ${slug}`).toBe(true);

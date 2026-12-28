@@ -334,6 +334,21 @@ const TISCHLEIN_GIVE: Helper = {
   source: "https://www.tischlein.ch/de/lebensmittel-spenden",
 };
 
+/** Said before anything else where somebody may be in danger; the number is the place's own. */
+export const DANGER = {
+  needs: ["safety", "violence"],
+  text: {
+    en: "In danger now? Call the police: {phone}",
+    de: "Jetzt in Gefahr? Rufen Sie die Polizei: {phone}",
+    fr: "En danger maintenant ? Appelez la police : {phone}",
+    it: "In pericolo adesso? Chiami la polizia: {phone}",
+    ru: "Опасность прямо сейчас? Звоните в полицию: {phone}",
+    zh: "现在有危险？请报警：{phone}",
+    ja: "今、危険ですか？警察に電話：{phone}",
+    ko: "지금 위험한가요? 경찰에 전화하세요: {phone}",
+  } satisfies TaskText,
+} as const;
+
 /** What a person can do themselves holds on both sides of the Rhine. */
 const SKIF_PLAN: Helper = {
   id: "help-skif-plan",

@@ -615,6 +615,7 @@ const MOVING: LifeEvent = {
       "Beispiel: Ich ziehe am 1. März von Feldkirch nach Vaduz, mit Auto",
     ),
   }),
+  answers: ["vaduz-move", "li-move"],
   steps: [
     {
       process: "li-residence",
@@ -765,6 +766,7 @@ const TAX_TIME: LifeEvent = {
     "Die Erklärung ist nicht fertig, die Frist vorbei oder die Rechnung zu hoch: was zu tun ist, bis wann, mit dem Brief.",
   ),
   plan: TAX_QUESTIONS,
+  beside: ["li-tax-return", "vaduz-tax"],
   steps: [
     {
       id: "more-time",
@@ -819,6 +821,7 @@ const LANDLORD: LifeEvent = {
     "Die Miete steigt oder Ihnen wurde gekündigt: ob es gültig ist und bis wann Sie es anfechten können.",
   ),
   plan: landlordQuestions([INCREASE, NOTICE]),
+  answers: ["li-tenancy"],
   steps: [
     {
       id: "increase",

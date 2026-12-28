@@ -1,5 +1,5 @@
 /** The needs of a place's people, each with who helps there: the authorities and everybody else. */
-import { MOST_NEEDED, NEEDS, type Helper, type Need } from "@/lib/config/services/help";
+import { DANGER, MOST_NEEDED, NEEDS, type Helper, type Need } from "@/lib/config/services/help";
 import { textIn } from "@/lib/config/services/types";
 import {
   dealingsOf,
@@ -19,6 +19,12 @@ export const HELPERS: readonly Helper[] = [...new Set(GOVERNMENTS.flatMap((g) =>
 /** Those who help in a place: its own first, then those of every level above. */
 export const helpersOf = (government: Government): Helper[] =>
   lineOf(government).flatMap((g) => g.helpers ?? []);
+
+/** Whom to call first, for the needs where somebody may be in danger; null for the others. */
+export const dangerLine = (government: Government, need: string, locale: string): string | null =>
+  DANGER.needs.some((n) => n === need)
+    ? textIn(DANGER.text, locale).replace("{phone}", government.help.police)
+    : null;
 
 export interface NeedOf {
   need: Need;

@@ -17,6 +17,8 @@ export const FOUNDING: LifeEvent = {
     "Your steps in order, with the dates and the papers written for you. For a GmbH you leave this site three times: for the bank, the notary and the register.",
     "Ihre Schritte der Reihe nach, mit Terminen und fertig geschriebenen Papieren. Für eine GmbH verlassen Sie diese Seite dreimal: für die Bank, das Notariat und das Handelsregister.",
   ),
+  answers: ["gmbh", "sole-business"],
+  beside: ["restaurant"],
   plan: foundingQuestions({
     own: t("Swiss", "Schweiz"),
     free: t("EU or EFTA", "EU oder EFTA"),

@@ -4210,8 +4210,7 @@
       "business": "Ein Unternehmen, gegen Bezahlung. Niemand kann sich hier einen Platz kaufen.",
       "changed": "Die Website wurde geändert, seit wir sie gelesen haben. Bitte zuerst dort nachsehen.",
       "note": "Von der Website jeder Organisation, gelesen am {date}. Keine gehört zu dieser Seite, ausser wo es dabeisteht. Schauen Sie vor dem Weg dort nach: An Feiertagen gelten andere Zeiten. Stimmt etwas nicht oder fehlt etwas? Schreiben Sie an",
-      "ours": "Von denselben Leuten wie diese Seite.",
-      "danger": "Jetzt in Gefahr? Rufen Sie die Polizei: 117"
+      "ours": "Von denselben Leuten wie diese Seite."
     },
     "elsewhere": "Wohnen Sie anderswo?",
     "state": {

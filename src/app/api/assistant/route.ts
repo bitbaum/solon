@@ -16,6 +16,7 @@ import {
   likelyDealings,
   onlyThePermit,
   lookIn,
+  needAnswered,
   urgent,
   writtenOut,
 } from "@/lib/assistant/government";
@@ -137,6 +138,15 @@ export async function POST(req: Request) {
             attachments.length || named.length ? null : await certificateHelp(question, locale);
           if (certificate) {
             emit({ type: "help", ...certificate });
+            return;
+          }
+          // A need said plainly has its answer on the page of who helps: nobody hungry waits for a model.
+          const needed =
+            onPage && !attachments.length && messages.length === 1
+              ? needAnswered(question, named, locale, government)
+              : null;
+          if (needed) {
+            emit({ type: "help", ...needed });
             return;
           }
           const draft = attachments.length
@@ -272,6 +282,7 @@ export async function POST(req: Request) {
           }
           if (
             onMainPage &&
+            !help.length &&
             run.sources.length === known.length &&
             !files.length &&
             !urgent(question, locale, government).length
@@ -359,6 +370,12 @@ export async function POST(req: Request) {
                     why,
                   },
             );
+            return;
+          }
+          const helped =
+            help.length && !files.length ? helpWritten(question, locale, government) : null;
+          if (helped) {
+            emit({ type: "written", text: helped, cards: help, why });
             return;
           }
           // Offices alone were found, or nothing that says how: the pages it may be about.

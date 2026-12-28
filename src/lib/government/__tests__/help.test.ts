@@ -1,8 +1,15 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { helpCards, helpSaid, helpWritten, likelyDealings } from "@/lib/assistant/government";
+import {
+  dealingCards,
+  helpCards,
+  helpSaid,
+  helpWritten,
+  likelyDealings,
+  needAnswered,
+} from "@/lib/assistant/government";
 import { MOST_NEEDED, NEEDS } from "@/lib/config/services/help";
-import { GOVERNMENTS, governmentOf, processById, ZURICH } from "../governments";
+import { eventsOf, GOVERNMENTS, governmentOf, processById, ZURICH } from "../governments";
 import { HELPERS, helpersOf, mostNeeded, needsOf, needsSaid, needsWith } from "../help";
 import { factsOf, look, pageChanged } from "../watch";
 import { readable } from "../watch-page";
@@ -103,6 +110,50 @@ describe("an answer no model wrote", () => {
     expect(text).toContain("20:30");
     expect(text).toContain("043 244 74 88");
     expect(helpWritten("how do I register my dog", "en", ZURICH)).toBeNull();
+  });
+});
+
+describe("a need said plainly", () => {
+  const answer = (place: string, words: string) => needAnswered(words, [], "de", at(place));
+  it("is answered at once, with whom to go to", () => {
+    const { text, cards } = answer("zurich", "Ich habe Hunger und kein Geld")!;
+    expect(text).toContain("Essen für Alle");
+    expect(cards[0]!.href).toBe("/government/zurich/help/food");
+  });
+  it("names the police before anybody else where somebody may be in danger", () => {
+    const { text } = answer("vaduz", "Ich fühle mich nachts auf dem Heimweg nicht sicher")!;
+    expect(text.split("\n")[0]).toContain("117");
+    expect(answer("zurich", "Ich habe Hunger")!.text).not.toContain("117");
+  });
+  it.each([
+    "Wo kann ich am Sonntag gratis essen",
+    "Ich habe Hunger, was tun?",
+    "Ich habe einen Hund",
+  ])("leaves a question, and what names no need, to the model: %s", (words) =>
+    expect(answer("zurich", words)).toBeNull(),
+  );
+  it("shows a reader who helps, not a note to the model", () => {
+    const [first] = helpSaid("Ich habe Hunger", "de", ZURICH);
+    expect(first!.text).toMatch(/^Etwas zu essen \(Zürich\): Essen für Alle/);
+  });
+});
+
+describe("the plan for a dealing", () => {
+  const cards = (place: string, id: string) =>
+    dealingCards([{ id: "F1", href: `/government/${place}/do/${id}` }], ["F1"], "en").map((c) =>
+      c.href.replace(`/government/${place}/`, ""),
+    );
+  it("comes before the dealing it answers, and after one it only helps with", () => {
+    expect(cards("vaduz", "li-tenancy")).toEqual(["life/landlord-letter", "do/li-tenancy"]);
+    expect(cards("zurich", "rent-increase")[0]).toBe("life/landlord-letter");
+    expect(cards("zurich", "tax-return")).toEqual(["do/tax-return", "life/tax-time"]);
+    expect(cards("zurich", "dog")).toEqual(["do/dog"]);
+  });
+  it("names only dealings that exist", () => {
+    for (const g of GOVERNMENTS)
+      for (const e of eventsOf(g))
+        for (const id of [...(e.answers ?? []), ...(e.beside ?? [])])
+          expect(processById(id), `${g.id} ${e.id} ${id}`).toBeTruthy();
   });
 });
 
