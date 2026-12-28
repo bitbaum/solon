@@ -19,6 +19,7 @@ import {
 import {
   answered,
   answersFrom,
+  comingDay,
   filled,
   nextOf,
   planOf,
@@ -105,7 +106,7 @@ export default function LifePlan({ plan }: { plan: PlanView }) {
       const said = Object.fromEntries(changed.map((name) => [name, values[name]]));
       keep((before) => ({
         answers: { ...before.answers, ...answersFrom(plan.questions, said) },
-        ...(isDay(said.day) && { day: said.day }),
+        ...(isDay(said.day) && { day: comingDay(said.day, now) }),
       }));
     },
   });

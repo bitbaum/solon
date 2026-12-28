@@ -112,6 +112,18 @@ export const nextOf = (planned: readonly Planned[]): Planned | null =>
 export const filled = (text: string, values: Readonly<Record<string, string | undefined>>) =>
   text.replace(/\{(\w+)\}/g, (_, key: string) => values[key]?.trim() || "…");
 
+/** Longer ago than this, a day somebody named without a year is the coming one. */
+const JUST_MOVED = 90;
+/**
+ * The day a model read from a sentence, never left in a year that is over: "1 April" said in
+ * December is next April. Someone may have moved last month, so a recent day stays.
+ */
+export function comingDay(day: string, today: string): string {
+  let coming = day;
+  while (coming < addDays(today, -JUST_MOVED)) coming = addMonths(coming, 12);
+  return coming;
+}
+
 /** What a model wrote into the form, as answers: only options the questions have. */
 export function answersFrom(
   questions: PlanView["questions"],
