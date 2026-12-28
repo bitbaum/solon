@@ -36,6 +36,7 @@ export default async function sitemap(props: {
     return [
       { url: `${SITE}/law` },
       { url: `${SITE}/government` },
+      { url: `${SITE}/certificates` },
       ...GOVERNMENTS.flatMap((g) => [
         placePath(g),
         helpPath(g),

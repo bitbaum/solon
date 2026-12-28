@@ -82,7 +82,8 @@
       "myPlaces": "My places",
       "yourProfiles": "Your profiles",
       "groups": "Groups",
-      "government": "Dealing with the authorities"
+      "government": "Dealing with the authorities",
+      "certificates": "Certificates"
     },
     "desc": {
       "whatYouCanDo": "Everything here, in plain words, with a start",
@@ -143,7 +144,8 @@
       "myPlaces": "What is new where you live and in the places you follow",
       "yourProfiles": "The names you speak under in public, one or several",
       "groups": "Communities people chose, each with its own rules",
-      "government": "What you need, the form and the office: Zürich, Switzerland, Liechtenstein"
+      "government": "What you need, the form and the office: Zürich, Switzerland, Liechtenstein",
+      "certificates": "Check one, get one, or give one to somebody. Anybody can"
     },
     "accountIntro": "A Solon account is how you join an organisation, propose and vote. An email address and a password, or a passkey, is enough; if you have OrangeCat, one click signs you in."
   },
@@ -4056,6 +4058,182 @@
       "changed": "Its page has changed since we read it. Please check there first.",
       "note": "From each organisation's own page, read on {date}. This site does not belong to any of them. Before you set out, look at their page: hours change on holidays. Something wrong or missing? Write to"
     },
-    "elsewhere": "Do you live somewhere else?"
+    "elsewhere": "Do you live somewhere else?",
+    "state": {
+      "title": "Do you need the state for this?",
+      "no": "No.",
+      "partly": "Only partly.",
+      "yes": "Yes, by law.",
+      "why": {
+        "association": "Two people, a written set of rules and the will to be one are enough. You enter it in the commercial register only if it runs a business, must be audited, or mainly collects or gives out money abroad for charity.",
+        "will": "A will counts when you write all of it by hand, with the date and your signature. Nobody has to stamp it. Keep it where it will be found.",
+        "care": "You write it yourself: all by hand, with the date and your signature. The authority checks it only on the day it is needed.",
+        "claim": "You can both agree in writing on somebody you trust to decide. Their decision then counts like a court’s. For the rent of a home, only the conciliation authority may do this.",
+        "business": "Under 100,000 francs of sales a year you need no entry in the commercial register. Above that you do, except in the liberal professions and in farming.",
+        "debts": "The extract itself comes only from the debt office. This article says who may ask for one. A landlord may be content with something else: a reference from your last landlord, or somebody who vouches for you. Ask.",
+        "marriage": "Only the civil registry can marry you before the law. The celebration, and who leads it, is yours. A religious wedding must come after the civil one.",
+        "divorce": "Only a court can end a marriage. But you can agree on everything yourselves first, alone or with a mediator, and bring the agreement along."
+      }
+    }
+  },
+  "Certificates": {
+    "title": "Certificates",
+    "lead": "A certificate says that somebody checked what a person can do. Here anybody may give one, not only the state.",
+    "say": "Say what you want",
+    "sayExample": "For example: I want to give certificates to painters",
+    "sayNote": "Press the microphone and speak, or write. An AI service reads your words to understand them. Do not say names.",
+    "busy": "One moment …",
+    "lost": "I did not understand that. Press one of the buttons below.",
+    "go": "Go there",
+    "orPress": "Or press here:",
+    "do": {
+      "check": "Check a certificate",
+      "get": "Get a certificate",
+      "give": "Give certificates"
+    },
+    "doHint": {
+      "check": "Is it real?",
+      "get": "See who checks what, and the price",
+      "give": "You check people yourself"
+    },
+    "said": {
+      "check": "You want to know whether a certificate is real.",
+      "get": "You want to get a certificate.",
+      "give": "You want to give certificates."
+    },
+    "saidAbout": {
+      "get": "You want a certificate for: {what}",
+      "give": "You want to give certificates for: {what}"
+    },
+    "listen": "Read aloud",
+    "quiet": "Stop reading",
+    "review": "Is this right?",
+    "change": "Change",
+    "step": "Question {n} of {all}",
+    "next": "Next",
+    "back": "Back",
+    "leave": "Leave this",
+    "code": "Code",
+    "checkTitle": "Is this certificate real?",
+    "checkHint": "Write the code that stands on the certificate. It has 8 letters and numbers.",
+    "problems": {
+      "name": "Write your name or the name of your firm.",
+      "official": "This name sounds like the state. Please take another one.",
+      "reach": "Write how people reach you.",
+      "what": "Write in a few words what you check.",
+      "asks": "Write at least one thing, and not more than 12. Each on its own line, kept short.",
+      "price": "Write what it costs, or press the button.",
+      "law": "Press one of the answers.",
+      "who": "Write the name of the person.",
+      "paid": "Press one of the answers.",
+      "full": "You have written down 40 things already. That is the most.",
+      "gone": "This is not here any more.",
+      "workMail": "For this you need an account with the email address of your firm, and you must have confirmed it.",
+      "signIn": "Please sign in first.",
+      "slow": "That was a lot at once. Please wait a few minutes.",
+      "failed": "That did not work. Please try again.",
+      "unknown": "We do not know this code. Look at it again: is every letter right? If yes, do not trust the certificate."
+    },
+    "q": {
+      "what": "What do you check?",
+      "asks": "What must a person show you?",
+      "price": "What does it cost?",
+      "law": "Does the law ask for a state paper for this?",
+      "name": "Who are you?",
+      "reach": "How do people reach you?",
+      "who": "Who gets the certificate?",
+      "saw": "Did this person show you all of this?",
+      "paid": "Who paid for the check?"
+    },
+    "qHint": {
+      "what": "A few words are enough. For example: Painting walls",
+      "asks": "One thing on each line. For example: paint a wall without stains. This cannot be changed later, so that every certificate stays true.",
+      "price": "For example: 50 francs",
+      "law": "For example, a driver needs the state’s licence. Everybody will see your answer.",
+      "name": "Your name or the name of your firm. Everybody will see it.",
+      "reach": "A telephone number, an email or a website. Everybody will see it.",
+      "who": "First name and last name. Only people with the code can see it. Ask the person first.",
+      "paid": "It will stand on the certificate, so that everybody can judge it."
+    },
+    "short": {
+      "what": "What was checked",
+      "asks": "What to show",
+      "price": "Price",
+      "law": "State paper needed by law",
+      "name": "Your name",
+      "reach": "How to reach you",
+      "who": "Name",
+      "saw": "Showed everything",
+      "paid": "Who paid"
+    },
+    "free": "It is free",
+    "lawAnswer": {
+      "no": "No",
+      "yes": "Yes",
+      "unsure": "I do not know"
+    },
+    "law": {
+      "no": "Whoever gives it says: the law asks for no state paper for this.",
+      "yes": "Careful: the law also asks for a state paper for this. This certificate does not replace it.",
+      "unsure": "Whoever gives it does not know whether the law also asks for a state paper. Ask before you rely on it."
+    },
+    "save": "Yes, save it",
+    "sawAll": "Yes, all of it",
+    "sawNot": "No, not yet",
+    "sawStop": "Then do not give the certificate yet. Come back when you have seen everything.",
+    "payer": {
+      "holder": "The person who gets it",
+      "employer": "Their employer",
+      "certifier": "Whoever checked",
+      "nobody": "Nobody, it was free"
+    },
+    "giveIt": "Yes, give the certificate",
+    "giveTo": "Give it to somebody",
+    "yes": "Yes",
+    "no": "No",
+    "closed": "This is not given any more. The certificates already given stay.",
+    "youGave": "You gave {n}",
+    "stoppedOn": "Stopped on {date}",
+    "stop": "Stop it",
+    "stopSure": "Stop this certificate? It cannot be started again.",
+    "forget": "Delete the name",
+    "forgetSure": "Delete the name for good? The certificate stops too.",
+    "close": "Stop giving this one",
+    "closeSure": "Stop giving it? You cannot open it again.",
+    "another": "Check something else too",
+    "accept": "My firm accepts it",
+    "acceptNot": "My firm does not accept it any more",
+    "print": "Print it",
+    "copy": "Copy the link to send it",
+    "copied": "Copied. Now paste it into a message.",
+    "notState": "This is not a paper of the state.",
+    "whoConfirmed": "Confirmed: an email address at {domain}",
+    "whoUnknown": "Nobody has checked who this is.",
+    "notFound": "Nobody here checks “{what}” yet. This is what there is:",
+    "none": "Nobody gives certificates here yet. You can be the first.",
+    "mustShow": "What you must show",
+    "checkedBy": "Checked by",
+    "reachThem": "Get in touch",
+    "soFar": "Until now",
+    "counts": "{given} given, {stopped} stopped",
+    "whoAccepts": "Who accepts it?",
+    "nobodyYet": "Nobody has said so yet. Ask before you pay for it.",
+    "someoneAccepts": "Somebody at {domain} says: we accept it.",
+    "acceptHint": "Do you hire or let in people who have this? Then say so for your firm.",
+    "wrong": "Something wrong here? Write to us:",
+    "hidden": "We took you off the site. Write to us if this is a mistake.",
+    "giveLead": "You check what somebody can do, and give a certificate for it. For this you need an account. It is free.",
+    "signUp": "Make an account",
+    "signIn": "I have an account",
+    "resultGood": "Yes, this certificate was given here",
+    "resultStopped": "No, this certificate does not count any more",
+    "resultUnknown": "No, we do not know this certificate",
+    "sameName": "Is the name below the name of the person in front of you? If not, it is somebody else’s.",
+    "shown": "What the person showed",
+    "givenOn": "Given on",
+    "square": "Point a phone camera at this square to check the certificate.",
+    "ready": "The certificate is ready",
+    "readyNext": "Print it, or send the link to the person.",
+    "paper": "Certificate"
   }
 }
