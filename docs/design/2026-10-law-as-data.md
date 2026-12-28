@@ -653,3 +653,20 @@ re-fetch the publisher's URL and compare the hash.
 - **Rate limits and challenges.** Liechtenstein's host already answers a burst with a proof-of-work page. Slow, polite, cached, and never worked around.
 - **Scale of municipalities.** About 2,100 sources, each different. This is why they are last and why the stop-at-cantons option stays open (`direction-notes` §6).
 - **Staleness.** A daily sync can lag a publisher; each version shows when it was last checked.
+
+## The law in numbers (2026-12-28)
+
+`src/lib/law/numbers.ts`, `/law/numbers`, `/api/v1/law/numbers`. The owner asked for figures about the laws
+themselves, so that questions like "is a place better run with more laws?" can be put to data. Order of places:
+Liechtenstein, the Confederation, the canton and city of Zürich, its other communes, then Zug and Ticino.
+
+- **Length is characters**, shown as standard pages of 1,800. Words do not compare across languages. One act counts
+  once, in German where a German text is held. Treaties and intercantonal agreements are counted apart.
+- **Age** only where the register gives the year (Liechtenstein's LGBl number). Swiss titles name other acts' dates
+  too often to read a year from them.
+- **Comparison** is between cantons only: one country, one federal law, 26 places. The link is a rank correlation,
+  and a link chance could produce more than about once in twenty is reported as none. The page never says that law
+  causes anything.
+- **Population** is one Eurostat dataset for all of them (`eurostat-regions-ch-li`). Eurostat has no GDP by canton;
+  the Federal Statistical Office publishes it, and that is the next measure to add.
+- Measuring reads every article, so it runs once after a start and is kept for twelve hours.

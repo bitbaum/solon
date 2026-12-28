@@ -68,6 +68,7 @@
       "law": "Trovare una legge",
       "lawAsk": "Interrogare il diritto",
       "lawErrors": "Errori nella legge",
+      "lawNumbers": "Il diritto in cifre",
       "lawCoverage": "Che cosa conserva Solon",
       "lawAmendments": "Modifiche proposte",
       "statistics": "Statistiche",
@@ -130,6 +131,7 @@
       "law": "Cercare ogni atto per parola, numero o luogo in cui si applica",
       "lawAsk": "Una domanda in parole semplici, risposta tratta dal diritto, ogni disposizione citata",
       "lawErrors": "Rinvii che non portano a nulla e versioni linguistiche divergenti, ciascuno con un modo per proporre la correzione",
+      "lawNumbers": "Quante leggi ha un luogo, quanto sono lunghe e se più diritto si accompagna a qualcosa",
       "lawCoverage": "Quali atti conserva Solon, contati dai dati",
       "lawAmendments": "Le modifiche proposte al diritto, con la redline e i sostegni",
       "statistics": "Il diritto accanto ai numeri: serie nel tempo, ognuna con la sua fonte e la sua legge",
@@ -1934,6 +1936,63 @@
       "lean-ch-law": "Atti federali svizzeri: solo ciò che la verifica del progetto ha confermato. I refusi sono omessi.",
       "swiss-law-audit": "Atti cantonali: solo ciò che il progetto definisce certo."
     }
+  },
+  "LawNumbers": {
+    "title": "Il diritto in cifre",
+    "metaDescription": "Quante leggi ha un luogo, quanto sono lunghe e quanto vecchie: Liechtenstein, Svizzera, cantoni e comuni.",
+    "empty": "Non è stato ancora contato nulla.",
+    "intro": "Quante leggi ha un luogo, quanto ci vorrebbe a leggerle, e avere più leggi aiuta? Contato sul testo di tutti gli atti in vigore che {brand} possiede.",
+    "placeLabel": "Luogo",
+    "show": "Mostra",
+    "tiles": {
+      "acts": "atti in vigore",
+      "pages": "pagine",
+      "hours": "ore per leggerli tutti",
+      "median": "pagine dell’atto mediano"
+    },
+    "tenth": "Il decimo più lungo degli atti contiene il {share} di tutto il testo.",
+    "agreed": "Si aggiungono trattati e accordi con altri: {acts}, su {pages} pagine.",
+    "kindsTitle": "Che tipo di atto",
+    "kindRow": "{kind} ({acts})",
+    "kindsCaption": "Quota di tutte le pagine per tipo di atto: {place}",
+    "decadesTitle": "Quando sono nati",
+    "decadesCaption": "Atti in vigore secondo l’anno del loro numero ufficiale. Le modifiche successive non sono contate.",
+    "longestTitle": "Gli atti più lunghi",
+    "pageCount": "{count, plural, one {# pagina} many {# pagine} other {# pagine}}",
+    "besideTitle": "Accanto ad altri luoghi",
+    "perThousand": "pagine per 1000 persone",
+    "besideNote": "Un luogo piccolo ha bisogno di molte delle stesse leggi di uno grande e ha quindi più pagine per persona. Questo da solo non dice nulla su quanto sia ben governato.",
+    "size": {
+      "question": "I cantoni con più abitanti hanno più diritto?",
+      "none": "Nessun legame chiaro: quante persone vivono in un cantone non dice quanto diritto abbia.",
+      "more": "Nel complesso sì: i cantoni con più abitanti hanno più pagine di diritto.",
+      "less": "No, piuttosto il contrario: i cantoni con più abitanti hanno meno pagine di diritto.",
+      "x": "Persone al 1° gennaio",
+      "y": "Pagine di diritto",
+      "caution": "I cantoni regolano cose diverse, e alcuni lasciano di più ai comuni."
+    },
+    "growth": {
+      "question": "Ci si trasferisce nei cantoni con più diritto o con meno?",
+      "none": "Nessun legame chiaro: quanto diritto ha un cantone non dice quanto in fretta sia cresciuto.",
+      "more": "Nel complesso, i cantoni con più pagine di diritto sono cresciuti più in fretta.",
+      "less": "Nel complesso, i cantoni con più pagine di diritto sono cresciuti più lentamente.",
+      "x": "Pagine di diritto",
+      "y": "Variazione della popolazione in {years} anni",
+      "caution": "Che due cose vadano insieme non significa che una causi l’altra. Contano anche imposte, lavoro, affitti e nascite, e nulla di ciò è stato tolto dal calcolo."
+    },
+    "linkCaption": "{places} cantoni. Correlazione per ranghi {rho}: 1 significa sempre insieme, 0 per niente, −1 sempre all’opposto.",
+    "year": "Anno",
+    "tableTitle": "Le cifre di tutti i cantoni",
+    "howTitle": "Come si conta",
+    "how": {
+      "page": "Una pagina è di 1800 caratteri, spazi compresi. Il tempo di lettura presume due minuti a pagina.",
+      "language": "Un atto pubblicato in più lingue conta una volta, in tedesco se esiste un testo tedesco. I testi francesi e italiani sono più lunghi di quelli tedeschi.",
+      "lists": "Ogni luogo decide che cosa entra nella propria raccolta. Alcuni vi mettono singole decisioni di spesa, altri no: il numero di atti si confronta quindi peggio del numero di pagine.",
+      "pdf": "Gli atti pubblicati solo in PDF possono contare un po’ troppo, perché le intestazioni si ripetono su ogni pagina. Tabelle e moduli in forma di immagine non sono contati.",
+      "population": "Popolazione: Eurostat per la Svizzera, i cantoni e il Liechtenstein; per i comuni svizzeri l’Ufficio federale di statistica."
+    },
+    "toErrors": "Errori trovati in questi atti",
+    "ofAct": "{count, plural, one {Circa # pagina} many {Circa # pagine} other {Circa # pagine}}, in {parts} parti."
   },
   "LostPassword": {
     "title": "Password persa?",

@@ -15,6 +15,10 @@ one to read for the detail. Fixes get the same weight as features.
 
 ### Added
 
+- **The law in numbers.** `/law/numbers` counts the laws of Liechtenstein, Switzerland, every canton and the communes
+  held: how many, how many pages, how long it would take to read them, the longest ones and, for Liechtenstein, when
+  they were made. It sets places side by side and asks two questions of the 26 cantons: do more people mean more law,
+  and do people move to cantons with more law or less? Each law's own page says how long it is. {#law-in-numbers}
 - **Certificates that anybody may give**, at `/certificates`. Say what you want, press the button that comes back, and
   answer one short question at a time, each of which can be read aloud. Whoever checks people writes down what must be
   shown and gives a certificate; anybody with its code or its square sees at once whether it is real, what was shown,

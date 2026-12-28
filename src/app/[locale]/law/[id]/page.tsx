@@ -7,6 +7,7 @@ import { db } from "@/lib/db/client";
 import { listAmendments } from "@/lib/law/amend/store";
 import { actTranslation } from "@/lib/law/act-translation";
 import { cachedTranslations, textHash } from "@/lib/law/translate";
+import { versionCharacters } from "@/lib/law/numbers";
 import { loadActContents, loadActView, pageOfProvision } from "@/lib/law/view";
 
 export const dynamic = "force-dynamic";
@@ -65,6 +66,7 @@ export default async function ActPage({
   if (!act) notFound();
   const contents = await loadActContents(db, { id, lang: locale });
   const translation = await actTranslation(db, act, locale);
+  const characters = act.version ? await versionCharacters(db, act.version.id) : 0;
   // The contents in the reader's language too, where a heading has been translated (pages read so far).
   const headings =
     translation && query.original !== "1"
@@ -84,6 +86,7 @@ export default async function ActPage({
     <ActViewPage
       act={act}
       page={page}
+      characters={characters}
       translation={translation}
       original={query.original === "1"}
       contents={shownContents}

@@ -48,6 +48,7 @@ export default async function sitemap(props: {
       ...ZURICH_OFFICES.map((o) => ({ url: `${SITE}${officePath(o.slug)}` })),
       { url: `${SITE}/law/ask` },
       { url: `${SITE}/law/errors` },
+      { url: `${SITE}/law/numbers` },
       { url: `${SITE}/law/coverage` },
       ...LAW_AUTHORITIES.map((a) => ({ url: `${SITE}/law/place/${a.key}` })),
     ];

@@ -87,9 +87,17 @@ describe("the national statistics sources", () => {
     for (const metric of placesConfig.metrics.filter(
       (m) => m.statistic && !nationally.includes(m),
     )) {
-      expect(readers(metric.statistic!.series.read, metric.key), metric.key).toHaveLength(
-        metric.retired ? 0 : 1,
-      );
+      const reading = readers(metric.statistic!.series.read, metric.key);
+      // Regional sources share a measure when each reads other places (Belgium's, Switzerland's).
+      const regional = reading.length > 1 && reading.every((r) => /^eurostat-regions-/.test(r.key));
+      if (regional) {
+        const codes = reading.flatMap((r) =>
+          (r.options as { geos: { code: string }[] }).geos.map((g) => g.code),
+        );
+        expect(new Set(codes).size, metric.key).toBe(codes.length);
+        continue;
+      }
+      expect(reading, metric.key).toHaveLength(metric.retired ? 0 : 1);
     }
     for (const key of [WORLD_BANK_KEY, OECD_KEY, EUROSTAT_KEY]) {
       expect(placesConfig.sources.some((s) => s.key === key)).toBe(true);

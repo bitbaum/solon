@@ -21,6 +21,7 @@ size (21,728 federal and cantonal texts in force, as LexFind counts them on
 - [x] The register of what exists for the Confederation, the 26 cantons and the intercantonal agreements: 33,441 acts (22,047 in force) with title and number, read from LexFind's list, and a coverage page counted from the data {#law-register}
 - [x] The register for Liechtenstein: the 3,412 acts of the Government's Systematic Register, named by LR number with the Landesgesetzblatt issue that published each {#law-register-li}
 - [ ] Each act's own page at the authority that publishes it, for the Swiss acts (built and tested; the production load is not done), and the communes in the register {#law-register-links}
+- [x] The law in numbers: how many laws Liechtenstein, Switzerland, each canton and the communes held have, how long they are, and what comparing the cantons says {#law-in-numbers}
 - [x] Federal text from Fedlex, every act in force, loaded in production; read again by the law sync {#law-federal}
 - [x] Liechtenstein text from gesetze.li, every act, loaded in production. Each act is dated by the day it was read, not yet by the in-force date Lilex prints beside each of its dated versions {#law-li}
 - [x] Cantonal text for all 26 cantons and the intercantonal agreements, loaded in production. Zürich is read from the canton's own publication with the canton's in-force date; the other 25 from each act's document, cut into articles and dated by the day it was read, until each has a reader of its own {#law-cantons}

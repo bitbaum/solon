@@ -8,6 +8,7 @@ import { archiveCopyOf } from "@/lib/law/archive-copy";
 import { authorityOf } from "@/lib/law/places";
 import type { ActTranslation } from "@/lib/law/act-translation";
 import { headingsAbove } from "@/lib/law/heading-path";
+import { pagesOf } from "@/lib/law/numbers";
 import { PROVISIONS_PER_PAGE, type ActView } from "@/lib/law/view";
 import type { LawTranslator } from "./coverage-report";
 import type { AmendmentSummary } from "@/lib/law/amend/store";
@@ -24,6 +25,8 @@ import { authorityName, readerAuthorityNames } from "@/lib/law/authority-names";
 interface ActViewProps {
   act: ActView;
   page: number;
+  /** How long the version shown is, headings included; 0 when no text is held. */
+  characters: number;
   /** Every provision's anchor and heading, so a reader can jump anywhere in the act. */
   contents: { path: string; heading: string }[];
   t: LawTranslator;
@@ -50,6 +53,7 @@ const cardClass = "rounded-surface border border-default bg-surface-base p-6";
 export default async function ActViewPage({
   act,
   page,
+  characters,
   contents,
   t,
   amendments,
@@ -69,6 +73,8 @@ export default async function ActViewPage({
   const { version } = act;
   const faults = faultsOfAct(act.authority, act.systematicNumber);
   const errors = await getTranslations("LawErrors");
+  const numbers = await getTranslations("LawNumbers");
+  const whole = new Intl.NumberFormat(locale, { maximumFractionDigits: 0 });
   const day = (iso: string) => formatDay(iso, locale);
   // A text read from the Internet Archive's copy says so, and when the copy was captured.
   const archived = archiveCopyOf(version?.sourceUrl);
@@ -147,6 +153,17 @@ export default async function ActViewPage({
           )}
           {version ? (
             <>
+              {characters > 0 && (
+                <p className="text-fg-secondary">
+                  {numbers("ofAct", {
+                    count: pagesOf(characters),
+                    parts: whole.format(version.provisionCount),
+                  })}{" "}
+                  <Link href={`/law/numbers?place=${act.authority}`} className="underline">
+                    {numbers("title")}
+                  </Link>
+                </p>
+              )}
               <p className="text-fg-secondary">
                 {version.dateBasis === "publisher"
                   ? t("act.inForceSince", { date: day(version.inForceFrom) })

@@ -245,6 +245,24 @@ export const SERIES_NOTES = defineSeriesNotes(
       ],
     },
     {
+      source: "eurostat-regions-ch-li",
+      methodology: {
+        en: "Regional figures each country's statistical office sends to Eurostat, mostly from registers and administrative records.",
+        de: "Regionale Zahlen, die das Statistikamt jedes Landes an Eurostat übermittelt, meist aus Registern und Verwaltungsdaten.",
+      },
+      reliability: {
+        en: "Some countries send estimates based on a census or a projection where no register exists.",
+        de: "Einige Länder übermitteln Schätzungen aus einer Volkszählung oder einer Projektion, wo es kein Register gibt.",
+      },
+      evidence: [
+        ev(
+          "Eurostat: Regional demographic statistics, metadata",
+          "https://ec.europa.eu/eurostat/cache/metadata/en/demo_r_gind3_esms.htm",
+          ["administrative data and registered data", "provide estimated data"],
+        ),
+      ],
+    },
+    {
       source: "li-government-expenditure",
       methodology: {
         en: "The accounts of the state, the communes and the social insurance funds, put into the European system of accounts (ESA 2010) and divided by GDP.",
