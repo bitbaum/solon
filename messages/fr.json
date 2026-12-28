@@ -1133,6 +1133,7 @@
     }
   },
   "Places": {
+    "need": "De quoi avez-vous besoin ?",
     "kicker": "{level} · {pack}",
     "metaTitle": "{name} · {level}, {pack}",
     "metaDescription": "{name} ({level}, {pack}) : ce dont ce lieu fait partie, s'il prélève l'impôt, et la source de chaque donnée.",
@@ -1703,7 +1704,31 @@
       "offices": "{count, plural, one {# office} other {# offices}}",
       "source": "Tels que la ville les présente, lu le {date}."
     },
-    "changeHere": "Changer une règle ici"
+    "changeHere": "Changer une règle ici",
+    "serving": {
+      "title": "Qui vous sert ici",
+      "lead": "{sides} disent chacun que ce lieu est à eux. Vous y habitez de toute façon. Voici donc ce que chacun propose pour la même démarche. Nous ne disons pas qui a raison.",
+      "careful": "À lire d'abord",
+      "carefulText": "S'adresser à un côté peut vous créer des ennuis avec l'autre. Voici ce que disent leurs propres lois et tribunaux. La liste n'est pas complète. Si quelqu'un peut regarder votre téléphone, ouvrez cette page ailleurs.",
+      "contacts": "À qui s'adresser",
+      "unread": "Rien n'a encore été lu ici.",
+      "how": "Comment",
+      "bring": "À apporter",
+      "fee": "Coût",
+      "time": "Délai",
+      "read": "Lu le {date}. Chaque fait vient de la page indiquée dessous.",
+      "law": "Comparer leurs lois",
+      "place": "Ce lieu côté {side}",
+      "kicker": "Revendiqué par {sides}",
+      "wrong": "Une erreur ou un oubli ? Chaque côté peut nous écrire, et vous aussi : <email></email>",
+      "matters": {
+        "identity": "Passeport ou carte d'identité",
+        "birth": "Un acte de naissance",
+        "business": "Créer une entreprise",
+        "doctor": "Voir un médecin",
+        "legal": "Aide juridique gratuite"
+      }
+    }
   },
   "AuthError": {
     "metaTitle": "La connexion n’a pas abouti",
@@ -2140,7 +2165,8 @@
     "drafting": "Votre question précise est encore à l’étude…",
     "closest": "L'IA gratuite n'a pas répondu à l'instant. Ces pages se rapprochent le plus de ce que vous avez écrit :",
     "cards": "À faire ici, étape par étape",
-    "picture": "L'image n'a pas pu être lue à l'instant. Essayez une photo plus claire et plus nette, ou réessayez plus tard ; vous pouvez aussi recopier le texte."
+    "picture": "L'image n'a pas pu être lue à l'instant. Essayez une photo plus claire et plus nette, ou réessayez plus tard ; vous pouvez aussi recopier le texte.",
+    "crisisAnywhere": "Vous comptez, et vous n'avez pas à traverser cela sans aide. Si votre vie est en danger maintenant, appelez le numéro d'urgence là où vous êtes. Aide gratuite dans votre pays, par téléphone ou par chat : [findahelpline.com](https://findahelpline.com). Si vous le pouvez, parlez-en à quelqu'un près de vous."
   },
   "Chat": {
     "copy": "Copier",
@@ -4489,15 +4515,37 @@
     "readyNext": "Imprimez-le, ou envoyez le lien à la personne.",
     "paper": "Certificat"
   },
+  "Front": {
+    "title": "Des règles qui travaillent pour vous.",
+    "lead": "Réglez une démarche auprès de n'importe quel bureau. Changez une règle qui gêne. Ou faites-le vous-mêmes, sans bureau.",
+    "where": "Où habitez-vous ?",
+    "other": "Un autre lieu",
+    "go": "Choisir où vous habitez",
+    "doors": {
+      "get": {
+        "title": "Régler quelque chose",
+        "body": "Dites ce qu'il vous faut, là où vous habitez. Vous obtenez la prochaine étape, qui que ce soit qui aide : un bureau, une entreprise ou un voisin."
+      },
+      "change": {
+        "title": "Changer une règle",
+        "body": "Voyez pourquoi elle existe, qui peut la changer et comment le demander."
+      },
+      "own": {
+        "title": "Faire soi-même",
+        "body": "Attestez des choses entre vous, fondez une association, décidez ensemble. Aucun bureau n'a à donner son accord."
+      }
+    },
+    "more": "Voir comment",
+    "under": "Sur quoi tout repose",
+    "base": {
+      "law": "Lois",
+      "places": "Lieux",
+      "numbers": "Chiffres",
+      "ways": "Façons de décider"
+    },
+    "shared": "Une page, les deux côtés"
+  },
   "Start": {
-    "title": "De quoi avez-vous besoin ?",
-    "line2": "Dites-le, tout simplement.",
-    "lead": "Dites-le, écrivez-le ou photographiez une lettre. Vous recevez la prochaine étape, qui que ce soit qui aide : un office, une entreprise ou des voisins.",
-    "live": "J’habite à",
-    "elsewhere": "Ailleurs",
-    "elsewhereText": "Votre commune n’est pas encore prête. Vous pouvez déjà lire le droit de votre lieu et l’interroger.",
-    "places": "Trouver mon lieu",
-    "law": "Interroger le droit",
     "tiles": {
       "landlord": "Une lettre de mon bailleur",
       "tax": "Mes impôts",
@@ -4542,7 +4590,8 @@
       "body": "Dites laquelle. Vous voyez pourquoi elle existe, qui peut la changer et comment le demander.",
       "change": "Changer une règle",
       "find": "Trouver une loi"
-    }
+    },
+    "record": "Tout sur {place}"
   },
   "Confirm": {
     "address": {

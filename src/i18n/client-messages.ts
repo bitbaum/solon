@@ -18,6 +18,7 @@ export const CLIENT_NAMESPACES = [
   "Chat",
   "Credits",
   "Find",
+  "Front",
   "Footer",
   "Hire",
   "Home.problems",

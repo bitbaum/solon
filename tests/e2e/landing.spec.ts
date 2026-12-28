@@ -1,26 +1,54 @@
 import { test, expect } from "@playwright/test";
 
-test("the front page asks what a person needs, for the place they live in", async ({ page }) => {
+test("the front page asks where a person lives and remembers it", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   // Pressing a place needs the page's scripts, as the language switcher does.
   await page.goto("/", { waitUntil: "networkidle" });
-  await expect(page.locator("h1")).toHaveText("What do you need?");
-  const start = page.locator("[data-start]");
-  await expect(start.getByRole("textbox")).toBeVisible();
+  const where = page.locator("[data-where]");
+  await expect(where.getByRole("combobox")).toBeVisible();
+  await expect(page.locator("main").getByRole("link", { name: /Change a rule/ })).toBeVisible();
 
-  await start.getByRole("button", { name: "Vaduz" }).click();
-  const safety = page.locator("main").getByRole("link", { name: "I do not feel safe" });
-  await expect(safety).toHaveAttribute("href", "/government/vaduz/help/safety");
-  await expect(page.locator("main").getByRole("link", { name: "Change a rule" })).toBeVisible();
+  await where.getByRole("link", { name: "Vaduz" }).click();
+  await expect(page).toHaveURL(/\/vaduz$/);
+  await expect(page.locator("h1")).toHaveText("Vaduz");
+  await page.goto("/", { waitUntil: "networkidle" });
+  await expect(where.getByRole("link").first()).toHaveText("Vaduz →");
 
-  // The place is remembered, and a place not built yet says so.
-  await page.reload({ waitUntil: "networkidle" });
-  await expect(start).toHaveAttribute("data-start", "vaduz");
-  await start.getByRole("button", { name: "Somewhere else" }).click();
-  await expect(start.getByRole("link", { name: "Find my place" })).toBeVisible();
+  // A town two authorities claim is found by its name, and is not kept on the device.
+  await where.getByRole("combobox").fill("Yal");
+  await where.getByRole("option", { name: /Yalta/ }).click();
+  await expect(page).toHaveURL(/\/yalta$/);
+  await page.goto("/", { waitUntil: "networkidle" });
+  await expect(where.getByRole("link").first()).toHaveText("Vaduz →");
+});
+
+test("a city's page asks what a person needs and leads to it", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/zurich", { waitUntil: "domcontentloaded" });
+  await expect(page.locator("h1")).toHaveText("Zürich");
+  await expect(page.getByText("What do you need?")).toBeVisible();
+  await expect(page.locator("[data-government-finder]").getByRole("textbox")).toBeVisible();
+  await expect(
+    page.getByRole("link", { name: "I do not feel safe" }).filter({ visible: true }),
+  ).toHaveAttribute("href", "/government/zurich/help/safety");
 
   await page.goto("/government/zurich/help/safety", { waitUntil: "domcontentloaded" });
   await expect(page.locator("[data-danger]")).toHaveAttribute("href", "tel:117");
+});
+
+test("a town two authorities claim has one page with both, and what asking can cost", async ({
+  page,
+}) => {
+  await page.goto("/yalta", { waitUntil: "domcontentloaded" });
+  await expect(page.locator("h1")).toHaveText("Yalta");
+  await expect(page.locator("[data-careful]")).toContainText("Ukraine");
+  await expect(page.locator("[data-careful]")).toContainText("Russia");
+  const passport = page.locator("#matter-identity");
+  await expect(passport).toContainText("Russia");
+  await expect(passport).toContainText("Ukraine");
+  expect(
+    await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth),
+  ).toBeLessThanOrEqual(0);
 });
 
 test("how groups decide has its own page", async ({ page }) => {

@@ -2,6 +2,7 @@ import { askPath, CONFIRM_IDS } from "@/lib/certificates/confirm";
 import type { MetadataRoute } from "next";
 import { sql } from "drizzle-orm";
 import { LAW_AUTHORITIES } from "@/lib/config/law";
+import { townHref, TOWNS } from "@/lib/config/places/towns";
 import { db } from "@/lib/db/client";
 import {
   eventPath,
@@ -37,6 +38,7 @@ export default async function sitemap(props: {
     return [
       { url: `${SITE}/law` },
       { url: `${SITE}/government` },
+      ...TOWNS.map((town) => ({ url: `${SITE}${townHref(town)}` })),
       { url: `${SITE}/certificates` },
       ...CONFIRM_IDS.map((id) => ({ url: `${SITE}${askPath(id)}` })),
       ...GOVERNMENTS.flatMap((g) => [

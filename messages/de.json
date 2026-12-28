@@ -1133,6 +1133,7 @@
     }
   },
   "Places": {
+    "need": "Was brauchen Sie?",
     "kicker": "{level} · {pack}",
     "metaTitle": "{name} · {level}, {pack}",
     "metaDescription": "{name} ({level}, {pack}): wozu der Ort gehört, ob er Steuern erhebt, und die Quelle hinter jeder Angabe.",
@@ -1703,7 +1704,31 @@
       "offices": "{count, plural, one {# Amt} other {# Ämter}}",
       "source": "Wie die Stadt sie aufführt, gelesen am {date}."
     },
-    "changeHere": "Hier eine Regel ändern"
+    "changeHere": "Hier eine Regel ändern",
+    "serving": {
+      "title": "Wer hier für Sie da ist",
+      "lead": "{sides} sagen je, dieser Ort gehöre zu ihnen. Sie wohnen so oder so hier. Darum steht hier, was jede Seite für dasselbe Anliegen anbietet. Wir sagen nicht, wer recht hat.",
+      "careful": "Lesen Sie das zuerst",
+      "carefulText": "Wer die eine Seite fragt, kann mit der anderen Ärger bekommen. Das sagen ihre eigenen Gesetze und Gerichte. Die Liste ist nicht vollständig. Wenn jemand Ihr Telefon ansehen könnte, öffnen Sie diese Seite anderswo.",
+      "contacts": "An wen Sie sich wenden",
+      "unread": "Hier ist noch nichts gelesen.",
+      "how": "So geht es",
+      "bring": "Mitbringen",
+      "fee": "Kosten",
+      "time": "Dauer",
+      "read": "Gelesen am {date}. Jede Angabe stammt von der Seite, die darunter verlinkt ist.",
+      "law": "Ihre Gesetze vergleichen",
+      "place": "Dieser Ort bei {side}",
+      "kicker": "Beansprucht von {sides}",
+      "wrong": "Stimmt etwas nicht oder fehlt etwas? Beide Seiten können uns schreiben, und Sie auch: <email></email>",
+      "matters": {
+        "identity": "Pass oder Ausweis",
+        "birth": "Eine Geburtsurkunde",
+        "business": "Ein Geschäft gründen",
+        "doctor": "Zum Arzt",
+        "legal": "Kostenlose Rechtshilfe"
+      }
+    }
   },
   "AuthError": {
     "metaTitle": "Anmeldung nicht abgeschlossen",
@@ -2140,7 +2165,8 @@
     "drafting": "Ihre genaue Frage wird noch bearbeitet…",
     "closest": "Die kostenlose KI hat gerade nicht geantwortet. Diese Seiten kommen dem, was Sie geschrieben haben, am nächsten:",
     "cards": "Hier erledigen, Schritt für Schritt",
-    "picture": "Das Bild liess sich gerade nicht lesen. Versuchen Sie es mit einem helleren, schärferen Foto oder später nochmals, oder tippen Sie ab, was darauf steht."
+    "picture": "Das Bild liess sich gerade nicht lesen. Versuchen Sie es mit einem helleren, schärferen Foto oder später nochmals, oder tippen Sie ab, was darauf steht.",
+    "crisisAnywhere": "Sie sind wichtig, und Sie müssen da nicht allein durch. Wenn Ihr Leben jetzt in Gefahr ist, rufen Sie die Notrufnummer an, wo Sie sind. Kostenlose Hilfe in Ihrem Land, am Telefon oder im Chat: [findahelpline.com](https://findahelpline.com). Wenn Sie können, sagen Sie es jemandem in Ihrer Nähe."
   },
   "Chat": {
     "copy": "Kopieren",
@@ -4489,15 +4515,37 @@
     "readyNext": "Drucken Sie es, oder schicken Sie der Person den Link.",
     "paper": "Zertifikat"
   },
+  "Front": {
+    "title": "Regeln, die für Sie arbeiten.",
+    "lead": "Erledigen Sie etwas bei jedem Amt. Ändern Sie eine Regel, die im Weg steht. Oder machen Sie es selbst, ohne Amt.",
+    "where": "Wo wohnen Sie?",
+    "other": "Ein anderer Ort",
+    "go": "Wohnort wählen",
+    "doors": {
+      "get": {
+        "title": "Etwas erledigen",
+        "body": "Sagen Sie, was Sie brauchen, dort, wo Sie wohnen. Sie bekommen den nächsten Schritt, egal wer hilft: ein Amt, eine Firma oder jemand nebenan."
+      },
+      "change": {
+        "title": "Eine Regel ändern",
+        "body": "Sehen Sie, warum es sie gibt, wer sie ändern kann und wie Sie das verlangen."
+      },
+      "own": {
+        "title": "Selbst machen",
+        "body": "Bestätigen Sie einander etwas, gründen Sie einen Verein, entscheiden Sie gemeinsam. Kein Amt muss zustimmen."
+      }
+    },
+    "more": "So geht es",
+    "under": "Worauf alles beruht",
+    "base": {
+      "law": "Gesetze",
+      "places": "Orte",
+      "numbers": "Zahlen",
+      "ways": "Wege zu entscheiden"
+    },
+    "shared": "Eine Seite, beide Seiten"
+  },
   "Start": {
-    "title": "Was brauchen Sie?",
-    "line2": "Sagen Sie es einfach.",
-    "lead": "Sagen Sie es, schreiben Sie es, oder fotografieren Sie einen Brief. Sie bekommen den nächsten Schritt, egal wer hilft: ein Amt, eine Firma oder jemand nebenan.",
-    "live": "Ich wohne in",
-    "elsewhere": "Anderswo",
-    "elsewhereText": "Ihr Ort ist noch nicht gebaut. Das Recht an Ihrem Wohnort können Sie trotzdem lesen und befragen.",
-    "places": "Meinen Ort finden",
-    "law": "Das Recht fragen",
     "tiles": {
       "landlord": "Ein Brief der Vermieterschaft",
       "tax": "Meine Steuern",
@@ -4542,7 +4590,8 @@
       "body": "Sagen Sie, welche. Sie sehen, warum es sie gibt, wer sie ändern kann und wie Sie das verlangen.",
       "change": "Eine Regel ändern",
       "find": "Ein Gesetz finden"
-    }
+    },
+    "record": "Alles über {place}"
   },
   "Confirm": {
     "address": {

@@ -35,11 +35,10 @@ const FACES = "inter:400,600";
 
 export default async function OGImage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
-  const t = await getTranslations({ locale: toLocale(locale), namespace: "Start" });
+  const t = await getTranslations({ locale: toLocale(locale), namespace: "Front" });
   const line = (text: string) => ogText(text, FACES);
-  // Every language's headline on two lines: a long first line ("Gemeinsam entscheiden.") gets smaller type.
-  const longest = Math.max(t("title").length, t("line2").length);
-  const headline = longest > 18 ? 72 : 88;
+  // A long headline ("Regeln, die für Sie arbeiten.") gets smaller type, to stay on two lines.
+  const headline = t("title").length > 24 ? 72 : 88;
   return new ImageResponse(
     <div
       style={{
@@ -77,7 +76,6 @@ export default async function OGImage({ params }: { params: Promise<{ locale: st
           }}
         >
           <span>{line(t("title"))}</span>
-          <span style={{ color: MUTED }}>{line(t("line2"))}</span>
         </div>
         <div
           style={{ marginTop: 28, fontSize: 28, lineHeight: 1.35, color: MUTED, maxWidth: 1040 }}
