@@ -10,6 +10,7 @@ import {
   governmentTools,
   helpCards,
   helpSaid,
+  helpWritten,
   inCrisis,
   inShort,
   likelyDealings,
@@ -130,7 +131,14 @@ export async function POST(req: Request) {
               return;
             }
           }
-          const draft = attachments.length ? null : inShort(named, locale, page.path);
+          const draft = attachments.length
+            ? null
+            : [
+                onPage ? helpWritten(question, locale, government) : null,
+                inShort(named, locale, page.path),
+              ]
+                .filter(Boolean)
+                .join("\n\n");
           if (draft) emit({ type: "draft", text: draft });
           const ask = { chain, env, extraHeaders, patienceMs: PATIENCE_MS };
           const within = (ms: number) => AbortSignal.any([signal, AbortSignal.timeout(ms)]);
@@ -331,7 +339,17 @@ export async function POST(req: Request) {
             emit(
               guessed.length
                 ? { type: "closest", cards: [...help, ...plain.cards], why }
-                : { type: "written", ...plain, cards: [...help, ...plain.cards], why },
+                : {
+                    type: "written",
+                    text: [
+                      onPage && !files.length ? helpWritten(question, locale, government) : null,
+                      plain.text,
+                    ]
+                      .filter(Boolean)
+                      .join("\n\n"),
+                    cards: [...help, ...plain.cards],
+                    why,
+                  },
             );
             return;
           }
