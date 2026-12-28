@@ -6,6 +6,11 @@ one to read for the detail. Fixes get the same weight as features.
 
 ## 2026-12-28
 
+### Fixed
+
+- The weekly look at the offices' own pages took an hour and did not say that the city of Zürich's site answers
+  no data centre. The city's pages are now checked separately, and any other site that falls silent is reported.
+
 ### Added
 
 - **South Ossetia's statistics, with whose account each figure is.** `/statistics/place/wikidata-q23427`

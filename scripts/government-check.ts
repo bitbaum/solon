@@ -3,6 +3,7 @@
  *
  *   pnpm run government:check                 read every page, write data/government/watch.json
  *   pnpm run government:check --only a,b      only these dealings
+ *   pnpm run government:check --site host     only the dealings that rest on this site
  *   pnpm run government:check --unfound       also list what is stated and on none of its pages
  *
  * Reads public pages politely, uses no AI and no secrets. A weekly workflow runs it
@@ -22,12 +23,19 @@ import {
 } from "@/lib/government/watch";
 import { readable } from "@/lib/government/watch-page";
 import { pageText } from "@/lib/statistics/verify-sources";
+import { askSilentSitesAgain, publicPage, SilentSite } from "./lib/public-page";
 
 const FILE = "data/government/watch.json";
 const PACE_MS = 700;
-const TIMEOUT_MS = 20_000;
 /** Sites read side by side. */
 const SITES = 8;
+/**
+ * Sites that refuse every connection from GitHub's computers and from our server alike (measured
+ * 2026-12-28). They answer an ordinary connection: run the check with `--site` from one.
+ */
+const NOT_FROM_A_DATA_CENTRE = ["www.stadt-zuerich.ch"];
+/** From so many pages on, a site none of which answers is reported as such. */
+const WHOLE_SITE = 5;
 /** So many of a site's facts gone at once is a new way of building pages, not new rules. */
 const REBUILT = 0.4;
 function bySiteOf<T>(items: readonly T[], site: (item: T) => string): Map<string, T[]> {
@@ -41,12 +49,7 @@ async function read(url: string): Promise<Page> {
   for (let attempt = 0; attempt < 2; attempt++) {
     if (attempt) await pause(4000 * attempt);
     try {
-      const response = await fetch(url, {
-        headers: {
-          "user-agent": "Mozilla/5.0 (compatible; Solon source verifier; solon.orangecat.ch)",
-        },
-        signal: AbortSignal.timeout(TIMEOUT_MS),
-      });
+      const response = await publicPage(url);
       if (response.status === 404 || response.status === 410) {
         if (attempt) return "gone";
         continue;
@@ -55,7 +58,8 @@ async function read(url: string): Promise<Page> {
       const type = response.headers.get("content-type") ?? "";
       const raw = await pageText(new Uint8Array(await response.arrayBuffer()), type);
       return { text: readable(raw, type) };
-    } catch {
+    } catch (error) {
+      if (error instanceof SilentSite) return "unread";
       // Asked again; after the last time it counts as not read today.
     }
   }
@@ -66,7 +70,13 @@ async function main(): Promise<number> {
   const args = process.argv.slice(2);
   const only = args.includes("--only") ? args[args.indexOf("--only") + 1]?.split(",") : undefined;
   const dealings = GOVERNMENTS.flatMap((g) => g.processes);
-  const chosen = dealings.filter((d) => !only || only.includes(d.id));
+  const site = args.includes("--site") ? args[args.indexOf("--site") + 1] : undefined;
+  const hostOf = (url: string) => new URL(url).host;
+  const chosen = dealings.filter(
+    (d) =>
+      (!only || only.includes(d.id)) && (!site || pagesOf(d).some((url) => hostOf(url) === site)),
+  );
+  const closed = process.env.GITHUB_ACTIONS ? NOT_FROM_A_DATA_CENTRE : [];
   const before = JSON.parse(readFileSync(FILE, "utf8")) as Watch;
 
   const pages = new Map<string, Page>();
@@ -84,7 +94,9 @@ async function main(): Promise<number> {
     };
     await Promise.all(Array.from({ length: SITES }, reader));
   };
-  await readAll([...new Set(chosen.flatMap(pagesOf))]);
+  const asked = [...new Set(chosen.flatMap(pagesOf))];
+  await readAll(asked.filter((url) => !closed.includes(hostOf(url))));
+  askSilentSitesAgain();
   // What did not answer in the crowd is asked once more at the end.
   await readAll([...pages].flatMap(([url, page]) => (page === "unread" ? [url] : [])));
 
@@ -93,7 +105,7 @@ async function main(): Promise<number> {
       d.id,
       look(
         d,
-        pagesOf(d).map((url) => pages.get(url)!),
+        pagesOf(d).map((url) => pages.get(url) ?? "unread"),
         before[d.id],
       ),
     ]),
@@ -130,6 +142,14 @@ async function main(): Promise<number> {
   }
   const unread = [...pages].flatMap(([url, page]) => (page === "unread" ? [url] : []));
   for (const url of unread) console.log(`not read today: ${url}`);
+  for (const host of closed)
+    console.log(
+      `not asked from here: ${asked.filter((u) => hostOf(u) === host).length} pages of ${host}`,
+    );
+  // One page not read is a bad moment; a whole site is a check that is not taking place.
+  for (const [site, theirs] of bySiteOf([...pages.keys()], (url) => new URL(url).host))
+    if (theirs.length >= WHOLE_SITE && theirs.every((url) => pages.get(url) === "unread"))
+      console.log(`SITE UNREAD ${site}: none of its ${theirs.length} pages answered`);
   const facts = chosen.reduce((n, d) => n + factsOf(d).length, 0);
   const watched = chosen.reduce((n, d) => n + seen.get(d.id)!.holds.length, 0);
   console.log(

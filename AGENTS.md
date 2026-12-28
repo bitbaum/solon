@@ -347,6 +347,8 @@ a native speaker; their essays stay pending, as for every language.
   a weekly job fills it, and the dealing's own page warns its reader. Before other work on `/government`, read
   those sources again, correct the texts, then `pnpm run government:check --only <ids>`. Still right but worded
   differently: delete the fact from `holds` and `lost`.
+- The city of Zürich's site answers neither GitHub nor our server, so the weekly check skips it. Working under
+  `/government` on a home connection? Run `pnpm run government:check --site www.stadt-zuerich.ch` (about three minutes).
 - Translate what people really use in their language: dealing with an office,
   above all. A background page may stay in English: list it in `ENGLISH_ROUTES`
   (`site-config.ts`) and it shows a notice in the reader's language.

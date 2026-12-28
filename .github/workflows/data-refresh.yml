@@ -85,6 +85,10 @@ jobs:
             echo
             git diff --stat HEAD~1 | tail -n 20 | sed 's/^/    /'
             echo
-            grep -E "^FAILED|^CHANGED|^UNREADABLE|every generator ran" report.txt || true
+            grep -E "^FAILED|^CHANGED|^UNREADABLE|^SITE UNREAD|every generator ran" report.txt || true
           } > body.md
           gh pr create --base main --head "$branch" --title "data: refresh $day" --body-file body.md
+
+      - name: Say so when a whole site could not be read
+        if: always()
+        run: if grep "^SITE UNREAD" report.txt; then exit 1; fi
