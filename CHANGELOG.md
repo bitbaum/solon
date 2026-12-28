@@ -15,6 +15,15 @@ one to read for the detail. Fixes get the same weight as features.
 
 ### Added
 
+- **Certificates that anybody may give**, at `/certificates`. Say what you want, press the button that comes back, and
+  answer one short question at a time, each of which can be read aloud. Whoever checks people writes down what must be
+  shown and gives a certificate; anybody with its code or its square sees at once whether it is real, what was shown,
+  who checked and who paid. Every certificate says that it is not a paper of the state, and whether the law wants one
+  besides. The assistant knows a certificate's code. {#certificates}
+- **"Do you need the state for this?"** on the pages for founding an association, a will, a care directive, a dispute,
+  a sole business, a debt extract, marrying and divorce: no, only partly, or yes, with the article of law.
+- A printed page is only the page: no menu, no footer, no floating buttons.
+
 - **A letter with a date on it, handled.** Say "my return is due on 31 March and I won't make it" or "I got a rent
   increase on 20 December", or tap it, at `/government/zurich/life/tax-time` and `/landlord-letter`, and the same for
   Vaduz: your last day, the office's own form and the finished letter for more tax time, instalments, the reasons

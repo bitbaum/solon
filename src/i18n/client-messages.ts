@@ -13,6 +13,7 @@ export const CLIENT_NAMESPACES = [
   "Assistant",
   "Atlas",
   "Capabilities",
+  "Certificates",
   "Chat",
   "Credits",
   "Find",

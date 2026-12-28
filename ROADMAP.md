@@ -92,6 +92,8 @@ authority that decides, and the record says so.
 - [x] What a person needs first, whichever government is responsible, and beside the authorities the associations, churches and foundations that help: for Zürich and Vaduz {#government-help}
 - [x] The same plan for more tax time, a tax bill that is too high, and a letter from the landlord {#government-plan-more}
 - [ ] Down the list of what people want: every matter many would like to do online taken from an explanation to a plan with dates and a letter, the most wanted first (`pnpm run government:list`) {#government-list}
+- [x] Certificates that anybody may give and anybody can check, beside the state's, usable by somebody who finds reading and forms hard {#certificates}
+- [ ] How certifiers do side by side, and from "this works without the state" to proposing the change of the law that still asks for it {#certificates-compare}
 - [ ] A second canton and city, written as what differs there and nothing else {#government-next-canton}
 - [ ] The law found by meaning, not only by its words, so an everyday sentence reaches the article that settles it in any canton. Decided by a measurement: a set of everyday questions, each with the article that settles it, run against today's search; built if more than one in ten misses. It needs that question set, one reading of every provision by an open embedding model, and an index in the database Solon already has. No model has to be trained. Work and money for it can be given at Solon's OrangeCat project {#law-by-meaning}
 - [ ] The canton's own online services beside the city's

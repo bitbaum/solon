@@ -24,6 +24,7 @@ import { pageSources, siteHref } from "@/lib/assistant/page-facts";
 import { readPictures } from "@/lib/assistant/pictures";
 import { assistantTools, changeRoutes, nearest } from "@/lib/assistant/tools";
 import { selfOriginOf } from "@/lib/auth/actor";
+import { certificateHelp } from "@/lib/certificates/help";
 import { permitGuide, permitsIn } from "@/lib/government/permit-guide";
 import { governmentAbout, governmentAt, placePath } from "@/lib/government/governments";
 import { assistantAttachmentsSchema, PICTURE_BODY_BYTES } from "@/lib/chat/attachments";
@@ -130,6 +131,13 @@ export async function POST(req: Request) {
               emit({ type: "help", ...written });
               return;
             }
+          }
+          // A certificate's code, or wanting to give one, is a button away: no model is needed.
+          const certificate =
+            attachments.length || named.length ? null : await certificateHelp(question, locale);
+          if (certificate) {
+            emit({ type: "help", ...certificate });
+            return;
           }
           const draft = attachments.length
             ? null

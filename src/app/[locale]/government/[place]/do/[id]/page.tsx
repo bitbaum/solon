@@ -21,6 +21,7 @@ import {
   ruleFor,
 } from "@/lib/config/services/zurich/processes";
 import { profileOf } from "@/lib/config/services/zurich/profiles";
+import { STATE_NEEDED } from "@/lib/config/services/state-needed";
 import { lawLinks } from "@/lib/government/law-links";
 import {
   eventPath,
@@ -64,9 +65,11 @@ export default async function ProcessPage({ params }: { params: Params }) {
   const t = await getTranslations({ locale, namespace: "Government" });
   const say = (text: TaskText) => textIn(text, locale);
   const remedy = process.remedy ? REMEDIES[process.remedy] : null;
-  const [law, remedyLaw] = await Promise.all([
+  const stateNeeded = STATE_NEEDED[process.id];
+  const [law, remedyLaw, stateLaw] = await Promise.all([
     lawLinks(process.law ?? []),
     lawLinks(remedy?.law ?? []),
+    lawLinks(stateNeeded?.law ?? []),
   ]);
   const answers: PermitAnswer[] = await Promise.all(
     RESIDENCE_PERMITS.flatMap((permit) => {
@@ -157,6 +160,22 @@ export default async function ProcessPage({ params }: { params: Params }) {
               </a>
             ))}
           </div>
+        )}
+        {stateNeeded && (
+          <section
+            className="space-y-2 rounded-surface border border-default bg-surface-base p-5"
+            aria-labelledby="do-state"
+            data-state-needed={stateNeeded.answer}
+          >
+            <h2 id="do-state" className={heading}>
+              {t("state.title")}
+            </h2>
+            <p className="text-lg text-fg-primary">
+              <strong>{t(`state.${stateNeeded.answer}`)}</strong>{" "}
+              {t(`state.why.${stateNeeded.key}`)}
+            </p>
+            {articles(stateLaw)}
+          </section>
         )}
         {answers.length > 0 && <PermitCheck answers={answers} />}
         {process.who && (

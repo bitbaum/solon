@@ -82,7 +82,8 @@
       "myPlaces": "Meine Orte",
       "yourProfiles": "Ihre Profile",
       "groups": "Gruppen",
-      "government": "Behörden"
+      "government": "Behörden",
+      "certificates": "Zertifikate"
     },
     "desc": {
       "whatYouCanDo": "Alles hier, in einfachen Worten, mit einem Anfang",
@@ -143,7 +144,8 @@
       "myPlaces": "Neues von Ihrem Wohnort und den Orten, denen Sie folgen",
       "yourProfiles": "Die Namen, unter denen Sie öffentlich sprechen, einer oder mehrere",
       "groups": "Gemeinschaften, die Menschen gewählt haben, jede mit eigenen Regeln",
-      "government": "Was Sie brauchen, das Formular und das Amt: Zürich, Schweiz, Liechtenstein"
+      "government": "Was Sie brauchen, das Formular und das Amt: Zürich, Schweiz, Liechtenstein",
+      "certificates": "Eines prüfen, eines bekommen oder eines geben. Alle können das"
     },
     "accountIntro": "Mit einem Solon-Konto treten Sie einer Organisation bei, stellen Anträge und stimmen ab. Eine E-Mail-Adresse und ein Passwort oder ein Passkey genügen; mit OrangeCat meldet Sie ein Klick an."
   },
@@ -4056,6 +4058,182 @@
       "changed": "Die Website wurde geändert, seit wir sie gelesen haben. Bitte zuerst dort nachsehen.",
       "note": "Von der Website jeder Organisation, gelesen am {date}. Diese Seite gehört zu keiner von ihnen. Schauen Sie vor dem Weg dort nach: An Feiertagen gelten andere Zeiten. Stimmt etwas nicht oder fehlt etwas? Schreiben Sie an"
     },
-    "elsewhere": "Wohnen Sie anderswo?"
+    "elsewhere": "Wohnen Sie anderswo?",
+    "state": {
+      "title": "Brauchen Sie dafür den Staat?",
+      "no": "Nein.",
+      "partly": "Nur zum Teil.",
+      "yes": "Ja, von Gesetzes wegen.",
+      "why": {
+        "association": "Zwei Menschen, schriftliche Statuten und der Wille, ein Verein zu sein, genügen. Ins Handelsregister muss er nur, wenn er ein Gewerbe betreibt, geprüft werden muss oder hauptsächlich im Ausland Geld für wohltätige Zwecke sammelt oder verteilt.",
+        "will": "Ein Testament gilt, wenn Sie es ganz von Hand schreiben, mit Datum und Unterschrift. Niemand muss es stempeln. Bewahren Sie es dort auf, wo man es findet.",
+        "care": "Sie schreiben ihn selbst: ganz von Hand, mit Datum und Unterschrift. Die Behörde prüft ihn erst, wenn er gebraucht wird.",
+        "claim": "Sie können beide schriftlich jemanden bestimmen, dem Sie vertrauen und der entscheidet. Dieser Entscheid gilt dann wie der eines Gerichts. Bei der Miete einer Wohnung darf das nur die Schlichtungsbehörde.",
+        "business": "Unter 100’000 Franken Umsatz im Jahr brauchen Sie keinen Eintrag im Handelsregister. Darüber schon, ausser in freien Berufen und in der Landwirtschaft.",
+        "debts": "Den Auszug selbst gibt nur das Betreibungsamt. Dieser Artikel sagt, wer einen verlangen darf. Vielleicht genügt der Vermieterschaft etwas anderes: eine Referenz der letzten Vermieterschaft oder jemand, der für Sie bürgt. Fragen Sie.",
+        "marriage": "Vor dem Gesetz kann Sie nur das Zivilstandsamt trauen. Das Fest, und wer es leitet, bestimmen Sie. Eine religiöse Trauung muss nach der zivilen kommen.",
+        "divorce": "Nur ein Gericht kann eine Ehe scheiden. Aber Sie können sich vorher selbst über alles einigen, allein oder mit einer Mediation, und die Vereinbarung mitbringen."
+      }
+    }
+  },
+  "Certificates": {
+    "title": "Zertifikate",
+    "lead": "Ein Zertifikat sagt: Jemand hat geprüft, was ein Mensch kann. Hier dürfen alle eines geben, nicht nur der Staat.",
+    "say": "Sagen Sie, was Sie möchten",
+    "sayExample": "Zum Beispiel: Ich möchte Malern Zertifikate geben",
+    "sayNote": "Drücken Sie auf das Mikrofon und sprechen Sie, oder schreiben Sie. Ein KI-Dienst liest Ihre Worte, um sie zu verstehen. Nennen Sie keine Namen.",
+    "busy": "Einen Moment …",
+    "lost": "Das habe ich nicht verstanden. Drücken Sie unten auf einen Knopf.",
+    "go": "Dorthin",
+    "orPress": "Oder drücken Sie hier:",
+    "do": {
+      "check": "Ein Zertifikat prüfen",
+      "get": "Ein Zertifikat bekommen",
+      "give": "Zertifikate geben"
+    },
+    "doHint": {
+      "check": "Ist es echt?",
+      "get": "Sehen, wer was prüft und was es kostet",
+      "give": "Sie prüfen selbst andere Menschen"
+    },
+    "said": {
+      "check": "Sie möchten wissen, ob ein Zertifikat echt ist.",
+      "get": "Sie möchten ein Zertifikat bekommen.",
+      "give": "Sie möchten Zertifikate geben."
+    },
+    "saidAbout": {
+      "get": "Sie möchten ein Zertifikat für: {what}",
+      "give": "Sie möchten Zertifikate geben für: {what}"
+    },
+    "listen": "Vorlesen",
+    "quiet": "Nicht mehr vorlesen",
+    "review": "Stimmt das so?",
+    "change": "Ändern",
+    "step": "Frage {n} von {all}",
+    "next": "Weiter",
+    "back": "Zurück",
+    "leave": "Abbrechen",
+    "code": "Code",
+    "checkTitle": "Ist dieses Zertifikat echt?",
+    "checkHint": "Schreiben Sie den Code, der auf dem Zertifikat steht. Er hat 8 Buchstaben und Zahlen.",
+    "problems": {
+      "name": "Schreiben Sie Ihren Namen oder den Ihrer Firma.",
+      "official": "Dieser Name klingt nach dem Staat. Bitte nehmen Sie einen anderen.",
+      "reach": "Schreiben Sie, wie man Sie erreicht.",
+      "what": "Schreiben Sie in wenigen Worten, was Sie prüfen.",
+      "asks": "Schreiben Sie mindestens etwas und höchstens 12 Dinge. Jedes auf eine eigene Zeile und kurz.",
+      "price": "Schreiben Sie, was es kostet, oder drücken Sie den Knopf.",
+      "law": "Drücken Sie auf eine Antwort.",
+      "who": "Schreiben Sie den Namen der Person.",
+      "paid": "Drücken Sie auf eine Antwort.",
+      "full": "Sie haben schon 40 Dinge aufgeschrieben. Mehr geht nicht.",
+      "gone": "Das gibt es hier nicht mehr.",
+      "workMail": "Dafür brauchen Sie ein Konto mit der E-Mail-Adresse Ihrer Firma, und sie muss bestätigt sein.",
+      "signIn": "Bitte melden Sie sich zuerst an.",
+      "slow": "Das war viel auf einmal. Bitte warten Sie ein paar Minuten.",
+      "failed": "Das hat nicht geklappt. Bitte versuchen Sie es noch einmal.",
+      "unknown": "Diesen Code kennen wir nicht. Schauen Sie noch einmal: Stimmt jeder Buchstabe? Wenn ja, trauen Sie dem Zertifikat nicht."
+    },
+    "q": {
+      "what": "Was prüfen Sie?",
+      "asks": "Was muss man Ihnen zeigen?",
+      "price": "Was kostet es?",
+      "law": "Verlangt das Gesetz dafür ein Papier vom Staat?",
+      "name": "Wer sind Sie?",
+      "reach": "Wie erreicht man Sie?",
+      "who": "Wer bekommt das Zertifikat?",
+      "saw": "Hat Ihnen diese Person das alles gezeigt?",
+      "paid": "Wer hat die Prüfung bezahlt?"
+    },
+    "qHint": {
+      "what": "Ein paar Worte genügen. Zum Beispiel: Wände streichen",
+      "asks": "Auf jede Zeile eine Sache. Zum Beispiel: eine Wand ohne Flecken streichen. Das lässt sich später nicht ändern, damit jedes Zertifikat wahr bleibt.",
+      "price": "Zum Beispiel: 50 Franken",
+      "law": "Zum Beispiel braucht man zum Autofahren den Ausweis vom Staat. Ihre Antwort sehen alle.",
+      "name": "Ihr Name oder der Ihrer Firma. Alle sehen ihn.",
+      "reach": "Eine Telefonnummer, eine E-Mail oder eine Webseite. Alle sehen sie.",
+      "who": "Vorname und Nachname. Nur wer den Code hat, sieht ihn. Fragen Sie die Person vorher.",
+      "paid": "Es steht auf dem Zertifikat, damit sich alle ein Urteil bilden können."
+    },
+    "short": {
+      "what": "Was geprüft wird",
+      "asks": "Was man zeigen muss",
+      "price": "Preis",
+      "law": "Papier vom Staat nötig",
+      "name": "Ihr Name",
+      "reach": "So erreicht man Sie",
+      "who": "Name",
+      "saw": "Alles gezeigt",
+      "paid": "Wer bezahlt hat"
+    },
+    "free": "Es kostet nichts",
+    "lawAnswer": {
+      "no": "Nein",
+      "yes": "Ja",
+      "unsure": "Ich weiss es nicht"
+    },
+    "law": {
+      "no": "Wer es gibt, sagt: Das Gesetz verlangt dafür kein Papier vom Staat.",
+      "yes": "Achtung: Das Gesetz verlangt dafür auch ein Papier vom Staat. Dieses Zertifikat ersetzt es nicht.",
+      "unsure": "Wer es gibt, weiss nicht, ob das Gesetz auch ein Papier vom Staat verlangt. Fragen Sie nach, bevor Sie sich darauf verlassen."
+    },
+    "save": "Ja, speichern",
+    "sawAll": "Ja, alles",
+    "sawNot": "Nein, noch nicht",
+    "sawStop": "Dann geben Sie das Zertifikat noch nicht. Kommen Sie wieder, wenn Sie alles gesehen haben.",
+    "payer": {
+      "holder": "Die Person, die es bekommt",
+      "employer": "Der Arbeitgeber",
+      "certifier": "Wer geprüft hat",
+      "nobody": "Niemand, es war gratis"
+    },
+    "giveIt": "Ja, das Zertifikat geben",
+    "giveTo": "Jemandem geben",
+    "yes": "Ja",
+    "no": "Nein",
+    "closed": "Das wird nicht mehr vergeben. Die schon gegebenen Zertifikate bleiben.",
+    "youGave": "Sie haben {n} gegeben",
+    "stoppedOn": "Gestoppt am {date}",
+    "stop": "Stoppen",
+    "stopSure": "Dieses Zertifikat stoppen? Es lässt sich nicht wieder starten.",
+    "forget": "Den Namen löschen",
+    "forgetSure": "Den Namen für immer löschen? Das Zertifikat wird dabei auch gestoppt.",
+    "close": "Dieses nicht mehr geben",
+    "closeSure": "Nicht mehr geben? Sie können es nicht wieder öffnen.",
+    "another": "Noch etwas anderes prüfen",
+    "accept": "Meine Firma akzeptiert es",
+    "acceptNot": "Meine Firma akzeptiert es nicht mehr",
+    "print": "Drucken",
+    "copy": "Link kopieren und verschicken",
+    "copied": "Kopiert. Fügen Sie ihn jetzt in eine Nachricht ein.",
+    "notState": "Das ist kein Papier vom Staat.",
+    "whoConfirmed": "Bestätigt: eine E-Mail-Adresse bei {domain}",
+    "whoUnknown": "Niemand hat geprüft, wer das ist.",
+    "notFound": "«{what}» prüft hier noch niemand. Das gibt es:",
+    "none": "Hier gibt noch niemand Zertifikate. Sie können die erste Person sein.",
+    "mustShow": "Was Sie zeigen müssen",
+    "checkedBy": "Geprüft von",
+    "reachThem": "Kontakt",
+    "soFar": "Bis jetzt",
+    "counts": "{given} gegeben, {stopped} gestoppt",
+    "whoAccepts": "Wer akzeptiert es?",
+    "nobodyYet": "Noch hat es niemand gesagt. Fragen Sie nach, bevor Sie dafür bezahlen.",
+    "someoneAccepts": "Jemand bei {domain} sagt: Wir akzeptieren es.",
+    "acceptHint": "Stellen Sie Menschen ein oder lassen Sie sie zu, die das haben? Dann sagen Sie es für Ihre Firma.",
+    "wrong": "Stimmt hier etwas nicht? Schreiben Sie uns:",
+    "hidden": "Wir haben Sie von der Seite genommen. Schreiben Sie uns, wenn das ein Irrtum ist.",
+    "giveLead": "Sie prüfen, was jemand kann, und geben ein Zertifikat dafür. Dafür brauchen Sie ein Konto. Es kostet nichts.",
+    "signUp": "Ein Konto erstellen",
+    "signIn": "Ich habe ein Konto",
+    "resultGood": "Ja, dieses Zertifikat wurde hier gegeben",
+    "resultStopped": "Nein, dieses Zertifikat gilt nicht mehr",
+    "resultUnknown": "Nein, dieses Zertifikat kennen wir nicht",
+    "sameName": "Steht unten der Name der Person, die vor Ihnen ist? Wenn nicht, gehört es jemand anderem.",
+    "shown": "Was die Person gezeigt hat",
+    "givenOn": "Gegeben am",
+    "square": "Halten Sie die Handykamera auf dieses Quadrat, um das Zertifikat zu prüfen.",
+    "ready": "Das Zertifikat ist fertig",
+    "readyNext": "Drucken Sie es, oder schicken Sie der Person den Link.",
+    "paper": "Zertifikat"
   }
 }
