@@ -1,37 +1,62 @@
 // experience-exempt: the box above the fields takes speech; the founders' names stay on the device
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 import { useAiForm } from "@bitbaum/ai-kit/react";
 import {
   capitalOf,
-  firm,
-  LEAST_CAPITAL,
+  firmAs,
+  LEAST,
   missing,
+  paidIn,
   papersOf,
+  partnersMissing,
+  partnersPapers,
+  reportsHere,
+  SHARE,
   soleMissing,
   soleRegistration,
   type CompanyInput,
   type Founder,
   type NamedPaper,
-  type SoleInput,
 } from "@/lib/government/company";
+import {
+  clearDraft,
+  MOST_FOUNDERS,
+  NO_DRAFT,
+  NO_FOUNDER,
+  readDraft,
+  saveDraft,
+  useDraftText,
+  type CompanyDraft,
+} from "@/lib/government/company-draft";
 import type { CompanyNames } from "@/lib/government/company-names";
+import type { PaperKind } from "@/lib/config/services/life-event";
 import { COMPANY_FORM } from "@/lib/government/forms";
+import { readFile, useFileText } from "@/lib/government/my-file";
 import { download } from "./download";
+import OneAtATime, { Pick } from "./one-at-a-time";
 import SayIt, { FORMS_ENDPOINT } from "./say-it";
 
-const MOST_FOUNDERS = 10;
 const LABEL = "flex flex-col gap-1 text-sm text-fg-secondary";
-const NOBODY: Founder = {
-  name: "",
-  origin: "",
-  home: "",
-  born: "",
-  pays: "",
-  runs: true,
-  resident: true,
+const ACTION = "inline-flex min-h-11 items-center text-sm underline underline-offset-4";
+const SCREENS = ["idea", "name", "where", "people", "rules", "papers"] as const;
+type Screen = (typeof SCREENS)[number];
+/** Where each thing that is missing is asked. */
+const ASKED_ON: Readonly<Record<string, Screen>> = {
+  name: "name",
+  surname: "name",
+  purpose: "idea",
+  address: "where",
+  two: "rules",
+  from: "rules",
+};
+const IN_WORDS: Readonly<Record<PaperKind, string>> = {
+  sole: "A sole business (Einzelunternehmen)",
+  partners: "A partnership of several people (Kollektivgesellschaft)",
+  company: "A GmbH",
+  ag: "An AG",
 };
 
 function Field({
@@ -127,37 +152,147 @@ function NameCheck({ name }: { name: string }) {
   );
 }
 
-/**
- * A company's papers, ready for the notary and the register, or the one a sole
- * business needs. Say what it does, check the name against the register, add
- * who founds it. Names, birthdays and addresses are typed below and never sent.
- */
-export default function CompanyMaker({ kind }: { kind: "company" | "sole" }) {
+/** One founder: a person, or a company that owns a part. */
+function FounderFields({
+  kind,
+  founder: f,
+  title,
+  onEdit,
+  onRemove,
+}: {
+  kind: PaperKind;
+  founder: Founder;
+  title: string;
+  onEdit: (change: Partial<Founder>) => void;
+  onRemove?: () => void;
+}) {
   const t = useTranslations("Government.company");
+  const capital = kind === "company" || kind === "ag";
+  const firm = capital && Boolean(f.firm);
+  return (
+    <fieldset className="space-y-3 rounded-surface border border-default bg-surface-base p-5">
+      <legend className="px-1 font-semibold text-fg-primary">{title}</legend>
+      {capital && (
+        <Tick label={t("isFirm")} on={firm} onChange={(is) => onEdit({ firm: is, runs: !is })} />
+      )}
+      <div className="grid gap-3 sm:grid-cols-2">
+        <Field
+          label={t(firm ? "firmName" : "person")}
+          value={f.name}
+          onChange={(name) => onEdit({ name })}
+        />
+        <Field
+          label={t(firm ? "uid" : "origin")}
+          hint={t(firm ? "uidHint" : "originHint")}
+          value={f.origin}
+          onChange={(origin) => onEdit({ origin })}
+        />
+        <Field
+          label={t(firm ? "firmHome" : "home")}
+          hint={firm ? undefined : t("homeHint")}
+          value={f.home}
+          onChange={(home) => onEdit({ home })}
+        />
+        {capital && !firm && (
+          <Field
+            type="date"
+            label={t("born")}
+            hint={t("bornHint")}
+            value={f.born}
+            onChange={(born) => onEdit({ born })}
+          />
+        )}
+        {kind !== "sole" && (
+          <Field
+            type="number"
+            label={t(capital ? "pays" : "brings")}
+            hint={t(capital ? "paysHint" : "bringsHint")}
+            value={f.pays}
+            onChange={(pays) => onEdit({ pays })}
+          />
+        )}
+      </div>
+      {capital && !firm && (
+        <>
+          <Tick
+            label={t(kind === "ag" ? "runsAg" : "runs")}
+            on={f.runs}
+            onChange={(runs) => onEdit({ runs })}
+          />
+          {f.runs && (
+            <Tick
+              label={t("resident")}
+              on={f.resident}
+              onChange={(resident) => onEdit({ resident })}
+            />
+          )}
+        </>
+      )}
+      {onRemove && (
+        <button type="button" className={ACTION} onClick={onRemove}>
+          {t("remove")}
+        </button>
+      )}
+    </fieldset>
+  );
+}
+
+/** The papers of a founding, one short screen after another; they are ready on the last. */
+function Maker({ kind, start }: { kind: PaperKind; start: CompanyDraft }) {
+  const t = useTranslations("Government.company");
+  const plan = useTranslations("Government.plan");
+  const sole = kind === "sole";
+  const capital = kind === "company" || kind === "ag" ? kind : null;
   const form = useAiForm({
     target: COMPANY_FORM.key,
     fields: COMPANY_FORM.fields,
     endpoint: FORMS_ENDPOINT,
-    initialValues: { seat: "Zürich" },
-    pageContext: () => (kind === "sole" ? "A sole business (Einzelunternehmen)" : "A GmbH"),
+    initialValues: { name: start.name, purpose: start.purpose, seat: start.seat },
+    pageContext: () => IN_WORDS[kind],
   });
-  const [place, setPlace] = useState({ street: "", town: "", careOf: "", bank: "" });
-  const [rules, setRules] = useState({ jointly: false, noAudit: true });
-  const [founders, setFounders] = useState<Founder[]>([{ ...NOBODY, pays: String(LEAST_CAPITAL) }]);
+  const [typed, setTyped] = useState(start);
+  const [screen, setScreen] = useState<Screen>("idea");
+  const [elsewhere, setElsewhere] = useState(Boolean(start.careOf));
   const [failed, setFailed] = useState(false);
 
-  const about = { name: form.text("name"), purpose: form.text("purpose"), seat: form.text("seat") };
-  const company: CompanyInput = { ...about, ...place, ...rules, founders };
-  const { name: owner, origin, home } = founders[0]!;
-  const sole: SoleInput = { ...about, ...place, owner, origin, home };
-  const gaps = kind === "sole" ? soleMissing(sole) : missing(company);
-  const papers = gaps.length ? [] : kind === "sole" ? [soleRegistration(sole)] : papersOf(company);
+  const draft: CompanyDraft = {
+    ...typed,
+    name: form.text("name"),
+    purpose: form.text("purpose"),
+    seat: form.text("seat"),
+  };
+  const text = JSON.stringify(draft);
+  const first = JSON.stringify(start);
+  useEffect(() => {
+    if (text !== first) saveDraft(JSON.parse(text) as CompanyDraft);
+  }, [text, first]);
 
+  const { founders } = draft;
+  const company: CompanyInput = { ...draft, kind: capital ?? "company" };
+  const owner = founders[0]!;
+  const alone = { ...draft, owner: owner.name, origin: owner.origin, home: owner.home };
+  const gaps = sole ? soleMissing(alone) : capital ? missing(company) : partnersMissing(draft);
+  const papers = gaps.length
+    ? []
+    : sole
+      ? [soleRegistration(alone)]
+      : capital
+        ? papersOf(company)
+        : partnersPapers(draft);
+  const screens = SCREENS.filter((s) => !(sole && s === "rules"));
+  const place = screens.indexOf(screen);
+
+  const put = (change: Partial<CompanyDraft>) => setTyped((before) => ({ ...before, ...change }));
   const editFounder = (at: number, change: Partial<Founder>) =>
-    setFounders((all) => all.map((f, i) => (i === at ? { ...f, ...change } : f)));
-  const put = (key: keyof typeof place) => (value: string) =>
-    setPlace((before) => ({ ...before, [key]: value }));
-
+    setTyped((before) => ({
+      ...before,
+      founders: before.founders.map((f, i) => (i === at ? { ...f, ...change } : f)),
+    }));
+  /** The least the law asks for, split alike and rounded up to a whole share. */
+  const splitAlike = () => {
+    const each = Math.ceil(LEAST[capital!].capital / founders.length / SHARE) * SHARE;
+    put({ founders: founders.map((f) => ({ ...f, pays: String(each) })) });
+  };
   async function make({ paper, file }: NamedPaper) {
     setFailed(false);
     try {
@@ -169,181 +304,273 @@ export default function CompanyMaker({ kind }: { kind: "company" | "sole" }) {
   }
 
   return (
-    <section className="space-y-6" aria-labelledby="do-make" data-company-maker={kind}>
-      <div className="space-y-2">
-        <h2 id="do-make" className="headline text-2xl text-fg-primary">
-          {t(kind === "sole" ? "titleSole" : "title")}
-        </h2>
-        <p className="text-fg-secondary">{t(kind === "sole" ? "leadSole" : "lead")}</p>
-      </div>
-      <SayIt
-        form={form}
-        filled={Boolean(about.name || about.purpose)}
-        placeholder={t(kind === "sole" ? "exampleSole" : "example")}
-      />
-      <div className="space-y-3">
-        <Field
-          label={t("name")}
-          hint={
-            kind === "sole"
-              ? t("nameHintSole")
-              : about.name && t("nameAs", { name: firm(about.name) })
-          }
-          value={about.name}
-          onChange={(v) => form.setValue("name", v)}
-        />
-        <NameCheck name={about.name} />
-      </div>
-      <label className={LABEL}>
-        {t("purpose")}
-        <textarea
-          value={about.purpose}
-          onChange={(e) => form.setValue("purpose", e.target.value)}
-          rows={3}
-          maxLength={800}
-          className="field"
-        />
-        <span className="text-xs text-fg-tertiary">{t("purposeHint")}</span>
-      </label>
-      <fieldset className="space-y-3">
-        <legend className="font-semibold text-fg-primary">{t("where")}</legend>
-        <div className="grid gap-3 sm:grid-cols-2">
-          <Field label={t("seat")} value={about.seat} onChange={(v) => form.setValue("seat", v)} />
-          <Field label={t("street")} value={place.street} onChange={put("street")} />
-          <Field label={t("town")} value={place.town} onChange={put("town")} />
-          {kind === "company" && (
-            <Field
-              label={t("careOf")}
-              hint={t("careOfHint")}
-              value={place.careOf}
-              onChange={put("careOf")}
+    <div className="space-y-6" data-company-maker={kind}>
+      <OneAtATime
+        id={screen}
+        at={place + 1}
+        of={screens.length}
+        title={t(`screen.${screen}.${sole ? "sole" : "title"}`)}
+        onBack={place > 0 ? () => setScreen(screens[place - 1]!) : undefined}
+      >
+        {screen === "idea" && (
+          <>
+            <SayIt
+              form={form}
+              filled={Boolean(draft.name || draft.purpose)}
+              placeholder={t(sole ? "exampleSole" : "example")}
             />
-          )}
-        </div>
-      </fieldset>
-      {(kind === "sole" ? founders.slice(0, 1) : founders).map((f, i) => (
-        <fieldset
-          key={i}
-          className="space-y-3 rounded-surface border border-default bg-surface-base p-5"
-        >
-          <legend className="px-1 font-semibold text-fg-primary">
-            {kind === "sole" ? t("owner") : t("founder", { number: i + 1 })}
-          </legend>
-          <div className="grid gap-3 sm:grid-cols-2">
+            <label className={LABEL}>
+              {t("purpose")}
+              <textarea
+                value={draft.purpose}
+                onChange={(e) => form.setValue("purpose", e.target.value)}
+                rows={3}
+                maxLength={800}
+                className="field"
+              />
+              <span className="text-xs text-fg-tertiary">
+                {t(capital ? "purposeHint" : "purposeHintFree")}
+              </span>
+            </label>
+          </>
+        )}
+        {screen === "name" && (
+          <div className="space-y-3">
             <Field
-              label={t("person")}
-              value={f.name}
-              onChange={(name) => editFounder(i, { name })}
+              label={t("name")}
+              hint={
+                sole
+                  ? t("nameHintSole")
+                  : draft.name && t("nameAs", { name: firmAs(draft.name, capital ?? "partners") })
+              }
+              value={draft.name}
+              onChange={(v) => form.setValue("name", v)}
             />
+            <NameCheck name={draft.name} />
+          </div>
+        )}
+        {screen === "where" && (
+          <div className="space-y-3">
             <Field
-              label={t("origin")}
-              hint={t("originHint")}
-              value={f.origin}
-              onChange={(origin) => editFounder(i, { origin })}
+              label={t("street")}
+              value={draft.street}
+              onChange={(street) => put({ street })}
             />
-            <Field label={t("home")} value={f.home} onChange={(home) => editFounder(i, { home })} />
-            {kind === "company" && (
+            <div className="grid gap-3 sm:grid-cols-2">
+              <Field label={t("town")} value={draft.town} onChange={(town) => put({ town })} />
+              <Field
+                label={t("seat")}
+                value={draft.seat}
+                onChange={(v) => form.setValue("seat", v)}
+              />
+            </div>
+            {!sole && (
+              <Tick
+                label={t("elsewhere")}
+                on={elsewhere}
+                onChange={(on) => {
+                  setElsewhere(on);
+                  if (!on) put({ careOf: "" });
+                }}
+              />
+            )}
+            {!sole && elsewhere && (
+              <Field
+                label={t("careOf")}
+                value={draft.careOf}
+                onChange={(careOf) => put({ careOf })}
+              />
+            )}
+          </div>
+        )}
+        {screen === "people" && (
+          <div className="space-y-4">
+            {(sole ? founders.slice(0, 1) : founders).map((f, i) => (
+              <FounderFields
+                key={i}
+                kind={kind}
+                founder={f}
+                title={sole ? t("owner") : t("founder", { number: i + 1 })}
+                onEdit={(change) => editFounder(i, change)}
+                onRemove={
+                  !sole && founders.length > 1
+                    ? () => put({ founders: founders.filter((_, at) => at !== i) })
+                    : undefined
+                }
+              />
+            ))}
+            {!sole && founders.length < MOST_FOUNDERS && (
+              <button
+                type="button"
+                className="btn-secondary min-h-11"
+                onClick={() => put({ founders: [...founders, NO_FOUNDER] })}
+              >
+                {t("add")}
+              </button>
+            )}
+            {capital && (
+              <div className="space-y-1">
+                <p className="text-sm text-fg-secondary">
+                  {t("capital", { sum: capitalOf(company), least: LEAST[capital].capital })}
+                </p>
+                <button type="button" className={ACTION} onClick={splitAlike}>
+                  {t("alike")}
+                </button>
+              </div>
+            )}
+          </div>
+        )}
+        {screen === "rules" && (
+          <div className="space-y-5">
+            {kind === "partners" && (
+              <Field
+                type="date"
+                label={t("from")}
+                value={draft.from}
+                onChange={(from) => put({ from })}
+              />
+            )}
+            <div className="space-y-3">
+              <Pick
+                label={t("signAlone")}
+                gist={t("signAloneWhy")}
+                on={!draft.jointly}
+                onPick={() => put({ jointly: false })}
+              />
+              <Pick
+                label={t("jointly")}
+                gist={t("jointlyWhy")}
+                on={draft.jointly}
+                onPick={() => put({ jointly: true })}
+              />
+            </div>
+            {kind === "ag" && (
+              <div>
+                <Tick label={t("half")} on={draft.half} onChange={(half) => put({ half })} />
+                <p className="text-sm text-fg-secondary">
+                  {t("paidNow", { sum: paidIn(company) })}
+                </p>
+              </div>
+            )}
+            {capital && (
               <>
-                <Field
-                  type="date"
-                  label={t("born")}
-                  hint={t("bornHint")}
-                  value={f.born}
-                  onChange={(born) => editFounder(i, { born })}
+                <Tick
+                  label={t("noAudit")}
+                  on={draft.noAudit}
+                  onChange={(noAudit) => put({ noAudit })}
                 />
                 <Field
-                  type="number"
-                  label={t("pays")}
-                  hint={t("paysHint")}
-                  value={f.pays}
-                  onChange={(pays) => editFounder(i, { pays })}
+                  label={t("bank")}
+                  hint={t("bankHint")}
+                  value={draft.bank}
+                  onChange={(bank) => put({ bank })}
                 />
               </>
             )}
           </div>
-          {kind === "company" && (
-            <>
-              <Tick label={t("runs")} on={f.runs} onChange={(runs) => editFounder(i, { runs })} />
-              <Tick
-                label={t("resident")}
-                on={f.resident}
-                onChange={(resident) => editFounder(i, { resident })}
-              />
-              {founders.length > 1 && (
-                <button
-                  type="button"
-                  className="inline-flex min-h-11 items-center text-sm underline underline-offset-4"
-                  onClick={() => setFounders((all) => all.filter((_, at) => at !== i))}
-                >
-                  {t("remove")}
-                </button>
-              )}
-            </>
-          )}
-        </fieldset>
-      ))}
-      {kind === "company" && (
-        <div className="space-y-3">
-          {founders.length < MOST_FOUNDERS && (
-            <button
-              type="button"
-              className="btn-secondary min-h-11"
-              onClick={() => setFounders((all) => [...all, NOBODY])}
-            >
-              {t("add")}
-            </button>
-          )}
-          <p className="text-sm text-fg-secondary">
-            {t("capital", { sum: capitalOf(company), least: LEAST_CAPITAL })}
-          </p>
-          <Tick
-            label={t("jointly")}
-            on={rules.jointly}
-            onChange={(jointly) => setRules((r) => ({ ...r, jointly }))}
-          />
-          <Tick
-            label={t("noAudit")}
-            on={rules.noAudit}
-            onChange={(noAudit) => setRules((r) => ({ ...r, noAudit }))}
-          />
-          <Field label={t("bank")} hint={t("bankHint")} value={place.bank} onChange={put("bank")} />
-        </div>
-      )}
-      <div className="space-y-3" role="status">
-        {gaps.length > 0 ? (
-          <>
-            <p className="font-semibold text-fg-primary">{t("missing")}</p>
-            <ul className="list-disc space-y-1 pl-5 text-sm text-fg-secondary">
-              {gaps.map((gap) => (
-                <li key={gap}>{t(`gap.${gap}`)}</li>
-              ))}
-            </ul>
-          </>
-        ) : (
-          <p className="font-semibold text-fg-primary">{t("ready")}</p>
         )}
-        {failed && <p className="text-fg-primary">{t("failed")}</p>}
-      </div>
-      {papers.length > 0 && (
-        <ol className="space-y-3">
-          {papers.map((made) => (
-            <li
-              key={made.key}
-              className="space-y-2 rounded-surface border border-default bg-surface-base p-5"
-            >
-              <p className="text-fg-secondary">{t(`paper.${made.key}.use`)}</p>
-              <button
-                type="button"
-                onClick={() => void make(made)}
-                className="btn-primary min-h-11"
-              >
-                {t(`paper.${made.key}.get`)}
-              </button>
-            </li>
-          ))}
-        </ol>
+        {screen === "papers" && (
+          <div className="space-y-5">
+            <div className="space-y-2" role="status">
+              <p className="font-semibold text-fg-primary">
+                {t(gaps.length ? "missing" : "ready")}
+              </p>
+              {gaps.length > 0 && (
+                <ul className="space-y-1">
+                  {gaps.map((gap) => (
+                    <li key={gap}>
+                      <button
+                        type="button"
+                        className={`${ACTION} text-left`}
+                        onClick={() => setScreen(ASKED_ON[gap] ?? "people")}
+                      >
+                        {t(`gap.${gap}`, { least: capital ? LEAST[capital].capital : 0 })}
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              )}
+              {failed && <p className="text-fg-primary">{t("failed")}</p>}
+            </div>
+            {papers.length > 0 && (
+              <ol className="space-y-3">
+                {papers.map((made) => (
+                  <li key={made.key}>
+                    <button
+                      type="button"
+                      onClick={() => void make(made)}
+                      className="flex min-h-14 w-full items-center justify-between gap-3 rounded-surface border border-default bg-surface-base px-4 py-3 text-left transition-colors hover:bg-surface-raised"
+                    >
+                      <span className="min-w-0">
+                        <span className="block font-semibold text-fg-primary">
+                          {t(`paper.${made.key}.get`)}
+                        </span>
+                        <span className="block text-sm text-fg-secondary">
+                          {t(`paper.${made.key}.use`)}
+                        </span>
+                      </span>
+                      <span aria-hidden className="text-fg-tertiary">
+                        ↓
+                      </span>
+                    </button>
+                  </li>
+                ))}
+              </ol>
+            )}
+            {papers.length > 0 && capital && !reportsHere(company) && (
+              <p className="text-sm text-fg-primary">{t("behind")}</p>
+            )}
+            <p className="text-sm text-fg-secondary">
+              {t(sole ? "noteSole" : capital ? "note" : "notePartners")}
+            </p>
+          </div>
+        )}
+        {screen !== "papers" && (
+          <button
+            type="button"
+            className="btn-primary min-h-11"
+            onClick={() => setScreen(screens[place + 1]!)}
+          >
+            {plan("go")}
+          </button>
+        )}
+      </OneAtATime>
+      <p className="text-xs text-fg-tertiary">{t("kept")}</p>
+      {text !== JSON.stringify(NO_DRAFT) && (
+        <button type="button" className={ACTION} onClick={clearDraft}>
+          {t("clear")}
+        </button>
       )}
-      <p className="text-xs text-fg-tertiary">{t(kind === "sole" ? "noteSole" : "note")}</p>
-    </section>
+    </div>
   );
+}
+
+/**
+ * A company's papers, ready for the notary and the register, a partnership's
+ * agreement, or the registration of a sole business. Who owns it is taken over
+ * from the plan. Names, birthdays and addresses are kept in the browser and
+ * never sent.
+ */
+export default function CompanyMaker({ kind, plan }: { kind: PaperKind; plan?: string }) {
+  const saved = useDraftText();
+  const fileText = useFileText();
+  // A cleared draft starts the screens anew; typing must not.
+  const [round, setRound] = useState(0);
+  const [had, setHad] = useState(false);
+  if (Boolean(saved) !== had) {
+    setHad(Boolean(saved));
+    if (had) setRound(round + 1);
+  }
+  if (saved === undefined || fileText === undefined) return <div className="min-h-96" />;
+  const owners = readFile(fileText).plans.find((p) => p.key === plan)?.answers.alone?.[0];
+  const several = kind === "partners" || (kind !== "sole" && owners === "us");
+  const start = readDraft(saved) ?? {
+    ...NO_DRAFT,
+    founders: several
+      ? [NO_FOUNDER, NO_FOUNDER]
+      : kind !== "sole" && owners === "firm"
+        ? [{ ...NO_FOUNDER, firm: true, runs: false }]
+        : [NO_FOUNDER],
+  };
+  return <Maker key={round} kind={kind} start={start} />;
 }

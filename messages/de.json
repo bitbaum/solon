@@ -4085,10 +4085,6 @@
       "note": "Die Bestimmungen folgen Art. 60 bis 79 des Zivilgesetzbuches. Namen werden auf Ihrem Gerät eingesetzt und nicht verschickt. Für einen steuerbefreiten Verein oder einen mit Angestellten oder viel Geld: vorher prüfen lassen."
     },
     "company": {
-      "title": "Namen prüfen, Papiere erstellen",
-      "titleSole": "Die Anmeldung schreiben",
-      "lead": "Sagen Sie, was die Firma macht und wer sie gründet. Sie erhalten alle Papiere auf Deutsch, für eine Gründung nur mit Geld.",
-      "leadSole": "Sie brauchen das nur für das Handelsregister. Sagen Sie, was Sie machen, und die Anmeldung wird für Sie geschrieben.",
       "example": "Beispiel: Nordlicht, wir bauen Websites für Restaurants",
       "exampleSole": "Beispiel: Ich repariere Velos in Wiedikon",
       "name": "Name der Firma",
@@ -4101,13 +4097,11 @@
       "close": "Nicht genau so vergeben, aber diese sind ähnlich. Das Register kann einen zu ähnlichen Namen ablehnen.",
       "checkFailed": "Das Register antwortet gerade nicht. Versuchen Sie es gleich noch einmal.",
       "purpose": "Was sie macht",
-      "purposeHint": "Weit genug für das, was noch kommt: Eine Änderung kostet wieder ein Notariat.",
-      "where": "Wo sie ist",
+      "purposeHint": "Weit genug für das, was noch kommen kann: Eine Änderung kostet wieder ein Notariat.",
       "seat": "Gemeinde",
       "street": "Strasse und Nummer",
       "town": "Postleitzahl und Ort",
-      "careOf": "An fremder Adresse: bei wem?",
-      "careOfHint": "Leer lassen, wenn es Ihre eigene Adresse ist.",
+      "careOf": "Wessen Adresse ist es?",
       "founder": "Gründer/in {number}",
       "owner": "Inhaber/in",
       "person": "Vor- und Nachname wie im Pass",
@@ -4123,26 +4117,28 @@
       "remove": "Entfernen",
       "add": "Weitere Person",
       "capital": "Zusammen einbezahlt: Fr. {sum}. Das Gesetz verlangt mindestens Fr. {least}.",
-      "jointly": "Immer zwei Geschäftsführende unterschreiben gemeinsam",
+      "jointly": "Immer zu zweit",
       "noAudit": "Keine Revision: höchstens zehn Vollzeitstellen, und alle sind einverstanden",
       "bank": "Bank, bei der das Kapital liegt",
       "bankHint": "Leer lassen, wenn Sie es noch nicht wissen.",
       "missing": "Es fehlt noch",
       "ready": "Alles ist da. Lesen Sie jedes Papier, bevor Sie es brauchen.",
       "failed": "Die Datei konnte nicht erstellt werden. Versuchen Sie es noch einmal.",
-      "note": "Für eine einfache Gründung: Personen gründen, nur mit Geld, alle Anteile gleich. Das Notariat prüft alles und nimmt vielleicht eine eigene Urkunde. Bei Sonderrechten, Patenten oder Sachen statt Geld oder einer Firma, die mit Grundstücken handelt, zuerst das Notariat fragen. Namen, Geburtstage und Adressen bleiben auf diesem Gerät.",
+      "note": "Für eine Gründung nur mit Geld und mit gleichen Anteilen. Das Notariat prüft alles und verwendet vielleicht eine eigene Urkunde. Bei Sonderrechten oder Sachen statt Geld zuerst das Notariat fragen.",
       "noteSole": "Die Unterschrift muss beglaubigt sein: durch ein Notariat, ein Gemeindeammannamt oder am Schalter des Handelsregisters. Name und Adresse bleiben auf diesem Gerät.",
       "gap": {
         "name": "Der Name der Firma",
         "surname": "Ein Name mit Ihrem Familiennamen",
         "purpose": "Was sie macht",
         "address": "Gemeinde, Strasse sowie Postleitzahl und Ort",
-        "people": "Name, Herkunft und Wohnort aller, bei der GmbH auch das Geburtsdatum",
+        "people": "Name, Herkunft und Wohnort von allen, bei GmbH und AG auch das Geburtsdatum",
         "shares": "Ein Betrag pro Person, in Schritten von Fr. 100",
-        "capital": "Zusammen mindestens Fr. 20'000",
+        "capital": "Zusammen mindestens Fr. {least}",
         "manager": "Jemand, der die Firma führt",
         "resident": "Eine geschäftsführende Person mit Wohnsitz in der Schweiz",
-        "two": "Eine zweite geschäftsführende Person, wenn zwei gemeinsam unterschreiben"
+        "two": "Eine zweite geschäftsführende Person, wenn zwei gemeinsam unterschreiben",
+        "pair": "Eine zweite Person: Es braucht mindestens zwei",
+        "from": "Der Tag, ab dem Sie zusammenarbeiten"
       },
       "paper": {
         "statutes": {
@@ -4168,18 +4164,83 @@
         "sole": {
           "use": "Am Schalter unterschreiben oder die Unterschrift vorher beglaubigen lassen.",
           "get": "Anmeldung herunterladen"
+        },
+        "minutes": {
+          "use": "Der Verwaltungsrat unterschreibt es nach dem Termin im Notariat. Das Register verlangt es.",
+          "get": "Protokoll des Verwaltungsrats herunterladen"
+        },
+        "agreement": {
+          "use": "Für Sie selbst: wer was gibt, wer entscheidet und wie jemand aussteigt.",
+          "get": "Vertrag herunterladen"
+        },
+        "partners": {
+          "use": "Alle unterschreiben am Schalter oder lassen die Unterschriften vorher beglaubigen.",
+          "get": "Anmeldung herunterladen"
         }
-      }
+      },
+      "screen": {
+        "idea": {
+          "title": "Was macht die Firma?",
+          "sole": "Was machen Sie?"
+        },
+        "name": {
+          "title": "Wie heisst sie?",
+          "sole": "Wie heisst Ihre Firma?"
+        },
+        "where": {
+          "title": "Wo ist sie?",
+          "sole": "Von wo aus arbeiten Sie?"
+        },
+        "people": {
+          "title": "Wer gründet sie?",
+          "sole": "Wer sind Sie?"
+        },
+        "rules": {
+          "title": "Wer darf unterschreiben?"
+        },
+        "papers": {
+          "title": "Ihre Papiere",
+          "sole": "Ihre Anmeldung"
+        }
+      },
+      "purposeHintFree": "In wenigen Worten. Später gegen eine kleine Gebühr änderbar.",
+      "elsewhere": "Es ist die Adresse von jemand anderem",
+      "homeHint": "Die Gemeinde; im Ausland Ort und Land",
+      "isFirm": "Dieser Eigentümer ist eine Firma, keine Person",
+      "firmName": "Name dieser Firma, wie im Register",
+      "uid": "Ihre Nummer im Register",
+      "uidHint": "Schweiz: die UID, CHE-123.456.789. Andere: die Nummer im eigenen Register.",
+      "firmHome": "Ihr Sitz; im Ausland mit Land",
+      "brings": "Bringt ein, in Franken",
+      "bringsHint": "Leer lassen, wenn es Arbeit ist, kein Geld.",
+      "runsAg": "Sitzt im Verwaltungsrat und unterschreibt",
+      "alike": "Alle zahlen gleich viel",
+      "signAlone": "Jede Person allein",
+      "signAloneWhy": "Schnell. Richtig, wenn Sie allein sind oder sich ganz vertrauen.",
+      "jointlyWhy": "Sicherer. Niemand kann die Firma allein verpflichten.",
+      "half": "Jetzt die Hälfte einzahlen, den Rest später",
+      "paidNow": "Jetzt einzuzahlen: Fr. {sum}.",
+      "from": "Ab wann arbeiten Sie zusammen?",
+      "kept": "Was Sie eintippen, bleibt nur auf diesem Gerät, damit Sie später weitermachen können. Nur der gesprochene Satz geht an eine KI.",
+      "clear": "Meine Eingaben löschen",
+      "behind": "Die Meldung der Eigentümer ist nicht dabei: Ein Eigentümer ist eine Firma oder erscheint nicht im Register. Melden Sie innert eines Monats nach dem Eintrag auf EasyGov, wer dahintersteht. Ihr Plan enthält diesen Schritt.",
+      "notePartners": "Der Vertrag gilt unter Ihnen und geht an kein Amt. Lesen Sie ihn zusammen und ändern Sie, was nicht passt. Alle unterschreiben beide Papiere; die Unterschriften auf der Anmeldung müssen beglaubigt sein oder am Schalter des Registers geleistet werden.",
+      "papersFor": {
+        "sole": "Die Anmeldung Ihrer Einzelfirma",
+        "partners": "Die Papiere für Ihre Kollektivgesellschaft",
+        "company": "Die Papiere für Ihre GmbH",
+        "ag": "Die Papiere für Ihre AG"
+      },
+      "papersLead": "Ein paar kurze Fragen, dann können Sie sie herunterladen.",
+      "toPlan": "Zurück zu meinen Schritten"
     },
     "askNote": "Schreiben Sie, wie Sie es sagen würden, in jeder Sprache, sprechen Sie es, oder fotografieren Sie einen Brief. Eine kostenlose KI liest es und antwortet aus diesen Seiten. Lassen Sie Namen und Nummern weg, die Sie nicht teilen möchten.",
     "browseHint": "Alles, was die Stadt selbst online entgegennimmt, nach Thema",
     "plan": {
       "yours": "Ihre Antworten",
       "change": "Ändern: «Es ist der 5. März, nicht der 1.»",
-      "steps": "Ihre Schritte",
-      "next": "Als Nächstes: {step}.",
+      "steps": "Danach",
       "progress": "{done} von {all} erledigt",
-      "open": "Für Ihre genaue Liste noch beantworten: {questions}",
       "by": "Bis {date}",
       "from": "Ab {date}",
       "between": "Vom {from} bis {by}",
@@ -4199,7 +4260,27 @@
       "copy": "Kopieren",
       "copied": "Kopiert",
       "onDevice": "Ihre Antworten bleiben auf diesem Gerät. Von hier geht nichts an ein Amt: Sie prüfen alles und senden es selbst.",
-      "restart": "Neu beginnen"
+      "restart": "Neu beginnen",
+      "place": "Frage {at} von {of}",
+      "back": "Zurück",
+      "go": "Weiter",
+      "unsure": "Weiss ich nicht, weiter",
+      "say": "Oder alles in einem Satz sagen",
+      "toSteps": "Fragen überspringen und Schritte zeigen",
+      "others": "Etwas anderes wählen",
+      "nextStep": "Das kommt als Nächstes",
+      "allDone": "Alles ist erledigt.",
+      "yoursHint": "Ansehen oder ändern",
+      "unanswered": "Nicht beantwortet",
+      "edit": "Ändern",
+      "editWith": "Ändern: {question}",
+      "undone": "Noch nicht erledigt",
+      "undoneWith": "Noch nicht erledigt: {step}",
+      "write": "Papiere schreiben",
+      "see": "So geht es",
+      "ways": "Andere Wege im Vergleich",
+      "waysHint": "Was jeder kostet und wann er besser ist",
+      "simplerLaw": "Ein einfacheres Gesetz vorschlagen"
     },
     "most": "Was die meisten brauchen",
     "help": {

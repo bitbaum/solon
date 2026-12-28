@@ -4085,10 +4085,6 @@
       "note": "Le clausole seguono gli art. 60-79 del Codice civile. I nomi vengono inseriti sul Suo dispositivo e non vengono inviati. Per un'associazione di pubblica utilità che deve essere esentata dalle imposte, o per una con personale o molto denaro, le faccia verificare."
     },
     "company": {
-      "title": "Verificare il nome, creare i documenti",
-      "titleSole": "Scrivere la notificazione",
-      "lead": "Dica che cosa fa la ditta e chi la fonda. Riceve tutti i documenti in tedesco, per una costituzione solo in denaro.",
-      "leadSole": "Le serve solo per il registro di commercio. Dica che cosa fa, e la notificazione è scritta per Lei.",
       "example": "Esempio: Nordlicht, creiamo siti per ristoranti",
       "exampleSole": "Esempio: riparo biciclette a Wiedikon",
       "name": "Nome della ditta",
@@ -4101,13 +4097,11 @@
       "close": "Non è preso alla lettera, ma questi sono simili. Il registro può rifiutare un nome troppo simile.",
       "checkFailed": "Il registro non risponde in questo momento. Riprovi tra poco.",
       "purpose": "Che cosa fa, in tedesco",
-      "purposeHint": "Abbastanza ampio per il futuro: ogni modifica richiede di nuovo un notaio.",
-      "where": "Dove si trova",
+      "purposeHint": "Abbastanza ampio per il futuro: cambiarlo costa di nuovo un notaio.",
       "seat": "Comune",
       "street": "Via e numero",
       "town": "NPA e località",
-      "careOf": "Presso l’indirizzo di altri: di chi?",
-      "careOfHint": "Lasci vuoto se l’indirizzo è Suo.",
+      "careOf": "Di chi è l'indirizzo?",
       "founder": "Fondatore o fondatrice {number}",
       "owner": "Titolare",
       "person": "Nome e cognome come nel passaporto",
@@ -4123,26 +4117,28 @@
       "remove": "Togliere",
       "add": "Aggiungere una persona",
       "capital": "Versati insieme: CHF {sum}. La legge chiede almeno CHF {least}.",
-      "jointly": "Due gerenti firmano sempre insieme",
+      "jointly": "Sempre in due",
       "noAudit": "Nessuna revisione: al massimo dieci posti a tempo pieno, e tutti sono d’accordo",
       "bank": "Banca presso cui si trova il capitale",
       "bankHint": "Lasci vuoto se non lo sa ancora.",
       "missing": "Manca ancora",
       "ready": "C’è tutto. Legga ogni documento prima di usarlo.",
       "failed": "Non è stato possibile creare il file. Riprovi.",
-      "note": "Per una costituzione semplice: persone, solo denaro, quote con gli stessi diritti. Il notaio verifica tutto e può usare un proprio atto. Con diritti speciali, brevetti o cose al posto del denaro, o una ditta che commercia terreni, chieda prima al notaio. Nomi, date di nascita e indirizzi restano su questo dispositivo.",
+      "note": "Per una fondazione solo in denaro e con quote uguali nei diritti. Il notaio controlla tutto e può usare un proprio atto. Per diritti speciali o beni al posto del denaro, chiedete prima al notaio.",
       "noteSole": "La firma va autenticata: da un notaio, da un Gemeindeammannamt o allo sportello del registro. Nome e indirizzo restano su questo dispositivo.",
       "gap": {
         "name": "Il nome della ditta",
         "surname": "Un nome con il Suo cognome",
         "purpose": "Che cosa fa",
         "address": "Comune, via, NPA e località",
-        "people": "Nome, origine e domicilio di tutti, e per una GmbH la data di nascita",
+        "people": "Nome, origine e domicilio di tutti, e per una Sagl o una SA la data di nascita",
         "shares": "Un importo per persona, a passi di CHF 100",
-        "capital": "Insieme almeno CHF 20’000",
+        "capital": "Almeno CHF {least} insieme",
         "manager": "Qualcuno che dirige la ditta",
         "resident": "Un gerente che abita in Svizzera",
-        "two": "Un secondo gerente, se firmano in due"
+        "two": "Un secondo gerente, se firmano in due",
+        "pair": "Una seconda persona: ne servono due",
+        "from": "Il giorno in cui iniziate insieme"
       },
       "paper": {
         "statutes": {
@@ -4168,18 +4164,83 @@
         "sole": {
           "use": "Da firmare allo sportello, o faccia prima autenticare la firma.",
           "get": "Scaricare la notificazione"
+        },
+        "minutes": {
+          "use": "Il consiglio d'amministrazione lo firma dopo l'appuntamento dal notaio. Il registro lo chiede.",
+          "get": "Scaricare il verbale del consiglio"
+        },
+        "agreement": {
+          "use": "Per voi: chi dà che cosa, chi decide e come uno di voi può uscire.",
+          "get": "Scaricare il contratto"
+        },
+        "partners": {
+          "use": "Firmate tutti allo sportello, o fate prima autenticare le firme.",
+          "get": "Scaricare l'iscrizione"
         }
-      }
+      },
+      "screen": {
+        "idea": {
+          "title": "Che cosa farà l'azienda?",
+          "sole": "Che cosa fate?"
+        },
+        "name": {
+          "title": "Come si chiama?",
+          "sole": "Come si chiama la vostra ditta?"
+        },
+        "where": {
+          "title": "Dove si trova?",
+          "sole": "Da dove lavorate?"
+        },
+        "people": {
+          "title": "Chi la fonda?",
+          "sole": "Chi siete?"
+        },
+        "rules": {
+          "title": "Chi può firmare?"
+        },
+        "papers": {
+          "title": "I vostri documenti",
+          "sole": "La vostra iscrizione"
+        }
+      },
+      "purposeHintFree": "In poche parole. Si può cambiare più tardi con una piccola tassa.",
+      "elsewhere": "È l'indirizzo di qualcun altro",
+      "homeHint": "Il comune; all'estero, la città e il paese",
+      "isFirm": "Questo proprietario è una società, non una persona",
+      "firmName": "Nome di questa società, come nel registro",
+      "uid": "Il suo numero nel registro",
+      "uidHint": "Svizzera: l'IDI, CHE-123.456.789. Altre: il numero nel proprio registro.",
+      "firmHome": "La sua sede; all'estero, con il paese",
+      "brings": "Apporta, in franchi",
+      "bringsHint": "Lasciare vuoto se è lavoro, non denaro.",
+      "runsAg": "Siede nel consiglio d'amministrazione e firma",
+      "alike": "Tutti pagano uguale",
+      "signAlone": "Ognuno può firmare da solo",
+      "signAloneWhy": "Veloce. Giusto se siete soli o vi fidate del tutto.",
+      "jointlyWhy": "Più sicuro. Nessuno può impegnare la società da solo.",
+      "half": "Versare metà adesso, il resto più tardi",
+      "paidNow": "Da versare adesso: CHF {sum}.",
+      "from": "Quando iniziate insieme?",
+      "kept": "Ciò che scrivete resta solo su questo dispositivo, per continuare più tardi. Solo la frase che dite va a un'IA.",
+      "clear": "Cancellare ciò che ho scritto",
+      "behind": "La notifica dei proprietari non c'è: un proprietario è una società o non figura nel registro. Notificate su EasyGov, entro un mese dall'iscrizione, chi c'è dietro. Il vostro piano contiene questo passo.",
+      "notePartners": "Il contratto vale tra voi e non va a nessun ufficio. Leggetelo insieme e cambiate ciò che non va. Tutti firmano entrambi i documenti; le firme sull'iscrizione devono essere autenticate o apposte allo sportello del registro.",
+      "papersFor": {
+        "sole": "L'iscrizione della vostra ditta individuale",
+        "partners": "I documenti per la vostra società in nome collettivo",
+        "company": "I documenti per la vostra Sagl",
+        "ag": "I documenti per la vostra SA"
+      },
+      "papersLead": "Poche brevi domande, poi potete scaricarli.",
+      "toPlan": "Torna ai miei passi"
     },
     "askNote": "Scriva come lo direbbe, in qualsiasi lingua, lo dica a voce o fotografi una lettera. Un'IA gratuita lo legge e risponde a partire da queste pagine. Ometta nomi e numeri che preferisce non condividere.",
     "browseHint": "Tutto ciò che la città stessa accetta online, per argomento",
     "plan": {
       "yours": "Le Sue risposte",
       "change": "Modifica: «è il 5 marzo, non il 1°»",
-      "steps": "I Suoi passi",
-      "next": "Prossimo passo: {step}.",
+      "steps": "Poi",
       "progress": "{done} su {all} fatti",
-      "open": "Per il Suo elenco esatto risponda ancora: {questions}",
       "by": "Entro il {date}",
       "from": "Dal {date}",
       "between": "Dal {from} al {by}",
@@ -4199,7 +4260,27 @@
       "copy": "Copiare",
       "copied": "Copiato",
       "onDevice": "Le Sue risposte restano su questo dispositivo. Da qui non parte nulla verso un ufficio: Lei controlla tutto e lo invia da sé.",
-      "restart": "Ricominciare"
+      "restart": "Ricominciare",
+      "place": "Domanda {at} di {of}",
+      "back": "Indietro",
+      "go": "Avanti",
+      "unsure": "Non lo so, avanti",
+      "say": "Oppure dite tutto in una frase",
+      "toSteps": "Saltare le domande e vedere i passi",
+      "others": "Scegliere altro",
+      "nextStep": "Da fare adesso",
+      "allDone": "Tutto è fatto.",
+      "yoursHint": "Rivederle o cambiarle",
+      "unanswered": "Senza risposta",
+      "edit": "Cambia",
+      "editWith": "Cambia: {question}",
+      "undone": "Non ancora fatto",
+      "undoneWith": "Non ancora fatto: {step}",
+      "write": "Scrivere i documenti",
+      "see": "Mostrami come",
+      "ways": "Altri modi, a confronto",
+      "waysHint": "Quanto costano e quando sono migliori",
+      "simplerLaw": "Proporre una legge più semplice"
     },
     "most": "Ciò di cui la maggior parte ha bisogno",
     "help": {

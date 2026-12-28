@@ -1,5 +1,22 @@
 /** Starting a business in Vaduz, as one plan (../life-event.ts). Pages and law read on 2026-12-28. */
-import { COMPANY, foundingQuestions, ROOMS, SOLE } from "../founding";
+import {
+  ALONE,
+  BY_FIRM,
+  CHOICE_TITLE,
+  COMPANY,
+  COMPANY_FORM,
+  foundingAsk,
+  NOTHING,
+  OWNERS,
+  PASSPORT,
+  RISK,
+  ROOMS,
+  SHIELD,
+  SMALL,
+  SOLE,
+  SOLE_FORM,
+  TOGETHER,
+} from "../founding";
 import type { LifeEvent } from "../life-event";
 import { OTHER } from "../moving";
 import { link, t } from "../process";
@@ -12,22 +29,93 @@ export const FOUNDING: LifeEvent = {
   id: "starting-a-business",
   title: t("Starting a business", "Eine Firma gründen"),
   lead: t(
-    "Your steps in order, with the dates and what each office asks for.",
-    "Ihre Schritte der Reihe nach, mit Terminen und dem, was jede Stelle verlangt.",
+    "A few short questions, one tap each. Then you know what fits you and what to do first.",
+    "Ein paar kurze Fragen, je ein Tipp. Dann wissen Sie, was zu Ihnen passt und was zuerst kommt.",
   ),
   answers: ["li-company", "li-business"],
-  plan: foundingQuestions({
-    own: t("Liechtenstein", "Liechtenstein"),
-    free: t("Switzerland or EEA", "Schweiz oder EWR"),
-    means: {
-      own: "citizens of Liechtenstein only",
-      free: "citizens of Switzerland, an EU country, Norway or Iceland",
+  facts: [
+    {
+      label: t("What it costs", "Was es kostet"),
+      of: [
+        {
+          if: { form: [SOLE] },
+          text: t(
+            "The trade registration, and CHF 150 if you enter the register.",
+            "Die Gewerbeanmeldung und Fr. 150, falls Sie sich ins Register eintragen.",
+          ),
+        },
+        {
+          if: { form: [COMPANY] },
+          text: t(
+            "The office's fees and certified signatures. The capital of CHF 10,000 stays in the company.",
+            "Die Gebühren des Amts und beglaubigte Unterschriften. Das Kapital von Fr. 10'000 bleibt in der Firma.",
+          ),
+        },
+      ],
     },
-    extras: [ROOMS],
+  ],
+  plan: foundingAsk({
     example: t(
       "Example: I want to open a design studio on 1 March, alone",
       "Beispiel: Ich will am 1. März allein ein Designstudio eröffnen",
     ),
+    questions: [
+      OWNERS,
+      { ...RISK, if: { alone: [ALONE] } },
+      PASSPORT({
+        own: t("Liechtenstein", "Liechtenstein"),
+        free: t("Switzerland or EEA", "Schweiz oder EWR"),
+        means: {
+          own: "citizens of Liechtenstein only",
+          free: "citizens of Switzerland, an EU country, Norway or Iceland",
+        },
+      }),
+      {
+        id: "with",
+        ask: t("What belongs to it?", "Was gehört dazu?"),
+        several: true,
+        options: [ROOMS, NOTHING],
+      },
+    ],
+    choice: {
+      id: "form",
+      title: CHOICE_TITLE,
+      options: [SOLE_FORM, COMPANY_FORM],
+      rules: [
+        {
+          option: SOLE,
+          if: { alone: [ALONE], risk: [SMALL] },
+          why: t(
+            "You are alone and risk little. This is the simplest way: no capital and no notary.",
+            "Sie sind allein und riskieren wenig. Das ist der einfachste Weg: kein Kapital, kein Notariat.",
+          ),
+        },
+        {
+          option: COMPANY,
+          if: { risk: [SHIELD] },
+          why: t(
+            "Your own money stays safe: only the company is liable. It needs CHF 10,000 of capital.",
+            "Ihr privates Geld bleibt geschützt: Nur die Firma haftet. Sie braucht Fr. 10'000 Kapital.",
+          ),
+        },
+        {
+          option: COMPANY,
+          if: { alone: [TOGETHER, BY_FIRM] },
+          why: t(
+            "It can have several owners, people or companies, and only the company is liable. It needs CHF 10,000 of capital.",
+            "Sie kann mehreren gehören, Personen oder Firmen, und nur die Firma haftet. Sie braucht Fr. 10'000 Kapital.",
+          ),
+        },
+        {
+          option: SOLE,
+          if: { alone: [ALONE] },
+          why: t(
+            "Alone, this is the simplest way to begin. You can turn it into a GmbH later.",
+            "Allein ist das der einfachste Anfang. Später können Sie zur GmbH wechseln.",
+          ),
+        },
+      ],
+    },
   }),
   steps: [
     {
