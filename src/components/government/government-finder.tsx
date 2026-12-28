@@ -1,11 +1,12 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { Composer } from "@bitbaum/chatkit/react";
 import type { FirstMessage } from "@/components/assistant/assistant-chat";
 import { assistantOnPage, openAssistant } from "@/components/assistant/open-assistant";
+import { onAskHere } from "@/components/government/ask-here";
 import { useAssistantComposer } from "@/components/chat/use-assistant-composer";
 
 const AssistantChat = dynamic(() => import("@/components/assistant/assistant-chat"), {
@@ -32,6 +33,16 @@ export default function GovernmentFinder({
   const composer = useAssistantComposer();
   const [first, setFirst] = useState<FirstMessage | null>(null);
   const asked = first !== null;
+  const box = useRef<HTMLDivElement>(null);
+  // Said by a button of the page; on a phone the box is above it, out of sight.
+  useEffect(
+    () =>
+      onAskHere((text) => {
+        setFirst({ text });
+        box.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+      }),
+    [],
+  );
   useEffect(() => {
     if (!asked) return;
     assistantOnPage(true);
@@ -40,8 +51,10 @@ export default function GovernmentFinder({
 
   if (first)
     return (
-      <div className="solon-chat" data-government-finder>
+      <div ref={box} className="solon-chat scroll-mt-24" data-government-finder>
         <AssistantChat
+          // Another button pressed is another question.
+          key={first.text}
           first={first}
           about={about}
           onFollow={() => {
@@ -52,7 +65,7 @@ export default function GovernmentFinder({
       </div>
     );
   return (
-    <div className="space-y-4" data-government-finder>
+    <div ref={box} className="scroll-mt-24 space-y-4" data-government-finder>
       <Composer
         ariaLabel={t("ask")}
         placeholder={t("example")}

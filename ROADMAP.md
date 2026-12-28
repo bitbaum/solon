@@ -101,6 +101,11 @@ authority that decides, and the record says so.
 - [x] What a matter takes from a person, counted, and every demand in it questioned: the first five {#effort}
 - [ ] The same for every matter on the list, and the totals going down {#effort-all}
 - [x] People confirm an address and paid rent for each other, without an office {#confirm-each-other}
+- [x] Every place opens with "What do you need?", at a short address where it has one {#every-place-lands}
+- [x] A town two authorities claim has one page with what each of them offers, beginning with Yalta and Tskhinval(i) {#both-sides}
+- [ ] The other claimed places the same way, and what is still unread on the first two: first passports, fees, emergency numbers {#both-sides-more}
+- [ ] An authority puts what it offers on its page itself, marked as its own words, both sides of a claimed town by the same rules {#authority-writes}
+- [ ] People say, without saying who they are, how a matter went and how long it took, so that whoever serves them better is seen. Nothing that could be used against them is kept {#served-well}
 - [ ] The same matter side by side in places that do it with fewer trips, papers, francs and days {#effort-elsewhere}
 - [ ] More that works without an office, end to end: settling a dispute by a person both sides choose {#without-office-dispute}
 - [ ] A second canton and city, written as what differs there and nothing else {#government-next-canton}

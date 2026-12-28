@@ -151,14 +151,23 @@ const nameOf = (spec: unknown) => (spec as { function?: { name?: string } }).fun
 export function assistantTools(
   base: ResearchTools,
   locale: Locale,
-  { asked = "", government, onPage }: { asked?: string; government: Government; onPage: boolean },
+  {
+    asked = "",
+    government,
+    onPage,
+  }: { asked?: string; government: Government | null; onPage: boolean },
 ): ResearchTools {
   const theirs = onPage ? base.specs.filter((spec) => nameOf(spec) === "search_law") : base.specs;
   return {
     ...base,
-    specs: [...governmentTools(government), ...theirs, FIND_PAGE, CHANGE_ROUTES],
+    specs: [
+      ...(government ? governmentTools(government) : []),
+      ...theirs,
+      FIND_PAGE,
+      CHANGE_ROUTES,
+    ],
     run: async (name, args): Promise<ToolResult> => {
-      const dealt = runGovernmentTool(name, args, locale, asked, government);
+      const dealt = government && runGovernmentTool(name, args, locale, asked, government);
       if (dealt) return dealt;
       if (name === "change_routes") {
         const routes = changeRoutes(String(args.place ?? ""), locale);

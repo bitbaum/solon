@@ -35,6 +35,8 @@ interface PlaceProfileProps {
   taxHref: string;
   /** When the world list says another state claims the place's country: who, and its comparison. */
   contest?: ContestNoteProps | null;
+  /** What each authority that claims the place offers its people, side by side. */
+  serving?: React.ReactNode;
   /** The way into the country's public budget, on a country's own page when Solon holds one. */
   budget?: BudgetLink | null;
   /** A country's profile, on the country's own page. */
@@ -91,6 +93,7 @@ export default function PlaceProfile({
   law,
   taxHref,
   contest = null,
+  serving = null,
   budget = null,
   profile = null,
   hero,
@@ -132,6 +135,8 @@ export default function PlaceProfile({
       aside={profile ? <CountryProfile profile={profile} t={t} /> : null}
     >
       <>
+        {serving}
+
         <div className="flex flex-wrap items-center gap-3">
           {law.length > 0 && (
             <Link

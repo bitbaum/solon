@@ -34,7 +34,7 @@ export async function generateMetadata({
   const { locale } = await params;
   const t = await getTranslations({ locale: toLocale(locale), namespace: "Meta" });
   // What Solon is, said once: the home page's own words; search results and shared links repeat it.
-  const start = await getTranslations({ locale: toLocale(locale), namespace: "Start" });
+  const start = await getTranslations({ locale: toLocale(locale), namespace: "Front" });
   const description = start("lead");
   return {
     metadataBase: new URL(SITE_URL),

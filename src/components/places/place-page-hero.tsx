@@ -1,19 +1,25 @@
 import { profileStatus, HERO_FACTS } from "./country-profile";
 import { PlaceTrail } from "./place-head";
+import GovernmentFinder from "@/components/government/government-finder";
+import StartTiles from "@/components/site/start-tiles";
+import { governmentFor, placePath } from "@/lib/government/governments";
+import { tilesFor } from "@/lib/government/start";
 import PlaceHero from "./place-hero";
 import ShareButton from "./share-button";
 import type { PlacesTranslator } from "./translator";
 import type { PlaceLaw } from "@/lib/law/place-law";
 import { placePhoto } from "@/lib/places/place-photo";
+import type { Located } from "@/lib/places/paths";
 import type { PlaceLink, PlaceView } from "@/lib/places/place-view";
 import type { WorldProfileView } from "@/lib/places/world-profile";
 import { WORLD_PACK } from "@/lib/config/places/countries/world";
 
 /**
  * The top of every place's page: where it sits, its kind, its name, the
- * sentence that says what it is, a country's capital, population and area, and
- * the page's one main action: its constitution, else its law. Over its
- * photograph when Solon holds one.
+ * question whoever comes here is asked ("What do you need?") with its box and
+ * buttons, and under it what the place is, a country's capital, population and
+ * area, and the way into its constitution, else its law. Over its photograph,
+ * or the Earth's where Solon holds none.
  */
 export function placeHero({
   keys,
@@ -23,6 +29,8 @@ export function placeHero({
   profile,
   law,
   above,
+  path,
+  buttons,
   t,
 }: {
   keys: readonly string[];
@@ -32,8 +40,13 @@ export function placeHero({
   profile: WorldProfileView | null;
   law: readonly PlaceLaw[];
   above: readonly PlaceLink[];
+  /** Its canonical path; null for a place the atlas holds none for. */
+  path: string | null;
+  /** In place of the usual buttons: a place more than one authority answers for has its own. */
+  buttons?: React.ReactNode;
   t: PlacesTranslator;
 }) {
+  const government = governmentFor(path);
   const photo = placePhoto(keys);
   const facts = (profile?.facts ?? [])
     .filter((f) => (HERO_FACTS as readonly string[]).includes(f.key))
@@ -56,6 +69,18 @@ export function placeHero({
       facts={facts}
       primary={constitution ?? allLaw}
       secondary={constitution ? allLaw : null}
+      ask={{
+        title: t("need"),
+        box: (
+          <GovernmentFinder
+            about={government ? placePath(government) : undefined}
+            examples={false}
+          />
+        ),
+        buttons: buttons ?? (
+          <StartTiles tiles={tilesFor(government)} more={government && placePath(government)} />
+        ),
+      }}
       credit={
         photo ? t("photoCredit", { author: photo.author, license: photo.license }) : undefined
       }
@@ -69,13 +94,15 @@ export function placeViewHero({
   country,
   profile,
   law,
+  buttons,
   t,
 }: {
-  view: PlaceView;
+  view: PlaceView & Located;
   /** The world entry's slug, when the place is a country's own page. */
   country: string | null;
   profile: WorldProfileView | null;
   law: readonly PlaceLaw[];
+  buttons?: React.ReactNode;
   t: PlacesTranslator;
 }) {
   // Nearest first; the world itself goes without saying, as in the trail.
@@ -92,6 +119,8 @@ export function placeViewHero({
     profile,
     law,
     above: view.partOf,
+    path: view.canonicalPath,
+    buttons,
     t,
   });
 }

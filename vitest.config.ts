@@ -1,7 +1,19 @@
 import { defineConfig } from "vitest/config";
 import path from "node:path";
 
+/** A photograph imported by a component is an object in Next (address, size, blur), not Vite's string. */
+const nextImages = {
+  name: "next-static-images",
+  enforce: "pre" as const,
+  load(id: string) {
+    if (!/\/src\/assets\/.*\.(webp|png|jpe?g|avif)$/.test(id)) return null;
+    const image = { src: `/${path.relative(__dirname, id)}`, width: 1600, height: 900 };
+    return `export default ${JSON.stringify({ ...image, blurDataURL: "data:image/gif;base64,R0lGODlhAQABAAAAACw=" })}`;
+  },
+};
+
 export default defineConfig({
+  plugins: [nextImages],
   test: {
     include: ["src/**/__tests__/**/*.test.ts"],
     environment: "node",

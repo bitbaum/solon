@@ -23,6 +23,8 @@ import WorldRegionPage from "@/components/places/world-region-page";
 import { placesConfig } from "@/lib/config/places";
 import { regionName, worldRegion, worldRegionByCode, type WorldRegion } from "@/lib/config/world";
 import { loadWorldProfile, type WorldProfileView } from "@/lib/places/world-profile";
+import BothSides, { MatterButtons } from "@/components/places/both-sides";
+import { servingFor } from "@/lib/config/places/serving";
 import { placePhoto } from "@/lib/places/place-photo";
 import PlaceHero from "@/components/places/place-hero";
 import { placeHero, placeViewHero } from "@/components/places/place-page-hero";
@@ -175,7 +177,16 @@ export default async function PlacePage({ params }: { params: Params }) {
     const country = countryOfPlace(view, pack);
     const budget = await budgetLink(country, locale);
     const profile = await profileOf(country, locale);
-    const hero = placeViewHero({ view, country: country?.slug ?? null, profile, law, t });
+    // More than one authority answers for it: what each offers comes before anything else.
+    const serving = servingFor(view.canonicalPath);
+    const hero = placeViewHero({
+      view,
+      country: country?.slug ?? null,
+      profile,
+      law,
+      buttons: serving && <MatterButtons serving={serving} t={t} />,
+      t,
+    });
     const [numbers, votes, people, causiusCode, chainFunds, forGroup] = await Promise.all([
       loadPlaceNumbers(db, view.id),
       loadPlaceVotes(db, view.id),
@@ -204,6 +215,7 @@ export default async function PlacePage({ params }: { params: Params }) {
         law={law}
         taxHref={taxHref}
         contest={contest}
+        serving={serving && <BothSides serving={serving} locale={locale} t={t} />}
         budget={budget}
         profile={profile}
         hero={hero}
@@ -331,6 +343,7 @@ export default async function PlacePage({ params }: { params: Params }) {
         profile,
         law,
         above: [],
+        path: null,
         t,
       })}
       t={t}

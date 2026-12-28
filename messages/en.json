@@ -1133,6 +1133,7 @@
     }
   },
   "Places": {
+    "need": "What do you need?",
     "kicker": "{level} · {pack}",
     "metaTitle": "{name} · {level}, {pack}",
     "metaDescription": "{name} ({level}, {pack}): what it is part of, whether it levies tax, and the source behind every fact.",
@@ -1703,7 +1704,31 @@
       "offices": "{count, plural, one {# office} other {# offices}}",
       "source": "As the city lists them, read on {date}."
     },
-    "changeHere": "Change a rule here"
+    "changeHere": "Change a rule here",
+    "serving": {
+      "title": "Who serves you here",
+      "lead": "{sides} each say this place is theirs. You live here either way. So here is what each of them offers for the same matter. We do not say who is right.",
+      "careful": "Read this first",
+      "carefulText": "Asking one side can get you into trouble with the other. This is what their own laws and courts say. The list is not complete. If somebody may look at your phone, open this page elsewhere.",
+      "contacts": "Whom to contact",
+      "unread": "Nothing has been read here yet.",
+      "how": "How",
+      "bring": "Bring",
+      "fee": "Cost",
+      "time": "Time",
+      "read": "Read on {date}. Each fact is from the page linked under it.",
+      "law": "Compare their laws",
+      "place": "This place with {side}",
+      "kicker": "Claimed by {sides}",
+      "wrong": "Is something wrong or missing? Either side can write to us, and so can you: <email></email>",
+      "matters": {
+        "identity": "Passport or identity card",
+        "birth": "A birth certificate",
+        "business": "Start a business",
+        "doctor": "See a doctor",
+        "legal": "Free legal help"
+      }
+    }
   },
   "AuthError": {
     "metaTitle": "Sign-in didn’t finish",
@@ -2140,7 +2165,8 @@
     "drafting": "Still looking at your exact question…",
     "closest": "The free AI did not answer just now. These pages come closest to what you wrote:",
     "cards": "Do it here, step by step",
-    "picture": "The picture could not be read just now. Try a brighter, sharper photo or try again later, or type what it says."
+    "picture": "The picture could not be read just now. Try a brighter, sharper photo or try again later, or type what it says.",
+    "crisisAnywhere": "You matter, and you do not have to go through this alone. If your life is in danger now, call the emergency number where you are. Free help lines in your country, by phone or chat: [findahelpline.com](https://findahelpline.com). If you can, tell somebody near you."
   },
   "Chat": {
     "copy": "Copy",
@@ -4489,15 +4515,37 @@
     "readyNext": "Print it, or send the link to the person.",
     "paper": "Certificate"
   },
+  "Front": {
+    "title": "Make the rules work for you.",
+    "lead": "Get something done with any office. Change a rule that is in the way. Or do it yourselves, without an office.",
+    "where": "Where do you live?",
+    "other": "Any other place",
+    "go": "Choose where you live",
+    "doors": {
+      "get": {
+        "title": "Get something done",
+        "body": "Say what you need, where you live. You get the next step, whoever helps: an office, a firm or a neighbour."
+      },
+      "change": {
+        "title": "Change a rule",
+        "body": "See why it exists, who can change it, and how to ask for it."
+      },
+      "own": {
+        "title": "Do it yourselves",
+        "body": "Confirm things for each other, found an association, decide together. No office has to agree."
+      }
+    },
+    "more": "See how",
+    "under": "What it all rests on",
+    "base": {
+      "law": "Laws",
+      "places": "Places",
+      "numbers": "Numbers",
+      "ways": "Ways to decide"
+    },
+    "shared": "One page, both sides"
+  },
   "Start": {
-    "title": "What do you need?",
-    "line2": "Just say it.",
-    "lead": "Say it, write it, or photograph a letter. You get the next step, whoever helps with it: an office, a firm or a neighbour.",
-    "live": "I live in",
-    "elsewhere": "Somewhere else",
-    "elsewhereText": "Your town is not built yet. You can still read the law where you live and ask it questions.",
-    "places": "Find my place",
-    "law": "Ask the law",
     "tiles": {
       "landlord": "A letter from my landlord",
       "tax": "My taxes",
@@ -4542,7 +4590,8 @@
       "body": "Say which one. You see why it exists, who can change it and how to ask for it.",
       "change": "Change a rule",
       "find": "Find a law"
-    }
+    },
+    "record": "Everything about {place}"
   },
   "Confirm": {
     "address": {

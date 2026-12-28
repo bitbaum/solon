@@ -7,6 +7,7 @@
 import { GOVERNMENTS, type Government } from "@/lib/config/services/governments";
 import type { LifeEvent, PaperKind } from "@/lib/config/services/life-event";
 import type { Process, Topic } from "@/lib/config/services/process";
+import { townOf } from "@/lib/config/places/towns";
 import { textIn } from "@/lib/config/services/types";
 import { TOPICS } from "@/lib/config/services/zurich/processes";
 
@@ -81,14 +82,15 @@ export const governmentNamed = (question: string): Government | null =>
 
 /**
  * Whose dealings a question is about: the place it names, unless the reader is on the page of a
- * place inside that country already; else the page's place, also on a page of the atlas.
+ * place inside that country already; else the page's place, also on a page of the atlas. Null on
+ * the page of a place whose dealings are not written out.
  */
-export function governmentAbout(path: string, question: string): Government {
-  const at =
-    governmentAt(path) ??
-    governmentFor(path.startsWith("/places/") ? path.slice("/places/".length) : null);
+export function governmentAbout(path: string, question: string): Government | null {
+  const place = path.startsWith("/places/") ? path.slice("/places/".length) : null;
+  const at = governmentAt(path) ?? governmentFor(place);
   const named = governmentNamed(question);
-  if (!named || !at) return named ?? at ?? ZURICH;
+  // On the page of a place not written out here, Zürich's offices are no answer.
+  if (!named || !at) return named ?? at ?? (place || townOf(path.slice(1)) ? null : ZURICH);
   const countryOf = (g: Government) => lineOf(g).at(-1);
   return countryOf(at) === countryOf(named) && at.level !== "country" ? at : named;
 }

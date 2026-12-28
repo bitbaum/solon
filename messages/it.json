@@ -1133,6 +1133,7 @@
     }
   },
   "Places": {
+    "need": "Di che cosa ha bisogno?",
     "kicker": "{level} · {pack}",
     "metaTitle": "{name} · {level}, {pack}",
     "metaDescription": "{name} ({level}, {pack}): di che cosa fa parte, se riscuote imposte e la fonte di ogni dato.",
@@ -1703,7 +1704,31 @@
       "offices": "{count, plural, one {# ufficio} other {# uffici}}",
       "source": "Come li elenca la città, letto il {date}."
     },
-    "changeHere": "Cambiare una regola qui"
+    "changeHere": "Cambiare una regola qui",
+    "serving": {
+      "title": "Chi La serve qui",
+      "lead": "{sides} dicono ciascuno che questo luogo è loro. Lei ci abita comunque. Ecco quindi che cosa offre ciascuno per la stessa pratica. Noi non diciamo chi ha ragione.",
+      "careful": "Legga prima questo",
+      "carefulText": "Rivolgersi a una parte può crearLe problemi con l'altra. Ecco che cosa dicono le loro leggi e i loro tribunali. L'elenco non è completo. Se qualcuno può guardare il Suo telefono, apra questa pagina altrove.",
+      "contacts": "A chi rivolgersi",
+      "unread": "Qui non è ancora stato letto nulla.",
+      "how": "Come",
+      "bring": "Da portare",
+      "fee": "Costo",
+      "time": "Tempo",
+      "read": "Letto il {date}. Ogni dato viene dalla pagina indicata sotto.",
+      "law": "Confrontare le loro leggi",
+      "place": "Questo luogo per {side}",
+      "kicker": "Rivendicato da {sides}",
+      "wrong": "C'è un errore o manca qualcosa? Ogni parte può scriverci, e anche Lei: <email></email>",
+      "matters": {
+        "identity": "Passaporto o carta d'identità",
+        "birth": "Un certificato di nascita",
+        "business": "Aprire un'attività",
+        "doctor": "Andare dal medico",
+        "legal": "Assistenza legale gratuita"
+      }
+    }
   },
   "AuthError": {
     "metaTitle": "Accesso non completato",
@@ -2140,7 +2165,8 @@
     "drafting": "La Sua domanda precisa è ancora in esame…",
     "closest": "L'IA gratuita non ha risposto in questo momento. Queste pagine si avvicinano di più a ciò che ha scritto:",
     "cards": "Da fare qui, passo per passo",
-    "picture": "Non è stato possibile leggere l'immagine in questo momento. Provi con una foto più chiara e nitida o riprovi più tardi, oppure trascriva il testo."
+    "picture": "Non è stato possibile leggere l'immagine in questo momento. Provi con una foto più chiara e nitida o riprovi più tardi, oppure trascriva il testo.",
+    "crisisAnywhere": "Lei è importante, e non deve affrontare tutto questo senza aiuto. Se la Sua vita è in pericolo adesso, chiami il numero di emergenza del luogo in cui si trova. Aiuto gratuito nel Suo Paese, per telefono o chat: [findahelpline.com](https://findahelpline.com). Se può, lo dica a qualcuno vicino a Lei."
   },
   "Chat": {
     "copy": "Copia",
@@ -4489,15 +4515,37 @@
     "readyNext": "Lo stampi, o invii il link alla persona.",
     "paper": "Certificato"
   },
+  "Front": {
+    "title": "Regole che lavorano per Lei.",
+    "lead": "Sbrighi una pratica con qualsiasi ufficio. Cambi una regola che è d'intralcio. O fatelo da soli, senza ufficio.",
+    "where": "Dove abita?",
+    "other": "Un altro luogo",
+    "go": "Scegliere dove abita",
+    "doors": {
+      "get": {
+        "title": "Sbrigare qualcosa",
+        "body": "Dica che cosa Le serve, dove abita. Riceve il prossimo passo, chiunque aiuti: un ufficio, un'azienda o un vicino."
+      },
+      "change": {
+        "title": "Cambiare una regola",
+        "body": "Vede perché esiste, chi può cambiarla e come chiederlo."
+      },
+      "own": {
+        "title": "Fare da soli",
+        "body": "Confermate le cose tra voi, fondate un'associazione, decidete insieme. Nessun ufficio deve essere d'accordo."
+      }
+    },
+    "more": "Vedere come",
+    "under": "Su che cosa si basa tutto",
+    "base": {
+      "law": "Leggi",
+      "places": "Luoghi",
+      "numbers": "Numeri",
+      "ways": "Modi di decidere"
+    },
+    "shared": "Una pagina, entrambe le parti"
+  },
   "Start": {
-    "title": "Di che cosa ha bisogno?",
-    "line2": "Lo dica e basta.",
-    "lead": "Lo dica, lo scriva o fotografi una lettera. Riceve il prossimo passo, chiunque aiuti: un ufficio, una ditta o un vicino.",
-    "live": "Vivo a",
-    "elsewhere": "Altrove",
-    "elsewhereText": "Il Suo comune non è ancora pronto. Può già leggere il diritto del Suo luogo e fargli domande.",
-    "places": "Trovare il mio luogo",
-    "law": "Chiedere al diritto",
     "tiles": {
       "landlord": "Una lettera del locatore",
       "tax": "Le mie tasse",
@@ -4542,7 +4590,8 @@
       "body": "Dica quale. Vede perché esiste, chi può cambiarla e come chiederlo.",
       "change": "Cambiare una regola",
       "find": "Trovare una legge"
-    }
+    },
+    "record": "Tutto su {place}"
   },
   "Confirm": {
     "address": {

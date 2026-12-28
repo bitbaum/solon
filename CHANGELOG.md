@@ -24,6 +24,19 @@ one to read for the detail. Fixes get the same weight as features.
 
 ### Added
 
+- **Every place opens with "What do you need?"** The page of every town, region and country now begins with its
+  photograph (the Earth's where there is none), the question, a box to say or write it in, and buttons. Where a place's
+  dealings are written out the buttons open them; elsewhere they ask the assistant. `/zurich` and `/vaduz` are the
+  same page at an address you can say aloud. {#every-place-lands}
+- **One page for a town two authorities claim.** `/yalta` (Russia and Ukraine) and `/tskhinval` (Georgia and South
+  Ossetia) stand under no country. For the same matter, a passport, a birth certificate, a business, a doctor, a
+  lawyer, each side's way is beside the other's: where, papers, cost, days, with the page it was read on, and first
+  what each side's own law can punish. What nobody has read yet says so. The assistant answers from both.
+  {#both-sides}
+- The front page is Solon's again: where do you live, and three things to do here, get something done, change a rule,
+  do it yourselves. A place you choose is kept on your device and comes first the next time.
+- On the page of a place that is not written out, the assistant no longer answers with Zürich's offices, and somebody
+  in despair is shown where to find a help line in their own country.
 - **Prove where you live, or that you pay your rent, without an office.** `/certificates/ask/address` and `/rent` hand
   a ready message to your messenger; the landlord, flatmate or neighbour confirms it in a few answers, and you get a
   certificate anybody can check. It stands above the office's paper on the pages for proof of residence and the debt

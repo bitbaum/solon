@@ -13,14 +13,14 @@ import ko from "../../messages/ko.json";
 // a type error, not an `undefined` the browser check trips over (zh/ja/ko,
 // added in #668, went unchecked this way while CI did not run these specs).
 const HERO: Record<Locale, string> = {
-  en: en.Start.title,
-  de: de.Start.title,
-  fr: fr.Start.title,
-  it: it_.Start.title,
-  ru: ru.Start.title,
-  zh: zh.Start.title,
-  ja: ja.Start.title,
-  ko: ko.Start.title,
+  en: en.Front.title,
+  de: de.Front.title,
+  fr: fr.Front.title,
+  it: it_.Front.title,
+  ru: ru.Front.title,
+  zh: zh.Front.title,
+  ja: ja.Front.title,
+  ko: ko.Front.title,
 };
 
 const prefix = (l: string) => (l === "en" ? "" : `/${l}`);

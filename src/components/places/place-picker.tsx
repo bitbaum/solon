@@ -12,6 +12,10 @@ export interface PickedPlace {
 interface Hit extends PickedPlace {
   detail: string;
 }
+/** A place the page knows by its names, shown before what the search finds. */
+export interface KnownPlace extends Hit {
+  words: readonly string[];
+}
 
 const SHOWN = 6;
 
@@ -38,10 +42,12 @@ export default function PlacePicker({
   onPick,
   label,
   autoFocus = false,
+  known = [],
 }: {
   onPick: (place: PickedPlace) => void;
   label?: string;
   autoFocus?: boolean;
+  known?: readonly KnownPlace[];
 }) {
   const t = useTranslations("Wish.place");
   const locale = useLocale();
@@ -55,7 +61,13 @@ export default function PlacePicker({
     (q, signal) => find(q, locale, signal),
     { debounceMs: 150, minLength: 2 },
   );
-  const hits = typed.length >= 2 ? (results ?? []) : [];
+  const hits =
+    typed.length >= 2
+      ? [
+          ...known.filter((k) => k.words.some((w) => w.startsWith(typed.toLowerCase()))),
+          ...(results ?? []),
+        ]
+      : [];
   const at = Math.min(active, Math.max(hits.length - 1, 0));
 
   const whereIAm = async () => {

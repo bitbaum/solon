@@ -1,12 +1,11 @@
 import { expect, it } from "vitest";
 import { needIn } from "../help";
 import { governmentOf } from "../governments";
-import { startPlaces } from "../start";
+import { startPlaces, tilesFor } from "../start";
 
 it("offers in each city only what is there, the same things where both have them", () => {
-  const [zurich, vaduz] = startPlaces("en");
-  expect([zurich!.id, vaduz!.id]).toEqual(["zurich", "vaduz"]);
-  expect(zurich!.tiles.map((t) => t.key)).toEqual([
+  expect(startPlaces("en").map((p) => p.href)).toEqual(["/zurich", "/vaduz"]);
+  expect(tilesFor(governmentOf("zurich")).map((t) => t.key)).toEqual([
     "landlord",
     "tax",
     "moving",
@@ -17,10 +16,17 @@ it("offers in each city only what is there, the same things where both have them
     "safety",
     "sleep",
   ]);
-  const hrefs = Object.fromEntries(vaduz!.tiles.map((t) => [t.key, t.href]));
+  const hrefs = Object.fromEntries(tilesFor(governmentOf("vaduz")).map((t) => [t.key, t.href]));
   expect(hrefs.landlord).toBe("/government/vaduz/life/landlord-letter");
   expect(hrefs.travel).toBe("/government/liechtenstein/do/li-passport");
   expect(hrefs.safety).toBe("/government/vaduz/help/safety");
+});
+
+it("asks for a place not written out, but sends nobody in need to an answer that may not come", () => {
+  const tiles = tilesFor(null);
+  expect(tiles.every((t) => t.href === null)).toBe(true);
+  expect(tiles.map((t) => t.key)).not.toContain("safety");
+  expect(tiles.length).toBeGreaterThan(3);
 });
 
 it("names who helps for nothing before who charges, and says which are ours", () => {

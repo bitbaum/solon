@@ -109,7 +109,7 @@ describe("whose authorities a question is about", () => {
     ["/statistics", "Passport for Liechtenstein", "liechtenstein"],
     ["/statistics", "I need a passport", "zurich"],
   ])("%s, %s: %s", (path, question, place) => {
-    expect(governmentAbout(path, question).id).toBe(place);
+    expect(governmentAbout(path, question)?.id).toBe(place);
   });
 
   it("leaves a place that is not written out to its country, or to nobody", () => {

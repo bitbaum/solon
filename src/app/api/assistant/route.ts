@@ -1,5 +1,6 @@
 import { complete, NoVisionLinkError } from "@bitbaum/ai-kit";
 import { sseResponse } from "@bitbaum/ai-kit/sse";
+import { getTranslations } from "next-intl/server";
 import { z } from "zod";
 import { locales } from "@/i18n/routing";
 import { ABOUT, conversation, instructions } from "@/lib/assistant/answer";
@@ -23,6 +24,7 @@ import {
 import { PAGE_TEXT_CHARS, textPieces, type KnownSource } from "@/lib/assistant/page";
 import { pageSources, siteHref } from "@/lib/assistant/page-facts";
 import { readPictures } from "@/lib/assistant/pictures";
+import { matterAsked, servingAnswer, servingAt, servingSources } from "@/lib/assistant/serving";
 import { assistantTools, changeRoutes, nearest } from "@/lib/assistant/tools";
 import { selfOriginOf } from "@/lib/auth/actor";
 import { certificateHelp } from "@/lib/certificates/help";
@@ -108,13 +110,18 @@ export async function POST(req: Request) {
     .filter((m) => m.role === "user")
     .map((m) => m.content)
     .join("\n");
-  /** Whose authorities the reader deals with, and whether they are on that government's pages. */
+  /** Whose authorities the reader deals with; null in a place whose dealings are not written out. */
   const government = governmentAbout(page.path, question);
   const at = governmentAt(page.path);
-  const onPage = at !== null;
+  /** The same, where the reader is on a government's own pages. */
+  const here = at && government;
+  const onPage = here !== null;
+  /** A place two authorities claim, where what each offers is written out. */
+  const serving = servingAt(page.path);
+  const danger = government ? urgent(question, locale, government) : [];
   const onMainPage = at !== null && page.path === placePath(at);
   /** Who helps beside the authorities, where the reader's words ask for it. */
-  const help = onPage ? helpCards(question, locale, government) : [];
+  const help = here ? helpCards(question, locale, here) : [];
   const pictures = attachments.flatMap((a) => (a.kind === "image" ? [a] : []));
   const files = attachments.flatMap((a) => (a.kind === "text" ? [a.content] : []));
 
@@ -123,15 +130,36 @@ export async function POST(req: Request) {
       withDeadline(
         (async () => {
           /** What the reader's own words name; a letter they sent says more than they do. */
-          const named = onPage ? likelyDealings(question, locale, government) : [];
+          const named = here ? likelyDealings(question, locale, here) : [];
           // Someone who wants to die, or is being hurt, does not wait for a model.
           if (inCrisis(question) || (onPage && !attachments.length)) {
-            const danger = urgent(question, locale, government);
             const written = danger.length ? writtenOut([...danger, ...named], locale, []) : null;
             if (written) {
               emit({ type: "help", ...written });
               return;
             }
+          }
+          // Whom to call is known for the places written out; elsewhere, where to find it.
+          if (!government && inCrisis(question)) {
+            const t = await getTranslations({ locale, namespace: "Assistant" });
+            emit({ type: "help", text: t("crisisAnywhere"), cards: [] });
+            return;
+          }
+          const matter =
+            serving && !attachments.length && !inCrisis(question)
+              ? matterAsked(serving, question)
+              : null;
+          if (serving && matter) {
+            const t = await getTranslations({ locale, namespace: "Places.serving" });
+            emit({
+              type: "help",
+              ...servingAnswer(serving, matter, page.path, locale, {
+                matter: (m) => t(`matters.${m}`),
+                careful: t("carefulText"),
+                unread: t("unread"),
+              }),
+            });
+            return;
           }
           // A certificate's code, or wanting to give one, is a button away: no model is needed.
           const certificate =
@@ -142,8 +170,8 @@ export async function POST(req: Request) {
           }
           // A need said plainly has its answer on the page of who helps: nobody hungry waits for a model.
           const needed =
-            onPage && !attachments.length && messages.length === 1
-              ? needAnswered(question, named, locale, government)
+            here && !attachments.length && messages.length === 1
+              ? needAnswered(question, named, locale, here)
               : null;
           if (needed) {
             emit({ type: "help", ...needed });
@@ -151,10 +179,7 @@ export async function POST(req: Request) {
           }
           const draft = attachments.length
             ? null
-            : [
-                onPage ? helpWritten(question, locale, government) : null,
-                inShort(named, locale, page.path),
-              ]
+            : [here ? helpWritten(question, locale, here) : null, inShort(named, locale, page.path)]
                 .filter(Boolean)
                 .join("\n\n");
           if (draft) emit({ type: "draft", text: draft });
@@ -202,8 +227,9 @@ export async function POST(req: Request) {
             ...files.flatMap((content) =>
               textPieces(content).map((text) => ({ text: `In the reader's file: ${text}` })),
             ),
-            ...urgent(question, locale, government),
-            ...(onPage ? helpSaid(question, locale, government) : []),
+            ...danger,
+            ...(serving ? servingSources(serving, page.path) : []),
+            ...(here ? helpSaid(question, locale, here) : []),
             // Checked rules on residence permits, so no model has to conclude one.
             ...permitGuide(asked).map(({ text, title, url }) => ({
               text: `${title}: ${text}`,
@@ -232,7 +258,7 @@ export async function POST(req: Request) {
               tools: { ...tools, specs },
               web: tools.web === true,
               maxRounds,
-              ...(onPage ? { hint: lookIn(government) } : {}),
+              ...(here ? { hint: lookIn(here) } : {}),
               call: async (options) => {
                 const reply = await firstToAnswer({
                   ...options,
@@ -262,11 +288,7 @@ export async function POST(req: Request) {
           // On a government's pages one look at its own dealings and offices settles most questions; what
           // the reader's own words name is added whatever the model chose. Only a question that
           // neither they nor the page answers is looked for in the law and the rest of the site.
-          let run = await look(
-            known,
-            onPage ? governmentTools(government) : tools.specs,
-            onPage ? 1 : 2,
-          );
+          let run = await look(known, here ? governmentTools(here) : tools.specs, onPage ? 1 : 2);
           const withMore = (from: typeof run.sources, more: readonly KnownSource[]) => {
             const all = [...from];
             for (const s of more)
@@ -281,13 +303,14 @@ export async function POST(req: Request) {
                 : await look(known, tools.specs, 1);
           }
           if (
+            here &&
             onMainPage &&
             !help.length &&
             run.sources.length === known.length &&
             !files.length &&
-            !urgent(question, locale, government).length
+            !danger.length
           ) {
-            guessed = closestDealings(question, locale, government);
+            guessed = closestDealings(question, locale, here);
             run = { ...run, sources: withMore(run.sources, guessed) };
           }
           const { sources } = run;
@@ -305,9 +328,7 @@ export async function POST(req: Request) {
               named.some((n) => n.href === s.href) && run.steps.some((x) => names(x.args, s.href)),
           );
           const plain = writtenOut(
-            files.length
-              ? looked
-              : [...urgent(question, locale, government), ...both, ...named, ...looked, ...known],
+            files.length ? looked : [...danger, ...both, ...named, ...looked, ...known],
             locale,
             permitsIn(asked),
           );
@@ -361,7 +382,7 @@ export async function POST(req: Request) {
                 : {
                     type: "written",
                     text: [
-                      onPage && !files.length ? helpWritten(question, locale, government) : null,
+                      here && !files.length ? helpWritten(question, locale, here) : null,
                       plain.text,
                     ]
                       .filter(Boolean)
@@ -373,15 +394,15 @@ export async function POST(req: Request) {
             return;
           }
           const helped =
-            help.length && !files.length ? helpWritten(question, locale, government) : null;
+            here && help.length && !files.length ? helpWritten(question, locale, here) : null;
           if (helped) {
             emit({ type: "written", text: helped, cards: help, why });
             return;
           }
           // Offices alone were found, or nothing that says how: the pages it may be about.
           const near =
-            onMainPage && !files.length
-              ? writtenOut(closestDealings(question, locale, government), locale, permitsIn(asked))
+            here && onMainPage && !files.length
+              ? writtenOut(closestDealings(question, locale, here), locale, permitsIn(asked))
               : null;
           if (near) {
             emit({ type: "closest", cards: near.cards, why });
