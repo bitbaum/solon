@@ -241,7 +241,7 @@ export default async function LawNumbers({ places, chosen, locale, action }: Law
           <h2 id="how" className="font-semibold text-fg-primary">
             {t("howTitle")}
           </h2>
-          {(["page", "language", "lists", "pdf", "population"] as const).map((key) => (
+          {(["page", "language", "lists", "names", "pdf", "population"] as const).map((key) => (
             <p key={key}>{t(`how.${key}`)}</p>
           ))}
           <p>
