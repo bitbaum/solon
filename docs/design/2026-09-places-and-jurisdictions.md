@@ -1013,7 +1013,9 @@ prints the report and exits 1 on a failed run. What the build settled:
   renamings. A clash gets the identifier appended.
 - The invariants run over the pack's whole current hierarchy, not just the
   batch.
-- Snapshots live in `PLACES_SNAPSHOT_DIR` (default `./data/snapshots`, key
+- Snapshots are written to `PLACES_SNAPSHOT_DIR` and, where object storage is
+  configured, moved on into a private bucket (`importer/snapshot-move.ts`).
+  On the disk: `PLACES_SNAPSHOT_DIR` (default `./data/snapshots`, key
   `ab/<sha256>`).
 - `src/lib/places/chain.ts` reads it back: a place's chain on a date (itself,
   its `part_of` ancestors, the overlapping places over any of them), the

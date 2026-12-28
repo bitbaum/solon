@@ -91,30 +91,34 @@ export function databaseDrainStore(): DrainStore {
   };
 }
 
-/** A session advisory lock, held on one pooled connection for the drain's life. */
-export const databaseDrainLock: DrainLock = async () => {
-  const client = await getDb().$client.connect();
-  try {
-    const { rows } = await client.query<{ ok: boolean }>(
-      "SELECT pg_try_advisory_lock(hashtext($1)) AS ok",
-      [LOCK_KEY],
-    );
-    if (!rows[0]?.ok) {
-      client.release();
-      return null;
-    }
-  } catch (error) {
-    client.release();
-    throw error;
-  }
-  return async () => {
+/** A session advisory lock by name, held on one pooled connection until it is released. */
+export const advisoryLock =
+  (name: string): DrainLock =>
+  async () => {
+    const client = await getDb().$client.connect();
     try {
-      await client.query("SELECT pg_advisory_unlock(hashtext($1))", [LOCK_KEY]);
-    } finally {
+      const { rows } = await client.query<{ ok: boolean }>(
+        "SELECT pg_try_advisory_lock(hashtext($1)) AS ok",
+        [name],
+      );
+      if (!rows[0]?.ok) {
+        client.release();
+        return null;
+      }
+    } catch (error) {
       client.release();
+      throw error;
     }
+    return async () => {
+      try {
+        await client.query("SELECT pg_advisory_unlock(hashtext($1))", [name]);
+      } finally {
+        client.release();
+      }
+    };
   };
-};
+
+export const databaseDrainLock = advisoryLock(LOCK_KEY);
 
 async function refreshIndex(bucket: PhotoBucket) {
   try {
