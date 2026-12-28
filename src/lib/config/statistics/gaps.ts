@@ -7,6 +7,7 @@
  */
 import { defineGaps } from "@/lib/statistics/gaps";
 import { NATIONAL_COVERAGE, NATIONAL_TOPICS } from "./gaps-national";
+import { compendium, SO_COVERAGE, SO_TOPICS } from "./gaps-so";
 import { OFFICES } from "./offices";
 
 const READ = "2026-11-10";
@@ -124,6 +125,7 @@ export const GAPS = defineGaps({
         "Solon's configuration (version 1, 2026-11-10). Descriptive and not a recommendation to any office.",
     },
     ...NATIONAL_TOPICS,
+    ...SO_TOPICS,
   ],
   coverage: [
     {
@@ -355,6 +357,7 @@ export const GAPS = defineGaps({
         "Управление государственной статистики Республики Южная Осетия (State Statistics Office of the Republic of South Ossetia)",
       summary: {
         en: "The 2025 statistical compendium reports registered crimes taken on record by the Ministry of Internal Affairs, and a table of offenders by sex, age at the offence and occupation. It has no breakdown by citizenship, country of birth or origin.",
+        ru: "В статистическом сборнике за 2025 год приведены зарегистрированные преступления, взятые на учёт Министерством внутренних дел, и таблица о лицах, совершивших преступления, по полу, возрасту на момент преступления и занятию. Разбивки по гражданству, стране рождения или происхождению нет.",
       },
       unread: [
         "Whether the Ministry of Internal Affairs records an offender's citizenship or birthplace and does not publish it",
@@ -362,16 +365,17 @@ export const GAPS = defineGaps({
         "Whether other publications of the Office or the Ministry carry such a table",
       ],
       evidence: [
-        ev(
-          "Управление государственной статистики РЮО: Статистический сборник за 2025 год (PDF; a program cannot read its words)",
-          "https://ugosstat.ru/wp-content/uploads/2026/06/spravochnik-za-2025-g.pdf",
-          [],
-          true,
+        // Read again on 2026-12-28: the PDF has a text layer, so its words are checked weekly.
+        compendium(
+          "Состав лиц, совершивших преступления",
+          "По половому признаку",
+          "По занятию на момент совершения преступления",
         ),
       ],
       proposal: {
         collect: {
           en: "Publish the offenders table also by citizenship and country of birth, taken from records the Ministry of Internal Affairs already keeps where it keeps them, as tables with small cells suppressed (the territory's population is under 60,000, so cells are small).",
+          ru: "Публиковать таблицу о лицах, совершивших преступления, также по гражданству и стране рождения, по тем учётным данным, которые Министерство внутренних дел уже ведёт, скрывая ячейки с малым числом случаев (на территории живёт меньше 60 000 человек, поэтому ячейки малы).",
         },
         accompany: [
           {
@@ -385,6 +389,7 @@ export const GAPS = defineGaps({
       },
     },
     ...NATIONAL_COVERAGE,
+    ...SO_COVERAGE,
   ],
   offices: OFFICES,
 });

@@ -3093,13 +3093,9 @@
           "gaps": {
             "name": "Was es nicht misst",
             "body": "Im Sammelband 2025 werden Personen, die Straftaten begangen haben, nach Geschlecht, Alter und Beschäftigung gezählt, nicht nach Staatsangehörigkeit, Geburtsort oder Herkunft, der Aufschlüsselung, die Dänemark veröffentlicht. Georgiens Statistikamt veröffentlicht keine Bevölkerungszahl, und keine andere Zählung von ausserhalb wurde gefunden."
-          },
-          "next": {
-            "name": "Was als Nächstes käme",
-            "body": "Eine Seite für Südossetien mit diesen Lücken, vergleichbaren Orten, die sie messen, dem zuständigen Amt und dem, was eine neue Messgrösse begleiten müsste (Alter und Geschlecht immer, kleine Zahlen weggelassen), als Vorschlag, den Menschen dort aufgreifen können."
           }
         },
-        "note": "Recherchiert, noch nicht geladen: Die Zahlen und Lücken oben wurden beim Herausgeber gelesen und mit jeder Adresse und jedem Datum in Solons <note>Recherchenotiz</note> festgehalten. Sie stehen noch nicht auf Solons Seiten."
+        "note": "Die Zahlen und Lücken oben wurden beim Herausgeber gelesen; jede Adresse und jedes Datum steht in Solons <note>Recherchenotiz</note>."
       },
       "honest": {
         "title": "Wie Solon ehrlich bleibt",

@@ -3093,13 +3093,9 @@
           "gaps": {
             "name": "Ce qu'elle ne mesure pas",
             "body": "Dans le recueil 2025, les personnes ayant commis des infractions sont comptées par sexe, âge et profession, pas par nationalité, lieu de naissance ou origine, la ventilation que publie le Danemark. L'office statistique de la Géorgie ne publie aucun chiffre de population, et aucun autre décompte venu de l'extérieur n'a été trouvé."
-          },
-          "next": {
-            "name": "Ce qui viendrait ensuite",
-            "body": "Une page pour l'Ossétie du Sud qui liste ces lacunes, les lieux comparables qui les mesurent, l'office responsable, et ce qui devrait accompagner une nouvelle mesure (l'âge et le sexe toujours, les petits effectifs omis), sous forme de proposition que les gens sur place peuvent reprendre."
           }
         },
-        "note": "Recherché, pas encore chargé : les chiffres et lacunes ci-dessus ont été lus chez l'éditeur et notés, avec chaque adresse et chaque date, dans la <note>note de recherche</note> de Solon. Ils ne sont pas encore sur les pages de Solon."
+        "note": "Les chiffres et lacunes ci-dessus ont été lus chez l’éditeur; chaque adresse et chaque date figure dans la <note>note de recherche</note> de Solon."
       },
       "honest": {
         "title": "Comment Solon reste honnête",

@@ -1,0 +1,378 @@
+/**
+ * What South Ossetia's State Statistics Office does not publish, or only in part
+ * (src/lib/statistics/gaps.ts): each line says what the office's compendium for 2025 prints, in
+ * its own terms, and rests on words read in it on 2026-12-28. The topics another place already
+ * has a line for (prices, real GDP, living conditions, crime by background) are reused, not
+ * rewritten; three are new and open to any place. A proposal is Solon's own and says so. Written
+ * in English and in Russian, the language the office publishes in.
+ */
+import { brand } from "@/lib/brand/brand";
+import type { LocalizedText } from "@/lib/config/places/schema";
+import { SO_COMPENDIUM } from "@/lib/config/places/so-series";
+import { GEOSTAT_ON_THE_TERRITORY } from "./series-notes-so";
+
+const READ = "2026-12-28";
+const PLACE = { scheme: "wikidata", value: "Q23427" };
+const OFFICE = "so.state-statistics-office";
+const PUBLISHER =
+  "Управление государственной статистики Республики Южная Осетия (State Statistics Office of the Republic of South Ossetia)";
+const AUTHOR = `${brand.name}'s configuration (2026-12-28).`;
+const PROPOSED = `${brand.name}'s configuration (2026-12-28). A possibility stated for discussion; not a recommendation to the Office and not a finding about it.`;
+
+const ev = (publisher: string, url: string, expect: string[]) => ({
+  publisher,
+  url,
+  read: READ,
+  expect,
+});
+/** The compendium, with the words a line relies on. */
+export const compendium = (...expect: string[]) =>
+  ev(
+    "Управление государственной статистики РЮО: Статистический сборник за 2025 год",
+    SO_COMPENDIUM,
+    expect,
+  );
+
+interface TopicText {
+  key: string;
+  label: LocalizedText;
+  question: LocalizedText;
+  purposes: LocalizedText[];
+  measured: { key: string; label: LocalizedText };
+  cautions: LocalizedText[];
+  risks: { risk: LocalizedText; safeguard: LocalizedText }[];
+  companions: LocalizedText[];
+}
+const topic = ({ measured, ...t }: TopicText) => ({ ...t, variants: [measured], author: AUTHOR });
+
+/** What a small population does to any table of persons. */
+const SMALL_NUMBERS = {
+  risk: {
+    en: "Where under 60,000 people live, a detailed table can point to one person, and a yearly figure moves by chance.",
+    ru: "Там, где живёт меньше 60 000 человек, подробная таблица может указать на конкретного человека, а годовой показатель меняется случайно.",
+  },
+  safeguard: {
+    en: "Publish for the whole place, leave out cells with few cases, and join several years where one holds too few.",
+    ru: "Публиковать данные по всей территории, не показывать ячейки с малым числом случаев и объединять несколько лет, если одного года недостаточно.",
+  },
+};
+
+export const SO_TOPICS = [
+  topic({
+    key: "population.census",
+    label: {
+      en: "A count of the people that others can check",
+      ru: "Перепись населения, которую могут проверить другие",
+    },
+    question: {
+      en: "How many people live in the place, by a census whose method and results people outside the office could check?",
+      ru: "Сколько людей живёт на территории по переписи, метод и итоги которой могут проверить те, кто не работает в статистической службе?",
+    },
+    purposes: [
+      {
+        en: "Every rate rests on it: births, deaths, crime, doctors and money per person are all divided by the population.",
+        ru: "На этом числе держится любой коэффициент: рождаемость, смертность, преступность, число врачей и деньги на человека делятся на численность населения.",
+      },
+      {
+        en: "Seats, budgets and aid are shared out by head count, so a count nobody else can check is doubted by whoever loses from it.",
+        ru: "Места в представительных органах, бюджеты и помощь распределяются по числу жителей, поэтому подсчёт, который никто не может проверить, оспаривает тот, кому он невыгоден.",
+      },
+    ],
+    measured: {
+      key: "observed_census",
+      label: {
+        en: "A census held under outside observation, with its method published",
+        ru: "Перепись, проведённая при внешнем наблюдении, с опубликованной методикой",
+      },
+    },
+    cautions: [
+      {
+        en: "A census counts who is found on one day. People who live part of the year elsewhere are counted or not by a rule the census must state.",
+        ru: "Перепись учитывает тех, кого застали в определённый день. Тех, кто часть года живёт в другом месте, учитывают или нет по правилу, которое перепись должна назвать.",
+      },
+    ],
+    risks: [
+      {
+        risk: {
+          en: "Where who governs a territory is disputed, a census is read as a political act, and observers may decline to come.",
+          ru: "Там, где оспаривается, кто управляет территорией, перепись воспринимают как политический акт, и наблюдатели могут отказаться приехать.",
+        },
+        safeguard: {
+          en: "Publish the questionnaire, the instructions and a check of the count done after it, so the method can be judged even by those who did not attend.",
+          ru: "Опубликовать переписной лист, инструкции и результаты контрольной проверки после переписи, чтобы о методе могли судить и те, кто не присутствовал.",
+        },
+      },
+      SMALL_NUMBERS,
+    ],
+    companions: [
+      {
+        en: "The people present and the people who usually live there, side by side.",
+        ru: "Наличное и постоянное население рядом.",
+      },
+      {
+        en: "How people who also live elsewhere were counted.",
+        ru: "Как учитывали тех, кто живёт и в другом месте.",
+      },
+    ],
+  }),
+  topic({
+    key: "work.labour_force",
+    label: { en: "Who is without work", ru: "Кто остаётся без работы" },
+    question: {
+      en: "How many people want work and cannot find it, found by asking households, not by who registers?",
+      ru: "Сколько людей хотят работать и не могут найти работу — по опросу домохозяйств, а не по числу вставших на учёт?",
+    },
+    purposes: [
+      {
+        en: "Registration shows who applied for a benefit. Where registering brings little, almost nobody does, and the figure says nothing about work.",
+        ru: "Регистрация показывает, кто обратился за пособием. Там, где она мало что даёт, на учёт почти никто не встаёт, и показатель ничего не говорит о занятости.",
+      },
+      {
+        en: "To see who works informally, seasonally or outside the place, which reports from organisations cannot show.",
+        ru: "Чтобы увидеть неформальную, сезонную занятость и работу за пределами территории, которых не показывают отчёты организаций.",
+      },
+    ],
+    measured: {
+      key: "labour_force_survey",
+      label: {
+        en: "A survey of households on work, by the international definitions",
+        ru: "Обследование домохозяйств о занятости по международным определениям",
+      },
+    },
+    cautions: [
+      {
+        en: "A survey of a few hundred households has a wide margin of error; a small change between two years may be chance.",
+        ru: "У обследования нескольких сотен домохозяйств широкая погрешность; небольшое изменение между двумя годами может быть случайным.",
+      },
+    ],
+    risks: [SMALL_NUMBERS],
+    companions: [
+      {
+        en: "The margin of error, and the number of households asked.",
+        ru: "Погрешность и число опрошенных домохозяйств.",
+      },
+      {
+        en: "Work outside the place, shown apart.",
+        ru: "Работа за пределами территории — отдельной строкой.",
+      },
+    ],
+  }),
+  topic({
+    key: "health.life_expectancy",
+    label: { en: "How long people live", ru: "Сколько живут люди" },
+    question: {
+      en: "How many years can a newborn expect to live, for men and for women?",
+      ru: "Сколько лет может прожить новорождённый — отдельно для мужчин и для женщин?",
+    },
+    purposes: [
+      {
+        en: "It sums up health in one figure that compares across places of any size, which a count of deaths does not.",
+        ru: "Это один показатель, который обобщает состояние здоровья и сопоставим между территориями любого размера, в отличие от числа умерших.",
+      },
+      {
+        en: "To see whether health care and living conditions are getting better or worse over the years.",
+        ru: "Чтобы видеть, улучшаются или ухудшаются с годами медицинская помощь и условия жизни.",
+      },
+    ],
+    measured: {
+      key: "life_table",
+      label: {
+        en: "Life expectancy at birth, from a life table",
+        ru: "Ожидаемая продолжительность жизни при рождении по таблице смертности",
+      },
+    },
+    cautions: [
+      {
+        en: "It is only as good as the population it divides by: an estimate that is too high makes people seem to live longer.",
+        ru: "Показатель не точнее численности населения, на которую делят: завышенная оценка создаёт впечатление, что люди живут дольше.",
+      },
+    ],
+    risks: [SMALL_NUMBERS],
+    companions: [
+      { en: "The years joined, and the margin of error.", ru: "Объединённые годы и погрешность." },
+      {
+        en: "Deaths of residents outside the place, counted or not.",
+        ru: "Учтены ли смерти жителей за пределами территории.",
+      },
+    ],
+  }),
+];
+
+const line = (
+  topicKey: string,
+  variant: string,
+  status: "partial" | "not_collected",
+  summary: LocalizedText,
+  evidence: object[],
+  unread: string[],
+  collect: LocalizedText,
+  accompany: LocalizedText[],
+) => ({
+  topic: topicKey,
+  place: PLACE,
+  variant,
+  status,
+  office: OFFICE,
+  publisher: PUBLISHER,
+  summary,
+  unread,
+  evidence,
+  proposal: { collect, accompany, office: OFFICE, author: PROPOSED },
+});
+
+export const SO_COVERAGE = [
+  line(
+    "population.census",
+    "observed_census",
+    "partial",
+    {
+      en: "The authorities that administer the territory held a census in 2015 (53,532 people). The compendium calls the census the first source on the population and works out every later year from it. Georgia's statistics office says its own data have not covered the territory since 1994, so no second count exists to compare with.",
+      ru: "Власти, управляющие территорией, провели перепись в 2015 году (53 532 человека). В сборнике перепись названа первоисточником сведений о населении, и численность за каждый следующий год рассчитывается от неё. Статистическая служба Грузии сообщает, что её данные не охватывают территорию с 1994 года, поэтому второго подсчёта для сравнения нет.",
+    },
+    [
+      compendium(
+        "Первоисточником получения сведений о населении является Перепись населения",
+        "Национальный состав наличного населения по данным Переписи населения РЮО 2015 года",
+      ),
+      ...GEOSTAT_ON_THE_TERRITORY.evidence,
+    ],
+    [
+      "Whether observers from outside took part in the census of 2015 (the office's own pages on the census were not read for it)",
+      "When the next census is planned",
+    ],
+    {
+      en: "Hold the next census with observers invited from outside the office, and publish the questionnaire, the instructions to enumerators and a check of the count done afterwards.",
+      ru: "Провести следующую перепись с приглашёнными внешними наблюдателями и опубликовать переписной лист, инструкции переписчикам и результаты контрольной проверки после переписи.",
+    },
+    [
+      {
+        en: "The people present and the people who usually live there, side by side.",
+        ru: "Наличное и постоянное население рядом.",
+      },
+    ],
+  ),
+  line(
+    "work.labour_force",
+    "labour_force_survey",
+    "not_collected",
+    {
+      en: "The compendium defines employed and unemployed people the way a survey would, and describes no survey. Its table 2.3 calls 26,214 people unemployed (55.5%): a labour force of 47,251 less the 21,037 jobs that organisations report. Eleven people were registered as unemployed at the end of 2025.",
+      ru: "В сборнике занятые и безработные определены так, как в обследовании, но само обследование не описано. В таблице 2.3 безработными названы 26 214 человек (55,5%): рабочая сила в 47 251 человек минус 21 037 занятых по отчётам организаций. На конец 2025 года зарегистрировано 11 безработных.",
+    },
+    [
+      compendium(
+        "Основные показатели рынка труда",
+        "Уровень безработицы – отношение численности безработных к численности рабочей силы",
+      ),
+    ],
+    ["How the labour force of 47,251 was arrived at"],
+    {
+      en: "Add a few questions on work to the survey of households the office already runs (343 households in 2025): whether each adult worked for pay last week, looked for work, and whether the work was inside or outside the territory.",
+      ru: "Добавить несколько вопросов о занятости в обследование домохозяйств, которое Управление уже проводит (343 домохозяйства в 2025 году): работал ли каждый взрослый за плату на прошлой неделе, искал ли работу и где находится работа — на территории или за её пределами.",
+    },
+    [
+      {
+        en: "The margin of error, which is wide for a few hundred households.",
+        ru: "Погрешность, которая при нескольких сотнях домохозяйств велика.",
+      },
+    ],
+  ),
+  line(
+    "health.life_expectancy",
+    "life_table",
+    "not_collected",
+    {
+      en: "The compendium prints deaths by main classes of causes and death rates by age group for the year. It prints no life expectancy.",
+      ru: "В сборнике приведены смертность по основным классам причин смерти и возрастные коэффициенты смертности за год. Ожидаемая продолжительность жизни не приводится.",
+    },
+    [
+      compendium(
+        "Смертность населения по основным классам причин смерти",
+        "Возрастные коэффициенты смертности",
+      ),
+    ],
+    ["Whether the Ministry of Health publishes a life expectancy elsewhere"],
+    {
+      en: "Work out a short life table from what the office already prints (deaths by age and sex, population by age and sex), joining five years because a single year holds only 400 to 600 deaths.",
+      ru: "Рассчитать краткую таблицу смертности по тому, что Управление уже публикует (умершие по возрасту и полу, население по возрасту и полу), объединив пять лет, так как за один год умирает всего 400–600 человек.",
+    },
+    [
+      {
+        en: "That it rests on the population estimate, with that estimate's limits.",
+        ru: "Что расчёт опирается на оценку численности населения со всеми её ограничениями.",
+      },
+    ],
+  ),
+  line(
+    "prices.consumer_index",
+    "own_index",
+    "partial",
+    {
+      en: "The office records the actual prices of goods on sale and prints average prices of chosen foods, other goods and services, each with its change on the quarter before. It prints no index for a basket of them.",
+      ru: "Управление регистрирует фактические цены на товары в свободной продаже и приводит средние цены на отдельные продовольственные и непродовольственные товары и услуги с изменением к предыдущему кварталу. Индекс по корзине товаров не публикуется.",
+    },
+    [
+      compendium(
+        "Мониторингу и регистрации цен подлежат фактические потребительские цены на товары",
+        "Средние потребительские цены на отдельные виды",
+      ),
+    ],
+    ["How many shops and places the prices are collected in"],
+    {
+      en: "Weight the prices already collected by what the surveyed households spend on each kind of good, and publish the result as a quarterly index with its basket.",
+      ru: "Взвесить уже собираемые цены по тому, сколько обследуемые домохозяйства тратят на каждый вид товаров, и публиковать результат как квартальный индекс с указанием корзины.",
+    },
+    [
+      {
+        en: "What the basket holds and how each part is weighted.",
+        ru: "Что входит в корзину и каков вес каждой части.",
+      },
+    ],
+  ),
+  line(
+    "economy.real_gdp",
+    "price_adjusted",
+    "not_collected",
+    {
+      en: "GDP is printed at each year's prices only, and the office says it is an approximation by sources of income because it lacks the data for a full calculation. No figure with price changes taken out is printed.",
+      ru: "ВВП приводится только в ценах каждого года, и, по словам Управления, это приближённый расчёт по источникам образования доходов, так как данных для полного расчёта нет. Показатель с исключённым изменением цен не публикуется.",
+    },
+    [
+      compendium(
+        "нет необходимых статистических сведений для полного расчёта ВВП, применяется метод приближённого расчета (по источникам образования доходов)",
+      ),
+    ],
+    [],
+    {
+      en: "Once a price index exists, print the same approximation with price changes taken out beside the current-price figure, marked as experimental.",
+      ru: "Когда появится индекс цен, публиковать рядом с показателем в текущих ценах тот же приближённый расчёт с исключённым изменением цен, с пометкой «экспериментальный».",
+    },
+    [
+      {
+        en: "The unadjusted figure beside it, and the prices used.",
+        ru: "Рядом — показатель без поправки и использованные цены.",
+      },
+    ],
+  ),
+  line(
+    "income.living_conditions",
+    "household_survey",
+    "partial",
+    {
+      en: "The office surveys 343 households on their money income and spending and prints averages per person. It also sets a subsistence minimum (19,280 roubles a person in the fourth quarter of 2025). It prints neither the share of people below that minimum nor what households go without.",
+      ru: "Управление обследует 343 домохозяйства по денежным доходам и расходам и публикует средние на душу населения. Оно также определяет величину прожиточного минимума (19 280 рублей на душу населения в четвёртом квартале 2025 года). Доля людей с доходом ниже этого минимума и сведения о том, от чего домохозяйствам приходится отказываться, не публикуются.",
+    },
+    [compendium("по обследованию 343 домашних хозяйств", "Величина прожиточного минимума")],
+    ["How the 343 households are chosen"],
+    {
+      en: "From the same 343 households, print the share of people whose income is below the subsistence minimum, with its margin of error, and add the usual questions on what a household cannot afford.",
+      ru: "По тем же 343 домохозяйствам публиковать долю людей с доходом ниже прожиточного минимума с погрешностью и добавить стандартные вопросы о том, чего домохозяйство не может себе позволить.",
+    },
+    [
+      {
+        en: "Household size and the margin of error beside every figure.",
+        ru: "Размер домохозяйства и погрешность при каждой цифре.",
+      },
+    ],
+  ),
+];
