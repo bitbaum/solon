@@ -106,50 +106,55 @@ export default function PlaceHero({
   const under = ask && (line || facts.length > 0 || primary || secondary);
   return (
     <>
-      <section className={`dark relative flex overflow-hidden bg-surface-page ${height}`}>
-        {photo ? (
-          <Image
-            src={photoUrl(photo, 1920)}
-            alt={title}
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover"
-            style={{ objectPosition: photo.position ?? "center 40%" }}
-          />
-        ) : (
-          ask && (
-            <ThemedPhoto
-              photo={PHOTOS.earthAtNight}
-              alwaysDark
+      <section className={`relative flex overflow-hidden ${height}`}>
+        <div className="dark absolute inset-0 bg-surface-page">
+          {photo ? (
+            <Image
+              src={photoUrl(photo, 1920)}
+              alt={title}
+              fill
               priority
               sizes="100vw"
-              position="center 70%"
+              className="object-cover"
+              style={{ objectPosition: photo.position ?? "center 40%" }}
             />
-          )
-        )}
-        <div className="scrim-strong absolute inset-0" aria-hidden="true" />
+          ) : (
+            ask && (
+              <ThemedPhoto
+                photo={PHOTOS.earthAtNight}
+                alwaysDark
+                priority
+                sizes="100vw"
+                position="center 70%"
+              />
+            )
+          )}
+          <div className="scrim-strong absolute inset-0" aria-hidden="true" />
+        </div>
         <div className="section-shell relative flex w-full flex-col justify-between gap-16 pb-12 pt-6 md:pb-16">
-          <div className="flex items-center justify-between gap-4">
+          <div className="dark flex items-center justify-between gap-4">
             <div className="min-w-0">{trail}</div>
             <div className="shrink-0">{share}</div>
           </div>
           {ask ? (
             <div className="rise grid gap-12 lg:grid-cols-[minmax(0,1fr)_20rem] lg:items-end xl:gap-24">
+              {/* The box keeps the reader's own theme: an answer in it holds cards, fields and buttons. */}
               <div className="min-w-0 max-w-3xl">
-                <div className="kicker">{kicker}</div>
-                <h1
-                  className={`headline-caps mt-4 break-words text-fg-primary ${longName ? "text-3xl sm:text-5xl xl:text-7xl" : "text-5xl sm:text-6xl xl:text-8xl"}`}
-                >
-                  {title}
-                </h1>
-                <p className="headline mt-3 text-3xl text-fg-primary sm:text-4xl">{ask.title}</p>
+                <div className="dark">
+                  <div className="kicker">{kicker}</div>
+                  <h1
+                    className={`headline-caps mt-4 break-words text-fg-primary ${longName ? "text-3xl sm:text-5xl xl:text-7xl" : "text-5xl sm:text-6xl xl:text-8xl"}`}
+                  >
+                    {title}
+                  </h1>
+                  <p className="headline mt-3 text-3xl text-fg-primary sm:text-4xl">{ask.title}</p>
+                </div>
                 <div className="mt-7">{ask.box}</div>
               </div>
-              <div className="hidden lg:block">{ask.buttons}</div>
+              <div className="dark hidden lg:block">{ask.buttons}</div>
             </div>
           ) : (
-            <div>
+            <div className="dark">
               <div className="kicker">{kicker}</div>
               <h1 className="headline mt-3 max-w-4xl text-4xl text-fg-primary sm:text-5xl lg:text-7xl">
                 {title}
@@ -171,7 +176,7 @@ export default function PlaceHero({
         {photo && credit && (
           <a
             href={photo.page}
-            className="absolute bottom-2 right-3 max-w-[70%] truncate text-xs text-fg-tertiary hover:text-fg-secondary"
+            className="dark absolute bottom-2 right-3 max-w-[70%] truncate text-xs text-fg-tertiary hover:text-fg-secondary"
             rel="noopener noreferrer"
           >
             {credit}

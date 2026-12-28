@@ -11,6 +11,7 @@ import { useSolonModel, type AnsweredBy } from "@/components/chat/use-solon-mode
 import { Link, usePathname } from "@/i18n/navigation";
 import { pageKind } from "@/lib/assistant/page";
 import { assistantTransport, currentPage, type WithCards } from "./assistant-transport";
+import ReadyMessage from "@/components/government/ready-message";
 import DealingCards from "./dealing-cards";
 
 const TOOLS = [
@@ -112,11 +113,19 @@ export default function AssistantChat({
           // An answer arrives whole and is read from its first words.
           readFromQuestion: true,
           share: { title: brand.name },
+          // What can be pressed comes before what can be read.
+          renderBefore: (m) => {
+            const { cards, cardsFirst } = m as WithCards;
+            return cards && cardsFirst ? <DealingCards cards={cards} onFollow={onFollow} /> : null;
+          },
           renderFooter: (m) => {
-            const { cards } = m as WithCards;
+            const { cards, cardsFirst, ready, said } = m as WithCards;
             return (
               <>
-                {cards && cards.length > 0 && <DealingCards cards={cards} onFollow={onFollow} />}
+                {ready && <ReadyMessage ready={ready} said={said} />}
+                {cards && cards.length > 0 && !cardsFirst && (
+                  <DealingCards cards={cards} onFollow={onFollow} />
+                )}
                 {model.footer(m as AnsweredBy & { content?: string })}
               </>
             );

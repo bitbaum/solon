@@ -4024,7 +4024,8 @@
       "example": "Exemple : ai-je besoin d'un permis ?",
       "byHand": "Rédiger moi-même",
       "gaps": "Complétez les endroits marqués … avant de l'envoyer.",
-      "to": "À : nom et adresse, une ligne chacun"
+      "to": "À : nom et adresse, une ligne chacun",
+      "read": "Lire ou modifier la lettre"
     },
     "life": "Que se passe-t-il ?",
     "all": "Tout, étape par étape",
@@ -4375,6 +4376,32 @@
       },
       "view": "Ce qui est nécessaire et ce qui serait possible est notre avis. L’office peut voir les choses autrement.",
       "change": "Simplifier cela : le proposer"
+    },
+    "ready": {
+      "writing": "Rédaction en cours …",
+      "sign": "C’est prêt. La loi exige votre signature : imprimez, signez, postez.",
+      "gaps": "Complétez les endroits marqués … avant l’envoi.",
+      "name": "Votre nom",
+      "mail": "Envoyer par e-mail",
+      "share": "Envoyer autrement",
+      "copied": "Copié. Collez-le là où vous leur écrivez.",
+      "failed": "Cela n’a pas fonctionné. Veuillez réessayer.",
+      "isSent": "Je l’ai envoyé",
+      "sent": "Noté sur cet appareil. Sans nouvelles d’ici au {date}, relancez.",
+      "mine": "Voir mon dossier",
+      "change": "Modifier",
+      "for": {
+        "landlord": "Prêt pour votre bailleur",
+        "employer": "Prêt pour votre employeur",
+        "firm": "Prêt pour l’entreprise",
+        "office": "Prêt pour l’office"
+      },
+      "to": {
+        "landlord": "Bailleur",
+        "employer": "Employeur",
+        "firm": "Entreprise",
+        "office": "Office"
+      }
     }
   },
   "Certificates": {

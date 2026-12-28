@@ -90,6 +90,7 @@ export default async function TownPage({ params }: { params: Params }) {
           title: tp("need"),
           box: (
             <GovernmentFinder
+              onPhoto
               about={government ? placePath(government) : townHref(town)}
               examples={false}
             />

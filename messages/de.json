@@ -4024,7 +4024,8 @@
       "example": "Beispiel: Brauche ich das?",
       "byHand": "Selbst schreiben",
       "gaps": "Füllen Sie die Stellen mit … aus, bevor Sie den Brief schicken.",
-      "to": "An: Name und Adresse, je eine Zeile"
+      "to": "An: Name und Adresse, je eine Zeile",
+      "read": "Brief lesen oder ändern"
     },
     "life": "Was passiert gerade?",
     "all": "Alles Schritt für Schritt",
@@ -4375,6 +4376,32 @@
       },
       "view": "Was nötig ist und was möglich wäre, ist unsere Sicht. Das Amt sieht es vielleicht anders.",
       "change": "Das einfacher machen: vorschlagen"
+    },
+    "ready": {
+      "writing": "Wird für Sie geschrieben …",
+      "sign": "Bereit. Das Gesetz verlangt Ihre Unterschrift: drucken, unterschreiben, abschicken.",
+      "gaps": "Ergänzen Sie die Stellen mit …, bevor Sie es senden.",
+      "name": "Ihr Name",
+      "mail": "Per E-Mail senden",
+      "share": "Anders senden",
+      "copied": "Kopiert. Fügen Sie es dort ein, wo Sie schreiben.",
+      "failed": "Das hat nicht geklappt. Bitte versuchen Sie es noch einmal.",
+      "isSent": "Ich habe es gesendet",
+      "sent": "Auf diesem Gerät gemerkt. Hören Sie bis am {date} nichts, fragen Sie nach.",
+      "mine": "Meine Unterlagen ansehen",
+      "change": "Etwas ändern",
+      "for": {
+        "landlord": "Bereit für Ihren Vermieter",
+        "employer": "Bereit für Ihren Arbeitgeber",
+        "firm": "Bereit für die Firma",
+        "office": "Bereit für das Amt"
+      },
+      "to": {
+        "landlord": "Vermieter",
+        "employer": "Arbeitgeber",
+        "firm": "Firma",
+        "office": "Amt"
+      }
     }
   },
   "Certificates": {

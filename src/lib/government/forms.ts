@@ -6,7 +6,8 @@
  */
 import type { FormTarget } from "@bitbaum/ai-kit/forms";
 
-const HONEST = [
+/** What every form is told. */
+export const HONEST = [
   "The person may write in any language. Always write the fields in German as used in Switzerland: 'ss', never 'ß'.",
   "Use only what the person said. Never invent a fact, a date, a number or a rule of law. Where something needed is missing, write '…' in its place.",
 ];

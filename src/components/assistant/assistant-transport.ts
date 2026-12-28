@@ -10,6 +10,7 @@ import {
   type ThinkingStep,
 } from "@bitbaum/chatkit/react";
 import type { AssistantEvent, DealingCard } from "@/lib/assistant/events";
+import type { ReadyView } from "@/lib/government/ready-text";
 import { mayRead, PAGE_TEXT_CHARS, withoutLocale } from "@/lib/assistant/page";
 import { quietGuard } from "@/lib/chat/quiet-stream";
 
@@ -38,6 +39,11 @@ export interface AssistantWords {
 /** What an answer carries besides chatkit's own fields; kept with the message. */
 export interface WithCards {
   cards?: DealingCard[];
+  /** The message that settles it, finished, with what the reader said. */
+  ready?: ReadyView;
+  said?: string;
+  /** The buttons come before the text: somebody in danger reads the number first. */
+  cardsFirst?: boolean;
 }
 
 const clip = (text: string, n: number) =>
@@ -101,6 +107,8 @@ export function assistantTransport(
     let draft = "";
     let sources: { id: string; text: string; href?: string }[] = [];
     let cards: DealingCard[] = [];
+    let ready: ReadyView | undefined;
+    let cardsFirst = false;
     let served: { model?: string; by?: "own" | "plan" | "free" } = {};
     const show = (label: string) => {
       steps.push({ label });
@@ -110,7 +118,11 @@ export function assistantTransport(
       await readEventStream<AssistantEvent>(quietGuard(response.body, QUIET_MS), (event) => {
         if (event.type === "error")
           throw new ChatTurnError(event.kind === "picture" ? words.picture : words.failed);
-        if ("cards" in event) cards = event.cards;
+        if ("cards" in event) {
+          cards = event.cards;
+          cardsFirst = event.type !== "help";
+        }
+        if ("ready" in event) ready = event.ready;
         if (event.type === "step") show(words.step(event.step));
         if (event.type === "activity") show(words.tool(event.tool, event.detail));
         if (event.type === "sources") sources = event.sources;
@@ -156,7 +168,8 @@ export function assistantTransport(
       citations,
       thinking: { durationMs: Date.now() - started, steps },
       ...served,
-      ...(cards.length ? { cards } : {}),
+      ...(cards.length ? { cards, cardsFirst } : {}),
+      ...(ready ? { ready, said: turn.text } : {}),
     };
   };
 }

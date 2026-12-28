@@ -29,6 +29,14 @@ one to read for the detail. Fixes get the same weight as features.
   And it lists laws made under a law that is no longer in force, and laws that send people to an office that is gone,
   in Liechtenstein, Swiss federal law, the canton and the city of Zürich, each with the law's exact words.
   {#laws-that-disagree}
+- **Say it once, press once.** "My heating has been broken since Monday" on Zürich's or Vaduz's page is enough: the
+  finished message to the landlord is there, in German, with the article that gives you the right and a day to answer
+  by, and goes from your own mail or messenger. Twelve matters: repairs, noise next door, leaving a flat early, the
+  deposit, a work reference, unpaid wages, the reasons for a dismissal, what a company knows about you, Vaduz's proof
+  of residence, and, where the law asks for a signature, a payment order, a penalty order and a benefits decision.
+  The wording is fixed and checked; the free AI only puts in what you said, and without it your own words stand.
+  {#say-it-once}
+- In an answer, what can be pressed comes before what can be read.
 - **Every place opens with "What do you need?"** The page of every town, region and country now begins with its
   photograph (the Earth's where there is none), the question, a box to say or write it in, and buttons. Where a place's
   dealings are written out the buttons open them; elsewhere they ask the assistant. `/zurich` and `/vaduz` are the

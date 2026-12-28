@@ -4024,7 +4024,8 @@
       "example": "Example: do I need a permit?",
       "byHand": "Write it myself",
       "gaps": "Fill in the places marked … before you send it.",
-      "to": "To: name and address, one line each"
+      "to": "To: name and address, one line each",
+      "read": "Read or change the letter"
     },
     "life": "What is happening?",
     "all": "Everything, step by step",
@@ -4375,6 +4376,32 @@
       },
       "view": "What is needed and what could be is our view. The office may see it differently.",
       "change": "Make this simpler: propose it"
+    },
+    "ready": {
+      "writing": "Writing it for you …",
+      "sign": "Ready. The law asks for your signature: print, sign, post.",
+      "gaps": "Fill in the places marked … before you send it.",
+      "name": "Your name",
+      "mail": "Send by email",
+      "share": "Send another way",
+      "copied": "Copied. Paste it where you write to them.",
+      "failed": "That did not work. Please try again.",
+      "isSent": "I have sent it",
+      "sent": "Noted on this device. If you hear nothing by {date}, ask again.",
+      "mine": "See your file",
+      "change": "Change something",
+      "for": {
+        "landlord": "Ready to send to your landlord",
+        "employer": "Ready to send to your employer",
+        "firm": "Ready to send to the company",
+        "office": "Ready to send to the office"
+      },
+      "to": {
+        "landlord": "Landlord",
+        "employer": "Employer",
+        "firm": "Company",
+        "office": "Office"
+      }
     }
   },
   "Certificates": {

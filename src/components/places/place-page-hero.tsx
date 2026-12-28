@@ -73,6 +73,7 @@ export function placeHero({
         title: t("need"),
         box: (
           <GovernmentFinder
+            onPhoto
             about={government ? placePath(government) : undefined}
             examples={false}
           />

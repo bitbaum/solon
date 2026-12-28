@@ -1,3 +1,5 @@
+import type { ReadyView } from "@/lib/government/ready-text";
+
 /** A page where the thing asked about is done, shown under the answer. */
 export interface DealingCard {
   href: string;
@@ -16,6 +18,7 @@ export type AssistantEvent =
       model: string | null;
       by: "own" | "plan" | "free";
       cards: DealingCard[];
+      ready?: ReadyView;
     }
   /**
    * What the reader's own words name, in short, while a model still works on the exact question.
@@ -23,12 +26,12 @@ export type AssistantEvent =
    */
   | { type: "draft"; text: string }
   /** For someone in danger: whom to call, at once and without a model. Ends the turn. */
-  | { type: "help"; text: string; cards: DealingCard[] }
+  | { type: "help"; text: string; cards: DealingCard[]; ready?: ReadyView }
   /**
    * No model's answer passed the check: the dealing as its own page has it, word for word. `why`,
    * here and below, is what the check or the models said, so failures can be counted.
    */
-  | { type: "written"; text: string; cards: DealingCard[]; why: string }
+  | { type: "written"; text: string; cards: DealingCard[]; ready?: ReadyView; why: string }
   /** No model read the question either: the dealings its words come closest to. */
   | { type: "closest"; cards: DealingCard[]; why: string }
   /** No answer passed the check: the sources that bear on the question instead. */

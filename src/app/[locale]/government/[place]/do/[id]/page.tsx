@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import AssociationMaker from "@/components/government/association-maker";
 import { HelperList } from "@/components/government/help-list";
+import ReadyMessage from "@/components/government/ready-message";
 import OfficeLetter from "@/components/government/office-letter";
 import OfficeList from "@/components/government/office-list";
 import PermitCheck, { type PermitAnswer } from "@/components/government/permit-check";
@@ -26,6 +27,7 @@ import { askPath, CONFIRMS, confirmText } from "@/lib/certificates/confirm";
 import { EFFORT } from "@/lib/config/services/effort";
 import { STATE_NEEDED } from "@/lib/config/services/state-needed";
 import { lawLinks } from "@/lib/government/law-links";
+import { readyFor } from "@/lib/government/ready";
 import {
   eventPath,
   eventsWith,
@@ -72,6 +74,7 @@ export default async function ProcessPage({ params }: { params: Params }) {
   const stateNeeded = STATE_NEEDED[process.id];
   const effort = EFFORT[process.id];
   const confirm = CONFIRMS[process.id];
+  const ready = readyFor(process.id, government, locale);
   const tc = await getTranslations({ locale, namespace: "Confirm" });
   const [law, remedyLaw, stateLaw, effortLaw] = await Promise.all([
     lawLinks(process.law ?? []),
@@ -170,6 +173,15 @@ export default async function ProcessPage({ params }: { params: Params }) {
             <Link href={askPath(confirm)} className="btn-primary min-h-14 text-lg">
               {confirmText(confirm, locale).title}
             </Link>
+          </section>
+        )}
+        {ready && (
+          <section className="space-y-3" aria-labelledby="do-ready">
+            <h2 id="do-ready" className={heading}>
+              {ready.title}
+            </h2>
+            <p className="text-lg text-fg-primary">{ready.does}</p>
+            <ReadyMessage ready={ready} />
           </section>
         )}
         {start && (

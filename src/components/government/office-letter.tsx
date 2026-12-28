@@ -4,6 +4,7 @@
 import { useMemo, useState } from "react";
 import { useTranslations } from "next-intl";
 import { useAiForm } from "@bitbaum/ai-kit/react";
+import Disclosure from "@/components/ui/disclosure";
 import { LETTER_FORM } from "@/lib/government/forms";
 import { mailtoFor, officeLetter } from "@/lib/government/letter";
 import { readFile, saveWriter, today, useFileText } from "@/lib/government/my-file";
@@ -101,6 +102,29 @@ export default function OfficeLetter({
     </label>
   );
 
+  const words = (
+    <>
+      <label className="flex flex-col gap-1 text-sm text-fg-secondary">
+        {t("subject")}
+        <input
+          value={subject}
+          onChange={(e) => form.setValue("subject", e.target.value)}
+          maxLength={200}
+          className="field min-h-11"
+        />
+      </label>
+      <label className="flex flex-col gap-1 text-sm text-fg-secondary">
+        {t("text")}
+        <textarea
+          value={text}
+          onChange={(e) => form.setValue("text", e.target.value)}
+          rows={10}
+          maxLength={10_000}
+          className="field"
+        />
+      </label>
+    </>
+  );
   return (
     <div className="space-y-4" data-office-letter>
       {!ready && <SayIt form={form} filled={Boolean(text)} placeholder={t("example")} />}
@@ -127,25 +151,7 @@ export default function OfficeLetter({
               />
             </label>
           )}
-          <label className="flex flex-col gap-1 text-sm text-fg-secondary">
-            {t("subject")}
-            <input
-              value={subject}
-              onChange={(e) => form.setValue("subject", e.target.value)}
-              maxLength={200}
-              className="field min-h-11"
-            />
-          </label>
-          <label className="flex flex-col gap-1 text-sm text-fg-secondary">
-            {t("text")}
-            <textarea
-              value={text}
-              onChange={(e) => form.setValue("text", e.target.value)}
-              rows={10}
-              maxLength={10_000}
-              className="field"
-            />
-          </label>
+          {!ready && words}
           {text.includes("…") && <p className="text-sm text-fg-primary">{t("gaps")}</p>}
           <div className="grid gap-3 sm:grid-cols-2">
             {field("name", "name")}
@@ -192,6 +198,12 @@ export default function OfficeLetter({
           <p role="status" className="text-sm text-fg-primary">
             {said && t(said)}
           </p>
+          {/* A finished letter is there to be sent; reading and changing it is a choice. */}
+          {ready && (
+            <Disclosure title={t("read")} hint={subject} open={text.includes("…")}>
+              <div className="space-y-4">{words}</div>
+            </Disclosure>
+          )}
           <p className="text-xs text-fg-tertiary">{t("formal")}</p>
         </>
       )}
