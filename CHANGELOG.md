@@ -8,6 +8,7 @@ one to read for the detail. Fixes get the same weight as features.
 
 ### Fixed
 
+- Papers for a founding are kept on the device while you write them, so a closed page no longer loses them.
 - A need said plainly ("I'm hungry and have no money") is answered at once with who helps, when and where, instead of
   waiting for a model. Where somebody may be in danger the police's number comes first.
 - An answer about a rent increase, a move or a tax return offers the plan with the dates and letters, not only the page
@@ -27,6 +28,16 @@ one to read for the detail. Fixes get the same weight as features.
   extract, and in the assistant's answers. Such a confirmation is on no public list. {#confirm-each-other}
 - The front page opens on the Earth again, with the question and the box on the photograph, and shows six things people
   do among themselves without an office.
+- **Founding a business, made easy for everybody.** One short question at a time, each a tap, and "I don't know" is an
+  answer too. Nobody has to know a legal form: say who owns it, what could go wrong and what you can put in, and the
+  page says what fits (alone, a partnership, a GmbH, an AG or an association), why, what it costs, how long it takes
+  and whether your work needs a permit. Then one next step at a time. Every plan, moving house too, now works like
+  this. {#founding-made-easy}
+- **Every kind of founding has a way through.** A company as an owner, several owners, an AG with half its capital paid
+  in, nobody living in Switzerland, things instead of money, a business that runs already, a job beside it, no job, or
+  under 18: each gets its own steps, and where a notary has to write the papers, a message ready to send. New papers:
+  an AG's articles and board minutes, and a partnership's agreement and registration.
+- **An honest comparison** with EasyGov, paid services and Britain, with prices and where each is better.
 - **Found a company in Zürich.** "Starting a business" is now a plan: say what you want to start and when, and get
   your own steps with dates. For a GmbH it checks the name in the federal register, and writes the articles, the order
   to the notary, the registration, the report on the owners (law since 1 October 2026) and the address declaration.

@@ -4085,10 +4085,6 @@
       "note": "Les clauses suivent les art. 60 à 79 du Code civil. Les noms sont insérés sur votre appareil et ne sont pas envoyés. Pour une organisation d'utilité publique qui doit être exonérée d'impôt, ou qui a du personnel ou beaucoup d'argent, faites-les vérifier."
     },
     "company": {
-      "title": "Vérifier le nom, créer les papiers",
-      "titleSole": "Écrire l’inscription",
-      "lead": "Dites ce que fait l’entreprise et qui la fonde. Vous recevez tous les papiers en allemand, pour une fondation en argent seulement.",
-      "leadSole": "Il ne vous faut cela que pour le registre du commerce. Dites ce que vous faites, et l’inscription est écrite pour vous.",
       "example": "Exemple : Nordlicht, nous créons des sites pour des restaurants",
       "exampleSole": "Exemple : je répare des vélos à Wiedikon",
       "name": "Nom de l’entreprise",
@@ -4101,13 +4097,11 @@
       "close": "Pas pris à la lettre près, mais ceux-ci sont proches. Le registre peut refuser un nom trop semblable.",
       "checkFailed": "Le registre ne répond pas en ce moment. Réessayez dans un instant.",
       "purpose": "Ce qu’elle fait, en allemand",
-      "purposeHint": "Assez large pour la suite : tout changement repasse par un notaire.",
-      "where": "Où elle se trouve",
+      "purposeHint": "Assez large pour la suite : le modifier plus tard coûte de nouveau un notaire.",
       "seat": "Commune",
       "street": "Rue et numéro",
       "town": "Code postal et localité",
-      "careOf": "À l’adresse d’un tiers : chez qui ?",
-      "careOfHint": "Laissez vide si l’adresse est la vôtre.",
+      "careOf": "À qui est cette adresse ?",
       "founder": "Fondateur ou fondatrice {number}",
       "owner": "Titulaire",
       "person": "Prénom et nom, comme dans le passeport",
@@ -4123,26 +4117,28 @@
       "remove": "Retirer",
       "add": "Ajouter une personne",
       "capital": "Versé ensemble : CHF {sum}. La loi demande au moins CHF {least}.",
-      "jointly": "Deux gérants signent toujours ensemble",
+      "jointly": "Toujours à deux",
       "noAudit": "Pas de révision : dix postes à plein temps au plus, et tous sont d’accord",
       "bank": "Banque où se trouve le capital",
       "bankHint": "Laissez vide si vous ne le savez pas encore.",
       "missing": "Il manque encore",
       "ready": "Tout y est. Lisez chaque papier avant de l’utiliser.",
       "failed": "Le fichier n’a pas pu être créé. Réessayez.",
-      "note": "Pour une fondation simple : des personnes, de l’argent seulement, des parts égales en droits. Le notaire vérifie tout et peut prendre son propre acte. Droits spéciaux, brevets ou objets au lieu d’argent, ou commerce de terrains : demandez d’abord au notaire. Noms, dates de naissance et adresses restent sur cet appareil.",
+      "note": "Pour une fondation en argent seulement, avec des parts égales en droits. Le notaire vérifie tout et utilise peut-être son propre acte. Pour des droits spéciaux ou des biens au lieu d'argent, demandez d'abord au notaire.",
       "noteSole": "La signature doit être légalisée : par un notaire, un Gemeindeammannamt ou au guichet du registre. Votre nom et votre adresse restent sur cet appareil.",
       "gap": {
         "name": "Le nom de l’entreprise",
         "surname": "Un nom avec votre nom de famille",
         "purpose": "Ce qu’elle fait",
         "address": "Commune, rue, code postal et localité",
-        "people": "Nom, origine et domicile de chacun, et pour une GmbH la date de naissance",
+        "people": "Nom, origine et domicile de chacun, et la date de naissance pour une Sàrl ou une SA",
         "shares": "Un montant par personne, par tranches de CHF 100",
-        "capital": "Au moins CHF 20’000 ensemble",
+        "capital": "Au moins CHF {least} ensemble",
         "manager": "Quelqu’un qui dirige l’entreprise",
         "resident": "Un gérant qui habite en Suisse",
-        "two": "Un deuxième gérant, si deux signent ensemble"
+        "two": "Un deuxième gérant, si deux signent ensemble",
+        "pair": "Une deuxième personne : il en faut deux",
+        "from": "Le jour où vous commencez ensemble"
       },
       "paper": {
         "statutes": {
@@ -4168,18 +4164,84 @@
         "sole": {
           "use": "À signer au guichet, ou faites d’abord légaliser la signature.",
           "get": "Télécharger l’inscription"
+        },
+        "minutes": {
+          "use": "Le conseil d'administration le signe après le rendez-vous chez le notaire. Le registre le demande.",
+          "get": "Télécharger le procès-verbal du conseil"
+        },
+        "agreement": {
+          "use": "Pour vous : qui apporte quoi, qui décide, et comment l'un de vous peut partir.",
+          "get": "Télécharger le contrat"
+        },
+        "partners": {
+          "use": "Signez tous au guichet, ou faites légaliser les signatures avant.",
+          "get": "Télécharger l'inscription"
         }
-      }
+      },
+      "screen": {
+        "idea": {
+          "title": "Que fera l'entreprise ?",
+          "sole": "Que faites-vous ?"
+        },
+        "name": {
+          "title": "Comment s'appelle-t-elle ?",
+          "sole": "Comment s'appelle votre entreprise ?"
+        },
+        "where": {
+          "title": "Où se trouve-t-elle ?",
+          "sole": "D'où travaillez-vous ?"
+        },
+        "people": {
+          "title": "Qui la fonde ?",
+          "sole": "Qui êtes-vous ?"
+        },
+        "rules": {
+          "title": "Qui peut signer ?",
+          "sole": "Qui peut signer ?"
+        },
+        "papers": {
+          "title": "Vos documents",
+          "sole": "Votre inscription"
+        }
+      },
+      "purposeHintFree": "En quelques mots. Modifiable plus tard contre un petit émolument.",
+      "elsewhere": "C'est l'adresse de quelqu'un d'autre",
+      "homeHint": "La commune ; à l'étranger, la ville et le pays",
+      "isFirm": "Ce propriétaire est une société, pas une personne",
+      "firmName": "Nom de cette société, comme au registre",
+      "uid": "Son numéro au registre",
+      "uidHint": "Suisse : l'IDE, CHE-123.456.789. Autres : le numéro dans leur propre registre.",
+      "firmHome": "Son siège ; à l'étranger, avec le pays",
+      "brings": "Apporte, en francs",
+      "bringsHint": "Laisser vide si c'est du travail, pas de l'argent.",
+      "runsAg": "Siège au conseil d'administration et signe",
+      "alike": "Tout le monde paie autant",
+      "signAlone": "Chacun peut signer seul",
+      "signAloneWhy": "Rapide. Bien si vous êtes seul ou en pleine confiance.",
+      "jointlyWhy": "Plus sûr. Personne ne peut engager la société seul.",
+      "half": "Verser la moitié maintenant, le reste plus tard",
+      "paidNow": "À verser maintenant : CHF {sum}.",
+      "from": "Quand commencez-vous ensemble ?",
+      "kept": "Ce que vous tapez reste sur cet appareil, pour continuer plus tard. Seule la phrase que vous dites va à une IA.",
+      "clear": "Effacer ce que j'ai tapé",
+      "behind": "L'annonce des propriétaires n'en fait pas partie : un propriétaire est une société ou ne figure pas au registre. Annoncez sur EasyGov, dans le mois qui suit l'inscription, qui est derrière. Votre plan contient cette étape.",
+      "notePartners": "Le contrat vaut entre vous et ne va à aucun office. Lisez-le ensemble et changez ce qui ne convient pas. Tout le monde signe les deux documents ; les signatures sur l'inscription doivent être légalisées ou faites au guichet du registre.",
+      "papersFor": {
+        "sole": "L'inscription de votre entreprise individuelle",
+        "partners": "Les documents de votre société en nom collectif",
+        "company": "Les documents de votre Sàrl",
+        "ag": "Les documents de votre SA"
+      },
+      "papersLead": "Quelques questions courtes, puis vous pouvez les télécharger.",
+      "toPlan": "Retour à mes étapes"
     },
     "askNote": "Écrivez comme vous le diriez, dans n'importe quelle langue, dites-le à voix haute, ou photographiez une lettre. Une IA gratuite le lit et répond à partir de ces pages. Laissez de côté les noms et les numéros que vous préférez ne pas partager.",
     "browseHint": "Tout ce que la ville elle-même accepte en ligne, par sujet",
     "plan": {
       "yours": "Vos réponses",
       "change": "Modifier : « c'est le 5 mars, pas le 1er »",
-      "steps": "Vos démarches",
-      "next": "Prochaine étape : {step}.",
+      "steps": "Ensuite",
       "progress": "{done} sur {all} faites",
-      "open": "Pour votre liste exacte, répondez encore : {questions}",
       "by": "Jusqu'au {date}",
       "from": "Dès le {date}",
       "between": "Du {from} au {by}",
@@ -4199,7 +4261,27 @@
       "copy": "Copier",
       "copied": "Copié",
       "onDevice": "Vos réponses restent sur cet appareil. Rien n'est envoyé d'ici à un office : vous vérifiez tout et l'envoyez vous-même.",
-      "restart": "Recommencer"
+      "restart": "Recommencer",
+      "place": "Question {at} sur {of}",
+      "back": "Retour",
+      "go": "Suivant",
+      "unsure": "Je ne sais pas, continuer",
+      "say": "Ou tout dire en une phrase",
+      "toSteps": "Passer les questions et voir les étapes",
+      "others": "Choisir autre chose",
+      "nextStep": "À faire maintenant",
+      "allDone": "Tout est fait.",
+      "yoursHint": "Les revoir ou les changer",
+      "unanswered": "Sans réponse",
+      "edit": "Changer",
+      "editWith": "Changer : {question}",
+      "undone": "Pas encore fait",
+      "undoneWith": "Pas encore fait : {step}",
+      "write": "Rédiger les documents",
+      "see": "Voir comment faire",
+      "ways": "Les autres solutions, comparées",
+      "waysHint": "Leur prix, et quand elles valent mieux",
+      "simplerLaw": "Proposer une loi plus simple"
     },
     "most": "Ce que la plupart viennent faire",
     "help": {

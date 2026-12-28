@@ -41,11 +41,23 @@ export interface EventStep {
   bring?: readonly TaskText[];
   links?: readonly TaskLink[];
   letter?: StepLetter;
+  /** The papers written here for it (components/government/company-maker.tsx). */
+  papers?: PaperKind;
 }
+/** What the papers are for: a business of one's own, a partnership, a GmbH or an AG. */
+export const PAPER_KINDS = ["sole", "partners", "company", "ag"] as const;
+export type PaperKind = (typeof PAPER_KINDS)[number];
+
+/** By question, the answers that count; every question named has to be met. */
+export type Condition = Readonly<Record<string, readonly string[]>>;
 
 export interface PlanQuestion {
   id: string;
   ask: TaskText;
+  /** One line under it, for who does not know what is meant. */
+  hint?: TaskText;
+  /** Asked only where the answers so far do not rule it out. */
+  if?: Condition;
   /** Whether several answers can be true at once. */
   several?: boolean;
   /** `means`: what a model must know to choose it, where the label leaves room for a mistake. */
@@ -59,6 +71,29 @@ export interface PlanAsk {
   /** What someone might say, in one sentence. */
   example: TaskText;
   questions: readonly PlanQuestion[];
+  /**
+   * What the answers lead to, so nobody has to know it: the first rule that is
+   * met names the option, and says why. Its `id` is an answer like any other,
+   * so steps depend on it, and the reader may choose another option.
+   */
+  choice?: {
+    id: string;
+    title: TaskText;
+    options: readonly { id: string; label: TaskText; gist: TaskText; means?: string }[];
+    rules: readonly { option: string; if: Condition; why: TaskText }[];
+  };
+}
+/** A line that sums the plan up (what it costs, how long it takes): the first that is met. */
+export interface PlanFact {
+  label: TaskText;
+  of: readonly { if: Condition; text: TaskText }[];
+}
+/** Another way to the same end, compared fairly: where it is better is said. */
+export interface OtherWay {
+  name: TaskText;
+  cost: TaskText;
+  text: TaskText;
+  link?: TaskLink;
 }
 
 export interface LifeEvent {
@@ -67,6 +102,9 @@ export interface LifeEvent {
   lead: TaskText;
   steps: readonly EventStep[];
   plan?: PlanAsk;
+  facts?: readonly PlanFact[];
+  /** This way first, then the others. */
+  ways?: readonly OtherWay[];
   /** The dealings this plan takes a person through: an answer that names one offers the plan first. */
   answers?: readonly string[];
   /** The dealings it helps with in part, and is offered after. */

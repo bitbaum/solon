@@ -5,7 +5,7 @@
  * the reader is in, so the way back leads to where they came from.
  */
 import { GOVERNMENTS, type Government } from "@/lib/config/services/governments";
-import type { LifeEvent } from "@/lib/config/services/life-event";
+import type { LifeEvent, PaperKind } from "@/lib/config/services/life-event";
 import type { Process, Topic } from "@/lib/config/services/process";
 import { textIn } from "@/lib/config/services/types";
 import { TOPICS } from "@/lib/config/services/zurich/processes";
@@ -63,6 +63,9 @@ export const eventById = (government: Government, id: string): LifeEvent | null 
   eventsOf(government).find((e) => e.id === id) ?? null;
 export const eventPath = (government: Government, id: string) =>
   `${placePath(government)}/life/${id}`;
+/** The page that writes the papers a kind of business needs. */
+export const papersPath = (government: Government, kind: PaperKind) =>
+  `${placePath(government)}/papers/${kind}`;
 /** The life events a process is a step of, so a reader sees what else belongs to it. */
 export const eventsWith = (government: Government, id: string): LifeEvent[] =>
   eventsOf(government).filter((e) => e.steps.some((s) => s.process === id));

@@ -84,13 +84,22 @@ describe("life events", () => {
     for (const [g, event] of EVERY) {
       const named = event.steps.map((s) => s.id ?? s.process);
       if (event.plan) expect(new Set(named).size, `${g.id}/${event.id}`).toBe(named.length);
-      const options = (event.plan?.questions ?? []).flatMap((q) =>
+      const plan = event.plan;
+      const choice = plan?.choice ? [plan.choice] : [];
+      const options = [...(plan?.questions ?? []), ...choice].flatMap((q) =>
         q.options.map((o) => `${q.id}=${o.id}`),
       );
-      const used = event.steps.flatMap((s) =>
+      const used = [
+        ...event.steps,
+        ...(plan?.questions ?? []),
+        ...choice.flatMap((c) => c.rules),
+        ...(event.facts ?? []).flatMap((f) => f.of),
+      ].flatMap((s) =>
         Object.entries(s.if ?? {}).flatMap(([q, wanted]) => wanted.map((o) => `${q}=${o}`)),
       );
       expect(used.filter((u) => !options.includes(u))).toEqual([]);
+      for (const c of choice)
+        expect(c.rules.filter((r) => !c.options.some((o) => o.id === r.option))).toEqual([]);
       for (const q of event.plan?.questions ?? [])
         expect(
           used.some((u) => u.startsWith(`${q.id}=`)),

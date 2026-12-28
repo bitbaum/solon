@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import LifePlan from "@/components/government/life-plan";
 import { BackToAll } from "@/components/government/process-list";
+import OtherWays from "@/components/government/other-ways";
 import PageLayout from "@/components/ui/page-layout";
 import { Link } from "@/i18n/navigation";
 import { toLocale } from "@/i18n/routing";
@@ -77,6 +78,7 @@ export default async function LifeEventPage({ params }: { params: Params }) {
             })}
           </ol>
         )}
+        {event.ways && <OtherWays ways={event.ways} locale={locale} />}
         <p className="text-xs text-fg-tertiary">{t("notOfficialShort")}</p>
       </div>
     </PageLayout>
