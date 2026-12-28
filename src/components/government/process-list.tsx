@@ -2,7 +2,7 @@ import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import type { EventView, TaskView } from "@/lib/government/governments";
 
-/** Processes as rows, each opening its own page: who decides it, how long and how much. */
+/** Processes as rows, each opening its own page: how long and how much. */
 export function ProcessList({ tasks }: { tasks: readonly TaskView[] }) {
   return (
     <ul className="divide-y divide-subtle border-y border-subtle">
@@ -16,9 +16,11 @@ export function ProcessList({ tasks }: { tasks: readonly TaskView[] }) {
               <span className="block font-semibold text-fg-primary group-hover:underline">
                 {task.title}
               </span>
-              <span className="block text-sm text-fg-secondary">
-                {[task.by, task.time, task.fee].filter(Boolean).join(" · ")}
-              </span>
+              {(task.time || task.fee) && (
+                <span className="block text-sm text-fg-secondary">
+                  {[task.time, task.fee].filter(Boolean).join(" · ")}
+                </span>
+              )}
             </span>
             <span aria-hidden="true" className="text-fg-tertiary">
               →

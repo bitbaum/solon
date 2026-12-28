@@ -26,6 +26,15 @@ import {
   processPath,
   type Government,
 } from "@/lib/government/governments";
+import {
+  dealingsFor as dealingsForNeed,
+  helperView,
+  helpPath,
+  needIn,
+  needsOf,
+  needsSaid,
+  type NeedOf,
+} from "@/lib/government/help";
 import { officeBySlug, officePath, processesOf } from "@/lib/government/offices";
 import { PAGE_CHANGED, pageChanged } from "@/lib/government/watch";
 import type { ToolResult } from "@/lib/statistics/research";
@@ -85,8 +94,31 @@ const officesTool = (government: Government) => ({
   },
 });
 
+const helpersTool = (government: Government) => ({
+  type: "function" as const,
+  function: {
+    name: "helpers",
+    description: `Associations, churches, foundations and shelters in ${government.place.en} that help beside the authorities, often at once and free: what they do, who may come, when, where, phone. Use it, together with dealings, whenever someone is short of money or in need. The needs:\n${needsOf(
+      government,
+    )
+      .map(({ need }) => `${need.id}: ${need.title.en}`)
+      .join("\n")}`,
+    parameters: {
+      type: "object",
+      properties: {
+        needs: {
+          type: "array",
+          items: { type: "string", enum: needsOf(government).map(({ need }) => need.id) },
+        },
+      },
+      required: ["needs"],
+    },
+  },
+});
+
 export const governmentTools = (government: Government) => [
   dealingsTool(government),
+  helpersTool(government),
   officesTool(government),
 ];
 
@@ -188,6 +220,44 @@ export function dealingSources(
   ];
 }
 
+/** Who helps with a need, each as they say it themselves. */
+const needSources = (n: NeedOf, locale: Locale, government: Government): KnownSource[] =>
+  pieces(
+    `${textIn(n.need.title, locale)}, who helps beside the authorities`,
+    n.helpers.map((helper) => {
+      const h = helperView(helper, locale);
+      return `${[
+        `${h.name}${h.official ? " (a public service)" : ""}: ${h.does}`,
+        h.terms,
+        h.when,
+        h.where && `Where: ${h.where}.`,
+        h.phone && `Phone: ${h.phone}.`,
+        h.changed && "Its page has changed since; check there first.",
+      ]
+        .filter(Boolean)
+        .join(" ")}`;
+    }),
+    helpPath(government, n.need.id),
+  );
+/** The help a person's own words ask for, in hand before any model thinks. */
+export const helpSaid = (question: string, locale: Locale, government: Government): KnownSource[] =>
+  needsSaid(government, question)
+    .slice(0, 2)
+    .flatMap((n) => needSources(n, locale, government));
+/** The way to it, shown with the answer. */
+export const helpCards = (
+  question: string,
+  locale: Locale,
+  government: Government,
+): DealingCard[] =>
+  needsSaid(government, question)
+    .slice(0, 2)
+    .map((n) => ({
+      href: helpPath(government, n.need.id),
+      title: textIn(n.need.title, locale),
+      detail: n.helpers.map((h) => h.name).join(" · "),
+    }));
+
 const officeSource = (slug: string): KnownSource[] => {
   const office = officeBySlug(slug);
   if (!office) return [];
@@ -215,6 +285,10 @@ export function governmentPage(path: string, locale: Locale, asked = ""): KnownS
   if (!government) return null;
   const [kind, id] = path.split("/").slice(3);
   if (!kind) return []; // the page lists everything, and so does the tool
+  if (kind === "help") {
+    const need = id ? needIn(government, id) : null;
+    return need ? needSources(need, locale, government) : [];
+  }
   if (kind === "do" && id) {
     const process = processIn(government, id);
     return process ? dealingSources(process, locale, government, permitsIn(asked)) : [];
@@ -255,7 +329,13 @@ export const likelyDealings = (
 ): KnownSource[] => {
   const shared = closestProcesses(question, government, 12, 0);
   const found = new Set(dealingsFor(government, question).map((p) => p.id));
-  if (!shared.some((id) => found.has(id))) return [];
+  if (!shared.some((id) => found.has(id))) {
+    if (shared.length) return [];
+    // "I'm hungry" shares no word with a dealing, but it names a need.
+    const need = needsSaid(government, question)[0]?.need;
+    const process = need && dealingsForNeed(government, need)[0];
+    return process ? dealingSources(process, locale, government, permitsIn(question)) : [];
+  }
   return shared
     .filter((id, i) => i === 0 || found.has(id))
     .slice(0, 3)
@@ -362,6 +442,16 @@ export function runGovernmentTool(
         ? `${chosen.length} dealings read`
         : "no such dealing; use the ids of the list, or offices",
       sources: chosen.flatMap((p) => dealingSources(p, locale, government, permitsIn(asked))),
+    };
+  }
+  if (name === "helpers") {
+    const wanted = [args.needs].flat().flatMap((v) => String(v ?? "").split(/[\s,]+/));
+    const chosen = needsOf(government)
+      .filter(({ need }) => wanted.includes(need.id))
+      .slice(0, 3);
+    return {
+      summary: chosen.length ? "read who helps" : "no such need; use the ids of the list",
+      sources: chosen.flatMap((n) => needSources(n, locale, government)),
     };
   }
   if (name === "offices") {

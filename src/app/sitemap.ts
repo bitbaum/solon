@@ -9,6 +9,7 @@ import {
   placePath,
   processPath,
 } from "@/lib/government/governments";
+import { helpPath, needsOf } from "@/lib/government/help";
 import { officePath, ZURICH_OFFICES } from "@/lib/government/offices";
 import { SITE } from "@/lib/law/site";
 
@@ -37,6 +38,8 @@ export default async function sitemap(props: {
       { url: `${SITE}/government` },
       ...GOVERNMENTS.flatMap((g) => [
         placePath(g),
+        helpPath(g),
+        ...needsOf(g).map(({ need }) => helpPath(g, need.id)),
         ...eventsOf(g).map((e) => eventPath(g, e.id)),
         // Each dealing once, under the level that decides it.
         ...g.processes.map((p) => processPath(p.id)),

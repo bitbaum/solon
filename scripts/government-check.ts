@@ -21,6 +21,7 @@ import {
   type Watch,
   type Watched,
 } from "@/lib/government/watch";
+import { HELPERS } from "@/lib/government/help";
 import { readable } from "@/lib/government/watch-page";
 import { pageText } from "@/lib/statistics/verify-sources";
 import { askSilentSitesAgain, publicPage, SilentSite } from "./lib/public-page";
@@ -69,7 +70,7 @@ async function read(url: string): Promise<Page> {
 async function main(): Promise<number> {
   const args = process.argv.slice(2);
   const only = args.includes("--only") ? args[args.indexOf("--only") + 1]?.split(",") : undefined;
-  const dealings = GOVERNMENTS.flatMap((g) => g.processes);
+  const dealings = [...GOVERNMENTS.flatMap((g) => g.processes), ...HELPERS];
   const site = args.includes("--site") ? args[args.indexOf("--site") + 1] : undefined;
   const hostOf = (url: string) => new URL(url).host;
   const chosen = dealings.filter(

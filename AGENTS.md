@@ -345,6 +345,9 @@ a native speaker; their essays stay pending, as for every language.
   languages of the place itself.
 - A life event becomes the reader's own dated plan by giving it a `plan` and its steps `if` and `due`
   (`config/services/life-event.ts`); a new commune adds steps as data and no code (Vaduz: `liechtenstein/vaduz.ts`).
+- Who helps beside the authorities is `src/lib/config/services/help.ts`: needs (each with the dealings that answer
+  it), organisations per government, and what most people come for. Another place is a list of its own
+  organisations there, each fact from its own page; the weekly check reads those pages too.
 - `data/government/watch.json` says which offices' pages no longer state what a dealing does (`lost`, `gone`);
   a weekly job fills it, and the dealing's own page warns its reader. Before other work on `/government`, read
   those sources again, correct the texts, then `pnpm run government:check --only <ids>`. Still right but worded

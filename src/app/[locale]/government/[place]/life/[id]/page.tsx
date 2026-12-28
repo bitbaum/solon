@@ -39,7 +39,7 @@ export default async function LifeEventPage({ params }: { params: Params }) {
   const t = await getTranslations({ locale, namespace: "Government" });
   return (
     <PageLayout
-      kicker={t("title", { place: name })}
+      kicker={name}
       title={textIn(event.title, locale)}
       description={textIn(event.lead, locale)}
     >

@@ -3838,8 +3838,8 @@
     "busy": "Die kostenlose KI ist gerade ausgelastet. Die offiziellen Wege stehen unten. Versuchen Sie es in einer Minute noch einmal oder nutzen Sie Ihren eigenen KI-Schlüssel."
   },
   "Government": {
-    "title": "{place}: alle Behörden an einem Ort",
-    "lead": "Sagen Sie, was Sie brauchen oder was gerade passiert. Sie erhalten jeden Schritt, das Formular und die Stelle.",
+    "title": "{place}: Was brauchen Sie?",
+    "lead": "Sagen Sie es in eigenen Worten. Sie bekommen die Schritte, das Formular und die richtige Stelle, egal wer zuständig ist, und wer sonst noch hilft.",
     "ask": "Was brauchen Sie von den Behörden?",
     "example": "Zum Beispiel: Ich will Auto fahren lernen",
     "examples": {
@@ -3847,7 +3847,8 @@
       "rent": "Meine Miete wurde erhöht",
       "driving": "Ich will Auto fahren lernen",
       "job": "Ich habe meine Stelle verloren",
-      "letter": "Ich habe einen Brief bekommen, den ich nicht verstehe"
+      "letter": "Ich habe einen Brief bekommen, den ich nicht verstehe",
+      "food": "Ich habe kein Geld für Essen"
     },
     "failed": "Die Suche hat nicht geklappt. Bitte versuchen Sie es in einer Minute noch einmal.",
     "services": "Online bei der Stadt erledigen",
@@ -4044,6 +4045,16 @@
       "copied": "Kopiert",
       "onDevice": "Ihre Antworten bleiben auf diesem Gerät. Von hier geht nichts an ein Amt: Sie prüfen alles und senden es selbst.",
       "restart": "Neu beginnen"
-    }
+    },
+    "most": "Was die meisten brauchen",
+    "help": {
+      "title": "Sofort Hilfe, auch von anderen",
+      "lead": "Vereine, Kirchen und Stiftungen, die helfen, wo es kein Amt tut, oder schneller, zusammen mit dem, was Ihnen von den Behörden zusteht.",
+      "beside": "Wer sonst noch hilft",
+      "official": "Von den Behörden",
+      "changed": "Die Website wurde geändert, seit wir sie gelesen haben. Bitte zuerst dort nachsehen.",
+      "note": "Von der Website jeder Organisation, gelesen am {date}. Diese Seite gehört zu keiner von ihnen. Schauen Sie vor dem Weg dort nach: An Feiertagen gelten andere Zeiten. Stimmt etwas nicht oder fehlt etwas? Schreiben Sie an"
+    },
+    "elsewhere": "Wohnen Sie anderswo?"
   }
 }

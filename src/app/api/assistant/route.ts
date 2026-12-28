@@ -8,6 +8,8 @@ import {
   closestDealings,
   dealingCards,
   governmentTools,
+  helpCards,
+  helpSaid,
   inCrisis,
   inShort,
   likelyDealings,
@@ -108,6 +110,8 @@ export async function POST(req: Request) {
   const at = governmentAt(page.path);
   const onPage = at !== null;
   const onMainPage = at !== null && page.path === placePath(at);
+  /** Who helps beside the authorities, where the reader's words ask for it. */
+  const help = onPage ? helpCards(question, locale, government) : [];
   const pictures = attachments.flatMap((a) => (a.kind === "image" ? [a] : []));
   const files = attachments.flatMap((a) => (a.kind === "text" ? [a.content] : []));
 
@@ -119,8 +123,8 @@ export async function POST(req: Request) {
           const named = onPage ? likelyDealings(question, locale, government) : [];
           // Someone who wants to die, or is being hurt, does not wait for a model.
           if (inCrisis(question) || (onPage && !attachments.length)) {
-            const help = urgent(question, locale, government);
-            const written = help.length ? writtenOut([...help, ...named], locale, []) : null;
+            const danger = urgent(question, locale, government);
+            const written = danger.length ? writtenOut([...danger, ...named], locale, []) : null;
             if (written) {
               emit({ type: "help", ...written });
               return;
@@ -173,6 +177,7 @@ export async function POST(req: Request) {
               textPieces(content).map((text) => ({ text: `In the reader's file: ${text}` })),
             ),
             ...urgent(question, locale, government),
+            ...(onPage ? helpSaid(question, locale, government) : []),
             // Checked rules on residence permits, so no model has to conclude one.
             ...permitGuide(asked).map(({ text, title, url }) => ({
               text: `${title}: ${text}`,
@@ -316,7 +321,7 @@ export async function POST(req: Request) {
               text: answer.text,
               model: answer.model,
               by,
-              cards: dealingCards(sources, answer.cited, locale),
+              cards: [...help, ...dealingCards(sources, answer.cited, locale)],
             });
             return;
           }
@@ -325,8 +330,8 @@ export async function POST(req: Request) {
           if (plain) {
             emit(
               guessed.length
-                ? { type: "closest", cards: plain.cards, why }
-                : { type: "written", ...plain, why },
+                ? { type: "closest", cards: [...help, ...plain.cards], why }
+                : { type: "written", ...plain, cards: [...help, ...plain.cards], why },
             );
             return;
           }

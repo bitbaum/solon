@@ -32,8 +32,8 @@ describe("the processes written out", () => {
     const ids = PROCESSES.map((p) => p.id);
     expect(new Set(ids).size).toBe(ids.length);
     expect(ids.length).toBeGreaterThanOrEqual(110);
-    // /do, /life and /mine are pages beside /[slug].
-    expect(["do", "life", "mine"].filter((slug) => officeBySlug(slug))).toEqual([]);
+    // /do, /life, /help and /mine are pages beside /[slug].
+    expect(["do", "life", "help", "mine"].filter((slug) => officeBySlug(slug))).toEqual([]);
   });
 
   it.each(PROCESSES.map((p) => [p.id, p] as const))("%s is whole, in both languages", (_, p) => {

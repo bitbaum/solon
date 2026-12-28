@@ -1,8 +1,8 @@
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import PlaceSwitch from "@/components/government/place-switch";
 import FileLink from "@/components/government/file-link";
 import GovernmentFinder from "@/components/government/government-finder";
+import { NeedLinks } from "@/components/government/help-list";
 import OfficeList from "@/components/government/office-list";
 import { EventList, ProcessList } from "@/components/government/process-list";
 import { ServiceList } from "@/components/government/service-list";
@@ -20,6 +20,7 @@ import {
   processesByTopic,
   ZURICH,
 } from "@/lib/government/governments";
+import { mostNeeded, needsOf, needView } from "@/lib/government/help";
 import {
   isZurich,
   officesByLevel,
@@ -55,6 +56,7 @@ export default async function GovernmentPage({ params }: { params: Params }) {
   const name = textIn(government.place, locale);
   const events = eventsOf(government).map((e) => eventView(e, locale, government));
   // The canton's and the city's offices are one directory; its long list stays on the city's page.
+  const needs = needsOf(government).map((n) => needView(n, locale, government));
   const directory = isZurich(government);
   const offices = directory ? [] : officesIn(government).map(officeView);
   const t = await getTranslations({ locale, namespace: "Government" });
@@ -62,9 +64,32 @@ export default async function GovernmentPage({ params }: { params: Params }) {
   return (
     <PageLayout title={t("title", { place: name })} description={t("lead")}>
       <div className="max-w-3xl space-y-10">
-        <PlaceSwitch current={government.id} locale={locale} />
-        <GovernmentFinder />
+        <div className="space-y-4">
+          <GovernmentFinder />
+          <Link
+            href="/government"
+            className={`inline-flex min-h-11 items-center text-sm ${out}`}
+            data-elsewhere
+          >
+            {t("elsewhere")}
+          </Link>
+        </div>
         <FileLink />
+        <section className="space-y-3" aria-labelledby="gov-most">
+          <h2 id="gov-most" className="headline text-2xl text-fg-primary">
+            {t("most")}
+          </h2>
+          <ProcessList tasks={mostNeeded(government, locale)} />
+        </section>
+        {needs.length > 0 && (
+          <section className="space-y-3" aria-labelledby="gov-help">
+            <h2 id="gov-help" className="headline text-2xl text-fg-primary">
+              {t("help.title")}
+            </h2>
+            <p className="max-w-prose text-fg-secondary">{t("help.lead")}</p>
+            <NeedLinks needs={needs} />
+          </section>
+        )}
         {events.length > 0 && (
           <section className="space-y-3" aria-labelledby="gov-life">
             <h2 id="gov-life" className="headline text-2xl text-fg-primary">
