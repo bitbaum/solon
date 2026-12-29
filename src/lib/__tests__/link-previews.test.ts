@@ -7,9 +7,10 @@ import proxy from "../../proxy";
 // is named as a crawler every shared link shows "Solon is busy" (2026-12-18).
 const state = globalThis as unknown as { solonGuardUntil?: number };
 
-const get = (ua: string, ip: string) =>
+// A page drawn from the database: the front page is built ahead and always sent (entry-pages.ts).
+const get = (ua: string, ip: string, path = "/de/law") =>
   proxy(
-    new NextRequest("https://solon.test/de", {
+    new NextRequest(`https://solon.test${path}`, {
       headers: { "x-forwarded-for": ip, "user-agent": ua, accept: "text/html,*/*" },
     }),
   );
@@ -46,5 +47,10 @@ describe("link previews while the guard is up", () => {
     const response = get(scraper, "116.204.96.216");
     expect(response.status).toBe(503);
     expect(await isBusyPage(response)).toBe(true);
+  });
+
+  it("never holds anybody back from a town's page (2026-12-29)", async () => {
+    const reader = "Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) Safari/604.1";
+    expect(await isBusyPage(get(reader, "198.51.100.21", "/de/zurich"))).toBe(false);
   });
 });

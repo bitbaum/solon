@@ -6,6 +6,11 @@ one to read for the detail. Fixes get the same weight as features.
 
 ## 2026-12-29
 
+### Fixed
+
+- The front page, every town's page, More and My file always open: they are no longer held back behind "Solon is
+  busy" while other programs keep the server at work.
+
 ### Changed
 
 - **On a phone Solon is an app.** A bar at the thumb leads to your own town, what you wait for, asking, changing a rule

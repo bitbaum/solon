@@ -15,6 +15,7 @@ import {
   statusOf,
 } from "@/lib/load-shed";
 import { countRequest, requestCounts } from "@/lib/load-count";
+import { isEntryPage } from "@/lib/entry-pages";
 import { hasFilters, isExplorePath } from "@/lib/explore-gate";
 import {
   HEAVY_RETRY_AFTER_S,
@@ -103,7 +104,12 @@ export default function proxy(request: NextRequest) {
   // sent to the plain address further down.
   const { pathname, search } = request.nextUrl;
   const gated = proxied && !pass && !crawler && isExplorePath(pathname) && hasFilters(search);
-  const shed = gated ? "prove" : shedFor({ ...load, crawler, proxied, pass, guard });
+  // A page built ahead of time costs nothing worth refusing a person for (entry-pages.ts).
+  const shed = gated
+    ? "prove"
+    : !crawler && isEntryPage(pathname)
+      ? "serve"
+      : shedFor({ ...load, crawler, proxied, pass, guard });
   const refusedCrawler = shed === "crawler-later" || (crawler && !crawlerMayRender());
   // Counted for the health check (load-count.ts); the box's own checks are not traffic.
   if (proxied)
