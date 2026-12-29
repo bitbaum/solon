@@ -4678,5 +4678,32 @@
     "official": "Le papier de l’office",
     "without": "Sans l’office",
     "giveLead": "On vous demande de confirmer une chose que vous savez vous-même. Votre nom et vos coordonnées y figurent, pour que chacun puisse vous poser des questions. Inscrivez-vous d’abord : c’est gratuit."
+  },
+  "Wants": {
+    "doors": {
+      "home": "Logement",
+      "work": "Travail et argent",
+      "business": "Mon entreprise",
+      "papers": "Papiers et voyages",
+      "family": "Famille",
+      "help": "Aide immédiate"
+    },
+    "lead": "Les mêmes choses dans chaque commune. Qui les fait ici diffère.",
+    "official": "La voie officielle",
+    "help": "Entreprises et associations ({count})",
+    "among": "Entre nous",
+    "nobody": "Nous n'avons trouvé personne qui fasse cela ici.",
+    "need": "J'en ai besoin",
+    "needMore": "Il me faut mieux",
+    "counted": "Compté. Appuyez pour le retirer",
+    "needCount": "{count, plural, one {# personne dit en avoir besoin} other {# personnes disent en avoir besoin}}",
+    "offer": "Je peux le faire",
+    "offerAs": "Je le propose, sous {name}",
+    "withdraw": "Retirer mon offre",
+    "offeredBy": "Proposé par :",
+    "careful": "Demander peut vous coûter cher ici. Lisez d'abord :",
+    "kept": "Aucun nom ni adresse n'est gardé avec un besoin. Une offre est publique sous le profil choisi.",
+    "slow": "Trop à la fois. Réessayez dans quelques minutes.",
+    "failed": "Cela n'a pas marché. Réessayez."
   }
 }

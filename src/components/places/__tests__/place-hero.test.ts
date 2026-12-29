@@ -37,7 +37,7 @@ it("gives any place at all the landing: the Earth, its name, the question and bu
 });
 
 it("opens the pages of the government a place lies in", () => {
-  expect(render("switzerland/zurich/bezirk-zurich/zurich")).toContain(
-    'href="/government/zurich/help/food"',
-  );
+  const html = render("switzerland/zurich/bezirk-zurich/zurich");
+  expect(html).toContain('href="/zurich/for/help"');
+  expect(html).toContain('href="/government/zurich"');
 });

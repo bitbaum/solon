@@ -6,10 +6,17 @@
  * the process at work.
  */
 import { TOWNS, townHref } from "@/lib/config/places/towns";
+import { DOORS } from "@/lib/config/services/doors";
 import { routing } from "@/i18n/routing";
 import { APP_TABS } from "@/lib/site-config";
 
-const PAGES = new Set<string>(["/", ...TOWNS.map(townHref), APP_TABS.more, APP_TABS.file]);
+const PAGES = new Set<string>([
+  "/",
+  ...TOWNS.map(townHref),
+  ...TOWNS.flatMap((town) => DOORS.map((door) => `${townHref(town)}/for/${door}`)),
+  APP_TABS.more,
+  APP_TABS.file,
+]);
 
 export function isEntryPage(pathname: string): boolean {
   const [, first = "", ...rest] = pathname.split("/");

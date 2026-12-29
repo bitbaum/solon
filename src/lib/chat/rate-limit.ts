@@ -58,6 +58,8 @@ export const ASSISTANT_LIMITS = {
   forms: 20,
   /** Asking whether a company name is free: a person tries several. */
   companyName: 30,
+  /** Saying what one needs or offers in a town: a person presses a few. */
+  wants: 40,
 } as const;
 export const ASSISTANT_WINDOW_MS = 600_000;
 export type AssistantBucket = keyof typeof ASSISTANT_LIMITS;

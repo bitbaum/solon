@@ -1,7 +1,9 @@
 import { profileStatus, HERO_FACTS } from "./country-profile";
 import { PlaceTrail } from "./place-head";
 import GovernmentFinder from "@/components/government/government-finder";
+import Doors from "@/components/site/doors";
 import StartTiles from "@/components/site/start-tiles";
+import { townHref, townOfGovernment } from "@/lib/config/places/towns";
 import { governmentFor, placePath } from "@/lib/government/governments";
 import { tilesFor } from "@/lib/government/start";
 import PlaceHero from "./place-hero";
@@ -47,6 +49,7 @@ export function placeHero({
   t: PlacesTranslator;
 }) {
   const government = governmentFor(path);
+  const town = government && townOfGovernment(government.id);
   const photo = placePhoto(keys);
   const facts = (profile?.facts ?? [])
     .filter((f) => (HERO_FACTS as readonly string[]).includes(f.key))
@@ -78,9 +81,14 @@ export function placeHero({
             examples={false}
           />
         ),
-        buttons: buttons ?? (
-          <StartTiles tiles={tilesFor(government)} more={government && placePath(government)} />
-        ),
+        // A town has its six doors; elsewhere the buttons ask the assistant.
+        buttons:
+          buttons ??
+          (town ? (
+            <Doors town={townHref(town)} more={government && placePath(government)} />
+          ) : (
+            <StartTiles tiles={tilesFor(government)} more={government && placePath(government)} />
+          )),
       }}
       credit={
         photo ? t("photoCredit", { author: photo.author, license: photo.license }) : undefined

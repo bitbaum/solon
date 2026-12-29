@@ -6,6 +6,14 @@ one to read for the detail. Fixes get the same weight as features.
 
 ## 2026-12-29
 
+### Added
+
+- **Six buttons in every town:** Housing, Work and money, My business, Papers and travel, Family, Help now. Each opens
+  the things people want there, most frequent first, with who does each in that town: the official way, companies and
+  charities, or people among themselves. {#six-doors}
+- **Where nobody is found, say so.** "I need this" counts you without a name or address, and "I can do this" puts your
+  public profile there for your neighbours to find. {#say-what-you-need}
+
 ### Fixed
 
 - The front page, every town's page, More and My file always open: they are no longer held back behind "Solon is
