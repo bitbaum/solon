@@ -37,11 +37,14 @@ test.describe("languages", () => {
   test("the switcher keeps you on the same page", async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     // This one test needs a hydrated page: a selection made before React attaches
-    // its handler changes the DOM and navigates nowhere. networkidle is the
-    // plainest signal that the scripts have loaded and run.
+    // its handler changes the DOM and navigates nowhere. networkidle comes before
+    // that now and then (measured 2026-12-29), so choose again until it answers.
     await page.goto("/hire", { waitUntil: "networkidle" });
-    await page.getByRole("combobox", { name: en.Nav.language }).selectOption("de");
-    await expect(page).toHaveURL(/\/de\/hire$/, { timeout: 15_000 });
+    await expect(async () => {
+      if (!page.url().includes("/de/"))
+        await page.locator("header select").selectOption("de", { timeout: 1_000 });
+      await expect(page).toHaveURL(/\/de\/hire$/, { timeout: 4_000 });
+    }).toPass({ timeout: 25_000 });
     await expect(page.locator("h1")).toContainText(de.Hire.hero.title);
   });
 
