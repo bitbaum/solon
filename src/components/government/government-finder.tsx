@@ -1,11 +1,16 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { Composer } from "@bitbaum/chatkit/react";
 import type { FirstMessage } from "@/components/assistant/assistant-chat";
-import { assistantOnPage, openAssistant } from "@/components/assistant/open-assistant";
+import {
+  askAssistant,
+  assistantOnPage,
+  hasRoomBeside,
+  openAssistant,
+} from "@/components/assistant/open-assistant";
 import { onAskHere } from "@/components/government/ask-here";
 import { useAssistantComposer } from "@/components/chat/use-assistant-composer";
 
@@ -37,14 +42,20 @@ export default function GovernmentFinder({
   const [first, setFirst] = useState<FirstMessage | null>(null);
   const asked = first !== null;
   const box = useRef<HTMLDivElement>(null);
-  // Said by a button of the page; on a phone the box is above it, out of sight.
+  // The answer takes a phone's whole screen, as in any app for messages; elsewhere it stands here.
+  const say = useCallback(
+    (message: FirstMessage) =>
+      hasRoomBeside() ? setFirst(message) : askAssistant({ first: message, about }),
+    [about],
+  );
+  // Said by a button of the page.
   useEffect(
     () =>
       onAskHere((text) => {
-        setFirst({ text });
-        box.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+        say({ text });
+        if (hasRoomBeside()) box.current?.scrollIntoView({ behavior: "smooth", block: "start" });
       }),
-    [],
+    [say],
   );
   useEffect(() => {
     if (!asked) return;
@@ -62,7 +73,7 @@ export default function GovernmentFinder({
           about={about}
           onFollow={() => {
             // The corner takes the conversation over once this page is gone.
-            if (window.matchMedia("(min-width: 48rem)").matches) setTimeout(openAssistant, 600);
+            if (hasRoomBeside()) setTimeout(openAssistant, 600);
           }}
         />
       </div>
@@ -73,7 +84,7 @@ export default function GovernmentFinder({
         ariaLabel={t("ask")}
         placeholder={t("example")}
         {...composer}
-        onSend={(text, attachments) => setFirst({ text, attachments })}
+        onSend={(text, attachments) => say({ text, attachments })}
       />
       {examples && (
         <div className="flex flex-wrap gap-2">
@@ -81,7 +92,7 @@ export default function GovernmentFinder({
             <button
               key={key}
               type="button"
-              onClick={() => setFirst({ text: t(`examples.${key}`) })}
+              onClick={() => say({ text: t(`examples.${key}`) })}
               className="btn-secondary min-h-11"
             >
               {t(`examples.${key}`)}
@@ -89,7 +100,9 @@ export default function GovernmentFinder({
           ))}
         </div>
       )}
-      <p className={`text-sm text-fg-secondary ${onPhoto ? "dark" : ""}`}>{t("askNote")}</p>
+      <p className={`text-xs md:text-sm text-fg-secondary ${onPhoto ? "dark" : ""}`}>
+        {t("askNote")}
+      </p>
     </div>
   );
 }

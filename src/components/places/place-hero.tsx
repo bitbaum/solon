@@ -95,7 +95,7 @@ export default function PlaceHero({
   ask,
 }: HeroProps) {
   const height = ask
-    ? "min-h-[calc(100svh-var(--public-nav-height))]"
+    ? "md:min-h-[calc(100svh-var(--public-nav-height))]"
     : !photo
       ? "min-h-[40svh]"
       : photo.shape === "banner"
@@ -131,8 +131,12 @@ export default function PlaceHero({
           )}
           <div className="scrim-strong absolute inset-0" aria-hidden="true" />
         </div>
-        <div className="section-shell relative flex w-full flex-col justify-between gap-16 pb-12 pt-6 md:pb-16">
-          <div className="dark flex items-center justify-between gap-4">
+        <div
+          className={`section-shell relative flex w-full flex-col justify-between pt-6 md:gap-16 md:pb-16 ${ask ? "gap-6 pb-8" : "gap-16 pb-12"}`}
+        >
+          <div
+            className={`dark flex items-center justify-between gap-4 ${trail ? "" : "max-md:absolute max-md:right-4 max-md:top-4"}`}
+          >
             <div className="min-w-0">{trail}</div>
             <div className="shrink-0">{share}</div>
           </div>
@@ -141,15 +145,17 @@ export default function PlaceHero({
               {/* The box keeps the reader's own theme: an answer in it holds cards, fields and buttons. */}
               <div className="min-w-0 max-w-3xl">
                 <div className="dark">
-                  <div className="kicker">{kicker}</div>
+                  <div className={`kicker ${trail ? "" : "max-md:pr-16"}`}>{kicker}</div>
                   <h1
-                    className={`headline-caps mt-4 break-words text-fg-primary ${longName ? "text-3xl sm:text-5xl xl:text-7xl" : "text-5xl sm:text-6xl xl:text-8xl"}`}
+                    className={`headline-caps mt-2 break-words md:mt-4 text-fg-primary ${longName ? "text-3xl sm:text-5xl xl:text-7xl" : "text-5xl sm:text-6xl xl:text-8xl"}`}
                   >
                     {title}
                   </h1>
-                  <p className="headline mt-3 text-3xl text-fg-primary sm:text-4xl">{ask.title}</p>
+                  <p className="headline mt-1 text-2xl md:mt-3 md:text-3xl text-fg-primary sm:text-4xl">
+                    {ask.title}
+                  </p>
                 </div>
-                <div className="mt-7">{ask.box}</div>
+                <div className="mt-5 md:mt-7">{ask.box}</div>
               </div>
               <div className="dark hidden lg:block">{ask.buttons}</div>
             </div>
@@ -184,7 +190,7 @@ export default function PlaceHero({
         )}
       </section>
       {/* On a phone the buttons follow the photograph: behind so many it would be stretched to a blur. */}
-      {ask && <div className="section-shell pt-8 lg:hidden">{ask.buttons}</div>}
+      {ask && <div className="section-shell pt-5 lg:hidden">{ask.buttons}</div>}
       {under && (
         <div className="section-shell space-y-8 pt-10">
           {line && <p className="max-w-2xl text-lg text-fg-secondary">{line}</p>}

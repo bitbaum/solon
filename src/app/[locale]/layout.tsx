@@ -4,13 +4,15 @@ import "@fleet/design-tokens/tokens.css";
 // The sign-in error screen (SignInError) is drawn by this sheet.
 import "@bitbaum/accountkit/styles.css";
 import "../globals.css";
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { BUILD_SHA } from "@/lib/build-info";
 import { notFound } from "next/navigation";
 import Script from "next/script";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
 import Navigation from "@/components/ui/navigation";
+import PhoneBar from "@/components/app/phone-bar";
+import { startPlaces } from "@/lib/government/start";
 import { findIndex } from "@/lib/site/find-index";
 import Footer from "@/components/ui/footer";
 import Assistant from "@/components/assistant/assistant";
@@ -21,6 +23,9 @@ import { CLIENT_NAMESPACES, pickMessages } from "@/i18n/client-messages";
 import { htmlLang, routing, toLocale } from "@/i18n/routing";
 import { SITE_URL } from "@/lib/site-config";
 import { brand } from "@/lib/brand/brand";
+
+/** The page reaches under a phone's rounded corners; what stands at an edge keeps clear of them itself. */
+export const viewport: Viewport = { width: "device-width", initialScale: 1, viewportFit: "cover" };
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -41,6 +46,8 @@ export async function generateMetadata({
     title: t("title"),
     description,
     other: { "solon-build": BUILD_SHA },
+    // Added to an iPhone's home screen it opens without the browser around it.
+    appleWebApp: { capable: true, title: brand.name, statusBarStyle: "default" },
     // Not brandMetadata(brand): its title and share card would change what
     // search and shared links show today; only the name is read from the brand.
     openGraph: { title: brand.name, description, url: SITE_URL, siteName: brand.name },
@@ -62,6 +69,7 @@ export default async function LocaleLayout({
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
+  const towns = startPlaces(locale);
 
   // Light or dark follows the device unless the reader chose one in the
   // header (src/components/theme/). The head script sets the `dark` class,
@@ -75,7 +83,7 @@ export default async function LocaleLayout({
       </head>
       <body className="flex min-h-screen flex-col antialiased font-sans">
         <NextIntlClientProvider messages={pickMessages(await getMessages(), CLIENT_NAMESPACES)}>
-          <Navigation authEnabled={authEnabled} findEntries={findIndex(locale)} />
+          <Navigation authEnabled={authEnabled} findEntries={findIndex(locale)} towns={towns} />
           <TranslationNotice />
           {/* No container: sections own their width so a photograph can
               reach the edges of the screen. */}
@@ -83,6 +91,7 @@ export default async function LocaleLayout({
             {children}
           </div>
           <Footer />
+          <PhoneBar towns={towns} />
           <Assistant />
         </NextIntlClientProvider>
         {/* Loki feedback widget. The project token is a literal on purpose:

@@ -5,7 +5,8 @@ import { askHere } from "@/components/government/ask-here";
 import { Link } from "@/i18n/navigation";
 import type { Tile } from "@/lib/government/start";
 
-const BUTTON = "btn-secondary min-h-12 w-full text-base";
+const BUTTON =
+  "btn-secondary h-full min-h-14 w-full text-center text-base leading-tight max-lg:px-3 lg:min-h-12";
 
 /** Press what you need: its page, or the question box, asked for you. */
 export default function StartTiles({
@@ -19,7 +20,7 @@ export default function StartTiles({
   const t = useTranslations("Start");
   return (
     <div className="space-y-2" data-tiles>
-      <ul className="grid gap-2">
+      <ul className="grid grid-cols-2 gap-2 lg:grid-cols-1">
         {tiles.map(({ key, href }) => (
           <li key={key}>
             {href ? (

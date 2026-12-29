@@ -165,7 +165,21 @@
     "themeLight": "浅色",
     "themeDark": "深色",
     "themeSystem": "跟随设备",
-    "find": "查找"
+    "find": "查找",
+    "tabs": {
+      "home": "首页",
+      "file": "档案",
+      "ask": "提问",
+      "change": "改变",
+      "more": "更多"
+    },
+    "back": "返回",
+    "late": "{count, plural, other {# 个答复已逾期}}",
+    "live": "您住在哪里",
+    "choose": "选择",
+    "install": "添加到主屏幕",
+    "installByHand": "在 Safari 中点按“共享”，然后选择“添加到主屏幕”。",
+    "feedback": "告诉我们哪里有误或缺少什么"
   },
   "Footer": {
     "tagline": "适用于任何团体的治理。测试版：已在运行，尚未正式发布。",

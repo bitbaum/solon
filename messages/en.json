@@ -165,7 +165,21 @@
     "themeLight": "Light",
     "themeDark": "Dark",
     "themeSystem": "Device",
-    "find": "Find"
+    "find": "Find",
+    "tabs": {
+      "home": "Home",
+      "file": "My file",
+      "ask": "Ask",
+      "change": "Change",
+      "more": "More"
+    },
+    "back": "Back",
+    "late": "{count, plural, one {# answer is late} other {# answers are late}}",
+    "live": "Where you live",
+    "choose": "Choose",
+    "install": "Put it on your home screen",
+    "installByHand": "In Safari press Share, then “Add to Home Screen”.",
+    "feedback": "Tell us what is wrong or missing"
   },
   "Footer": {
     "tagline": "Governance for any group of people. Beta — running, not released.",

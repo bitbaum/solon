@@ -357,6 +357,9 @@ export const EVERYDAY_ROUTES = [
  * src/lib/__tests__/header-over-photo.test.ts fails when a page passes both
  * props and is missing here, or is listed and does not.
  */
+/** The pages behind the phone's tabs, beside the reader's own town and the button to ask. */
+export const APP_TABS = { file: "/government/mine", change: "/change", more: "/menu" } as const;
+
 export const HEADER_OVER_PHOTO_ROUTES = ["/governance/new-era"] as const;
 
 export function isHeaderOverPhoto(pathname: string): boolean {

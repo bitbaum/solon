@@ -165,7 +165,21 @@
     "themeLight": "ライト",
     "themeDark": "ダーク",
     "themeSystem": "端末の設定",
-    "find": "探す"
+    "find": "探す",
+    "tabs": {
+      "home": "ホーム",
+      "file": "書類",
+      "ask": "質問",
+      "change": "変える",
+      "more": "その他"
+    },
+    "back": "戻る",
+    "late": "{count, plural, other {#件の返事が期限を過ぎています}}",
+    "live": "お住まい",
+    "choose": "選ぶ",
+    "install": "ホーム画面に追加",
+    "installByHand": "Safariで「共有」を押し、「ホーム画面に追加」を選びます。",
+    "feedback": "間違いや足りないものを知らせる"
   },
   "Footer": {
     "tagline": "あらゆる人々のグループのためのガバナンス。ベータ版 — 稼働中、正式公開前です。",

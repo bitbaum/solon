@@ -23,17 +23,19 @@ export default function PageLayout({
   className = "",
 }: PageLayoutProps) {
   return (
-    <main className={`section-shell py-section-tight ${className}`}>
-      <header className="border-b border-subtle pb-8">
+    <main className={`section-shell py-section-tight max-md:pt-4 ${className}`}>
+      <header className="border-b border-subtle pb-5 md:pb-8">
         {kicker && <div className="kicker">{kicker}</div>}
         <h1
           className={`headline max-w-4xl text-3xl sm:text-4xl lg:text-5xl ${kicker ? "mt-4" : ""}`}
         >
           {title}
         </h1>
-        {description && <p className="mt-4 max-w-2xl text-lg text-fg-secondary">{description}</p>}
+        {description && (
+          <p className="mt-4 max-w-2xl text-base text-fg-secondary md:text-lg">{description}</p>
+        )}
       </header>
-      <div className="mt-10">{children}</div>
+      <div className="mt-6 md:mt-10">{children}</div>
     </main>
   );
 }

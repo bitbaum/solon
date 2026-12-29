@@ -56,6 +56,7 @@ describe("a place's address", () => {
 describe("what a place's page lists", () => {
   const pg = new PGlite();
   let soReport: Awaited<ReturnType<typeof runImport>>;
+  let ranOn: string;
   const db = drizzle(pg, {
     schema: { ...governanceSchema, ...placesSchema },
   }) as unknown as Database;
@@ -118,6 +119,7 @@ describe("what a place's page lists", () => {
       sourceId: source,
     });
     const file = PLACES_REPO_FILES.find((f) => f.source === SO_SERIES_KEY)!.file;
+    ranOn = new Date().toISOString().slice(0, 10);
     soReport = await runImport(db, {
       config: placesConfig,
       sourceKey: SO_SERIES_KEY,
@@ -171,7 +173,8 @@ describe("what a place's page lists", () => {
         "State Statistics Office of the Republic of South Ossetia",
       );
       expect(s.page, s.metric.key).toMatch(/^https:\/\/ugosstat\.ru\/.+\.pdf#page=\d+$/);
-      expect(s.readOn, s.metric.key).toBe("2026-12-28");
+      // Read again by this import, so the day is the run's, not the file's.
+      expect(s.readOn, s.metric.key).toBe(ranOn);
       expect([s.from <= 2022, s.to], s.metric.key).toEqual([true, 2025]);
       // Each says whose account it is, in English and in the language the office publishes in.
       expect(s.note?.methodology.ru && s.note.reliability.ru, s.metric.key).toBeTruthy();

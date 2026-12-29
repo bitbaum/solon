@@ -165,7 +165,21 @@
     "themeLight": "Chiaro",
     "themeDark": "Scuro",
     "themeSystem": "Come il dispositivo",
-    "find": "Cerca"
+    "find": "Cerca",
+    "tabs": {
+      "home": "Inizio",
+      "file": "Incarto",
+      "ask": "Chiedi",
+      "change": "Cambia",
+      "more": "Altro"
+    },
+    "back": "Indietro",
+    "late": "{count, plural, one {# risposta in ritardo} other {# risposte in ritardo}}",
+    "live": "Dove abita",
+    "choose": "Scegli",
+    "install": "Metti nella schermata Home",
+    "installByHand": "In Safari premere Condividi, poi «Aggiungi alla schermata Home».",
+    "feedback": "Ci dica che cosa è sbagliato o manca"
   },
   "Footer": {
     "tagline": "Governance per qualsiasi gruppo di persone. Beta — in funzione, non ancora rilasciato.",

@@ -6,6 +6,8 @@ import { useTranslations } from "next-intl";
 import { SiteAction, SiteMasthead, type SiteNavLinkGroup } from "@bitbaum/sitekit/react";
 import Logo from "./logo";
 import AuthControl from "./auth-control";
+import BackButton from "@/components/app/back-button";
+import { useHomePlace } from "@/components/app/home-place";
 import { SiteLink, sitePath } from "./site-link";
 import { Link, usePathname } from "@/i18n/navigation";
 import FindPalette from "@/components/site/find-palette";
@@ -13,7 +15,8 @@ import LanguageSwitcher from "@/components/site/language-switcher";
 import ThemeToggle from "@/components/theme/theme-toggle";
 import { PHOTOS } from "@/lib/content/photos";
 import type { FindEntry } from "@/lib/site/find-index";
-import { HIRE_HREF, NAV_GROUPS, isHeaderOverPhoto } from "@/lib/site-config";
+import type { StartPlace } from "@/lib/government/start";
+import { APP_TABS, HIRE_HREF, NAV_GROUPS, isHeaderOverPhoto } from "@/lib/site-config";
 import { brand } from "@/lib/brand/brand";
 
 /** The width the featured photograph is drawn at (the panel's last column). */
@@ -40,11 +43,15 @@ const FEATURE_WIDTH = 576;
 export default function Navigation({
   authEnabled = false,
   findEntries = [],
+  towns = [],
 }: {
   authEnabled?: boolean;
   /** What the Find palette can open without a request (src/lib/site/find-index.ts). */
   findEntries?: readonly FindEntry[];
+  /** The towns with a short address: one of them may be a phone's first tab. */
+  towns?: readonly StartPlace[];
 }) {
+  const home = useHomePlace(towns);
   const [scrolled, setScrolled] = useState(false);
   // A panel or the phone sheet open: the masthead is solid, in the page's theme.
   const [menuOpen, setMenuOpen] = useState(false);
@@ -180,6 +187,19 @@ export default function Navigation({
         menuStyle="panels"
         chrome={{ name: brand.name, tagline: footer("tagline"), footerNote: footer("tagline") }}
         brand={<Logo size="sm" />}
+        // On a phone the tab bar is the navigation (components/app/phone-bar.tsx): no menu button,
+        // no Sign in, and the way back on every page that is not a tab's own.
+        tabBar
+        leading={
+          <BackButton
+            roots={[
+              "/",
+              ...Object.values(APP_TABS),
+              ...towns.map((p) => p.href),
+              home?.href ?? "/",
+            ]}
+          />
+        }
         navItems={[]}
         navGroups={groups}
         currentPath={sitePath(pathname)}
@@ -198,7 +218,7 @@ export default function Navigation({
         // (globals.css, .solon-bar-compact), so the whole bar fits.
         pinned={
           authEnabled ? (
-            <span className="solon-bar-compact">
+            <span className="solon-bar-compact max-md:hidden">
               <AuthControl />
             </span>
           ) : undefined
