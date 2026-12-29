@@ -18,6 +18,8 @@ const config = [
       "next-env.d.ts",
       "playwright-report/**",
       "test-results/**",
+      // pdf.js, copied here by the build and not committed.
+      "public/pdfjs/**",
     ],
   },
   ...coreWebVitals,
