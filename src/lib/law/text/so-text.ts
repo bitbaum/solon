@@ -93,12 +93,20 @@ export function numberOf(text: string): string | null {
   return new RegExp(`Принят[\\s\\S]{0,120}?${NUMBER}`).exec(text.slice(0, 800))?.[1] ?? null;
 }
 
-const ARTICLE = /^Статья\s+(\d+(?:[.-]\d+)?)\.?\s*(.*)$/;
+// A Word file prints "Статья148." as readily as "Статья 148.": the space is layout, the word and number are not.
+// A heading ends its number with a full stop ("Статья 228. Налоговые ставки") or stands alone on
+// its line (the Constitution's "Статья 12"). "Статья 5 Закона … «О дорожном фонде»;" is a line of a
+// list inside an article that repeals other acts' articles, not a heading.
+const ARTICLE = /^Статья\s*(\d+(?:[.-]\d+)?)(?:\.\s*(.*)|\s*)$/;
 const CHAPTER = /^(Глава|Раздел|Часть)\s+([IVXLC0-9]+(?:[.-]\d+)?)\b\.?\s*(.*)$/i;
 
 /** The text of an act cut into a preamble, chapters and articles; one provision when it has no articles. */
 export function cutProvisions(text: string): Provision[] {
-  const lines = text.split("\n").filter(Boolean);
+  // A document indents its lines with spaces and tabs (a Word file's layout); a line is its words.
+  const lines = text
+    .split("\n")
+    .map((line) => line.trim())
+    .filter(Boolean);
   const out: Provision[] = [];
   const used = new Map<string, number>();
   const unique = (path: string) => {

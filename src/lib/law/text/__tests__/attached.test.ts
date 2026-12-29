@@ -51,4 +51,42 @@ describe("an act printed as a page that links its document", () => {
     expect(documentFormat("https://x.org/a.doc")).toBe("doc");
     expect(documentFormat("https://x.org/a.docx?x=1")).toBe("docx");
   });
+
+  // Lines of the Tax Code, Part Two, exactly as its Word file holds them (the file the page above
+  // links, sha256 230b30c4…6672, read 2026-12-29): the opening to Art. 147, Art. 148, Art. 227 to
+  // 229, and the list that closes the code. The file indents its headings with spaces and tabs,
+  // prints one without a space, and lists another act's article on a line of its own.
+  describe("the code as its file prints it", () => {
+    const provisions = cutProvisions(
+      fixture("so-tax-code-part-two.excerpts.fixture.txt").toString("utf8"),
+    );
+    const at = (path: string) => provisions.find((p) => p.path === path);
+
+    it("finds an article whose heading the file indents", () => {
+      expect(at("art_146")?.heading).toBe("Статья 146. Налогоплательщики");
+      expect(at("art_228")?.heading).toBe("Статья 228. Налоговые ставки");
+      expect(at("art_228")?.text).toContain(
+        "1. Налоговая ставка устанавливается в размере 12 процентов, если иное не предусмотрено настоящей статьей.",
+      );
+      // Art. 227 ends where Art. 228 begins: the rate is no longer part of the article before it.
+      expect(at("art_227")?.text).not.toContain("12 процентов");
+    });
+
+    it("finds an article printed without a space after the word", () => {
+      expect(at("art_148")?.heading).toBe("Статья148. Объект налогообложения");
+    });
+
+    it("leaves a line that lists another act's article inside the article it stands in", () => {
+      expect(provisions.map((p) => p.path)).not.toContain("art_5");
+      expect(at("art_469")?.text).toContain(
+        "Статья 5 Закон Республики Южная Осетия «О дорожном фонде»;",
+      );
+    });
+
+    it("keeps the chapters, and no line's indentation", () => {
+      expect(at("ch_viii")?.heading).toBe("Раздел VIII. Республиканские налоги");
+      expect(at("ch_21")?.heading).toBe("Глава 21. Налог на добавленную стоимость");
+      for (const p of provisions) expect(p.text).not.toMatch(/^[ \t]|\n[ \t]/);
+    });
+  });
 });

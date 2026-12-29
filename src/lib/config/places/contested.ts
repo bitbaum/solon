@@ -211,9 +211,11 @@ const SO_TAX_CODE_PAGE = {
 };
 
 /**
- * The code's text is a Word file the page links ("Текст кодекса скачать тут"), read by
- * converting it with LibreOffice (sha256 230b30c4…6672 on 2026-11-10). The weekly check
- * cannot read a Word file, so it checks the page that links it.
+ * The code's text is a Word file the page links ("Текст кодекса скачать тут"): 3,724,800 bytes,
+ * sha256 230b30c4ad7ceab3a5d139698338ed8c623b2f10dd6922902fc10c79e4cf6672 on 2026-11-10 and
+ * again on 2026-12-29. Solon's reader cuts it into Art. 146 to 469 (`law/text/attached.ts`,
+ * `so-text.ts`), and the register keeps the file's hash and address with the version read from
+ * it. The weekly check cannot read a Word file, so it checks the page that links it.
  */
 const SO_TAX_CODE_FILE = {
   publisher:
@@ -759,7 +761,7 @@ export const CONTESTS = defineContests(CONTEST_TOPICS, [
         side: "rso",
         label: "Tax Code, Part Two, Art. 228 (income of a person)",
         act: soTaxCode,
-        provision: null,
+        provision: "art_228",
         quote: {
           text: "1. Налоговая ставка устанавливается в размере 12 процентов, если иное не предусмотрено настоящей статьей.",
           lang: "ru",
@@ -774,7 +776,7 @@ export const CONTESTS = defineContests(CONTEST_TOPICS, [
         side: "rso",
         label: "Tax Code, Part Two, Art. 286 (profit of a company)",
         act: soTaxCode,
-        provision: null,
+        provision: "art_286",
         quote: {
           text: "1. Налоговая ставка устанавливается в размере 20 процентов, за исключением случаев, предусмотренных пунктами 2 - 6 настоящей статьи.",
           lang: "ru",
@@ -789,7 +791,7 @@ export const CONTESTS = defineContests(CONTEST_TOPICS, [
         side: "rso",
         label: "Tax Code, Part Two, Art. 166 para. 3 (value added)",
         act: soTaxCode,
-        provision: null,
+        provision: "art_166",
         quote: {
           text: "3. Налогообложение производится по налоговой ставке 10 процентов в случаях, не указанных в пунктах 1, 2 и 4 настоящей статьи.",
           lang: "ru",
