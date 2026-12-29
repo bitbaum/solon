@@ -165,7 +165,21 @@
     "themeLight": "Clair",
     "themeDark": "Sombre",
     "themeSystem": "Comme l’appareil",
-    "find": "Chercher"
+    "find": "Chercher",
+    "tabs": {
+      "home": "Accueil",
+      "file": "Dossier",
+      "ask": "Demander",
+      "change": "Changer",
+      "more": "Plus"
+    },
+    "back": "Retour",
+    "late": "{count, plural, one {# réponse en retard} other {# réponses en retard}}",
+    "live": "Où vous habitez",
+    "choose": "Choisir",
+    "install": "Mettre sur l’écran d’accueil",
+    "installByHand": "Dans Safari, touchez Partager, puis « Sur l’écran d’accueil ».",
+    "feedback": "Dites-nous ce qui est faux ou manque"
   },
   "Footer": {
     "tagline": "La gouvernance pour tout groupe de personnes. Bêta — en service, pas encore publié.",

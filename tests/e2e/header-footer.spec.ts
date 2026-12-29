@@ -74,9 +74,7 @@ const ASK = en.Assistant.open.replace("{brand}", brand.name);
 test.describe("the assistant, in the corner of every page", () => {
   for (const [path, width] of [
     ["/about", 1280],
-    ["/about", 390],
-    ["/statistics/why", 320],
-    ["/government/zurich", 390],
+    ["/government/zurich", 800],
   ] as const) {
     test(`opens on ${path} at ${width}px, bottom right, and closes on Escape`, async ({ page }) => {
       const height = 844;

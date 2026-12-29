@@ -57,7 +57,7 @@ export function BackToAll({ place }: { place?: { href: string; name: string } })
   return (
     <Link
       href={place?.href ?? "/government"}
-      className="inline-flex min-h-11 items-center text-sm underline underline-offset-4"
+      className="inline-flex min-h-11 items-center text-sm underline underline-offset-4 max-md:hidden"
     >
       {place ? t("back", { place: place.name }) : t("backToPlaces")}
     </Link>

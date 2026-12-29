@@ -5,13 +5,15 @@ import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 import { ChatCorner } from "@bitbaum/chatkit/react";
 import { brand } from "@/lib/brand/brand";
-import { ASSISTANT_EVENT, type AssistantSignal } from "./open-assistant";
+import {
+  ASSISTANT_EVENT,
+  hasRoomBeside,
+  type AssistantAsked,
+  type AssistantSignal,
+} from "./open-assistant";
 
 // The chat is loaded when it is first opened, so no page carries it before that.
 const AssistantChat = dynamic(() => import("./assistant-chat"), { ssr: false });
-
-/** From this width the chat stands beside the page, so following a link need not close it. */
-const BESIDE = "(min-width: 48rem)";
 
 /**
  * The assistant in the bottom right corner of every page, web and phone alike
@@ -22,9 +24,15 @@ export default function Assistant() {
   const t = useTranslations("Assistant");
   const [open, setOpen] = useState(false);
   const [onPage, setOnPage] = useState(false);
+  const [asked, setAsked] = useState<(AssistantAsked & { id: number }) | null>(null);
   useEffect(() => {
     const hear = (event: Event) => {
       const said = (event as CustomEvent<AssistantSignal>).detail;
+      if (typeof said === "object") {
+        setAsked((before) => ({ ...said, id: (before?.id ?? 0) + 1 }));
+        setOpen(true);
+        return;
+      }
       if (said === "open") setOpen(true);
       else setOnPage(said === "on-page");
       if (said === "on-page") setOpen(false);
@@ -42,8 +50,12 @@ export default function Assistant() {
       closeLabel={t("close")}
     >
       <AssistantChat
+        // What a page asked is a new question.
+        key={asked?.id ?? 0}
+        first={asked?.first}
+        about={asked?.about}
         onFollow={() => {
-          if (!window.matchMedia(BESIDE).matches) setOpen(false);
+          if (!hasRoomBeside()) setOpen(false);
         }}
       />
     </ChatCorner>

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { Share } from "lucide-react";
 import { useTranslations } from "next-intl";
 
 /**
@@ -29,8 +30,11 @@ export default function ShareButton({ title }: { title: string }) {
     }
   };
   return (
-    <button type="button" onClick={share} className="btn-secondary min-h-11 shrink-0">
-      <span aria-live="polite">{copied ? t("copied") : t("button")}</span>
+    <button type="button" onClick={share} className="btn-secondary min-h-11 shrink-0 max-md:px-3">
+      {!copied && <Share className="size-5 md:hidden" aria-hidden="true" />}
+      <span aria-live="polite" className={copied ? "" : "max-md:sr-only"}>
+        {copied ? t("copied") : t("button")}
+      </span>
     </button>
   );
 }

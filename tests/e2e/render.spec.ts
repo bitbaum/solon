@@ -192,6 +192,8 @@ test.describe("phones", () => {
     "/proposals",
     "/dashboard",
     "/sign-up",
+    "/menu",
+    "/zurich",
   ]) {
     test(`${href} does not scroll sideways`, async ({ page }) => {
       await page.goto(href, { waitUntil: "domcontentloaded" });
@@ -224,7 +226,9 @@ test.describe("phones", () => {
     expect(overflow).toBeLessThanOrEqual(0);
   });
 
-  test("the menu opens and lists the site", async ({ page }) => {
+  // Below 48rem the bar at the thumb takes the menu button's place (phone-app.spec.ts).
+  test("the menu of a small tablet opens and lists the site", async ({ page }) => {
+    await page.setViewportSize({ width: 800, height: 1000 });
     await page.goto("/", { waitUntil: "domcontentloaded" });
     // sitekit's grouped menu, a native <details>. Hydrating closes every menu
     // (MenuDismiss), so click only while it is still closed.

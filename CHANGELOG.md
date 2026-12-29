@@ -4,6 +4,20 @@ What changed for the people who use Solon, newest first. Every entry comes
 from a merged pull request in this repository; the number in brackets is the
 one to read for the detail. Fixes get the same weight as features.
 
+## 2026-12-29
+
+### Changed
+
+- **On a phone Solon is an app.** A bar at the thumb leads to your own town, what you wait for, asking, changing a rule
+  and everything else; every other page has a way back. The website's menu button and footer, the chat bubble and the
+  feedback tab no longer stand over the text there: all of it is behind "More". A town's page shows the question and
+  its needs on the first screen, and an answer takes the whole screen. {#phone-app}
+
+### Added
+
+- Solon can be put on a phone's home screen from "More". It then opens at your own town, without a browser around it.
+- The tab of your file shows how many answers are late.
+
 ## 2026-12-28
 
 ### Fixed

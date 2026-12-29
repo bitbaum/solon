@@ -101,6 +101,8 @@ authority that decides, and the record says so.
 - [x] The front page starts with what a person needs, whoever helps with it {#start-needs}
 - [x] What a matter takes from a person, counted, and every demand in it questioned: the first five {#effort}
 - [x] One sentence, one press: twelve matters where the finished message goes from the person's own mail, with no office's system needed {#say-it-once}
+- [x] On a phone Solon is an app: a bar at the thumb, a way back, one screen for one thing, and a place on the home screen {#phone-app}
+- [ ] The same app in the App Store and on Google Play: a shell around these screens, with a message when an answer is due and the file readable without a connection {#phone-stores}
 - [ ] The same for every wanted matter an office takes by message; where only its own form counts, that form filled in from what the person said {#say-it-once-more}
 - [ ] The same for every matter on the list, and the totals going down {#effort-all}
 - [x] People confirm an address and paid rent for each other, without an office {#confirm-each-other}

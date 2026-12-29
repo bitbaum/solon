@@ -2,6 +2,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import AudienceTile from "@/components/site/audience-tile";
 import FullBleed from "@/components/site/full-bleed";
 import SupportSolon from "@/components/site/support-solon";
+import OpenAtHome from "@/components/app/open-at-home";
 import WhereYouLive from "@/components/site/where-you-live";
 import WithoutOffice from "@/components/site/without-office";
 import { Link } from "@/i18n/navigation";
@@ -28,6 +29,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   const t = await getTranslations({ locale, namespace: "Front" });
   return (
     <main>
+      <OpenAtHome towns={startPlaces(locale)} />
       <FullBleed photo={PHOTOS.earthAtNight} priority under position="center 70%">
         <div className="rise max-w-5xl">
           <h1 className="headline-caps text-5xl sm:text-6xl xl:text-8xl">{t("title")}</h1>

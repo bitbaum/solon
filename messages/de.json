@@ -165,7 +165,21 @@
     "themeLight": "Hell",
     "themeDark": "Dunkel",
     "themeSystem": "Wie das Gerät",
-    "find": "Suchen"
+    "find": "Suchen",
+    "tabs": {
+      "home": "Start",
+      "file": "Unterlagen",
+      "ask": "Fragen",
+      "change": "Ändern",
+      "more": "Mehr"
+    },
+    "back": "Zurück",
+    "late": "{count, plural, one {# Antwort ist überfällig} other {# Antworten sind überfällig}}",
+    "live": "Wo Sie wohnen",
+    "choose": "Wählen",
+    "install": "Auf den Startbildschirm legen",
+    "installByHand": "In Safari auf «Teilen» drücken, dann «Zum Home-Bildschirm».",
+    "feedback": "Sagen Sie uns, was falsch ist oder fehlt"
   },
   "Footer": {
     "tagline": "Governance für jede Gruppe von Menschen. Beta — in Betrieb, noch nicht veröffentlicht.",

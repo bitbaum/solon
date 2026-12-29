@@ -328,6 +328,30 @@ body {
      photograph beneath it); navigation.tsx sets .is-solid. */
   --sk-masthead-bg: transparent;
 }
+/* On a phone Solon is an app: the bar at the thumb (components/app/phone-bar.tsx) leads everywhere,
+   so the menu button, the site's footer and the assistant's corner button are not shown, and the
+   header is one slim row. From 48rem up, where sitekit hides the bar, all of them are back. */
+@media (max-width: 47.999rem) {
+  .solon-chrome {
+    --sk-mobile-header-height: 3.5rem;
+    --sk-tabbar-height: 3.75rem;
+  }
+  .solon-footer,
+  .ck-corner-button,
+  /* sitekit drops only its plain menu for a tab bar, not the one made of panels (0.16.1). */
+  .solon-chrome .sk-masthead--tabbar :is(.sk-grouped-menu, .sk-pinned, .sk-account-actions) {
+    display: none;
+  }
+}
+/* A press answers at once under a thumb, which hides the button it is on. */
+@media (pointer: coarse) {
+  :is(a, button, summary) {
+    -webkit-tap-highlight-color: transparent;
+  }
+  :is(a, button, summary):active {
+    opacity: 0.6;
+  }
+}
 /* The gutters of .section-shell, so the header lines up with the page under it. */
 @media (min-width: 640px) {
   .solon-chrome {
