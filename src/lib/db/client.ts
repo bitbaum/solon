@@ -20,6 +20,7 @@ import * as lawSchema from "./law-schema";
 import * as amendmentsSchema from "./amendments-schema";
 import * as peopleSchema from "./people-schema";
 import * as certificatesSchema from "./certificates-schema";
+import * as wantsSchema from "./wants-schema";
 import * as statisticsSchema from "./statistics-schema";
 import * as rateLimitSchema from "./rate-limit-schema";
 
@@ -30,6 +31,7 @@ const schema = {
   ...amendmentsSchema,
   ...peopleSchema,
   ...certificatesSchema,
+  ...wantsSchema,
   ...statisticsSchema,
   ...rateLimitSchema,
 };

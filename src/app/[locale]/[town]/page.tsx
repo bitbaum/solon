@@ -1,11 +1,11 @@
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import GovernmentFinder from "@/components/government/government-finder";
-import BothSides, { MatterButtons, sideNames } from "@/components/places/both-sides";
+import BothSides, { sideNames } from "@/components/places/both-sides";
 import PlaceHero from "@/components/places/place-hero";
 import ShareButton from "@/components/places/share-button";
 import FullBleed from "@/components/site/full-bleed";
-import StartTiles from "@/components/site/start-tiles";
+import Doors from "@/components/site/doors";
 import WithoutOffice from "@/components/site/without-office";
 import { Link } from "@/i18n/navigation";
 import { toLocale } from "@/i18n/routing";
@@ -14,7 +14,7 @@ import { townHref, townOf, TOWNS } from "@/lib/config/places/towns";
 import { textIn } from "@/lib/config/services/types";
 import { PHOTOS } from "@/lib/content/photos";
 import { governmentOf, placePath } from "@/lib/government/governments";
-import { tilesFor, withoutOffice } from "@/lib/government/start";
+import { withoutOffice } from "@/lib/government/start";
 import { placeHref } from "@/lib/places/place-href";
 import { placePhoto } from "@/lib/places/place-photo";
 
@@ -95,11 +95,7 @@ export default async function TownPage({ params }: { params: Params }) {
               examples={false}
             />
           ),
-          buttons: serving ? (
-            <MatterButtons serving={serving} t={tp} />
-          ) : (
-            <StartTiles tiles={tilesFor(government)} more={placePath(government)} />
-          ),
+          buttons: <Doors town={townHref(town)} more={government ? placePath(government) : null} />,
         }}
       />
 

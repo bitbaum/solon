@@ -316,6 +316,13 @@
       "when": 1798462325770,
       "tag": "0044_certificates",
       "breakpoints": true
+    },
+    {
+      "idx": 45,
+      "version": "7",
+      "when": 1798529231602,
+      "tag": "0045_wants",
+      "breakpoints": true
     }
   ]
 }
