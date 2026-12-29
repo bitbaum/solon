@@ -7,7 +7,12 @@ import { drizzle } from "drizzle-orm/pglite";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { placesConfig } from "@/lib/config/places";
 import { LI_SERIES_KEY } from "@/lib/config/places/li-series";
-import { SO_SERIES_KEY } from "@/lib/config/places/so-series";
+import {
+  SO_DISTRICT_SERIES_KEY,
+  SO_PART_YEAR_SERIES_KEY,
+  SO_SERIES_KEY,
+} from "@/lib/config/places/so-series";
+import { PART_YEAR_PERIODS } from "@/lib/config/statistics/part-year";
 import { PLACES_REPO_FILES } from "@/lib/config/places/repo-files";
 import { GAPS } from "@/lib/config/statistics/gaps";
 import { SERIES_NOTES } from "@/lib/config/statistics/series-notes";
@@ -29,6 +34,14 @@ import {
 const LI = { scheme: "iso_3166_1", value: "LI" } as const;
 const SOUTH_OSSETIA = { scheme: "wikidata", value: "Q23427" } as const;
 const NOWHERE = { scheme: "wikidata", value: "Q999999999" } as const;
+/** The districts of South Ossetia's own division, by their Wikidata items, as its pack's file names them. */
+const DISTRICTS = {
+  tskhinvalCity: "Q79863",
+  tskhinvalDistrict: "Q12870952",
+  dzau: "Q2995277",
+  znaur: "Q1815665",
+  leningor: "Q1472064",
+} as const;
 
 describe("a place's address", () => {
   it("is the same for a country with an ISO code and one without, and reads back", () => {
@@ -56,6 +69,8 @@ describe("a place's address", () => {
 describe("what a place's page lists", () => {
   const pg = new PGlite();
   let soReport: Awaited<ReturnType<typeof runImport>>;
+  let districtReport: Awaited<ReturnType<typeof runImport>>;
+  let partYearReport: Awaited<ReturnType<typeof runImport>>;
   let ranOn: string;
   const db = drizzle(pg, {
     schema: { ...governanceSchema, ...placesSchema },
@@ -118,21 +133,42 @@ describe("what a place's page lists", () => {
       ...SOUTH_OSSETIA,
       sourceId: source,
     });
-    const file = PLACES_REPO_FILES.find((f) => f.source === SO_SERIES_KEY)!.file;
+    for (const [i, value] of Object.values(DISTRICTS).entries()) {
+      const id = randomUUID();
+      await db.insert(placesSchema.jurisdictions).values({
+        id,
+        origin: "state",
+        slugPath: `south-ossetia/unit-${i}`,
+      });
+      await db.insert(placesSchema.jurisdictionIdentifiers).values({
+        jurisdictionId: id,
+        scheme: "wikidata",
+        value,
+        sourceId: source,
+      });
+    }
     ranOn = new Date().toISOString().slice(0, 10);
-    soReport = await runImport(db, {
-      config: placesConfig,
-      sourceKey: SO_SERIES_KEY,
-      retrieval: {
-        url: null,
-        retrievedAt: new Date("2026-12-28T08:00:00Z"),
-        bytes: new Uint8Array(readFileSync(join(process.cwd(), file))),
-      },
-      snapshots: {
-        put: async (sha) => `test/${sha}`,
-        get: async () => new Uint8Array(),
-      },
-    });
+    const load = (sourceKey: string) =>
+      runImport(db, {
+        config: placesConfig,
+        sourceKey,
+        retrieval: {
+          url: null,
+          retrievedAt: new Date("2026-12-28T08:00:00Z"),
+          bytes: new Uint8Array(
+            readFileSync(
+              join(process.cwd(), PLACES_REPO_FILES.find((f) => f.source === sourceKey)!.file),
+            ),
+          ),
+        },
+        snapshots: {
+          put: async (sha) => `test/${sha}`,
+          get: async () => new Uint8Array(),
+        },
+      });
+    soReport = await load(SO_SERIES_KEY);
+    districtReport = await load(SO_DISTRICT_SERIES_KEY);
+    partYearReport = await load(SO_PART_YEAR_SERIES_KEY);
   }, 120_000);
   afterAll(() => pg.close());
 
@@ -194,6 +230,93 @@ describe("what a place's page lists", () => {
     );
     const migration = series.find((s) => s.metric.key === "population.net_migration")!;
     expect([migration.from, migration.to]).toEqual([2022, 2025]);
+    // Tables 3.2 and 6.1: pensioners, the average pension and hospital beds, as printed.
+    expect(value("income.pensioners")).toBe(6675);
+    expect(value("income.mean_pension_rub")).toBe(9681);
+    expect(value("health.hospital_beds")).toBe(535);
+  });
+
+  it("shows what the office reports within the year beside the yearly series, never in it", async () => {
+    expect(partYearReport.problems).toEqual([]);
+    expect(partYearReport.status).toBe("applied");
+    const found = await loadPlaceCatalogue(db, placesConfig, SERIES_NOTES, SOUTH_OSSETIA);
+    const series = found!.themes.flatMap((t) => t.series);
+    const births = series.find((s) => s.metric.key === "population.births")!;
+    // The yearly series is untouched: 308 for 2025, the last whole year the office published.
+    expect([births.value, births.to]).toEqual([308, 2025]);
+    // Newest year first; within a year the longest part first.
+    expect(births.partYear.map((p) => [p.year, p.period, p.value])).toEqual([
+      [2026, "jan_mar", 27],
+      [2025, "jan_sep", 101],
+      [2025, "jan_jun", 46],
+      [2025, "jan_mar", 35],
+      [2024, "jan_sep", 112],
+      [2024, "jan_jun", 71],
+      [2024, "jan_mar", 32],
+    ]);
+    for (const p of births.partYear) {
+      expect(p.page).toMatch(/^https:\/\/ugosstat\.ru\/.+yanv-mart-2026\.pdf#page=\d+$/);
+      expect(PART_YEAR_PERIODS.map((x) => x.key)).toContain(p.period);
+    }
+    const stated = Object.keys(
+      placesConfig.sources.find((s) => s.key === SO_PART_YEAR_SERIES_KEY)!.pages!,
+    );
+    for (const s of series) {
+      expect(s.partYear.length > 0, s.metric.key).toBe(stated.includes(s.metric.key));
+    }
+    // A series of whole years reads no part of a year as its latest value.
+    expect(series.find((s) => s.metric.key === "work.employed")!.value).toBe(21037);
+  });
+
+  it("lists a district on measures of its own, each with its notes and what the file leaves empty", async () => {
+    expect(districtReport.problems).toEqual([]);
+    expect(districtReport.status).toBe("applied");
+    // Table 1.2 prints the districts' population for one day only: the other years are reported.
+    expect(districtReport.skipped).toHaveLength(20);
+    for (const x of districtReport.skipped) {
+      expect(x.row).toMatch(/^wikidata:Q\d+ 202[1-4] population\.unit\.residents$/);
+    }
+    const of = async (value: string) =>
+      (await loadPlaceCatalogue(db, placesConfig, SERIES_NOTES, {
+        scheme: "wikidata",
+        value,
+      }))!.themes.flatMap((t) => t.series);
+    const dzau = await of(DISTRICTS.dzau);
+    expect(dzau.map((s) => s.metric.key).sort()).toEqual(
+      Object.keys(
+        placesConfig.sources.find((s) => s.key === SO_DISTRICT_SERIES_KEY)!.pages!,
+      ).sort(),
+    );
+    const value = (key: string) => dzau.find((s) => s.metric.key === key)!;
+    // The town of Kvaisa and the district without it, added: 956 + 6177 and 126 + 630.
+    expect([
+      value("population.unit.residents").value,
+      value("population.unit.residents").from,
+    ]).toEqual([7133, 2025]);
+    expect(value("income.unit.pensioners").value).toBe(756);
+    expect([value("population.unit.births").from, value("population.unit.births").to]).toEqual([
+      2021, 2025,
+    ]);
+    for (const s of dzau) {
+      expect(s.page, s.metric.key).toMatch(/^https:\/\/ugosstat\.ru\/.+\.pdf#page=\d+$/);
+      expect(s.note?.metric, s.metric.key).toBe(s.metric.key);
+      expect(s.note?.methodology.ru && s.note.reliability.en, s.metric.key).toBeTruthy();
+      expect(s.partYear, s.metric.key).toEqual([]);
+    }
+    // The five units add up to what the office prints for the whole territory.
+    let people = 0;
+    let pensioners = 0;
+    for (const id of Object.values(DISTRICTS)) {
+      const unit = await of(id);
+      people += unit.find((s) => s.metric.key === "population.unit.residents")!.value;
+      pensioners += unit.find((s) => s.metric.key === "income.unit.pensioners")!.value;
+    }
+    expect([people, pensioners]).toEqual([58801, 6675]);
+    // No district stands in the whole territory's list, nor the territory's measures in a district's.
+    const whole = await loadPlaceCatalogue(db, placesConfig, SERIES_NOTES, SOUTH_OSSETIA);
+    expect(
+      whole!.themes.flatMap((t) => t.series).filter((s) => s.metric.key.includes(".unit.")),
+    ).toEqual([]);
   });
 
   it("is linked from a page that compares two places only where there is something to read", async () => {

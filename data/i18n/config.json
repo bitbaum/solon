@@ -7457,5 +7457,98 @@
   },
   "Austria publishes yearly how many people live in severe material and social deprivation, from administrative data and the EU-SILC survey.": {
     "ru": "Австрия ежегодно публикует, сколько людей живёт в условиях серьёзных материальных и социальных лишений, по административным данным и обследованию EU-SILC."
+  },
+  "State Statistics Office of the Republic of South Ossetia, statistical compendia for parts of 2025 and 2026": {
+    "de": "Staatliches Statistikamt der Republik Südossetien, statistische Sammelbände für Teile der Jahre 2025 und 2026",
+    "fr": "Office d'État de statistique de la République d'Ossétie du Sud, recueils statistiques pour des parties de 2025 et 2026",
+    "it": "Ufficio statale di statistica della Repubblica dell'Ossezia del Sud, raccolte statistiche per parti del 2025 e del 2026",
+    "zh": "南奥塞梯共和国国家统计局，2025年和2026年部分时段的统计汇编",
+    "ja": "南オセチア共和国国家統計局、2025年および2026年の年途中の統計集",
+    "ko": "남오세티야 공화국 국가통계국, 2025년과 2026년 일부 기간의 통계집"
+  },
+  "People receiving a pension": {
+    "zh": "领取养老金的人数",
+    "ja": "年金受給者数",
+    "ko": "연금 수급자 수"
+  },
+  "People who receive a pension at the end of the year from the country's own pension system, as its statistical office counts them.": {
+    "zh": "年末从本国自身养老金制度领取养老金的人数，按该国统计机构的口径统计。",
+    "ja": "年末時点でその国自身の年金制度から年金を受け取っている人の数（その国の統計機関の集計による）。",
+    "ko": "연말에 그 나라 자체 연금 제도에서 연금을 받는 사람의 수로, 그 나라 통계 기관이 집계한 것입니다."
+  },
+  "Average monthly pension (roubles)": {
+    "zh": "月平均养老金（卢布）",
+    "ja": "平均年金月額（ルーブル）",
+    "ko": "월평균 연금(루블)"
+  },
+  "The average pension the country's own pension system pays a month at the end of the year, in roubles.": {
+    "zh": "年末时本国自身养老金制度每月支付的平均养老金，以卢布计。",
+    "ja": "年末時点でその国自身の年金制度が1か月に支払う年金の平均額（ルーブル）。",
+    "ko": "연말에 그 나라 자체 연금 제도가 한 달에 지급하는 평균 연금으로, 루블 단위입니다."
+  },
+  "Hospital beds": {
+    "zh": "医院床位",
+    "ja": "病床数",
+    "ko": "병상 수"
+  },
+  "Beds for inpatients in the country's hospitals at the end of the year, as its statistical office counts them.": {
+    "zh": "年末本国医院供住院病人使用的床位数，按该国统计机构的口径统计。",
+    "ja": "年末時点でその国の病院にある入院患者用の病床数（その国の統計機関の集計による）。",
+    "ko": "연말에 그 나라 병원의 입원 환자용 병상 수로, 그 나라 통계 기관이 집계한 것입니다."
+  },
+  "Population of a district or city at the end of the year": {
+    "zh": "年末某区或某市的人口",
+    "ja": "年末時点の地区または市の人口",
+    "ko": "연말 기준 한 구역 또는 시의 인구"
+  },
+  "Everyone the statistical office counts in the unit on the last day of the year.": {
+    "zh": "统计机构在一年最后一天计入该单位的所有人。",
+    "ja": "統計機関がその年の最終日にその単位で数えるすべての人。",
+    "ko": "통계 기관이 그 해 마지막 날 해당 단위에서 집계하는 모든 사람."
+  },
+  "One unit of a place's own division (a district, a city), as that place's statistical office draws it. Units of different places are not alike in size or in powers.": {
+    "zh": "某地自身区划中的一个单位（一个区、一个市），以该地统计机构划定的范围为准。不同地方的单位在规模和权限上并不相同。",
+    "ja": "ある場所の独自の区分の一単位（地区、市）で、その場所の統計機関が定める範囲によります。異なる場所の単位は、規模も権限も同じではありません。",
+    "ko": "한 지역 자체 구분의 한 단위(구역, 시)로, 그 지역 통계 기관이 정한 범위에 따릅니다. 서로 다른 지역의 단위는 규모도 권한도 같지 않습니다."
+  },
+  "Live births in a district or city in a year": {
+    "zh": "某区或某市一年内的活产数",
+    "ja": "地区または市の年間出生数",
+    "ko": "한 구역 또는 시의 연간 출생아 수"
+  },
+  "Children born alive during the year whom the statistical office counts for the unit.": {
+    "zh": "当年活产并由统计机构计入该单位的婴儿。",
+    "ja": "その年に生きて生まれ、統計機関がその単位に計上した子ども。",
+    "ko": "그 해에 살아서 태어나 통계 기관이 해당 단위에 집계한 아이."
+  },
+  "Deaths in a district or city in a year": {
+    "zh": "某区或某市一年内的死亡数",
+    "ja": "地区または市の年間死亡数",
+    "ko": "한 구역 또는 시의 연간 사망자 수"
+  },
+  "Deaths during the year that the statistical office counts for the unit, whatever the cause.": {
+    "zh": "当年由统计机构计入该单位的死亡人数，不论死因。",
+    "ja": "その年に統計機関がその単位に計上した死亡数（死因を問わない）。",
+    "ko": "그 해에 통계 기관이 해당 단위에 집계한 사망자 수로, 사망 원인을 가리지 않습니다."
+  },
+  "Net migration of a district or city in a year": {
+    "zh": "某区或某市一年内的净迁移",
+    "ja": "地区または市の年間純移動数",
+    "ko": "한 구역 또는 시의 연간 순이동"
+  },
+  "People who moved into the unit during the year minus people who moved out of it, as the statistical office counts them.": {
+    "zh": "当年迁入该单位的人数减去迁出的人数，按统计机构的口径统计。",
+    "ja": "その年にその単位へ転入した人の数から転出した人の数を引いたもの（統計機関の集計による）。",
+    "ko": "그 해에 해당 단위로 전입한 사람 수에서 전출한 사람 수를 뺀 것으로, 통계 기관이 집계한 것입니다."
+  },
+  "People receiving a pension in a district or city": {
+    "zh": "某区或某市领取养老金的人数",
+    "ja": "地区または市の年金受給者数",
+    "ko": "한 구역 또는 시의 연금 수급자 수"
+  },
+  "People in the unit who receive a pension at the end of the year, as the statistical office counts them.": {
+    "zh": "年末该单位内领取养老金的人数，按统计机构的口径统计。",
+    "ja": "年末時点でその単位において年金を受け取っている人の数（統計機関の集計による）。",
+    "ko": "연말에 해당 단위에서 연금을 받는 사람의 수로, 통계 기관이 집계한 것입니다."
   }
 }

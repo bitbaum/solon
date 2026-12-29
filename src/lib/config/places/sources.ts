@@ -19,7 +19,16 @@ import {
   WORLD_SUBDIVISIONS_KEY,
 } from "./world";
 import { LI_SERIES, LI_SERIES_KEY } from "./li-series";
-import { SO_COMPENDIUM_POST, SO_SERIES, SO_SERIES_KEY } from "./so-series";
+import {
+  SO_COMPENDIUM_POST,
+  SO_DISTRICT_SERIES,
+  SO_DISTRICT_SERIES_KEY,
+  SO_PART_YEAR_POST,
+  SO_PART_YEAR_SERIES,
+  SO_PART_YEAR_SERIES_KEY,
+  SO_SERIES,
+  SO_SERIES_KEY,
+} from "./so-series";
 import { METRICS } from "./metrics";
 import { EUROSTAT_REGIONAL_PUBLISHER, REGIONAL_REQUESTS } from "./regional-metrics";
 import { UNITS } from "./units";
@@ -2155,6 +2164,46 @@ export const SOURCES: readonly SourceInput[] = [
     adapter: "csv_facts",
     options: SO_SERIES.options,
     pages: SO_SERIES.pages,
+    packs: ["south_ossetia"],
+  },
+  {
+    // The same compendium, by district (so-series.ts): the city of Tskhinval and the four
+    // districts, on measures of their own, so a district never stands in a list of countries.
+    key: SO_DISTRICT_SERIES_KEY,
+    publisher: "State Statistics Office of the Republic of South Ossetia",
+    dataset: "Statistical compendium for 2025, tables by city and district",
+    homepage: SO_COMPENDIUM_POST,
+    licence: "LicenseRef-so-official-facts",
+    attribution: {
+      en: "State Statistics Office of the Republic of South Ossetia, Statistical compendium for 2025",
+      ru: "Управление государственной статистики Республики Южная Осетия, Статистический сборник за 2025 год",
+    },
+    // Nothing to fetch: the file is handed in (`places:import`) after each edit.
+    cadence: "0 6 3 7 *",
+    adapter: "csv_facts",
+    options: SO_DISTRICT_SERIES.options,
+    pages: SO_DISTRICT_SERIES.pages,
+    packs: ["south_ossetia"],
+  },
+  {
+    // The compendia the office publishes within the year (so-series.ts): January to March, to
+    // June and to September, each a part of a year and stored as a variant of the yearly measure.
+    key: SO_PART_YEAR_SERIES_KEY,
+    publisher: "State Statistics Office of the Republic of South Ossetia",
+    dataset:
+      "Statistical compendia for January to March 2026 and for January to March, June and September 2025",
+    homepage: SO_PART_YEAR_POST,
+    licence: "LicenseRef-so-official-facts",
+    attribution: {
+      en: "State Statistics Office of the Republic of South Ossetia, statistical compendia for parts of 2025 and 2026",
+      ru: "Управление государственной статистики Республики Южная Осетия, статистические сборники за периоды 2025 и 2026 годов",
+    },
+    // Nothing to fetch: the file is handed in (`places:import`) after each edit; the office
+    // posts a period's compendium some months after it ends.
+    cadence: "0 6 3 1,7 *",
+    adapter: "csv_facts",
+    options: SO_PART_YEAR_SERIES.options,
+    pages: SO_PART_YEAR_SERIES.pages,
     packs: ["south_ossetia"],
   },
   {

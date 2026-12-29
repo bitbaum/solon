@@ -8,6 +8,7 @@ import { sql } from "drizzle-orm";
 import { rowsOf } from "@/lib/db/rows";
 import type { Database } from "@/lib/db/client";
 import { findSource, type Metric, type PlacesConfig } from "@/lib/config/places/schema";
+import { PART_YEAR_PERIODS, type PartYearPeriod } from "@/lib/config/statistics/part-year";
 import { STATISTIC_THEMES, themeOf, type StatisticTheme } from "@/lib/config/statistics/themes";
 import { GAP_PLACE_SCHEMES, placeId, type Coverage, type GapPlace } from "./gaps";
 import { statisticMetrics } from "./present";
@@ -94,6 +95,19 @@ export interface HeldSeries {
   /** The last day Solon read the publisher and found this series as it is shown. */
   readOn: string;
   note: SeriesNote | undefined;
+  /**
+   * What the publisher has reported for parts of a year (`config/statistics/part-year.ts`),
+   * newest year first and the longest part of a year first within it; empty for most series.
+   */
+  partYear: PartYearReading[];
+}
+
+/** One figure for a part of a year, with the publisher's page it is checked on. */
+export interface PartYearReading {
+  period: PartYearPeriod;
+  year: number;
+  value: number;
+  page: string;
 }
 
 export interface PlaceCatalogue {
@@ -159,6 +173,36 @@ export async function loadPlaceCatalogue(
       FROM held h JOIN sources s ON s.id = h.source_id
       WHERE h.nth = 1`),
   );
+  const periods = PART_YEAR_PERIODS.map((p) => p.key);
+  const parts = rowsOf<{
+    metric_key: string;
+    variant: PartYearPeriod;
+    valid_from: string;
+    value: string;
+    source_key: string;
+  }>(
+    await db.execute(sql`
+      SELECT f.metric_key, f.variant, f.valid_from::text AS valid_from,
+             f.value_numeric::text AS value, s.source_key
+      FROM facts f JOIN sources s ON s.id = f.source_id
+      WHERE f.jurisdiction_id = ${found.id} AND f.superseded_at IS NULL
+        AND f.value_numeric IS NOT NULL
+        AND f.variant IN (${sql.join(
+          periods.map((p) => sql`${p}`),
+          sql`, `,
+        )})
+      ORDER BY f.valid_from DESC`),
+  );
+  const partYearOf = (metric: Metric, code: string | null): PartYearReading[] =>
+    parts
+      .filter((p) => p.metric_key === metric.key)
+      .map((p) => ({
+        period: p.variant,
+        year: Number(p.valid_from.slice(0, 4)),
+        value: Number(p.value),
+        page: figureSource(config, metric, p.source_key, code).page,
+      }))
+      .sort((a, b) => b.year - a.year || periods.indexOf(b.period) - periods.indexOf(a.period));
   const held = rows.map((r): HeldSeries => {
     const metric = metrics.get(r.metric_key)!;
     const code = place.scheme === "iso_3166_1" ? place.value : null;
@@ -175,6 +219,7 @@ export async function loadPlaceCatalogue(
         metric: r.metric_key,
         place: placeId(place),
       }),
+      partYear: partYearOf(metric, code),
     };
   });
   const order = [...metrics.keys()];

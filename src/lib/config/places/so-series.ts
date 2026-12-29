@@ -74,6 +74,14 @@ const SERIES = [
   },
   { metric: "crime.registered_offences", column: "registered_crimes", table: "7.1", page: 74 },
   { metric: "health.physicians", column: "physicians", table: "6.1", page: 56 },
+  { metric: "health.hospital_beds", column: "hospital_beds", table: "6.1", page: 56 },
+  { metric: "income.pensioners", column: "pensioners", table: "3.2", page: 29 },
+  {
+    metric: "income.mean_pension_rub",
+    column: "mean_monthly_pension_rub",
+    table: "3.2",
+    page: 29,
+  },
 ];
 
 export const SO_SERIES_KEY = "so-statistics-office";
@@ -94,6 +102,100 @@ export const SO_SERIES = {
     SERIES.map((s) => [
       s.metric,
       { code: `table ${s.table}`, page: `${SO_COMPENDIUM}#page=${s.page}` },
+    ]),
+  ),
+};
+
+/**
+ * The same compendium by district: the city of Tskhinval and the four districts, each named by
+ * its Wikidata item, in `data/places/south-ossetia/statistics-office-districts.csv`. The office
+ * prints the town of Kvaisa on a line of its own beside "Dzau district (without the town of
+ * Kvaisa)" in tables 1.2 and 3.2; the district's figure in the file is the two lines added, and
+ * the note on each series says so. Table 1.2 gives the districts' population for one day only
+ * (1 January 2026), so the earlier years of that column are empty and reported at import.
+ */
+const DISTRICT_SERIES = [
+  {
+    metric: "population.unit.residents",
+    column: "residents",
+    table: "1.2",
+    page: 16,
+    mayBeBlank: true,
+  },
+  { metric: "population.unit.births", column: "live_births", table: "1.7", page: 20 },
+  { metric: "population.unit.deaths", column: "deaths", table: "1.7", page: 20 },
+  { metric: "population.unit.net_migration", column: "net_migration", table: "1.10", page: 22 },
+  { metric: "income.unit.pensioners", column: "pensioners", table: "3.2", page: 29 },
+];
+
+export const SO_DISTRICT_SERIES_KEY = "so-statistics-office-districts";
+
+export const SO_DISTRICT_SERIES = {
+  options: {
+    place: PLACE,
+    yearColumn: "year",
+    facts: DISTRICT_SERIES.map(({ metric, column, mayBeBlank }) => ({
+      metric,
+      column,
+      ...(mayBeBlank ? { mayBeBlank } : {}),
+    })),
+  },
+  pages: Object.fromEntries(
+    DISTRICT_SERIES.map((s) => [
+      s.metric,
+      { code: `table ${s.table}`, page: `${SO_COMPENDIUM}#page=${s.page}` },
+    ]),
+  ),
+};
+
+/**
+ * The compendia the office publishes within the year: January to March, January to June and
+ * January to September, each counting from 1 January and printing the same period of the year
+ * before beside it. Kept in `data/places/south-ossetia/statistics-office-part-year.csv`, one row
+ * a year and period, the period as the figure's variant (`config/statistics/part-year.ts`), so
+ * a part of a year never stands in a series of whole years. Read on 2026-12-29:
+ *
+ * - January to March 2026 (85 pages, sha256 9af24244…5286): 2026 and 2025;
+ * - January to March 2025 (83 pages, sha256 faef9aee…f594): 2024;
+ * - January to June 2025 (84 pages, sha256 4ce71ce0…e31f): 2025 and 2024;
+ * - January to September 2025 (98 pages, sha256 067c9c7a…df37): 2025 and 2024.
+ */
+export const SO_PART_YEAR_COMPENDIA = {
+  jan_mar: "https://ugosstat.ru/wp-content/uploads/2026/06/spravochnik-yanv-mart-2026.pdf",
+  jan_mar_before: "https://ugosstat.ru/wp-content/uploads/2025/12/spravochnik-yanv-mart-2025.pdf",
+  jan_jun: "https://ugosstat.ru/wp-content/uploads/2025/12/spravochnik-yanv-iyun-2025.pdf",
+  jan_sep: "https://ugosstat.ru/wp-content/uploads/2025/12/spravochnik-yanv-sent-2025.pdf",
+} as const;
+/** The post that announces the newest of them, a page for people. */
+export const SO_PART_YEAR_POST =
+  "https://ugosstat.ru/statisticheskij-sbornik-za-yanvar-mart-2026-goda/";
+
+/** Each measure's table and page in the compendium for January to March 2026. */
+const PART_YEAR_SERIES = [
+  { metric: "population.births", column: "live_births", table: "1.1", page: 15 },
+  { metric: "population.deaths", column: "deaths", table: "1.1", page: 15 },
+  { metric: "population.net_migration", column: "net_migration", table: "1.2", page: 16 },
+  { metric: "crime.registered_offences", column: "registered_crimes", table: "3.1", page: 20 },
+  { metric: "work.employed", column: "employed", table: "2.1", page: 17 },
+  { metric: "work.mean_wage_rub", column: "mean_monthly_wage_rub", table: "2.3", page: 18 },
+];
+
+export const SO_PART_YEAR_SERIES_KEY = "so-statistics-office-part-year";
+
+export const SO_PART_YEAR_SERIES = {
+  options: {
+    place: PLACE,
+    yearColumn: "year",
+    facts: PART_YEAR_SERIES.map(({ metric, column }) => ({
+      metric,
+      column,
+      variantColumn: "period",
+    })),
+  },
+  pages: Object.fromEntries(
+    PART_YEAR_SERIES.map((s) => [
+      s.metric,
+      { code: `table ${s.table}`, page: `${SO_PART_YEAR_COMPENDIA.jan_mar}#page=${s.page}` },
     ]),
   ),
 };

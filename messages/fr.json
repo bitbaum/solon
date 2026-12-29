@@ -3356,6 +3356,13 @@
       "toGaps": "{count, plural, =0 {Ce qui manque} one {Ce qui manque: # mesure} other {Ce qui manque: # mesures}}",
       "back": "En savoir plus: {place}",
       "rowHint": "{publisher} · {years} · lu le {date}",
+      "partYear": "En cours d’année",
+      "partYearHint": "Chaque chiffre compte du 1er janvier à la fin du mois indiqué. C’est une partie d’année, non une année, et il ne figure pas dans la série ci-dessus.",
+      "period": {
+        "jan_mar": "Janvier à mars {year}",
+        "jan_jun": "Janvier à juin {year}",
+        "jan_sep": "Janvier à septembre {year}"
+      },
       "provisional": "L'éditeur indique que le chiffre de {year} est provisoire ou estimé.",
       "methodology": "Comment c'est compté",
       "reliability": "Ce qui en limite la portée",

@@ -3356,6 +3356,13 @@
       "toGaps": "{count, plural, =0 {빠진 것} other {빠진 것: #개}}",
       "back": "{place} 더 보기",
       "rowHint": "{publisher} · {years} · {date} 확인",
+      "partYear": "연중 수치",
+      "partYearHint": "각 수치는 1월 1일부터 표시된 달의 말일까지 센 것입니다. 한 해 전체가 아니라 한 해의 일부이며, 위의 계열에는 포함되지 않습니다.",
+      "period": {
+        "jan_mar": "{year}년 1월~3월",
+        "jan_jun": "{year}년 1월~6월",
+        "jan_sep": "{year}년 1월~9월"
+      },
       "provisional": "발표 기관은 {year}년 수치를 잠정치 또는 추정치로 표시합니다.",
       "methodology": "집계 방법",
       "reliability": "한계",

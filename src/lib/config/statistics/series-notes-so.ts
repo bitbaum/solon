@@ -8,7 +8,13 @@
  * Written in English and in Russian, the language the office publishes in.
  */
 import { SO_BUDGET_2023_LAW } from "@/lib/config/budgets/documents/south-ossetia";
-import { SO_COMPENDIUM, SO_SERIES_KEY } from "@/lib/config/places/so-series";
+import {
+  SO_COMPENDIUM,
+  SO_DISTRICT_SERIES_KEY,
+  SO_PART_YEAR_COMPENDIA,
+  SO_PART_YEAR_SERIES_KEY,
+  SO_SERIES_KEY,
+} from "@/lib/config/places/so-series";
 
 const READ = "2026-12-28";
 const OFFICE = "Управление государственной статистики РЮО";
@@ -108,14 +114,35 @@ const note = (
   methodology: { en: string; ru: string },
   reliability: { en: string; ru: string },
   expect: string[],
-  more: { evidence?: object[]; others?: object[] } = {},
+  more: { evidence?: object[]; others?: object[]; source?: string } = {},
 ) => ({
-  source: SO_SERIES_KEY,
+  source: more.source ?? SO_SERIES_KEY,
   ...(metric ? { metric } : {}),
   methodology,
   reliability,
   evidence: [compendium(...expect), ...(more.evidence ?? [])],
   others: more.others ?? [],
+});
+
+/** A note on the districts' figures: the same compendium, the tables by city and district. */
+const districtNote = (
+  metric: string | undefined,
+  methodology: { en: string; ru: string },
+  reliability: { en: string; ru: string },
+  expect: string[],
+) => note(metric, methodology, reliability, expect, { source: SO_DISTRICT_SERIES_KEY });
+
+const READ_PART_YEAR = "2026-12-29";
+/** One of the compendia the office publishes within the year, with the words a note relies on. */
+const partYearCompendium = (
+  period: keyof typeof SO_PART_YEAR_COMPENDIA,
+  title: string,
+  ...expect: string[]
+) => ({
+  publisher: `${OFFICE}: ${title}`,
+  url: SO_PART_YEAR_COMPENDIA[period],
+  read: READ_PART_YEAR,
+  expect,
 });
 
 export const SO_SERIES_NOTES = [
@@ -323,4 +350,168 @@ export const SO_SERIES_NOTES = [
       "а также стоматологи и зубные врачи со средним специальным образованием",
     ],
   ),
+  note(
+    "income.pensioners",
+    {
+      en: "People who receive a pension of the Republic of South Ossetia at the end of the year (table 3.2, “Количество пенсионеров, получающих пенсии РЮО”). The table gives the same count for the city of Tskhinval, the town of Kvaisa and each district.",
+      ru: "Число людей, получающих пенсии РЮО, на конец года (таблица 3.2, «Количество пенсионеров, получающих пенсии РЮО»). В той же таблице это число приведено по г. Цхинвал, г. Квайса и каждому району.",
+    },
+    {
+      en: "It counts pensions of the Republic only. The compendium does not say whether people who receive a pension from another state are in it, which kinds of pension are counted, or where the table's figures come from. The same compendium counts 12,930 people above working age at the end of 2025, about twice the 6,675 pensioners. It is the administering authorities' own account; Solon found no outside review of it.",
+      ru: "Учитываются только пенсии РЮО. В сборнике не сказано, входят ли сюда получатели пенсий другого государства, какие виды пенсий учтены и откуда взяты данные таблицы. В том же сборнике на конец 2025 года указано 12 930 человек старше трудоспособного возраста — примерно вдвое больше, чем 6 675 пенсионеров. Это собственные данные управляющих властей; внешней проверки Solon не нашёл.",
+    },
+    [
+      "Количество пенсионеров, получающих пенсии РЮО, чел.",
+      "Численность пенсионеров по городам и районам",
+      "Старше трудоспособного - всего",
+    ],
+  ),
+  note(
+    "income.mean_pension_rub",
+    {
+      en: "The average pension of the Republic at the end of the year, in roubles (table 3.2, “Средний размер пенсий по Республике”). The same table gives the minimum pension: 4,304 roubles in 2023, 2024 and 2025.",
+      ru: "Средний размер пенсии по Республике на конец года, в рублях (таблица 3.2, «Средний размер пенсий по Республике»). В той же таблице указан минимальный размер пенсии: 4 304 рубля в 2023, 2024 и 2025 годах.",
+    },
+    {
+      en: "How the average is worked out is not stated, and it covers pensions of the Republic only: a second pension from another state is not in it. It fell from 9,745 roubles in 2023 to 9,681 in 2025; table 3.6 of the same compendium puts a pensioner's subsistence minimum for the fourth quarter of 2025 at 15,660 roubles. Not adjusted for prices. The administering authorities' own account; Solon found no outside review of it.",
+      ru: "Как рассчитан средний размер, не указано, и он относится только к пенсиям РЮО: вторая пенсия от другого государства в него не входит. Он снизился с 9 745 рублей в 2023 году до 9 681 в 2025-м; в таблице 3.6 того же сборника прожиточный минимум пенсионера за 4-й квартал 2025 года составляет 15 660 рублей. Без поправки на цены. Это собственные данные управляющих властей; внешней проверки Solon не нашёл.",
+    },
+    [
+      "Средний размер пенсий по Республике, руб.",
+      "Минимальный размер пенсий, руб.",
+      "Величина прожиточного минимума в Республике Южная Осетия",
+    ],
+  ),
+  note(
+    "health.hospital_beds",
+    {
+      en: "Beds in the hospitals of South Ossetia at the end of the year: table 6.1 counts 8 hospitals and the beds in them, and table 6.4 splits the same total by specialisation and by hospital. Of the 535 beds of 2025, 475 are in the institutions the table calls of republican rank.",
+      ru: "Число коек в больничных учреждениях Южной Осетии на конец года: в таблице 6.1 указано 8 больничных учреждений и число коек в них, в таблице 6.4 тот же итог разбит по специализации и по учреждениям. Из 535 коек 2025 года 475 приходятся на учреждения, которые в таблице названы учреждениями республиканского значения.",
+    },
+    {
+      en: "The total has not moved since 2022 (535). It includes 35 beds for old people, which table 6.1 also lists as the beds of a social institution. A note under table 6.4 says beds for psychiatric patients are not included for 2021 to 2023, while the table prints 6 such beds for 2021. For the Dzau district hospital, table 6.1 prints 10 beds in 2025 and table 6.4 prints 15. Whether a bed is staffed or in use is not stated. The administering authorities' own account; Solon found no outside review of it.",
+      ru: "Итог не менялся с 2022 года (535). В него входят 35 коек для престарелых, которые в таблице 6.1 указаны также как койки социального учреждения. В примечании к таблице 6.4 сказано, что за 2021–2023 годы койки для психиатрических больных не включены, хотя в таблице за 2021 год напечатано 6 таких коек. По Дзауской районной больнице в таблице 6.1 за 2025 год указано 10 коек, а в таблице 6.4 — 15. Укомплектована ли койка персоналом и используется ли она, не указано. Это собственные данные управляющих властей; внешней проверки Solon не нашёл.",
+    },
+    [
+      "Всего больничных коек в РЮО",
+      "Численность больничных учреждений",
+      "с 2021 - 2023 гг. не включены койки для психиатрических больных",
+    ],
+  ),
+  districtNote(
+    undefined,
+    {
+      en: "From the tables by city and district of the State Statistics Office's compendium for 2025: the city of Tskhinval and the Tskhinval, Dzau, Znaur and Leningor districts, the five units the Constitution of the Republic of South Ossetia names. The office is the statistics body of the authorities that administer the territory.",
+      ru: "Из таблиц по городам и районам сборника Управления государственной статистики за 2025 год: город Цхинвал и Цхинвальский, Дзауский, Знаурский и Ленингорский районы — пять единиц, названных в Конституции Республики Южная Осетия. Управление — статистический орган властей, которые управляют территорией.",
+    },
+    {
+      en: "This is the administering authorities' own account, and their own division of the territory: Georgia and most states regard the territory as part of Georgia. Solon found no outside review of these figures. The districts are small (the Leningor district has 2,174 people), so a figure moves with a few events.",
+      ru: "Это собственные данные управляющих властей и их собственное деление территории: Грузия и большинство государств считают территорию частью Грузии. Внешней проверки этих данных Solon не нашёл. Районы невелики (в Ленингорском районе 2 174 человека), поэтому число меняется от нескольких событий.",
+    },
+    ["Некоторые показатели приведены в разрезе городов и районов республики"],
+  ),
+  districtNote(
+    "population.unit.residents",
+    {
+      en: "The estimated population of each unit on 1 January 2026, held as the end of 2025 (table 1.2). The office prints the town of Kvaisa on a line of its own and the Dzau district without it; the Dzau district's figure here is the two lines added (956 and 6,177), worked out for this page.",
+      ru: "Расчётная численность населения каждой единицы на 1 января 2026 года, учтённая как конец 2025 года (таблица 1.2). Город Квайса напечатан отдельной строкой, а Дзауский район — без него; число по Дзаускому району здесь — сумма двух строк (956 и 6 177), посчитанная для этой страницы.",
+    },
+    {
+      en: "The compendium prints the districts' population for this one day only, so there is no series. It is an estimate carried forward from the census the same authorities held in 2015. The five units add up to the 58,801 the office gives for the whole territory.",
+      ru: "Численность по районам в сборнике приведена только на эту дату, поэтому ряда нет. Это оценка, продолженная от переписи, которую те же власти провели в 2015 году. Пять единиц в сумме дают 58 801 — число, которое Управление указывает по всей территории.",
+    },
+    ["Численность мужчин и женщин", "Дзауский район (без г.Квайса)"],
+  ),
+  districtNote(
+    "population.unit.births",
+    {
+      en: "Children born alive in the year, by city and district (table 1.7).",
+      ru: "Родившиеся живыми за год по городу и районам (таблица 1.7).",
+    },
+    {
+      en: "Three quarters of the births of 2025 are counted for the city of Tskhinval (230 of 308); whether a birth is counted where the mother lives or where the child was born is not stated. The table's note says the total for 2025 is the Ministry of Health's count and includes 88 births outside the territory, while the civil registry recorded 40. For 2022 the five units add up to 438 and the table prints 439 for the whole territory.",
+      ru: "Три четверти рождений 2025 года отнесены к городу Цхинвал (230 из 308); учитывается ли рождение по месту жительства матери или по месту рождения ребёнка, не указано. В примечании к таблице сказано, что итог за 2025 год — данные Министерства здравоохранения и включает 88 рождений за пределами территории, тогда как по данным органов ЗАГС родилось 40 человек. За 2022 год пять единиц в сумме дают 438, а по всей территории напечатано 439.",
+    },
+    [
+      "Рождаемость, смертность, естественный прирост (убыль)",
+      "по данным органов ЗАГСа в РЮО родилось 40 чел.",
+    ],
+  ),
+  districtNote(
+    "population.unit.deaths",
+    {
+      en: "Deaths in the year, by city and district (table 1.7), from the records of death that the civil-registry offices draw up.",
+      ru: "Умершие за год по городу и районам (таблица 1.7), по актовым записям о смерти, которые составляют органы ЗАГС.",
+    },
+    {
+      en: "Whether a death is counted where the person lived or where it was registered is not stated. In every year from 2021 to 2025 the five units add up to the figure for the whole territory. With a few dozen a year in a district it moves by chance.",
+      ru: "Учитывается ли смерть по месту жительства или по месту регистрации, не указано. В каждом году с 2021 по 2025-й пять единиц в сумме дают число по всей территории. При нескольких десятках в год в районе показатель колеблется случайно.",
+    },
+    ["составляемых органами записи актов гражданского состояния"],
+  ),
+  districtNote(
+    "population.unit.net_migration",
+    {
+      en: "The line “Миграционный прирост” of table 1.10 for each unit: arrivals minus departures, from the interior bodies' records of people registering and deregistering at a place of residence. The table prints the balance of moves between units of the territory in a column of its own, which is not this figure.",
+      ru: "Строка «Миграционный прирост» таблицы 1.10 по каждой единице: прибывшие минус выбывшие, по документам органов внутренних дел о регистрации и снятии с учёта по месту жительства. Сальдо переездов между единицами территории напечатано в отдельном столбце и в это число не входит.",
+    },
+    {
+      en: "It counts registrations, not movements. For 2021 the five units add up to 639, which is what 768 arrivals and 129 departures give, while the table prints −129 for the whole territory. In the Leningor district the table counts between one and seven arrivals a year.",
+      ru: "Учитываются регистрации, а не перемещения. За 2021 год пять единиц в сумме дают 639 — столько же, сколько получается из 768 прибывших и 129 выбывших, тогда как по всей территории напечатано −129. По Ленингорскому району в таблице от одного до семи прибывших в год.",
+    },
+    ["Сведения о миграционных процессах", "Внутренний миграционный прирост"],
+  ),
+  districtNote(
+    "income.unit.pensioners",
+    {
+      en: "People who receive a pension of the Republic at the end of the year, by city and district (table 3.2). The office prints the town of Kvaisa on a line of its own and the Dzau district without it; the Dzau district's figure here is the two lines added, worked out for this page.",
+      ru: "Получатели пенсий РЮО на конец года по городу и районам (таблица 3.2). Город Квайса напечатан отдельной строкой, а Дзауский район — без него; число по Дзаускому району здесь — сумма двух строк, посчитанная для этой страницы.",
+    },
+    {
+      en: "It counts pensions of the Republic only, and the compendium does not say whether a pensioner is counted where they live or where the pension is paid out. In every year from 2021 to 2025 the lines add up to the figure for the whole territory.",
+      ru: "Учитываются только пенсии РЮО, и в сборнике не сказано, учтён ли пенсионер по месту жительства или по месту выплаты пенсии. В каждом году с 2021 по 2025-й строки в сумме дают число по всей территории.",
+    },
+    ["Численность пенсионеров по городам и районам", "Дзауский район, без г. Квайса"],
+  ),
+  {
+    source: SO_PART_YEAR_SERIES_KEY,
+    methodology: {
+      en: "From the compendia the State Statistics Office publishes within the year, for January to March, January to June and January to September. Each counts from 1 January to the end of the period and prints the same period of the year before beside it. Births, deaths, net migration and registered crimes are the count so far in the year; people employed are those at the end of the period; the wage is the monthly average over the period.",
+      ru: "Из сборников, которые Управление государственной статистики публикует в течение года: за январь–март, январь–июнь и январь–сентябрь. В каждом счёт ведётся с 1 января до конца периода, а рядом напечатан тот же период предыдущего года. Родившиеся, умершие, миграционный прирост и зарегистрированные преступления — число с начала года; занятые — на конец периода; заработная плата — среднемесячная за период.",
+    },
+    reliability: {
+      en: "A part of a year is not a year: it cannot be set beside a yearly figure, only beside the same period of another year. The compendia's own title pages are marked “Для служебного пользования” (for official use); the office posts them on its public site. The parts do not lead up to the year's figure for births: 101 are printed for January to September 2025 and 308 for the whole of 2025, a count the yearly table's note takes from the Ministry of Health. Figures for a period are not revised here when a later compendium prints another. The administering authorities' own account; Solon found no outside review of it.",
+      ru: "Часть года — не год: её нельзя сопоставлять с годовым числом, только с тем же периодом другого года. На титульных листах самих сборников стоит пометка «Для служебного пользования»; Управление размещает их на своём общедоступном сайте. По рождениям части года не складываются в годовое число: за январь–сентябрь 2025 года напечатано 101, а за весь 2025 год — 308, причём в примечании к годовой таблице это число взято у Министерства здравоохранения. Число за период здесь не пересматривается, если в более позднем сборнике напечатано другое. Это собственные данные управляющих властей; внешней проверки Solon не нашёл.",
+    },
+    evidence: [
+      partYearCompendium(
+        "jan_mar",
+        "Статистический сборник за январь-март 2026 г.",
+        "за январь-март 2026 г.",
+        "Для служебного пользования",
+        "на 01.04. 2026 г.",
+        "Сборник подготовлен на основе данных, получаемых Управлением государственной статистики от предприятий, организаций, Министерств и ведомств Республики",
+      ),
+      partYearCompendium(
+        "jan_mar_before",
+        "Статистический сборник за январь-март 2025 г.",
+        "на 01.04. 2024 г.",
+      ),
+      partYearCompendium(
+        "jan_jun",
+        "Статистический сборник за январь-июнь 2025 г.",
+        "на 01.07. 2025 г.",
+      ),
+      partYearCompendium(
+        "jan_sep",
+        "Статистический сборник за январь-сентябрь 2025 г.",
+        "на 01.10. 2025 г.",
+        "Численность родившихся, чел.",
+      ),
+      compendium(
+        "по данным Министерства здравоохранения РЮО рождаемость в 2025г. составила 308 чел.",
+      ),
+    ],
+    others: [],
+  },
 ];

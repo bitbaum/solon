@@ -56,6 +56,24 @@ function SeriesRow({
       <div className="space-y-4 text-fg-secondary">
         <p>{localized(s.metric.statistic!.definition, locale)}</p>
         {s.provisional && <p>{t("place.provisional", { year: String(s.to) })}</p>}
+        {s.partYear.length > 0 && (
+          <div>
+            <h4 className="font-medium text-fg-primary">{t("place.partYear")}</h4>
+            <ul>
+              {s.partYear.map((p) => (
+                <li key={`${p.period} ${p.year}`} className="flex justify-between gap-x-4">
+                  <a href={p.page} className="underline" rel="noopener">
+                    {t(`place.period.${p.period}`, { year: String(p.year) })}
+                  </a>
+                  <span className="whitespace-nowrap tabular-nums">
+                    {figure({ ...s, value: p.value }, locale, t)}
+                  </span>
+                </li>
+              ))}
+            </ul>
+            <p className="text-xs text-fg-tertiary">{t("place.partYearHint")}</p>
+          </div>
+        )}
         {s.note && (
           <>
             <div>
