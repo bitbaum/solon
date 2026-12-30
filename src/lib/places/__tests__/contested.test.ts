@@ -86,6 +86,7 @@ describe("the contested places as configured", () => {
       ...CONTEST_TOPICS.flatMap((t) => [t.label, t.question]),
       ...CONTESTS.flatMap((c) => (c.open ? [c.open] : [])),
       ...CONTESTS.flatMap((c) => (c.area ? [c.area.names] : [])),
+      ...CONTESTS.flatMap((c) => c.scenarios.flatMap((x) => [x.name, x.status])),
     ];
     const hits = own.flatMap((text) =>
       Object.entries(text).flatMap(([locale, words]) =>
@@ -98,11 +99,106 @@ describe("the contested places as configured", () => {
   });
 
   it("quote without the page's soft hyphens, so a quote reads as the text and not its typesetting", () => {
-    for (const p of CONTESTS.flatMap((c) => c.provisions)) {
+    for (const p of CONTESTS.flatMap((c) => [
+      ...c.provisions,
+      ...c.scenarios.flatMap((x) => x.provisions),
+    ])) {
       expect(p.quote.text.includes("­"), p.label).toBe(false);
       for (const e of p.quote.evidence) {
         for (const word of e.expect) expect(word.includes("­"), word).toBe(false);
       }
+    }
+  });
+});
+
+describe("a scenario", () => {
+  const so = CONTESTS.find((c) => c.place === "south-ossetia")!;
+
+  it("is never a side: it has no column, and its section says why it is a what-if", () => {
+    const view = contestView("south-ossetia", "en")!;
+    expect(view.sides.map((s) => s.key)).toEqual(["rso", "georgia"]);
+    expect(view.scenarios.map((x) => x.name)).toEqual([
+      "South Ossetia as a subject of the Russian Federation",
+    ]);
+    const scenario = view.scenarios[0]!;
+    expect(scenario.status).toMatch(/No law read here makes South Ossetia a subject/);
+    expect(scenario.status).toMatch(/what-if/);
+    // The comparison's count is of the two sides' words, whatever a scenario adds.
+    expect(view.compared).toBe(CONTEST_TOPICS.length);
+    expect(view.rows.every((r) => r.cells.length === 2)).toBe(true);
+  });
+
+  it("answers the same questions, each from a page that was read, in the reader's language", () => {
+    const view = contestView("south-ossetia", "de")!;
+    const scenario = view.scenarios[0]!;
+    expect(scenario.name).toBe("Südossetien als Subjekt der Russischen Föderation");
+    expect(scenario.rows.map((r) => r.key)).toEqual(CONTEST_TOPICS.map((t) => t.key));
+    for (const row of scenario.rows) {
+      expect(row.provisions.length, row.key).toBeGreaterThan(0);
+      for (const p of row.provisions) {
+        expect(p.quote.translation?.en, p.label).toBeTruthy();
+        for (const e of p.quote.evidence) {
+          expect(e.expect.length, p.label).toBeGreaterThan(0);
+          expect(e.read, p.label).toBe("2026-12-29");
+        }
+      }
+    }
+    // Federal texts and one republic's own, each named as what it is.
+    const labels = scenario.rows.flatMap((r) => r.provisions.map((p) => p.label));
+    expect(labels.some((l) => l.startsWith("Constitution of the Russian Federation"))).toBe(true);
+    expect(labels.some((l) => l.startsWith("Constitution of the Republic of North Ossetia"))).toBe(
+      true,
+    );
+    // What binds the two today is a treaty between states, and is labelled so.
+    for (const l of labels.filter((x) => x.includes("Treaty"))) {
+      expect(l).toMatch(/^In force today, between two states/);
+    }
+  });
+
+  it("rests on words that show no law makes it so, and where the question comes from", () => {
+    const basis = so.scenarios[0]!.basis;
+    expect(basis.map((b) => b.label)).toEqual([
+      "Constitution of the Russian Federation, Art. 65 part 1 (the republics)",
+      "Treaty between the Republic of South Ossetia and the Russian Federation on alliance and integration (18 March 2015), preamble",
+      "Decree of the President of the Republic of South Ossetia of 13 May 2022",
+    ]);
+    // The list of republics is quoted whole, and the place is not in it.
+    expect(basis[0]!.quote.text).toContain("Республика Северная Осетия - Алания");
+    expect(basis[0]!.quote.text).not.toContain("Южная Осетия");
+  });
+
+  it("is refused when it takes a side's key, an unknown question or an untranslated quote", () => {
+    const scenario = so.scenarios[0]!;
+    const broken = contest({
+      place: "x",
+      sides: [
+        { key: "a", role: "governs" as const, lawAuthority: "aa" },
+        { key: "b", role: "claims" as const, lawAuthority: null },
+      ],
+      scenarios: [
+        {
+          ...scenario,
+          key: "a",
+          provisions: [
+            { ...scenario.provisions[0]!, topic: "weather" },
+            {
+              ...scenario.provisions[0]!,
+              label: "Untranslated",
+              quote: { ...scenario.provisions[0]!.quote, translation: undefined },
+            },
+          ],
+        },
+      ],
+    });
+    const problems = contestProblems(CONTEST_TOPICS, [broken]).join("\n");
+    expect(problems).toMatch(/a scenario is not a side/);
+    expect(problems).toMatch(/topic "weather" does not exist/);
+    expect(problems).toMatch(/"Untranslated" is quoted without an English translation/);
+  });
+
+  it("is absent from every other comparison", () => {
+    for (const c of CONTESTS.filter((x) => x.place !== "south-ossetia")) {
+      expect(c.scenarios, c.place).toEqual([]);
     }
   });
 });

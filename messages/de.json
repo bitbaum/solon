@@ -1490,7 +1490,13 @@
       "describedTitle": "Wie andere es beschreiben",
       "describedIntro": "In den Worten der Stelle, die über jedem Zitat genannt ist: Es sind ihre Worte, nicht die von Solon.",
       "compareLayered": "Wer es regiert, wer es beansprucht, und ihr Recht nebeneinander",
-      "listsPlaces": "Die Ortschaften, die {side} hier führt"
+      "listsPlaces": "Die Ortschaften, die {side} hier führt",
+      "scenario": {
+        "tag": "Szenario",
+        "notClaimed": "Kein Staat beansprucht das im Gesetz. Es ist ein Was-wäre-wenn, getrennt von den beiden Seiten gezeigt.",
+        "basisTitle": "Warum es ein Szenario ist",
+        "gap": "Für dieses Szenario wurde zu dieser Frage noch nichts gelesen."
+      }
     },
     "profile": {
       "title": "Auf einen Blick",

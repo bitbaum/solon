@@ -1490,7 +1490,13 @@
       "describedTitle": "Comment d'autres le décrivent",
       "describedIntro": "Dans les mots de l'organe nommé au-dessus de chaque citation : ce sont ses mots, pas ceux de Solon.",
       "compareLayered": "Qui le gouverne, qui le revendique, et leur droit côte à côte",
-      "listsPlaces": "Les localités que {side} recense ici"
+      "listsPlaces": "Les localités que {side} recense ici",
+      "scenario": {
+        "tag": "Scénario",
+        "notClaimed": "Aucun État ne le revendique en droit. C’est une hypothèse, montrée à part des deux côtés.",
+        "basisTitle": "Pourquoi c’est un scénario",
+        "gap": "Rien n’a encore été lu pour ce scénario sur cette question."
+      }
     },
     "profile": {
       "title": "En bref",

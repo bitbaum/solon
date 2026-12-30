@@ -1490,7 +1490,13 @@
       "describedTitle": "How others describe it",
       "describedIntro": "In the words of the body named above each quotation: these are its words, not Solon's.",
       "compareLayered": "Who governs it, who claims it, and their law side by side",
-      "listsPlaces": "The localities {side} lists here"
+      "listsPlaces": "The localities {side} lists here",
+      "scenario": {
+        "tag": "Scenario",
+        "notClaimed": "No state claims this in law. It is a what-if, shown apart from the two sides.",
+        "basisTitle": "Why it is a scenario",
+        "gap": "Nothing has been read for this scenario on this question yet."
+      }
     },
     "profile": {
       "title": "At a glance",

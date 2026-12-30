@@ -1490,7 +1490,13 @@
       "describedTitle": "다른 곳에서의 설명",
       "describedIntro": "각 인용문 위에 표시된 기관의 문구입니다: Solon의 말이 아니라 그 기관의 말입니다.",
       "compareLayered": "누가 통치하고 누가 영유권을 주장하는지, 그리고 그 법률을 나란히",
-      "listsPlaces": "{side}이(가) 여기에 나열한 지역"
+      "listsPlaces": "{side}이(가) 여기에 나열한 지역",
+      "scenario": {
+        "tag": "시나리오",
+        "notClaimed": "법으로 이를 주장하는 국가는 없습니다. 이것은 가정이며, 양측과 따로 보여 줍니다.",
+        "basisTitle": "이것이 시나리오인 이유",
+        "gap": "이 질문에 대해 이 시나리오를 위해 읽은 문서가 아직 없습니다."
+      }
     },
     "profile": {
       "title": "한눈에 보기",

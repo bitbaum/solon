@@ -5,6 +5,7 @@
  */
 import { defineBudgetDocuments, type Taxonomies } from "@/lib/budgets/documents";
 import { COFOG } from "./cofog";
+import { GEORGIA_BUDGETS } from "./documents/georgia";
 import { SOUTH_OSSETIA_BUDGETS } from "./documents/south-ossetia";
 import { ESA_REVENUE } from "./revenue";
 
@@ -14,4 +15,5 @@ export const BUDGET_TAXONOMIES: Taxonomies = { revenue: ESA_REVENUE, expenditure
 
 export const BUDGET_DOCUMENTS = defineBudgetDocuments(BUDGET_TAXONOMIES, [
   ...SOUTH_OSSETIA_BUDGETS,
+  ...GEORGIA_BUDGETS,
 ]);

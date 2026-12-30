@@ -1490,7 +1490,13 @@
       "describedTitle": "其他方如何描述",
       "describedIntro": "引用的是每段引文上方所注明机构的原话：这些是该机构的表述，而非 Solon 的表述。",
       "compareLayered": "谁治理、谁主张拥有，以及双方法律的并排比较",
-      "listsPlaces": "{side} 在此列出的地点"
+      "listsPlaces": "{side} 在此列出的地点",
+      "scenario": {
+        "tag": "情景",
+        "notClaimed": "没有任何国家在法律上这样主张。这是一种假设，与双方分开展示。",
+        "basisTitle": "为什么这是一种情景",
+        "gap": "就这个问题，尚未为该情景读取任何文本。"
+      }
     },
     "profile": {
       "title": "概况",

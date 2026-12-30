@@ -247,6 +247,61 @@ export default function ContestPage({
           </section>
         ))}
 
+        {view.scenarios.map((scenario) => (
+          <section
+            key={scenario.key}
+            aria-labelledby={`scenario-${scenario.key}`}
+            className="rounded-surface border border-dashed border-default bg-surface-base"
+          >
+            <div className="space-y-2 border-b border-default p-5 sm:p-6">
+              <p className="text-xs font-semibold uppercase tracking-wide text-fg-secondary">
+                {t("contested.scenario.tag")}
+              </p>
+              <h2 id={`scenario-${scenario.key}`} className="font-semibold text-fg-primary">
+                {scenario.name}
+              </h2>
+              <p className="text-sm font-semibold text-fg-primary">
+                {t("contested.scenario.notClaimed")}
+              </p>
+              <p className="text-sm text-fg-secondary">{scenario.status}</p>
+            </div>
+            <div className="space-y-5 border-b border-default p-5 sm:p-6">
+              <h3 className="text-sm font-semibold text-fg-secondary">
+                {t("contested.scenario.basisTitle")}
+              </h3>
+              {scenario.basis.map((b) => (
+                <Quoted key={b.label} quote={b} locale={locale} labels={quoteLabels} />
+              ))}
+            </div>
+            <div className="divide-y divide-default">
+              {scenario.rows.map((row) => (
+                <div key={row.key} className="min-w-0 space-y-4 p-5 sm:p-6">
+                  <div>
+                    <h3 className="text-sm font-semibold text-fg-primary">{row.label}</h3>
+                    <p className="mt-1 text-sm text-fg-secondary">{row.question}</p>
+                  </div>
+                  {row.provisions.length > 0 ? (
+                    row.provisions.map((p) => (
+                      <QuotedWords
+                        key={p.label}
+                        label={cite(p.label, locale)}
+                        quote={p.quote}
+                        provision={p.provision}
+                        translator={p.translator}
+                        actId={p.act ? (actIds.get(actKey(p.act)) ?? null) : null}
+                        locale={locale}
+                        labels={quoteLabels}
+                      />
+                    ))
+                  ) : (
+                    <p className="text-sm text-fg-secondary">{t("contested.scenario.gap")}</p>
+                  )}
+                </div>
+              ))}
+            </div>
+          </section>
+        ))}
+
         <ContestMoney sides={money} display={display} t={t} tb={tb} />
 
         <ContestStatistics sides={statistics} t={t} />

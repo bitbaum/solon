@@ -105,6 +105,35 @@ export type ContestSide = z.infer<typeof contestSideSchema>;
 export const contestDescriptionSchema = contestQuoteSchema;
 export type ContestDescription = ContestQuote;
 
+/**
+ * A state of affairs no side claims in law, shown as a what-if and labelled one (a place as a
+ * unit of another state): what the law that would then apply says on the same questions. It is
+ * never a side: it has no column in the comparison, and its section says no law makes it so.
+ */
+export const contestScenarioSchema = z.object({
+  key: keySchema,
+  /** The scenario in Solon's words, the same for every reader: "A subject of the Russian Federation". */
+  name: localizedTextSchema,
+  /** Why it is a scenario and not a side: what the texts in force say, and what Solon has not read. */
+  status: localizedTextSchema,
+  /** The words that show no law makes it so today, and where the question comes from. */
+  basis: z.array(contestQuoteSchema).min(1),
+  /** What the law that would apply says on the questions every contest asks. */
+  provisions: z
+    .array(
+      z.object({
+        topic: keySchema,
+        label: z.string().min(1),
+        act: actRefSchema.nullable(),
+        provision: z.string().min(1).nullable(),
+        quote: wordingSchema,
+        translator: z.string().min(1).optional(),
+      }),
+    )
+    .min(1),
+});
+export type ContestScenario = z.infer<typeof contestScenarioSchema>;
+
 export const contestSchema = z.object({
   /**
    * The page's slug: a place's slug in the world list (`src/lib/config/world.ts`), or, for an
@@ -123,6 +152,8 @@ export const contestSchema = z.object({
   /** How others describe it (the label says who: "UN Security Council, resolution 497 (1981)"), each in its own words; Solon's copy never uses them. */
   described: z.array(contestDescriptionSchema).default([]),
   provisions: z.array(contestProvisionSchema).default([]),
+  /** What-ifs no side claims in law, each labelled a scenario on the page. */
+  scenarios: z.array(contestScenarioSchema).default([]),
   /** What the comparison leaves open, and what would fill it. */
   open: localizedTextSchema.optional(),
 });
@@ -212,6 +243,27 @@ export function contestProblems(
     ].filter(({ quote }) => quote.lang !== "en" && !quote.translation?.en);
     for (const u of untranslated) {
       problems.push(`contest "${c.place}": ${u.label} is quoted without an English translation`);
+    }
+    const scenarioKeys = c.scenarios.map((x) => x.key);
+    if (new Set(scenarioKeys).size !== scenarioKeys.length) {
+      problems.push(`contest "${c.place}": a scenario is declared twice`);
+    }
+    for (const x of c.scenarios) {
+      const at = `contest "${c.place}", scenario "${x.key}"`;
+      // A scenario is never a side: it may not take a side's key, nor be told apart only by it.
+      if (sideKeys.includes(x.key)) problems.push(`${at}: a scenario is not a side`);
+      for (const b of x.basis) {
+        if (b.quote.lang !== "en" && !b.quote.translation?.en) {
+          problems.push(`${at}: ${b.label} is quoted without an English translation`);
+        }
+      }
+      for (const p of x.provisions) {
+        if (!topicKeys.has(p.topic)) problems.push(`${at}: topic "${p.topic}" does not exist`);
+        if (p.provision && !p.act) problems.push(`${at}: "${p.label}" names an article but no act`);
+        if (p.quote.lang !== "en" && !p.quote.translation?.en) {
+          problems.push(`${at}: "${p.label}" is quoted without an English translation`);
+        }
+      }
     }
     for (const p of c.provisions) {
       if (!topicKeys.has(p.topic)) {

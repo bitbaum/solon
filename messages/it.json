@@ -1490,7 +1490,13 @@
       "describedTitle": "Come lo descrivono altri",
       "describedIntro": "Con le parole dell'organo indicato sopra ogni citazione: sono parole sue, non di Solon.",
       "compareLayered": "Chi lo governa, chi lo rivendica, e il loro diritto a confronto",
-      "listsPlaces": "Le località che {side} elenca qui"
+      "listsPlaces": "Le località che {side} elenca qui",
+      "scenario": {
+        "tag": "Scenario",
+        "notClaimed": "Nessuno Stato lo rivendica per legge. È un’ipotesi, mostrata a parte rispetto alle due parti.",
+        "basisTitle": "Perché è uno scenario",
+        "gap": "Per questo scenario non è ancora stato letto nulla su questa domanda."
+      }
     },
     "profile": {
       "title": "In breve",
