@@ -31,6 +31,7 @@ export const { GET, POST, getSession, requireUser, authStatus, getAuth } = creat
   isDatabaseConfigured: () => dbConfigured(),
   getDatabase: () => getDb(),
   legacyIdentityProvider: "orangecat",
+  identify: "clear",
   // A person's public profiles go with their account, and nobody acts for their certificates
   // any more; loaded then, so sign-in does not carry them.
   onAccountDeleted: async ({ userId }) => {
