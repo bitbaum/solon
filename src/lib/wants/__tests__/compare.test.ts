@@ -9,8 +9,15 @@ describe("two towns side by side", () => {
   it("sets the same wants beside each other, each with its own official figures", () => {
     const rows = compareTowns(zurich, vaduz, "en").flatMap((d) => d.rows);
     const passport = rows.find((r) => r.want === "passport")!;
-    expect(passport.sides[0].official!.href).toContain("ch-passport");
+    expect(passport.sides[0].official!.href).toContain("/do/passport");
     expect(passport.sides[1].official!.href).toContain("li-passport");
+  });
+
+  it("finds Zurich's own passport office, not only the federation's", () => {
+    const passport = compareTowns(zurich, vaduz, "en")
+      .flatMap((d) => d.rows)
+      .find((r) => r.want === "passport")!;
+    for (const side of passport.sides) expect(side.ways[0]?.kind).toBe("official");
   });
 
   it("finds the towns a question names, the reader's own beside a single one", () => {
@@ -24,7 +31,7 @@ describe("two towns side by side", () => {
       { passport: { n: 2, cost: 150, days: 10 } },
       {},
     ]);
-    expect(summary!.text).toContain("not found");
+    expect(summary!.text).toContain("we have not found them in Vaduz");
     expect(first!.text).toContain("CHF 150");
     expect(first!.href).toBe("/zurich/vs/vaduz");
   });

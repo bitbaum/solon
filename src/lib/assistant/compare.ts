@@ -65,7 +65,8 @@ export function compareSources(
   const money = [a.currency, b.currency];
   return [
     {
-      text: `Comparison of ${names[0]} and ${names[1]}. Written out for ${names[0]} and not found for ${names[1]}: ${listed(only(0))}. The other way round: ${listed(only(1))}. "Not found" means we have not found it, not that nobody does it.`,
+      // Each half names both towns: a free model turns "the other way round" the wrong way round.
+      text: `${names[0]} has these and we have not found them in ${names[1]}: ${listed(only(0))}. ${names[1]} has these and we have not found them in ${names[0]}: ${listed(only(1))}. Everything else was found in both or in neither.`,
       href,
     },
     ...picked.map((r) => ({
