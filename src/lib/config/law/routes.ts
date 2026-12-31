@@ -10,6 +10,7 @@
  */
 import type { Locale } from "@/i18n/routing";
 import type { LetterTemplate } from "@/lib/law/amend/letter";
+import { bodySite } from "@/lib/config/bodies";
 import type { ActKind } from "./index";
 import { CANTON_ROUTES } from "./routes-cantons";
 import { EU_ROUTES } from "./routes-eu";
@@ -122,6 +123,7 @@ const LI_PETITION: OfficialRoute = {
   whoMaySign:
     "Individuals affected in their rights or interests, and also communes and corporations",
   signatures: null,
+  startedBy: ["legislature"],
   alsoRequired: ["A member of the Landtag brings it before the Landtag: ask one to do so"],
   window: null,
   outcome:
@@ -145,7 +147,7 @@ const LI_PETITION: OfficialRoute = {
           "Postfach 684",
           "9490 Vaduz",
         ],
-        source: { url: "https://www.landtag.li/", readOn: "2026-12-24" },
+        source: { url: bodySite("li.landtag"), readOn: "2026-12-24" },
       },
     ],
     opening:
@@ -807,6 +809,7 @@ export const OFFICIAL_ROUTES: readonly OfficialRoute[] = [
     venue: "legislature",
     whoMaySign:
       "Any one deputy of the Parliament, who holds the right of legislative initiative (as do the President, the Government, and the Constitutional Court, the Supreme Court, the Prosecutor General and the Central Electoral Commission on matters within their competence); citizens do not hold it themselves",
+    startedBy: ["legislature", "head_of_state", "government", "court", "electoral_body", "other"],
     signatures: null,
     window: null,
     outcome:
@@ -867,6 +870,7 @@ export const OFFICIAL_ROUTES: readonly OfficialRoute[] = [
     openTo: "members",
     whoMaySign:
       "The President, or deputies of the Parliament numbering at least one third of those elected; citizens do not hold the right themselves",
+    startedBy: ["head_of_state", "legislature"],
     signatures: null,
     alsoRequired: [
       "Chapters I, II and IX of the Constitution can be changed only by referendum (Art. 92(3))",

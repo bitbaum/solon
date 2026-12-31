@@ -9,6 +9,7 @@
  * document of this repository that already cites it.
  */
 import type { TaskText } from "@/lib/config/services/types";
+import { PARLIAMENTRSO, PRESIDENTRUO } from "./index";
 
 export interface ReadSource {
   title: string;
@@ -119,12 +120,12 @@ export const STANDING_OBSTACLES: Readonly<Record<string, readonly StandingObstac
       sources: [
         {
           title: "Parliament of the Republic of South Ossetia: legislation",
-          url: "https://parliamentrso.org",
+          url: PARLIAMENTRSO.homepage,
           readOn: "2026-11-10",
         },
         {
           title: "President of the Republic of South Ossetia: documents",
-          url: "https://presidentruo.org",
+          url: PRESIDENTRUO.homepage,
           readOn: "2026-11-10",
         },
       ],

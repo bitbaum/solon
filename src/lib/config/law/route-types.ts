@@ -4,6 +4,7 @@
  */
 import type { Locale } from "@/i18n/routing";
 import type { LetterTemplate } from "@/lib/law/amend/letter";
+import type { BodyKind } from "@/lib/config/bodies/types";
 import type { ActKind } from "./index";
 
 export type RouteVenue = "voters" | "legislature" | "town_meeting" | "authorities";
@@ -65,6 +66,13 @@ export interface OfficialRoute {
   whoMaySign: string;
   /** Who else may start the route without signatures (a government, a council, municipalities). */
   alsoBy?: string;
+  /**
+   * The kinds of body the source names as able to start the route or to carry it in, in the
+   * source's order. A page links each to the body of that kind recorded for the route's place
+   * (src/lib/config/bodies); a kind with no body recorded links nothing, and the words above
+   * still say who.
+   */
+  startedBy?: readonly BodyKind[];
   /**
    * How many must sign: a number, or a share of a stated base (Wyoming's 15%
    * of those who voted in the last general election); null when the route has

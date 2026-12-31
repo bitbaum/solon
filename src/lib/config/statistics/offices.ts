@@ -82,3 +82,13 @@ export const OFFICES = [
     ],
   },
 ] as const;
+
+export type StatisticsOffice = (typeof OFFICES)[number];
+
+/** An office by its key, with its name and the page it names as its own. */
+export function officeOf(key: StatisticsOffice["key"]): { name: string; page: string } {
+  const office = OFFICES.find((o) => o.key === key);
+  const page = office?.contacts.find((c) => c.kind === "page");
+  if (!office || !page) throw new Error(`No statistics office with a page: ${key}`);
+  return { name: office.name, page: page.value };
+}
