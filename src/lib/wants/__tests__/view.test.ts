@@ -40,3 +40,13 @@ describe("the six doors", () => {
     expect(yalta.find((w) => w.id === "passport")!.ways[0]!.href).toBe("/yalta#matter-identity");
   });
 });
+
+describe("doing it somewhere else", () => {
+  it("is offered where a government states it, with what stays, and nowhere else", () => {
+    const sf = wantViews(townOf("san-francisco")!, "business", "en").find((w) => w.id === "start")!;
+    expect(sf.elsewhere!.options.map((o) => o.place)).toContain("Delaware");
+    expect(sf.elsewhere!.stays).toContain("$800");
+    const zurich = wantViews(townOf("zurich")!, "business", "en").find((w) => w.id === "start")!;
+    expect(zurich.elsewhere).toBeNull();
+  });
+});

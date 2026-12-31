@@ -6,6 +6,8 @@ one to read for the detail. Fixes get the same weight as features.
 
 ## 2026-12-31
 
+- **Register a company somewhere else:** from San Francisco, "Start a business" now shows Delaware, Texas, Nevada
+  and Wyoming, what each asks, and what you still owe California and the city. {#elsewhere}
 - **San Francisco**, with California and the United States: its own page, the six buttons, what each thing costs where
   an official page says, who helps, and a comparison with Zurich and Vaduz. In English. {#san-francisco}
 

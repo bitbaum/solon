@@ -4716,6 +4716,9 @@
     "days": "Nombre de jours",
     "send": "Envoyer",
     "thanks": "Compté. Merci.",
-    "emptyTakesBack": "Envoyer les deux champs vides retire votre réponse."
+    "emptyTakesBack": "Envoyer les deux champs vides retire votre réponse.",
+    "elsewhere": "Ou le faire ailleurs",
+    "notRead": "Frais pas encore lus. Voyez la page officielle.",
+    "readOn": "Lu le {date}."
   }
 }

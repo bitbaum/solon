@@ -5,7 +5,7 @@ import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { kept, wantsStore as store } from "@/lib/wants/device";
 import type { Said } from "@/lib/wants/store";
-import type { WantView } from "@/lib/wants/view";
+import type { ElsewhereView, WantView } from "@/lib/wants/view";
 
 interface Answer {
   said: Record<string, Said>;
@@ -15,6 +15,40 @@ interface Answer {
 const PRESS = "btn-secondary min-h-12 flex-1 text-base";
 const QUIET =
   "inline-flex min-h-11 items-center text-sm text-fg-secondary underline underline-offset-4";
+
+/** The same thing somewhere else: what stays first, so nobody thinks a move leaves it behind. */
+function Elsewhere({ found }: { found: ElsewhereView }) {
+  const t = useTranslations("Wants");
+  return (
+    <details className="mt-3" data-elsewhere>
+      <summary className="min-h-11 cursor-pointer text-fg-primary underline underline-offset-4">
+        {t("elsewhere")}
+      </summary>
+      <div lang="en" className="mt-2 space-y-4">
+        <p className="text-fg-primary">{found.stays}</p>
+        {found.options.map((o) => (
+          <div key={o.place} className="border-l-2 border-default pl-3">
+            <h3 className="font-semibold text-fg-primary">{o.place}</h3>
+            <p className="text-fg-primary">{o.cost ?? t("notRead")}</p>
+            {o.known && <p className="text-sm text-fg-secondary">{o.known}</p>}
+            {o.links.map((l) => (
+              <a
+                key={l.url}
+                href={l.url}
+                rel="noreferrer"
+                target="_blank"
+                className="mr-4 inline-flex min-h-11 items-center text-sm underline underline-offset-4"
+              >
+                {l.label}
+              </a>
+            ))}
+          </div>
+        ))}
+        <p className="text-sm text-fg-secondary">{t("readOn", { date: found.readOn })}</p>
+      </div>
+    </details>
+  );
+}
 
 type Own = NonNullable<Answer["profiles"]>[number];
 
@@ -132,6 +166,7 @@ export default function WantRows({ town, wants }: { town: string; wants: readonl
                 {t("needCount", { count: said!.need })}
               </p>
             )}
+            {w.elsewhere && <Elsewhere found={w.elsewhere} />}
             <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2">
               <button
                 type="button"

@@ -1,4 +1,5 @@
 /** The shape of one government; the registry of them is governments.ts. */
+import type { ElsewhereByWant } from "./elsewhere";
 import type { LifeEvent } from "./life-event";
 import type { Process } from "./process";
 import type { TaskText } from "./types";
@@ -28,6 +29,8 @@ export interface Government {
   processes: readonly Process[];
   /** Which of its own plans and dealings answer the six doors' wants. */
   wants?: WantWays;
+  /** Wants its people may meet in another jurisdiction, and what that changes. */
+  elsewhere?: ElsewhereByWant;
   /** The language its offices are written to in; a level inherits it from the one above. */
   language?: "de" | "en";
   /** Its people hold Switzerland's residence permits (permit-guide.ts). */

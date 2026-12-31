@@ -24,6 +24,7 @@ import {
   GOVERNMENT_PATH,
   governmentAt,
   levelOf,
+  lineOf,
   processById,
   processIn,
   processPath,
@@ -39,6 +40,7 @@ import {
   needsSaid,
   type NeedOf,
 } from "@/lib/government/help";
+import { elsewhereFor } from "@/lib/government/official";
 import { officeBySlug, officePath, processesOf } from "@/lib/government/offices";
 import { askPath, CONFIRMS, confirmText } from "@/lib/certificates/confirm";
 import { PAGE_CHANGED, pageChanged } from "@/lib/government/watch";
@@ -170,6 +172,34 @@ export function onlyThePermit(
   });
 }
 
+/** Where the dealing answers a want that may be met elsewhere, that too, so it is offered unasked. */
+function elsewhereSources(
+  process: Process,
+  locale: Locale,
+  government: Government,
+  title: string,
+  href: string,
+): KnownSource[] {
+  const want = lineOf(government)
+    .flatMap((level) => Object.entries(level.wants ?? {}))
+    .find(([, way]) => way.dealings?.includes(process.id))?.[0];
+  const found = want && elsewhereFor(government, want);
+  if (!found) return [];
+  const say = (text: TaskText) => textIn(text, locale);
+  return pieces(
+    `${title}, or in another jurisdiction`,
+    [
+      say(found.stays),
+      ...found.options.map((o) =>
+        [`${say(o.place)}:`, o.cost ? say(o.cost) : "fees not read.", o.known ? say(o.known) : ""]
+          .filter(Boolean)
+          .join(" "),
+      ),
+    ],
+    href,
+  );
+}
+
 /** One dealing as sources. With permits named, only their rules; else all of them. */
 export function dealingSources(
   process: Process,
@@ -224,6 +254,7 @@ export function dealingSources(
       ],
       href,
     ),
+    ...elsewhereSources(process, locale, government, title, href),
   ];
 }
 
