@@ -8,6 +8,7 @@ import {
   eventPath,
   eventsOf,
   GOVERNMENTS,
+  movePath,
   placePath,
   processPath,
 } from "@/lib/government/governments";
@@ -46,6 +47,7 @@ export default async function sitemap(props: {
         helpPath(g),
         ...needsOf(g).map(({ need }) => helpPath(g, need.id)),
         ...eventsOf(g).map((e) => eventPath(g, e.id)),
+        ...(g.moves ?? []).map((m) => movePath(g, m.id)),
         // Each dealing once, under the level that decides it.
         ...g.processes.map((p) => processPath(p.id)),
       ]).map((path) => ({ url: `${SITE}${path}` })),

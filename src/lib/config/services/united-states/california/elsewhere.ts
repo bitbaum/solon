@@ -14,6 +14,7 @@ export const CALIFORNIA_ELSEWHERE: ElsewhereByWant = {
     options: [
       {
         place: en("Delaware"),
+        move: "delaware",
         cost: en(
           "Corporation: from $109 to form, then at least $225 a year. LLC: $110 to form, then $400 a year. You also need a registered agent there.",
         ),

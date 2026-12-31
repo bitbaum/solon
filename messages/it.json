@@ -4416,6 +4416,41 @@
         "firm": "Azienda",
         "office": "Ufficio"
       }
+    },
+    "move": {
+      "changes": "Che cosa cambia",
+      "stays": "Che cosa resta",
+      "choose": "Che cosa vuole fare?",
+      "who": "Chi firma o se ne occupa",
+      "fee": "Tassa",
+      "deadline": "Scadenza",
+      "back": "Come tornare indietro",
+      "direction": "In che direzione va il Delaware",
+      "changed": "Che cosa è cambiato",
+      "left": "Chi è partito",
+      "stayed": "Chi è rimasto o arrivato",
+      "reasons": "Motivi indicati",
+      "notChecked": "Non verificato",
+      "readOn": "Letto il {date}.",
+      "paper": {
+        "title": "Scrivere il certificato",
+        "promise": "Solon scrive il documento da ciò che digita e non dà consulenza legale. Lo firma e lo invia lei. Nulla di ciò che digita lascia il suo dispositivo.",
+        "name": "Nome della società",
+        "agent": "Agente registrato in Delaware: nome",
+        "agentAddress": "Agente registrato: indirizzo completo in Delaware",
+        "shares": "Numero di azioni",
+        "par": "Valore nominale di un’azione in dollari",
+        "parHint": "Lasci vuoto per azioni senza valore nominale.",
+        "incorporator": "Fondatore (incorporator): nome",
+        "person": "Persona autorizzata che firma: nome",
+        "signerAddress": "Fondatore: indirizzo postale",
+        "wordCorporation": "Il nome deve contenere una parola come Corporation, Company, Incorporated o Limited.",
+        "wordLlc": "Il nome deve contenere «Limited Liability Company», «L.L.C.» o «LLC».",
+        "make": "Crea il PDF",
+        "missing": "Compili tutti i campi.",
+        "letters": "Il PDF non può scrivere una di queste lettere. Usi lettere latine.",
+        "failed": "Non ha funzionato. Riprovi."
+      }
     }
   },
   "Certificates": {
@@ -4719,6 +4754,7 @@
     "emptyTakesBack": "Inviando entrambi vuoti si ritira la risposta.",
     "elsewhere": "Oppure farlo altrove",
     "notRead": "Costi non ancora letti. Veda la pagina ufficiale.",
-    "readOn": "Letto il {date}."
+    "readOn": "Letto il {date}.",
+    "moveSteps": "Passo per passo"
   }
 }

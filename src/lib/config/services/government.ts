@@ -1,6 +1,7 @@
 /** The shape of one government; the registry of them is governments.ts. */
 import type { ElsewhereByWant } from "./elsewhere";
 import type { LifeEvent } from "./life-event";
+import type { Move } from "./move";
 import type { Process } from "./process";
 import type { TaskText } from "./types";
 import type { Office } from "./zurich/parse";
@@ -31,6 +32,8 @@ export interface Government {
   wants?: WantWays;
   /** Wants its people may meet in another jurisdiction, and what that changes. */
   elsewhere?: ElsewhereByWant;
+  /** Moves to another jurisdiction, step by step: /government/<place>/move/<id>. */
+  moves?: readonly Move[];
   /** The language its offices are written to in; a level inherits it from the one above. */
   language?: "de" | "en";
   /** Its people hold Switzerland's residence permits (permit-guide.ts). */

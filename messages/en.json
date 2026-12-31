@@ -4416,6 +4416,41 @@
         "firm": "Company",
         "office": "Office"
       }
+    },
+    "move": {
+      "changes": "What changes",
+      "stays": "What stays",
+      "choose": "What do you want to do?",
+      "who": "Who signs or does it",
+      "fee": "Fee",
+      "deadline": "Deadline",
+      "back": "How to move back",
+      "direction": "Which way is Delaware moving",
+      "changed": "What changed",
+      "left": "Who left",
+      "stayed": "Who stayed or came",
+      "reasons": "Reasons given",
+      "notChecked": "Not checked",
+      "readOn": "Read on {date}.",
+      "paper": {
+        "title": "Write the certificate",
+        "promise": "Solon writes the paper from what you type and gives no legal advice. You sign it and send it yourself. Nothing you type leaves your device.",
+        "name": "Company name",
+        "agent": "Registered agent in Delaware: name",
+        "agentAddress": "Registered agent: full address in Delaware",
+        "shares": "Number of shares",
+        "par": "Value of one share in dollars (par value)",
+        "parHint": "Leave empty for shares without a par value.",
+        "incorporator": "Incorporator: name",
+        "person": "Authorised person who signs: name",
+        "signerAddress": "Incorporator: mailing address",
+        "wordCorporation": "The name needs a word such as Corporation, Company, Incorporated or Limited.",
+        "wordLlc": "The name needs “Limited Liability Company”, “L.L.C.” or “LLC”.",
+        "make": "Make the PDF",
+        "missing": "Please fill in every field.",
+        "letters": "The PDF cannot write one of these letters. Use Latin letters.",
+        "failed": "That did not work. Try again."
+      }
     }
   },
   "Certificates": {
@@ -4719,6 +4754,7 @@
     "emptyTakesBack": "Send both empty to take yours back.",
     "elsewhere": "Or do it somewhere else",
     "notRead": "Fees not read yet. See the official page.",
-    "readOn": "Read on {date}."
+    "readOn": "Read on {date}.",
+    "moveSteps": "Step by step"
   }
 }
