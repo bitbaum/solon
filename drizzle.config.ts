@@ -24,6 +24,7 @@ export default defineConfig({
     "./src/lib/db/amendments-schema.ts",
     "./src/lib/db/people-schema.ts",
     "./src/lib/db/certificates-schema.ts",
+    "./src/lib/db/wants-schema.ts",
     "./src/lib/db/statistics-schema.ts",
     "./src/lib/db/rate-limit-schema.ts",
     "./src/lib/db/waitlist-schema.ts",

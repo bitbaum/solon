@@ -54,7 +54,7 @@ test("every need of a town is on the first screen, and what is asked takes the n
   page,
 }) => {
   await page.goto("/zurich", { waitUntil: "networkidle" });
-  const last = page.getByRole("link", { name: en.Start.tiles.safety }).filter({ visible: true });
+  const last = page.getByRole("link", { name: en.Wants.doors.help }).filter({ visible: true });
   const bar = (await page.locator(".sk-tabbar").boundingBox())!;
   const box = (await last.boundingBox())!;
   expect(box.y + box.height).toBeLessThanOrEqual(bar.y);
@@ -69,4 +69,17 @@ test("every need of a town is on the first screen, and what is asked takes the n
     .tap();
   // The answer itself needs a model's key, which CI has not (ready.test.ts covers the message).
   await expect(page.getByRole("dialog", { name: ASK })).toContainText("My heating has been broken");
+});
+
+test("where nobody is found, a person says they need it, and can take it back", async ({
+  page,
+}) => {
+  await page.goto("/zurich/for/business", { waitUntil: "networkidle" });
+  const row = page.locator("[data-wants] li").filter({ hasText: "Find customers" });
+  await expect(row).toContainText(en.Wants.nobody);
+  await row.getByRole("button", { name: en.Wants.need }).tap();
+  await expect(row.getByRole("button", { name: en.Wants.counted })).toBeVisible();
+  await expect(row).toContainText("say");
+  await row.getByRole("button", { name: en.Wants.counted }).tap();
+  await expect(row.getByRole("button", { name: en.Wants.need })).toBeVisible();
 });

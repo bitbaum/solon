@@ -4691,5 +4691,32 @@
     "official": "Das Papier vom Amt",
     "without": "Ohne Amt",
     "giveLead": "Sie wurden gebeten, etwas zu bestätigen, das Sie selbst wissen. Ihr Name und wie man Sie erreicht stehen darauf, damit man nachfragen kann. Melden Sie sich zuerst an: Es ist gratis."
+  },
+  "Wants": {
+    "doors": {
+      "home": "Wohnen",
+      "work": "Arbeit und Geld",
+      "business": "Mein Betrieb",
+      "papers": "Papiere und Reisen",
+      "family": "Familie",
+      "help": "Hilfe jetzt"
+    },
+    "lead": "In jeder Gemeinde dieselben Dinge. Wer sie hier macht, ist verschieden.",
+    "official": "Der amtliche Weg",
+    "help": "Firmen und Hilfswerke ({count})",
+    "among": "Unter uns",
+    "nobody": "Wir haben niemanden gefunden, der das hier macht.",
+    "need": "Das brauche ich",
+    "needMore": "Ich brauche etwas Besseres",
+    "counted": "Gezählt. Zum Zurücknehmen drücken",
+    "needCount": "{count, plural, one {# Person braucht das} other {# Personen brauchen das}}",
+    "offer": "Das kann ich anbieten",
+    "offerAs": "Ich biete das an, als {name}",
+    "withdraw": "Mein Angebot zurücknehmen",
+    "offeredBy": "Angeboten von:",
+    "careful": "Fragen kann Sie hier etwas kosten. Lesen Sie zuerst:",
+    "kept": "Zu einem Bedarf speichern wir weder Namen noch Adresse. Ein Angebot ist unter dem gewählten Profil öffentlich.",
+    "slow": "Zu viel auf einmal. Versuchen Sie es in ein paar Minuten.",
+    "failed": "Das hat nicht geklappt. Versuchen Sie es noch einmal."
   }
 }

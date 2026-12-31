@@ -1,0 +1,160 @@
+"use client";
+
+import { useEffect, useMemo, useState } from "react";
+import { useTranslations } from "next-intl";
+import { Link } from "@/i18n/navigation";
+import { deviceStore } from "@/lib/device-store";
+import type { Said } from "@/lib/wants/store";
+import type { WantView } from "@/lib/wants/view";
+
+/** A random word of this device's, and what it said, so a press can be taken back. */
+const store = deviceStore("solon.wants");
+interface Kept {
+  device: string;
+  said: string[];
+}
+function kept(text: string | null | undefined): Kept | null {
+  try {
+    const k = JSON.parse(text ?? "null") as Kept | null;
+    return k && typeof k.device === "string" && Array.isArray(k.said) ? k : null;
+  } catch {
+    return null;
+  }
+}
+
+interface Answer {
+  said: Record<string, Said>;
+  profiles?: { id: string; name: string; handle: string }[] | null;
+}
+
+const PRESS = "btn-secondary min-h-12 flex-1 text-base";
+
+/**
+ * The things behind one door: who answers each in this town, how many say they need it, and who
+ * offers it. Where nobody is found, saying so is the thing to press.
+ */
+export default function WantRows({ town, wants }: { town: string; wants: readonly WantView[] }) {
+  const t = useTranslations("Wants");
+  const text = store.useText();
+  const mine = useMemo(() => kept(text), [text]);
+  const [answer, setAnswer] = useState<Answer | null>(null);
+  const [problem, setProblem] = useState<"slow" | "failed" | null>(null);
+
+  useEffect(() => {
+    let gone = false;
+    fetch(`/api/wants?town=${encodeURIComponent(town)}`)
+      .then((r) => (r.ok ? (r.json() as Promise<Answer>) : null))
+      .then((a) => !gone && a && setAnswer(a))
+      .catch(() => {});
+    return () => void (gone = true);
+  }, [town]);
+
+  async function send(body: Record<string, unknown>): Promise<boolean> {
+    setProblem(null);
+    const res = await fetch("/api/wants", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ town, ...body }),
+    }).catch(() => null);
+    if (!res?.ok) return (setProblem(res?.status === 429 ? "slow" : "failed"), false);
+    const { said } = (await res.json()) as Answer;
+    setAnswer((a) => ({ profiles: a?.profiles, said }));
+    return true;
+  }
+
+  async function need(want: string, on: boolean) {
+    const device = mine?.device ?? crypto.randomUUID();
+    if (!(await send({ want, device, on }))) return;
+    const key = `${town}/${want}`;
+    const rest = (mine?.said ?? []).filter((k) => k !== key);
+    store.write(JSON.stringify({ device, said: on ? [...rest, key] : rest }));
+  }
+
+  const profiles = answer?.profiles;
+  return (
+    <ul className="space-y-3" data-wants>
+      {wants.map((w) => {
+        const said = answer?.said[w.id];
+        const pressed = Boolean(mine?.said.includes(`${town}/${w.id}`));
+        const offered = said?.offers ?? [];
+        const own = profiles?.[0];
+        const mineOffered = offered.some((o) => o.handle === own?.handle);
+        return (
+          <li key={w.id} className="rounded-surface border border-default bg-surface-base p-4">
+            <h2 className="text-lg font-semibold text-fg-primary">{w.title}</h2>
+            {w.ways.length > 0 ? (
+              <div className="mt-3 flex flex-wrap gap-2">
+                {w.ways.map((way) => (
+                  <Link key={way.kind} href={way.href} className={PRESS}>
+                    {t(way.kind, { count: way.count ?? 0 })}
+                  </Link>
+                ))}
+              </div>
+            ) : (
+              <p className="mt-1 text-fg-secondary">{t("nobody")}</p>
+            )}
+            {offered.length > 0 && (
+              <p className="mt-3 text-fg-primary">
+                {t("offeredBy")}{" "}
+                {offered.map((o, i) => (
+                  <span key={o.handle}>
+                    {i > 0 && ", "}
+                    <Link href={`/people/${o.handle}`} className="underline underline-offset-4">
+                      {o.name}
+                    </Link>
+                  </span>
+                ))}
+              </p>
+            )}
+            {(said?.need ?? 0) > 0 && (
+              <p className="mt-2 text-sm text-fg-secondary">
+                {t("needCount", { count: said!.need })}
+              </p>
+            )}
+            <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2">
+              <button
+                type="button"
+                aria-pressed={pressed}
+                onClick={() => void need(w.id, !pressed)}
+                className={
+                  w.ways.length === 0 && !pressed
+                    ? "btn-primary min-h-12 flex-1 text-base"
+                    : "min-h-11 text-sm text-fg-secondary underline underline-offset-4"
+                }
+              >
+                {pressed ? t("counted") : w.ways.length === 0 ? t("need") : t("needMore")}
+              </button>
+              {own ? (
+                <button
+                  type="button"
+                  onClick={() =>
+                    void send({
+                      want: w.id,
+                      profile: own.id,
+                      on: !mineOffered,
+                    })
+                  }
+                  className="min-h-11 text-sm text-fg-secondary underline underline-offset-4"
+                >
+                  {mineOffered ? t("withdraw") : t("offerAs", { name: own.name })}
+                </button>
+              ) : (
+                <Link
+                  href="/profiles"
+                  className="inline-flex min-h-11 items-center text-sm text-fg-secondary underline underline-offset-4"
+                >
+                  {t("offer")}
+                </Link>
+              )}
+            </div>
+          </li>
+        );
+      })}
+      {problem && (
+        <li role="status" className="text-fg-primary">
+          {t(problem)}
+        </li>
+      )}
+    </ul>
+  );
+}

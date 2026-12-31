@@ -28,11 +28,11 @@ test("a city's page asks what a person needs and leads to it", async ({ page }) 
   await expect(page.locator("h1")).toHaveText("Zürich");
   await expect(page.getByText("What do you need?")).toBeVisible();
   await expect(page.locator("[data-government-finder]").getByRole("textbox")).toBeVisible();
-  await expect(
-    page.getByRole("link", { name: "I do not feel safe" }).filter({ visible: true }),
-  ).toHaveAttribute("href", "/government/zurich/help/safety");
-
-  await page.goto("/government/zurich/help/safety", { waitUntil: "domcontentloaded" });
+  // Six doors; behind one, each thing with who does it here, or that nobody was found.
+  await page.getByRole("link", { name: "Help now" }).filter({ visible: true }).click();
+  await expect(page).toHaveURL(/\/zurich\/for\/help$/);
+  await expect(page.locator("[data-danger]")).toHaveAttribute("href", "tel:117");
+  await page.locator("[data-wants] a[href$='/help/safety']").click();
   await expect(page.locator("[data-danger]")).toHaveAttribute("href", "tel:117");
 });
 

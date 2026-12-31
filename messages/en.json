@@ -4691,5 +4691,32 @@
     "official": "The office’s own paper",
     "without": "Without the office",
     "giveLead": "You were asked to confirm something you know yourself. Your name and how to reach you stand on it, so that anybody can ask you. First, sign up: it is free."
+  },
+  "Wants": {
+    "doors": {
+      "home": "Housing",
+      "work": "Work and money",
+      "business": "My business",
+      "papers": "Papers and travel",
+      "family": "Family",
+      "help": "Help now"
+    },
+    "lead": "The same things in every town. Who does them here differs.",
+    "official": "The official way",
+    "help": "Companies and charities ({count})",
+    "among": "Among ourselves",
+    "nobody": "We have not found anyone who does this here.",
+    "need": "I need this",
+    "needMore": "I need something better",
+    "counted": "Counted. Press to take it back",
+    "needCount": "{count, plural, one {# person says they need this} other {# people say they need this}}",
+    "offer": "I can do this",
+    "offerAs": "I can do this, as {name}",
+    "withdraw": "Take my offer back",
+    "offeredBy": "Offered by:",
+    "careful": "Asking can cost you here. Read this first:",
+    "kept": "Saying you need something keeps no name and no address with it. An offer is public under the profile you choose.",
+    "slow": "Too many at once. Try again in a few minutes.",
+    "failed": "That did not work. Try again."
   }
 }
