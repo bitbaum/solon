@@ -145,7 +145,15 @@ export const shownText = (hit: ProvisionHit, place: string | null): ShownText =>
 export type SuggestEvent =
   | { type: "step"; step: "plan" | "read" | "choose" | "write" }
   /** How much held law was put before the model; `here: 0` is said plainly on the page. */
-  | { type: "read"; here: number; elsewhere: number; templates: number; shown: ShownText[] }
+  | {
+      type: "read";
+      here: number;
+      elsewhere: number;
+      templates: number;
+      shown: ShownText[];
+      /** The words the held law was searched with, so a reader can see why these texts came up. */
+      words: string[];
+    }
   | { type: "suggestions"; suggestions: Suggestion[] }
   /** The wording for one change; null when none stood. */
   | { type: "wording"; id: string; text: string | null }

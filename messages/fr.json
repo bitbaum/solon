@@ -5140,7 +5140,8 @@
       "useNote": "« Utiliser » ouvre la page de ce type de projet, la suggestion déjà remplie. Le projet sera le vôtre : seule la personne qui a lancé ce programme y ajoute des projets.",
       "kept": "Les suggestions ne sont conservées que dans cet onglet. Aucune n’est enregistrée sur le serveur.",
       "shownTitle": "{count, plural, one {Le # texte montré au modèle} other {Les # textes montrés au modèle}}",
-      "shownLead": "Le modèle a choisi parmi ces textes et rien d’autre. Un texte listé ici et non suggéré a été lu et n’a pas été retenu."
+      "shownLead": "Le modèle a choisi parmi ces textes et rien d’autre. Un texte listé ici et non suggéré a été lu et n’a pas été retenu.",
+      "shownWords": "Le droit a été recherché avec ces mots : {words}."
     },
     "variant": {
       "lead": "Vous le voulez autrement ? Faites votre propre variante : le même but et les mêmes projets, que vous pouvez modifier. Les deux restent consignés.",

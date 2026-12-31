@@ -5140,7 +5140,8 @@
       "useNote": "«Usa questo» apre la pagina per quel tipo di bozza, con il suggerimento già inserito. La bozza sarà sua: solo chi ha avviato questo programma vi aggiunge bozze.",
       "kept": "I suggerimenti restano solo in questa scheda. Nessuno è salvato sul server.",
       "shownTitle": "{count, plural, one {Il # testo mostrato al modello} other {I # testi mostrati al modello}}",
-      "shownLead": "Il modello ha scelto tra questi testi e nient’altro. Un testo elencato qui e non suggerito è stato letto e non scelto."
+      "shownLead": "Il modello ha scelto tra questi testi e nient’altro. Un testo elencato qui e non suggerito è stato letto e non scelto.",
+      "shownWords": "Il diritto è stato cercato con queste parole: {words}."
     },
     "variant": {
       "lead": "Lo vuole diverso? Faccia la Sua variante: lo stesso scopo e le stesse bozze, che Lei può modificare. Entrambi restano agli atti.",

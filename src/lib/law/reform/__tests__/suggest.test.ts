@@ -261,6 +261,7 @@ describe("a run", () => {
     expect(result.read).toMatchObject({ here: 2, elsewhere: 1, templates: 1 });
     // Everything put before the model is named to the reader, chosen or not.
     expect(result.read?.shown).toHaveLength(3);
+    expect(result.read?.words).toEqual(["licence", "payment", "service"]);
     expect(result.read?.shown.filter((s) => s.place === null)).toHaveLength(2);
     expect(result.read?.shown.every((s) => s.actId && s.heading)).toBe(true);
     expect(result.done?.dropped).toBe(0);

@@ -402,6 +402,11 @@ export default function ReformSuggest({
               {t("shownTitle", { count: (shown.read?.shown ?? []).length })}
             </summary>
             <p className="text-sm text-fg-tertiary">{t("shownLead")}</p>
+            {(shown.read?.words ?? []).length > 0 && (
+              <p className="mt-2 text-sm text-fg-tertiary" data-words>
+                {t("shownWords", { words: (shown.read?.words ?? []).join(", ") })}
+              </p>
+            )}
             <ul className="mt-2 text-sm">
               {(shown.read?.shown ?? []).map((text) => (
                 <li key={`${text.actId}#${text.heading}`}>
