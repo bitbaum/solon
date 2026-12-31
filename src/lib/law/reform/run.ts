@@ -112,6 +112,7 @@ export async function runSuggest(input: SuggestInput): Promise<void> {
       ...here.map((hit) => shownText(hit, null)),
       ...elsewhere.map((hit) => shownText(hit, hit.placeName)),
     ],
+    words: [...new Set([...found.words, ...found.acts, ...found.subject, ...found.elsewhere])],
   });
   // Nothing was read and there is nothing to write on: no question is worth asking.
   if (here.length + elsewhere.length + models.templates.length === 0 && !models.blank) {
