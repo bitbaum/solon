@@ -94,7 +94,17 @@ export async function runSuggest(input: SuggestInput): Promise<void> {
     if (plan) break;
   }
   // No usable words from a model: the person's own still find law written in their language.
-  const found = plan ?? planFromAim(aim);
+  // The place's own name finds every law of every place: it is no word to search with.
+  const named = [place, input.placeName].map((name) => name.toLowerCase());
+  const unnamed = (terms: readonly string[]) =>
+    terms.filter((term) => !named.some((name) => name.includes(term.toLowerCase())));
+  const planned = plan ?? planFromAim(aim);
+  const found: SuggestPlan = {
+    words: unnamed(planned.words),
+    subject: unnamed(planned.subject),
+    elsewhere: unnamed(planned.elsewhere),
+    acts: planned.acts,
+  };
 
   emit({ type: "step", step: "read" });
   const [here, elsewhere, models] = await Promise.all([

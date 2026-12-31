@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { redline } from "../../amend/changes";
+import { expressionQuery, expressionsQuery } from "../../search";
 import { unsupported, unsupportedInWording } from "../guard";
 import { runSuggest, type SuggestInput } from "../run";
 import {
@@ -114,6 +115,36 @@ describe("the questions", () => {
     );
     expect(plan?.elsewhere).toEqual(["Zahlungsdienst", "Token", "Bewilligung"]);
     expect(planFrom('{"words":["makse"],"elsewhere":[]}')?.elsewhere).toEqual([]);
+  });
+
+  it("searches an expression whole, and any of several expressions", () => {
+    // "legal tender" is not every provision that says "legal".
+    expect(expressionQuery("Legal tender")).toBe("legal:* & tender:*");
+    expect(expressionQuery("of")).toBe("");
+    expect(expressionsQuery(["legal tender", "currency", "of"])).toBe(
+      "(legal:* & tender:*) | (currency:*)",
+    );
+    // What a model wrote cannot bring an operator into the query.
+    expect(expressionQuery("a:* | b & !c money")).toBe("money:*");
+  });
+
+  it("never searches with the name of the place", async () => {
+    const searched: string[][] = [];
+    await run(
+      {
+        plan: { words: ["payment", "Testland"], subject: ["testland", "licence"], acts: [] },
+        choose: {},
+      },
+      {
+        sources: fakeSources({
+          elsewhere: async (plan) => {
+            searched.push([...plan.words, ...plan.subject]);
+            return ELSEWHERE;
+          },
+        }),
+      },
+    );
+    expect(searched[0]).toEqual(["payment", "licence"]);
   });
 
   it("gives every search its turn", () => {
