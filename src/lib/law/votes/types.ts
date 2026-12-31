@@ -34,6 +34,11 @@ export interface RecordedVote {
   groups?: GroupTally[];
 }
 
+export interface VotesRead {
+  votes: RecordedVote[];
+  refused: { takenAt: string; why: string }[];
+}
+
 export interface VoteRecordRef {
   ref: string;
   url: string;
@@ -47,8 +52,10 @@ export interface VoteReader {
   /** The parliament's own hosts; nothing is read from anywhere else. */
   hosts: readonly string[];
   list(doFetch: typeof fetch): Promise<VoteRecordRef[]>;
-  /** The votes in one record; throws when the record does not add up. */
-  read(bytes: Uint8Array, record: VoteRecordRef): Promise<RecordedVote[]>;
+  /** The votes in one record. A vote whose names do not add up to its counts is refused, not guessed. */
+  read(bytes: Uint8Array, record: VoteRecordRef): Promise<VotesRead>;
+  /** Which group a person belonged to that day, for a parliament whose records do not say. */
+  groups?(doFetch: typeof fetch): Promise<(name: string, takenAt: string) => string | null>;
 }
 
 /** What is kept of a vote's ballots: how each group voted, with those whose group is unknown counted apart. */

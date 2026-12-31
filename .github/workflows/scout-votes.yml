@@ -6,15 +6,6 @@ on:
 permissions:
   contents: read
 jobs:
-  parties:
-    runs-on: ubuntu-latest
-    timeout-minutes: 8
-    steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
-        with:
-          node-version: 24
-      - run: node .github/scout/parties.mjs
   votes:
     runs-on: ubuntu-latest
     timeout-minutes: 20
@@ -28,3 +19,5 @@ jobs:
       - run: pnpm install --frozen-lockfile --ignore-scripts
       - run: git clone -q --depth 1 https://github.com/lexifina/liechtenstein-law /tmp/law
       - run: npx tsx scripts/law-votes.ts --check landtag-li --laws /tmp/law
+        env:
+          SHOW_LAYOUT: "1"

@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { votesOfRows } from "../landtag-li";
+import { nameKey, partiesOfPage } from "../elections-li";
 import { names, passedOn } from "../match";
 import { byGroup } from "../types";
 
@@ -33,7 +34,7 @@ const recent = [
 
 describe("the Landtag's files", () => {
   it("reads both layouts, one vote after another", () => {
-    const [a, b] = votesOfRows([...old, ...recent], record);
+    const [a, b] = votesOfRows([...old, ...recent], record).votes;
     expect(a).toMatchObject({
       takenAt: "2013-09-04T12:48:06",
       matter: "Abänderung des Jugendgesetzes (Nr. 1/2013)",
@@ -49,19 +50,33 @@ describe("the Landtag's files", () => {
     expect(b).toMatchObject({ question: "Abstimmung über den Antrag", final: false });
   });
 
-  it("refuses a record whose lists do not add up to its counts", () => {
-    expect(() => votesOfRows(old.slice(0, -1), record)).toThrow("1 no stated, 0 listed");
+  it("refuses the vote whose lists do not add up, and keeps the others", () => {
+    const { votes, refused } = votesOfRows([...old.slice(0, -1), ...recent], record);
+    expect(refused).toEqual([{ takenAt: "2013-09-04T12:48:06", why: "1 no stated, 0 listed" }]);
+    expect(votes).toHaveLength(1);
   });
 });
 
 it("keeps how each group voted, and counts who has none apart", () => {
-  const [vote] = votesOfRows(old, record);
+  const [vote] = votesOfRows(old, record).votes;
   const groups = byGroup(vote!.ballots, (name) => (name.startsWith("Karl") ? null : "A"));
   expect(groups).toEqual([
     { group: "A", yes: 2, no: 0, abstain: 0, absent: 0 },
     { group: null, yes: 0, no: 1, abstain: 0, absent: 0 },
   ]);
   expect(JSON.stringify(groups)).not.toContain("Muster");
+});
+
+it("reads the party a candidate stood for, under any spelling of the name", () => {
+  const flag = (n: number, t: string) =>
+    `<li><a href="/k" id="content_repFlags_a_${n}">${t}</a></li>`;
+  const person = (last: string, first: string) =>
+    `<a class="x" href="/kandidat/1/a-b"><span class="y"><span>${last} <br/>${first}</span><span>Beruf</span></span></a>`;
+  const parties = partiesOfPage(
+    `${flag(0, "Alle")}${flag(1, "AA")}${flag(2, "BB")}<div>AA</div><div>${person("Muster", "Jürg")}</div><div>BB</div><div>${person("Beispiel-Probe", "Anna (Anni)")}</div>`,
+  );
+  expect(parties.get(nameKey("Juerg Muster"))).toBe("AA");
+  expect(parties.get(nameKey("Beispiel Probe Anna"))).toBe("BB");
 });
 
 describe("the law a vote passed", () => {

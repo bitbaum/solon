@@ -10,8 +10,10 @@ the system that brings those records in, for any parliament.
 One reader (`src/lib/law/votes/types.ts`, `VoteReader`):
 
 - `list`: the parliament's records, each with its official address.
-- `read`: the votes in one record. It throws when the record does not add up, so a changed layout is
-  a reported failure and never a wrong number.
+- `read`: the votes in one record. A vote whose names do not add up to its
+  stated counts is refused and reported, so a changed layout is never a wrong number.
+- `groups`, only where the records do not say it: which party a person was elected for, from an
+  official list.
 
 A country that publishes data (the United States House as XML, Switzerland through OpenParlData) needs a
 short reader; one that publishes PDFs (Liechtenstein) needs one that reads lines. Nothing after the reader

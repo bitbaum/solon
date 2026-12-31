@@ -2,8 +2,9 @@
  * Liechtenstein's Landtag: one PDF for each day of session since March 2010, one vote after another
  * (matter, question, time, counts, who voted how). Free of I/O below `landtagLi`, so it is tested on rows.
  */
+import { electedFor } from "./elections-li";
 import { getText } from "../publishers/http";
-import type { Ballot, Choice, RecordedVote, VoteReader, VoteRecordRef } from "./types";
+import type { Ballot, Choice, RecordedVote, VoteReader, VoteRecordRef, VotesRead } from "./types";
 
 const HOME = "https://www.landtag.li/protokolle/";
 const HOSTS = ["www.landtag.li"];
@@ -30,10 +31,11 @@ const choiceOf = (word: string): Choice =>
   /^ja/i.test(word) ? "yes" : /^nein/i.test(word) ? "no" : "abstain";
 
 /** The votes in one day's file, from its lines in reading order. */
-export function votesOfRows(lines: readonly string[], record: VoteRecordRef): RecordedVote[] {
+export function votesOfRows(lines: readonly string[], record: VoteRecordRef): VotesRead {
   const rows = lines.map((l) => letters(l).replace(/\s+/g, " ").trim()).filter(Boolean);
   const starts = rows.flatMap((r, i) => (START.test(r) ? [i] : []));
-  return starts.flatMap((from, n) => {
+  const refused: VotesRead["refused"] = [];
+  const votes = starts.flatMap((from, n): RecordedVote[] => {
     const block = rows.slice(from, starts[n + 1] ?? rows.length);
     const at = block.findIndex((r) => TIME.test(r));
     // A heading with no vote under it (a new page of the same list).
@@ -63,8 +65,10 @@ export function votesOfRows(lines: readonly string[], record: VoteRecordRef): Re
     const takenAt = `${y}-${m!.padStart(2, "0")}-${d!.padStart(2, "0")}T${hh}:${mm}:${ss}`;
     const listed = (c: Choice) => ballots.filter((b) => b.choice === c).length;
     for (const c of ["yes", "no"] as const)
-      if (said[c] === undefined || said[c] !== listed(c))
-        throw new Error(`${takenAt}: ${said[c]} ${c} stated, ${listed(c)} listed`);
+      if (said[c] === undefined || said[c] !== listed(c)) {
+        refused.push({ takenAt, why: `${said[c]} ${c} stated, ${listed(c)} listed` });
+        return [];
+      }
     return [
       {
         ref: `${record.ref}#${takenAt.slice(11)}`,
@@ -83,6 +87,7 @@ export function votesOfRows(lines: readonly string[], record: VoteRecordRef): Re
       },
     ];
   });
+  return { votes, refused };
 }
 
 /** A PDF's lines in reading order: pieces of text on one baseline, left to right. */
@@ -134,6 +139,7 @@ export const landtagLi: VoteReader = {
     }
     return [...found.values()].sort((a, b) => a.ref.localeCompare(b.ref));
   },
+  groups: electedFor,
   async read(bytes, record) {
     return votesOfRows(await pdfLines(bytes), record);
   },
