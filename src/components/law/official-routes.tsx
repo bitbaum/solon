@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { getFormatter, getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { localizeRoute, type OfficialRoute } from "@/lib/config/law/routes";
+import { bodiesOfKinds, bodyName } from "@/lib/config/bodies";
 import type { Locale } from "@/i18n/routing";
 
 const card = "rounded-surface border border-default bg-surface-base p-5 sm:p-6";
@@ -65,6 +66,8 @@ export default async function OfficialRoutes({
 
   const routeCard = (raw: OfficialRoute) => {
     const route = localizeRoute(raw, locale);
+    // The bodies the route names, where the place has them recorded, each on its own site.
+    const starters = bodiesOfKinds(route.authority, route.startedBy ?? []);
     return (
       <li key={route.key} className={`${card} space-y-2`}>
         <h3 className="font-medium text-fg-primary">{route.name}</h3>
@@ -94,6 +97,28 @@ export default async function OfficialRoutes({
                 : t("routeWindowDays", { days: route.window.days })
             }`}
         </p>
+        {starters.length > 0 && (
+          <p className="text-sm text-fg-secondary" data-route-bodies>
+            {t("routeBodies")}{" "}
+            {starters.map((body, i) => {
+              const name = bodyName(body, locale);
+              return (
+                <span key={body.key}>
+                  {i > 0 && " · "}
+                  <a
+                    href={body.website.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    lang={name.gloss ? undefined : name.lang}
+                    className="text-fg-primary underline underline-offset-4"
+                  >
+                    {name.gloss ?? name.own} ↗
+                  </a>
+                </span>
+              );
+            })}
+          </p>
+        )}
         {route.alsoBy && (
           <p className="text-sm text-fg-secondary">{t("routeAlsoBy", { who: route.alsoBy })}</p>
         )}

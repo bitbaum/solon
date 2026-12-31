@@ -2429,6 +2429,7 @@
       "chainLink": "Die Kette lesen",
       "routeShare": "Unterschriften von {who} im Umfang von {percent} % von {of}",
       "routeAlsoBy": "Auch ohne Unterschriften einzuleiten durch {who}",
+      "routeBodies": "Auf ihren eigenen Websites:",
       "realHere": "Was es hier braucht, damit es Wirklichkeit wird",
       "caseRoutes": "Wenn Sie selbst gebüsst wurden",
       "caseRoutesIntro": "Diese Wege ändern das Gesetz nicht. Mit ihnen wehrt sich eine Person gegen eine Busse, die nach ihm ausgesprochen wurde.",
@@ -4978,6 +4979,27 @@
       "noPairs": "Die Quelle nennt für {year} keine Ortspaare.",
       "loading": "{year} wird geladen"
     }
+  },
+  "Bodies": {
+    "title": "Wer hier entscheidet",
+    "lead": "Die Organe von {place}, jedes unter dem Namen, den es sich selbst gibt, mit seiner eigenen Website.",
+    "kind": {
+      "legislature": "Gesetzgebung",
+      "head_of_state": "Staatsoberhaupt",
+      "government": "Regierung",
+      "court": "Gerichte",
+      "electoral_body": "Wahlbehörde",
+      "statistics_office": "Statistikamt",
+      "other": "Weiteres Organ"
+    },
+    "website": "Website: {host}",
+    "members": "Seine Mitglieder, auf seiner eigenen Website",
+    "publishes": "Was es veröffentlicht",
+    "own": "Jeder Name ist der eigene des Organs, und jeder Link führt auf dessen eigene Website. {brand} führt keine Personen auf: Wer einem Organ angehört, steht auf dessen eigener Seite.",
+    "read": "Adressen geöffnet am {date}.",
+    "readBetween": "Adressen geöffnet zwischen {from} und {to}.",
+    "none": "Für {place} sind noch keine Organe erfasst. Das heisst, dass niemand ihre Websites für {brand} gelesen hat, nicht, dass der Ort keine hat.",
+    "noneForward": "Kennen Sie die offizielle Website eines Organs hier? Schicken Sie sie, dann wird sie gelesen und aufgenommen:"
   },
   "Reform": {
     "label": "Reform",

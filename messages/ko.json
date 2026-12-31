@@ -2429,6 +2429,7 @@
       "chainLink": "해시 사슬 보기",
       "routeShare": "{of}의 {percent}%에 해당하는 서명 (서명자: {who})",
       "routeAlsoBy": "서명 없이 다음도 시작할 수 있습니다: {who}",
+      "routeBodies": "각 기관 자체 사이트:",
       "realHere": "이곳에서 실현하려면 필요한 것",
       "caseRoutes": "본인이 벌금을 부과받은 경우",
       "caseRoutesIntro": "이 경로는 법을 바꾸지 않습니다. 법에 따라 부과된 벌금에 대해 한 사람이 이의를 제기하는 방법입니다.",
@@ -4978,6 +4979,27 @@
       "noPairs": "출처에는 {year}년의 장소 쌍 수치가 없습니다.",
       "loading": "{year}년 불러오는 중"
     }
+  },
+  "Bodies": {
+    "title": "여기서는 누가 결정하는가",
+    "lead": "{place}의 기관. 각 기관이 스스로 쓰는 이름과 자체 웹사이트를 함께 보여 줍니다.",
+    "kind": {
+      "legislature": "입법 기관",
+      "head_of_state": "국가 원수",
+      "government": "정부",
+      "court": "법원",
+      "electoral_body": "선거 기관",
+      "statistics_office": "통계 기관",
+      "other": "기타 기관"
+    },
+    "website": "웹사이트: {host}",
+    "members": "구성원 (기관 자체 사이트)",
+    "publishes": "기관이 게시하는 것",
+    "own": "모든 이름은 기관이 스스로 쓰는 이름이며, 모든 링크는 기관 자체 사이트로 이어집니다. {brand}에는 사람 목록이 없습니다. 기관의 구성원은 그 기관의 페이지에 있습니다.",
+    "read": "주소를 연 날: {date}.",
+    "readBetween": "주소를 연 기간: {from} ~ {to}.",
+    "none": "{place}의 기관은 아직 기록되어 있지 않습니다. 이는 {brand}용으로 그 사이트를 읽은 사람이 아직 없다는 뜻이지, 기관이 없다는 뜻이 아닙니다.",
+    "noneForward": "이곳 기관의 공식 웹사이트를 아시나요? 보내 주시면 읽고 추가합니다:"
   },
   "Reform": {
     "label": "개혁",

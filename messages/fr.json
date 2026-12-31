@@ -2429,6 +2429,7 @@
       "chainLink": "Lire la chaîne",
       "routeShare": "Signatures égales à {percent} % de {of} ; signataires : {who}",
       "routeAlsoBy": "Peut aussi être engagée, sans signatures, par {who}",
+      "routeBodies": "Sur leurs propres sites :",
       "realHere": "Ce qu'il faut ici pour que cela devienne réalité",
       "caseRoutes": "Si vous avez vous-même reçu une amende",
       "caseRoutesIntro": "Ces voies ne changent pas la loi. Elles permettent à une personne de contester une amende infligée en vertu de celle-ci.",
@@ -4978,6 +4979,27 @@
       "noPairs": "La source ne donne aucune paire de lieux pour {year}.",
       "loading": "Chargement de {year}"
     }
+  },
+  "Bodies": {
+    "title": "Qui décide ici",
+    "lead": "{place} : ses organes, chacun sous le nom qu’il se donne, avec son propre site.",
+    "kind": {
+      "legislature": "Organe législatif",
+      "head_of_state": "Chef de l’État",
+      "government": "Gouvernement",
+      "court": "Tribunaux",
+      "electoral_body": "Organe électoral",
+      "statistics_office": "Office de statistique",
+      "other": "Autre organe"
+    },
+    "website": "Site : {host}",
+    "members": "Ses membres, sur son propre site",
+    "publishes": "Ce qu’il publie",
+    "own": "Chaque nom est celui que l’organe se donne, et chaque lien mène à son propre site. {brand} ne dresse aucune liste de personnes : la composition d’un organe figure sur sa propre page.",
+    "read": "Adresses ouvertes le {date}.",
+    "readBetween": "Adresses ouvertes entre le {from} et le {to}.",
+    "none": "Aucun organe n’est encore enregistré pour {place}. Cela signifie que personne n’a lu leurs sites pour {brand}, non que le lieu n’en a pas.",
+    "noneForward": "Vous connaissez le site officiel d’un organe d’ici ? Envoyez-le, il sera lu et ajouté :"
   },
   "Reform": {
     "label": "Réforme",

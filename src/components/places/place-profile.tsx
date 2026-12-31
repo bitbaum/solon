@@ -61,6 +61,8 @@ interface PlaceProfileProps {
   needs?: React.ReactNode;
   /** What people here most often need from the authorities, office by office. */
   tasks?: React.ReactNode;
+  /** Who decides here: the place's bodies, each with its own website. */
+  bodies?: React.ReactNode;
   /** Who runs the place: its departments and offices. */
   administration?: React.ReactNode;
   /** Who a person can pay here: the funds of this place and the places it lies in. */
@@ -106,6 +108,7 @@ export default function PlaceProfile({
   history = null,
   needs = null,
   tasks = null,
+  bodies = null,
   administration = null,
   funds = null,
   locale = "en",
@@ -162,6 +165,8 @@ export default function PlaceProfile({
         {history}
 
         {funds}
+
+        {bodies}
 
         {administration}
 
