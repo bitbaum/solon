@@ -1,3 +1,4 @@
+import type { Locale } from "@/i18n/routing";
 import { getFormatter, getTranslations } from "next-intl/server";
 import { textIn } from "@/lib/config/services/types";
 import type { ReadSource } from "@/lib/config/law/reform";
@@ -23,7 +24,7 @@ export default async function CheckList({
   /** The drafts' titles by id, so a finding names its draft. */
   titles: ReadonlyMap<string, string>;
   place: string;
-  locale: string;
+  locale: Locale;
 }) {
   const t = await getTranslations({ locale, namespace: "Reform.checks" });
   const format = await getFormatter({ locale });

@@ -1,3 +1,4 @@
+import type { Locale } from "@/i18n/routing";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import ProgrammePut from "./programme-put";
@@ -18,7 +19,7 @@ export default async function ProgrammeBack({
   wanted?: string;
   /** The draft whose page this is. */
   amendment: string;
-  locale: string;
+  locale: Locale;
 }) {
   const t = await getTranslations({ locale, namespace: "Reform.back" });
   const missing = wanted && !programmes.some((p) => p.id === wanted);

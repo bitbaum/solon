@@ -1,4 +1,5 @@
 import { getTranslations } from "next-intl/server";
+import type { Locale } from "@/i18n/routing";
 import { sidesInOrder } from "@/components/places/both-sides";
 import type { Serving } from "@/lib/config/places/serving";
 import { textIn } from "@/lib/config/services/types";
@@ -8,7 +9,7 @@ import { textIn } from "@/lib/config/services/types";
  * than one authority holds to be its own: what each side's own law can punish,
  * each line with its source.
  */
-export default async function Careful({ care, locale }: { care: Serving; locale: string }) {
+export default async function Careful({ care, locale }: { care: Serving; locale: Locale }) {
   const t = await getTranslations({ locale, namespace: "Places.serving" });
   return (
     <div className="space-y-4 rounded-surface border border-strong p-5 sm:p-6" data-careful>

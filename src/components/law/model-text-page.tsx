@@ -1,3 +1,4 @@
+import type { Locale } from "@/i18n/routing";
 import { getFormatter, getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import type { ModelText } from "@/lib/config/law/models";
@@ -24,7 +25,7 @@ export default async function ModelTextPage({
   text: ModelText;
   /** The drafts made from it. */
   adoptions: readonly AdoptionSummary[];
-  locale: string;
+  locale: Locale;
 }) {
   const t = await getTranslations({ locale, namespace: "Reform.template" });
   const adopt = await getTranslations({ locale, namespace: "Adopt" });
