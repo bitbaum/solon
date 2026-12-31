@@ -90,7 +90,7 @@ describe.skipIf(!RUN)("model texts", () => {
       provisions: [{ path: "art_1", heading: "Art. 1", text: "Rewritten." }],
     };
     expect((await syncModelTexts(db, [changed], { snapshots })).stored).toEqual([template.ref]);
-    const [{ actId }] = (await modelActs(db, [changed])) as [{ actId: string }];
+    const actId = (await modelActs(db, [changed]))[0]!.actId;
     expect(await provisionsInForce(db, actId, "en")).toEqual(changed.provisions);
     const open = await db
       .select()
@@ -112,7 +112,7 @@ describe.skipIf(!RUN)("model texts", () => {
   it("a draft from a template resolves a choice by an ordinary replace, and the count falls", async () => {
     const template = aText({});
     await syncModelTexts(db, [template], { snapshots });
-    const [{ actId }] = (await modelActs(db, [template])) as [{ actId: string }];
+    const actId = (await modelActs(db, [template]))[0]!.actId;
     expect((await modelTextOf(db, actId))?.ref ?? null).toBeNull();
 
     const id = randomUUID();
@@ -154,7 +154,7 @@ describe.skipIf(!RUN)("model texts", () => {
   it("a law from nothing is a draft made from the empty act with only insertions", async () => {
     const blank = aText({ title: "An empty test act", provisions: [] });
     await syncModelTexts(db, [blank], { snapshots });
-    const [{ actId }] = (await modelActs(db, [blank])) as [{ actId: string }];
+    const actId = (await modelActs(db, [blank]))[0]!.actId;
     const id = randomUUID();
     await fileAdoption(db, {
       id,
@@ -181,7 +181,7 @@ describe.skipIf(!RUN)("model texts", () => {
   it("a draft is never proposed for an authority that publishes model texts", async () => {
     const blank = aText({ provisions: [] });
     await syncModelTexts(db, [blank], { snapshots });
-    const [{ actId }] = (await modelActs(db, [blank])) as [{ actId: string }];
+    const actId = (await modelActs(db, [blank]))[0]!.actId;
     const [other] = await db
       .select({ id: legalActs.id })
       .from(legalActs)
