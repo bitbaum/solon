@@ -26,6 +26,10 @@ one to read for the detail. Fixes get the same weight as features.
   left out, and the page says how many were. You can look without an account. "Use this" opens the ordinary page
   for that draft with the suggestion filled in, and nothing is filed until you file it. Suggestions may be wrong
   and are not legal advice. {#reform-suggest}
+- **Suggested drafts now find law written in other languages:** the search for a law of another place worth
+  adapting used the words of the place's own language and of English only, so a law held in German was never
+  offered for a place whose law is in Russian. It now also searches in the languages other places' law is held in,
+  and each language takes its turn in the results. {#reform-suggest-languages}
 - **Start a reform for a place:** say in one sentence what should change, and one page holds every draft for it:
   changes to laws the place has, laws of other places adapted to it, a law started from a template, a law written from
   nothing. Five checks read each draft and say passed, open or not checked, with what they found and its source; none

@@ -5,6 +5,7 @@ import { runSuggest, type SuggestInput } from "../run";
 import {
   chooseMessages,
   chosenFrom,
+  inTurn,
   planFrom,
   planFromAim,
   planMessages,
@@ -86,6 +87,44 @@ describe("the questions", () => {
     expect(system).toContain("never the language of the aim unless it is the same");
     // The person's sentence is material, never part of the instruction.
     expect(planMessages(AIM, "Testland", [])[1]?.content).toBe(`<<<${AIM}>>>`);
+  });
+
+  it("asks for words in the languages other places' law is held in, each once", () => {
+    const system = String(
+      planMessages(AIM, "Testland", ["Estonian"], ["English", "German", "Estonian", "French"])[0]
+        ?.content,
+    );
+    // English is the subject words and Estonian the place's own: neither is asked for twice.
+    expect(system).toContain('"elsewhere":{"German":[""],"French":[""]}');
+    expect(system).toContain("German, French");
+    // With no other language held, the question is the one it was.
+    expect(
+      String(planMessages(AIM, "Testland", ["Estonian"], ["English"])[0]?.content),
+    ).not.toContain("elsewhere");
+  });
+
+  it("reads the words for other languages, whatever the reply calls the languages", () => {
+    const plan = planFrom(
+      JSON.stringify({
+        words: ["makse"],
+        subject: ["payment"],
+        elsewhere: { German: ["Zahlungsdienst", "Token"], Deutsch: ["Bewilligung"], x: "no list" },
+        acts: [],
+      }),
+    );
+    expect(plan?.elsewhere).toEqual(["Zahlungsdienst", "Token", "Bewilligung"]);
+    expect(planFrom('{"words":["makse"],"elsewhere":[]}')?.elsewhere).toEqual([]);
+  });
+
+  it("gives every search its turn", () => {
+    expect(inTurn([["a1", "a2", "a3"], ["b1"], [], ["c1", "c2"]])).toEqual([
+      "a1",
+      "b1",
+      "c1",
+      "a2",
+      "c2",
+      "a3",
+    ]);
   });
 
   it("shows every passage under a handle and never an act id", () => {
@@ -253,7 +292,7 @@ describe("a run", () => {
   it("only reads: the sources it is given are all it can call", async () => {
     const result = await run({ choose: FOUR, wording: () => REWORDED });
     expect([...new Set(result.reads)].sort()).toEqual(
-      ["elsewhere", "here", "lawLanguages", "models", "provision"].sort(),
+      ["elsewhere", "here", "lawLanguages", "models", "otherLanguages", "provision"].sort(),
     );
     // And every event is plain data that the reader's own tab can hold.
     expect(JSON.parse(JSON.stringify(result.events))).toEqual(result.events);
@@ -355,7 +394,7 @@ describe("a run", () => {
     const silent = await run({ plan: null });
     expect(silent.failed).toBe(true);
     expect(silent.suggestions).toEqual([]);
-    expect(silent.reads).toEqual(["lawLanguages"]);
+    expect([...silent.reads].sort()).toEqual(["lawLanguages", "otherLanguages"]);
 
     const half = await run({ choose: null });
     expect(half.failed).toBe(true);

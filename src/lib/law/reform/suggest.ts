@@ -23,8 +23,18 @@ export interface SuggestPlan {
   words: string[];
   /** English words naming the subject: law held for other places is often in English. */
   subject: string[];
+  /** Words for the subject in the other languages other places' law is held in. */
+  elsewhere: string[];
   /** Distinctive words from the titles of acts that probably govern it. */
   acts: string[];
+}
+
+/** The first of each list, then the second of each: every list has a seat before any has two. */
+export function inTurn<T>(lists: readonly (readonly T[])[]): T[] {
+  const longest = Math.max(0, ...lists.map((list) => list.length));
+  return Array.from({ length: longest }, (_, i) =>
+    lists.flatMap((list) => list.slice(i, i + 1)),
+  ).flat();
 }
 
 /** A passage found elsewhere, with the place it is law in as a person would name it. */
@@ -136,6 +146,8 @@ export const SUGGEST_LIMITS = {
   wording: 4000,
   /** How much of each passage the model reads to choose. */
   passage: 400,
+  /** For how many languages of other places' law words are asked: each is one more search. */
+  otherLanguages: 3,
 } as const;
 
 const clean = (s: unknown, max: number): string =>
@@ -158,17 +170,28 @@ export function planMessages(
   aim: string,
   place: string,
   lawLanguages: readonly string[],
+  otherLanguages: readonly string[] = [],
 ): ChatMessage[] {
   const written = lawLanguages.length
     ? `the language the law of ${place} is written in (${lawLanguages.join(", ")})`
     : "English";
+  // English is asked for as `subject`, and the place's own language as `words`.
+  const others = otherLanguages
+    .filter((language) => language !== "English" && !lawLanguages.includes(language))
+    .slice(0, SUGGEST_LIMITS.otherLanguages);
+  const format = others.length
+    ? `{"words":[""],"subject":[""],"elsewhere":{${others.map((o) => `"${o}":[""]`).join(",")}},"acts":[""]}`
+    : `{"words":[""],"subject":[""],"acts":[""]}`;
+  const elsewhere = others.length
+    ? `\n- elsewhere: law held for other places is written in ${others.join(", ")}. For each of these languages, 2 to 4 single words a law written in it would use for the subject, the most specific first. Stems that match inflections.`
+    : "";
   return [
     {
       role: "system",
       content: `A person states an aim for ${place}. Prepare a search of the law for the rules the aim touches. ${DATA} Reply with JSON only:
-{"words":[""],"subject":[""],"acts":[""]}
+${format}
 - words: 3 to 6 single words the rules themselves would use, in ${written}, never the language of the aim unless it is the same; the rarest and most specific first. Stems that match inflections. Never a word that fits any law.
-- subject: 2 to 5 single English words naming the subject, most specific first.
+- subject: 2 to 5 single English words naming the subject, most specific first.${elsewhere}
 - acts: 1 or 2 distinctive words from the titles of acts that probably govern it, in ${written}. You are only pointing at where to look: what the law says is read from its text, not from you. Empty if unsure.`,
     },
     { role: "user", content: `<<<${aim}>>>` },
@@ -181,6 +204,12 @@ export function planFrom(text: string): SuggestPlan | null {
   const plan = {
     words: list(raw.words, 6, 40),
     subject: list(raw.subject, 5, 40),
+    // Whatever the reply calls the languages: these are only words to search with.
+    elsewhere: Object.values(
+      raw.elsewhere && typeof raw.elsewhere === "object" ? raw.elsewhere : {},
+    )
+      .slice(0, SUGGEST_LIMITS.otherLanguages)
+      .flatMap((words) => list(words, 4, 40)),
     acts: list(raw.acts, 2, 60).filter((a) => a.length >= 4),
   };
   return plan.words.length + plan.subject.length > 0 ? plan : null;
@@ -189,7 +218,7 @@ export function planFrom(text: string): SuggestPlan | null {
 /** The aim's own longer words, when no model gave better ones: they find law written in the aim's language. */
 export function planFromAim(aim: string): SuggestPlan {
   const words = [...new Set(aim.toLowerCase().match(/\p{L}{5,}/gu) ?? [])].slice(0, 6);
-  return { words, subject: words, acts: [] };
+  return { words, subject: words, elsewhere: [], acts: [] };
 }
 
 const label = (h: ProvisionHit) => `${h.title ?? h.systematicNumber ?? ""}, ${h.heading}`;

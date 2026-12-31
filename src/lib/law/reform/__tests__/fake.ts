@@ -85,6 +85,7 @@ export function fakeSources(over: Partial<SuggestSources> = {}): SuggestSources 
   return {
     reads,
     lawLanguages: read("lawLanguages", () => ["English"]),
+    otherLanguages: read("otherLanguages", () => ["English", "German"]),
     here: read("here", () => HERE),
     elsewhere: read("elsewhere", () => ELSEWHERE),
     models: read("models", () => ({ templates: TEMPLATES, blank: BLANK_ACT as string | null })),
@@ -112,7 +113,12 @@ export interface Script {
   wording?: (heading: string, text: string) => string | null;
 }
 
-export const PLAN = { words: ["licence", "payment"], subject: ["payment", "service"], acts: [] };
+export const PLAN = {
+  words: ["licence", "payment"],
+  subject: ["payment", "service"],
+  elsewhere: [] as string[],
+  acts: [],
+};
 
 /** Which question a prompt asks is read from its reply format: the tests do not depend on wording. */
 export function fakeModel(script: Script): {

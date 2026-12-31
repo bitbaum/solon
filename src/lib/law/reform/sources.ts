@@ -15,7 +15,7 @@ import { searchProvisions, type ProvisionHit } from "../search";
 import { AMEND_LANG } from "../view";
 import { front, titleStem, within } from "../wish/run";
 import type { SuggestSources } from "./run";
-import type { SuggestPlan } from "./suggest";
+import { inTurn, type SuggestPlan } from "./suggest";
 
 /** Looking a rule up may take this long; past it, what was found so far is read. */
 const LAW_MS = 9_000;
@@ -65,6 +65,25 @@ export function lawSources(
       return (found.rows as { lang: string }[]).flatMap((row) => languages.of(row.lang) ?? []);
     },
 
+    async otherLanguages() {
+      const keys = others.map((a) => a.key).join(",");
+      if (!keys) return [];
+      const found = await within(
+        db.execute(sql`
+          SELECT v.lang, count(*)::int AS n
+          FROM legal_act_versions v
+          JOIN legal_acts a ON a.id = v.act_id AND a.in_force
+          WHERE a.authority = ANY(string_to_array(${keys}, ',')) AND v.in_force_to IS NULL
+          GROUP BY v.lang ORDER BY n DESC LIMIT 6
+        `),
+        LAW_MS,
+        null,
+      );
+      return ((found?.rows ?? []) as { lang: string }[]).flatMap(
+        (row) => languages.of(row.lang) ?? [],
+      );
+    },
+
     /**
      * The first two words together, each word alone, the acts the plan points at, and the aim's
      * own stems: asked for all at once, a common word buries the rare one (wish/run.ts).
@@ -100,21 +119,33 @@ export function lawSources(
       return ranked(found.flat(), [...plan.words, ...plan.subject]).slice(0, HERE);
     },
 
-    /** Law held for every other place, one passage for each act; never a template. */
+    /**
+     * Law held for every other place, one passage for each act; never a template.
+     * Each set of words is its own search (English, the place's own language, the
+     * languages other places' law is held in) and each takes its turn: asked for
+     * together, the words of one language bury a law written in another.
+     */
     async elsewhere(plan: SuggestPlan) {
-      const words = [...plan.subject, ...plan.words.map(front)];
-      if (words.length === 0 || others.length === 0) return [];
-      const hits = await within(
-        searchProvisions(db, {
-          groups: [plan.subject.length ? plan.subject : words, words],
-          authorities: others.map((a) => a.key),
-          limit: 30,
-        }),
-        LAW_MS,
-        [],
+      const sets = [plan.subject, plan.elsewhere.map(front), plan.words.map(front)].filter(
+        (set) => set.length > 0,
       );
+      if (sets.length === 0 || others.length === 0) return [];
+      const found = await Promise.all(
+        sets.map((set) =>
+          within(
+            searchProvisions(db, {
+              groups: [set],
+              authorities: others.map((a) => a.key),
+              limit: 12,
+            }),
+            LAW_MS,
+            [],
+          ),
+        ),
+      );
+      const words = sets.flat();
       const acts = new Set<string>();
-      return ranked(hits, words)
+      return inTurn(found.map((hits) => ranked(hits, words)))
         .filter(
           (hit) =>
             hit.authority !== authority &&
