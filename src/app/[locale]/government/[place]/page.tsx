@@ -11,12 +11,14 @@ import PageLayout from "@/components/ui/page-layout";
 import { Link } from "@/i18n/navigation";
 import { toLocale } from "@/i18n/routing";
 import { placeHref } from "@/lib/places/place-href";
+import { movesAt } from "@/lib/config/moves";
 import { DIRECTORY_PAGE, REGISTER_PAGE } from "@/lib/config/services/zurich/parse";
 import { textIn } from "@/lib/config/services/types";
 import {
   eventsOf,
   eventView,
   governmentOf,
+  whoMovesPath,
   processesByTopic,
   recordOf,
   ZURICH,
@@ -62,6 +64,7 @@ export default async function GovernmentPage({ params }: { params: Params }) {
   const directory = isZurich(government);
   const offices = directory ? [] : officesIn(government).map(officeView);
   const t = await getTranslations({ locale, namespace: "Government" });
+  const moves = await getTranslations({ locale, namespace: "Moves" });
   const out = "underline underline-offset-4";
   return (
     <PageLayout title={t("title", { place: name })} description={t("lead")}>
@@ -128,6 +131,18 @@ export default async function GovernmentPage({ params }: { params: Params }) {
               ))}
             </div>
           </Disclosure>
+        )}
+        {movesAt(government.path) && (
+          <section className="space-y-2">
+            <Link
+              href={whoMovesPath(government)}
+              className={`inline-flex min-h-11 items-center headline text-2xl ${out}`}
+              data-who-moves-link
+            >
+              {moves("cardTitle")}
+            </Link>
+            <p className="max-w-prose text-fg-secondary">{moves("cardLead")}</p>
+          </section>
         )}
         {offices.length > 0 && (
           <Disclosure title={t("browseOffices")} hint={offices.length}>

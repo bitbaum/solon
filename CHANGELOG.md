@@ -6,6 +6,8 @@ one to read for the detail. Fixes get the same weight as features.
 
 ## 2026-12-31
 
+- **Who is moving where:** from California's page, who arrives and who leaves, from and to which states, people and
+  income, year by year since 1991, from the IRS's tax-return data. The assistant answers from it. {#moves-us-states}
 - **Move it to Delaware, step by step:** under Delaware, a button now shows what changes and what stays, each case in
   order with who signs, what it costs, the deadline and the official page, the way back, and how Delaware has been
   changing. For a new corporation or LLC, Solon writes the certificate on your own device. {#move-to-delaware}

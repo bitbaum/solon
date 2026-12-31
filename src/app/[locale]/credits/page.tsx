@@ -3,6 +3,7 @@ import { useTranslations } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { toLocale } from "@/i18n/routing";
+import { MOVE_SOURCES } from "@/lib/config/moves";
 import { PHOTOS } from "@/lib/content/photos";
 import { allPlacePhotos } from "@/lib/places/place-photo";
 
@@ -64,6 +65,25 @@ export default function CreditsPage({ params, searchParams }: Params & Search) {
           </li>
         ))}
       </ul>
+      <section className="mt-16" aria-labelledby="data-sources">
+        <h2 id="data-sources" className="headline text-2xl text-fg-primary">
+          {t("dataTitle")}
+        </h2>
+        <ul className="mt-8 divide-y divide-subtle border-y border-subtle text-sm">
+          {MOVE_SOURCES.map((s) => (
+            <li key={s.key} className="py-3">
+              <a
+                href={s.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-11 items-center text-fg-primary underline underline-offset-4"
+              >
+                {s.publisher}: {s.title}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
       {all.length > 0 && (
         <section className="mt-16" aria-labelledby="place-photos">
           <h2 id="place-photos" className="headline text-2xl text-fg-primary">
