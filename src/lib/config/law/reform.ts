@@ -201,7 +201,16 @@ export const CAPACITY_SIGNALS: readonly CapacitySignal[] = [
     },
     words: {
       en: ["court", "courts", "judge", "judges", "appeal*", "tribunal*"],
-      de: ["Gericht*", "Richter*", "Beschwerde*", "Rekurs*"],
+      de: [
+        "Gericht",
+        "Gerichte",
+        "Gerichten",
+        "Gerichts",
+        "Gerichtshof*",
+        "Richter*",
+        "Beschwerde*",
+        "Rekurs*",
+      ],
       ru: ["суд", "суда", "суде", "судом", "суды", "судов", "судь*", "обжалов*"],
     },
     metrics: [],

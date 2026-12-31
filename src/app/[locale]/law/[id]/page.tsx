@@ -1,3 +1,5 @@
+import ModelTextPage from "@/components/law/model-text-page";
+import { modelTextOf } from "@/lib/law/models/sync";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { toLocale } from "@/i18n/routing";
@@ -65,6 +67,18 @@ export default async function ActPage({
   // shown in the reader's language from the translation cache unless they ask for the original.
   const act = await loadActView(db, { id, lang: locale, page });
   if (!act) notFound();
+  // A model text is no law of any place: it has its own page, with its author and its notes.
+  const modelText = await modelTextOf(db, id);
+  if (modelText) {
+    return (
+      <ModelTextPage
+        actId={id}
+        text={modelText}
+        adoptions={await listAdoptions(db, { modelActId: id, limit: 20 }).catch(() => [])}
+        locale={locale}
+      />
+    );
+  }
   const contents = await loadActContents(db, { id, lang: locale });
   const translation = await actTranslation(db, act, locale);
   const characters = act.version ? await versionCharacters(db, act.version.id) : 0;

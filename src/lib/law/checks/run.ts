@@ -8,16 +8,12 @@ import {
   CAPACITY_SIGNALS,
   OUTSIDE_DEPENDENCIES,
   STANDING_OBSTACLES,
-  type ReadSource,
 } from "@/lib/config/law/reform";
 import { vocabularyOf } from "@/lib/config/law/vocabulary";
 import { placesConfig } from "@/lib/config/places";
 import { CONTESTS } from "@/lib/config/places/contested";
-import { servingFor } from "@/lib/config/places/serving";
-import type { TaskText } from "@/lib/config/services/types";
 import type { Database } from "@/lib/db/client";
 import { facts, jurisdictionIdentifiers, sources } from "@/lib/db/places-schema";
-import { placePathOf } from "@/lib/law/adopt/target";
 import { loadVocabulary } from "@/lib/law/adopt/vocabulary";
 import { loadAmendment, provisionsInForce, type AmendmentView } from "@/lib/law/amend/store";
 import { publishesModels } from "@/lib/law/models/sync";
@@ -118,20 +114,6 @@ async function heldFigures(
   return out;
 }
 
-/** What each side's law can punish for taking part, as the atlas records it: standing obstacles too. */
-async function servingObstacles(db: Database, authority: string) {
-  const path = await placePathOf(db, authority);
-  const serving = path ? servingFor(path) : null;
-  if (!serving) return [];
-  return serving.sides.flatMap((side, s) =>
-    side.risks.map((risk, r) => ({
-      key: `risk-${s}-${r}`,
-      text: risk.text as TaskText,
-      sources: risk.sources.map((source): ReadSource => ({ ...source, readOn: serving.readOn })),
-    })),
-  );
-}
-
 export interface ChecksReport {
   results: CheckResult[];
   /** The drafts the checks read, by id, so a finding can name its draft. */
@@ -168,10 +150,9 @@ export async function runChecks(
     locale,
   );
   const claimed = isClaimed(authority);
-  const standing = checkStanding(claimed, [
-    ...(STANDING_OBSTACLES[authority] ?? []),
-    ...(claimed ? await servingObstacles(db, authority) : []),
-  ]);
+  // What each side's law can punish for taking part is not repeated here: a page shows it
+  // before the official route (src/components/law/careful.tsx).
+  const standing = checkStanding(claimed, STANDING_OBSTACLES[authority] ?? []);
   return {
     results: [
       checkReferences(drafts),

@@ -17,6 +17,7 @@ import {
   type Decision,
 } from "@/lib/law/adopt/terms";
 import { useDraft } from "./draft-store";
+import { addToProgramme } from "./programme-client";
 import Redline from "./redline";
 
 /** One provision of the draft that still names what is the model's own. */
@@ -54,6 +55,8 @@ interface WorkbenchProps {
   target: Vocabulary | null;
   /** The place the draft is for, in the reader's language. */
   place: string;
+  /** The author's own programmes that hold this draft: each takes the revision saved here. */
+  programmes?: readonly string[];
 }
 
 /** What is held in this tab until it is saved: a decision per provision, and the names kept as they are. */
@@ -250,6 +253,9 @@ export default function AdoptionWorkbench(props: WorkbenchProps) {
       }
       clearHeld();
       setView({ at: "names" });
+      for (const programme of props.programmes ?? []) {
+        await addToProgramme(programme, props.adoptionId);
+      }
       router.refresh();
     } catch {
       setError(t("saveFailed", { reason: "network" }));

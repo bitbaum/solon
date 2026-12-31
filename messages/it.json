@@ -4977,5 +4977,270 @@
       "noPairs": "La fonte non indica coppie di luoghi per il {year}.",
       "loading": "Caricamento del {year}"
     }
+  },
+  "Reform": {
+    "label": "Riforma",
+    "metaTitle": "Programma di riforma",
+    "kicker": "Riforma per {place}",
+    "standing": {
+      "drafts": "{count, plural, =0 {Ancora nessuna bozza.} one {# bozza.} other {# bozze.}}",
+      "checks": "{open, plural, =0 {Nessuna verifica è aperta.} one {# verifica è aperta.} other {# verifiche sono aperte.}} {unchecked, plural, =0 {} one {# non è stata possibile.} other {# non sono state possibili.}}",
+      "support": "{total, plural, =0 {Nessuno sostiene ancora l’insieme.} one {# persona sostiene l’insieme.} other {# persone sostengono l’insieme.}}"
+    },
+    "meta": "Versione {revision}, {date}.",
+    "variantOf": "Una variante di <link>un altro programma</link>.",
+    "notLaw": "Queste sono bozze che le persone propongono. Non sono diritto né a {place} né altrove. Il sostegno qui mostra che le persone le vogliono; la via ufficiale dice che cosa occorre.",
+    "placeLaw": "Tutto il diritto di {place} disponibile qui",
+    "revisionRow": "Versione {revision} · {date} · {drafts, plural, =0 {nessuna bozza} one {# bozza} other {# bozze}}",
+    "empty": {
+      "yours": "Non contiene ancora nessuna bozza. Aggiunga la prima: una modifica a una legge, una legge adattata da altrove o una nuova.",
+      "theirs": "Non contiene ancora nessuna bozza."
+    },
+    "support": {
+      "title": "Sostegno",
+      "button": "{count, plural, one {Sostenere questa bozza} other {Sostenere tutte le # bozze}}",
+      "withdraw": "Ritirare il mio sostegno all’insieme",
+      "youSupport": "Lei sostiene l’insieme.",
+      "signIn": "Accedere per sostenere l’insieme",
+      "failed": "Non è stato possibile registrare il Suo sostegno: {reason}",
+      "what": "Un solo tocco sostiene ogni bozza dell’elenco. Il numero qui sopra conta le persone che lo hanno fatto e che sostengono ancora ogni bozza. Chi sostiene le bozze una per una è contato per ciascuna bozza, non qui."
+    },
+    "drafts": {
+      "title": "Le bozze",
+      "counts": "Ogni bozza ha il proprio conteggio: tutti coloro che sostengono quella bozza, che sostengano o no il resto."
+    },
+    "kind": {
+      "change": "Modifica a una legge di qui",
+      "adapted": "Adattata da {from}",
+      "template": "Da un modello",
+      "new": "Nuova legge"
+    },
+    "item": {
+      "changes": "{count, plural, =0 {ancora nessuna modifica} one {# articolo scritto o modificato} other {# articoli scritti o modificati}}",
+      "choices": "{count, plural, =0 {ogni scelta è fatta} one {# scelta aperta} other {# scelte aperte}}",
+      "names": "{count, plural, =0 {non resta alcun nome dell’altro luogo} one {resta # nome dell’altro luogo} other {restano # nomi dell’altro luogo}}",
+      "outdated": "la legge è cambiata da quando è stata scritta",
+      "support": "{total, plural, =0 {Nessuno sostiene ancora questa bozza} one {# persona sostiene questa bozza} other {# persone sostengono questa bozza}}",
+      "mine": "anche Lei",
+      "newer": "Il programma contiene la versione {held}; la bozza è alla versione {latest}."
+    },
+    "edit": {
+      "take": "Prendere la versione {revision}",
+      "remove": "Toglierla",
+      "failed": "Non è stato possibile modificarlo: {reason}"
+    },
+    "add": {
+      "title": "Aggiungere una bozza",
+      "first": "Aggiungere la prima bozza",
+      "another": "Aggiungere una bozza",
+      "lead": "Quattro vie per arrivare a una bozza per {place}. Ognuna riporta qui.",
+      "back": "Tornare al programma",
+      "otherWay": "Scegliere un’altra via",
+      "notYours": "Solo chi ha avviato un programma vi aggiunge bozze. Lei può farne una Sua variante e modificare quella.",
+      "ways": {
+        "existing": {
+          "title": "Modificare una legge di {place}",
+          "line": "Scelga l’atto, poi riformuli, elimini o aggiunga articoli."
+        },
+        "elsewhere": {
+          "title": "Adattare una legge di altrove",
+          "line": "Prenda l’atto di un altro luogo come testo di partenza e lo adatti a {place}."
+        },
+        "template": {
+          "title": "Partire da un modello",
+          "line": "Un testo scritto per essere adattato: le sue scelte sono segnate e accanto a ogni articolo c’è una nota."
+        },
+        "new": {
+          "title": "Scrivere una nuova legge",
+          "line": "Un testo vuoto. Ogni articolo lo scrive Lei."
+        }
+      },
+      "existingLead": "Quale atto di {place} deve cambiare?",
+      "elsewhereLead": "Cerchi tra le leggi di altri luoghi disponibili qui, con una parola del loro titolo.",
+      "templateLead": "Ciascuno dice chi lo ha scritto e chi lo ha pagato. Nessuno è diritto in alcun luogo.",
+      "searchLabel": "Una parola del titolo",
+      "existingPlaceholder": "Cercare tra gli atti di questo luogo",
+      "elsewherePlaceholder": "Cercare tra gli atti di altri luoghi",
+      "searchButton": "Cercare",
+      "noneFound": "Nessun atto con «{q}» nel titolo è disponibile qui con il suo testo.",
+      "noneHeld": "Nessun atto di {place} è ancora disponibile qui con il suo testo. Può comunque adattare una legge di altrove, partire da un modello o scrivere una nuova legge.",
+      "more": "Sono mostrati i primi {shown}. Aggiunga una parola per restringere la ricerca.",
+      "templateRow": "{provisions, plural, one {# articolo} other {# articoli}} · {choices, plural, =0 {nessuna scelta} one {# scelta da fare} other {# scelte da fare}}"
+    },
+    "start": {
+      "title": "Che cosa deve cambiare a {place}?",
+      "lead": "Dica lo scopo in una frase. Poi vi aggiunge le bozze: modifiche a leggi di {place}, leggi adattate da altrove o leggi nuove.",
+      "aimLabel": "Lo scopo, in una frase",
+      "aimPlaceholder": "Una frase basta.",
+      "begin": "Avviare il programma",
+      "starting": "Avvio in corso …",
+      "signIn": "Accedere per avviarlo",
+      "public": "Il programma è pubblico fin dall’inizio, sotto un nome creato solo per esso.",
+      "failed": "Non è stato possibile avviare il programma: {reason}",
+      "pickTitle": "Avviare una riforma",
+      "pickLead": "Una riforma riguarda un solo luogo. Apra prima il diritto del luogo; la via per iniziare si trova in quella pagina.",
+      "pickButton": "Trovare il luogo"
+    },
+    "variant": {
+      "lead": "Lo vuole diverso? Faccia la Sua variante: lo stesso scopo e le stesse bozze, che Lei può modificare. Entrambi restano agli atti.",
+      "button": "Fare la propria variante",
+      "signIn": "Accedere per fare la propria variante",
+      "making": "Creazione in corso …",
+      "failed": "Non è stato possibile fare la variante: {reason}"
+    },
+    "route": {
+      "title": "Come {place} modifica il suo diritto",
+      "none": "Per {place} non è ancora nota alcuna via ufficiale. Apparirà qui quando la sua fonte sarà stata letta.",
+      "each": "Un programma si porta avanti una bozza alla volta. Apra una bozza per vedere la via che la riguarda."
+    },
+    "checks": {
+      "title": "Verifiche",
+      "note": "Una verifica legge parole e cifre. Nessuna dice se una bozza è legittima o saggia. «Non verificata» significa che non c’era nulla con cui verificare; non è un superamento.",
+      "name": {
+        "references": "Riferimenti",
+        "bodies": "Chi la applica",
+        "outside": "Chi dall’esterno può annullarla",
+        "capacity": "Capacità",
+        "standing": "Che cosa è d’ostacolo"
+      },
+      "outcome": {
+        "passed": "Superata",
+        "open": "Aperta",
+        "not_checked": "Non verificata"
+      },
+      "readOn": "letto il {date}",
+      "namesFrom": "Nomi letti in <link>{title}</link>.",
+      "noDrafts": "Non c’è ancora nessuna bozza da verificare.",
+      "references": {
+        "passed": "{targets, plural, =0 {Non c’era alcuna modifica da confrontare} one {# modifica corrisponde al testo disponibile oggi} other {# modifiche corrispondono al testo disponibile oggi}}, e {references, plural, =0 {le nuove parole non nominano alcun articolo per numero} one {# articolo nominato dalle nuove parole esiste} other {i # articoli nominati dalle nuove parole esistono}}.",
+        "open": "Qualcosa non corrisponde. {targets, plural, =0 {Nessuna modifica} one {# modifica} other {# modifiche}} e {references, plural, =0 {nessun articolo nominato nelle nuove parole} one {# articolo nominato nelle nuove parole} other {# articoli nominati nelle nuove parole}} sono stati confrontati con il testo disponibile oggi.",
+        "target": {
+          "stale_base": "«{draft}»: {where} è cambiato da quando la bozza è stata scritta.",
+          "unknown_path": "«{draft}»: {where} non è più nell’atto.",
+          "unknown_anchor": "«{draft}»: l’articolo che un nuovo articolo dovrebbe seguire ({where}) non è più nell’atto.",
+          "duplicate_path": "«{draft}»: {where} è modificato due volte.",
+          "no_effect": "«{draft}»: la modifica a {where} non cambia nulla.",
+          "no_text": "«{draft}»: non è disponibile alcun testo dell’atto."
+        },
+        "reference": {
+          "missing": "«{draft}», {heading}: le parole dicono «{reference}», e l’atto non ha un articolo simile. Se si intende un articolo di un altro atto, non c’è nulla che non vada.",
+          "removed": "«{draft}», {heading}: le parole dicono «{reference}», e la stessa bozza elimina quell’articolo."
+        },
+        "unnumbered": "{count, plural, one {In # bozza} other {In # bozze}} gli articoli dell’atto non portano numeri; gli articoli lì nominati non sono quindi stati confrontati."
+      },
+      "bodies": {
+        "passed": "{checked, plural, one {# bozza è stata letta} other {# bozze sono state lette}}. Nessuna nomina un organo di un altro luogo, e ogni nuova legge nomina un organo registrato per {place}.",
+        "open": "{checked, plural, one {# bozza è stata confrontata} other {# bozze sono state confrontate}} con gli organi registrati per {place}.",
+        "notChecked": "Per {place} non è registrato alcun organo nella lingua di queste bozze; non c’era quindi nulla con cui confrontare.",
+        "foreign": "«{draft}» nomina ancora «{name}», un organo del luogo da cui il testo è stato preso, in {provisions, plural, one {# articolo} other {# articoli}}.",
+        "none": "«{draft}» non nomina alcun organo registrato per {place}. Non dice chi la applica."
+      },
+      "outside": {
+        "passed": "Ciò che è registrato per {place} non tocca le parole di queste bozze.",
+        "open": "Registrato per {place}, ogni voce con la sua fonte:",
+        "not_checked": "Qui non è ancora registrato nulla su chi, fuori da {place}, può annullare il suo diritto: nessun trattato, accordo monetario o aiuto è stato letto a questo riguardo. Ciò non equivale a dire che non ce ne siano."
+      },
+      "capacity": {
+        "passed": "Le bozze non chiedono nulla di ciò che è nell’elenco: nelle loro parole non è stato trovato alcun nuovo ufficio, denaro pubblico, tribunale o grande consumo di elettricità.",
+        "open": "Le bozze chiedono cose di cui {place} deve avere abbastanza. Accanto a ciascuna si trova la cifra disponibile per {place}.",
+        "not_checked": "Le bozze chiedono cose di cui {place} deve avere abbastanza, e nessuna cifra disponibile per {place} le misura.",
+        "asks": "Le bozze dicono: {words}.",
+        "figure": "Disponibile per {place}: {name}: {value} ({year}).",
+        "noFigure": "Nessuna cifra disponibile per {place} misura questo.",
+        "asksMore": "Le bozze dicono: {words}, e {more, plural, one {# altra parola simile} other {altre # parole simili}}."
+      },
+      "standing": {
+        "open": "Più di un’autorità considera {place} come proprio. Che cosa ciò significa per qualsiasi riforma qui, ogni voce con la sua fonte:",
+        "notChecked": "Più di un’autorità considera {place} come proprio, e qui non è ancora registrato nulla su che cosa ciò significhi per una riforma."
+      },
+      "limit": {
+        "references": "Sono letti solo gli articoli nominati per numero («Art. 12», «§ 12»), e ciascuno è preso come articolo dello stesso atto. Un riferimento espresso con altre parole non viene visto.",
+        "bodies": "Questa verifica legge nomi. Non può sapere se l’organo nominato può fare ciò che una bozza gli chiede.",
+        "outside": "L’elenco contiene solo ciò che è stato letto alla fonte. Non è completo.",
+        "capacity": "Qui non si giudica nulla. Una cifra è posta accanto a ciò che le bozze chiedono; se sia sufficiente, spetta a Lei valutarlo.",
+        "standing": "L’elenco non è completo. Che cosa può costare a una persona il prendere parte è indicato prima della via ufficiale qui sotto."
+      },
+      "more": "Mostrare tutti ({count})"
+    },
+    "template": {
+      "kicker": "Modello",
+      "blankKicker": "Testo vuoto",
+      "notLaw": "Questo è un testo scritto per essere adattato. Non è diritto in alcun luogo.",
+      "use": "Usarlo per un luogo",
+      "useBlank": "Scrivere una nuova legge per un luogo",
+      "author": "Chi lo ha scritto",
+      "funding": "Chi lo ha pagato",
+      "review": "Chi lo ha letto",
+      "facts": "Il testo",
+      "factsLine": "{provisions, plural, one {# articolo} other {# articoli}}, {choices, plural, =0 {nessuna scelta} one {# scelta} other {# scelte}} da fare, scritto in {language} il {date}. Licenza: {licence}.",
+      "textTitle": "Il testo, con le sue note",
+      "marksNote": "Le parole sottolineate sono scelte: chi usa il modello decide ciascuna. Le note accanto a un articolo appartengono al modello e non entrano mai in una bozza.",
+      "notePolicy": "Perché un luogo potrebbe volerlo",
+      "noteEnactment": "Quando lo si scrive nel diritto",
+      "used": "Bozze fatte a partire da esso",
+      "counts": "{provisions, plural, one {# articolo} other {# articoli}} · {choices, plural, =0 {nessuna scelta} one {# scelta da fare} other {# scelte da fare}}",
+      "read": "Leggere il modello con le sue note",
+      "pickLead": "Lei parte da «{title}». Scelga il luogo per il quale vuole proporlo."
+    },
+    "newLaw": {
+      "kicker": "Nuova legge",
+      "title": "Una nuova legge per {place}",
+      "lead": "Inizia vuota. Le dia un titolo, poi scriva i suoi articoli uno alla volta.",
+      "titleLabel": "Come si chiama la legge?",
+      "titlePlaceholder": "Il suo titolo"
+    },
+    "draft": {
+      "articles": "{count, plural, =0 {Ancora nessun articolo.} one {# articolo.} other {# articoli.}}",
+      "choices": "{open, plural, =0 {Ogni scelta è fatta.} one {# scelta ancora aperta.} other {# scelte ancora aperte.}}",
+      "metaNew": "Scritta a partire da un testo vuoto · versione {revision}, {date}.",
+      "metaTemplate": "Dal modello <act>{name}</act> · versione {revision}, {date}.",
+      "textTitle": "Il testo",
+      "noText": "Non è ancora scritto nulla.",
+      "openNote": "Le parole sottolineate sono scelte che chi l’ha scritta non ha ancora fatto."
+    },
+    "compose": {
+      "choicesTitle": "Scelte",
+      "left": "{count, plural, one {ne resta #} other {ne restano #}}",
+      "decide": "Decidere: {label}",
+      "ownLabel": "Parole Sue",
+      "ownOr": "Oppure parole Sue",
+      "ownUse": "Usare",
+      "later": "Decidere questa più tardi",
+      "noteLabel": "Nota del modello. Non fa parte della Sua bozza.",
+      "notePolicy": "Perché un luogo potrebbe volerlo",
+      "noteEnactment": "Quando lo si scrive nel diritto",
+      "textTitle": "Il testo",
+      "empty": "Non è ancora scritto nulla. Aggiunga il primo articolo.",
+      "headingLabel": "Intestazione",
+      "textLabel": "Testo",
+      "done": "Fatto",
+      "remove": "Eliminare questo articolo",
+      "noWords": "Ancora nessuna parola.",
+      "edit": "Modificare",
+      "add": "Aggiungere un articolo",
+      "articleHeading": "Art. {number}",
+      "unsaved": "Non ancora salvato.",
+      "savedAll": "Tutto è salvato.",
+      "openNote": "{count, plural, one {# scelta è ancora aperta; può salvare ora e deciderla più tardi.} other {# scelte sono ancora aperte; può salvare ora e deciderle più tardi.}}",
+      "save": "Salvare come versione {revision}",
+      "saving": "Salvataggio …",
+      "saveFailed": "Non è stato possibile salvare: {reason}"
+    },
+    "back": {
+      "partOf": "Parte della riforma <link>{title}</link>",
+      "others": "Si trova anche in {count, plural, one {# altro programma} other {altri # programmi}}.",
+      "notIn": "Questa bozza non è ancora <link>nel programma</link>.",
+      "put": "Metterla nel programma",
+      "putting": "Inserimento in corso …",
+      "putFailed": "Non è stato possibile inserirla: {reason}"
+    },
+    "list": {
+      "hereTitle": "Riforme proposte qui",
+      "hereNote": "Programmi che le persone propongono, non diritto. I più recenti per primi.",
+      "hereNone": "Nessuno ha ancora avviato qui una riforma per {place}.",
+      "start": "Avviare una riforma",
+      "startFor": "Avviare una riforma per {place}",
+      "row": "{drafts, plural, =0 {ancora nessuna bozza} one {# bozza} other {# bozze}} · {total, plural, =0 {nessuno sostiene ancora l’insieme} one {# persona sostiene l’insieme} other {# persone sostengono l’insieme}}"
+    }
   }
 }

@@ -721,7 +721,7 @@ export async function standingOf(
 export async function programmesHolding(
   db: Reader,
   amendmentId: string,
-): Promise<{ id: string; title: string }[]> {
+): Promise<{ id: string; title: string; author: string }[]> {
   const [draft] = await db
     .select({ authority: lawAmendments.authority, adoptedFor: lawAdoptions.forAuthority })
     .from(lawAmendments)
@@ -735,7 +735,11 @@ export async function programmesHolding(
     .where(eq(lawProgrammeRevisions.authority, draft.adoptedFor ?? draft.authority))
     .orderBy(asc(lawProgrammeRevisions.revision));
   const latest = new Map(rows.map((r) => [r.programmeId, r]));
+  // Ordered by revision, so the first row seen of a programme is its filing: its author's.
+  const authors = new Map<string, string>();
+  for (const row of rows)
+    if (!authors.has(row.programmeId)) authors.set(row.programmeId, row.author);
   return [...latest.values()]
     .filter((r) => (r.items as ProgrammeItem[]).some((i) => i.amendment === amendmentId))
-    .map((r) => ({ id: r.programmeId, title: r.title }));
+    .map((r) => ({ id: r.programmeId, title: r.title, author: authors.get(r.programmeId)! }));
 }

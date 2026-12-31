@@ -165,7 +165,7 @@ describe.skipIf(!RUN)("a reform programme", () => {
 
     expect((await listProgrammes(db, { authority: PLACE })).some((p) => p.id === id)).toBe(true);
     expect((await listProgrammes(db, { ids: [id] }))[0]).toMatchObject({ items: 2, revision: 3 });
-    expect(await programmesHolding(db, own)).toEqual([{ id, title: "A harbour that works" }]);
+    expect(await programmesHolding(db, own)).toMatchObject([{ id, title: "A harbour that works" }]);
   });
 
   it("refuses a draft for another place, a draft twice, another person's revision and no change", async () => {

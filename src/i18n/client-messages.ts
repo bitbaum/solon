@@ -10,6 +10,13 @@
 export const CLIENT_NAMESPACES = [
   "Amend",
   "Adopt",
+  "Reform.back",
+  "Reform.compose",
+  "Reform.edit",
+  "Reform.newLaw",
+  "Reform.start",
+  "Reform.support",
+  "Reform.variant",
   "AskSolon",
   "Assistant",
   "Atlas",
