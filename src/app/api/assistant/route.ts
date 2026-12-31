@@ -39,7 +39,7 @@ import { firstToAnswer } from "@/lib/chat/first-to-answer";
 import { chainFor, modelChoiceFields } from "@/lib/chat/model-choice";
 import { checkAssistantRequest, clientIp, toHeaders } from "@/lib/chat/rate-limit";
 import { placesConfig } from "@/lib/config/places";
-import { townOf, townOfGovernment, type Town } from "@/lib/config/places/towns";
+import { townOf, townOfGovernment, type GovernedTown } from "@/lib/config/places/towns";
 import { reportsIn } from "@/lib/wants/reports";
 import { db } from "@/lib/db/client";
 import { withDeadline } from "@/lib/law/ask/guard";
@@ -78,7 +78,7 @@ const Body = z.object({
 });
 
 /** The two towns side by side, with what residents said where the database answers. */
-async function comparison(towns: [Town, Town], question: string, locale: Locale) {
+async function comparison(towns: [GovernedTown, GovernedTown], question: string, locale: Locale) {
   const [a, b] = await Promise.all(towns.map((t) => reportsIn(db, t.slug).catch(() => ({}))));
   return compareSources(towns, question, locale, [a!, b!]);
 }

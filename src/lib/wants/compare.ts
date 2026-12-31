@@ -2,7 +2,7 @@
  * Two towns beside each other: for each want, the way each has and what that way itself says it
  * costs and takes. Nothing is ranked, and "not found" means we have not found it.
  */
-import { townOf, TOWNS, type Town } from "@/lib/config/places/towns";
+import { GOVERNED_TOWNS, type GovernedTown, type Town } from "@/lib/config/places/towns";
 import { DOORS, wantById, type Door } from "@/lib/config/services/doors";
 import { textIn } from "@/lib/config/services/types";
 import { governmentOf, processIn, processPath } from "@/lib/government/governments";
@@ -23,11 +23,9 @@ export const townName = (town: Town, locale: string): string => {
 };
 
 /** The towns whose dealings are written out: only those can be set beside each other. */
-export const COMPARED = TOWNS.filter((t) => "government" in t);
-export const comparedTown = (slug: string): Town | null => {
-  const town = townOf(slug);
-  return town && "government" in town ? town : null;
-};
+export const COMPARED = GOVERNED_TOWNS;
+export const comparedTown = (slug: string): GovernedTown | null =>
+  COMPARED.find((t) => t.slug === slug) ?? null;
 
 function officialIn(town: Town, want: string, locale: string): Side["official"] {
   const government = "government" in town ? governmentOf(town.government) : null;

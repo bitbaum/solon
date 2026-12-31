@@ -3,7 +3,7 @@
  * that Zurich does not?" is answered from what is written, residents' numbers beside it.
  */
 import type { Locale } from "@/i18n/routing";
-import type { Town } from "@/lib/config/places/towns";
+import type { GovernedTown } from "@/lib/config/places/towns";
 import { COMPARED, compareTowns, townName, type Row, type Side } from "@/lib/wants/compare";
 import type { Reported } from "@/lib/wants/reports";
 import type { KnownSource } from "./page";
@@ -12,7 +12,10 @@ import type { KnownSource } from "./page";
 const MAX_ROWS = 8;
 
 /** The towns a question names, in the order written out; the reader's own first where it names one. */
-export function townsNamed(question: string, here: Town | null): [Town, Town] | null {
+export function townsNamed(
+  question: string,
+  here: GovernedTown | null,
+): [GovernedTown, GovernedTown] | null {
   const said = question.toLowerCase();
   const named = COMPARED.filter((t) =>
     [t.slug, ...["en", "de", "fr", "it"].map((l) => townName(t, l).toLowerCase())].some((n) =>
@@ -41,7 +44,7 @@ function say(name: string, side: Side, reported: Reported | undefined, currency:
 }
 
 export function compareSources(
-  towns: [Town, Town],
+  towns: [GovernedTown, GovernedTown],
   question: string,
   locale: Locale,
   reported: readonly [Record<string, Reported>, Record<string, Reported>],
@@ -59,7 +62,7 @@ export function compareSources(
     .filter((r) => hits(r) > 0 || (r.sides[0].official?.fee && r.sides[1].official?.fee))
     .sort((x, y) => hits(y) - hits(x))
     .slice(0, MAX_ROWS);
-  const money = [a, b].map((t) => ("currency" in t ? t.currency : ""));
+  const money = [a.currency, b.currency];
   return [
     {
       text: `Comparison of ${names[0]} and ${names[1]}. Written out for ${names[0]} and not found for ${names[1]}: ${listed(only(0))}. The other way round: ${listed(only(1))}. "Not found" means we have not found it, not that nobody does it.`,

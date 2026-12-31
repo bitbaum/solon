@@ -1,10 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { townOf } from "@/lib/config/places/towns";
 import { compareSources, townsNamed } from "@/lib/assistant/compare";
-import { compareTowns } from "../compare";
+import { comparedTown, compareTowns } from "../compare";
 
-const zurich = townOf("zurich")!;
-const vaduz = townOf("vaduz")!;
+const zurich = comparedTown("zurich")!;
+const vaduz = comparedTown("vaduz")!;
 
 describe("two towns side by side", () => {
   it("sets the same wants beside each other, each with its own official figures", () => {

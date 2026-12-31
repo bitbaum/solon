@@ -64,8 +64,11 @@ export const TOWNS: readonly Town[] = [
   },
 ];
 
+/** The towns whose dealings are written out. */
+export const GOVERNED_TOWNS = TOWNS.filter((t): t is GovernedTown => "government" in t);
+
 export const townOf = (slug: string): Town | null => TOWNS.find((t) => t.slug === slug) ?? null;
 export const townHref = (town: Town): string => `/${town.slug}`;
 /** The short address of a government's town; null for a canton, a country or a town without one. */
-export const townOfGovernment = (id: string): Town | null =>
-  TOWNS.find((t) => "government" in t && t.government === id) ?? null;
+export const townOfGovernment = (id: string): GovernedTown | null =>
+  GOVERNED_TOWNS.find((t) => t.government === id) ?? null;
