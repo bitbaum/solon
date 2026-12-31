@@ -4,6 +4,23 @@ What changed for the people who use Solon, newest first. Every entry comes
 from a merged pull request in this repository; the number in brackets is the
 one to read for the detail. Fixes get the same weight as features.
 
+## 2026-12-31
+
+### Added
+
+- **South Ossetia as a subject of the Russian Federation, as a scenario.** Beside the comparison with Georgia, what
+  Russia's federal texts and North Ossetia–Alania's constitution say on the same six questions, marked as a what-if no
+  state claims in law, with the 2022 referendum decree and the one that suspended it. {#contested-scenarios}
+- **Georgia's State Budget for 2023 beside South Ossetia's:** what was allocated, from the law on it, and what was
+  received and spent, from the Ministry of Finance's report. {#contested-budget-claimant}
+- **More of South Ossetia's statistics:** pensioners, the average pension, hospital beds, figures for Tskhinval and the
+  four districts, and what its statistics office reports within the year. {#so-statistics-more}
+
+### Fixed
+
+- South Ossetia's codes are read into every one of their articles, so each can be amended on its own; many headings in
+  the Tax Code had been missed. {#contested-codes}
+
 ## 2026-12-29
 
 ### Added
