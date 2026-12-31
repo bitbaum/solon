@@ -6,6 +6,9 @@ one to read for the detail. Fixes get the same weight as features.
 
 ## 2026-12-31
 
+- **San Francisco**, with California and the United States: its own page, the six buttons, what each thing costs where
+  an official page says, who helps, and a comparison with Zurich and Vaduz. In English. {#san-francisco}
+
 - **Zurich's passport was shown as not found** on its own buttons and in the comparison. It is there now.
 
 ### Added

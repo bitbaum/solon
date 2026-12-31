@@ -147,7 +147,7 @@
       "myPlaces": "Neues von Ihrem Wohnort und den Orten, denen Sie folgen",
       "yourProfiles": "Die Namen, unter denen Sie öffentlich sprechen, einer oder mehrere",
       "groups": "Gemeinschaften, die Menschen gewählt haben, jede mit eigenen Regeln",
-      "government": "Was Sie brauchen, das Formular und das Amt: Zürich, Schweiz, Liechtenstein",
+      "government": "Was Sie brauchen, das Formular und die Stelle, in den erfassten Gemeinden",
       "certificates": "Eines prüfen, eines bekommen oder eines geben. Alle können das",
       "decide": "Wie eine Gruppe vorschlägt, abstimmt und umsetzt, für alle sichtbar"
     },
@@ -4008,7 +4008,7 @@
     "back": "← Alles in {place}",
     "backToPlaces": "← Alle Orte",
     "where": "Wo wohnen Sie?",
-    "whereLead": "Jeder Ort hat eigene Regeln. Wählen Sie Ihren: Sie sehen zusammen, was Gemeinde, Kanton und Land entscheiden.",
+    "whereLead": "Jeder Ort hat eigene Regeln. Wählen Sie Ihren: Sie sehen zusammen, was Gemeinde, Region und Land bestimmen.",
     "office": {
       "online": "nimmt Eingaben online entgegen",
       "description": "{name}: Kontakt, Eingaben und ein Brief, den Sie hier schreiben können.",
