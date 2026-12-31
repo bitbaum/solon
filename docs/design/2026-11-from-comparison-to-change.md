@@ -34,7 +34,7 @@ Every figure here is on `/places/contested/south-ossetia`, quoted and linked.
 | Tax on a company's profit | 20% (Art. 286) | 15% flat, owed only when profit is distributed (PwC summary) |
 | Value-added tax | 10% (Art. 166 para. 3) | 18% (PwC summary) |
 | Who may propose a law | President, deputies, Government, the high courts, the Prosecutor General, the electoral commission; **not citizens** (Constitution, Art. 69) | Government, any member of Parliament, factions, committees, the two autonomous republics' bodies, and **25,000 voters** (Constitution, Art. 45) |
-| The 2023 budget | revenue 9.108 bn roubles, spending 9.234 bn; **81.1% of revenue was financial aid from the Russian Federation**; own revenue covered **18.5%** of spending (law on the 2023 budget's execution, Art. 1 and Appendix 1) | not read yet |
+| The 2023 budget | revenue 9.108 bn roubles, spending 9.234 bn; **81.1% of revenue was financial aid from the Russian Federation**; own revenue covered **18.5%** of spending (law on the 2023 budget's execution, Art. 1 and Appendix 1) | 2023: revenue 18.716 bn lari, spending 20.901 bn (expenses and assets bought); grants from others 1.0% of revenue (Ministry of Finance, report on the execution; read 2026-12-29) |
 
 Two things follow, and both are exactly the kind of thing the page exists to
 show:
@@ -72,7 +72,7 @@ where one end of the loop (a single deputy can introduce a bill) is short.
 
 | Step | What exists | The gap for South Ossetia | Next |
 |---|---|---|---|
-| **Read** | The register reads the Parliament and the President (`src/lib/law/text/so-text.ts`); the Constitution is held article by article. | The codes (tax, civil, procedure) are published as Word files the page links ("Текст кодекса скачать тут"); Solon holds only that page, so their articles cannot be proposed against. Georgia's law is not held: matsne.gov.ge refuses automated readers. | Read linked `.doc`/`.docx` files into articles (LibreOffice on the box, as the PDF path uses OCR); Georgia through dated archive copies read from the box. |
+| **Read** | The register reads the Parliament and the President (`src/lib/law/text/so-text.ts`); the Constitution is held article by article. | The codes (tax, civil, procedure) are published as Word files the page links ("Текст кодекса скачать тут"); They are read from the file into articles **[built 2026-12-31]**. Georgia's law is not held; matsne.gov.ge's document pages answer a program since 2026-12-31. | Cut the held Tax Code again in production (`law:text recut-so`); Georgia's register from matsne's document pages. |
 | **Compare** | `/places/contested/<slug>` **[built]**: six questions, both sides quoted, the budget ledger and its arithmetic. Rubrics for compulsion and exit (`src/lib/config/statistics/rubrics.ts`). | Rubrics not coded for either side; one year of budget. | Code the five rubrics for both sides with a second reader; every budget-execution law the Parliament publishes, so the ledger is a series. |
 | **Propose** | The amendment engine (`src/lib/law/amend/`): replace, insert, repeal against hashed provisions, a computed redline, forks; the contest page links "propose a change to this article" for every held provision **[built]**. | Nothing to propose against in the codes until Read is fixed. A proposal does not yet carry its arithmetic. | A tax proposal states its rate change; the page computes its static effect on own revenue from the ledger and the tax's own line in the budget, labelled static. |
 | **Support** | One click with an account, or a BIP-137 signature; accounts and keys counted apart; a hash-chained public log. | See §5: the log names the account behind every act. Nobody's electorate is known. | Counted-not-listed support and per-proposal pseudonyms (§5); declared electorates counted apart (§6). |
@@ -171,7 +171,7 @@ useful:
 
 1. **[built]** The comparison with the budget ledger, six questions, South
    Ossetia's official route, "propose a change" on every held provision.
-2. **Codes as articles**: the Parliament's linked Word files read into
+2. **[built]** **Codes as articles**: the Parliament's linked Word files read into
    provisions, so the Tax Code can be amended article by article.
 3. **Safe support**: count-only publication per place, per-proposal keys,
    commitments in the log, the "what we keep" page (§5.1–5.4). Before any
