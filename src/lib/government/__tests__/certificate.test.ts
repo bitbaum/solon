@@ -19,7 +19,7 @@ describe("Delaware certificates", () => {
     expect(paper.title).toBe("CERTIFICATE OF INCORPORATION");
     expect(textOf(paper)).toBe(
       [
-        "FIRST: The name of the corporation is Acme, Inc..",
+        "FIRST: The name of the corporation is Acme, Inc.",
         "SECOND: The address of the registered office in the State of Delaware is 1 Main St, Dover, DE 19901. The name of the registered agent at that address is Agent Co.",
         "THIRD: The purpose of the corporation is to engage in any lawful act or activity for which corporations may be organized under the General Corporation Law of Delaware.",
         "FOURTH: The total number of shares of stock which the corporation shall have authority to issue is 1000, of one class, each with a par value of $0.0001.",
