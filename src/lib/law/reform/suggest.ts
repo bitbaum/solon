@@ -214,8 +214,8 @@ export function planMessages(
       role: "system",
       content: `A person states an aim for ${place}. Prepare a search of the law for the rules the aim touches. ${DATA} Reply with JSON only:
 ${format}
-- words: 3 to 6 single words the rules themselves would use, in ${written}, never the language of the aim unless it is the same; the rarest and most specific first. Stems that match inflections. Never a word that fits any law.
-- subject: 2 to 5 single English words naming the subject, most specific first.${elsewhere}
+- words: 3 to 6 words the rules themselves would use, in ${written}, never the language of the aim unless it is the same; the rarest and most specific first. Each a single word, or a fixed expression of two or three words that the law writes together. Never a word that fits any law, and never the name of ${place}.
+- subject: 2 to 5 English words or fixed expressions naming the subject, most specific first. Never the name of ${place}.${elsewhere}
 - acts: 1 or 2 distinctive words from the titles of acts that probably govern it, in ${written}. You are only pointing at where to look: what the law says is read from its text, not from you. Empty if unsure.`,
     },
     { role: "user", content: `<<<${aim}>>>` },

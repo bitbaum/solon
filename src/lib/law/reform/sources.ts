@@ -11,7 +11,7 @@ import type { Database } from "@/lib/db/client";
 import { ideasQuery, questionIdeas } from "../ask/stems";
 import { modelActs } from "../models/sync";
 import { readProvision } from "../register/coverage";
-import { searchProvisions, type ProvisionHit } from "../search";
+import { expressionQuery, expressionsQuery, searchProvisions, type ProvisionHit } from "../search";
 import { AMEND_LANG } from "../view";
 import { front, titleStem, within } from "../wish/run";
 import type { SuggestSources } from "./run";
@@ -24,18 +24,14 @@ const HERE = 8;
 const ELSEWHERE = 4;
 
 const idOf = (hit: ProvisionHit) => `${hit.actId}#${hit.path}`;
-const speaks = (hit: ProvisionHit, word: string) =>
-  `${hit.heading} ${hit.text}`.toLowerCase().includes(front(word).toLowerCase());
 
-/** Each once, those carrying most of the words first; among equals the search's own order stands. */
-function ranked(hits: readonly ProvisionHit[], words: readonly string[]): ProvisionHit[] {
+/** The front of each word of an expression: an inflected ending does not hide it. */
+const fronts = (expression: string) => expression.split(/\s+/).filter(Boolean).map(front).join(" ");
+
+/** Each provision once, in the order given. */
+function once(hits: readonly ProvisionHit[]): ProvisionHit[] {
   const seen = new Set<string>();
-  const matched = (hit: ProvisionHit) => words.filter((w) => speaks(hit, w)).length;
-  return hits
-    .filter((hit) => !seen.has(idOf(hit)) && !!seen.add(idOf(hit)))
-    .map((hit, i) => ({ hit, i, n: matched(hit) }))
-    .sort((a, b) => b.n - a.n || a.i - b.i)
-    .map(({ hit }) => hit);
+  return hits.filter((hit) => !seen.has(idOf(hit)) && !!seen.add(idOf(hit)));
 }
 
 export function lawSources(
@@ -85,20 +81,19 @@ export function lawSources(
     },
 
     /**
-     * The first two words together, each word alone, the acts the plan points at, and the aim's
-     * own stems: asked for all at once, a common word buries the rare one (wish/run.ts).
+     * The first two expressions together, each expression alone, the acts the plan points at,
+     * and the aim's own stems, each its own search taking its turn: asked for all at once, a
+     * common word buries the rare one (wish/run.ts). An expression of several words is searched
+     * whole, or "legal regime" finds every provision that says "legal".
      */
     async here(plan: SuggestPlan, aim: string) {
-      const words = plan.words.slice(0, 4).map(front);
-      const together = [words.slice(0, 2), ...words.map((w) => [w])].filter((w) => w.length > 0);
+      const words = plan.words.map(fronts);
+      const alone = [...new Set(words.map(expressionQuery).filter(Boolean))];
+      const queries = [...(alone.length > 1 ? [`(${alone[0]}) & (${alone[1]})`] : []), ...alone];
       const own = ideasQuery(questionIdeas(aim));
       const found = await Promise.all([
-        ...together.map((group) =>
-          within(
-            searchProvisions(db, { groups: group.map((w) => [w]), authority, limit: 4 }),
-            LAW_MS,
-            [],
-          ),
+        ...queries.map((tsquery) =>
+          within(searchProvisions(db, { tsquery, authority, limit: 3 }), LAW_MS, []),
         ),
         ...plan.acts.map((act) =>
           within(
@@ -116,7 +111,7 @@ export function lawSources(
           ? [within(searchProvisions(db, { tsquery: own, authority, limit: 4 }), LAW_MS, [])]
           : []),
       ]);
-      return ranked(found.flat(), [...plan.words, ...plan.subject]).slice(0, HERE);
+      return once(inTurn(found)).slice(0, HERE);
     },
 
     /**
@@ -126,26 +121,21 @@ export function lawSources(
      * together, the words of one language bury a law written in another.
      */
     async elsewhere(plan: SuggestPlan) {
-      const sets = [plan.subject, plan.elsewhere.map(front), plan.words.map(front)].filter(
-        (set) => set.length > 0,
-      );
+      const sets = [plan.subject, plan.elsewhere.map(fronts), plan.words.map(fronts)]
+        .map(expressionsQuery)
+        .filter(Boolean);
       if (sets.length === 0 || others.length === 0) return [];
       const found = await Promise.all(
-        sets.map((set) =>
+        sets.map((tsquery) =>
           within(
-            searchProvisions(db, {
-              groups: [set],
-              authorities: others.map((a) => a.key),
-              limit: 12,
-            }),
+            searchProvisions(db, { tsquery, authorities: others.map((a) => a.key), limit: 12 }),
             LAW_MS,
             [],
           ),
         ),
       );
-      const words = sets.flat();
       const acts = new Set<string>();
-      return inTurn(found.map((hits) => ranked(hits, words)))
+      return inTurn(found)
         .filter(
           (hit) =>
             hit.authority !== authority &&

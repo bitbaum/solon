@@ -33,6 +33,9 @@ one to read for the detail. Fixes get the same weight as features.
 - **Suggested drafts show everything the model was shown:** under the suggestions, one line opens the list of
   every held text the AI model chose among, each linking to its law, so you can see what it read and did not
   pick. The same list says which words the law was searched with. {#reform-suggest-shown}
+- **Suggested drafts search more exactly:** an expression of several words is now searched whole (before, "legal
+  regime" found every article that says "legal"), every search word gets its turn in what the model reads, and
+  the place's own name is no longer a search word. {#reform-suggest-search}
 - **Start a reform for a place:** say in one sentence what should change, and one page holds every draft for it:
   changes to laws the place has, laws of other places adapted to it, a law started from a template, a law written from
   nothing. Five checks read each draft and say passed, open or not checked, with what they found and its source; none
