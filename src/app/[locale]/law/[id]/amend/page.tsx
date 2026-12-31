@@ -14,7 +14,7 @@ import { loadActContents, loadActView } from "@/lib/law/view";
 export const dynamic = "force-dynamic";
 
 type Params = Promise<{ locale: string; id: string }>;
-type SearchParams = Promise<{ at?: string; fork?: string }>;
+type SearchParams = Promise<{ at?: string; fork?: string; programme?: string }>;
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 const ANCHOR = /^[A-Za-z0-9_.-]{1,80}$/;
@@ -86,7 +86,13 @@ export default async function AmendPage({
     }
   }
 
-  const here = `/law/${id}/amend${query.at ? `?at=${encodeURIComponent(query.at)}` : query.fork ? `?fork=${query.fork}` : ""}`;
+  // A programme the proposal is written for: carried in the address, so it survives signing in.
+  const programme = query.programme && UUID.test(query.programme) ? query.programme : undefined;
+  const carried = new URLSearchParams({
+    ...(query.at ? { at: query.at } : query.fork ? { fork: query.fork } : {}),
+    ...(programme ? { programme } : {}),
+  }).toString();
+  const here = `/law/${id}/amend${carried ? `?${carried}` : ""}`;
   const session = await auth().catch(() => null);
   return (
     <PageLayout
@@ -102,6 +108,7 @@ export default async function AmendPage({
           initialTitle={fork?.title}
           initialRationale={fork?.rationale}
           forkOf={fork?.id}
+          programme={programme}
           signedIn={Boolean(session)}
           signInHref={entryHref("sign-in", locale, here)}
           routes={<OfficialRoutes routes={routesFor(act.authority, act.kind)} locale={locale} />}

@@ -10,13 +10,16 @@ import { db } from "@/lib/db/client";
 import { actsItCouldReplace, previewAdoption } from "@/lib/law/adopt/store";
 import { hasRecordedVocabulary } from "@/lib/law/adopt/vocabulary";
 import { authorityName, loadAuthorityNames } from "@/lib/law/authority-names";
+import { findChoices } from "@/lib/law/models/choices";
+import { modelTextOf } from "@/lib/law/models/sync";
 import { authorityOf } from "@/lib/law/places";
+import { textIn } from "@/lib/config/services/types";
 import { loadActView } from "@/lib/law/view";
 
 export const dynamic = "force-dynamic";
 
 type Params = Promise<{ locale: string; id: string }>;
-type SearchParams = Promise<{ for?: string }>;
+type SearchParams = Promise<{ for?: string; programme?: string }>;
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 /** How many of the names found are said on the first screen. */
@@ -50,8 +53,14 @@ export default async function AdoptPage({
   const names = await loadAuthorityNames(locale);
   const title = act.title ?? act.systematicNumber ?? act.id;
   const model = authorityName(names, act.authority);
-  const { for: wanted } = await searchParams;
-  const target = wanted && wanted !== act.authority ? authorityOf(wanted) : undefined;
+  const { for: wanted, programme: carried } = await searchParams;
+  // A programme the draft is started for: carried in the address, so it survives signing in.
+  const programme = carried && UUID.test(carried) ? carried : undefined;
+  const found = wanted && wanted !== act.authority ? authorityOf(wanted) : undefined;
+  // A collection of model texts is no place a law can be proposed for.
+  const target = found?.models ? undefined : found;
+  // A model text: written to be adapted, with its author and who paid said on every page of it.
+  const modelText = await modelTextOf(db, id);
   const shell = "section-shell py-section-tight max-md:pt-6";
 
   if (!target) {
@@ -61,7 +70,13 @@ export default async function AdoptPage({
           <div className="space-y-4">
             <p className="kicker">{t("kicker")}</p>
             <h1 className="headline text-4xl sm:text-5xl">{t("pick.title")}</h1>
-            <p className="text-lg text-fg-secondary">{t("pick.lead", { act: title, model })}</p>
+            <p className="text-lg text-fg-secondary">
+              {modelText
+                ? (await getTranslations({ locale, namespace: "Reform" }))("template.pickLead", {
+                    title,
+                  })
+                : t("pick.lead", { act: title, model })}
+            </p>
           </div>
           <AdoptPick actId={id} modelAuthority={act.authority} />
           <p className="text-sm">
@@ -83,6 +98,80 @@ export default async function AdoptPage({
   if (!preview) notFound();
   const replaceable = await actsItCouldReplace(db, target.key, act.kind);
   const session = await auth().catch(() => null);
+  const tr = await getTranslations({ locale, namespace: "Reform" });
+  const here = `/law/${id}/adopt?for=${target.key}${programme ? `&programme=${programme}` : ""}`;
+  const start = (title: string, askTitle = false) => (
+    <AdoptStart
+      act={{ id, lang: act.version!.lang }}
+      forAuthority={target.key}
+      title={title.slice(0, 200)}
+      replaceable={replaceable}
+      signedIn={Boolean(session)}
+      signInHref={entryHref("sign-in", locale, here)}
+      programme={programme}
+      askTitle={askTitle}
+    />
+  );
+  const foot = (
+    <>
+      <p className="text-sm text-fg-tertiary">{t("draft.notLaw", { place })}</p>
+      <p className="text-sm">
+        <Link
+          href={programme ? `/law/programmes/${programme}/add` : `/law/${id}/adopt`}
+          className="text-fg-secondary underline"
+        >
+          {programme ? tr("add.otherWay") : t("start.otherPlace")}
+        </Link>
+      </p>
+    </>
+  );
+  if (modelText) {
+    const blank = modelText.provisions.length === 0;
+    const choices = findChoices(
+      modelText.provisions.map((p) => ({ id: p.path, heading: p.heading, text: p.text })),
+    ).length;
+    return (
+      <main className={shell}>
+        <div className="max-w-2xl space-y-10">
+          <div className="space-y-4">
+            <p className="kicker">{tr(blank ? "newLaw.kicker" : "template.kicker")}</p>
+            <h1 className="headline text-4xl sm:text-5xl">
+              {blank ? tr("newLaw.title", { place }) : t("start.title", { act: title, place })}
+            </h1>
+          </div>
+          <div className="space-y-5">
+            {blank ? (
+              <p className="text-xl leading-snug text-fg-secondary">{tr("newLaw.lead")}</p>
+            ) : (
+              <>
+                <p className="text-xl leading-snug text-fg-secondary">
+                  {textIn(modelText.summary, locale)}
+                </p>
+                <p className="text-fg-secondary">
+                  {tr("template.counts", { provisions: preview.provisions, choices })}
+                </p>
+                <dl className="space-y-3 border-y border-subtle py-4 text-sm" data-template-origin>
+                  {(["author", "funding", "review"] as const).map((key) => (
+                    <div key={key}>
+                      <dt className="text-fg-tertiary">{tr(`template.${key}`)}</dt>
+                      <dd className="text-fg-primary">{textIn(modelText[key], locale)}</dd>
+                    </div>
+                  ))}
+                </dl>
+                <p className="text-sm">
+                  <Link href={`/law/${id}`} className="text-fg-primary underline">
+                    {tr("template.read")}
+                  </Link>
+                </p>
+              </>
+            )}
+          </div>
+          {start(blank ? "" : title, blank)}
+          {foot}
+        </div>
+      </main>
+    );
+  }
   const list = new Intl.ListFormat(locale, { type: "conjunction" });
   const report = preview.misfits;
   const line = "text-xl leading-snug text-fg-secondary sm:text-2xl";
@@ -121,20 +210,8 @@ export default async function AdoptPage({
           )}
           <p className="text-fg-secondary">{t("start.yours")}</p>
         </div>
-        <AdoptStart
-          act={{ id, lang: act.version.lang }}
-          forAuthority={target.key}
-          title={t("start.defaultTitle", { act: title, place }).slice(0, 200)}
-          replaceable={replaceable}
-          signedIn={Boolean(session)}
-          signInHref={entryHref("sign-in", locale, `/law/${id}/adopt?for=${target.key}`)}
-        />
-        <p className="text-sm text-fg-tertiary">{t("draft.notLaw", { place })}</p>
-        <p className="text-sm">
-          <Link href={`/law/${id}/adopt`} className="text-fg-secondary underline">
-            {t("start.otherPlace")}
-          </Link>
-        </p>
+        {start(t("start.defaultTitle", { act: title, place }))}
+        {foot}
       </div>
     </main>
   );

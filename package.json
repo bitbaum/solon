@@ -51,6 +51,7 @@
     "law:translate": "tsx scripts/law-translate.ts",
     "i18n:config": "tsx scripts/i18n-config.ts",
     "law:plan": "tsx scripts/law-plan.ts",
+    "law:models": "tsx scripts/law-models.ts",
     "zurich:government": "tsx scripts/zurich-government.ts",
     "government:check": "tsx scripts/government-check.ts",
     "government:list": "tsx scripts/government-list.ts",

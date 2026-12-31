@@ -4,7 +4,9 @@ import { getFormatter, getTranslations, setRequestLocale } from "next-intl/serve
 import { toLocale } from "@/i18n/routing";
 import { Link } from "@/i18n/navigation";
 import PageLayout from "@/components/ui/page-layout";
+import CheckList from "@/components/law/check-list";
 import OfficialRoutes from "@/components/law/official-routes";
+import ProgrammeBack from "@/components/law/programme-back";
 import Redline from "@/components/law/redline";
 import SupportButton from "@/components/law/support-button";
 import PersonLinks, { personHref } from "@/components/people/person-links";
@@ -16,6 +18,8 @@ import { db } from "@/lib/db/client";
 import { redline } from "@/lib/law/amend/changes";
 import { loadAmendment, supportsNow } from "@/lib/law/amend/store";
 import { authorityName, loadAuthorityNames } from "@/lib/law/authority-names";
+import { runChecks } from "@/lib/law/checks/run";
+import { programmesHolding } from "@/lib/law/programme/store";
 import { loadActView } from "@/lib/law/view";
 import { namesOnProposal, ownProfiles, voiceOn } from "@/lib/people/store";
 
@@ -41,8 +45,15 @@ export async function generateMetadata({ params }: { params: Params }) {
  * it changes as a redline, whether the law has moved under it, who supports
  * it, the official route its law can take, and every revision with its hash.
  */
-export default async function AmendmentPage({ params }: { params: Params }) {
+export default async function AmendmentPage({
+  params,
+  searchParams,
+}: {
+  params: Params;
+  searchParams: Promise<{ programme?: string }>;
+}) {
   const { locale: raw, id } = await params;
+  const wanted = (await searchParams).programme;
   const locale = toLocale(raw);
   setRequestLocale(locale);
   if (!UUID.test(id)) notFound();
@@ -75,6 +86,9 @@ export default async function AmendmentPage({ params }: { params: Params }) {
   const day = (iso: string) => format.dateTime(new Date(iso), { dateStyle: "medium" });
   const actName = act?.title ?? act?.systematicNumber ?? amendment.actId;
   const place = authorityName(await loadAuthorityNames(locale), amendment.authority);
+  const tr = await getTranslations({ locale, namespace: "Reform" });
+  const holding = await programmesHolding(db, amendment.id);
+  const checks = await runChecks(db, amendment.authority, [{ view: amendment }], locale);
 
   return (
     <PageLayout title={latest.title} kicker={t("kicker")}>
@@ -85,6 +99,12 @@ export default async function AmendmentPage({ params }: { params: Params }) {
           </Link>{" "}
           · {place} · {t("filed", { revision: latest.revision, date: day(latest.recordedAt) })}
         </p>
+        <ProgrammeBack
+          programmes={holding}
+          wanted={wanted && UUID.test(wanted) ? wanted : undefined}
+          amendment={amendment.id}
+          locale={locale}
+        />
         {names.author && (
           <p className="text-fg-secondary">
             {tn.rich("by", {
@@ -184,6 +204,19 @@ export default async function AmendmentPage({ params }: { params: Params }) {
           title={t("realHere")}
           letterHref={(route) => `/law/amendments/${amendment.id}/letter?route=${route}`}
         />
+
+        <section className="space-y-4" aria-labelledby="checks">
+          <h2 id="checks" className="headline text-2xl text-fg-primary">
+            {tr("checks.title")}
+          </h2>
+          <CheckList
+            results={checks.results}
+            titles={checks.titles}
+            place={place}
+            locale={locale}
+          />
+          <p className="text-sm text-fg-tertiary">{tr("checks.note")}</p>
+        </section>
 
         <section className="space-y-3" aria-labelledby="revisions">
           <h2 id="revisions" className="headline text-2xl text-fg-primary">

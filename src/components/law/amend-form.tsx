@@ -14,6 +14,7 @@ import {
 import type { Proposal } from "@/lib/law/ask/consult";
 import { useDraft } from "./draft-store";
 import { LawChat } from "./law-chat";
+import { addToProgramme } from "./programme-client";
 import Redline from "./redline";
 
 type Op = "replace" | "repeal" | "insert";
@@ -38,6 +39,8 @@ interface AmendFormProps {
   initialRationale?: string;
   /** The revision this is an alternative to, when it is one. */
   forkOf?: string;
+  /** A reform programme of the reader's the proposal goes into once it is filed. */
+  programme?: string;
   signedIn: boolean;
   /** Where "sign in" goes, carrying the reader back here. */
   signInHref: string;
@@ -188,7 +191,13 @@ export default function AmendForm(props: AmendFormProps) {
         return;
       }
       clearForm();
-      router.push(`/law/amendments/${id}`);
+      // In a programme the change goes into it, and the person is back on its page.
+      const added = props.programme ? await addToProgramme(props.programme, id) : null;
+      router.push(
+        added?.ok
+          ? `/law/programmes/${props.programme}`
+          : `/law/amendments/${id}${props.programme ? `?programme=${props.programme}&added=0` : ""}`,
+      );
     } catch {
       setError(t("failed", { reason: "network" }));
     } finally {

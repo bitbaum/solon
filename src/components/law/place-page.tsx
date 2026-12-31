@@ -10,6 +10,9 @@ import { getTranslations } from "next-intl/server";
 import { listAdoptions } from "@/lib/law/adopt/store";
 import ActRow from "./act-row";
 import AdoptionList from "./adoption-list";
+import ProgrammeList from "./programme-list";
+import { listProgrammes } from "@/lib/law/programme/store";
+import { authorityOf } from "@/lib/law/places";
 import type { LawTranslator } from "./coverage-report";
 import PlaceTrail from "./place-trail";
 import { authorityName, readerAuthorityNames } from "@/lib/law/authority-names";
@@ -43,6 +46,12 @@ export default async function PlacePage({
   // Drafts proposed for this place that take another place's law as their model.
   const adoptions = await listAdoptions(db, { forAuthority: authority, limit: 20 }).catch(() => []);
   const adopt = await getTranslations("Adopt.list");
+  // Reform programmes for this place; a collection of model texts is no place to reform.
+  const reformable = !authorityOf(authority)?.models;
+  const programmes = reformable
+    ? await listProgrammes(db, { authority, limit: 20 }).catch(() => [])
+    : [];
+  const reform = await getTranslations("Reform.list");
   const href = (n: number) =>
     `/law/place/${authority}?${new URLSearchParams({ ...(title ? { q: title } : {}), page: String(n) })}`;
   return (
@@ -137,6 +146,28 @@ export default async function PlacePage({
             </h2>
             <AdoptionList adoptions={adoptions} by="place" />
             <p className="text-sm text-fg-tertiary">{adopt("hereNote")}</p>
+          </section>
+        )}
+
+        {reformable && (
+          <section className="space-y-3" aria-labelledby="reforms">
+            <h2 id="reforms" className="font-semibold text-fg-primary">
+              {reform("hereTitle")}
+            </h2>
+            {programmes.length > 0 ? (
+              <>
+                <ProgrammeList programmes={programmes} />
+                <p className="text-sm text-fg-tertiary">{reform("hereNote")}</p>
+              </>
+            ) : (
+              <p className="text-fg-secondary">{reform("hereNone", { place: name })}</p>
+            )}
+            <Link
+              href={`/law/programmes/new?for=${authority}`}
+              className="btn-secondary min-h-12 w-full sm:w-auto"
+            >
+              {reform("start")}
+            </Link>
           </section>
         )}
 

@@ -84,7 +84,7 @@ async function versionInForce(db: Reader, actId: string, lang: string) {
 }
 
 /** Refuses a signed act whose signature does not recover to its address. */
-function verifySigned(actor: Actor, message: () => string): void {
+export function verifySigned(actor: Actor, message: () => string): void {
   if (actor.via !== "key") return;
   const result = verifyMessage(message(), actor.address, actor.signature);
   if (!result.valid) {
@@ -97,7 +97,7 @@ function verifySigned(actor: Actor, message: () => string): void {
  * writers, so no two events can claim the same predecessor; the unique index
  * on prev_hash would refuse one anyway.
  */
-async function appendEvent(
+export async function appendEvent(
   tx: Tx,
   event: { type: string; amendmentId: string; payload: Record<string, unknown> },
 ): Promise<void> {
@@ -154,8 +154,9 @@ export const FILINGS_PER_HOUR = 20;
  */
 const filings = new Map<string, number[]>();
 
-function ensureWithinRate(actor: Actor, now = Date.now()): void {
-  const who = actor.via === "key" ? `btc:${actor.address}` : `actor:${actor.actorId}`;
+export function ensureWithinRate(actor: Actor, now = Date.now(), bucket = ""): void {
+  // A bucket counts apart: a programme's revisions do not use up the hour's amendments.
+  const who = `${bucket}${actor.via === "key" ? `btc:${actor.address}` : `actor:${actor.actorId}`}`;
   const hour = now - 60 * 60 * 1000;
   for (const [key, times] of filings) {
     const recent = times.filter((t) => t > hour);
@@ -238,8 +239,12 @@ async function checkTarget(
   actId: string,
   target: AdoptionTarget,
 ): Promise<NonNullable<RevisionContent["adoptedFor"]>> {
-  if (!LAW_AUTHORITIES.some((a) => a.key === target.authority)) {
+  const authority = LAW_AUTHORITIES.find((a) => a.key === target.authority);
+  if (!authority) {
     throw new AmendmentError(400, "the place it is proposed for is not a known authority key");
+  }
+  if (authority.models) {
+    throw new AmendmentError(400, "a draft is proposed for a place, not for a collection of texts");
   }
   const [model] = await db
     .select({ authority: legalActs.authority })
@@ -434,11 +439,21 @@ export async function reviseAmendment(
   });
 }
 
+export interface SupportInput {
+  actor: Actor;
+  amendmentId: string;
+  revision: number;
+  kind: SupportKind;
+}
+
 /** Stand behind one revision, or stop standing behind it. Both are new rows. */
-export async function recordSupport(
-  db: Database,
-  input: { actor: Actor; amendmentId: string; revision: number; kind: SupportKind },
-) {
+export async function recordSupport(db: Database, input: SupportInput) {
+  const checked = await checkSupport(db, input);
+  return db.transaction(async (tx) => (await writeSupport(tx, input, checked)).count);
+}
+
+/** The revision a support names, with the signature checked; nothing is written. */
+export async function checkSupport(db: Reader, input: SupportInput) {
   const [revision] = await db
     .select({ id: lawAmendmentRevisions.id, contentHash: lawAmendmentRevisions.contentHash })
     .from(lawAmendmentRevisions)
@@ -459,31 +474,47 @@ export async function recordSupport(
       address: input.actor.via === "key" ? input.actor.address : "",
     }),
   );
+  return revision;
+}
+
+/**
+ * Writes one support or withdrawal and its event inside a transaction, so
+ * several can land together or not at all (a programme supported as one).
+ * `unchanged: "skip"` leaves a standing that is already so as it is and
+ * answers with the name it stands under; otherwise it is refused.
+ */
+export async function writeSupport(
+  tx: Tx,
+  input: SupportInput,
+  revision: { id: string; contentHash: string },
+  unchanged: "refuse" | "skip" = "refuse",
+): Promise<{ supporter: string; written: boolean; count: SupportCount }> {
   const names = namesOn(input.actor, input.amendmentId);
-  return db.transaction(async (tx) => {
-    // A row that changes nothing is refused, not written: supporting twice, or
-    // withdrawing what was never given, would only lengthen the record.
-    const [latest] = await tx
-      .select({ kind: lawAmendmentSupports.kind, supporter: lawAmendmentSupports.supporter })
-      .from(lawAmendmentSupports)
-      .where(
-        and(
-          eq(lawAmendmentSupports.revisionId, revision.id),
-          inArray(lawAmendmentSupports.supporter, names),
-        ),
-      )
-      .orderBy(desc(lawAmendmentSupports.recordedAt))
-      .limit(1);
-    // One person keeps one name on a revision: an earlier row's, else their pseudonym.
-    const supporter = latest?.supporter ?? names[0];
-    if ((latest?.kind ?? "withdraw") === input.kind) {
-      throw new AmendmentError(
-        409,
-        input.kind === "support"
-          ? "you already support this revision"
-          : "you do not support this revision",
-      );
-    }
+  // A row that changes nothing is refused, not written: supporting twice, or
+  // withdrawing what was never given, would only lengthen the record.
+  const [latest] = await tx
+    .select({ kind: lawAmendmentSupports.kind, supporter: lawAmendmentSupports.supporter })
+    .from(lawAmendmentSupports)
+    .where(
+      and(
+        eq(lawAmendmentSupports.revisionId, revision.id),
+        inArray(lawAmendmentSupports.supporter, names),
+      ),
+    )
+    .orderBy(desc(lawAmendmentSupports.recordedAt))
+    .limit(1);
+  // One person keeps one name on a revision: an earlier row's, else their pseudonym.
+  const supporter = latest?.supporter ?? names[0];
+  const same = (latest?.kind ?? "withdraw") === input.kind;
+  if (same && unchanged === "refuse") {
+    throw new AmendmentError(
+      409,
+      input.kind === "support"
+        ? "you already support this revision"
+        : "you do not support this revision",
+    );
+  }
+  if (!same) {
     await tx.insert(lawAmendmentSupports).values({
       revisionId: revision.id,
       supporter,
@@ -501,18 +532,22 @@ export async function recordSupport(
         proof: proofOf(input.actor),
       },
     });
-    const rows = await tx
-      .select()
-      .from(lawAmendmentSupports)
-      .where(eq(lawAmendmentSupports.revisionId, revision.id));
-    return countSupport(
+  }
+  const rows = await tx
+    .select()
+    .from(lawAmendmentSupports)
+    .where(eq(lawAmendmentSupports.revisionId, revision.id));
+  return {
+    supporter,
+    written: !same,
+    count: countSupport(
       rows.map((r) => ({
         ...r,
         kind: r.kind as SupportKind,
         proof: r.proof as "ACCOUNT" | "BIP137",
       })),
-    );
-  });
+    ),
+  };
 }
 
 export interface RevisionView {
@@ -577,8 +612,16 @@ async function supportsByRevision(db: Reader, revisionIds: string[]) {
   );
 }
 
-/** One amendment, every revision, and what its latest would do to the law. */
-export async function loadAmendment(db: Reader, id: string): Promise<AmendmentView | null> {
+/**
+ * One amendment, every revision, and what its latest would do to the law.
+ * `at` reads the effect of an earlier revision instead (a programme names the
+ * exact revision it holds); every revision is listed either way.
+ */
+export async function loadAmendment(
+  db: Reader,
+  id: string,
+  at?: number,
+): Promise<AmendmentView | null> {
   const [amendment] = await db
     .select()
     .from(lawAmendments)
@@ -590,7 +633,7 @@ export async function loadAmendment(db: Reader, id: string): Promise<AmendmentVi
     .from(lawAmendmentRevisions)
     .where(eq(lawAmendmentRevisions.amendmentId, id))
     .orderBy(asc(lawAmendmentRevisions.revision));
-  const latest = revisions.at(-1)!;
+  const latest = revisions.find((r) => r.revision === at) ?? revisions.at(-1)!;
   const changes = latest.changes as Change[];
   const base = await provisionsOf(db, latest.baseVersionId);
   const now = await versionInForce(db, amendment.actId, latest.lang);

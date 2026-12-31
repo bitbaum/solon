@@ -195,8 +195,66 @@ export const lawAdoptions = pgTable(
   ],
 );
 
+/**
+ * A reform programme at one revision: an aim for one authority and an ordered
+ * list of drafts that together pursue it, each named by the exact revision it
+ * is (design: docs/design/2026-12-reform-programme.md). The only table of a
+ * programme: a programme is its revisions, its status and its counts are
+ * derived, and support is the support rows of its items. Insert-only.
+ */
+export const lawProgrammeRevisions = pgTable(
+  "law_programme_revisions",
+  {
+    id: text("id").primaryKey().$defaultFn(uuid),
+    /** Stable across the programme's revisions; chosen by the client so a signer can name it. */
+    programmeId: text("programme_id").notNull(),
+    /** 1, 2, 3 … within the programme. */
+    revision: integer("revision").notNull(),
+    /** Key in config LAW_AUTHORITIES: the authority the programme is for. */
+    authority: text("authority").notNull(),
+    title: text("title").notNull(),
+    /** The aim, in the author's one sentence. */
+    aim: text("aim").notNull(),
+    /** The items in order: see ProgrammeItem in src/lib/law/programme/hash.ts. */
+    items: jsonb("items").notNull(),
+    /** sha256 of the canonical programme content (src/lib/law/programme/hash.ts). */
+    contentHash: text("content_hash").notNull(),
+    /** `anon:<name>` or `btc:<address>`; only they file the programme's next revision. */
+    author: text("author").notNull(),
+    /** ACCOUNT or BIP137. */
+    proof: text("proof").notNull(),
+    /** Bitcoin signed-message signature over programmeMessage(act: "file"); null for ACCOUNT. */
+    signature: text("signature"),
+    /** The programme revision this programme started from, when it is a variant. Set on revision 1 only. */
+    forkedFromRevisionId: text("forked_from_revision_id"),
+    recordedAt: recordedAt(),
+  },
+  (t) => [
+    uniqueIndex("law_programme_revisions_programme_revision_key").on(t.programmeId, t.revision),
+    index("law_programme_revisions_authority_idx").on(t.authority),
+    check("law_programme_revisions_revision_check", sql`${t.revision} >= 1`),
+    check("law_programme_revisions_proof_check", sql`${t.proof} IN ('ACCOUNT', 'BIP137')`),
+    check(
+      "law_programme_revisions_signature_check",
+      sql`(${t.proof} = 'BIP137') = (${t.signature} IS NOT NULL)`,
+    ),
+    check(
+      "law_programme_revisions_fork_check",
+      sql`${t.forkedFromRevisionId} IS NULL OR ${t.revision} = 1`,
+    ),
+    foreignKey({
+      columns: [t.forkedFromRevisionId],
+      foreignColumns: [t.id],
+      name: "law_programme_revisions_forked_from_revision_id_fkey",
+    })
+      .onDelete("restrict")
+      .onUpdate("cascade"),
+  ],
+);
+
 export type LawAmendment = typeof lawAmendments.$inferSelect;
 export type LawAdoption = typeof lawAdoptions.$inferSelect;
 export type LawAmendmentRevision = typeof lawAmendmentRevisions.$inferSelect;
 export type LawAmendmentSupport = typeof lawAmendmentSupports.$inferSelect;
 export type LawAmendmentEvent = typeof lawAmendmentEvents.$inferSelect;
+export type LawProgrammeRevision = typeof lawProgrammeRevisions.$inferSelect;

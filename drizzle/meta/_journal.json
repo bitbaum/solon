@@ -344,6 +344,13 @@
       "when": 1798727803389,
       "tag": "0048_law_adoptions",
       "breakpoints": true
+    },
+    {
+      "idx": 49,
+      "version": "7",
+      "when": 1798731060898,
+      "tag": "0049_law_programmes",
+      "breakpoints": true
     }
   ]
 }

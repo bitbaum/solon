@@ -4,15 +4,20 @@ import { Link } from "@/i18n/navigation";
 import { toLocale } from "@/i18n/routing";
 import AdoptionVariant from "@/components/law/adoption-variant";
 import AdoptionWorkbench, { type OpenQuestion } from "@/components/law/adoption-workbench";
+import Careful from "@/components/law/careful";
+import CheckList from "@/components/law/check-list";
+import ChoiceText from "@/components/law/choice-text";
+import DraftComposer from "@/components/law/draft-composer";
+import ProgrammeBack from "@/components/law/programme-back";
 import TranslationLoader from "@/components/law/translation-loader";
 import OfficialRoutes from "@/components/law/official-routes";
 import Redline from "@/components/law/redline";
 import SupportButton from "@/components/law/support-button";
-import { sidesInOrder } from "@/components/places/both-sides";
 import ShareButton from "@/components/places/share-button";
 import TechnicalDetails from "@/components/ui/technical-details";
 import { auth } from "@/lib/auth";
 import { entryHref } from "@/lib/auth/entry-href";
+import type { ModelCommentary } from "@/lib/config/law/models";
 import { textIn } from "@/lib/config/services/types";
 import { db } from "@/lib/db/client";
 import { holdsLawOf, loadAdoption } from "@/lib/law/adopt/store";
@@ -22,6 +27,11 @@ import { redline, type AmendedProvision } from "@/lib/law/amend/changes";
 import { namesOn } from "@/lib/law/amend/pseudonym";
 import { loadRevision, supportsNow } from "@/lib/law/amend/store";
 import { authorityName, loadAuthorityNames } from "@/lib/law/authority-names";
+import { runChecks } from "@/lib/law/checks/run";
+import { findChoices } from "@/lib/law/models/choices";
+import { composedFrom, readingOf } from "@/lib/law/models/compose";
+import { modelTextOf } from "@/lib/law/models/sync";
+import { programmesHolding } from "@/lib/law/programme/store";
 import { loadActView } from "@/lib/law/view";
 
 export const dynamic = "force-dynamic";
@@ -42,6 +52,8 @@ async function titles(id: string, locale: string) {
   const names = await loadAuthorityNames(locale);
   return {
     adoption,
+    // A model text: a template, or the empty act a law written from nothing starts from.
+    modelText: await modelTextOf(db, adoption.actId),
     act: act?.title ?? act?.systematicNumber ?? adoption.actId,
     kind: act?.kind ?? "other",
     model: authorityName(names, adoption.authority),
@@ -55,7 +67,11 @@ export async function generateMetadata({ params }: { params: Params }) {
   const t = await getTranslations({ locale, namespace: "Adopt" });
   const found = await titles(id, locale);
   return {
-    title: found ? t("draft.title", { act: found.act, place: found.place }) : t("metaTitle"),
+    title: !found
+      ? t("metaTitle")
+      : found.modelText
+        ? found.adoption.revisions.at(-1)!.title
+        : t("draft.title", { act: found.act, place: found.place }),
   };
 }
 
@@ -104,23 +120,29 @@ export default async function AdoptionPage({
   searchParams,
 }: {
   params: Params;
-  searchParams: Promise<{ translated?: string }>;
+  searchParams: Promise<{ translated?: string; programme?: string }>;
 }) {
   const { locale: raw, id } = await params;
-  const wantsTranslation = (await searchParams).translated === "1";
+  const query = await searchParams;
+  const wantsTranslation = query.translated === "1";
+  const fromProgramme = query.programme && UUID.test(query.programme) ? query.programme : undefined;
   const locale = toLocale(raw);
   setRequestLocale(locale);
   const found = await titles(id, locale);
   if (!found) notFound();
-  const { adoption, act, model, place } = found;
+  const { adoption, act, model, place, modelText } = found;
+  const tr = await getTranslations({ locale, namespace: "Reform" });
   const target = adoption.adoptedFor.authority;
   const t = await getTranslations({ locale, namespace: "Adopt" });
   const ta = await getTranslations({ locale, namespace: "Amend.amendment" });
-  const tp = await getTranslations({ locale, namespace: "Places.serving" });
   const format = await getFormatter({ locale });
   const latest = adoption.revisions.at(-1)!;
   const here = `/law/adoptions/${adoption.id}`;
-  const signInHref = entryHref("sign-in", locale, here);
+  const signInHref = entryHref(
+    "sign-in",
+    locale,
+    fromProgramme ? `${here}?programme=${fromProgramme}` : here,
+  );
 
   const session = await auth().catch(() => null);
   const me = session ? ({ via: "account", actorId: session.actorId } as const) : null;
@@ -128,11 +150,26 @@ export default async function AdoptionPage({
   const supports = me ? await supportsNow(db, latest.id, adoption.id, me) : false;
 
   const changed = adoption.amended.filter((p) => p.status !== "unchanged");
+  // The reform programmes that hold this draft; the author's own take each revision saved here.
+  const holding = await programmesHolding(db, adoption.id);
+  const mine = me
+    ? holding.filter((p) => namesOn(me, p.id).includes(p.author)).map((p) => p.id)
+    : [];
+  // A draft made from a model text is written, not adapted: its choices, then its words.
+  const composed = modelText ? composedFrom(adoption.amended) : [];
+  const reading = readingOf(composed);
+  const openChoices = findChoices(reading).length;
+  const blank = modelText ? modelText.provisions.length === 0 : false;
+  const commentary: Record<string, ModelCommentary> = Object.fromEntries(
+    (modelText?.provisions ?? []).flatMap((p) => (p.commentary ? [[p.path, p.commentary]] : [])),
+  );
+  const composing = Boolean(modelText) && isAuthor && adoption.standing.state === "current";
+  const checks = await runChecks(db, target, [{ view: adoption }], locale);
   const report = adoption.misfits;
   const byPath = new Map(adoption.amended.flatMap((p) => (p.path ? [[p.path, p] as const] : [])));
   // The author's questions: every provision of the model that still carries one of its names.
   const questions: OpenQuestion[] =
-    isAuthor && report.checked && adoption.standing.state === "current"
+    isAuthor && !modelText && report.checked && adoption.standing.state === "current"
       ? report.misfits.flatMap((m) => {
           const p = byPath.get(m.provision);
           if (!p || p.status === "repealed") return [];
@@ -190,24 +227,54 @@ export default async function AdoptionPage({
       <div className="max-w-3xl space-y-10">
         <header className="space-y-5">
           <p className="kicker">{t("draft.kicker", { place })}</p>
-          <h1 className="headline text-4xl sm:text-5xl">{t("draft.title", { act, place })}</h1>
+          <h1 className="headline text-4xl sm:text-5xl">
+            {modelText ? latest.title : t("draft.title", { act, place })}
+          </h1>
           <p className="text-xl leading-snug text-fg-secondary">
-            {t("draft.standing", { changes: changed.length })}{" "}
-            {report.checked
-              ? t("draft.open", { open: report.byTerm.length, model })
-              : t("start.notChecked", { model })}
+            {modelText ? (
+              <>
+                {tr("draft.articles", { count: reading.length })}{" "}
+                {!blank && tr("draft.choices", { open: openChoices })}
+              </>
+            ) : (
+              <>
+                {t("draft.standing", { changes: changed.length })}{" "}
+                {report.checked
+                  ? t("draft.open", { open: report.byTerm.length, model })
+                  : t("start.notChecked", { model })}
+              </>
+            )}
           </p>
+          <ProgrammeBack
+            programmes={holding}
+            wanted={fromProgramme}
+            amendment={adoption.id}
+            locale={locale}
+          />
           <p className="text-sm text-fg-tertiary">
-            {t.rich("draft.meta", {
-              model,
-              revision: latest.revision,
-              date: day(latest.recordedAt),
-              act: (text) => (
-                <Link href={`/law/${adoption.actId}`} className="underline">
-                  {text}
-                </Link>
-              ),
-            })}
+            {modelText
+              ? blank
+                ? tr("draft.metaNew", { revision: latest.revision, date: day(latest.recordedAt) })
+                : tr.rich("draft.metaTemplate", {
+                    name: act,
+                    revision: latest.revision,
+                    date: day(latest.recordedAt),
+                    act: (text) => (
+                      <Link href={`/law/${adoption.actId}`} className="underline">
+                        {text}
+                      </Link>
+                    ),
+                  })
+              : t.rich("draft.meta", {
+                  model,
+                  revision: latest.revision,
+                  date: day(latest.recordedAt),
+                  act: (text) => (
+                    <Link href={`/law/${adoption.actId}`} className="underline">
+                      {text}
+                    </Link>
+                  ),
+                })}
             {parent && (
               <>
                 {" "}
@@ -221,12 +288,23 @@ export default async function AdoptionPage({
               </>
             )}
           </p>
-          {foreign && (
+          {modelText && !blank && (
+            <p className="text-sm text-fg-tertiary" data-template-origin>
+              {textIn(modelText.author, locale)} {textIn(modelText.funding, locale)}{" "}
+              {textIn(modelText.review, locale)}
+            </p>
+          )}
+          {foreign && !modelText && (
             <p className="text-sm text-fg-secondary">
               {t("read.inLanguage", { language: language(latest.lang) })}{" "}
               <Link href={`/law/${adoption.actId}`} className="underline">
                 {t("read.model", { to: language(locale) })}
               </Link>
+            </p>
+          )}
+          {foreign && modelText && (
+            <p className="text-sm text-fg-secondary">
+              {t("read.inLanguage", { language: language(latest.lang) })}
             </p>
           )}
           {adoption.standing.state !== "current" && (
@@ -251,6 +329,24 @@ export default async function AdoptionPage({
               model={adoption.vocabulary.model}
               target={adoption.vocabulary.target}
               place={place}
+              programmes={mine}
+            />
+          </div>
+        )}
+
+        {composing && (
+          <div className="rounded-surface border border-default bg-surface-base p-5 sm:p-8">
+            <DraftComposer
+              key={latest.id}
+              adoptionId={adoption.id}
+              revision={latest.revision}
+              lang={latest.lang}
+              title={latest.title}
+              rationale={latest.rationale}
+              provisions={composed}
+              saved={latest.changes}
+              commentary={commentary}
+              programmes={mine}
             />
           </div>
         )}
@@ -274,12 +370,12 @@ export default async function AdoptionPage({
             signedIn={Boolean(session)}
             signInHref={signInHref}
             api="/api/v1/law/adoptions"
-            quiet={questions.length > 0}
+            quiet={questions.length > 0 || composing}
           />
           <p className="text-sm text-fg-tertiary">{t("draft.notLaw", { place })}</p>
         </section>
 
-        {report.checked && questions.length === 0 && (
+        {report.checked && !modelText && questions.length === 0 && (
           <section className={section} aria-labelledby="still">
             <h2 id="still" className={h2}>
               {t("still.title")}
@@ -309,71 +405,107 @@ export default async function AdoptionPage({
           </section>
         )}
 
-        <section className={section} aria-labelledby="changes">
-          <h2 id="changes" className={h2}>
-            {t("changes.title")}
+        {modelText && !composing && (
+          <section className={section} aria-labelledby="text">
+            <h2 id="text" className={h2}>
+              {tr("draft.textTitle")}
+            </h2>
+            {reading.length === 0 ? (
+              <p className="text-fg-secondary">{tr("draft.noText")}</p>
+            ) : (
+              <ol className="divide-y divide-subtle border-y border-subtle">
+                {reading.map((p) => (
+                  <li key={p.id} className="space-y-2 py-4">
+                    <h3 className="font-medium text-fg-primary">{p.heading}</h3>
+                    <ChoiceText text={p.text} className="leading-relaxed text-fg-secondary" />
+                  </li>
+                ))}
+              </ol>
+            )}
+            {openChoices > 0 && <p className="text-sm text-fg-tertiary">{tr("draft.openNote")}</p>}
+          </section>
+        )}
+
+        <section className={section} aria-labelledby="checks">
+          <h2 id="checks" className={h2}>
+            {tr("checks.title")}
           </h2>
-          {changed.length === 0 ? (
-            <p className="text-fg-secondary">{t("changes.none")}</p>
-          ) : (
-            <>
-              {foreign && (
-                <div className="space-y-3">
-                  {translation && (
-                    <p className="text-sm text-fg-secondary">
-                      {t("read.note", { to: language(locale), from: language(latest.lang) })}
-                    </p>
-                  )}
-                  <Link
-                    href={translation ? here : `${here}?translated=1#changes`}
-                    className="inline-flex min-h-11 items-center text-fg-primary underline"
-                  >
-                    {translation
-                      ? t("read.hide", { from: language(latest.lang) })
-                      : t("read.show", { to: language(locale) })}
-                  </Link>
-                  {translation && !translation.complete && (
-                    <div>
-                      <TranslationLoader
-                        act={adoption.actId}
-                        page={1}
-                        to={locale}
-                        draft={adoption.id}
-                        labels={{
-                          translate: t("read.translate", { to: language(locale) }),
-                          translating: t("read.translating"),
-                          failed: t("read.failed", { from: language(latest.lang) }),
-                        }}
-                      />
-                    </div>
-                  )}
-                </div>
-              )}
-              {changed.slice(0, SHOWN).map((p, i) => (
-                <ChangeCard
-                  key={`${p.path ?? "new"}-${i}`}
-                  p={p}
-                  label={ta(p.status as "replaced" | "repealed" | "inserted")}
-                  translated={inReaderLanguage(p)}
-                />
-              ))}
-              {changed.length > SHOWN && (
-                <details className="space-y-5">
-                  <summary className="min-h-11 cursor-pointer py-3 font-medium text-fg-primary underline">
-                    {t("changes.more", { count: changed.length })}
-                  </summary>
-                  {changed.slice(SHOWN).map((p, i) => (
-                    <ChangeCard
-                      key={`${p.path ?? "new"}-more-${i}`}
-                      p={p}
-                      label={ta(p.status as "replaced" | "repealed" | "inserted")}
-                    />
-                  ))}
-                </details>
-              )}
-            </>
-          )}
+          <CheckList
+            results={checks.results}
+            titles={checks.titles}
+            place={place}
+            locale={locale}
+          />
+          <p className="text-sm text-fg-tertiary">{tr("checks.note")}</p>
         </section>
+
+        {!modelText && (
+          <section className={section} aria-labelledby="changes">
+            <h2 id="changes" className={h2}>
+              {t("changes.title")}
+            </h2>
+            {changed.length === 0 ? (
+              <p className="text-fg-secondary">{t("changes.none")}</p>
+            ) : (
+              <>
+                {foreign && (
+                  <div className="space-y-3">
+                    {translation && (
+                      <p className="text-sm text-fg-secondary">
+                        {t("read.note", { to: language(locale), from: language(latest.lang) })}
+                      </p>
+                    )}
+                    <Link
+                      href={translation ? here : `${here}?translated=1#changes`}
+                      className="inline-flex min-h-11 items-center text-fg-primary underline"
+                    >
+                      {translation
+                        ? t("read.hide", { from: language(latest.lang) })
+                        : t("read.show", { to: language(locale) })}
+                    </Link>
+                    {translation && !translation.complete && (
+                      <div>
+                        <TranslationLoader
+                          act={adoption.actId}
+                          page={1}
+                          to={locale}
+                          draft={adoption.id}
+                          labels={{
+                            translate: t("read.translate", { to: language(locale) }),
+                            translating: t("read.translating"),
+                            failed: t("read.failed", { from: language(latest.lang) }),
+                          }}
+                        />
+                      </div>
+                    )}
+                  </div>
+                )}
+                {changed.slice(0, SHOWN).map((p, i) => (
+                  <ChangeCard
+                    key={`${p.path ?? "new"}-${i}`}
+                    p={p}
+                    label={ta(p.status as "replaced" | "repealed" | "inserted")}
+                    translated={inReaderLanguage(p)}
+                  />
+                ))}
+                {changed.length > SHOWN && (
+                  <details className="space-y-5">
+                    <summary className="min-h-11 cursor-pointer py-3 font-medium text-fg-primary underline">
+                      {t("changes.more", { count: changed.length })}
+                    </summary>
+                    {changed.slice(SHOWN).map((p, i) => (
+                      <ChangeCard
+                        key={`${p.path ?? "new"}-more-${i}`}
+                        p={p}
+                        label={ta(p.status as "replaced" | "repealed" | "inserted")}
+                      />
+                    ))}
+                  </details>
+                )}
+              </>
+            )}
+          </section>
+        )}
 
         <section className={section} aria-labelledby="beside">
           <h2 id="beside" className={h2}>
@@ -406,34 +538,7 @@ export default async function AdoptionPage({
           <h2 id="route" className={h2}>
             {t("route.title", { place })}
           </h2>
-          {care && (
-            <div className="space-y-4 rounded-surface border border-strong p-5 sm:p-6" data-careful>
-              <h3 className="headline text-xl">{tp("careful")}</h3>
-              <p className="text-fg-primary">{tp("carefulText")}</p>
-              {sidesInOrder(care, locale).map((side) => (
-                <div key={side.key} className="space-y-2 text-sm">
-                  <div className="font-semibold text-fg-primary">{textIn(side.name, locale)}</div>
-                  {side.risks.map((risk) => (
-                    <div key={risk.text.en} className="space-y-1">
-                      <p className="text-fg-secondary">{textIn(risk.text, locale)}</p>
-                      <p className="flex flex-wrap gap-x-4 text-xs text-fg-tertiary">
-                        {risk.sources.map((source) => (
-                          <a
-                            key={source.url}
-                            href={source.url}
-                            className="inline-flex min-h-8 items-center underline"
-                            rel="noopener noreferrer"
-                          >
-                            {source.title}
-                          </a>
-                        ))}
-                      </p>
-                    </div>
-                  ))}
-                </div>
-              ))}
-            </div>
-          )}
+          {care && <Careful care={care} locale={locale} />}
           {adoption.routes.length > 0 ? (
             <OfficialRoutes routes={adoption.routes} locale={locale} heading={false} />
           ) : (
@@ -455,7 +560,7 @@ export default async function AdoptionPage({
               signedIn={Boolean(session)}
               signInHref={signInHref}
             />
-            <ShareButton title={t("draft.title", { act, place })} />
+            <ShareButton title={modelText ? latest.title : t("draft.title", { act, place })} />
           </div>
           <TechnicalDetails summary={ta("revisions")}>
             <ol className="space-y-3">

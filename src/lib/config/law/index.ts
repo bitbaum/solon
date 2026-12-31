@@ -113,6 +113,12 @@ export interface LawAuthority {
   members?: readonly string[];
   /** The notice the publisher's terms ask a reuser to show beside the text, verbatim. */
   attribution?: string;
+  /**
+   * Publishes model texts, not law: templates anybody may start a draft from, and an empty act for
+   * a law written from nothing (src/lib/config/law/models). None of its acts is in force anywhere,
+   * a draft is never proposed *for* it, and every page of its acts says who wrote the text.
+   */
+  models?: true;
 }
 
 /** The notice the Open Government Licence v3.0 asks a reuser to show (its "Attribution" condition). */
@@ -123,6 +129,22 @@ const UKLEG_ATTRIBUTION =
 export const LISTED_AUTHORITIES: readonly LawAuthority[] = [
   { key: "ch", label: "Confederation", place: { scheme: "iso_3166_1", value: "CH" } },
   { key: "intercantonal", label: "Intercantonal", place: null },
+  // No place: the texts are templates, written to be adapted (src/lib/config/law/models).
+  {
+    key: "models",
+    label: "Model texts",
+    names: {
+      de: "Mustertexte",
+      fr: "Textes modèles",
+      it: "Testi modello",
+      ru: "Типовые тексты",
+      zh: "示范文本",
+      ja: "モデル条文",
+      ko: "모델 조문",
+    },
+    place: null,
+    models: true,
+  },
   { key: "zh", label: "Zürich", place: { scheme: "bfs_canton", value: "1" } },
   { key: "be", label: "Bern", place: { scheme: "bfs_canton", value: "2" } },
   { key: "lu", label: "Luzern", place: { scheme: "bfs_canton", value: "3" } },
