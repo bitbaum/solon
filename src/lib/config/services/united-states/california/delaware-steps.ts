@@ -78,9 +78,16 @@ const CA_REGISTER = (kind: "corporation" | "llc"): MoveStep => ({
       : "Form LLC-5.",
   ),
   who: en("The company."),
-  fee: NOT_CHECKED,
+  fee: en(kind === "corporation" ? "$100." : "$70."),
   deadline: NOT_CHECKED,
-  links: [CA_FORMS],
+  links: [
+    link(
+      "California: registering a company from another state",
+      kind === "corporation"
+        ? `${SOS}/forms/corporations-foreign-out-state-or-out-country`
+        : `${SOS}/forms/limited-liability-companies-foreign-out-state-or-out-country`,
+    ),
+  ],
 });
 
 const CA_STATEMENT = (kind: "corporation" | "llc"): MoveStep => ({

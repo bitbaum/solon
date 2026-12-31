@@ -136,7 +136,6 @@ export const TO_DELAWARE: Move = {
       "Whether California applies parts of its own company law to a Delaware corporation based here (Corporations Code § 2115). Worth checking before you move.",
     ),
     en("The California vote a conversion needs."),
-    en("California's fees for registering an out-of-state company."),
     en("How long Delaware and California take."),
     en("Federal tax effects of moving."),
   ],

@@ -53,6 +53,8 @@ export function certificate(kind: CertificateKind, input: CertificateInput): Pap
   const v = Object.fromEntries(
     Object.entries(input).map(([k, value]) => [k, value.trim().replace(/\s+/g, " ")]),
   ) as unknown as CertificateInput;
+  // "Example Inc." ends the sentence itself.
+  const named = `${v.name}${v.name.endsWith(".") ? "" : "."}`;
   const office = `The address of the registered office in the State of Delaware is ${v.agentAddress}. The name of the registered agent at that address is ${v.agent}.`;
   if (kind === "llc")
     return {
@@ -60,7 +62,7 @@ export function certificate(kind: CertificateKind, input: CertificateInput): Pap
       body: [
         {
           kind: "paragraph",
-          text: `FIRST: The name of the limited liability company is ${v.name}.`,
+          text: `FIRST: The name of the limited liability company is ${named}`,
         },
         { kind: "paragraph", text: `SECOND: ${office}` },
       ],
@@ -72,7 +74,7 @@ export function certificate(kind: CertificateKind, input: CertificateInput): Pap
   return {
     title: "CERTIFICATE OF INCORPORATION",
     body: [
-      { kind: "paragraph", text: `FIRST: The name of the corporation is ${v.name}.` },
+      { kind: "paragraph", text: `FIRST: The name of the corporation is ${named}` },
       { kind: "paragraph", text: `SECOND: ${office}` },
       {
         kind: "paragraph",
