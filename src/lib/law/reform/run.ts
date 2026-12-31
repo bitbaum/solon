@@ -42,6 +42,8 @@ const WORDING_TOKENS = 2600;
 export interface SuggestSources {
   /** The languages the place's law is held in, as English names, the most used first. */
   lawLanguages: () => Promise<string[]>;
+  /** The languages other places' law is held in, as English names, the most used first. */
+  otherLanguages: () => Promise<string[]>;
   /** Provisions of the place's own law that carry the plan's words, or the aim's own. */
   here: (plan: SuggestPlan, aim: string) => Promise<ProvisionHit[]>;
   /** Provisions of other places' law, one for each act. */
@@ -77,11 +79,14 @@ export async function runSuggest(input: SuggestInput): Promise<void> {
       .catch(() => null);
 
   emit({ type: "step", step: "plan" });
-  const lawLanguages = await sources.lawLanguages();
+  const [lawLanguages, otherLanguages] = await Promise.all([
+    sources.lawLanguages(),
+    sources.otherLanguages(),
+  ]);
   let plan: SuggestPlan | null = null;
   // Once more, from another model, when the reply is not what was asked for.
   for (const start of [0, 1]) {
-    const reply = await ask(start, planMessages(aim, place, lawLanguages));
+    const reply = await ask(start, planMessages(aim, place, lawLanguages, otherLanguages));
     // Nobody answered: the same models are not asked again, and nothing can be chosen either.
     if (reply === null) return emit({ type: "error" });
     plan = planFrom(reply);

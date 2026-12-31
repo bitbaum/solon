@@ -204,9 +204,13 @@ like a wish.
 
 1. **Words.** The model is asked for the few words the rules would use, in
    the language the place's law is held in (read from the held versions), plus
-   English words for the subject. This is how an aim in one language finds law
-   in another, the same way the wish page and the law assistant do it. If no
-   usable words come back, the aim's own words are searched.
+   English words for the subject, plus words for the subject in up to three
+   other languages that other places' law is held in (also read from the held
+   versions; no language is named in code). This is how an aim in one language
+   finds law in another, the same way the wish page and the law assistant do
+   it. Law elsewhere is searched once for each set of words and the results
+   take turns, so the words of one language do not bury a law written in
+   another. If no usable words come back, the aim's own words are searched.
 2. **Reading.** The existing search (`searchProvisions`) finds provisions of
    the place's acts, provisions of other places' acts (one for each act, never
    a template), and the templates and the empty act held as acts. No model is
@@ -254,7 +258,8 @@ like a wish.
   a number written as a word, pass the guard.
 - Relevance of the search: a provision that uses none of the words found is
   not read, and law of other places is found only where it shares the words
-  in the place's language or in English.
+  in the place's language, in English, or in one of the three most-held
+  other languages.
 - A provision longer than 4,000 characters is suggested without a wording.
 
 The page says each suggestion was written by an AI, may be wrong and is not
