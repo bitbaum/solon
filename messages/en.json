@@ -4716,6 +4716,9 @@
     "days": "Days it took",
     "send": "Send",
     "thanks": "Counted. Thank you.",
-    "emptyTakesBack": "Send both empty to take yours back."
+    "emptyTakesBack": "Send both empty to take yours back.",
+    "elsewhere": "Or do it somewhere else",
+    "notRead": "Fees not read yet. See the official page.",
+    "readOn": "Read on {date}."
   }
 }

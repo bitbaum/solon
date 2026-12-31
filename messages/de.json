@@ -4716,6 +4716,9 @@
     "days": "Dauer in Tagen",
     "send": "Senden",
     "thanks": "Gezählt. Danke.",
-    "emptyTakesBack": "Beide Felder leer senden nimmt Ihre Angabe zurück."
+    "emptyTakesBack": "Beide Felder leer senden nimmt Ihre Angabe zurück.",
+    "elsewhere": "Oder anderswo erledigen",
+    "notRead": "Gebühren noch nicht gelesen. Siehe amtliche Seite.",
+    "readOn": "Gelesen am {date}."
   }
 }

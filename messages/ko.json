@@ -4716,6 +4716,9 @@
     "days": "걸린 일수",
     "send": "보내기",
     "thanks": "반영했습니다. 감사합니다.",
-    "emptyTakesBack": "둘 다 비워 보내면 취소됩니다."
+    "emptyTakesBack": "둘 다 비워 보내면 취소됩니다.",
+    "elsewhere": "또는 다른 곳에서 하기",
+    "notRead": "수수료는 아직 확인하지 않았습니다. 공식 페이지를 보세요.",
+    "readOn": "{date} 확인."
   }
 }

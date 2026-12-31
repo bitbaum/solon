@@ -4716,6 +4716,9 @@
     "days": "用了多少天",
     "send": "发送",
     "thanks": "已记录，谢谢。",
-    "emptyTakesBack": "两项留空发送即可撤回。"
+    "emptyTakesBack": "两项留空发送即可撤回。",
+    "elsewhere": "或者在别处办理",
+    "notRead": "费用尚未查阅，请看官方页面。",
+    "readOn": "查阅日期：{date}。"
   }
 }

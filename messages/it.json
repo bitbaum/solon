@@ -4716,6 +4716,9 @@
     "days": "Giorni impiegati",
     "send": "Invia",
     "thanks": "Contato. Grazie.",
-    "emptyTakesBack": "Inviando entrambi vuoti si ritira la risposta."
+    "emptyTakesBack": "Inviando entrambi vuoti si ritira la risposta.",
+    "elsewhere": "Oppure farlo altrove",
+    "notRead": "Costi non ancora letti. Veda la pagina ufficiale.",
+    "readOn": "Letto il {date}."
   }
 }

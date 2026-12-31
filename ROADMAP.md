@@ -105,6 +105,7 @@ authority that decides, and the record says so.
 - [x] Where nobody is found, a person says they need it or offers it {#say-what-you-need}
 - [x] The Ask button on a town's pages knows the town's authorities {#assistant-knows-the-town}
 - [x] Two towns side by side, with residents' cost and waiting time, answered by the assistant too {#compare-towns}
+- [x] Do it elsewhere: what a move to another jurisdiction changes and what stays {#elsewhere}
 - [x] San Francisco, with California and the United States: a new place is content, not code {#san-francisco}
 - [ ] A person's situation (status, work, age, money), kept on their device, shapes what they are shown {#my-situation}
 - [ ] Show what a town needs most to those who could provide it, and tell the people who asked when somebody does {#needs-met}
