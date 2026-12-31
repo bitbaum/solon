@@ -6,6 +6,13 @@ one to read for the detail. Fixes get the same weight as features.
 
 ## 2026-12-31
 
+- **Start a reform for a place:** say in one sentence what should change, and one page holds every draft for it:
+  changes to laws the place has, laws of other places adapted to it, a law started from a template, a law written from
+  nothing. Five checks read each draft and say passed, open or not checked, with what they found and its source; none
+  says a draft is lawful or wise. People support all of it with one tap, and the page says what that number counts
+  and what each draft's own number counts. Anyone can make their own variant. One template is there to begin with,
+  on trial permits for new services; its page says it was written with an AI model, that nobody paid for it and that
+  no lawyer has read it. A programme is drafts people propose, never law. {#reform-programme}
 - **Use a law as a model for another place:** on any law Solon holds, one button takes its text word for word and
   proposes it for the place you choose. Solon lists what the text names that the other place may not
   have, and you decide once per name: other words everywhere, remove, or keep. Readers in another language can have
