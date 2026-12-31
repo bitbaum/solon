@@ -17,7 +17,7 @@
  * (`pnpm run places:sync-config`, `--check` in CI).
  */
 import { createHash } from "node:crypto";
-import { and, eq, isNull, ne } from "drizzle-orm";
+import { and, eq, isNull, ne, sql } from "drizzle-orm";
 import type { PlacesConfig } from "@/lib/config/places/schema";
 import type { Database, Tx } from "@/lib/db/client";
 import {
@@ -32,6 +32,7 @@ import {
   placeLevels,
   placeMetrics,
 } from "@/lib/db/places-schema";
+import { rowsOf } from "@/lib/db/rows";
 import type { MetricValueType } from "./vocabulary";
 
 /** The registry rows config implies, or the database holds. */
@@ -211,7 +212,23 @@ async function readReferences(db: Executor): Promise<ReferencedKeys> {
   const levelRows = await db
     .selectDistinct({ pack: jurisdictions.countryPack, level: jurisdictions.levelKey })
     .from(jurisdictions);
-  const metricRows = await db.selectDistinct({ key: facts.metricKey }).from(facts);
+  const metricRows = [
+    ...(await db.selectDistinct({ key: facts.metricKey }).from(facts)),
+    // The metrics flows are counted in, a step at a time along the index that leads with the
+    // metric: a handful of lookups however many flows there are, where DISTINCT reads them all.
+    ...rowsOf<{ key: string }>(
+      await db.execute(sql`
+        WITH RECURSIVE used AS (
+          (SELECT metric_key FROM flows WHERE superseded_at IS NULL ORDER BY metric_key LIMIT 1)
+          UNION ALL
+          SELECT (SELECT f.metric_key FROM flows f
+                  WHERE f.superseded_at IS NULL AND f.metric_key > used.metric_key
+                  ORDER BY f.metric_key LIMIT 1)
+          FROM used WHERE used.metric_key IS NOT NULL
+        )
+        SELECT metric_key AS key FROM used WHERE metric_key IS NOT NULL`),
+    ),
+  ];
   const schemeRows = await db
     .selectDistinct({ key: jurisdictionIdentifiers.scheme })
     .from(jurisdictionIdentifiers);

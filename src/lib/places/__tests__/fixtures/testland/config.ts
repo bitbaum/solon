@@ -57,7 +57,7 @@ export const TESTLAND_PACK = {
     { key: "guild", parent: null, overlaps: "parish", names: { en: "Guild", de: "Zunft" } },
   ],
   identifierSchemes: ["testland_register", "testland_hamlet"],
-  sources: ["testland-register"],
+  sources: ["testland-register", "testland-moves"],
   instrumentKinds: ["testland_moot", "testland_toll"],
   taxModel: TESTLAND_TAX,
   taxLabels: {
@@ -107,6 +107,22 @@ export const TESTLAND_METRICS = [
     unit: "ratio",
     plausible: { min: 0, max: 5 },
   },
+  // What moves between two Testland places, as its toll houses count it.
+  {
+    key: "test.moved.people",
+    label: { en: "People who moved, by the toll houses' count" },
+    valueType: "number",
+    unit: "count",
+    plausible: { min: 0, max: 1_000_000 },
+    flow: { counts: "people" },
+  },
+  {
+    key: "test.moved.income",
+    label: { en: "Income of those who moved" },
+    valueType: "number",
+    unit: "currency",
+    flow: { counts: "income", earnedBefore: 1 },
+  },
 ] satisfies MetricInput[];
 
 export const TESTLAND_INSTRUMENT_KINDS = [
@@ -146,6 +162,23 @@ export const TESTLAND_SOURCES = [
     dataset: "Register of places and rates",
     homepage: "https://register.testland.invalid/",
     ...FIXTURE_SOURCE,
+    packs: ["testland"],
+  },
+  {
+    key: "testland-moves",
+    publisher: "Testland Toll Houses",
+    dataset: "Who passed from one shire or parish to another, by year",
+    homepage: "https://tolls.testland.invalid/",
+    licence: "CC0-1.0",
+    cadence: "0 3 1 * *",
+    adapter: "packed_flows",
+    options: {
+      place: { scheme: "testland_register" },
+      measures: {
+        people: { metric: "test.moved.people" },
+        income: { metric: "test.moved.income", currency: "XTS" },
+      },
+    },
     packs: ["testland"],
   },
   {

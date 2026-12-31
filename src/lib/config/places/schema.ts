@@ -14,7 +14,12 @@
  */
 import { z } from "zod";
 import { componentRefs, modelProblems, type FactRef, type TaxModel } from "@/lib/tax-model";
-import { LEVEL_COVERAGES, METRIC_UNITS, METRIC_VALUE_TYPES } from "@/lib/places/vocabulary";
+import {
+  FLOW_KINDS,
+  LEVEL_COVERAGES,
+  METRIC_UNITS,
+  METRIC_VALUE_TYPES,
+} from "@/lib/places/vocabulary";
 
 /** A registry key: lower snake case. */
 const registryKey = z.string().regex(/^[a-z][a-z0-9_]*$/, "lower snake case");
@@ -272,6 +277,18 @@ export const metricSchema = z.object({
        * value carried forward (statistics/sanity.ts) does not apply to it.
        */
       fixedByLaw: z.literal(true).optional(),
+    })
+    .optional(),
+  /**
+   * Counted between two places (a `flows` row), not of one (a fact): which kind of
+   * thing moves, so a page offers "people" whoever counted them. An amount of money
+   * may be counted under a later period than the one it was earned in.
+   */
+  flow: z
+    .object({
+      counts: z.enum(FLOW_KINDS),
+      /** Periods from the one an amount was earned in to the one it is counted under. */
+      earnedBefore: z.number().int().min(0).optional(),
     })
     .optional(),
   retired: z.literal(true).optional(),
@@ -558,6 +575,15 @@ export function placesConfigProblems(config: PlacesConfig): string[] {
 /** The source a stored row's key names: by its key, or by one it was recorded under before. */
 export function findSource(config: PlacesConfig, key: string): Source | undefined {
   return config.sources.find((s) => s.key === key || s.formerKeys?.includes(key));
+}
+
+/** The sources that count what moves between places: those whose options name a flow metric. */
+export function flowSources(config: Pick<PlacesConfig, "sources" | "metrics">): Source[] {
+  const keys = config.metrics.filter((m) => m.flow).map((m) => JSON.stringify(m.key));
+  return config.sources.filter((s) => {
+    const options = JSON.stringify(s.options ?? {});
+    return keys.some((key) => options.includes(key));
+  });
 }
 
 /** Parse and cross-check a config, or throw naming every problem. */

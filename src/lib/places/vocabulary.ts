@@ -48,6 +48,21 @@ export const FACT_METHODS = ["imported", "derived", "corrected"] as const;
 export type FactMethod = (typeof FACT_METHODS)[number];
 
 /**
+ * How a flow came to be. A correction names the decision that made it, and a
+ * flow has no column for one yet, so a flow is never `corrected`.
+ */
+export const FLOW_METHODS = ["imported", "derived"] as const satisfies readonly FactMethod[];
+export type FlowMethod = (typeof FLOW_METHODS)[number];
+
+/**
+ * What a flow counts, whoever counts it: the choices a reader has on a place's
+ * moves. A metric names one (config), so another publisher's count of people
+ * is another metric of the same kind.
+ */
+export const FLOW_KINDS = ["people", "households", "income"] as const;
+export type FlowKind = (typeof FLOW_KINDS)[number];
+
+/**
  * How far a publisher stands behind a figure when it says so: an ordinary
  * value, an estimate (or imputed value), a provisional value that will be
  * revised, or a forecast. Anything a publisher does not say is `normal`; its
