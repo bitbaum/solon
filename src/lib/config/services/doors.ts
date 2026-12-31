@@ -322,7 +322,7 @@ export const WANTS: readonly Want[] = [
       "旅券や身分証",
       "여권이나 신분증",
     ),
-    { dealings: ["ch-passport", "li-passport"], matter: "identity" },
+    { dealings: ["passport", "ch-passport", "li-passport"], matter: "identity" },
   ),
   w(
     "papers",

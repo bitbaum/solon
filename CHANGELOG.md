@@ -6,6 +6,8 @@ one to read for the detail. Fixes get the same weight as features.
 
 ## 2026-12-31
 
+- **Zurich's passport was shown as not found** on its own buttons and in the comparison. It is there now.
+
 ### Added
 
 - **Two towns side by side:** what each has for the same wants, what it says it costs and takes, and what residents
