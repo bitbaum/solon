@@ -107,9 +107,10 @@ describe("the assistant", () => {
     expect(tools("california")).toContain("who_moves");
     expect(tools("zurich")).not.toContain("who_moves");
     const result = runGovernmentTool("who_moves", {}, "en", "", governmentOf("california")!);
-    const text = result!.sources.map((s) => s.text).join(" ");
+    const sources = result!.sources ?? [];
+    const text = sources.map((s) => s.text).join(" ");
     expect(text).toContain("364,865 people arrived and 556,782 left");
-    expect(result!.sources[0]!.href).toBe("/government/california/who-moves");
-    expect(result!.sources.every((s) => s.text.length <= 1200)).toBe(true);
+    expect(sources[0]?.href).toBe("/government/california/who-moves");
+    expect(sources.every((s) => s.text.length <= 1200)).toBe(true);
   });
 });
