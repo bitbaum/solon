@@ -4,12 +4,22 @@
  * and the vendored tax model; tests and fixtures are where made-up countries
  * live, so they are not scanned.
  *
+ * And the other way round (docs/design/2026-12-one-graph.md): code outside
+ * Places states no hierarchy, level list or membership of its own.
+ *
  *   pnpm run check:places-literals
  */
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
 import { placesConfig } from "@/lib/config/places";
+import {
+  ONE_HIERARCHY_KEPT,
+  ONE_HIERARCHY_PLACES,
+  ONE_HIERARCHY_ROOTS,
+} from "@/lib/config/places/one-hierarchy";
 import { findLiterals, registryKeys } from "@/lib/places/guards/no-literals";
+import { levelKeysOf } from "@/lib/places/guards/one-hierarchy";
+import { scanOneHierarchy } from "@/lib/places/guards/one-hierarchy-scan";
 
 const ROOTS = [
   "src/lib/places",
@@ -54,4 +64,27 @@ if (problems > 0) {
 }
 console.log(
   `✅ places engine: ${files} files, no country, code or registry key in the code (${keys.size} registry keys checked)`,
+);
+
+const hierarchy = scanOneHierarchy({
+  cwd: process.cwd(),
+  roots: ONE_HIERARCHY_ROOTS,
+  places: ONE_HIERARCHY_PLACES,
+  kept: ONE_HIERARCHY_KEPT,
+  levelKeys: levelKeysOf(placesConfig),
+});
+for (const p of hierarchy.problems) {
+  console.error(`❌ ${p.file}:${p.line} states ${p.claim} of its own: ${p.what}`);
+}
+for (const k of hierarchy.stale) {
+  console.error(`❌ ${k.file} no longer states ${k.claim}: delete its row in ONE_HIERARCHY_KEPT`);
+}
+if (hierarchy.problems.length + hierarchy.stale.length > 0) {
+  console.error(
+    "\nWho sits inside whom, what the levels are called and who is a member of what are stated once, in Places (docs/design/2026-12-one-graph.md). Read it from there, or add a row with the reason to src/lib/config/places/one-hierarchy.ts.",
+  );
+  process.exit(1);
+}
+console.log(
+  `✅ outside places: ${hierarchy.files} files, no hierarchy, level list or membership of their own (${ONE_HIERARCHY_KEPT.length} kept with a reason)`,
 );
