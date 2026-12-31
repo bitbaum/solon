@@ -306,6 +306,11 @@ that can hold value is the thing a vote is about.
 - User-facing copy lives in `messages/<locale>.json` (see "Language" below) —
   never hard-code a sentence on a page.
 - Domain logic belongs in `src/lib/domain/` and stays free of HTTP and UI.
+- A place's bodies (legislature, head of state, government, courts, electoral body, statistics office) are
+  `src/lib/config/bodies/`: one shape, one file per place, each belonging to its place by an identifier. Every
+  address is opened, dated and typed in one file only; a site another module states is read from it. No people:
+  a body's members are a link to its own page. A ministry is a department, not a body. Design:
+  `docs/design/2026-12-bodies.md`.
 - Which decision categories are **humans-only** is each organization's own
   list (`organizations.humans_only_categories`). Every organization starts with
   `AID_DISBURSEMENT`, `MEMBERSHIP`, `SAFETY` and `GOVERNANCE_RULES`
