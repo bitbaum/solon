@@ -16,11 +16,10 @@ const ELECTIONS = [
 ] as const;
 
 const PLAIN: Record<string, string> = { ä: "ae", ö: "oe", ü: "ue", ß: "ss" };
-/** One key for "Muster Jürg", "Jürg Muster" and "Juerg Muster (Jogi)". */
+/** One key for "Muster Jürg" and "Juerg Muster". A name in brackets counts as one more word. */
 export const nameKey = (name: string): string =>
   name
     .toLowerCase()
-    .replace(/\([^)]*\)/g, " ")
     .replace(/[äöüß]/g, (c) => PLAIN[c]!)
     .normalize("NFD")
     .replace(/[^a-z]+/g, " ")
@@ -28,6 +27,20 @@ export const nameKey = (name: string): string =>
     .split(" ")
     .sort()
     .join(" ");
+
+/** The party of the one candidate a name can mean: the same words, or all of the shorter name's in the longer. */
+export function partyOf(name: string, parties: ReadonlyMap<string, string>): string | null {
+  const key = nameKey(name);
+  const same = parties.get(key);
+  if (same) return same;
+  const words = key.split(" ");
+  const fits = [...parties].filter(([other]) => {
+    const theirs = other.split(" ");
+    const [short, long] = words.length < theirs.length ? [words, theirs] : [theirs, words];
+    return short.length > 1 && short.every((w) => long.includes(w));
+  });
+  return fits.length === 1 ? fits[0]![1] : null;
+}
 
 /** Every candidate's party on one election's page: the party's name stands above its candidates. */
 export function partiesOfPage(html: string): Map<string, string> {
@@ -56,8 +69,12 @@ export async function electedFor(
     // A new Landtag opens in March.
     lists.push({ from: `${year}-03-01`, parties: partiesOfPage(page) });
   }
-  return (name, takenAt) =>
-    lists
-      .find((l) => l.from <= takenAt && l.parties.has(nameKey(name)))
-      ?.parties.get(nameKey(name)) ?? null;
+  return (name, takenAt) => {
+    for (const list of lists)
+      if (list.from <= takenAt) {
+        const party = partyOf(name, list.parties);
+        if (party) return party;
+      }
+    return null;
+  };
 }

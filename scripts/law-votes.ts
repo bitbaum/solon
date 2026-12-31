@@ -100,18 +100,22 @@ function matchLaws(finals: RecordedVote[], root: string, first: string) {
   const missed: string[] = [];
   for (const [key, title] of made) {
     const day = finals.filter((v) => v.takenAt.startsWith(passedOn(title)!));
-    if (day.some((v) => names(v.matter, title))) found++;
+    if (day.some((v) => names(`${v.matter} ${v.question}`, title))) found++;
     else if (day.length > 0) (dayOnly++, missed.push(key));
   }
   console.log(
     `${made.size} laws passed since ${since}: ${found} find their vote, ${dayOnly} only the day`,
   );
-  for (const m of missed.slice(0, 60)) {
+  for (const m of missed.slice(0, 45)) {
     console.log(`  no name: ${m}`);
     const day = finals.filter((v) => v.takenAt.startsWith(passedOn(made.get(m)!)!));
     if (process.env.SHOW_LAYOUT)
-      for (const v of day.filter((x) => /gesetz/i.test(x.matter) && !PEOPLE.test(x.matter)))
-        console.log(`      ${v.matter.slice(0, 260)}`);
+      for (const line of new Set(
+        day
+          .filter((x) => /gesetz/i.test(x.matter) && !PEOPLE.test(x.matter))
+          .map((v) => `${v.matter.slice(0, 90)} >> ${v.question.slice(0, 160)}`),
+      ))
+        console.log(`      ${line}`);
   }
 }
 

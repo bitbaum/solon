@@ -93,7 +93,8 @@ export function votesOfRows(lines: readonly string[], record: VoteRecordRef): Vo
 /** A PDF's lines in reading order: pieces of text on one baseline, left to right. */
 export async function pdfLines(bytes: Uint8Array): Promise<string[]> {
   const { getDocumentProxy } = await import("unpdf");
-  const doc = await getDocumentProxy(bytes);
+  // The reader empties the array it is given; the original is still to be stored.
+  const doc = await getDocumentProxy(bytes.slice());
   const lines: string[] = [];
   for (let p = 1; p <= doc.numPages; p++) {
     const { items } = await (await doc.getPage(p)).getTextContent();

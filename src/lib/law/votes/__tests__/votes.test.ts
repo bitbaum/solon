@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { votesOfRows } from "../landtag-li";
-import { nameKey, partiesOfPage } from "../elections-li";
+import { nameKey, partiesOfPage, partyOf } from "../elections-li";
 import { names, passedOn } from "../match";
 import { byGroup } from "../types";
 
@@ -76,7 +76,9 @@ it("reads the party a candidate stood for, under any spelling of the name", () =
     `${flag(0, "Alle")}${flag(1, "AA")}${flag(2, "BB")}<div>AA</div><div>${person("Muster", "Jürg")}</div><div>BB</div><div>${person("Beispiel-Probe", "Anna (Anni)")}</div>`,
   );
   expect(parties.get(nameKey("Juerg Muster"))).toBe("AA");
-  expect(parties.get(nameKey("Beispiel Probe Anna"))).toBe("BB");
+  expect(partyOf("Beispiel Probe Anna", parties)).toBe("BB");
+  expect(partyOf("Beispiel Anni", parties)).toBe("BB");
+  expect(partyOf("Muster Karl", parties)).toBeNull();
 });
 
 describe("the law a vote passed", () => {
