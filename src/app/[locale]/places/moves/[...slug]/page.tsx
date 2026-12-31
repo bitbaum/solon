@@ -1,6 +1,7 @@
 import { cookies } from "next/headers";
 import { notFound, permanentRedirect } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import Disclosure from "@/components/ui/disclosure";
 import MovesView from "@/components/places/moves-view";
 import { getPathname, Link } from "@/i18n/navigation";
 import { toLocale, type Locale } from "@/i18n/routing";
@@ -157,10 +158,10 @@ export default async function PlaceMovesPage({
 
   return (
     <main className="section-shell py-section-tight max-md:pt-4" data-moves>
-      <header className="mb-8 md:mb-12">
+      <header className="mb-5 md:mb-12">
         <h1 className="kicker">{t("title", { place: place.name })}</h1>
       </header>
-      <div className="max-w-5xl space-y-12 md:space-y-16">
+      <div className="max-w-5xl space-y-10 md:space-y-16">
         <MovesView
           place={place.name}
           measures={measures}
@@ -173,20 +174,29 @@ export default async function PlaceMovesPage({
             label: e.title.en,
           }))}
           breaks={breaks}
+          events={(happened?.events ?? []).map((e) => ({
+            year: Number(e.effective.slice(0, 4)),
+            title: e.title.en,
+            href: e.evidence[0]?.url ?? null,
+          }))}
+          eventsNote={happened ? t("eventsNote") : null}
           caveat={caveat}
           convertedNote={t("converted", { currency: wanted })}
         />
 
         {happened && (
-          <section className="max-w-3xl space-y-4" aria-labelledby="moves-events">
-            <h2 id="moves-events" className={heading}>
-              {t("events")}
-            </h2>
-            <p className="text-fg-secondary">{t("eventsNote")}</p>
+          <Disclosure
+            className="max-w-3xl"
+            title={t("allEvents", {
+              count: happened.events.length,
+              from: happened.events[0]!.effective.slice(0, 4),
+              to: happened.events.at(-1)!.effective.slice(0, 4),
+            })}
+          >
             <p lang="en" className="text-sm text-fg-tertiary">
               {happened.rule} {happened.leftOut}
             </p>
-            <ol className="divide-y divide-subtle border-y border-subtle">
+            <ol className="divide-y divide-subtle border-y border-subtle" data-moves-events>
               {happened.events.map((event) => (
                 <li
                   key={event.slug}
@@ -225,7 +235,7 @@ export default async function PlaceMovesPage({
                 </li>
               ))}
             </ol>
-          </section>
+          </Disclosure>
         )}
 
         <section className="max-w-3xl space-y-4" aria-labelledby="moves-limits">
@@ -233,9 +243,9 @@ export default async function PlaceMovesPage({
             {t("limits")}
           </h2>
           {limits.length + breaks.length > 0 && (
-            <ul className="divide-y divide-subtle border-y border-subtle text-fg-secondary">
+            <ul className="divide-y divide-subtle border-y border-subtle text-sm text-fg-secondary sm:text-base">
               {[...limits, ...breaks.map((b) => b.label)].map((line) => (
-                <li key={line} className="py-3">
+                <li key={line} className="py-2.5">
                   {line}
                 </li>
               ))}

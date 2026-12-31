@@ -4,7 +4,8 @@
  * A diverging chart of one thing counted two ways over time: what came in
  * above the baseline, what went out below it on the same scale, and their
  * difference as a line. Quiet ticks on the baseline for dated events; a gap
- * where the publisher began counting differently; and, when `onSelect` is
+ * and a dated dashed line where the publisher began counting differently, with
+ * its note shown for a period chosen after it; and, when `onSelect` is
  * given, the plot is a slider over its periods (drag, tap, arrow keys).
  *
  * Written to move into @bitbaum/chartkit unchanged: it draws with chartkit's
@@ -203,6 +204,10 @@ export function TideChart({
     `${formatX(p.x, locale)}: ${labels.above} ${value(p.above)}, ${labels.below} ${value(p.below)}, ${labels.net} ${signed(p.net)}`;
   const shown = chosen ?? placed.at(-1)!;
   const ticks = timeTicks(x0, x1, 5, locale);
+  // How the chosen period is counted: the latest break at or before it, in the source's words.
+  const inForce = breaks
+    .filter((b) => xPosition(b.x) <= xPosition(shown.x))
+    .sort((p, q) => xPosition(q.x) - xPosition(p.x))[0];
   const marksAt = (p: (typeof placed)[number]) =>
     [...breaks, ...marks].filter((m) => xPosition(m.x) === xPosition(p.x)).map((m) => m.label);
   const edge = (px: number) => (px < 12 ? " ck-at-start" : px > 88 ? " ck-at-end" : "");
@@ -248,12 +253,16 @@ export function TideChart({
                 {tick.label}
               </span>
             ))}
+          <span className="ck-tide-side ck-tide-side-above">{labels.above}</span>
+          <span className="ck-tide-side ck-tide-side-below">{labels.below}</span>
           {[...breakAt].map((i) => (
             <span
               key={`break-${i}`}
               className="ck-tide-break"
               style={{ left: `${(placed[i - 1]!.px + placed[i]!.px) / 2}%` }}
-            />
+            >
+              <span className="ck-tide-break-at">{formatX(placed[i]!.x, locale)}</span>
+            </span>
           ))}
           {shownMarks.map((mark, i) => (
             <span
@@ -331,6 +340,7 @@ export function TideChart({
           </div>
         ))}
       </dl>
+      {inForce && <p className="ck-tide-note">{inForce.label}</p>}
       <figcaption className="ck-chart-caption">{caption}</figcaption>
       {/* A table ignores the width a hidden box is given, so the box is around it. */}
       <div className="ck-sr">

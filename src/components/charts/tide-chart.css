@@ -6,7 +6,7 @@
  */
 .ck-chart-tide {
   --ck-gutter: 3.75rem;
-  --ck-plot-height: 15rem;
+  --ck-plot-height: 17rem;
   /* Room above the plot for the chosen period's label. */
   padding: 1.75rem 0.5rem 0 var(--ck-gutter);
 }
@@ -60,6 +60,42 @@
   border-left: 1px dashed var(--ck-ink-muted);
   opacity: 0.55;
   pointer-events: none;
+}
+/* The year counting changed from, at the head of its line, on the side of the years before. */
+.ck-tide-break-at {
+  position: absolute;
+  top: 0;
+  right: 0.3rem;
+  font-family: var(--ck-font);
+  font-size: var(--ck-label);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: var(--ck-ink-muted);
+  white-space: nowrap;
+}
+/* Which side is which, in words, at the two ends of the scale: a count below the baseline has no sign. */
+.ck-tide-side {
+  position: absolute;
+  left: 0.35rem;
+  font-family: var(--ck-font);
+  font-size: var(--ck-label);
+  line-height: 1;
+  color: var(--ck-ink-muted);
+  pointer-events: none;
+}
+.ck-tide-side-above {
+  top: 0.3rem;
+}
+.ck-tide-side-below {
+  bottom: 0.3rem;
+}
+/* How the chosen period is counted, where that changed. */
+.ck-tide-note {
+  margin: 0.75rem 0 0 calc(-1 * var(--ck-gutter));
+  max-width: 40rem;
+  font-size: var(--ck-label);
+  line-height: 1.45;
+  color: var(--ck-ink-muted);
 }
 /* A dated event: a short tick hanging from the baseline. */
 .ck-tide-mark {

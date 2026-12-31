@@ -33,6 +33,10 @@ export interface MovesViewProps {
   /** Dated events and the years counting changed from; `x` is a year. */
   marks: readonly TideMark[];
   breaks: readonly TideMark[];
+  /** The place's dated events, each with the page it was read on; those of the chosen year are named under the chart. */
+  events: readonly { year: number; title: string; href: string | null }[];
+  /** Said once under them: before or after, never because. */
+  eventsNote: string | null;
   /** The source's largest limit, under the sentence. */
   caveat: string | null;
   /** Said under the chart while amounts are shown converted. */
@@ -48,6 +52,8 @@ export default function MovesView({
   partnersYear,
   marks,
   breaks,
+  events,
+  eventsNote,
   caveat,
   convertedNote,
 }: MovesViewProps) {
@@ -111,8 +117,8 @@ export default function MovesView({
   const amount = "w-20 shrink-0 text-sm tabular-nums text-fg-primary";
 
   return (
-    <div className="space-y-12 md:space-y-16" data-moves-view>
-      <section className="space-y-5">
+    <div className="space-y-10 md:space-y-16" data-moves-view>
+      <section className="space-y-4">
         <p
           key={`${measure.kind}-${year}`}
           aria-live="polite"
@@ -126,7 +132,7 @@ export default function MovesView({
 
       <section className="space-y-5" aria-labelledby="moves-tide">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-          <h2 id="moves-tide" className="headline text-2xl">
+          <h2 id="moves-tide" className="headline text-2xl max-sm:sr-only">
             {t("tide")}
           </h2>
           {measures.length > 1 && (
@@ -198,6 +204,36 @@ export default function MovesView({
                 }).format(value)
           }
         />
+        {events.length > 0 && (
+          <div className="space-y-2 pt-5 text-sm" data-moves-year-events>
+            {events.some((e) => e.year === year) && (
+              <p className="text-fg-secondary">
+                <span className="font-semibold text-fg-primary">
+                  {t("inYear", { year: String(year) })}
+                </span>
+                {events
+                  .filter((e) => e.year === year)
+                  .map((e) => (
+                    <span key={e.title} lang="en" className="block">
+                      {e.href ? (
+                        <a
+                          href={e.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex min-h-11 items-center underline underline-offset-4"
+                        >
+                          {e.title} ↗
+                        </a>
+                      ) : (
+                        e.title
+                      )}
+                    </span>
+                  ))}
+              </p>
+            )}
+            {eventsNote && <p className="max-w-copy text-fg-tertiary">{eventsNote}</p>}
+          </div>
+        )}
       </section>
 
       <section className="space-y-5" aria-labelledby="moves-where" aria-busy={waiting || pending}>
