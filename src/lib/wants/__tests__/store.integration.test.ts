@@ -1,7 +1,9 @@
 /** Needs and offers against a real database. Runs only with INTEGRATION=1. */
 import { randomUUID } from "node:crypto";
+import { eq } from "drizzle-orm";
 import { describe, expect, it } from "vitest";
 import { db } from "@/lib/db/client";
+import { wants } from "@/lib/db/wants-schema";
 import { createProfile, deleteProfile } from "@/lib/people/store";
 import { saidIn, sayNeed, sayOffer, WantError } from "../store";
 
@@ -30,6 +32,8 @@ describe.runIf(process.env.INTEGRATION === "1")("wants", () => {
     await sayOffer(db, offer, DAY);
     expect((await saidIn(db, "vaduz")).staff!.offers).toContainEqual({ name: "Muster", handle });
     await deleteProfile(db, me, id);
+    // Not only hidden from view: the row is gone.
+    expect(await db.select().from(wants).where(eq(wants.who, id))).toEqual([]);
     expect((await saidIn(db, "vaduz")).staff?.offers ?? []).not.toContainEqual({
       name: "Muster",
       handle,

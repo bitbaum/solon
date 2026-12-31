@@ -4,6 +4,14 @@ What changed for the people who use Solon, newest first. Every entry comes
 from a merged pull request in this repository; the number in brackets is the
 one to read for the detail. Fixes get the same weight as features.
 
+## 2026-12-31
+
+### Fixed
+
+- **The Ask button on a town's pages now knows the town.** The chat opened from /zurich or /vaduz had no authorities
+  to read; the question box on the page itself already did. {#assistant-knows-the-town}
+- **Offer under any of your names**, not only the first, and a deleted profile takes its offers with it.
+
 ## 2026-12-29
 
 ### Added

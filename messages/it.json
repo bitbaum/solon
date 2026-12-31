@@ -4699,7 +4699,7 @@
     "needCount": "{count, plural, one {# persona dice di averne bisogno} other {# persone dicono di averne bisogno}}",
     "offer": "Posso farlo io",
     "offerAs": "Lo offro come {name}",
-    "withdraw": "Ritira la mia offerta",
+    "withdrawAs": "Ritira la mia offerta come {name}",
     "offeredBy": "Offerto da:",
     "careful": "Qui chiedere può costarle caro. Legga prima:",
     "kept": "Con un bisogno non si conserva né nome né indirizzo. Un'offerta è pubblica con il profilo scelto.",

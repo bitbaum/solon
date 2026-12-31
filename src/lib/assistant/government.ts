@@ -21,6 +21,7 @@ import {
   eventById,
   eventPath,
   eventsOf,
+  GOVERNMENT_PATH,
   governmentAt,
   levelOf,
   processById,
@@ -338,7 +339,8 @@ const officeSource = (slug: string): KnownSource[] => {
 /** The page the reader is on, from the data it is drawn from; null where it is not a government's. */
 export function governmentPage(path: string, locale: Locale, asked = ""): KnownSource[] | null {
   const government = governmentAt(path);
-  if (!government) return null;
+  // A town's own page lists no dealing: it is read like any other page.
+  if (!government || !path.startsWith(`${GOVERNMENT_PATH}/`)) return null;
   const [kind, id] = path.split("/").slice(3);
   if (!kind) return []; // the page lists everything, and so does the tool
   if (kind === "help") {

@@ -4699,7 +4699,7 @@
     "needCount": "{count, plural, one {# Person braucht das} other {# Personen brauchen das}}",
     "offer": "Das kann ich anbieten",
     "offerAs": "Ich biete das an, als {name}",
-    "withdraw": "Mein Angebot zurücknehmen",
+    "withdrawAs": "Mein Angebot als {name} zurücknehmen",
     "offeredBy": "Angeboten von:",
     "careful": "Fragen kann Sie hier etwas kosten. Lesen Sie zuerst:",
     "kept": "Zu einem Bedarf speichern wir weder Namen noch Adresse. Ein Angebot ist unter dem gewählten Profil öffentlich.",

@@ -97,6 +97,8 @@ describe("who decides what", () => {
 describe("whose authorities a question is about", () => {
   it.each([
     ["/government/zurich", "I need a passport", "zurich"],
+    ["/zurich", "I want to open a café", "zurich"],
+    ["/vaduz/for/home", "the rubbish is not collected", "vaduz"],
     ["/government/canton-zurich", "Anmeldung in Zürich", "canton-zurich"],
     ["/government/switzerland", "I live in Zürich and want a dog", "zurich"],
     ["/government/zurich", "how do I move to Vaduz", "vaduz"],

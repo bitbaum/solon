@@ -38,6 +38,7 @@ import { firstToAnswer } from "@/lib/chat/first-to-answer";
 import { chainFor, modelChoiceFields } from "@/lib/chat/model-choice";
 import { checkAssistantRequest, clientIp, toHeaders } from "@/lib/chat/rate-limit";
 import { placesConfig } from "@/lib/config/places";
+import { townOf } from "@/lib/config/places/towns";
 import { db } from "@/lib/db/client";
 import { withDeadline } from "@/lib/law/ask/guard";
 import { gather, writeReport } from "@/lib/statistics/research";
@@ -120,7 +121,8 @@ export async function POST(req: Request) {
   /** A place two authorities claim, where what each offers is written out. */
   const serving = servingAt(page.path);
   const danger = government ? urgent(question, locale, government) : [];
-  const onMainPage = at !== null && page.path === placePath(at);
+  const onMainPage =
+    at !== null && (page.path === placePath(at) || townOf(page.path.slice(1)) !== null);
   /** Who helps beside the authorities, where the reader's words ask for it. */
   const help = here ? helpCards(question, locale, here) : [];
   const pictures = attachments.flatMap((a) => (a.kind === "image" ? [a] : []));
