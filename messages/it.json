@@ -4704,6 +4704,18 @@
     "careful": "Qui chiedere può costarle caro. Legga prima:",
     "kept": "Con un bisogno non si conserva né nome né indirizzo. Un'offerta è pubblica con il profilo scelto.",
     "slow": "Troppo tutto insieme. Riprovi tra qualche minuto.",
-    "failed": "Non ha funzionato. Riprovi."
+    "failed": "Non ha funzionato. Riprovi.",
+    "compare": "Confronta",
+    "compareTitle": "{a} e {b}",
+    "compareLead": "Le stesse cose in due comuni: quanto dicono di costare e durare, e cosa hanno visto gli abitanti.",
+    "compareWith": "Confronta con {town}",
+    "residents": "{count, plural, one {# abitante dice:} other {# abitanti dicono, nel mezzo:}}",
+    "daysSaid": "{count, plural, one {# giorno.} other {# giorni.}}",
+    "tell": "Quanto le è costato?",
+    "cost": "Costo ({currency})",
+    "days": "Giorni impiegati",
+    "send": "Invia",
+    "thanks": "Contato. Grazie.",
+    "emptyTakesBack": "Inviando entrambi vuoti si ritira la risposta."
   }
 }

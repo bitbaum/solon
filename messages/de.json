@@ -4704,6 +4704,18 @@
     "careful": "Fragen kann Sie hier etwas kosten. Lesen Sie zuerst:",
     "kept": "Zu einem Bedarf speichern wir weder Namen noch Adresse. Ein Angebot ist unter dem gewählten Profil öffentlich.",
     "slow": "Zu viel auf einmal. Versuchen Sie es in ein paar Minuten.",
-    "failed": "Das hat nicht geklappt. Versuchen Sie es noch einmal."
+    "failed": "Das hat nicht geklappt. Versuchen Sie es noch einmal.",
+    "compare": "Vergleichen",
+    "compareTitle": "{a} und {b}",
+    "compareLead": "Dieselben Dinge in zwei Gemeinden: was sie laut ihnen kosten und dauern, und was Einwohner erlebt haben.",
+    "compareWith": "Mit {town} vergleichen",
+    "residents": "{count, plural, one {# Person von hier sagt:} other {# Leute von hier sagen, im Mittel:}}",
+    "daysSaid": "{count, plural, one {# Tag.} other {# Tage.}}",
+    "tell": "Was hat es Sie gekostet?",
+    "cost": "Kosten ({currency})",
+    "days": "Dauer in Tagen",
+    "send": "Senden",
+    "thanks": "Gezählt. Danke.",
+    "emptyTakesBack": "Beide Felder leer senden nimmt Ihre Angabe zurück."
   }
 }

@@ -6,6 +6,11 @@ one to read for the detail. Fixes get the same weight as features.
 
 ## 2026-12-31
 
+### Added
+
+- **Two towns side by side:** what each has for the same wants, what it says it costs and takes, and what residents
+  found it cost and how long it took. The assistant answers comparisons from it. {#compare-towns}
+
 ### Fixed
 
 - **The Ask button on a town's pages now knows the town.** The chat opened from /zurich or /vaduz had no authorities
