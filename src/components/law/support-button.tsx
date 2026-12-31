@@ -10,6 +10,10 @@ interface SupportButtonProps {
   supports: boolean;
   signedIn: boolean;
   signInHref: string;
+  /** Where support is recorded: the amendment API, or the one for drafts made from a model. */
+  api?: string;
+  /** Where another action is the page's main one: the same button, without the accent. */
+  quiet?: boolean;
 }
 
 /**
@@ -29,7 +33,7 @@ export default function SupportButton(props: SupportButtonProps) {
       <a
         href={props.signInHref}
         rel="nofollow"
-        className="btn-primary inline-flex w-full justify-center sm:w-auto"
+        className={`${props.quiet ? "btn-secondary min-h-12" : "btn-primary"} inline-flex w-full justify-center sm:w-auto`}
       >
         {t("signInToSupport")}
       </a>
@@ -40,7 +44,8 @@ export default function SupportButton(props: SupportButtonProps) {
     setBusy(true);
     setError(null);
     try {
-      const res = await fetch(`/api/v1/law/amendments/${props.amendmentId}/support`, {
+      const api = props.api ?? "/api/v1/law/amendments";
+      const res = await fetch(`${api}/${props.amendmentId}/support`, {
         method: "POST",
         headers: { "content-type": "application/json" },
         body: JSON.stringify({ revision: props.revision, kind: supports ? "withdraw" : "support" }),
@@ -66,7 +71,7 @@ export default function SupportButton(props: SupportButtonProps) {
         type="button"
         onClick={act}
         disabled={busy}
-        className={`${supports ? "btn-frame" : "btn-primary"} w-full sm:w-auto`}
+        className={`${supports ? "btn-frame" : props.quiet ? "btn-secondary min-h-12" : "btn-primary"} w-full sm:w-auto`}
       >
         {supports ? t("withdrawButton") : t("supportButton")}
       </button>

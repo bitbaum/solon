@@ -2499,6 +2499,163 @@
       "neutral": "Solon takes no side on the proposal. The support it counts is evidence that people want the change, not signatures under the law."
     }
   },
+  "Adopt": {
+    "action": "Use as a model for another place",
+    "metaTitle": "A law as a model",
+    "kicker": "A law as a model",
+    "pick": {
+      "title": "Which place is it for?",
+      "lead": "You are taking “{act}” as a model. Pick the place you want to propose it for. Nothing changes in the law it comes from ({model}).",
+      "label": "The place the draft is for",
+      "finding": "Looking up whose law applies there …",
+      "none": "No law-making authority is known for that place yet. Try the region or the country around it.",
+      "same": "This act is already the law of {place}. To change it, open the act and propose a change.",
+      "nearest": "{picked} makes no law of its own that is held here, so the draft would be for {place}.",
+      "continue": "Continue with {place}",
+      "failed": "That did not work. Please try again.",
+      "back": "Back to “{act}”"
+    },
+    "start": {
+      "title": "{act}, as a model for {place}",
+      "provisions": "{count, plural, one {# provision} other {# provisions}}, word for word as published ({model}).",
+      "misfits": "{count, plural, =0 {No provision names} one {# provision names} other {# provisions name}} something the model’s place ({model}) has and {place} may not.",
+      "namesList": "Among them: {names}.",
+      "notChecked": "The text has not been checked for names that belong to the model’s place ({model}): none are recorded for it yet. Every provision can still be adapted by hand.",
+      "placesOnly": "Only place names were looked for. The offices and institutions of the model’s place ({model}) are not recorded yet.",
+      "targetUnknown": "What {place} calls its own offices is not recorded yet, so every name is shown as it stands.",
+      "yours": "Nothing is changed for you. You go through them one at a time and decide: other words, remove the provision, or keep it.",
+      "replaces": "It would take the place of",
+      "replacesNone": "No act named",
+      "begin": "Start the draft",
+      "beginning": "Starting …",
+      "signIn": "Sign in to start the draft",
+      "public": "The draft is public from the start, under a name made for this draft only.",
+      "failed": "The draft could not be started: {reason}",
+      "defaultTitle": "{act}, adapted for {place}",
+      "otherPlace": "Choose another place"
+    },
+    "draft": {
+      "kicker": "Draft for {place}",
+      "title": "{act}, adapted for {place}",
+      "standing": "{changes, plural, =0 {No change from the model yet.} one {# change from the model.} other {# changes from the model.}}",
+      "open": "{open, plural, =0 {No name} one {# name} other {# names}} of the model’s place ({model}) still open.",
+      "meta": "Model: <act>the law as published ({model})</act> · revision {revision}, {date}.",
+      "variantOf": "A variant of <link>another draft</link>.",
+      "outdated": "The model has changed since this draft was written ({model}). The draft shows the text it was written for.",
+      "notLaw": "This is a draft that people propose. It is not law in {place} or anywhere. Support here shows that people want it; the official route says what it takes."
+    },
+    "read": {
+      "inLanguage": "This draft is written in {language}. What people support is the {language} text.",
+      "show": "Show the changes in {to}",
+      "hide": "Show only the {from} text",
+      "machine": "Machine translation into {to}",
+      "note": "A machine translated the changes into {to}. It can be wrong; the {from} text is what counts.",
+      "translate": "Translate the changes into {to}",
+      "translating": "Translating …",
+      "failed": "A translation is not available just now. The {from} text stays.",
+      "model": "Read the model in {to}"
+    },
+    "work": {
+      "title": "Open questions",
+      "step": "{at} of {total}",
+      "previous": "Previous question",
+      "next": "Next question",
+      "nameThere": "“{name}”: {place} has “{there}”",
+      "nameThereLang": "“{name}”: {place} has “{there}” ({language})",
+      "nameNone": "{names}: nothing recorded for {place}",
+      "replace": "Other words",
+      "remove": "Remove",
+      "keep": "Keep",
+      "editLabel": "The provision in your words",
+      "suggest": "Suggest a wording",
+      "suggesting": "Asking …",
+      "suggested": "This wording was suggested by an AI model. Read every word before you take it, and change what is wrong.",
+      "suggestStill": "It still names: {names}.",
+      "suggestFailed": "No suggestion could be made just now. You can write it yourself.",
+      "use": "Take this wording",
+      "back": "Back",
+      "unchanged": "Change at least one word, or go back and choose Keep.",
+      "decided": {
+        "replace": "New wording",
+        "repeal": "Removed",
+        "keep": "Kept as it is"
+      },
+      "undo": "Undo",
+      "done": "You have been through every one.",
+      "pending": "{count, plural, one {# decision is not saved yet.} other {# decisions are not saved yet.}}",
+      "save": "Save as revision {revision}",
+      "saving": "Saving …",
+      "saveFailed": "It could not be saved: {reason}",
+      "keptNote": "A kept provision is not a change. It stays counted as open."
+    },
+    "terms": {
+      "open": "{count, plural, =0 {Every name is decided.} one {# name still open.} other {# names still open.}}",
+      "lead": "Decide once for each name, wherever the text uses it.",
+      "rowDone": "decided",
+      "rowKept": "kept",
+      "has": "{place} has “{there}” for it.",
+      "hasLang": "{place} has “{there}” for it ({language}).",
+      "hasNone": "Nothing is recorded that {place} has for it.",
+      "names": "{count, plural, =0 {No provision names it now.} one {# provision names it.} other {# provisions name it.}}",
+      "replaceAll": "Other words everywhere",
+      "removeAll": "Remove these provisions",
+      "withLabel": "Write this instead",
+      "willChange": "{count, plural, one {This changes # provision.} other {This changes # provisions.}}",
+      "willRemove": "{count, plural, one {This removes # provision from the draft.} other {This removes # provisions from the draft.}}",
+      "apply": "Change them",
+      "applyRemove": "Remove them",
+      "wordsOnly": "Only the words are replaced. The articles and endings around them are yours to check.",
+      "check": "Check the wording: {found} stood here in another form.",
+      "changed": "{count, plural, one {# provision changed, not saved yet.} other {# provisions changed, not saved yet.}}",
+      "edit": "Edit",
+      "showAll": "Show all {count}",
+      "back": "All names",
+      "walk": "Go through the provisions one by one",
+      "keptNote": "Kept as it is. It stays counted."
+    },
+    "still": {
+      "title": "What it still names",
+      "row": "{count, plural, one {# provision} other {# provisions}}",
+      "more": "Show all {count} names",
+      "none": "Nothing of the model’s place ({model}) is named any more.",
+      "kinds": {
+        "office": "Office",
+        "institution": "Institution",
+        "place": "Place",
+        "currency": "Money",
+        "act": "Another law"
+      }
+    },
+    "changes": {
+      "title": "What it changes from the model",
+      "none": "Nothing yet. The draft reads as the model does.",
+      "more": "Show all {count} changes"
+    },
+    "beside": {
+      "title": "Beside the law of {place} today",
+      "replaces": "It would take the place of <act>{name}</act>.",
+      "law": "All the law of {place} held here",
+      "notHeld": "No law of {place} is held here yet, so nothing can be set beside the draft."
+    },
+    "route": {
+      "title": "How {place} changes its law",
+      "none": "No official route for a law of this kind is known for {place} yet. It appears here once its source has been read."
+    },
+    "variant": {
+      "button": "Make your own variant",
+      "signIn": "Sign in to make your own variant",
+      "making": "Making it …",
+      "failed": "The variant could not be made: {reason}"
+    },
+    "list": {
+      "usedTitle": "Used as a model for another place",
+      "forPlace": "For {place}",
+      "hereTitle": "Proposed here, modelled on another place’s law",
+      "hereNote": "These are drafts people propose, not law. They are listed newest first.",
+      "row": "{changes, plural, =0 {no changes yet} one {# change} other {# changes}} · {support}",
+      "rowFrom": "Model from {place} · {counts}"
+    }
+  },
   "Atlas": {
     "world": "The world",
     "worldTitle": "The world's law, piece by piece",

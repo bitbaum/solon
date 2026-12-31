@@ -6,7 +6,10 @@ import type { ActSearchHit } from "@/lib/law/register/coverage";
 import { getLocale } from "next-intl/server";
 import { db } from "@/lib/db/client";
 import { translatedTitles } from "@/lib/law/translate";
+import { getTranslations } from "next-intl/server";
+import { listAdoptions } from "@/lib/law/adopt/store";
 import ActRow from "./act-row";
+import AdoptionList from "./adoption-list";
 import type { LawTranslator } from "./coverage-report";
 import PlaceTrail from "./place-trail";
 import { authorityName, readerAuthorityNames } from "@/lib/law/authority-names";
@@ -37,6 +40,9 @@ export default async function PlacePage({
   const name = authorityName(names, authority);
   const above = chainOf(authority).slice(1);
   const pages = Math.max(1, Math.ceil(total / PLACE_ACTS_PER_PAGE));
+  // Drafts proposed for this place that take another place's law as their model.
+  const adoptions = await listAdoptions(db, { forAuthority: authority, limit: 20 }).catch(() => []);
+  const adopt = await getTranslations("Adopt.list");
   const href = (n: number) =>
     `/law/place/${authority}?${new URLSearchParams({ ...(title ? { q: title } : {}), page: String(n) })}`;
   return (
@@ -123,6 +129,16 @@ export default async function PlacePage({
             </nav>
           )}
         </section>
+
+        {adoptions.length > 0 && (
+          <section className="space-y-3" aria-labelledby="modelled">
+            <h2 id="modelled" className="font-semibold text-fg-primary">
+              {adopt("hereTitle")}
+            </h2>
+            <AdoptionList adoptions={adoptions} by="place" />
+            <p className="text-sm text-fg-tertiary">{adopt("hereNote")}</p>
+          </section>
+        )}
 
         <p className="text-sm">
           <Link href="/law" className="text-fg-secondary underline">

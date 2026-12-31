@@ -160,7 +160,43 @@ export const lawAmendmentEvents = pgTable(
   ],
 );
 
+/**
+ * An amendment that is a draft for another place: the act it amends is the
+ * model, and this row says which authority the result is proposed for
+ * (design: docs/design/2026-12-law-as-model.md). One row per amendment, written
+ * with it and never changed, so an amendment has one target for good.
+ */
+export const lawAdoptions = pgTable(
+  "law_adoptions",
+  {
+    amendmentId: text("amendment_id").primaryKey(),
+    /** Key in config LAW_AUTHORITIES: the authority the draft is proposed for. */
+    forAuthority: text("for_authority").notNull(),
+    /** The act of that authority the draft would take the place of, when one is named. */
+    replacesActId: text("replaces_act_id"),
+    recordedAt: recordedAt(),
+  },
+  (t) => [
+    index("law_adoptions_for_authority_idx").on(t.forAuthority),
+    foreignKey({
+      columns: [t.amendmentId],
+      foreignColumns: [lawAmendments.id],
+      name: "law_adoptions_amendment_id_fkey",
+    })
+      .onDelete("restrict")
+      .onUpdate("cascade"),
+    foreignKey({
+      columns: [t.replacesActId],
+      foreignColumns: [legalActs.id],
+      name: "law_adoptions_replaces_act_id_fkey",
+    })
+      .onDelete("restrict")
+      .onUpdate("cascade"),
+  ],
+);
+
 export type LawAmendment = typeof lawAmendments.$inferSelect;
+export type LawAdoption = typeof lawAdoptions.$inferSelect;
 export type LawAmendmentRevision = typeof lawAmendmentRevisions.$inferSelect;
 export type LawAmendmentSupport = typeof lawAmendmentSupports.$inferSelect;
 export type LawAmendmentEvent = typeof lawAmendmentEvents.$inferSelect;

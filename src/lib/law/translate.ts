@@ -199,6 +199,12 @@ export function createPause(ms: number, now: () => number = Date.now) {
   };
 }
 
+/**
+ * Ten minutes without asking, after every free model refused. One pause for
+ * every route that translates: they draw on the same pool.
+ */
+export const translationPause = createPause(10 * 60_000);
+
 /** A program reading the page, not a person. Nothing is translated for it. */
 export function isCrawler(userAgent: string | null | undefined): boolean {
   return (

@@ -12,8 +12,10 @@ import { pagesOf } from "@/lib/law/numbers";
 import { PROVISIONS_PER_PAGE, type ActView } from "@/lib/law/view";
 import type { LawTranslator } from "./coverage-report";
 import type { AmendmentSummary } from "@/lib/law/amend/store";
+import type { AdoptionSummary } from "@/lib/law/adopt/store";
 import { faultsAt, faultsOfAct } from "@/lib/law/faults";
 import { getTranslations } from "next-intl/server";
+import AdoptionList from "./adoption-list";
 import AmendmentList from "./amendment-list";
 import FaultNote from "./fault-note";
 import OfficialRoutes from "./official-routes";
@@ -34,6 +36,10 @@ interface ActViewProps {
   amendments: AmendmentSummary[];
   /** The words for proposing a change (messages `Amend.act`). */
   amendLabels: { propose: string; proposals: string; noProposals: string };
+  /** Drafts for other places that take this act as their model, newest first. */
+  adoptions: AdoptionSummary[];
+  /** The words for using the act as a model (messages `Adopt`). */
+  adoptLabels: { action: string; used: string };
   /** The reader's language: the dates and the official routes are written in it. */
   locale: Locale;
   /** The page in the reader's language, when the authentic text is in another. */
@@ -58,6 +64,8 @@ export default async function ActViewPage({
   t,
   amendments,
   amendLabels,
+  adoptions,
+  adoptLabels,
   locale,
   translation,
   original,
@@ -205,6 +213,17 @@ export default async function ActViewPage({
           )}
         </div>
 
+        {/* Any act Solon holds the text of can be the model of a draft for another place. */}
+        {version && (
+          <Link
+            href={`/law/${act.id}/adopt`}
+            rel="nofollow"
+            className="btn-secondary min-h-12 w-full sm:w-auto"
+          >
+            {adoptLabels.action}
+          </Link>
+        )}
+
         {faults.length > 0 && (
           <section className={`${cardClass} space-y-3`} aria-labelledby="errors">
             <h2 id="errors" className="font-semibold text-fg-primary">
@@ -274,6 +293,15 @@ export default async function ActViewPage({
               showAct={false}
               empty={amendLabels.noProposals}
             />
+          </section>
+        )}
+
+        {adoptions.length > 0 && (
+          <section className="space-y-4" aria-labelledby="as-model">
+            <h2 id="as-model" className="font-semibold text-fg-primary">
+              {adoptLabels.used}
+            </h2>
+            <AdoptionList adoptions={adoptions} by="model" />
           </section>
         )}
 

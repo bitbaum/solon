@@ -60,6 +60,8 @@ export const ASSISTANT_LIMITS = {
   companyName: 30,
   /** Saying what one needs or offers in a town: a person presses a few. */
   wants: 40,
+  /** A suggested wording for one provision of a draft made from a model: one short model call each. */
+  adapt: 20,
 } as const;
 export const ASSISTANT_WINDOW_MS = 600_000;
 export type AssistantBucket = keyof typeof ASSISTANT_LIMITS;

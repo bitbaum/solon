@@ -78,7 +78,14 @@ describe("South Ossetia's route", () => {
     expect(route?.key).toBe("rso-deputy-initiative");
     expect(route?.venue).toBe("legislature");
     expect(route?.signatures).toBeNull();
-    expect(routesFor("rso", "constitution")).toEqual([]);
+  });
+
+  it("changes its constitution by its own chapter IX: the President or a third of the deputies propose", () => {
+    const [route, ...more] = routesFor("rso", "constitution");
+    expect(more).toEqual([]);
+    expect(route?.key).toBe("rso-constitutional-amendment");
+    expect(route?.signatures).toBeNull();
+    expect(route?.text?.ru?.alsoRequired).toHaveLength(route!.alsoRequired!.length);
   });
 });
 

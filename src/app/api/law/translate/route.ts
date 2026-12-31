@@ -6,7 +6,7 @@ import { readJsonBounded } from "@/lib/chat/body";
 import { checkAssistantRequest, clientIp, toHeaders } from "@/lib/chat/rate-limit";
 import { db } from "@/lib/db/client";
 import { passagesOf } from "@/lib/law/act-translation";
-import { createPause, isCrawler, translateMissing } from "@/lib/law/translate";
+import { isCrawler, translateMissing, translationPause as pause } from "@/lib/law/translate";
 import { loadActView } from "@/lib/law/view";
 
 const Body = z.object({
@@ -14,9 +14,6 @@ const Body = z.object({
   page: z.number().int().min(1).max(10_000),
   to: z.enum(locales),
 });
-
-/** Ten minutes without asking, after every free model refused (lib/law/translate). */
-const pause = createPause(10 * 60_000);
 
 /**
  * Translates one page of an act into the reader's language, so the next view
