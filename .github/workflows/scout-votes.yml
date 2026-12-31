@@ -1,0 +1,17 @@
+name: Scout the vote files
+on:
+  push:
+    branches: [feat/who-passed-it]
+    paths: [".github/scout/**"]
+permissions:
+  contents: read
+jobs:
+  scout:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: cd .github/scout && npm init -y >/dev/null && npm i --no-save unpdf@1.9.1 >/dev/null && node votes.mjs
