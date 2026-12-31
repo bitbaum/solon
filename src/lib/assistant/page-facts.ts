@@ -10,7 +10,10 @@ import { metricFromSlug } from "@/lib/statistics/present";
 import { placesFromQuery } from "@/lib/statistics/metric-page";
 import { factsFor, type StatisticsSubject } from "@/lib/statistics/subject-facts";
 import type { Locale } from "@/i18n/routing";
+import { placesConfig } from "@/lib/config/places";
+import { db } from "@/lib/db/client";
 import { governmentPage } from "./government";
+import { movesPage } from "./moves";
 import { mayRead, textPieces, type KnownSource } from "./page";
 
 /** What the page's facts may take of a free model's prompt. */
@@ -72,6 +75,8 @@ export async function pageSources(
 ): Promise<KnownSource[]> {
   const government = governmentPage(page.path, locale, asked);
   if (government) return government;
+  const moves = await movesPage(db, placesConfig, page.path);
+  if (moves) return moves;
   const subject = subjectOf(page.path, page.search);
   const facts = subject ? await factsFor(subject) : null;
   if (facts) return factSources(facts, page.path);

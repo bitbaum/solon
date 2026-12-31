@@ -11,12 +11,12 @@ import {
   movePath,
   placePath,
   processPath,
-  whoMovesPath,
 } from "@/lib/government/governments";
-import { movesAt } from "@/lib/config/moves";
 import { helpPath, needsOf } from "@/lib/government/help";
 import { officePath, ZURICH_OFFICES } from "@/lib/government/offices";
 import { SITE } from "@/lib/law/site";
+import { flowPlacePaths } from "@/lib/places/flows";
+import { movesHref } from "@/lib/places/place-href";
 
 export const dynamic = "force-dynamic";
 
@@ -49,12 +49,15 @@ export default async function sitemap(props: {
         helpPath(g),
         ...needsOf(g).map(({ need }) => helpPath(g, need.id)),
         ...eventsOf(g).map((e) => eventPath(g, e.id)),
-        ...(movesAt(g.path) ? [whoMovesPath(g)] : []),
         ...(g.moves ?? []).map((m) => movePath(g, m.id)),
         // Each dealing once, under the level that decides it.
         ...g.processes.map((p) => processPath(p.id)),
       ]).map((path) => ({ url: `${SITE}${path}` })),
       ...ZURICH_OFFICES.map((o) => ({ url: `${SITE}${officePath(o.slug)}` })),
+      // Every place moves are counted for. A database that is away leaves them out, not the file.
+      ...(await flowPlacePaths(db).catch(() => [])).map((path) => ({
+        url: `${SITE}${movesHref(path)}`,
+      })),
       { url: `${SITE}/law/ask` },
       { url: `${SITE}/law/errors` },
       { url: `${SITE}/law/numbers` },

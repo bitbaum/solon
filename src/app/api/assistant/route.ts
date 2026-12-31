@@ -22,6 +22,7 @@ import {
   writtenOut,
 } from "@/lib/assistant/government";
 import { PAGE_TEXT_CHARS, textPieces, type KnownSource } from "@/lib/assistant/page";
+import { movesPlaceOfPage, runWhoMoves, whoMovesTool } from "@/lib/assistant/moves";
 import { pageSources, siteHref } from "@/lib/assistant/page-facts";
 import { readPictures } from "@/lib/assistant/pictures";
 import { compareSources, townsNamed } from "@/lib/assistant/compare";
@@ -268,10 +269,22 @@ export async function POST(req: Request) {
             // start, so the answer does not hang on a model thinking to look.
             ...changeRoutes(question, locale),
           ];
+          // Who moves where: the place of the page where a count is held for it, else a place the model names.
+          const movesHere = await movesPlaceOfPage(
+            db,
+            placesConfig,
+            page.path,
+            government?.path ?? null,
+          );
+          const moves = {
+            spec: whoMovesTool(movesHere !== null),
+            here: movesHere !== null,
+            run: (args: Record<string, unknown>) => runWhoMoves(db, placesConfig, args, movesHere),
+          };
           const tools = assistantTools(
             researchTools({ db, config: placesConfig, env: process.env }),
             locale,
-            { asked, government, onPage },
+            { asked, government, onPage, moves },
           );
           /** Where nothing else was found, what the reader's words resemble. */
           let guessed: KnownSource[] = [];
@@ -316,7 +329,11 @@ export async function POST(req: Request) {
           // On a government's pages one look at its own dealings and offices settles most questions; what
           // the reader's own words name is added whatever the model chose. Only a question that
           // neither they nor the page answers is looked for in the law and the rest of the site.
-          let run = await look(known, here ? governmentTools(here) : tools.specs, onPage ? 1 : 2);
+          let run = await look(
+            known,
+            here ? [...governmentTools(here), ...(movesHere ? [moves.spec] : [])] : tools.specs,
+            onPage ? 1 : 2,
+          );
           const withMore = (from: typeof run.sources, more: readonly KnownSource[]) => {
             const all = [...from];
             for (const s of more)

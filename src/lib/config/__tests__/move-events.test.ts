@@ -1,7 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { moveStatSources } from "@/lib/assistant/government";
 import { moveEventsAt } from "@/lib/config/moves/events";
-import { governmentOf } from "@/lib/government/governments";
 import { actorSchema, evidenceSchema } from "@/lib/statistics/records";
 
 const CA = "united-states/california";
@@ -27,12 +25,7 @@ describe("dated events beside the moves", () => {
       expect(`${e.title.en} ${e.summary.en}`).not.toMatch(/because|led to|drove|exodus/i);
   });
 
-  it("reach the assistant as what came after, and only where collected", () => {
-    const said = moveStatSources(governmentOf("california")!)
-      .map((s) => s.text)
-      .join(" ");
-    expect(said).toContain('never "because of" it');
-    expect(said).toContain("2012-01-01: Top income tax rate rises");
+  it("are a place's own, by its path: a place without any has none", () => {
     expect(moveEventsAt("united-states/texas")).toBeNull();
   });
 });

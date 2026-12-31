@@ -1,0 +1,190 @@
+/*
+ * TideChart (components/charts/tide-chart.tsx): what came in above a
+ * baseline, what went out below it, their difference as a line. Written for
+ * @bitbaum/chartkit's stylesheet: only --ck-* variables, the package's own
+ * label classes, no literal colour.
+ */
+.ck-chart-tide {
+  --ck-gutter: 3.75rem;
+  --ck-plot-height: 15rem;
+  /* Room above the plot for the chosen period's label. */
+  padding: 1.75rem 0.5rem 0 var(--ck-gutter);
+}
+@media (min-width: 768px) {
+  .ck-chart-tide {
+    --ck-plot-height: 22rem;
+  }
+}
+.ck-tide-plot {
+  position: relative;
+  height: var(--ck-plot-height);
+}
+.ck-tide-svg {
+  animation: ck-tide-in 700ms ease-out both;
+}
+@keyframes ck-tide-in {
+  from {
+    opacity: 0;
+  }
+}
+.ck-tide-area {
+  stroke: none;
+}
+.ck-tide-above {
+  fill: color-mix(in srgb, var(--ck-ink) 26%, transparent);
+}
+.ck-tide-below {
+  fill: color-mix(in srgb, var(--ck-ink) 13%, transparent);
+}
+.ck-tide-base {
+  stroke: var(--ck-ink-muted);
+  stroke-width: 1px;
+  vector-effect: non-scaling-stroke;
+}
+.ck-tide-net {
+  fill: none;
+  stroke: var(--ck-accent);
+  stroke-width: 2px;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.ck-tide-tick {
+  top: 0;
+  transform: translateY(-50%);
+}
+/* Where counting changed: a dashed hairline in the gap the series leaves. */
+.ck-tide-break {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-left: 1px dashed var(--ck-ink-muted);
+  opacity: 0.55;
+  pointer-events: none;
+}
+/* A dated event: a short tick hanging from the baseline. */
+.ck-tide-mark {
+  position: absolute;
+  width: 1px;
+  height: 0.5rem;
+  margin-top: -0.25rem;
+  background: var(--ck-ink);
+  opacity: 0.6;
+  pointer-events: none;
+}
+.ck-tide-cursor {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 0;
+  border-left: 1px solid var(--ck-ink);
+  pointer-events: none;
+  transition: left 450ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.ck-tide-at {
+  position: absolute;
+  bottom: calc(100% + 0.4rem);
+  left: 0;
+  transform: translateX(-50%);
+  font-family: var(--ck-font);
+  font-size: var(--ck-label);
+  font-weight: 650;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: var(--ck-ink);
+  white-space: nowrap;
+}
+.ck-tide-at.ck-at-start {
+  transform: translateX(-0.5rem);
+}
+.ck-tide-at.ck-at-end {
+  transform: translateX(calc(-100% + 0.5rem));
+}
+.ck-tide-dot {
+  position: absolute;
+  left: 0;
+  width: 0.5rem;
+  height: 0.5rem;
+  margin: -0.25rem 0 0 -0.25rem;
+  border-radius: 50%;
+  background: var(--ck-ink);
+  box-shadow: 0 0 0 2px var(--ck-bg);
+  transition: top 450ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.ck-tide-cursor .ck-tide-dot {
+  margin-left: calc(-0.25rem - 0.5px);
+}
+.ck-tide-dot-net {
+  background: var(--ck-accent);
+}
+/* The whole plot is the slider: a finger anywhere chooses the nearest period.
+   Sideways only, so the page still scrolls under a vertical swipe. */
+.ck-tide-slider {
+  position: absolute;
+  inset: -1.25rem 0 -0.5rem;
+  cursor: ew-resize;
+  touch-action: pan-y;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.ck-tide-slider:focus-visible {
+  outline: 2px solid var(--ck-ink);
+  outline-offset: 4px;
+}
+.ck-tide-readout {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin: 1.25rem 0 0;
+  /* Under the plot, not the gutter: the three figures span the figure's width. */
+  margin-left: calc(-1 * var(--ck-gutter));
+  margin-right: -0.5rem;
+  padding-top: 0.875rem;
+  border-top: 1px solid var(--ck-line);
+}
+.ck-tide-key dt {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: var(--ck-label);
+  line-height: 1.2;
+  color: var(--ck-ink-muted);
+}
+.ck-tide-key dt::before {
+  content: "";
+  flex: none;
+  width: 0.625rem;
+  height: 0.625rem;
+  background: color-mix(in srgb, var(--ck-ink) 26%, transparent);
+}
+.ck-tide-key-below dt::before {
+  background: color-mix(in srgb, var(--ck-ink) 13%, transparent);
+  box-shadow: inset 0 0 0 1px var(--ck-line);
+}
+.ck-tide-key-net dt::before {
+  height: 2px;
+  background: var(--ck-accent);
+}
+.ck-tide-key dd {
+  margin: 0.3rem 0 0;
+  font-size: 1.0625rem;
+  font-weight: 650;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+  color: var(--ck-ink);
+  overflow-wrap: anywhere;
+}
+.ck-chart-tide .ck-chart-caption {
+  text-align: start;
+  max-width: 40rem;
+  margin-left: calc(-1 * var(--ck-gutter));
+}
+@media (prefers-reduced-motion: reduce) {
+  .ck-tide-svg {
+    animation: none;
+  }
+  .ck-tide-cursor,
+  .ck-tide-dot {
+    transition: none;
+  }
+}

@@ -4761,46 +4761,62 @@
   "Moves": {
     "cardTitle": "Wer zieht wohin",
     "cardLead": "Wer kommt, wer geht, von wo und wohin, Jahr für Jahr.",
-    "events": "Ereignisse in Politik und Steuern",
-    "eventsNote": "Gestrichelte Linien in den Saldo-Diagrammen markieren die Jahre mit einem Ereignis. Ein unter einem Jahr gezählter Umzug kann im Vorjahr stattgefunden haben. Die Liste zeigt, was vor oder nach was kam, nicht was etwas verursacht hat.",
-    "who": "Wer: {names}",
+    "cardOpen": "Zu- und Wegzüge ansehen",
     "title": "Wer zieht wohin: {place}",
-    "lead": "Wer nach {place} zieht und wer wegzieht, von wo und wohin, {from} bis {to}.",
-    "arrived": "{year} zogen {count} Personen nach {place}.",
-    "left": "{count} Personen zogen weg.",
-    "more": "Es kamen {count} mehr, als gingen.",
-    "fewer": "Es gingen {count} mehr, als kamen.",
-    "households": "Als Haushalte (Steuererklärungen) gezählt: {in} kamen, {out} gingen.",
-    "income": "Die Zugezogenen meldeten {in} Einkommen, die Weggezogenen {out}.",
-    "flows": "Zuzüge und Wegzüge",
-    "people": "Personen",
-    "in": "Zugezogen",
-    "out": "Weggezogen",
-    "net": "Saldo der Personen",
-    "netSeries": "Zuzüge minus Wegzüge",
-    "netIncome": "Saldo der Einkommen",
-    "billions": "Milliarden {currency}",
-    "yearLabel": "Jahr",
-    "numbers": "Zahlen anzeigen",
-    "caption": "{place}, {from} bis {to}",
-    "from": "Woher sie {year} kamen",
-    "to": "Wohin sie {year} gingen",
-    "back": "{count} in die Gegenrichtung",
-    "came": "{count} aus der Gegenrichtung",
-    "all": "{count} weitere Orte",
+    "kicker": "Wer wohin zieht",
+    "events": "Ereignisse in Politik und Steuern",
+    "eventsNote": "Die Striche auf der Grundlinie des Diagramms markieren die Jahre mit einem Ereignis. Ein Umzug, der unter einem Jahr gezählt ist, kann im Jahr davor stattgefunden haben. Die Liste zeigt, was vor oder nach etwas kam, nicht, was es verursacht hat.",
+    "who": "Wer: {names}",
     "limits": "Was diese Zahlen nicht zeigen",
     "source": "Quelle: {publisher}, gelesen am {date}",
-    "break": {
-      "allYear": "Ab 2012 zählen alle im Kalenderjahr eingegangenen Erklärungen (vorher: bis Ende September), und auch Ehepartner und Angehörige werden zugeordnet. Frühere Jahre sind nicht direkt vergleichbar.",
-      "matching": "Ab 2023 ordnet der IRS die Erklärungen anders zu: Rund 5 % mehr Erklärungen sind erfasst."
+    "converted": "Einkommen in {currency}, jedes Jahr zum durchschnittlichen Wechselkurs dieses Jahres.",
+    "none": {
+      "title": "Noch keine Zählung der Umzüge für {place}",
+      "text": "Diese Seite zeigt, wer an einen Ort zieht und wer ihn verlässt, wo eine Stelle Umzüge von Ort zu Ort zählt. Für {place} ist keine solche Zählung geladen.",
+      "above": "Für {place} gibt es eine: öffnen",
+      "back": "Zurück zu {place}"
     },
-    "limit": {
-      "filers": "Gezählt werden nur Personen auf Erklärungen zur Bundeseinkommenssteuer. Viele müssen keine einreichen und fehlen.",
-      "address": "Ein Umzug ist eine geänderte Postadresse zwischen den Erklärungen zweier Einreichungsjahre; gezeigt wird das zweite. Die Adresse muss nicht der Wohnort sein.",
-      "abroad": "Nur Umzüge zwischen den 50 Bundesstaaten und dem District of Columbia; Umzüge vom und ins Ausland fehlen.",
-      "people": "«Personen» sind in älteren Dateien die geltend gemachten Freibeträge (exemptions), in neueren die Einzelpersonen: nahe an einer Kopfzahl, aber nicht dasselbe.",
-      "hidden": "Sehr kleine Ströme werden zum Schutz der Steuerpflichtigen zurückgehalten (seit den Zahlen 2019 unter 10 Erklärungen). Summen zählen die gezeigten Ströme.",
-      "income": "Einkommen ist das bereinigte Bruttoeinkommen der Erklärung des zweiten Jahres, verdient im Jahr davor, nicht teuerungsbereinigt. Gezeigt ab 1996."
+    "view": {
+      "said": {
+        "people": {
+          "out": "{year} zogen <n>{count} Personen mehr</n> aus {place} weg als zu.",
+          "in": "{year} zogen <n>{count} Personen mehr</n> nach {place} als von dort weg."
+        },
+        "households": {
+          "out": "{year} zogen <n>{count} Haushalte mehr</n> aus {place} weg als zu.",
+          "in": "{year} zogen <n>{count} Haushalte mehr</n> nach {place} als von dort weg."
+        },
+        "income": {
+          "out": "{year} wiesen die aus {place} Weggezogenen <n>{count} mehr Einkommen</n> aus als die Zugezogenen.",
+          "in": "{year} wiesen die nach {place} Zugezogenen <n>{count} mehr Einkommen</n> aus als die Weggezogenen."
+        },
+        "even": "{year} kam in {place} gleich viel an, wie wegzog.",
+        "none": "Die Quelle nennt für {place} im Jahr {year} keine solche Zahl."
+      },
+      "counted": "Was gezählt wird",
+      "kind": {
+        "people": "Personen",
+        "households": "Haushalte",
+        "income": "Einkommen"
+      },
+      "tide": "Die Gezeiten",
+      "arrived": "Zugezogen",
+      "left": "Weggezogen",
+      "net": "Saldo",
+      "netSaid": "Saldo: Zuzüge minus Wegzüge.",
+      "year": "Jahr",
+      "chooseYear": "Jahr. Ziehen, tippen oder die Pfeiltasten benutzen.",
+      "marks": "Ereignisse und Änderungen der Zählung",
+      "caption": "{place}, {from} bis {to}. Über der Linie: zugezogen. Darunter: weggezogen.",
+      "captionBreaks": "Lücke mit gestrichelter Linie: Ab diesem Jahr zählt die Quelle anders.",
+      "where": "Wohin und woher, {year}",
+      "cameFrom": "Kamen aus",
+      "wentTo": "Zogen nach",
+      "row": "{place}: {in} kamen von dort, {out} zogen dorthin",
+      "showAll": "Alle {count} Orte zeigen",
+      "showFewer": "Die grössten {count} zeigen",
+      "noPairs": "Die Quelle nennt für {year} keine Ortspaare.",
+      "loading": "{year} wird geladen"
     }
   }
 }

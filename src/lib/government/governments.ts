@@ -83,8 +83,6 @@ export const moveIn = (government: Government, id: string): Move | null =>
     .find((m) => m.id === id) ?? null;
 export const movePath = (government: Government, id: string) =>
   `${placePath(government)}/move/${id}`;
-/** Who arrives in a place and who leaves it (lib/config/moves says where that is known). */
-export const whoMovesPath = (government: Government) => `${placePath(government)}/who-moves`;
 /** The life events a process is a step of, so a reader sees what else belongs to it. */
 export const eventsWith = (government: Government, id: string): LifeEvent[] =>
   eventsOf(government).filter((e) => e.steps.some((s) => s.process === id));

@@ -26,6 +26,7 @@ export const CLIENT_NAMESPACES = [
   "Law.ask",
   "Law.globe",
   "MethodLab",
+  "Moves.view",
   "Nav",
   "Government",
   "MyPlaces",

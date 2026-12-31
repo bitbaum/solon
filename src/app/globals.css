@@ -4,6 +4,7 @@
 @import "@bitbaum/sitekit/styles.css";
 @import "@bitbaum/adminkit/styles.css";
 @import "@bitbaum/writingkit/styles.css";
+@import "../components/charts/tide-chart.css";
 @config "../../tailwind.config.js";
 
 /**
@@ -237,6 +238,15 @@ body {
 
 /* Sections rise into place as they arrive — unless the reader asked for less motion. */
 @media (prefers-reduced-motion: no-preference) {
+  /* A figure that has just changed settles in: said again, quietly. */
+  .settle {
+    animation: settle 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  @keyframes settle {
+    from {
+      opacity: 0.35;
+    }
+  }
   .rise {
     animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
   }
@@ -465,10 +475,4 @@ body {
   #page-content:has([data-result]) header {
     display: none !important;
   }
-}
-
-/* Event marks are laid over chartkit's plot (components/government/event-marks),
-   so the gutter is fixed where they are; chartkit sets it inline. */
-.marked-chart .ck-chart-line {
-  --ck-gutter: 4rem !important;
 }
