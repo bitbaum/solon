@@ -136,6 +136,8 @@ authority that decides, and the record says so.
 - [ ] How each office performs: how long it really takes, from what people report and what the offices publish
 - [x] One hierarchy of places: a government's level and the government above it are read from its place, a union's members from one list the law reads too, and a check fails on a second copy (design: `docs/design/2026-12-one-graph.md`) {#one-graph}
 - [ ] Unions as places with dated, sourced memberships, and a commune's canton read from Places instead of written in the law's list {#one-graph-next}
+- [x] Who decides here: the bodies of a place in one shape (kind, its own name, its website, its members' page, where it publishes), hung off the place, on the place's page and its law page; routes link the bodies they name; South Ossetia and Liechtenstein to begin with (design: `docs/design/2026-12-bodies.md`) {#bodies}
+- [ ] Bodies next: the members of a body as data with the hand-over of a proposal and the recorded answer (needs a table), a country's ministries under its government, Switzerland and the Canton of Zürich {#bodies-next}
 
 ### Contested law: one place, two sets of law, side by side {#contested}
 
