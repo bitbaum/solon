@@ -6,6 +6,14 @@ one to read for the detail. Fixes get the same weight as features.
 
 ## 2026-12-31
 
+- **Suggested drafts for a reform:** on "Start a reform", and on a programme you started, an AI model can now suggest
+  drafts from your one sentence: a change to an article of a law the place has, shown as a redline against the
+  published text; a law of another place worth adapting; a template that fits; or the title and outline of a new
+  law. Each is marked as written by an AI and links to the text it rests on. The model only chooses among passages
+  of law held here; a suggestion that points at a text it was not shown, or says more than its source does, is
+  left out, and the page says how many were. You can look without an account. "Use this" opens the ordinary page
+  for that draft with the suggestion filled in, and nothing is filed until you file it. Suggestions may be wrong
+  and are not legal advice. {#reform-suggest}
 - **Start a reform for a place:** say in one sentence what should change, and one page holds every draft for it:
   changes to laws the place has, laws of other places adapted to it, a law started from a template, a law written from
   nothing. Five checks read each draft and say passed, open or not checked, with what they found and its source; none
