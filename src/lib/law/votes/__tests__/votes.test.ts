@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { votesOfRows } from "../landtag-li";
 import { nameKey, partiesOfPage, partyOf } from "../elections-li";
-import { names, passedOn } from "../match";
+import { names, passedOn, voteOf } from "../match";
 import { byGroup } from "../types";
 
 const record = { ref: "20130904", url: "https://example.test/a.pdf" };
@@ -50,6 +50,27 @@ describe("the Landtag's files", () => {
     expect(b).toMatchObject({ question: "Abstimmung über den Antrag", final: false });
   });
 
+  it("reads past the slips the files hold", () => {
+    const slips = [
+      "Trakandum 17:",
+      "Abänderung des Strafge-",
+      "setzbuches; 2. Lesung",
+      "- Schlussabstimmung",
+      "(02.10.2015 / 09:43:51)",
+      "Anwesend: 2",
+      "Ja: : 1",
+      "Ja: Stimmende: 1",
+      "1Anna Beispiel",
+      "Nein Stimmende: 1",
+      "1 Karl Vorlage",
+    ];
+    const { votes } = votesOfRows([...recent, ...slips], record);
+    expect(votes[1]).toMatchObject({
+      matter: "Abänderung des Strafgesetzbuches; 2. Lesung",
+      totals: { yes: 1, no: 1 },
+    });
+  });
+
   it("refuses the vote whose lists do not add up, and keeps the others", () => {
     const { votes, refused } = votesOfRows([...old.slice(0, -1), ...recent], record);
     expect(refused).toEqual([{ takenAt: "2013-09-04T12:48:06", why: "1 no stated, 0 listed" }]);
@@ -94,5 +115,21 @@ describe("the law a vote passed", () => {
     expect(names(matter, "Gesetz vom 8. Mai 2026 über die Abänderung des Steuergesetzes")).toBe(
       false,
     );
+  });
+
+  it("takes the vote whose question names it, never another law's from the same package", () => {
+    const vote = (question: string, time: string) => ({
+      matter: "Abänderung des Mediengesetzes und des Baugesetzes sowie weiterer Gesetze",
+      question,
+      final: true,
+      takenAt: `2026-05-08T${time}`,
+    });
+    const media = vote("Schlussabstimmung über das Mediengesetz", "10:00:00");
+    const all = [media, vote("Schlussabstimmung über das Polizeigesetz", "10:01:00")];
+    const law = (name: string) => `Gesetz vom 8. Mai 2026 über die Abänderung des ${name}`;
+    expect(voteOf(law("Mediengesetzes"), all)).toBe(media);
+    expect(voteOf(law("Baugesetzes"), all)).toBeNull();
+    const plain = vote("Schlussabstimmung", "10:02:00");
+    expect(voteOf(law("Baugesetzes"), [...all, plain])).toBe(plain);
   });
 });

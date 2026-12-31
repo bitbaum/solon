@@ -7,7 +7,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { landtagLi, pdfLines } from "../src/lib/law/votes/landtag-li";
-import { names, passedOn } from "../src/lib/law/votes/match";
+import { passedOn, voteOf } from "../src/lib/law/votes/match";
 import { byGroup, type RecordedVote, type VoteReader } from "../src/lib/law/votes/types";
 import { read } from "../src/lib/law/publishers/http";
 
@@ -100,7 +100,7 @@ function matchLaws(finals: RecordedVote[], root: string, first: string) {
   const missed: string[] = [];
   for (const [key, title] of made) {
     const day = finals.filter((v) => v.takenAt.startsWith(passedOn(title)!));
-    if (day.some((v) => names(`${v.matter} ${v.question}`, title))) found++;
+    if (voteOf(title, day)) found++;
     else if (day.length > 0) (dayOnly++, missed.push(key));
   }
   console.log(

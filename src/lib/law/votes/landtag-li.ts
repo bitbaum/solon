@@ -20,12 +20,15 @@ const MAC: Record<string, string> = {
   ƒ: "Ä",
   ﬂ: "ß",
 };
+/** Undoes a word split at the end of a line; "Kinder- und" stays as it is. */
+const joined = (s: string) => s.replace(/(\p{Ll})- (?!(?:und|oder|sowie|bzw)\b)(?=\p{Ll})/gu, "$1");
 const letters = (s: string) => s.replace(/[¸‰ˆ÷‹ƒﬂ]/g, (c) => MAC[c]!);
 
 const TIME = /(\d{1,2})\.(\d{1,2})\.(\d{4})\s*\/?\s*(\d{2}):(\d{2}):(\d{2})/;
-const START = /^Traktandum\b/i;
-const HEAD = /^(Ja|Nein|Enthaltung(?:en)?|Enthalten)\s+[^\d:]+:?\s*(\d+)?$/i;
-const COUNT = /^(Anwesend|Ja|Nein|Enthaltung(?:en)?|Enthalten)\s*:?\s*(\d+)$/i;
+/** The heading of a vote; the files misspell its first word now and then, never its number. */
+const START = /^(?:Traktandum\b|\p{Lu}\p{L}{6,12} \d+[a-z]?:$)/iu;
+const HEAD = /^(Ja|Nein|Enthaltung(?:en)?|Enthalten)[:;]?\s+Stimm\p{L}+\s*:?\s*(\d+)?$/iu;
+const COUNT = /^(Anwesend|Ja|Nein|Enthaltung(?:en)?|Enthalten)\s*[:;]?\s*:?\s*(\d+)(?:\s*\(.*)?$/i;
 const QUESTION = /^(?:-\s*|(?=(?:Schluss)?abstimmung\b))/i;
 const choiceOf = (word: string): Choice =>
   /^ja/i.test(word) ? "yes" : /^nein/i.test(word) ? "no" : "abstain";
@@ -47,8 +50,7 @@ export function votesOfRows(lines: readonly string[], record: VoteRecordRef): Vo
     const matter = head
       .slice(0, cut)
       .join(" ")
-      .replace(/^Traktandum\s*[\d.a-z]*\s*:?\s*/i, "")
-      .replace(/(\p{Ll})- (?=\p{Ll})/gu, "$1");
+      .replace(/^\S+\s*\d+[a-z]?\s*:?\s*/i, "");
     const question = head.slice(cut).join(" ").replace(/^-\s*/, "");
     const said: Partial<Record<Choice | "present", number>> = {};
     const ballots: Ballot[] = [];
@@ -56,7 +58,7 @@ export function votesOfRows(lines: readonly string[], record: VoteRecordRef): Vo
     for (const row of block.slice(at + 1)) {
       const count = COUNT.exec(row);
       const header = count ? null : HEAD.exec(row);
-      const line = /^\d{1,2} (\p{L}.+)$/u.exec(row);
+      const line = /^\d{1,2}\s*(\p{L}.+)$/u.exec(row);
       if (count && list === null)
         said[/^anw/i.test(count[1]!) ? "present" : choiceOf(count[1]!)] = +count[2]!;
       else if (header) list = choiceOf(header[1]!);
@@ -64,6 +66,9 @@ export function votesOfRows(lines: readonly string[], record: VoteRecordRef): Vo
     }
     const takenAt = `${y}-${m!.padStart(2, "0")}-${d!.padStart(2, "0")}T${hh}:${mm}:${ss}`;
     const listed = (c: Choice) => ballots.filter((b) => b.choice === c).length;
+    // A count left out is known when the names listed are everyone present.
+    if (ballots.length === said.present)
+      for (const c of ["yes", "no"] as const) said[c] ??= listed(c);
     for (const c of ["yes", "no"] as const)
       if (said[c] === undefined || said[c] !== listed(c)) {
         refused.push({ takenAt, why: `${said[c]} ${c} stated, ${listed(c)} listed` });
@@ -73,8 +78,8 @@ export function votesOfRows(lines: readonly string[], record: VoteRecordRef): Vo
       {
         ref: `${record.ref}#${takenAt.slice(11)}`,
         takenAt,
-        matter,
-        question,
+        matter: joined(matter),
+        question: joined(question),
         final: /schlussabstimmung/i.test(question),
         totals: {
           yes: said.yes!,

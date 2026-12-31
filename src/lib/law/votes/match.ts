@@ -29,11 +29,36 @@ export const naming = (title: string): Set<string> =>
       .map((w) => w.replace(/(?:es|en|er|em|e|s|n)$/, "")),
   );
 
-/** Whether the vote's matter names the law: every naming word of the law, or for a cut title nearly all. */
-export function names(matter: string, lawTitle: string): boolean {
-  const law = [...naming(lawTitle.replace(/\.{3}$|…$/, ""))];
+/** Whether some words name the law: every naming word of the law, or nearly all. */
+export function names(words: string, lawTitle: string): boolean {
+  const cut = /(\.{3}|…)$/.test(lawTitle);
+  // A title cut short ends in half a word.
+  const law = [...naming(cut ? lawTitle.replace(/\S*$/, "") : lawTitle)];
   if (law.length === 0) return false;
-  const words = [...naming(matter)];
-  const hit = law.filter((w) => words.some((v) => v === w || (w.length > 7 && v.includes(w))));
+  const said = [...naming(words)];
+  const hit = law.filter((w) => said.some((v) => v === w || (w.length > 7 && v.includes(w))));
   return hit.length / law.length >= 0.75;
+}
+
+/** A question that says which law it is about: "Schlussabstimmung über das Mediengesetz". */
+const ownLaw = (question: string) => naming(question.replace(/schlussabstimmung/i, " ")).size > 0;
+
+/**
+ * The final vote that passed a law, among those of its day. Laws passed together share one matter that
+ * lists them all, so a question that names a law speaks for that law only. The last one counts, as a vote
+ * is sometimes repeated.
+ */
+export function voteOf<
+  V extends { matter: string; question: string; final: boolean; takenAt: string },
+>(lawTitle: string, votes: readonly V[]): V | null {
+  const day = passedOn(lawTitle);
+  if (!day) return null;
+  const that = votes
+    .filter((v) => v.final && v.takenAt.startsWith(day))
+    .sort((a, b) => a.takenAt.localeCompare(b.takenAt));
+  return (
+    that.findLast((v) => names(v.question, lawTitle)) ??
+    that.findLast((v) => !ownLaw(v.question) && names(v.matter, lawTitle)) ??
+    null
+  );
 }
