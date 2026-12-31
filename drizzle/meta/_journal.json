@@ -337,6 +337,13 @@
       "when": 1798724863375,
       "tag": "0047_flows",
       "breakpoints": true
+    },
+    {
+      "idx": 48,
+      "version": "7",
+      "when": 1798727803389,
+      "tag": "0048_law_adoptions",
+      "breakpoints": true
     }
   ]
 }

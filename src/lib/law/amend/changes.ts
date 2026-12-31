@@ -52,6 +52,8 @@ export const ChangeSchema = z.discriminatedUnion("op", [
 export type Change = z.infer<typeof ChangeSchema>;
 
 export const ChangesSchema = z.array(ChangeSchema).min(1).max(LIMITS.changes);
+/** The changes of a draft made from a model: none yet is a draft too (docs/design/2026-12-law-as-model.md). */
+export const AdaptationsSchema = z.array(ChangeSchema).max(LIMITS.changes);
 
 /** The hash a change is pinned to: sha256 of the provision's text, exactly as held. */
 export const provisionHash = (provision: Pick<Provision, "text">): string =>
