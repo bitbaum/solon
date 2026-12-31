@@ -35,11 +35,11 @@ const LEVELS = 4;
 /** Some free models think before they write, and with 1,000 they returned nothing. */
 const TOKENS = 1800;
 const READ = 8;
-const titleStem = (word: string) => Math.max(5, Math.round(word.length * 0.7));
+export const titleStem = (word: string) => Math.max(5, Math.round(word.length * 0.7));
 /** "alkoholimüük" is written "alkoholi jaemüük" in the act: the front of a word is searched. */
-const front = (word: string) => word.slice(0, titleStem(word));
+export const front = (word: string) => word.slice(0, titleStem(word));
 
-const within = <T>(work: Promise<T>, ms: number, otherwise: T): Promise<T> => {
+export const within = <T>(work: Promise<T>, ms: number, otherwise: T): Promise<T> => {
   let timer: ReturnType<typeof setTimeout>;
   return Promise.race([
     work.catch(() => otherwise),
