@@ -8,7 +8,7 @@ import { LIMITS, type Change } from "@/lib/law/amend/changes";
 import { findChoices, marksIn, resolveChoice } from "@/lib/law/models/choices";
 import { changesOf, readingOf, sameChanges, type Composed } from "@/lib/law/models/compose";
 import ChoiceText from "./choice-text";
-import { useDraft } from "./draft-store";
+import { draftKeys, useDraft } from "./draft-store";
 import { addToProgramme } from "./programme-client";
 
 interface ComposerProps {
@@ -40,7 +40,7 @@ export default function DraftComposer(props: ComposerProps) {
   const t = useTranslations("Reform.compose");
   const router = useRouter();
   const [held, setHeld, clearHeld] = useDraft<Composed[] | null>(
-    `reform:compose:${props.adoptionId}:${props.revision}`,
+    draftKeys.compose(props.adoptionId, props.revision),
     null,
   );
   const provisions = held ?? props.provisions;

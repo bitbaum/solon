@@ -65,6 +65,7 @@ export default async function NewProgrammePage({
         </div>
         <ProgrammeStart
           authority={target.key}
+          place={place}
           signedIn={Boolean(session)}
           signInHref={entryHref("sign-in", locale, `/law/programmes/new?for=${target.key}`)}
         />

@@ -3,7 +3,15 @@
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { useRouter } from "@/i18n/navigation";
+import type { Composed } from "@/lib/law/models/compose";
+import { draftKeys, putDraft, useDraft } from "./draft-store";
 import { addToProgramme } from "./programme-client";
+
+/** A title and the headings of articles, suggested by an AI model and taken by the person (reform-suggest.tsx). */
+export interface SuggestedOutline {
+  title: string;
+  articles: string[];
+}
 
 /**
  * Starts a draft from a model: revision 1, the model's text with no change
@@ -36,7 +44,14 @@ export default function AdoptStart({
   const tr = useTranslations("Reform.newLaw");
   const router = useRouter();
   const [replaces, setReplaces] = useState("");
-  const [named, setNamed] = useState("");
+  // An outline the person took from the suggestions: held in this tab, theirs to change.
+  const [outline, , clearOutline] = useDraft<SuggestedOutline | null>(
+    draftKeys.outline(act.id, forAuthority),
+    null,
+  );
+  const suggested = askTitle ? outline : null;
+  const [typed, setNamed] = useState<string | null>(null);
+  const named = typed ?? suggested?.title ?? "";
   const draftTitle = askTitle ? named.trim().slice(0, 200) : title;
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -73,6 +88,20 @@ export default function AdoptStart({
         setBusy(false);
         return;
       }
+      if (suggested) {
+        // The headings open in the draft as articles without words: nothing of them is filed
+        // until the person writes an article and saves it.
+        putDraft<Composed[]>(draftKeys.compose(id, 1), () =>
+          suggested.articles.map((heading, i) => ({
+            key: `new-suggested-${i}`,
+            path: null,
+            heading,
+            base: null,
+            text: "",
+          })),
+        );
+        clearOutline();
+      }
       // The draft exists either way; a programme that could not take it says so on the draft's page.
       const added = programme ? await addToProgramme(programme, id) : null;
       router.push(
@@ -100,6 +129,26 @@ export default function AdoptStart({
             placeholder={tr("titlePlaceholder")}
             autoComplete="off"
           />
+          {suggested && (
+            <div
+              className="mt-4 space-y-2 border-l-2 border-accent pl-3 text-sm text-fg-secondary"
+              data-suggested
+            >
+              <p>{tr("suggested", { count: suggested.articles.length })}</p>
+              <ol className="list-inside list-decimal">
+                {suggested.articles.map((heading) => (
+                  <li key={heading}>{heading}</li>
+                ))}
+              </ol>
+              <button
+                type="button"
+                onClick={clearOutline}
+                className="inline-flex min-h-11 items-center underline"
+              >
+                {tr("suggestedDrop")}
+              </button>
+            </div>
+          )}
         </div>
       )}
       {replaceable.length > 0 && (
