@@ -857,6 +857,60 @@ export const OFFICIAL_ROUTES: readonly OfficialRoute[] = [
     },
   },
   {
+    // How the Republic's constitution is changed, from its own chapter IX: what a whole new
+    // constitution proposed for the place would have to pass through.
+    key: "rso-constitutional-amendment",
+    authority: "rso",
+    name: "A change to the Constitution",
+    appliesTo: ["constitution"],
+    venue: "legislature",
+    openTo: "members",
+    whoMaySign:
+      "The President, or deputies of the Parliament numbering at least one third of those elected; citizens do not hold the right themselves",
+    signatures: null,
+    alsoRequired: [
+      "Chapters I, II and IX of the Constitution can be changed only by referendum (Art. 92(3))",
+      "No change can be put forward or considered while martial law or a state of emergency is in force (Art. 92(2))",
+    ],
+    window: null,
+    outcome:
+      "Amendments to chapters III to VIII are adopted by the Parliament with two thirds of the votes of all elected deputies and sent to the President within 7 days for signature and official publication (Art. 93).",
+    source: {
+      title: "Constitution (Basic Law) of the Republic of South Ossetia",
+      provision: "Art. 92 and 93",
+      url: "https://presidentruo.org/konstitucziya-osnovnoj-zakon-respubliki-yuzhnaya-osetiya/",
+      readOn: "2026-12-31",
+    },
+    text: {
+      ru: {
+        name: "Изменение Конституции",
+        whoMaySign:
+          "Президент или депутаты Парламента в количестве не менее одной трети от числа избранных; сами граждане этим правом не обладают",
+        alsoRequired: [
+          "Положения глав I, II и IX Конституции могут быть изменены только в результате референдума (ст. 92, ч. 3)",
+          "Вопрос об изменении Конституции не может быть выдвинут и рассмотрен в период военного или чрезвычайного положения (ст. 92, ч. 2)",
+        ],
+        outcome:
+          "Поправки к главам III — VIII принимаются Парламентом большинством в две трети голосов от общего числа избранных депутатов и в течение 7 дней направляются Президенту для подписания и официального опубликования (ст. 93).",
+        sourceTitle: "Конституция (Основной Закон) Республики Южная Осетия",
+        provision: "Статьи 92 и 93",
+      },
+      de: {
+        name: "Eine Änderung der Verfassung",
+        whoMaySign:
+          "Der Präsident oder Abgeordnete des Parlaments, mindestens ein Drittel der gewählten; die Bürgerinnen und Bürger selbst haben dieses Recht nicht",
+        alsoRequired: [
+          "Die Kapitel I, II und IX der Verfassung können nur durch ein Referendum geändert werden (Art. 92 Abs. 3)",
+          "Während des Kriegs- oder Ausnahmezustands kann keine Änderung eingebracht oder behandelt werden (Art. 92 Abs. 2)",
+        ],
+        outcome:
+          "Änderungen der Kapitel III bis VIII beschliesst das Parlament mit zwei Dritteln der Stimmen aller gewählten Abgeordneten; sie gehen innert 7 Tagen an den Präsidenten zur Unterzeichnung und amtlichen Veröffentlichung (Art. 93).",
+        sourceTitle: "Verfassung (Grundgesetz) der Republik Südossetien",
+        provision: "Art. 92 und 93",
+      },
+    },
+  },
+  {
     key: "ru-bill",
     authority: "ru",
     name: "A bill put before the State Duma",
