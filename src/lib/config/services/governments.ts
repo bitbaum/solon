@@ -8,77 +8,28 @@
  * So another canton or city is a file of what is different there and one entry
  * here; until it is written, its people have what holds in the whole country.
  */
-import {
-  LIECHTENSTEIN_HELPERS,
-  SWISS_HELPERS,
-  ZURICH_CITY_HELPERS,
-  ZURICH_HELPERS,
-  type Helper,
-} from "./help";
+import { LIECHTENSTEIN_HELPERS, SWISS_HELPERS, ZURICH_CITY_HELPERS, ZURICH_HELPERS } from "./help";
 import { LIFE, LIFE_OFFICES } from "./liechtenstein/life";
 import { CALIFORNIA } from "./united-states/california";
 import { UNITED_STATES } from "./united-states/federal";
 import { SAN_FRANCISCO } from "./united-states/san-francisco";
 import { VADUZ_EVENTS, VADUZ_OFFICES, VADUZ_OWN } from "./liechtenstein/vaduz";
 import { WORK, WORK_OFFICES } from "./liechtenstein/work";
-import type { LifeEvent } from "./life-event";
-import type { Process } from "./process";
 import { EVERYWHERE } from "./switzerland/everywhere";
 import { FEDERAL, FEDERAL_OFFICES } from "./switzerland/federal";
 import { VIOLENCE } from "./switzerland/violence";
-import type { TaskText } from "./types";
-import type { Office } from "./zurich/parse";
 import {
   ZURICH_WANTS,
   CANTON_ZURICH_WANTS,
   SWITZERLAND_WANTS,
   VADUZ_WANTS,
   LIECHTENSTEIN_WANTS,
-  type WantWays,
 } from "./want-ways";
 import { EVENTS, PROCESSES } from "./zurich/processes";
 import { CANTON_IDS, SWISS_IDS } from "./zurich/processes/levels";
+import type { Government } from "./government";
 
-export interface Government {
-  /** Its address: /government/<id>. */
-  id: string;
-  /** The place it governs, as the places have it. */
-  path: string;
-  level: "country" | "canton" | "state" | "city";
-  /** False where the atlas has no page for it: its record is then the level above's. */
-  atlas?: false;
-  /** What most people come for here, where the order of ./demand.ts (a Swiss study) does not fit. */
-  most?: readonly string[];
-  /** The day its organisations' pages were read, where not HELP_READ_ON (./help.ts). */
-  helpReadOn?: string;
-  /** The government above it, whose dealings hold here too. */
-  within?: string;
-  /** As its people call the place, and as the level that decides. */
-  place: TaskText;
-  name: TaskText;
-  /** Who should choose it. */
-  hint: TaskText;
-  processes: readonly Process[];
-  /** Which of its own plans and dealings answer the six doors' wants. */
-  wants?: WantWays;
-  /** The language its offices are written to in; a level inherits it from the one above. */
-  language?: "de" | "en";
-  /** Its people hold Switzerland's residence permits (permit-guide.ts). */
-  swissPermits?: true;
-  /** Dealings of the levels above that this one tells for itself. */
-  covers?: readonly string[];
-  events?: readonly LifeEvent[];
-  /** Organisations that help here where an authority does not, or sooner. */
-  helpers?: readonly Helper[];
-  /** Offices that are in no directory of their own. */
-  offices?: readonly Office[];
-  /** The day those offices' pages were read. */
-  readOn?: string;
-  /** How a question names it. */
-  named?: RegExp;
-  /** When someone may be in danger: the number of the police, and the dealings to show at once. */
-  help: { police: string; crisis: string; violence: string };
-}
+export type { Government };
 
 const zurich = (test: (id: string) => boolean) => PROCESSES.filter((p) => test(p.id));
 

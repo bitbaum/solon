@@ -1,4 +1,4 @@
-import type { Government } from "../../governments";
+import type { Government } from "../../government";
 import { en } from "../dealing";
 import { FEDERAL_DEALINGS } from "./dealings";
 import { UNITED_STATES_WANTS } from "./wants";
