@@ -30,6 +30,8 @@ export interface RecordedVote {
   /** The official page or file a reader can open. */
   url: string;
   ballots: Ballot[];
+  /** How each group voted, when the record adds that up itself. */
+  groups?: GroupTally[];
 }
 
 export interface VoteRecordRef {
@@ -42,6 +44,8 @@ export interface VoteReader {
   /** Key in config LAW_AUTHORITIES: whose law these votes make. */
   authority: string;
   homepage: string;
+  /** The parliament's own hosts; nothing is read from anywhere else. */
+  hosts: readonly string[];
   list(doFetch: typeof fetch): Promise<VoteRecordRef[]>;
   /** The votes in one record; throws when the record does not add up. */
   read(bytes: Uint8Array, record: VoteRecordRef): Promise<RecordedVote[]>;

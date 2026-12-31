@@ -2,9 +2,11 @@
  * Liechtenstein's Landtag: one PDF for each day of session since March 2010, one vote after another
  * (matter, question, time, counts, who voted how). Free of I/O below `landtagLi`, so it is tested on rows.
  */
+import { getText } from "../publishers/http";
 import type { Ballot, Choice, RecordedVote, VoteReader, VoteRecordRef } from "./types";
 
 const HOME = "https://www.landtag.li/protokolle/";
+const HOSTS = ["www.landtag.li"];
 const FIRST_YEAR = 2010;
 
 /** Files of some years carry Latin letters under Mac codes: "J¸rgen". */
@@ -116,12 +118,16 @@ export const landtagLi: VoteReader = {
   key: "landtag-li",
   authority: "li",
   homepage: HOME,
+  hosts: HOSTS,
   async list(doFetch) {
     const found = new Map<string, VoteRecordRef>();
     for (let year = FIRST_YEAR; year <= new Date().getFullYear(); year++) {
-      const page = await doFetch(`${HOME}default.aspx?mode=abstimmungen&prim=${year}&value=23`);
-      if (!page.ok) throw new Error(`the list of ${year} answered ${page.status}`);
-      for (const [, path, day] of (await page.text()).matchAll(
+      const page = await getText(
+        `${HOME}default.aspx?mode=abstimmungen&prim=${year}&value=23`,
+        doFetch,
+        HOSTS,
+      );
+      for (const [, path, day] of page.matchAll(
         /\.\/(abstimmungsergebnisse\/[^"?]*?_(\d{8})[^"?]*\.pdf)/g,
       ))
         found.set(path!, { ref: day!, url: HOME + path });

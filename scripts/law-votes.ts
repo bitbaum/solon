@@ -26,7 +26,7 @@ async function check(reader: VoteReader, laws?: string) {
     Array.from({ length: AT_ONCE }, async () => {
       for (let r = queue.shift(); r; r = queue.shift())
         try {
-          const got = await read(r.url, fetch);
+          const got = await read(r.url, fetch, reader.hosts);
           bytesRead += got.bytes.length;
           votes.push(...(await reader.read(got.bytes, r)));
         } catch (error) {
