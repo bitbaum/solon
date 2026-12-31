@@ -5,6 +5,7 @@
  * under src/lib/law names none of them.
  */
 
+import { unionOfKey } from "@/lib/config/places/unions";
 import { WORLD } from "@/lib/config/world";
 import { countryOf as registryCountry } from "@/lib/config/world/countries";
 import { EXTRA_PLACES } from "@/lib/config/world/kinds";
@@ -107,10 +108,11 @@ export interface LawAuthority {
    */
   topLevel?: true;
   /**
-   * A union of countries: the ISO 3166-1 codes of its members. Its law applies in each, so it is
-   * the layer above every member's own law (the European Union above Estonia and Luxembourg).
+   * Speaks for a union of countries: the union's key in Places (src/lib/config/places/unions.ts),
+   * which alone says who its members are (`unionMembers`). Its law applies in each, so it is the
+   * layer above every member's own law (the European Union above Estonia and Luxembourg).
    */
-  members?: readonly string[];
+  union?: string;
   /** The notice the publisher's terms ask a reuser to show beside the text, verbatim. */
   attribution?: string;
   /**
@@ -201,15 +203,12 @@ export const LISTED_AUTHORITIES: readonly LawAuthority[] = [
   // Germany's federal law; the Länder's own law is a follow-up (each publishes its own).
   { key: "de", label: "Germany", place: { scheme: "iso_3166_1", value: "DE" } },
   // A union of countries: no single place; its law applies in each member, above the member's
-  // own. The 27 members since 1 February 2020, the day the United Kingdom left.
+  // own. Who its members are is Places' to say (src/lib/config/places/unions.ts).
   {
     key: "eu",
     label: "European Union",
     place: null,
-    members: [
-      ...["AT", "BE", "BG", "CY", "CZ", "DE", "DK", "EE", "ES", "FI", "FR", "GR", "HR", "HU"],
-      ...["IE", "IT", "LT", "LU", "LV", "MT", "NL", "PL", "PT", "RO", "SE", "SI", "SK"],
-    ],
+    union: "european_union",
     // EUR-Lex's legal notice: reuse is authorised provided the source is acknowledged
     // (Commission Decision 2011/833/EU on the reuse of Commission documents).
     attribution: "© European Union, https://eur-lex.europa.eu",
@@ -1312,6 +1311,13 @@ export const GCNH = {
    */
   pauseMs: 11_000,
 } as const;
+
+/**
+ * The members of the union an authority speaks for, as ISO 3166-1 codes; undefined for any other
+ * authority. Read from Places' list of unions: the law side keeps no list of its own.
+ */
+export const unionMembers = (authority: LawAuthority): readonly string[] | undefined =>
+  authority.union ? unionOfKey(authority.union)?.members : undefined;
 
 /**
  * The country whose law an authority's law sits within, as ISO 3166-1: a

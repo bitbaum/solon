@@ -38,8 +38,6 @@ export const GOVERNMENTS: readonly Government[] = [
     id: "zurich",
     wants: ZURICH_WANTS,
     path: "switzerland/zurich/bezirk-zurich/zurich",
-    level: "city",
-    within: "canton-zurich",
     place: {
       en: "Zürich",
       de: "Zürich",
@@ -93,8 +91,6 @@ export const GOVERNMENTS: readonly Government[] = [
     id: "canton-zurich",
     wants: CANTON_ZURICH_WANTS,
     path: "switzerland/zurich",
-    level: "canton",
-    within: "switzerland",
     place: {
       en: "Canton of Zürich",
       de: "Kanton Zürich",
@@ -143,7 +139,6 @@ export const GOVERNMENTS: readonly Government[] = [
     language: "de",
     swissPermits: true,
     path: "switzerland",
-    level: "country",
     place: {
       en: "Switzerland",
       de: "Schweiz",
@@ -184,8 +179,6 @@ export const GOVERNMENTS: readonly Government[] = [
     id: "vaduz",
     wants: VADUZ_WANTS,
     path: "liechtenstein/oberland/vaduz",
-    level: "city",
-    within: "liechtenstein",
     place: {
       en: "Vaduz",
       de: "Vaduz",
@@ -227,7 +220,6 @@ export const GOVERNMENTS: readonly Government[] = [
     wants: LIECHTENSTEIN_WANTS,
     language: "de",
     path: "liechtenstein",
-    level: "country",
     place: {
       en: "Liechtenstein",
       de: "Liechtenstein",

@@ -9,8 +9,6 @@ export const SAN_FRANCISCO: Government = {
   path: "united-states/california/san-francisco",
   // The atlas holds the states and only some counties: no page for the city yet.
   atlas: false,
-  level: "city",
-  within: "california",
   place: en("San Francisco"),
   name: en("City and County of San Francisco"),
   hint: en("City, state and country together"),

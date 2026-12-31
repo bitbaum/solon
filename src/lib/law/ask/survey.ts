@@ -52,7 +52,7 @@ const BY_KEY = new Map(LAW_AUTHORITIES.map((a) => [a.key, a]));
  */
 export const SURVEY_AUTHORITIES: readonly string[] = LISTED_AUTHORITIES.filter(
   (a) =>
-    !a.members && (a.key in GLOBE_FEATURES || a.place?.scheme === "bfs_canton" || a.key === "ch"),
+    !a.union && (a.key in GLOBE_FEATURES || a.place?.scheme === "bfs_canton" || a.key === "ch"),
 ).map((a) => a.key);
 
 const WHERE =

@@ -1,16 +1,25 @@
 /**
  * Where a law applies, as a tree: a union of countries, a country, its cantons,
  * their communes (design: docs/design/2026-11-law-navigation.md). The tree is
- * derived from `LAW_AUTHORITIES` (`place`, `within` and `members`), never typed here, so a new country,
+ * derived from `LAW_AUTHORITIES` (`place`, `within` and `union`), never typed here, so a new country,
  * a territory nobody recognises or an organisation's bylaws is a row of
  * configuration and the pages, the sitemap and the tools follow.
  */
 import { sql } from "drizzle-orm";
-import { LAW_AUTHORITIES, countryOf, type LawAuthority } from "@/lib/config/law";
+import { LAW_AUTHORITIES, countryOf, unionMembers, type LawAuthority } from "@/lib/config/law";
 import type { Database } from "@/lib/db/client";
 import type { ActSearchHit, AuthorityCoverage } from "./register/coverage";
 
-export type PlaceLevel = "union" | "country" | "region" | "commune" | "shared";
+/**
+ * Where an authority stands in the tree of law, which is not a level of any country: a pack's
+ * levels (canton, Landschaft, county) are the country's own words and stay in Places. These five
+ * are the shapes the law tree has everywhere: a union above countries, the top of a tree, a part
+ * directly under the top, a part under another, and a body no single place holds (`shared`: the
+ * cantons together, a collection of model texts), which Places has no word for. The law API
+ * returns them (`law_authorities`), so they are a contract and not a wording.
+ */
+export const LAW_TREE_LEVELS = ["union", "country", "region", "commune", "shared"] as const;
+export type PlaceLevel = (typeof LAW_TREE_LEVELS)[number];
 
 export const authorityOf = (key: string): LawAuthority | undefined =>
   LAW_AUTHORITIES.find((a) => a.key === key);
@@ -21,11 +30,11 @@ export const countryAuthority = (country: string): LawAuthority | undefined =>
 
 /** The union of countries a country belongs to, whose law applies there above its own: the European Union above Estonia. */
 export const unionOf = (country: string): LawAuthority | undefined =>
-  LAW_AUTHORITIES.find((a) => a.members?.includes(country));
+  LAW_AUTHORITIES.find((a) => unionMembers(a)?.includes(country));
 
 /** What kind of place an authority speaks for. */
 export function levelOf(authority: LawAuthority): PlaceLevel {
-  if (authority.members) return "union";
+  if (authority.union) return "union";
   if (authority.within) return "commune";
   if (authority.place?.scheme === "iso_3166_1" || authority.topLevel) return "country";
   return authority.place === null ? "shared" : "region";
