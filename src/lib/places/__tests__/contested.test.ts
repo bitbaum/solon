@@ -161,7 +161,15 @@ describe("a scenario", () => {
       "Constitution of the Russian Federation, Art. 65 part 1 (the republics)",
       "Treaty between the Republic of South Ossetia and the Russian Federation on alliance and integration (18 March 2015), preamble",
       "Decree of the President of the Republic of South Ossetia of 13 May 2022",
+      "Decree No. 315 of the President of the Republic of South Ossetia of 30 May 2022, point 3",
+      "Statement of the delegation of the Republic of South Ossetia on its consultations with Russia (21 June 2022)",
+      "Statement of the President of the Republic of South Ossetia of 26 September 2022",
     ]);
+    // The decree that called the referendum is never shown without the one that suspended it.
+    expect(basis[3]!.quote.text).toContain("приостановить действие Указа");
+    for (const [locale, words] of Object.entries(so.scenarios[0]!.status)) {
+      expect(words, locale).toMatch(/30(\.| May| mai| maggio| мая)/);
+    }
     // The list of republics is quoted whole, and the place is not in it.
     expect(basis[0]!.quote.text).toContain("Республика Северная Осетия - Алания");
     expect(basis[0]!.quote.text).not.toContain("Южная Осетия");

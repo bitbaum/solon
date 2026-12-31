@@ -1302,7 +1302,8 @@
     "it": "Protezione dell'ambiente",
     "zh": "环境保护",
     "ja": "環境保護",
-    "ko": "환경 보호"
+    "ko": "환경 보호",
+    "ru": "Охрана окружающей среды"
   },
   "Environmental protection n.e.c.": {
     "it": "Protezione dell'ambiente n.a.c.",
@@ -1512,7 +1513,8 @@
     "it": "Servizi pubblici generali",
     "zh": "一般公共服务",
     "ja": "一般公共サービス",
-    "ko": "일반 공공 서비스"
+    "ko": "일반 공공 서비스",
+    "ru": "Общегосударственные вопросы"
   },
   "General public services n.e.c.": {
     "it": "Servizi pubblici generali n.a.c.",
@@ -1569,7 +1571,8 @@
     "it": "Sanità",
     "zh": "卫生",
     "ja": "保健",
-    "ko": "보건"
+    "ko": "보건",
+    "ru": "Здравоохранение"
   },
   "Health n.e.c.": {
     "it": "Sanità n.a.c.",
@@ -2217,7 +2220,8 @@
     "it": "Imposta sul reddito delle persone fisiche",
     "zh": "个人所得税",
     "ja": "個人所得税",
-    "ko": "개인 소득세"
+    "ko": "개인 소득세",
+    "ru": "Подоходный налог"
   },
   "Police services": {
     "it": "Servizi di polizia",
@@ -4334,11 +4338,6 @@
     "ja": "医療用途、科学的試験、他人と一緒に使用する場合のより厳しい規定は解説に記載しています。これらは、成人が一人で使用する場合を対象とするこの項目の評価を変えるものではありません。",
     "ko": "의료용 사용, 과학적 시험, 여럿이 함께 사용하는 경우의 더 엄격한 규정은 해설에 기재됩니다. 이 항목은 혼자인 성인에 관한 것이므로 이러한 내용은 판단을 바꾸지 않습니다."
   },
-  "South Ossetia is quoted from its constitution, its Tax Code (Part Two) and its law on the 2023 budget, all as its Parliament publishes them. Georgia is quoted from the Constitute Project's English translation of its constitution, and its tax rates from PwC's summary, which is not the law: the authentic Georgian texts are on matsne.gov.ge, which refused Solon's reader on the day this was read. Not read yet: the statutes each constitution leaves the detail to (citizenship, military service), each side's budget in later years, Georgia's state budget, and what each side's law says about documents and property made under the other's. Solon's own copy of the South Ossetian Tax Code holds only the page that links the code's Word file; reading that file into the register is work in progress.": {
-    "zh": "南奥塞梯部分引自其议会公布的宪法、税法典（第二部分）和2023年预算法。格鲁吉亚部分引自Constitute Project的宪法英文译本，税率引自普华永道（PwC）的摘要，该摘要并非法律：格鲁吉亚语正式文本载于matsne.gov.ge，但在查阅当天该网站拒绝了Solon的读取程序。尚未查阅：各自宪法交由下位法规定细节的法规（国籍、兵役）、双方以后年度的预算、格鲁吉亚国家预算，以及双方法律对在对方管辖下形成的文件和财产如何规定。Solon自存的南奥塞梯税法典副本仅包含链接该法典Word文件的页面；将该文件读入登记册的工作正在进行中。",
-    "ja": "南オセチアについては、その憲法、税法典（第2部）、2023年予算法から、いずれもその議会が公表するとおりに引用しています。ジョージアについては、Constitute Projectによる憲法の英訳から引用し、税率はPwCの概要から引用していますが、これは法律そのものではありません。ジョージア語の正文はmatsne.gov.geにありますが、読み込みを行った日にはSolonの読み取りを拒否しました。まだ読んでいないもの：各憲法が詳細を委ねている法律（国籍、兵役）、各側の翌年以降の予算、ジョージアの国家予算、そして他方の下で作成された文書や財産について各側の法律が定めていること。Solonが保有する南オセチア税法典の写しは、法典のWordファイルへのリンクがあるページのみです。そのファイルを登録簿に取り込む作業は進行中です。",
-    "ko": "남오세티야는 의회가 게시한 헌법, 조세법(제2부), 2023년 예산법에서 인용합니다. 조지아는 헌법의 경우 Constitute Project의 영어 번역에서, 세율은 PwC의 요약에서 인용하며, 이 요약은 법률이 아닙니다. 정본인 조지아어 법령은 matsne.gov.ge에 있으나, 이를 읽은 날 해당 사이트가 Solon의 리더를 거부했습니다. 아직 읽지 않은 것: 각 헌법이 세부 사항을 위임한 법률(국적, 병역), 이후 연도 양측의 예산, 조지아의 국가 예산, 그리고 상대측 법에 따라 작성된 문서와 재산에 대해 각측 법률이 정하는 내용입니다. Solon이 보유한 남오세티야 조세법 사본에는 법전의 Word 파일로 연결되는 페이지만 있으며, 그 파일을 등록부에 읽어 들이는 작업은 진행 중입니다."
-  },
   "Who governs which part and over whom is quoted from the Interim Agreement of 1995, as both sides signed it; how far it describes practice today is not stated here, because no source read for this page says so. The localities Israel's Central Bureau of Statistics lists in its Judea and Samaria Area have their own pages, from its locality file. Not read yet: the localities of the Palestinian Central Bureau of Statistics (its site refused this reader's secure connection on the day of reading), the military orders and the Israeli statutes the Agreement leaves in force over Israelis, the Knesset's rules on who may propose a bill, Israel's Nationality Law, and each side's budget.": {
     "zh": "哪一方管辖哪一部分、对谁行使管辖，引自双方签署的1995年《临时协议》；该协议在多大程度上反映今天的实际情况，此处不作说明，因为本页查阅的任何来源都没有说明这一点。以色列中央统计局在其“犹太和撒马利亚地区”中列出的居民点，根据其居民点文件各有单独页面。尚未查阅：巴勒斯坦中央统计局的居民点（查阅当天其网站拒绝了本读取程序的安全连接）、该协议对以色列人保持有效的军事命令和以色列法规、以色列议会关于谁可以提出法案的规则、以色列《国籍法》，以及双方的预算。",
     "ja": "誰がどの部分を、誰に対して統治するかは、双方が署名した1995年の暫定合意から引用しています。それが今日の実態をどこまで表しているかは、このページのために読んだ資料のいずれにも記載がないため、ここでは述べていません。イスラエル中央統計局が「ユダヤ・サマリア地区」に掲載している地域には、同局の地域ファイルに基づくそれぞれのページがあります。まだ読んでいないもの：パレスチナ中央統計局の地域（読み込みを行った日、同局のサイトはこの読み取りの安全な接続を拒否しました）、合意がイスラエル人に対して効力を残している軍令とイスラエルの法律、誰が法案を提出できるかに関するクネセトの規則、イスラエルの国籍法、そして各側の予算。",
@@ -5857,37 +5856,65 @@
   "Defence": {
     "zh": "国防",
     "ja": "防衛",
-    "ko": "국방"
+    "ko": "국방",
+    "de": "Verteidigung",
+    "fr": "Défense",
+    "it": "Difesa",
+    "ru": "Оборона"
   },
   "Public order and safety": {
     "zh": "公共秩序和安全",
     "ja": "公共の秩序・安全",
-    "ko": "공공질서 및 안전"
+    "ko": "공공질서 및 안전",
+    "de": "Öffentliche Ordnung und Sicherheit",
+    "fr": "Ordre et sécurité publics",
+    "it": "Ordine pubblico e sicurezza",
+    "ru": "Общественный порядок и безопасность"
   },
   "Economic affairs": {
     "zh": "经济事务",
     "ja": "経済業務",
-    "ko": "경제 업무"
+    "ko": "경제 업무",
+    "de": "Wirtschaftliche Angelegenheiten",
+    "fr": "Affaires économiques",
+    "it": "Affari economici",
+    "ru": "Экономические вопросы"
   },
   "Housing and community amenities": {
     "zh": "住房和社区设施",
     "ja": "住宅・地域施設",
-    "ko": "주택 및 지역사회 편의시설"
+    "ko": "주택 및 지역사회 편의시설",
+    "de": "Wohnungswesen und kommunale Einrichtungen",
+    "fr": "Logements et équipements collectifs",
+    "it": "Abitazioni e assetto territoriale",
+    "ru": "Жилищно-коммунальное хозяйство"
   },
   "Recreation, culture and religion": {
     "zh": "娱乐、文化和宗教",
     "ja": "娯楽・文化・宗教",
-    "ko": "여가, 문화 및 종교"
+    "ko": "여가, 문화 및 종교",
+    "de": "Freizeitgestaltung, Kultur und Religion",
+    "fr": "Loisirs, culture et culte",
+    "it": "Attività ricreative, culturali e di culto",
+    "ru": "Отдых, культура и религия"
   },
   "Education": {
     "zh": "教育",
     "ja": "教育",
-    "ko": "교육"
+    "ko": "교육",
+    "de": "Bildungswesen",
+    "fr": "Enseignement",
+    "it": "Istruzione",
+    "ru": "Образование"
   },
   "Social protection": {
     "zh": "社会保障",
     "ja": "社会保護",
-    "ko": "사회 보호"
+    "ko": "사회 보호",
+    "de": "Soziale Sicherung",
+    "fr": "Protection sociale",
+    "it": "Protezione sociale",
+    "ru": "Социальная защита"
   },
   "Total revenue": {
     "zh": "总收入",
@@ -5917,7 +5944,11 @@
   "Value added tax": {
     "zh": "增值税",
     "ja": "付加価値税",
-    "ko": "부가가치세"
+    "ko": "부가가치세",
+    "de": "Mehrwertsteuer",
+    "fr": "Taxe sur la valeur ajoutée",
+    "it": "Imposta sul valore aggiunto",
+    "ru": "Налог на добавленную стоимость"
   },
   "Social contributions": {
     "zh": "社会保障缴款",
@@ -7550,5 +7581,771 @@
     "zh": "年末该单位内领取养老金的人数，按统计机构的口径统计。",
     "ja": "年末時点でその単位において年金を受け取っている人の数（統計機関の集計による）。",
     "ko": "연말에 해당 단위에서 연금을 받는 사람의 수로, 통계 기관이 집계한 것입니다."
+  },
+  "Review of the execution of the State Budget of Georgia for 2023 over 12 months (a report of the Ministry of Finance, not a law)": {
+    "de": "Übersicht über den Vollzug des Staatshaushalts Georgiens für 2023 über 12 Monate (ein Bericht des Finanzministeriums, kein Gesetz)",
+    "fr": "Aperçu de l'exécution du budget de l'État de la Géorgie pour 2023 sur 12 mois (un rapport du ministère des Finances, non une loi)",
+    "it": "Rassegna dell'esecuzione del bilancio dello Stato della Georgia per il 2023 su 12 mesi (un rapporto del ministero delle Finanze, non una legge)",
+    "ru": "Обзор исполнения Государственного бюджета Грузии за 12 месяцев 2023 года (отчёт Министерства финансов, а не закон)",
+    "zh": "2023年格鲁吉亚国家预算12个月执行情况概述（财政部的报告，不是法律）",
+    "ja": "2023年ジョージア国家予算の12か月間の執行の概要（財務省の報告書であり、法律ではない）",
+    "ko": "2023년 조지아 국가예산 12개월 집행 개요(재무부 보고서이며 법률이 아님)"
+  },
+  "The forecast for the revenue of the State Budget for 2023 was set at 18,239,900.0 thousand lari; in the reporting period 18,716,484.4 thousand lari were collected, that is 102.6% of the forecast.": {
+    "de": "Die Prognose für die Einnahmen des Staatshaushalts 2023 wurde auf 18 239 900,0 Tausend Lari festgelegt; im Berichtszeitraum wurden 18 716 484,4 Tausend Lari eingenommen, das sind 102,6% der Prognose.",
+    "fr": "La prévision des recettes du budget de l'État pour 2023 a été fixée à 18 239 900,0 milliers de laris ; au cours de la période, 18 716 484,4 milliers de laris ont été perçus, soit 102,6 % de la prévision.",
+    "it": "La previsione delle entrate del bilancio dello Stato per il 2023 è stata fissata in 18 239 900,0 migliaia di lari; nel periodo sono stati incassati 18 716 484,4 migliaia di lari, cioè il 102,6% della previsione.",
+    "ru": "Прогноз доходов государственного бюджета на 2023 год был установлен в размере 18 239 900,0 тыс. лари; за отчётный период поступило 18 716 484,4 тыс. лари, то есть 102,6% прогноза.",
+    "zh": "2023年国家预算收入的预测额定为18,239,900.0千拉里；报告期内实际收入18,716,484.4千拉里，即预测额的102.6%。",
+    "ja": "2023年国家予算の歳入見込みは18,239,900.0千ラリと定められ、報告期間に18,716,484.4千ラリが収納された。これは見込みの102.6%にあたる。",
+    "ko": "2023년 국가예산 수입 전망치는 18,239,900.0천 라리로 정해졌으며, 보고 기간에 18,716,484.4천 라리가 징수되어 전망치의 102.6%에 해당한다."
+  },
+  "Taxes": {
+    "de": "Steuern",
+    "fr": "Impôts",
+    "it": "Imposte",
+    "ru": "Налоги",
+    "zh": "税收",
+    "ja": "租税",
+    "ko": "조세"
+  },
+  "Grants: in support of the budget": {
+    "de": "Zuschüsse: zur Unterstützung des Haushalts",
+    "fr": "Dons : appui budgétaire",
+    "it": "Sovvenzioni: a sostegno del bilancio",
+    "ru": "Гранты: на поддержку бюджета",
+    "zh": "赠款：预算支持",
+    "ja": "無償資金：財政支援",
+    "ko": "무상 지원금: 예산 지원"
+  },
+  "Grants, as the report calls them; it does not name who gave them": {
+    "de": "Zuschüsse, wie der Bericht sie nennt; wer sie gab, sagt er nicht",
+    "fr": "Des dons, selon le terme du rapport ; il ne dit pas qui les a versés",
+    "it": "Sovvenzioni, come le chiama il rapporto; non dice chi le ha date",
+    "ru": "Гранты, как их называет отчёт; кто их дал, он не указывает",
+    "zh": "报告称之为赠款；未说明由谁提供",
+    "ja": "報告書のいう無償資金。提供者は記されていない",
+    "ko": "보고서가 무상 지원금이라 부르는 것으로, 누가 주었는지는 밝히지 않음"
+  },
+  "Grants: within investment projects": {
+    "de": "Zuschüsse: im Rahmen von Investitionsprojekten",
+    "fr": "Dons : dans le cadre de projets d'investissement",
+    "it": "Sovvenzioni: nell'ambito di progetti di investimento",
+    "ru": "Гранты: в рамках инвестиционных проектов",
+    "zh": "赠款：投资项目内",
+    "ja": "無償資金：投資事業の枠内",
+    "ko": "무상 지원금: 투자 사업 내"
+  },
+  "Grants: the “registry grants” held on the Treasury's account": {
+    "de": "Zuschüsse: die auf dem Konto des Schatzamts geführten «Registerzuschüsse»",
+    "fr": "Dons : les « dons du registre » tenus sur le compte du Trésor",
+    "it": "Sovvenzioni: le «sovvenzioni del registro» tenute sul conto del Tesoro",
+    "ru": "Гранты: так называемые «реестровые гранты» на счёте Казначейства",
+    "zh": "赠款：记在国库账户上的“登记赠款”",
+    "ja": "無償資金：国庫口座に計上されたいわゆる「登録無償資金」",
+    "ko": "무상 지원금: 국고 계정에 있는 이른바 ‘등록 지원금’"
+  },
+  "Grants: paid into the State Budget by Georgia's legal entities of public law": {
+    "de": "Zuschüsse: von Georgiens juristischen Personen des öffentlichen Rechts in den Staatshaushalt eingezahlt",
+    "fr": "Dons : versés au budget de l'État par les personnes morales de droit public géorgiennes",
+    "it": "Sovvenzioni: versate al bilancio dello Stato dalle persone giuridiche di diritto pubblico georgiane",
+    "ru": "Гранты: средства, перечисленные в государственный бюджет юридическими лицами публичного права Грузии",
+    "zh": "赠款：格鲁吉亚公法法人缴入国家预算的款项",
+    "ja": "無償資金：ジョージアの公法上の法人が国家予算に納めた資金",
+    "ko": "무상 지원금: 조지아 공법상 법인이 국가예산에 납입한 자금"
+  },
+  "Other revenue": {
+    "de": "Übrige Einnahmen",
+    "fr": "Autres recettes",
+    "it": "Altre entrate",
+    "ru": "Прочие доходы",
+    "zh": "其他收入",
+    "ja": "その他の歳入",
+    "ko": "기타 수입"
+  },
+  "The report prints the State Budget's taxes as one line, and its other revenue as one line, so neither fits a single category of the European System of Accounts: both are counted in the total only. Solon placed the budget-support grants and what public-law entities paid in as other current transfers and the grants within investment projects as capital transfers. Spending is the report's own table by function, whose ten groups are the ten divisions of the Classification of the Functions of Government (COFOG); Solon placed each on the division of the same number. That table adds up expenses (16,928,572.2 thousand lari) and the purchase of non-financial assets (3,972,798.8), so the total here is 20,901,371.0; the report's “payments” of 22,350,179.4 also count loans given and debt repaid. The balance is the report's own “overall balance”, which counts 203,359.0 from the sale of non-financial assets. Chapter VI has a line for the body Georgia's law calls the “Administration of the temporary administrative-territorial unit on the territory of the former Autonomous Region of South Ossetia”: 2,818.0 thousand lari paid, of 2,830.0 allocated. What the other lines spend for people from the contested territory, or in it, the report does not say.": {
+    "de": "Der Bericht weist die Steuern des Staatshaushalts in einer Zeile aus und die übrigen Einnahmen in einer weiteren; keine passt in eine einzelne Kategorie des Europäischen Systems Volkswirtschaftlicher Gesamtrechnungen, daher zählen beide nur im Total. Solon hat die Zuschüsse zur Haushaltsunterstützung und die Einzahlungen der juristischen Personen des öffentlichen Rechts als übrige laufende Transfers zugeordnet, die Zuschüsse im Rahmen von Investitionsprojekten als Vermögenstransfers. Die Ausgaben sind die eigene Tabelle des Berichts nach Aufgabenbereichen, deren zehn Gruppen die zehn Abteilungen der Klassifikation der Aufgabenbereiche des Staates (COFOG) sind; Solon hat jede der Abteilung mit derselben Nummer zugeordnet. Diese Tabelle zählt Aufwendungen (16 928 572,2 Tausend Lari) und den Kauf nichtfinanzieller Vermögenswerte (3 972 798,8) zusammen, das Total hier ist daher 20 901 371,0; die «Auszahlungen» des Berichts von 22 350 179,4 enthalten auch gewährte Darlehen und zurückgezahlte Schulden. Der Saldo ist der «Gesamtsaldo» des Berichts, der 203 359,0 aus dem Verkauf nichtfinanzieller Vermögenswerte mitzählt. Kapitel VI hat eine Zeile für die Stelle, die Georgiens Recht «Verwaltung der vorläufigen administrativ-territorialen Einheit auf dem Gebiet des ehemaligen Autonomen Gebiets Südossetien» nennt: 2818,0 Tausend Lari ausbezahlt, von 2830,0 zugewiesenen. Was die anderen Zeilen für Menschen aus dem umstrittenen Gebiet oder in ihm ausgeben, sagt der Bericht nicht.",
+    "fr": "Le rapport présente les impôts du budget de l'État sur une seule ligne, et ses autres recettes sur une autre ; aucune ne correspond à une seule catégorie du Système européen des comptes : toutes deux ne comptent que dans le total. Solon a placé les dons d'appui budgétaire et les versements des personnes morales de droit public comme autres transferts courants, et les dons dans le cadre de projets d'investissement comme transferts en capital. Les dépenses sont le tableau par fonction du rapport lui-même, dont les dix groupes sont les dix divisions de la Classification des fonctions des administrations publiques (COFOG) ; Solon a placé chacun dans la division de même numéro. Ce tableau additionne les charges (16 928 572,2 milliers de laris) et l'achat d'actifs non financiers (3 972 798,8), d'où un total ici de 20 901 371,0 ; les « paiements » du rapport, 22 350 179,4, comptent aussi les prêts accordés et les dettes remboursées. Le solde est le « solde global » du rapport, qui compte 203 359,0 tirés de la vente d'actifs non financiers. Le chapitre VI a une ligne pour l'organe que le droit géorgien appelle « Administration de l'unité administrative-territoriale temporaire sur le territoire de l'ancienne région autonome d'Ossétie du Sud » : 2 818,0 milliers de laris versés, sur 2 830,0 alloués. Ce que les autres lignes dépensent pour les personnes originaires du territoire contesté, ou sur celui-ci, le rapport ne le dit pas.",
+    "it": "Il rapporto riporta le imposte del bilancio dello Stato in una sola riga, e le altre entrate in un'altra; nessuna corrisponde a una sola categoria del Sistema europeo dei conti: entrambe contano solo nel totale. Solon ha collocato le sovvenzioni a sostegno del bilancio e i versamenti delle persone giuridiche di diritto pubblico come altri trasferimenti correnti, e le sovvenzioni nell'ambito di progetti di investimento come trasferimenti in conto capitale. Le spese sono la tabella per funzione del rapporto stesso, i cui dieci gruppi sono le dieci divisioni della Classificazione delle funzioni delle amministrazioni pubbliche (COFOG); Solon ha collocato ciascuno nella divisione con lo stesso numero. Quella tabella somma le spese correnti (16 928 572,2 migliaia di lari) e l'acquisto di attività non finanziarie (3 972 798,8), quindi qui il totale è 20 901 371,0; i «pagamenti» del rapporto, 22 350 179,4, contano anche i prestiti concessi e i debiti rimborsati. Il saldo è il «saldo complessivo» del rapporto, che conta 203 359,0 dalla vendita di attività non finanziarie. Il capitolo VI ha una riga per l'organo che il diritto georgiano chiama «Amministrazione dell'unità amministrativo-territoriale temporanea sul territorio dell'ex regione autonoma dell'Ossezia del Sud»: 2 818,0 migliaia di lari versati, su 2 830,0 assegnati. Che cosa spendano le altre righe per le persone originarie del territorio conteso, o al suo interno, il rapporto non lo dice.",
+    "ru": "Отчёт показывает налоги государственного бюджета одной строкой и прочие доходы одной строкой; ни та ни другая не соответствует одной категории Европейской системы счетов, поэтому обе учтены только в итоге. Solon отнёс гранты на поддержку бюджета и средства, внесённые юридическими лицами публичного права, к прочим текущим трансфертам, а гранты в рамках инвестиционных проектов — к капитальным трансфертам. Расходы — это собственная таблица отчёта по функциям, десять групп которой соответствуют десяти разделам Классификации функций органов государственного управления (КФОГУ, COFOG); Solon отнёс каждую к разделу с тем же номером. Эта таблица складывает расходы (16 928 572,2 тыс. лари) и приобретение нефинансовых активов (3 972 798,8), поэтому итог здесь — 20 901 371,0; «платежи» отчёта, 22 350 179,4, включают также выданные кредиты и погашенный долг. Сальдо — это «общее сальдо» самого отчёта, в котором учтены 203 359,0 от продажи нефинансовых активов. В главе VI есть строка органа, который право Грузии называет «Администрацией временной административно-территориальной единицы на территории бывшей Юго-Осетинской автономной области»: выплачено 2818,0 тыс. лари из выделенных 2830,0. Сколько тратят другие строки на людей с оспариваемой территории или на ней самой, отчёт не говорит.",
+    "zh": "报告将国家预算的税收列为一行，其他收入列为一行，两者都不对应欧洲账户体系的单一类别，因此只计入总额。Solon将预算支持赠款和公法法人缴入的款项归为其他经常转移，将投资项目内的赠款归为资本转移。支出取自报告自身的职能分类表，其十个组别即政府职能分类（COFOG）的十个部类；Solon按相同编号归类。该表将费用（16,928,572.2千拉里）与购置非金融资产（3,972,798.8）相加，因此此处总额为20,901,371.0；报告中的“支付”22,350,179.4还包括发放的贷款和偿还的债务。差额为报告自身的“总差额”，其中计入出售非金融资产所得203,359.0。第六章有一行属于格鲁吉亚法律所称的“原南奥塞梯自治州领土上临时行政区域单位管理局”：拨款2,830.0千拉里，实付2,818.0千拉里。其他各行为来自该争议地区的人或在该地区花费多少，报告未作说明。",
+    "ja": "報告書は国家予算の租税を1行、その他の歳入を1行で示しており、いずれも欧州勘定体系の単一の区分に当てはまらないため、合計にのみ算入している。Solonは財政支援の無償資金と公法上の法人の納付金をその他の経常移転に、投資事業の枠内の無償資金を資本移転に分類した。歳出は報告書自身の機能別の表で、その10の群は政府機能分類（COFOG）の10の大分類にあたり、Solonは同じ番号の大分類に置いた。この表は費用（16,928,572.2千ラリ）と非金融資産の取得（3,972,798.8）を合わせたもので、ここでの合計は20,901,371.0となる。報告書の「支払」22,350,179.4には貸付金と債務の返済も含まれる。収支は報告書自身の「総合収支」で、非金融資産の売却による203,359.0を含む。第VI章には、ジョージアの法律が「旧南オセチア自治州の領域における暫定行政領域単位の行政府」と呼ぶ機関の行があり、配分2,830.0千ラリのうち2,818.0千ラリが支払われた。他の行が、係争地域の出身者のために、またはその地域で、いくら支出しているかは、報告書は述べていない。",
+    "ko": "보고서는 국가예산의 조세를 한 줄로, 기타 수입을 한 줄로 표시하며, 어느 것도 유럽계정체계의 단일 범주에 맞지 않아 합계에만 산입했다. Solon은 예산 지원금과 공법상 법인의 납입금을 기타 경상이전으로, 투자 사업 내 지원금을 자본이전으로 분류했다. 지출은 보고서 자체의 기능별 표이며, 그 열 개 그룹은 정부기능분류(COFOG)의 열 개 대분류이고 Solon은 같은 번호의 대분류에 배치했다. 이 표는 비용(16,928,572.2천 라리)과 비금융자산 취득(3,972,798.8)을 합한 것이어서 여기의 합계는 20,901,371.0이다. 보고서의 ‘지급’ 22,350,179.4에는 제공한 대출과 상환한 부채도 포함된다. 수지는 보고서 자체의 ‘총수지’로, 비금융자산 매각 대금 203,359.0을 포함한다. 제VI장에는 조지아 법이 ‘구 남오세티야 자치주 영토의 임시 행정구역 단위 행정청’이라 부르는 기관의 항목이 있으며, 배정액 2,830.0천 라리 중 2,818.0천 라리가 지급되었다. 다른 항목들이 분쟁 지역 출신 주민을 위해, 또는 그 지역에서 얼마를 쓰는지는 보고서가 밝히지 않는다."
+  },
+  "Law of Georgia on the State Budget of Georgia for 2023, as amended on 6 October 2023": {
+    "de": "Gesetz Georgiens über den Staatshaushalt Georgiens für 2023, geändert am 6. Oktober 2023",
+    "fr": "Loi de la Géorgie sur le budget de l'État de la Géorgie pour 2023, modifiée le 6 octobre 2023",
+    "it": "Legge della Georgia sul bilancio dello Stato della Georgia per il 2023, modificata il 6 ottobre 2023",
+    "ru": "Закон Грузии «О Государственном бюджете Грузии на 2023 год» в редакции от 6 октября 2023 года",
+    "zh": "格鲁吉亚《2023年格鲁吉亚国家预算法》，2023年10月6日修订",
+    "ja": "ジョージア「2023年ジョージア国家予算法」（2023年10月6日改正）",
+    "ko": "조지아 「2023년 조지아 국가예산에 관한 법률」(2023년 10월 6일 개정)"
+  },
+  "The revenue of the State Budget of Georgia shall be set at 18,239,900.00 thousand lari […] The overall balance of the State Budget of Georgia shall be set at (-2,415,678.1) thousand lari.": {
+    "de": "Die Einnahmen des Staatshaushalts Georgiens werden auf 18 239 900,00 Tausend Lari festgelegt […] Der Gesamtsaldo des Staatshaushalts Georgiens wird auf (-2 415 678,1) Tausend Lari festgelegt.",
+    "fr": "Les recettes du budget de l'État de la Géorgie sont fixées à 18 239 900,00 milliers de laris […] Le solde global du budget de l'État de la Géorgie est fixé à (-2 415 678,1) milliers de laris.",
+    "it": "Le entrate del bilancio dello Stato della Georgia sono fissate in 18 239 900,00 migliaia di lari […] Il saldo complessivo del bilancio dello Stato della Georgia è fissato in (-2 415 678,1) migliaia di lari.",
+    "ru": "Определить доходы государственного бюджета Грузии в размере 18 239 900,00 тыс. лари […] Определить общее сальдо государственного бюджета Грузии в размере (-2 415 678,1) тыс. лари.",
+    "zh": "格鲁吉亚国家预算收入定为18,239,900.00千拉里［……］格鲁吉亚国家预算总差额定为（-2,415,678.1）千拉里。",
+    "ja": "ジョージア国家予算の歳入を18,239,900.00千ラリと定める［…］ジョージア国家予算の総合収支を（-2,415,678.1）千ラリと定める。",
+    "ko": "조지아 국가예산의 수입을 18,239,900.00천 라리로 정한다 […] 조지아 국가예산의 총수지를 (-2,415,678.1)천 라리로 정한다."
+  },
+  "Profit tax": {
+    "de": "Gewinnsteuer",
+    "fr": "Impôt sur les bénéfices",
+    "it": "Imposta sugli utili",
+    "ru": "Налог на прибыль",
+    "zh": "利润税",
+    "ja": "利潤税",
+    "ko": "이윤세"
+  },
+  "Excise": {
+    "de": "Verbrauchsteuer",
+    "fr": "Accise",
+    "it": "Accisa",
+    "ru": "Акциз",
+    "zh": "消费税",
+    "ja": "物品税",
+    "ko": "개별소비세"
+  },
+  "Import tax": {
+    "de": "Einfuhrsteuer",
+    "fr": "Taxe à l'importation",
+    "it": "Imposta sull'importazione",
+    "ru": "Налог на импорт",
+    "zh": "进口税",
+    "ja": "輸入税",
+    "ko": "수입세"
+  },
+  "Other taxes": {
+    "de": "Übrige Steuern",
+    "fr": "Autres impôts",
+    "it": "Altre imposte",
+    "ru": "Прочие налоги",
+    "zh": "其他税收",
+    "ja": "その他の租税",
+    "ko": "기타 조세"
+  },
+  "Grants from international organisations: for current purposes": {
+    "de": "Zuschüsse internationaler Organisationen: für laufende Zwecke",
+    "fr": "Dons d'organisations internationales : à des fins courantes",
+    "it": "Sovvenzioni di organizzazioni internazionali: per scopi correnti",
+    "ru": "Гранты международных организаций: текущего назначения",
+    "zh": "国际组织赠款：经常性用途",
+    "ja": "国際機関からの無償資金：経常目的",
+    "ko": "국제기구 무상 지원금: 경상 목적"
+  },
+  "International organisations": {
+    "de": "Internationale Organisationen",
+    "fr": "Organisations internationales",
+    "it": "Organizzazioni internazionali",
+    "ru": "Международные организации",
+    "zh": "国际组织",
+    "ja": "国際機関",
+    "ko": "국제기구"
+  },
+  "Grants from international organisations: for capital purposes": {
+    "de": "Zuschüsse internationaler Organisationen: für Investitionszwecke",
+    "fr": "Dons d'organisations internationales : à des fins de capital",
+    "it": "Sovvenzioni di organizzazioni internazionali: per scopi in conto capitale",
+    "ru": "Гранты международных организаций: капитального назначения",
+    "zh": "国际组织赠款：资本性用途",
+    "ja": "国際機関からの無償資金：資本目的",
+    "ko": "국제기구 무상 지원금: 자본 목적"
+  },
+  "Grants from foreign governments: for current purposes": {
+    "de": "Zuschüsse ausländischer Regierungen: für laufende Zwecke",
+    "fr": "Dons de gouvernements étrangers : à des fins courantes",
+    "it": "Sovvenzioni di governi stranieri: per scopi correnti",
+    "ru": "Гранты правительств иностранных государств: текущего назначения",
+    "zh": "外国政府赠款：经常性用途",
+    "ja": "外国政府からの無償資金：経常目的",
+    "ko": "외국 정부 무상 지원금: 경상 목적"
+  },
+  "Foreign governments": {
+    "de": "Ausländische Regierungen",
+    "fr": "Gouvernements étrangers",
+    "it": "Governi stranieri",
+    "ru": "Правительства иностранных государств",
+    "zh": "外国政府",
+    "ja": "外国政府",
+    "ko": "외국 정부"
+  },
+  "Grants from foreign governments: for capital purposes": {
+    "de": "Zuschüsse ausländischer Regierungen: für Investitionszwecke",
+    "fr": "Dons de gouvernements étrangers : à des fins de capital",
+    "it": "Sovvenzioni di governi stranieri: per scopi in conto capitale",
+    "ru": "Гранты правительств иностранных государств: капитального назначения",
+    "zh": "外国政府赠款：资本性用途",
+    "ja": "外国政府からの無償資金：資本目的",
+    "ko": "외국 정부 무상 지원금: 자본 목적"
+  },
+  "Grants from a foreign legal entity: for capital purposes": {
+    "de": "Zuschüsse einer ausländischen juristischen Person: für Investitionszwecke",
+    "fr": "Dons d'une personne morale étrangère : à des fins de capital",
+    "it": "Sovvenzioni di una persona giuridica straniera: per scopi in conto capitale",
+    "ru": "Гранты иностранного юридического лица: капитального назначения",
+    "zh": "外国法人赠款：资本性用途",
+    "ja": "外国法人からの無償資金：資本目的",
+    "ko": "외국 법인 무상 지원금: 자본 목적"
+  },
+  "A foreign legal entity": {
+    "de": "Eine ausländische juristische Person",
+    "fr": "Une personne morale étrangère",
+    "it": "Una persona giuridica straniera",
+    "ru": "Иностранное юридическое лицо",
+    "zh": "一家外国法人",
+    "ja": "外国の法人",
+    "ko": "외국 법인"
+  },
+  "Income from property": {
+    "de": "Vermögenseinkommen",
+    "fr": "Revenus de la propriété",
+    "it": "Redditi da capitale",
+    "ru": "Доходы от собственности",
+    "zh": "财产收入",
+    "ja": "財産収入",
+    "ko": "재산 수입"
+  },
+  "Sales of goods and services, and administrative fees": {
+    "de": "Verkauf von Waren und Dienstleistungen sowie Verwaltungsgebühren",
+    "fr": "Ventes de biens et services, et droits administratifs",
+    "it": "Vendite di beni e servizi e diritti amministrativi",
+    "ru": "Реализация товаров и услуг и административные сборы",
+    "zh": "商品和服务销售及行政收费",
+    "ja": "物品・サービスの販売と行政手数料",
+    "ko": "재화·용역 판매 및 행정 수수료"
+  },
+  "Sanctions (fines and penalties)": {
+    "de": "Sanktionen (Bussen und Strafzuschläge)",
+    "fr": "Sanctions (amendes et pénalités)",
+    "it": "Sanzioni (multe e penalità)",
+    "ru": "Санкции (штрафы и пени)",
+    "zh": "制裁收入（罚款和滞纳金）",
+    "ja": "制裁金（罰金・延滞金）",
+    "ko": "제재금(벌금 및 가산금)"
+  },
+  "Transfers not classified elsewhere": {
+    "de": "Anderweitig nicht zugeordnete Transfers",
+    "fr": "Transferts non classés ailleurs",
+    "it": "Trasferimenti non classificati altrove",
+    "ru": "Трансферты, не классифицированные в других разделах",
+    "zh": "未另归类的转移收入",
+    "ja": "他に分類されない移転",
+    "ko": "달리 분류되지 않은 이전"
+  },
+  "Revenue is read from Articles 4 to 6 of the law, spending from Article 9, the balance from Article 10; the number before a line's name is its article. Solon placed the taxes on income and profit as taxes on income; value added tax as such; excise and import tax as taxes on production and imports; income from property as property income; sales and fees as sales; fines, grants for current purposes and transfers not classified elsewhere as other current transfers; grants for capital purposes as capital transfers. “Other taxes” are not explained in the law and are counted in the total only. Spending is expenses (16,899,923.2 thousand lari) and the purchase of non-financial assets (3,955,654.9); the balance also counts 200,000.0 from their sale. This is what was allocated, not what was spent.": {
+    "de": "Die Einnahmen sind aus den Artikeln 4 bis 6 des Gesetzes gelesen, die Ausgaben aus Artikel 9, der Saldo aus Artikel 10; die Zahl vor dem Namen einer Zeile ist ihr Artikel. Solon hat die Steuern auf Einkommen und Gewinn als Einkommensteuern zugeordnet; die Mehrwertsteuer als solche; Verbrauchsteuer und Einfuhrsteuer als Produktions- und Importabgaben; Vermögenseinkommen als Vermögenseinkommen; Verkäufe und Gebühren als Verkäufe; Bussen, Zuschüsse für laufende Zwecke und anderweitig nicht zugeordnete Transfers als übrige laufende Transfers; Zuschüsse für Investitionszwecke als Vermögenstransfers. Die «übrigen Steuern» erklärt das Gesetz nicht; sie zählen nur im Total. Die Ausgaben sind Aufwendungen (16 899 923,2 Tausend Lari) und der Kauf nichtfinanzieller Vermögenswerte (3 955 654,9); der Saldo zählt auch 200 000,0 aus deren Verkauf mit. Das ist, was zugewiesen wurde, nicht, was ausgegeben wurde.",
+    "fr": "Les recettes sont lues dans les articles 4 à 6 de la loi, les dépenses dans l'article 9, le solde dans l'article 10 ; le nombre devant le nom d'une ligne est son article. Solon a placé les impôts sur le revenu et les bénéfices comme impôts sur le revenu ; la taxe sur la valeur ajoutée comme telle ; l'accise et la taxe à l'importation comme impôts sur la production et les importations ; les revenus de la propriété comme tels ; les ventes et droits comme ventes ; les amendes, les dons à des fins courantes et les transferts non classés ailleurs comme autres transferts courants ; les dons à des fins de capital comme transferts en capital. La loi n'explique pas les « autres impôts » : ils ne comptent que dans le total. Les dépenses sont les charges (16 899 923,2 milliers de laris) et l'achat d'actifs non financiers (3 955 654,9) ; le solde compte aussi 200 000,0 tirés de leur vente. C'est ce qui a été alloué, non ce qui a été dépensé.",
+    "it": "Le entrate sono lette dagli articoli 4-6 della legge, le spese dall'articolo 9, il saldo dall'articolo 10; il numero davanti al nome di una riga è il suo articolo. Solon ha collocato le imposte sul reddito e sugli utili come imposte sul reddito; l'imposta sul valore aggiunto come tale; l'accisa e l'imposta sull'importazione come imposte sulla produzione e sulle importazioni; i redditi da capitale come tali; vendite e diritti come vendite; multe, sovvenzioni per scopi correnti e trasferimenti non classificati altrove come altri trasferimenti correnti; le sovvenzioni in conto capitale come trasferimenti in conto capitale. La legge non spiega le «altre imposte»: contano solo nel totale. Le spese sono le spese correnti (16 899 923,2 migliaia di lari) e l'acquisto di attività non finanziarie (3 955 654,9); il saldo conta anche 200 000,0 dalla loro vendita. È ciò che è stato assegnato, non ciò che è stato speso.",
+    "ru": "Доходы прочитаны по статьям 4–6 закона, расходы — по статье 9, сальдо — по статье 10; число перед названием строки — номер её статьи. Solon отнёс налоги на доходы и прибыль к налогам на доходы; налог на добавленную стоимость — к нему же; акциз и налог на импорт — к налогам на производство и импорт; доходы от собственности — к доходам от собственности; продажи и сборы — к продажам; штрафы, гранты текущего назначения и трансферты, не классифицированные в других разделах, — к прочим текущим трансфертам; гранты капитального назначения — к капитальным трансфертам. «Прочие налоги» закон не поясняет, они учтены только в итоге. Расходы — это текущие расходы (16 899 923,2 тыс. лари) и приобретение нефинансовых активов (3 955 654,9); в сальдо учтены также 200 000,0 от их продажи. Это то, что было выделено, а не то, что израсходовано.",
+    "zh": "收入取自该法第4至6条，支出取自第9条，差额取自第10条；各行名称前的数字为其条文号。Solon将所得税和利润税归为所得税；增值税单列；消费税和进口税归为生产和进口税；财产收入归为财产收入；销售和收费归为销售；罚款、经常性用途赠款和未另归类的转移归为其他经常转移；资本性用途赠款归为资本转移。法律未解释“其他税收”，只计入总额。支出为费用（16,899,923.2千拉里）与购置非金融资产（3,955,654.9）之和；差额还计入出售此类资产所得200,000.0。这是拨款额，不是实际支出额。",
+    "ja": "歳入は同法第4条から第6条、歳出は第9条、収支は第10条から読み取った。各行の名称の前の数字は条番号である。Solonは所得税と利潤税を所得課税に、付加価値税はそのまま、物品税と輸入税を生産・輸入に課される税に、財産収入を財産所得に、販売と手数料を販売に、罰金・経常目的の無償資金・他に分類されない移転をその他の経常移転に、資本目的の無償資金を資本移転に分類した。「その他の租税」は法律に説明がなく、合計にのみ算入した。歳出は費用（16,899,923.2千ラリ）と非金融資産の取得（3,955,654.9）であり、収支にはその売却による200,000.0も含まれる。これは配分された額であり、支出された額ではない。",
+    "ko": "수입은 이 법 제4조~제6조, 지출은 제9조, 수지는 제10조에서 읽었으며, 각 줄 이름 앞의 숫자는 해당 조문이다. Solon은 소득세와 이윤세를 소득 과세로, 부가가치세는 그대로, 개별소비세와 수입세를 생산 및 수입세로, 재산 수입을 재산소득으로, 판매와 수수료를 판매로, 벌금과 경상 목적 지원금과 달리 분류되지 않은 이전을 기타 경상이전으로, 자본 목적 지원금을 자본이전으로 분류했다. ‘기타 조세’는 법률에 설명이 없어 합계에만 산입했다. 지출은 비용(16,899,923.2천 라리)과 비금융자산 취득(3,955,654.9)이며, 수지에는 그 매각 대금 200,000.0도 포함된다. 이는 배정된 금액이지 지출된 금액이 아니다."
+  },
+  "Ministry of Finance of Georgia: the report's summary, “ზოგადი ინფორმაცია 2023 წელს საქართველოს ეკონომიკური მდგომარეობის და ბიუჯეტის შესრულების შესახებ” (a Word file), as read": {
+    "de": "Finanzministerium Georgiens: Zusammenfassung des Berichts, «ზოგადი ინფორმაცია 2023 წელს საქართველოს ეკონომიკური მდგომარეობის და ბიუჯეტის შესრულების შესახებ» (eine Word-Datei)",
+    "fr": "Ministère des Finances de la Géorgie : résumé du rapport, « ზოგადი ინფორმაცია 2023 წელს საქართველოს ეკონომიკური მდგომარეობის და ბიუჯეტის შესრულების შესახებ » (un fichier Word)",
+    "it": "Ministero delle Finanze della Georgia: sintesi del rapporto, «ზოგადი ინფორმაცია 2023 წელს საქართველოს ეკონომიკური მდგომარეობის და ბიუჯეტის შესრულების შესახებ» (un file Word)",
+    "ru": "Министерство финансов Грузии: краткое изложение отчёта, «ზოგადი ინფორმაცია 2023 წელს საქართველოს ეკონომიკური მდგომარეობის და ბიუჯეტის შესრულების შესახებ» (файл Word)",
+    "zh": "格鲁吉亚财政部：报告摘要，“ზოგადი ინფორმაცია 2023 წელს საქართველოს ეკონომიკური მდგომარეობის და ბიუჯეტის შესრულების შესახებ”（Word文件），按所阅版本",
+    "ja": "ジョージア財務省：報告書の要約「ზოგადი ინფორმაცია 2023 წელს საქართველოს ეკონომიკური მდგომარეობის და ბიუჯეტის შესრულების შესახებ」（Wordファイル）、閲覧時点",
+    "ko": "조지아 재무부: 보고서 요약, “ზოგადი ინფორმაცია 2023 წელს საქართველოს ეკონომიკური მდგომარეობის და ბიუჯეტის შესრულების შესახებ”(Word 파일), 열람 기준"
+  },
+  "Ministry of Finance of Georgia: the leaflet on the report on the execution of the State Budget for 2023, as read": {
+    "de": "Finanzministerium Georgiens: Broschüre zum Bericht über den Vollzug des Staatshaushalts 2023",
+    "fr": "Ministère des Finances de la Géorgie : brochure sur le rapport d'exécution du budget de l'État pour 2023",
+    "it": "Ministero delle Finanze della Georgia: opuscolo sul rapporto di esecuzione del bilancio dello Stato per il 2023",
+    "ru": "Министерство финансов Грузии: брошюра к отчёту об исполнении государственного бюджета за 2023 год",
+    "zh": "格鲁吉亚财政部：2023年国家预算执行报告宣传册，按所阅版本",
+    "ja": "ジョージア財務省：2023年国家予算執行報告書のパンフレット、閲覧時点",
+    "ko": "조지아 재무부: 2023년 국가예산 집행 보고서 안내 책자, 열람 기준"
+  },
+  "Ministry of Finance of Georgia: the report on the execution of the State Budget for 2023 (the list of its files), as read": {
+    "de": "Finanzministerium Georgiens: Bericht über den Vollzug des Staatshaushalts 2023 (die Liste seiner Dateien)",
+    "fr": "Ministère des Finances de la Géorgie : rapport sur l'exécution du budget de l'État pour 2023 (la liste de ses fichiers)",
+    "it": "Ministero delle Finanze della Georgia: rapporto sull'esecuzione del bilancio dello Stato per il 2023 (l'elenco dei suoi file)",
+    "ru": "Министерство финансов Грузии: отчёт об исполнении государственного бюджета за 2023 год (список его файлов)",
+    "zh": "格鲁吉亚财政部：2023年国家预算执行报告（文件清单），按所阅版本",
+    "ja": "ジョージア財務省：2023年国家予算執行報告書（ファイル一覧）、閲覧時点",
+    "ko": "조지아 재무부: 2023년 국가예산 집행 보고서(파일 목록), 열람 기준"
+  },
+  "Ministry of Finance of Georgia: chapter I of the report, “2023 წლის 12 თვის საქართველოს სახელმწიფო ბიუჯეტის შესრულების მაჩვენებლები” (a Word file), as read": {
+    "de": "Finanzministerium Georgiens: Kapitel I des Berichts, «2023 წლის 12 თვის საქართველოს სახელმწიფო ბიუჯეტის შესრულების მაჩვენებლები» (eine Word-Datei)",
+    "fr": "Ministère des Finances de la Géorgie : chapitre I du rapport, « 2023 წლის 12 თვის საქართველოს სახელმწიფო ბიუჯეტის შესრულების მაჩვენებლები » (un fichier Word)",
+    "it": "Ministero delle Finanze della Georgia: capitolo I del rapporto, «2023 წლის 12 თვის საქართველოს სახელმწიფო ბიუჯეტის შესრულების მაჩვენებლები» (un file Word)",
+    "ru": "Министерство финансов Грузии: глава I отчёта, «2023 წლის 12 თვის საქართველოს სახელმწიფო ბიუჯეტის შესრულების მაჩვენებლები» (файл Word)",
+    "zh": "格鲁吉亚财政部：报告第一章，“2023 წლის 12 თვის საქართველოს სახელმწიფო ბიუჯეტის შესრულების მაჩვენებლები”（Word文件），按所阅版本",
+    "ja": "ジョージア財務省：報告書第I章「2023 წლის 12 თვის საქართველოს სახელმწიფო ბიუჯეტის შესრულების მაჩვენებლები」（Wordファイル）、閲覧時点",
+    "ko": "조지아 재무부: 보고서 제I장, “2023 წლის 12 თვის საქართველოს სახელმწიფო ბიუჯეტის შესრულების მაჩვენებლები”(Word 파일), 열람 기준"
+  },
+  "Ministry of Finance of Georgia: “2023 წლის სახელმწიფო ბიუჯეტის გადასახდელების შესრულება ფუნქციონალურ ჭრილში” (payments of the State Budget for 2023 by function, form E11), as read": {
+    "de": "Finanzministerium Georgiens: «2023 წლის სახელმწიფო ბიუჯეტის გადასახდელების შესრულება ფუნქციონალურ ჭრილში» (Auszahlungen des Staatshaushalts 2023 nach Aufgabenbereichen, Formular E11)",
+    "fr": "Ministère des Finances de la Géorgie : « 2023 წლის სახელმწიფო ბიუჯეტის გადასახდელების შესრულება ფუნქციონალურ ჭრილში » (paiements du budget de l'État pour 2023 par fonction, formulaire E11)",
+    "it": "Ministero delle Finanze della Georgia: «2023 წლის სახელმწიფო ბიუჯეტის გადასახდელების შესრულება ფუნქციონალურ ჭრილში» (pagamenti del bilancio dello Stato per il 2023 per funzione, modulo E11)",
+    "ru": "Министерство финансов Грузии: «2023 წლის სახელმწიფო ბიუჯეტის გადასახდელების შესრულება ფუნქციონალურ ჭრილში» (платежи государственного бюджета за 2023 год по функциям, форма E11)",
+    "zh": "格鲁吉亚财政部：“2023 წლის სახელმწიფო ბიუჯეტის გადასახდელების შესრულება ფუნქციონალურ ჭრილში”（2023年国家预算按职能划分的支付，E11表），按所阅版本",
+    "ja": "ジョージア財務省：「2023 წლის სახელმწიფო ბიუჯეტის გადასახდელების შესრულება ფუნქციონალურ ჭრილში」（2023年国家予算の機能別支払、様式E11）、閲覧時点",
+    "ko": "조지아 재무부: “2023 წლის სახელმწიფო ბიუჯეტის გადასახდელების შესრულება ფუნქციონალურ ჭრილში”(2023년 국가예산 기능별 지급, 서식 E11), 열람 기준"
+  },
+  "Ministry of Finance of Georgia: chapter VI of the report, “2023 წლის 12 თვის სახელმწიფო ბიუჯეტის გადასახდელები პროგრამული კლასიფიკაციის მიხედვით” (a Word file), as read": {
+    "de": "Finanzministerium Georgiens: Kapitel VI des Berichts, «2023 წლის 12 თვის სახელმწიფო ბიუჯეტის გადასახდელები პროგრამული კლასიფიკაციის მიხედვით» (eine Word-Datei)",
+    "fr": "Ministère des Finances de la Géorgie : chapitre VI du rapport, « 2023 წლის 12 თვის სახელმწიფო ბიუჯეტის გადასახდელები პროგრამული კლასიფიკაციის მიხედვით » (un fichier Word)",
+    "it": "Ministero delle Finanze della Georgia: capitolo VI del rapporto, «2023 წლის 12 თვის სახელმწიფო ბიუჯეტის გადასახდელები პროგრამული კლასიფიკაციის მიხედვით» (un file Word)",
+    "ru": "Министерство финансов Грузии: глава VI отчёта, «2023 წლის 12 თვის სახელმწიფო ბიუჯეტის გადასახდელები პროგრამული კლასიფიკაციის მიხედვით» (файл Word)",
+    "zh": "格鲁吉亚财政部：报告第六章，“2023 წლის 12 თვის სახელმწიფო ბიუჯეტის გადასახდელები პროგრამული კლასიფიკაციის მიხედვით”（Word文件），按所阅版本",
+    "ja": "ジョージア財務省：報告書第VI章「2023 წლის 12 თვის სახელმწიფო ბიუჯეტის გადასახდელები პროგრამული კლასიფიკაციის მიხედვით」（Wordファイル）、閲覧時点",
+    "ko": "조지아 재무부: 보고서 제VI장, “2023 წლის 12 თვის სახელმწიფო ბიუჯეტის გადასახდელები პროგრამული კლასიფიკაციის მიხედვით”(Word 파일), 열람 기준"
+  },
+  "Legislative Herald of Georgia: the Law of Georgia on the State Budget of Georgia for 2023 (No 2383, 15 December 2022), as amended on 6 October 2023, as read": {
+    "de": "Gesetzesanzeiger Georgiens: Gesetz Georgiens über den Staatshaushalt Georgiens für 2023 (Nr. 2383, 15. Dezember 2022), geändert am 6. Oktober 2023",
+    "fr": "Journal législatif de la Géorgie : loi de la Géorgie sur le budget de l'État de la Géorgie pour 2023 (no 2383, 15 décembre 2022), modifiée le 6 octobre 2023",
+    "it": "Gazzetta legislativa della Georgia: legge della Georgia sul bilancio dello Stato della Georgia per il 2023 (n. 2383, 15 dicembre 2022), modificata il 6 ottobre 2023",
+    "ru": "Законодательный вестник Грузии: Закон Грузии «О Государственном бюджете Грузии на 2023 год» (№ 2383, 15 декабря 2022 года) в редакции от 6 октября 2023 года",
+    "zh": "格鲁吉亚立法公报：格鲁吉亚《2023年格鲁吉亚国家预算法》（第2383号，2022年12月15日），2023年10月6日修订，按所阅版本",
+    "ja": "ジョージア法令公報：ジョージア「2023年ジョージア国家予算法」（第2383号、2022年12月15日）、2023年10月6日改正、閲覧時点",
+    "ko": "조지아 입법 공보: 조지아 「2023년 조지아 국가예산에 관한 법률」(제2383호, 2022년 12월 15일), 2023년 10월 6일 개정, 열람 기준"
+  },
+  "1. The Russian Federation includes the subjects of the Russian Federation:\nthe Republic of Adygea (Adygea), the Republic of Altai, the Republic of Bashkortostan, the Republic of Buryatia, the Republic of Dagestan, the Donetsk People's Republic, the Republic of Ingushetia, the Kabardino-Balkar Republic, the Republic of Kalmykia, the Karachay-Cherkess Republic, the Republic of Karelia, the Republic of Komi, the Republic of Crimea, the Luhansk People's Republic, the Republic of Mari El, the Republic of Mordovia, the Republic of Sakha (Yakutia), the Republic of North Ossetia–Alania, the Republic of Tatarstan (Tatarstan), the Republic of Tyva, the Udmurt Republic, the Republic of Khakassia, the Chechen Republic, the Chuvash Republic–Chuvashia; […]": {
+    "de": "1. Zur Russischen Föderation gehören die Subjekte der Russischen Föderation:\nRepublik Adygeja (Adygeja), Republik Altai, Republik Baschkortostan, Republik Burjatien, Republik Dagestan, Volksrepublik Donezk, Republik Inguschetien, Kabardino-Balkarische Republik, Republik Kalmückien, Karatschai-Tscherkessische Republik, Republik Karelien, Republik Komi, Republik Krim, Volksrepublik Luhansk, Republik Mari El, Republik Mordwinien, Republik Sacha (Jakutien), Republik Nordossetien-Alanien, Republik Tatarstan (Tatarstan), Republik Tuwa, Udmurtische Republik, Republik Chakassien, Tschetschenische Republik, Tschuwaschische Republik – Tschuwaschien; […]",
+    "fr": "1. La Fédération de Russie comprend les sujets de la Fédération de Russie :\nRépublique d'Adyguée (Adyguée), République de l'Altaï, République de Bachkortostan, République de Bouriatie, République du Daghestan, République populaire de Donetsk, République d'Ingouchie, République kabardino-balkare, République de Kalmoukie, République karatchaïévo-tcherkesse, République de Carélie, République des Komis, République de Crimée, République populaire de Louhansk, République des Maris El, République de Mordovie, République de Sakha (Iakoutie), République d'Ossétie du Nord-Alanie, République du Tatarstan (Tatarstan), République de Touva, République oudmourte, République de Khakassie, République tchétchène, République tchouvache-Tchouvachie ; […]",
+    "it": "1. Della Federazione Russa fanno parte i soggetti della Federazione Russa:\nRepubblica di Adighezia (Adighezia), Repubblica dell'Altaj, Repubblica di Baschiria, Repubblica di Buriazia, Repubblica del Daghestan, Repubblica Popolare di Donetsk, Repubblica di Inguscezia, Repubblica di Cabardino-Balcaria, Repubblica di Calmucchia, Repubblica di Karačaj-Circassia, Repubblica di Carelia, Repubblica dei Komi, Repubblica di Crimea, Repubblica Popolare di Luhansk, Repubblica di Mari El, Repubblica di Mordovia, Repubblica di Sacha (Jacuzia), Repubblica dell'Ossezia del Nord-Alania, Repubblica del Tatarstan (Tatarstan), Repubblica di Tuva, Repubblica di Udmurtia, Repubblica di Chakassia, Repubblica Cecena, Repubblica Ciuvascia; […]",
+    "ru": "1. В составе Российской Федерации находятся субъекты Российской Федерации:\nРеспублика Адыгея (Адыгея), Республика Алтай, Республика Башкортостан, Республика Бурятия, Республика Дагестан, Донецкая Народная Республика, Республика Ингушетия, Кабардино-Балкарская Республика, Республика Калмыкия, Карачаево-Черкесская Республика, Республика Карелия, Республика Коми, Республика Крым, Луганская Народная Республика, Республика Марий Эл, Республика Мордовия, Республика Саха (Якутия), Республика Северная Осетия - Алания, Республика Татарстан (Татарстан), Республика Тыва, Удмуртская Республика, Республика Хакасия, Чеченская Республика, Чувашская Республика - Чувашия; […]",
+    "zh": "1. 俄罗斯联邦由下列俄罗斯联邦主体组成：\n阿迪格共和国（阿迪格）、阿尔泰共和国、巴什科尔托斯坦共和国、布里亚特共和国、达吉斯坦共和国、顿涅茨克人民共和国、印古什共和国、卡巴尔达-巴尔卡尔共和国、卡尔梅克共和国、卡拉恰伊-切尔克斯共和国、卡累利阿共和国、科米共和国、克里米亚共和国、卢甘斯克人民共和国、马里埃尔共和国、莫尔多瓦共和国、萨哈（雅库特）共和国、北奥塞梯-阿兰共和国、鞑靼斯坦共和国（鞑靼斯坦）、图瓦共和国、乌德穆尔特共和国、哈卡斯共和国、车臣共和国、楚瓦什共和国-楚瓦什；［……］",
+    "ja": "1. ロシア連邦には次のロシア連邦構成主体が属する：\nアディゲ共和国（アディゲ）、アルタイ共和国、バシコルトスタン共和国、ブリヤート共和国、ダゲスタン共和国、ドネツク人民共和国、イングーシ共和国、カバルダ・バルカル共和国、カルムイク共和国、カラチャイ・チェルケス共和国、カレリア共和国、コミ共和国、クリミア共和国、ルガンスク人民共和国、マリ・エル共和国、モルドヴィア共和国、サハ共和国（ヤクーチア）、北オセチア・アラニア共和国、タタールスタン共和国（タタールスタン）、トゥヴァ共和国、ウドムルト共和国、ハカス共和国、チェチェン共和国、チュヴァシ共和国－チュヴァシア；［…］",
+    "ko": "1. 러시아 연방에는 다음의 러시아 연방 구성 주체가 속한다:\n아디게야 공화국(아디게야), 알타이 공화국, 바시코르토스탄 공화국, 부랴티야 공화국, 다게스탄 공화국, 도네츠크 인민공화국, 인구셰티야 공화국, 카바르디노발카르 공화국, 칼미키야 공화국, 카라차예보체르케스카야 공화국, 카렐리야 공화국, 코미 공화국, 크림 공화국, 루간스크 인민공화국, 마리옐 공화국, 모르도바 공화국, 사하 공화국(야쿠티야), 북오세티야-알라니야 공화국, 타타르스탄 공화국(타타르스탄), 투바 공화국, 우드무르트 공화국, 하카시야 공화국, 체첸 공화국, 추바시 공화국-추바시야; […]"
+  },
+  "The Republic of South Ossetia and the Russian Federation, hereinafter the Contracting Parties, […] moving to a new level of relations between states, of alliance and of strategic partnership, considering that strengthening allied relations founded on deep historical and spiritual ties is in the national interests of both states, […] have agreed as follows:": {
+    "de": "Die Republik Südossetien und die Russische Föderation, im Folgenden die Vertragsparteien, […] im Übergang zu einer neuen Ebene zwischenstaatlicher Beziehungen, des Bündnisses und der strategischen Partnerschaft, in der Erwägung, dass die Stärkung der Bündnisbeziehungen, die auf tiefen historischen und geistigen Bindungen beruhen, den nationalen Interessen beider Staaten entspricht, […] haben Folgendes vereinbart:",
+    "fr": "La République d'Ossétie du Sud et la Fédération de Russie, ci-après les Parties contractantes, […] passant à un nouveau niveau de relations interétatiques, d'alliance et de partenariat stratégique, considérant que le renforcement de relations d'alliance fondées sur de profonds liens historiques et spirituels répond aux intérêts nationaux des deux États, […] sont convenues de ce qui suit :",
+    "it": "La Repubblica dell'Ossezia del Sud e la Federazione Russa, di seguito le Parti contraenti, […] passando a un nuovo livello di relazioni interstatali, di alleanza e di partenariato strategico, ritenendo che il rafforzamento di relazioni di alleanza fondate su profondi legami storici e spirituali risponda agli interessi nazionali di entrambi gli Stati, […] hanno convenuto quanto segue:",
+    "ru": "Республика Южная Осетия и Российская Федерация, именуемые в дальнейшем Договаривающимися Сторонами, […] совершая переход на новый уровень межгосударственных отношений, союзничества и стратегического партнерства, считая, что укрепление союзнических отношений, основанных на глубоких исторических и духовных связях, отвечает национальным интересам обоих государств, […] договорились о нижеследующем:",
+    "zh": "南奥塞梯共和国和俄罗斯联邦（以下称缔约双方），［……］向国家间关系、同盟和战略伙伴关系的新水平过渡，认为加强建立在深厚历史和精神联系之上的同盟关系符合两国的国家利益，［……］商定如下：",
+    "ja": "南オセチア共和国とロシア連邦（以下「締約当事者」という）は、［…］国家間関係、同盟及び戦略的パートナーシップの新たな水準に移行し、深い歴史的・精神的結びつきに基づく同盟関係の強化が両国の国益にかなうと考え、［…］次のとおり合意した：",
+    "ko": "남오세티야 공화국과 러시아 연방(이하 체약 당사자)은 […] 국가 간 관계, 동맹 및 전략적 동반자 관계의 새로운 수준으로 나아가며, 깊은 역사적·정신적 유대에 기초한 동맹 관계의 강화가 양국의 국익에 부합한다고 보아, […] 다음과 같이 합의하였다:"
+  },
+  "1. To call a referendum of the Republic of South Ossetia on the question “Do you support the uniting of the Republic of South Ossetia and Russia?”.\n2. To set the date of the referendum for 17 July 2022.": {
+    "de": "1. Ein Referendum der Republik Südossetien zur Frage «Unterstützen Sie die Vereinigung der Republik Südossetien und Russlands?» anzusetzen.\n2. Den Tag des Referendums auf den 17. Juli 2022 festzulegen.",
+    "fr": "1. Convoquer un référendum de la République d'Ossétie du Sud sur la question « Soutenez-vous l'union de la République d'Ossétie du Sud et de la Russie ? ».\n2. Fixer la date du référendum au 17 juillet 2022.",
+    "it": "1. Indire un referendum della Repubblica dell'Ossezia del Sud sul quesito «Sostiene l'unione della Repubblica dell'Ossezia del Sud e della Russia?».\n2. Fissare la data del referendum al 17 luglio 2022.",
+    "ru": "1. Назначить референдум Республики Южная Осетия по вопросу «Вы поддерживаете объединение Республики Южная Осетия и России?».\n2. Дату проведения референдума назначить на 17 июля 2022 года.",
+    "zh": "1. 就“您是否支持南奥塞梯共和国与俄罗斯合并？”这一问题举行南奥塞梯共和国全民公决。\n2. 全民公决日期定为2022年7月17日。",
+    "ja": "1. 「あなたは南オセチア共和国とロシアの統合を支持しますか」という問いについて、南オセチア共和国の国民投票を実施する。\n2. 国民投票の期日を2022年7月17日と定める。",
+    "ko": "1. “귀하는 남오세티야 공화국과 러시아의 통합을 지지합니까?”라는 질문으로 남오세티야 공화국 국민투표를 실시한다.\n2. 국민투표일을 2022년 7월 17일로 정한다."
+  },
+  "3. Until the consultations are complete, to suspend the Decree of the President of the Republic of South Ossetia of 13 May 2022 “On calling a referendum of the Republic of South Ossetia”.": {
+    "de": "3. Bis zum Abschluss der Konsultationen die Wirkung des Erlasses des Präsidenten der Republik Südossetien vom 13. Mai 2022 «Über die Ansetzung eines Referendums der Republik Südossetien» auszusetzen.",
+    "fr": "3. Jusqu'à l'achèvement des consultations, suspendre l'effet du décret du président de la République d'Ossétie du Sud du 13 mai 2022 « Sur la convocation d'un référendum de la République d'Ossétie du Sud ».",
+    "it": "3. Fino al termine delle consultazioni, sospendere l'efficacia del decreto del presidente della Repubblica dell'Ossezia del Sud del 13 maggio 2022 «Sull'indizione di un referendum della Repubblica dell'Ossezia del Sud».",
+    "ru": "3. До завершения консультаций приостановить действие Указа Президента Республики Южная Осетия от 13 мая 2022 года «О назначении референдума Республики Южная Осетия».",
+    "zh": "3. 在磋商结束之前，中止南奥塞梯共和国总统2022年5月13日《关于举行南奥塞梯共和国全民公决的命令》的效力。",
+    "ja": "3. 協議が終了するまで、南オセチア共和国大統領の2022年5月13日付大統領令「南オセチア共和国国民投票の実施について」の効力を停止する。",
+    "ko": "3. 협의가 끝날 때까지 남오세티야 공화국 대통령의 2022년 5월 13일 자 「남오세티야 공화국 국민투표 실시에 관한」 대통령령의 효력을 정지한다."
+  },
+  "[…] the participants in the consultations came to the unanimous view that the initiative group for the referendum should formulate a legally sound question (or questions) to be put to the referendum, and ensure that they are widely discussed in public.": {
+    "de": "[…] die Teilnehmenden der Konsultationen kamen einhellig zur Auffassung, dass die Initiativgruppe für das Referendum eine rechtlich einwandfreie Frage (oder Fragen) formulieren soll, die dem Referendum vorzulegen ist, und für ihre breite öffentliche Erörterung sorgen soll.",
+    "fr": "[…] les participants aux consultations sont parvenus à l'avis unanime que le groupe d'initiative pour le référendum devait formuler une question (ou des questions) juridiquement rigoureuse à soumettre au référendum, et en assurer une large discussion publique.",
+    "it": "[…] i partecipanti alle consultazioni sono giunti all'opinione unanime che il gruppo promotore del referendum debba formulare un quesito (o quesiti) giuridicamente corretto da sottoporre a referendum, e assicurarne un'ampia discussione pubblica.",
+    "ru": "[…] участники консультаций пришли к единодушному мнению о том, что инициативной группе по проведению референдума следует сформулировать юридически выверенный вопрос (вопросы), подлежащие внесению на референдум, и обеспечить их широкое общественное обсуждение.",
+    "zh": "［……］磋商各方一致认为，全民公决倡议小组应当拟定在法律上严谨的、提交全民公决的问题，并确保对其进行广泛的公众讨论。",
+    "ja": "［…］協議の参加者は、国民投票の発議グループが、国民投票に付すべき法的に精査された問いを作成し、その幅広い公開の議論を確保すべきであるとの全会一致の見解に達した。",
+    "ko": "[…] 협의 참가자들은 국민투표 발의 그룹이 국민투표에 부칠 법적으로 정확한 질문을 작성하고 이에 대한 폭넓은 공개 토론을 보장해야 한다는 데 만장일치로 의견을 모았다."
+  },
+  "We consider joining the Russian Federation the end result of integration. But this step cannot be taken by us unilaterally.": {
+    "de": "Als Endergebnis der Integration betrachten wir den Beitritt zur Russischen Föderation. Aber diesen Schritt können wir nicht einseitig vollziehen.",
+    "fr": "Nous considérons l'adhésion à la Fédération de Russie comme le résultat final de l'intégration. Mais cette étape ne peut être accomplie par nous unilatéralement.",
+    "it": "Consideriamo l'ingresso nella Federazione Russa il risultato finale dell'integrazione. Ma questo passo non può essere compiuto da noi unilateralmente.",
+    "ru": "Конечным итогом интеграции мы считаем вступление в состав Российской Федерации. Но этот шаг не может быть осуществлен нами в одностороннем порядке.",
+    "zh": "我们认为一体化的最终结果是加入俄罗斯联邦。但这一步不能由我们单方面实施。",
+    "ja": "私たちは統合の最終的な帰結をロシア連邦への加入と考えています。しかし、この一歩を私たちが一方的に行うことはできません。",
+    "ko": "우리는 통합의 최종 결과를 러시아 연방에 가입하는 것으로 봅니다. 그러나 이 단계는 우리가 일방적으로 실행할 수 없습니다."
+  },
+  "2. Admission to the Russian Federation and the forming of a new subject within it are carried out in the manner set by a federal constitutional law.": {
+    "de": "2. Die Aufnahme in die Russische Föderation und die Bildung eines neuen Subjekts in ihrem Bestand erfolgen nach dem Verfahren, das ein föderales Verfassungsgesetz festlegt.",
+    "fr": "2. L'admission dans la Fédération de Russie et la formation en son sein d'un nouveau sujet s'effectuent selon la procédure fixée par une loi constitutionnelle fédérale.",
+    "it": "2. L'ammissione nella Federazione Russa e la formazione al suo interno di un nuovo soggetto avvengono secondo la procedura stabilita da una legge costituzionale federale.",
+    "ru": "2. Принятие в Российскую Федерацию и образование в ее составе нового субъекта осуществляются в порядке, установленном федеральным конституционным законом.",
+    "zh": "2. 接纳加入俄罗斯联邦以及在其中组成新的主体，按照联邦宪法性法律规定的程序进行。",
+    "ja": "2. ロシア連邦への加入及びその構成における新たな主体の形成は、連邦憲法的法律が定める手続により行う。",
+    "ko": "2. 러시아 연방에의 편입과 그 안에서의 새로운 주체의 구성은 연방 헌법적 법률이 정하는 절차에 따라 이루어진다."
+  },
+  "2.1. The Russian Federation ensures the protection of its sovereignty and territorial integrity. Actions (except the delimitation, demarcation and redemarcation of the state border of the Russian Federation with neighbouring states) aimed at alienating part of the territory of the Russian Federation, and calls for such actions, are not permitted.\n3. The borders between subjects of the Russian Federation may be changed by their mutual consent.": {
+    "de": "2.1. Die Russische Föderation gewährleistet den Schutz ihrer Souveränität und territorialen Integrität. Handlungen (ausgenommen die Delimitation, Demarkation und Redemarkation der Staatsgrenze der Russischen Föderation mit angrenzenden Staaten), die auf die Abtrennung eines Teils des Gebiets der Russischen Föderation gerichtet sind, sowie Aufrufe zu solchen Handlungen sind nicht zulässig.\n3. Die Grenzen zwischen Subjekten der Russischen Föderation können mit deren gegenseitigem Einverständnis geändert werden.",
+    "fr": "2.1. La Fédération de Russie assure la protection de sa souveraineté et de son intégrité territoriale. Les actes (à l'exception de la délimitation, de la démarcation et de la redémarcation de la frontière d'État de la Fédération de Russie avec les États voisins) visant à aliéner une partie du territoire de la Fédération de Russie, ainsi que les appels à de tels actes, ne sont pas admis.\n3. Les frontières entre sujets de la Fédération de Russie peuvent être modifiées par leur consentement mutuel.",
+    "it": "2.1. La Federazione Russa assicura la protezione della propria sovranità e integrità territoriale. Le azioni (eccettuate la delimitazione, la demarcazione e la ridemarcazione della frontiera di Stato della Federazione Russa con gli Stati confinanti) volte ad alienare una parte del territorio della Federazione Russa, e gli appelli a tali azioni, non sono ammessi.\n3. I confini tra soggetti della Federazione Russa possono essere modificati con il loro reciproco consenso.",
+    "ru": "2.1. Российская Федерация обеспечивает защиту своего суверенитета и территориальной целостности. Действия (за исключением делимитации, демаркации, редемаркации государственной границы Российской Федерации с сопредельными государствами), направленные на отчуждение части территории Российской Федерации, а также призывы к таким действиям не допускаются.\n3. Границы между субъектами Российской Федерации могут быть изменены с их взаимного согласия.",
+    "zh": "2.1. 俄罗斯联邦保障对其主权和领土完整的保护。旨在割让俄罗斯联邦部分领土的行为（与邻国划定、标定和重新标定俄罗斯联邦国界除外）以及对此类行为的号召，均不允许。\n3. 俄罗斯联邦主体之间的边界，经其相互同意可以变更。",
+    "ja": "2.1. ロシア連邦は、その主権及び領土保全の保護を確保する。ロシア連邦の領土の一部の割譲に向けた行為（隣接国とのロシア連邦国境の画定、標示及び再標示を除く）並びにそのような行為の呼びかけは、許されない。\n3. ロシア連邦の構成主体間の境界は、その相互の同意により変更することができる。",
+    "ko": "2.1. 러시아 연방은 자국의 주권과 영토 보전의 보호를 보장한다. 러시아 연방 영토의 일부를 양도하려는 행위(인접국과의 러시아 연방 국경의 획정, 표시 및 재표시는 제외)와 그러한 행위의 호소는 허용되지 않는다.\n3. 러시아 연방 주체 간의 경계는 상호 동의에 따라 변경될 수 있다."
+  },
+  "1. The Republic (state) of North Ossetia–Alania is a subject with equal rights within the Russian Federation.\n2. The status of the Republic of North Ossetia–Alania is determined by the Constitution of the Russian Federation and by this Constitution.": {
+    "de": "1. Die Republik (der Staat) Nordossetien-Alanien ist ein gleichberechtigtes Subjekt im Bestand der Russischen Föderation.\n2. Der Status der Republik Nordossetien-Alanien wird durch die Verfassung der Russischen Föderation und durch diese Verfassung bestimmt.",
+    "fr": "1. La République (l'État) d'Ossétie du Nord-Alanie est un sujet égal en droits au sein de la Fédération de Russie.\n2. Le statut de la République d'Ossétie du Nord-Alanie est déterminé par la Constitution de la Fédération de Russie et par la présente Constitution.",
+    "it": "1. La Repubblica (Stato) dell'Ossezia del Nord-Alania è un soggetto con pari diritti all'interno della Federazione Russa.\n2. Lo status della Repubblica dell'Ossezia del Nord-Alania è determinato dalla Costituzione della Federazione Russa e dalla presente Costituzione.",
+    "ru": "1. Республика (государство) Северная Осетия-Алания является равноправным субъектом в составе Российской Федерации.\n2. Статус Республики Северная Осетия-Алания определяется Конституцией Российской Федерации и настоящей Конституцией.",
+    "zh": "1. 北奥塞梯-阿兰共和国（国家）是俄罗斯联邦内享有平等权利的主体。\n2. 北奥塞梯-阿兰共和国的地位由《俄罗斯联邦宪法》和本宪法确定。",
+    "ja": "1. 北オセチア・アラニア共和国（国家）は、ロシア連邦を構成する同権の主体である。\n2. 北オセチア・アラニア共和国の地位は、ロシア連邦憲法及びこの憲法により定められる。",
+    "ko": "1. 북오세티야-알라니야 공화국(국가)은 러시아 연방 내의 동등한 권리를 가진 주체이다.\n2. 북오세티야-알라니야 공화국의 지위는 러시아 연방 헌법과 이 헌법으로 정한다."
+  },
+  "1. The right of legislative initiative belongs to the President of the Russian Federation, the Federation Council, the senators of the Russian Federation, the deputies of the State Duma, the Government of the Russian Federation and the legislative (representative) bodies of the subjects of the Russian Federation. […]": {
+    "de": "1. Das Recht der Gesetzesinitiative steht dem Präsidenten der Russischen Föderation, dem Föderationsrat, den Senatoren der Russischen Föderation, den Abgeordneten der Staatsduma, der Regierung der Russischen Föderation und den gesetzgebenden (Vertretungs-)Organen der Subjekte der Russischen Föderation zu. […]",
+    "fr": "1. Le droit d'initiative législative appartient au président de la Fédération de Russie, au Conseil de la Fédération, aux sénateurs de la Fédération de Russie, aux députés de la Douma d'État, au gouvernement de la Fédération de Russie et aux organes législatifs (représentatifs) des sujets de la Fédération de Russie. […]",
+    "it": "1. Il diritto di iniziativa legislativa spetta al presidente della Federazione Russa, al Consiglio della Federazione, ai senatori della Federazione Russa, ai deputati della Duma di Stato, al governo della Federazione Russa e agli organi legislativi (rappresentativi) dei soggetti della Federazione Russa. […]",
+    "ru": "1. Право законодательной инициативы принадлежит Президенту Российской Федерации, Совету Федерации, сенаторам Российской Федерации, депутатам Государственной Думы, Правительству Российской Федерации, законодательным (представительным) органам субъектов Российской Федерации. […]",
+    "zh": "1. 立法动议权属于俄罗斯联邦总统、联邦委员会、俄罗斯联邦参议员、国家杜马代表、俄罗斯联邦政府以及俄罗斯联邦主体的立法（代表）机关。［……］",
+    "ja": "1. 立法発議権は、ロシア連邦大統領、連邦院、ロシア連邦上院議員、国家院議員、ロシア連邦政府、ロシア連邦構成主体の立法（代表）機関に属する。［…］",
+    "ko": "1. 법률안 제출권은 러시아 연방 대통령, 연방평의회, 러시아 연방 상원의원, 국가두마 의원, 러시아 연방 정부, 러시아 연방 주체의 입법(대표) 기관에 속한다. […]"
+  },
+  "1. The right of legislative initiative belongs to the Head of the Republic of North Ossetia–Alania, the Government of the Republic of North Ossetia–Alania, the deputies of the Parliament of the Republic of North Ossetia–Alania, the representative bodies of local self-government of the Republic of North Ossetia–Alania and the Prosecutor of the Republic of North Ossetia–Alania. […]": {
+    "de": "1. Das Recht der Gesetzesinitiative steht dem Oberhaupt der Republik Nordossetien-Alanien, der Regierung der Republik Nordossetien-Alanien, den Abgeordneten des Parlaments der Republik Nordossetien-Alanien, den Vertretungsorganen der örtlichen Selbstverwaltung der Republik Nordossetien-Alanien und dem Staatsanwalt der Republik Nordossetien-Alanien zu. […]",
+    "fr": "1. Le droit d'initiative législative appartient au chef de la République d'Ossétie du Nord-Alanie, au gouvernement de la République d'Ossétie du Nord-Alanie, aux députés du parlement de la République d'Ossétie du Nord-Alanie, aux organes représentatifs de l'autonomie locale de la République d'Ossétie du Nord-Alanie et au procureur de la République d'Ossétie du Nord-Alanie. […]",
+    "it": "1. Il diritto di iniziativa legislativa spetta al capo della Repubblica dell'Ossezia del Nord-Alania, al governo della Repubblica dell'Ossezia del Nord-Alania, ai deputati del parlamento della Repubblica dell'Ossezia del Nord-Alania, agli organi rappresentativi dell'autogoverno locale della Repubblica dell'Ossezia del Nord-Alania e al procuratore della Repubblica dell'Ossezia del Nord-Alania. […]",
+    "ru": "1. Право законодательной инициативы принадлежит Главе Республики Северная Осетия-Алания, Правительству Республики Северная Осетия-Алания, депутатам Парламента Республики Северная Осетия-Алания, представительным органам местного самоуправления Республики Северная Осетия-Алания, Прокурору Республики Северная Осетия-Алания. […]",
+    "zh": "1. 立法动议权属于北奥塞梯-阿兰共和国首脑、北奥塞梯-阿兰共和国政府、北奥塞梯-阿兰共和国议会议员、北奥塞梯-阿兰共和国地方自治代表机关以及北奥塞梯-阿兰共和国检察长。［……］",
+    "ja": "1. 立法発議権は、北オセチア・アラニア共和国首長、同共和国政府、同共和国議会議員、同共和国の地方自治の代表機関、同共和国検事に属する。［…］",
+    "ko": "1. 법률안 제출권은 북오세티야-알라니야 공화국 수반, 북오세티야-알라니야 공화국 정부, 북오세티야-알라니야 공화국 의회 의원, 북오세티야-알라니야 공화국 지방자치 대표기관, 북오세티야-알라니야 공화국 검사에게 속한다. […]"
+  },
+  "For income received from 2025 on, the Tax Code sets a new scale of rates of the tax on the income of persons. […] the rate of 13% applies if the tax bases add up to 2.4 million roubles or less. […] the rate of 15% applies if the tax bases add up to more than 2.4 million and not more than 5 million roubles a year. […] the rate of 18% applies if the tax bases add up to more than 5 million and not more than 20 million roubles a year. […] the rate of 20% applies if the tax bases add up to more than 20 million and not more than 50 million roubles a year.": {
+    "de": "Für ab 2025 erzielte Einkommen legt das Steuergesetzbuch der Russischen Föderation einen neuen Tarif der Einkommensteuer fest. […] Der Satz von 13% gilt, wenn die Summe der Bemessungsgrundlagen 2,4 Mio. Rubel oder weniger beträgt. […] Der Satz von 15% gilt, wenn die Summe 2,4 Mio. übersteigt und höchstens 5 Mio. Rubel im Jahr beträgt. […] Der Satz von 18% gilt, wenn die Summe 5 Mio. übersteigt und höchstens 20 Mio. Rubel im Jahr beträgt. […] Der Satz von 20% gilt, wenn die Summe 20 Mio. übersteigt und höchstens 50 Mio. Rubel im Jahr beträgt.",
+    "fr": "Pour les revenus perçus à partir de 2025, le Code des impôts de la Fédération de Russie fixe un nouveau barème de l'impôt sur le revenu des personnes physiques. […] le taux de 13 % s'applique si la somme des bases imposables est égale ou inférieure à 2,4 millions de roubles. […] le taux de 15 % s'applique si elle dépasse 2,4 millions sans dépasser 5 millions de roubles par an. […] le taux de 18 % s'applique si elle dépasse 5 millions sans dépasser 20 millions de roubles par an. […] le taux de 20 % s'applique si elle dépasse 20 millions sans dépasser 50 millions de roubles par an.",
+    "it": "Per i redditi percepiti dal 2025, il codice tributario della Federazione Russa stabilisce una nuova scala di aliquote dell'imposta sul reddito delle persone fisiche. […] l'aliquota del 13% si applica se la somma delle basi imponibili è pari o inferiore a 2,4 milioni di rubli. […] l'aliquota del 15% si applica se supera 2,4 milioni e non supera 5 milioni di rubli all'anno. […] l'aliquota del 18% si applica se supera 5 milioni e non supera 20 milioni di rubli all'anno. […] l'aliquota del 20% si applica se supera 20 milioni e non supera 50 milioni di rubli all'anno.",
+    "ru": "По доходам, полученным, начиная, с 2025 года, НК РФ устанавливается новая система налоговых ставок по НДФЛ. […] ставка в размере 13% применяется, если сумма налоговых баз равна или меньше 2,4 млн руб. […] ставка в размере 15% применяется, если сумма налоговых баз превышает 2,4 млн руб. и равна или не более 5 млн руб. в год. […] ставка в размере 18% применяется, если сумма налоговых баз превышает 5 млн руб. и равна или не более 20 млн руб. в год. […] ставка в размере 20% применяется, если сумма налоговых баз превышает 20 млн руб. и равна или не более 50 млн руб. в год.",
+    "zh": "对自2025年起取得的收入，《俄罗斯联邦税法典》规定了新的个人所得税税率体系。［……］税基总额等于或低于240万卢布的，适用13%的税率。［……］每年税基总额超过240万、不超过500万卢布的，适用15%的税率。［……］每年超过500万、不超过2000万卢布的，适用18%的税率。［……］每年超过2000万、不超过5000万卢布的，适用20%的税率。",
+    "ja": "2025年以降に得た所得について、ロシア連邦税法典は個人所得税の新しい税率体系を定めている。［…］課税標準の合計が240万ルーブル以下の場合は13%の税率を適用する。［…］年240万ルーブルを超え500万ルーブル以下の場合は15%の税率を適用する。［…］年500万ルーブルを超え2000万ルーブル以下の場合は18%の税率を適用する。［…］年2000万ルーブルを超え5000万ルーブル以下の場合は20%の税率を適用する。",
+    "ko": "2025년부터 얻은 소득에 대해 러시아 연방 조세법은 새로운 개인소득세율 체계를 정한다. […] 과세표준 합계가 240만 루블 이하이면 13% 세율을 적용한다. […] 연 240만 루블 초과 500만 루블 이하이면 15% 세율을 적용한다. […] 연 500만 루블 초과 2,000만 루블 이하이면 18% 세율을 적용한다. […] 연 2,000만 루블 초과 5,000만 루블 이하이면 20% 세율을 적용한다."
+  },
+  "Main rate 25%\n7% to the federal budget (8% in 2025–2030);\n18% to the budget of the subject of the Federation (17% in 2017–2030).": {
+    "de": "Hauptsatz 25%\n7% an den föderalen Haushalt (8% in den Jahren 2025–2030);\n18% an den Haushalt des Subjekts der Föderation (17% in den Jahren 2017–2030).",
+    "fr": "Taux principal 25 %\n7 % au budget fédéral (8 % en 2025-2030) ;\n18 % au budget du sujet de la Fédération (17 % en 2017-2030).",
+    "it": "Aliquota principale 25%\n7% al bilancio federale (8% nel 2025-2030);\n18% al bilancio del soggetto della Federazione (17% nel 2017-2030).",
+    "ru": "Основная ставка 25%\n7% в федеральный бюджет (8% в 2025 - 2030 годах);\n18% в бюджет субъекта РФ (17 % в 2017 - 2030 годах).",
+    "zh": "基本税率25%\n7%归联邦预算（2025—2030年为8%）；\n18%归联邦主体预算（2017—2030年为17%）。",
+    "ja": "基本税率25%\n7%は連邦予算へ（2025～2030年は8%）；\n18%は連邦構成主体の予算へ（2017～2030年は17%）。",
+    "ko": "기본 세율 25%\n7%는 연방 예산으로(2025~2030년은 8%);\n18%는 연방 주체의 예산으로(2017~2030년은 17%)."
+  },
+  "Value added tax is charged at 10% on the sale of food, goods for children, periodicals and books, and medical goods. […] The rate of 22% applies in all other cases": {
+    "de": "Zum Mehrwertsteuersatz von 10% besteuert wird der Verkauf von Lebensmitteln, Waren für Kinder, periodischen Druckschriften und Büchern sowie medizinischen Waren. […] Der Mehrwertsteuersatz von 22% gilt in allen übrigen Fällen",
+    "fr": "Le taux de TVA de 10 % s'applique à la vente de produits alimentaires, d'articles pour enfants, de périodiques et de livres, et de produits médicaux. […] Le taux de TVA de 22 % s'applique dans tous les autres cas",
+    "it": "L'aliquota IVA del 10% si applica alla vendita di prodotti alimentari, articoli per bambini, periodici e libri, e prodotti medici. […] L'aliquota IVA del 22% si applica in tutti gli altri casi",
+    "ru": "По ставке НДС 10% налогообложение производится в случаях реализации продовольственных товаров, товаров для детей, периодических печатных изданий и книжной продукции, медицинских товаров. […] Ставка НДС 22% применяется во всех остальных случаях",
+    "zh": "销售食品、儿童用品、定期出版物和图书以及医疗用品，按10%的增值税税率征税。［……］其他所有情况适用22%的增值税税率",
+    "ja": "食料品、子ども用品、定期刊行物・書籍、医療用品の販売には10%の付加価値税率で課税する。［…］その他のすべての場合には22%の付加価値税率を適用する",
+    "ko": "식료품, 아동용품, 정기간행물과 도서, 의료용품의 판매에는 부가가치세율 10%로 과세한다. […] 그 밖의 모든 경우에는 부가가치세율 22%를 적용한다"
+  },
+  "1. The Russian Federation will take further measures to simplify the procedures by which citizens of the Republic of South Ossetia acquire citizenship of the Russian Federation, and to make the necessary changes to the legislation on citizenship of the Russian Federation, under which a citizen of the Republic of South Ossetia who lives permanently on the territory of the Republic of South Ossetia may be admitted to citizenship of the Russian Federation without the condition of giving up the citizenship of the Republic of South Ossetia they hold.": {
+    "de": "1. Die Russische Föderation wird zusätzliche Massnahmen ergreifen, um die Verfahren zu vereinfachen, nach denen Bürger der Republik Südossetien die Staatsbürgerschaft der Russischen Föderation erwerben, und um die nötigen Änderungen in die Gesetzgebung über die Staatsbürgerschaft der Russischen Föderation aufzunehmen, wonach ein Bürger der Republik Südossetien, der ständig auf dem Gebiet der Republik Südossetien lebt, in die Staatsbürgerschaft der Russischen Föderation aufgenommen werden kann, ohne auf seine Staatsbürgerschaft der Republik Südossetien verzichten zu müssen.",
+    "fr": "1. La Fédération de Russie prendra des mesures supplémentaires pour simplifier les procédures par lesquelles les citoyens de la République d'Ossétie du Sud acquièrent la citoyenneté de la Fédération de Russie, et pour apporter à la législation sur la citoyenneté de la Fédération de Russie les modifications nécessaires, selon lesquelles un citoyen de la République d'Ossétie du Sud résidant en permanence sur le territoire de la République d'Ossétie du Sud peut être admis à la citoyenneté de la Fédération de Russie sans devoir renoncer à sa citoyenneté de la République d'Ossétie du Sud.",
+    "it": "1. La Federazione Russa adotterà ulteriori misure per semplificare le procedure con cui i cittadini della Repubblica dell'Ossezia del Sud acquisiscono la cittadinanza della Federazione Russa, e per apportare alla legislazione sulla cittadinanza della Federazione Russa le modifiche necessarie, secondo cui un cittadino della Repubblica dell'Ossezia del Sud che risiede stabilmente nel territorio della Repubblica dell'Ossezia del Sud può essere ammesso alla cittadinanza della Federazione Russa senza la condizione di rinunciare alla cittadinanza della Repubblica dell'Ossezia del Sud che possiede.",
+    "ru": "1. Российская Федерация примет дополнительные меры, касающиеся упрощения процедур приобретения гражданами Республики Южная Осетия гражданства Российской Федерации и внесения в законодательство о гражданстве Российской Федерации необходимых изменений, в соответствии с которыми гражданин Республики Южная Осетия, постоянно проживающий на территории Республики Южная Осетия, может быть принят в гражданство Российской Федерации без соблюдения условия об отказе от имеющегося у него гражданства Республики Южная Осетия.",
+    "zh": "1. 俄罗斯联邦将采取进一步措施，简化南奥塞梯共和国公民取得俄罗斯联邦国籍的程序，并对俄罗斯联邦国籍立法作出必要修改，据此，常住南奥塞梯共和国领土的南奥塞梯共和国公民可以加入俄罗斯联邦国籍，而无须遵守放弃其现有南奥塞梯共和国国籍的条件。",
+    "ja": "1. ロシア連邦は、南オセチア共和国市民によるロシア連邦国籍の取得手続の簡素化及びロシア連邦の国籍法制への必要な改正に関する追加の措置を講じる。それにより、南オセチア共和国の領域に常住する南オセチア共和国市民は、現に有する南オセチア共和国の国籍を放棄する条件を満たすことなく、ロシア連邦の国籍を認められることができる。",
+    "ko": "1. 러시아 연방은 남오세티야 공화국 시민의 러시아 연방 국적 취득 절차를 간소화하고 러시아 연방 국적 법령에 필요한 개정을 하기 위한 추가 조치를 취하며, 이에 따라 남오세티야 공화국 영토에 상주하는 남오세티야 공화국 시민은 보유한 남오세티야 공화국 국적을 포기하는 조건 없이 러시아 연방 국적을 받을 수 있다."
+  },
+  "1. The Russian–South Ossetian state border is crossed freely, subject to restrictions set for reasons of security.": {
+    "de": "1. Die russisch-südossetische Staatsgrenze wird frei überschritten, unter Berücksichtigung von Beschränkungen, die aus Sicherheitsgründen festgelegt werden.",
+    "fr": "1. La frontière d'État entre la Russie et l'Ossétie du Sud se franchit librement, sous réserve des restrictions fixées pour des raisons de sécurité.",
+    "it": "1. Il confine di Stato russo-sudossetino si attraversa liberamente, tenuto conto delle restrizioni stabilite per ragioni di sicurezza.",
+    "ru": "1. Свободное пересечение российско-югоосетинской государственной границы осуществляется с учетом ограничений, устанавливаемых по соображениям безопасности.",
+    "zh": "1. 俄罗斯—南奥塞梯国界可自由通过，但须遵守出于安全考虑规定的限制。",
+    "ja": "1. ロシア・南オセチア国境の自由な通過は、安全上の理由により定められる制限を考慮して行われる。",
+    "ko": "1. 러시아-남오세티야 국경의 자유로운 통과는 안전상의 이유로 정하는 제한을 고려하여 이루어진다."
+  },
+  "1. Defence of the Fatherland is the duty and obligation of a citizen of the Russian Federation.\n2. A citizen of the Russian Federation performs military service in accordance with federal law.": {
+    "de": "1. Die Verteidigung des Vaterlandes ist Schuld und Pflicht eines Bürgers der Russischen Föderation.\n2. Ein Bürger der Russischen Föderation leistet den Militärdienst gemäss föderalem Gesetz.",
+    "fr": "1. La défense de la Patrie est le devoir et l'obligation du citoyen de la Fédération de Russie.\n2. Le citoyen de la Fédération de Russie accomplit le service militaire conformément à la loi fédérale.",
+    "it": "1. La difesa della Patria è dovere e obbligo del cittadino della Federazione Russa.\n2. Il cittadino della Federazione Russa presta il servizio militare in conformità alla legge federale.",
+    "ru": "1. Защита Отечества является долгом и обязанностью гражданина Российской Федерации.\n2. Гражданин Российской Федерации несет военную службу в соответствии с федеральным законом.",
+    "zh": "1. 保卫祖国是俄罗斯联邦公民的职责和义务。\n2. 俄罗斯联邦公民依照联邦法律服兵役。",
+    "ja": "1. 祖国の防衛は、ロシア連邦市民の責務であり義務である。\n2. ロシア連邦市民は、連邦法に従い兵役に服する。",
+    "ko": "1. 조국의 방위는 러시아 연방 시민의 책무이자 의무이다.\n2. 러시아 연방 시민은 연방 법률에 따라 병역을 이행한다."
+  },
+  "2. The Russian Federation ensures the defence and security of the Republic of South Ossetia, including the protection and guarding of the state border of the Republic of South Ossetia. To this end, individual units of the Armed Forces and security bodies of the Republic of South Ossetia become part of the Armed Forces and security bodies of the Russian Federation, as the Contracting Parties agree.": {
+    "de": "2. Die Russische Föderation gewährleistet die Verteidigung und Sicherheit der Republik Südossetien, einschliesslich des Schutzes und der Bewachung der Staatsgrenze der Republik Südossetien. Zu diesem Zweck treten einzelne Einheiten der Streitkräfte und der Sicherheitsorgane der Republik Südossetien nach Absprache der Vertragsparteien in den Bestand der Streitkräfte und der Sicherheitsorgane der Russischen Föderation ein.",
+    "fr": "2. La Fédération de Russie assure la défense et la sécurité de la République d'Ossétie du Sud, y compris la protection et la garde de la frontière d'État de la République d'Ossétie du Sud. À cette fin, certaines unités des forces armées et des organes de sécurité de la République d'Ossétie du Sud entrent dans la composition des forces armées et des organes de sécurité de la Fédération de Russie, par accord entre les Parties contractantes.",
+    "it": "2. La Federazione Russa assicura la difesa e la sicurezza della Repubblica dell'Ossezia del Sud, comprese la protezione e la sorveglianza del confine di Stato della Repubblica dell'Ossezia del Sud. A tal fine singole unità delle forze armate e degli organi di sicurezza della Repubblica dell'Ossezia del Sud entrano a far parte delle forze armate e degli organi di sicurezza della Federazione Russa, d'intesa tra le Parti contraenti.",
+    "ru": "2. Российская Федерация обеспечивает оборону и безопасность Республики Южная Осетия, включая защиту и охрану государственной границы Республики Южная Осетия. С этой целью отдельные подразделения Вооруженных Сил и органов безопасности Республики Южная Осетия входят в состав Вооруженных Сил и органов безопасности Российской Федерации по согласованию Договаривающихся Сторон.",
+    "zh": "2. 俄罗斯联邦保障南奥塞梯共和国的国防和安全，包括保护和守卫南奥塞梯共和国国界。为此，南奥塞梯共和国武装力量和安全机关的个别部队，经缔约双方商定，编入俄罗斯联邦武装力量和安全机关。",
+    "ja": "2. ロシア連邦は、南オセチア共和国の国境の防護及び警備を含め、同共和国の防衛及び安全を確保する。この目的のため、南オセチア共和国の軍及び治安機関の個別の部隊は、締約当事者の合意により、ロシア連邦の軍及び治安機関に編入される。",
+    "ko": "2. 러시아 연방은 남오세티야 공화국 국경의 보호와 경비를 포함하여 남오세티야 공화국의 방위와 안전을 보장한다. 이를 위해 남오세티야 공화국 군과 보안기관의 개별 부대는 체약 당사자의 합의에 따라 러시아 연방 군과 보안기관에 편입된다."
+  },
+  "Constitution of the Russian Federation, Art. 65 part 1 (the republics)": {
+    "de": "Verfassung der Russischen Föderation, Art. 65 Abs. 1 (die Republiken)",
+    "fr": "Constitution de la Fédération de Russie, art. 65, par. 1 (les républiques)",
+    "it": "Costituzione della Federazione Russa, art. 65, comma 1 (le repubbliche)",
+    "ru": "Конституция Российской Федерации, ст. 65, ч. 1 (республики)",
+    "zh": "《俄罗斯联邦宪法》第65条第1款（共和国）",
+    "ja": "ロシア連邦憲法第65条第1項（共和国）",
+    "ko": "러시아 연방 헌법 제65조 제1항(공화국)"
+  },
+  "Treaty between the Republic of South Ossetia and the Russian Federation on alliance and integration (18 March 2015), preamble": {
+    "de": "Vertrag zwischen der Republik Südossetien und der Russischen Föderation über Bündnis und Integration (18. März 2015), Präambel",
+    "fr": "Traité entre la République d'Ossétie du Sud et la Fédération de Russie sur l'alliance et l'intégration (18 mars 2015), préambule",
+    "it": "Trattato tra la Repubblica dell'Ossezia del Sud e la Federazione Russa sull'alleanza e l'integrazione (18 marzo 2015), preambolo",
+    "ru": "Договор между Республикой Южная Осетия и Российской Федерацией о союзничестве и интеграции (18 марта 2015 года), преамбула",
+    "zh": "《南奥塞梯共和国与俄罗斯联邦同盟和一体化条约》（2015年3月18日），序言",
+    "ja": "南オセチア共和国とロシア連邦の同盟及び統合に関する条約（2015年3月18日）、前文",
+    "ko": "남오세티야 공화국과 러시아 연방 간 동맹 및 통합 조약(2015년 3월 18일), 전문"
+  },
+  "President of the Republic of South Ossetia: the Treaty between the Republic of South Ossetia and the Russian Federation on alliance and integration, signed in Moscow on 18 March 2015, as read": {
+    "de": "Präsident der Republik Südossetien: Vertrag zwischen der Republik Südossetien und der Russischen Föderation über Bündnis und Integration, unterzeichnet in Moskau am 18. März 2015",
+    "fr": "Président de la République d'Ossétie du Sud : traité entre la République d'Ossétie du Sud et la Fédération de Russie sur l'alliance et l'intégration, signé à Moscou le 18 mars 2015",
+    "it": "Presidente della Repubblica dell'Ossezia del Sud: trattato tra la Repubblica dell'Ossezia del Sud e la Federazione Russa sull'alleanza e l'integrazione, firmato a Mosca il 18 marzo 2015",
+    "ru": "Президент Республики Южная Осетия: Договор между Республикой Южная Осетия и Российской Федерацией о союзничестве и интеграции, подписан в Москве 18 марта 2015 года",
+    "zh": "南奥塞梯共和国总统：《南奥塞梯共和国与俄罗斯联邦同盟和一体化条约》，2015年3月18日签署于莫斯科，按所阅版本",
+    "ja": "南オセチア共和国大統領：南オセチア共和国とロシア連邦の同盟及び統合に関する条約、2015年3月18日モスクワにて署名、閲覧時点",
+    "ko": "남오세티야 공화국 대통령: 남오세티야 공화국과 러시아 연방 간 동맹 및 통합 조약, 2015년 3월 18일 모스크바에서 서명, 열람 기준"
+  },
+  "Decree of the President of the Republic of South Ossetia of 13 May 2022": {
+    "de": "Erlass des Präsidenten der Republik Südossetien vom 13. Mai 2022",
+    "fr": "Décret du président de la République d'Ossétie du Sud du 13 mai 2022",
+    "it": "Decreto del presidente della Repubblica dell'Ossezia del Sud del 13 maggio 2022",
+    "ru": "Указ Президента Республики Южная Осетия от 13 мая 2022 года",
+    "zh": "南奥塞梯共和国总统2022年5月13日命令",
+    "ja": "南オセチア共和国大統領令（2022年5月13日）",
+    "ko": "남오세티야 공화국 대통령령(2022년 5월 13일)"
+  },
+  "President of the Republic of South Ossetia: the Decree “On calling a referendum of the Republic of South Ossetia” of 13 May 2022, as read": {
+    "de": "Präsident der Republik Südossetien: Erlass «Über die Ansetzung eines Referendums der Republik Südossetien» vom 13. Mai 2022",
+    "fr": "Président de la République d'Ossétie du Sud : décret « Sur la convocation d'un référendum de la République d'Ossétie du Sud » du 13 mai 2022",
+    "it": "Presidente della Repubblica dell'Ossezia del Sud: decreto «Sull'indizione di un referendum della Repubblica dell'Ossezia del Sud» del 13 maggio 2022",
+    "ru": "Президент Республики Южная Осетия: Указ «О назначении референдума Республики Южная Осетия» от 13 мая 2022 года",
+    "zh": "南奥塞梯共和国总统：2022年5月13日《关于举行南奥塞梯共和国全民公决的命令》，按所阅版本",
+    "ja": "南オセチア共和国大統領：2022年5月13日付大統領令「南オセチア共和国国民投票の実施について」、閲覧時点",
+    "ko": "남오세티야 공화국 대통령: 2022년 5월 13일 자 「남오세티야 공화국 국민투표 실시에 관한」 대통령령, 열람 기준"
+  },
+  "Decree No. 315 of the President of the Republic of South Ossetia of 30 May 2022, point 3": {
+    "de": "Erlass Nr. 315 des Präsidenten der Republik Südossetien vom 30. Mai 2022, Ziff. 3",
+    "fr": "Décret no 315 du président de la République d'Ossétie du Sud du 30 mai 2022, point 3",
+    "it": "Decreto n. 315 del presidente della Repubblica dell'Ossezia del Sud del 30 maggio 2022, punto 3",
+    "ru": "Указ Президента Республики Южная Осетия от 30 мая 2022 года № 315, пункт 3",
+    "zh": "南奥塞梯共和国总统2022年5月30日第315号命令，第3点",
+    "ja": "南オセチア共和国大統領令第315号（2022年5月30日）第3項",
+    "ko": "남오세티야 공화국 대통령령 제315호(2022년 5월 30일) 제3항"
+  },
+  "President of the Republic of South Ossetia: the Decree “On the paths of further integration of the Republic of South Ossetia and the Russian Federation” of 30 May 2022, as read": {
+    "de": "Präsident der Republik Südossetien: Erlass «Über die Wege der weiteren Integration der Republik Südossetien und der Russischen Föderation» vom 30. Mai 2022",
+    "fr": "Président de la République d'Ossétie du Sud : décret « Sur les voies de la poursuite de l'intégration de la République d'Ossétie du Sud et de la Fédération de Russie » du 30 mai 2022",
+    "it": "Presidente della Repubblica dell'Ossezia del Sud: decreto «Sulle vie dell'ulteriore integrazione della Repubblica dell'Ossezia del Sud e della Federazione Russa» del 30 maggio 2022",
+    "ru": "Президент Республики Южная Осетия: Указ «О путях дальнейшей интеграции Республики Южная Осетия и Российской Федерации» от 30 мая 2022 года",
+    "zh": "南奥塞梯共和国总统：2022年5月30日《关于南奥塞梯共和国与俄罗斯联邦进一步一体化途径的命令》，按所阅版本",
+    "ja": "南オセチア共和国大統領：2022年5月30日付大統領令「南オセチア共和国とロシア連邦のさらなる統合の道筋について」、閲覧時点",
+    "ko": "남오세티야 공화국 대통령: 2022년 5월 30일 자 「남오세티야 공화국과 러시아 연방의 추가 통합 방안에 관한」 대통령령, 열람 기준"
+  },
+  "Statement of the delegation of the Republic of South Ossetia on its consultations with Russia (21 June 2022)": {
+    "de": "Erklärung der Delegation der Republik Südossetien zu ihren Konsultationen mit Russland (21. Juni 2022)",
+    "fr": "Déclaration de la délégation de la République d'Ossétie du Sud sur ses consultations avec la Russie (21 juin 2022)",
+    "it": "Dichiarazione della delegazione della Repubblica dell'Ossezia del Sud sulle consultazioni con la Russia (21 giugno 2022)",
+    "ru": "Заявление делегации Республики Южная Осетия о консультациях с Россией (21 июня 2022 года)",
+    "zh": "南奥塞梯共和国代表团关于与俄罗斯磋商的声明（2022年6月21日）",
+    "ja": "ロシアとの協議に関する南オセチア共和国代表団の声明（2022年6月21日）",
+    "ko": "러시아와의 협의에 관한 남오세티야 공화국 대표단의 성명(2022년 6월 21일)"
+  },
+  "President of the Republic of South Ossetia: the statement on the results of the Russian–South Ossetian consultations of 21 June 2022, as read": {
+    "de": "Präsident der Republik Südossetien: Erklärung zu den Ergebnissen der russisch-südossetischen Konsultationen vom 21. Juni 2022",
+    "fr": "Président de la République d'Ossétie du Sud : déclaration du 21 juin 2022 sur les résultats des consultations entre la Russie et l'Ossétie du Sud",
+    "it": "Presidente della Repubblica dell'Ossezia del Sud: dichiarazione del 21 giugno 2022 sui risultati delle consultazioni russo-sudossetine",
+    "ru": "Президент Республики Южная Осетия: Заявление по итогам российско-югоосетинских консультаций от 21 июня 2022 года",
+    "zh": "南奥塞梯共和国总统：2022年6月21日关于俄罗斯—南奥塞梯磋商结果的声明，按所阅版本",
+    "ja": "南オセチア共和国大統領：ロシア・南オセチア協議の結果に関する2022年6月21日付声明、閲覧時点",
+    "ko": "남오세티야 공화국 대통령: 러시아-남오세티야 협의 결과에 관한 2022년 6월 21일 자 성명, 열람 기준"
+  },
+  "Statement of the President of the Republic of South Ossetia of 26 September 2022": {
+    "de": "Erklärung des Präsidenten der Republik Südossetien vom 26. September 2022",
+    "fr": "Déclaration du président de la République d'Ossétie du Sud du 26 septembre 2022",
+    "it": "Dichiarazione del presidente della Repubblica dell'Ossezia del Sud del 26 settembre 2022",
+    "ru": "Заявление Президента Республики Южная Осетия от 26 сентября 2022 года",
+    "zh": "南奥塞梯共和国总统2022年9月26日声明",
+    "ja": "南オセチア共和国大統領の声明（2022年9月26日）",
+    "ko": "남오세티야 공화국 대통령 성명(2022년 9월 26일)"
+  },
+  "President of the Republic of South Ossetia: the statement of 26 September 2022, as read": {
+    "de": "Präsident der Republik Südossetien: Erklärung vom 26. September 2022",
+    "fr": "Président de la République d'Ossétie du Sud : déclaration du 26 septembre 2022",
+    "it": "Presidente della Repubblica dell'Ossezia del Sud: dichiarazione del 26 settembre 2022",
+    "ru": "Президент Республики Южная Осетия: заявление от 26 сентября 2022 года",
+    "zh": "南奥塞梯共和国总统：2022年9月26日声明，按所阅版本",
+    "ja": "南オセチア共和国大統領：2022年9月26日付声明、閲覧時点",
+    "ko": "남오세티야 공화국 대통령: 2022년 9월 26일 자 성명, 열람 기준"
+  },
+  "Constitution of the Russian Federation, Art. 65 part 2": {
+    "de": "Verfassung der Russischen Föderation, Art. 65 Abs. 2",
+    "fr": "Constitution de la Fédération de Russie, art. 65, par. 2",
+    "it": "Costituzione della Federazione Russa, art. 65, comma 2",
+    "ru": "Конституция Российской Федерации, ст. 65, ч. 2",
+    "zh": "《俄罗斯联邦宪法》第65条第2款",
+    "ja": "ロシア連邦憲法第65条第2項",
+    "ko": "러시아 연방 헌법 제65조 제2항"
+  },
+  "Constitution of the Russian Federation, Art. 67 parts 2.1 and 3": {
+    "de": "Verfassung der Russischen Föderation, Art. 67 Abs. 2.1 und 3",
+    "fr": "Constitution de la Fédération de Russie, art. 67, par. 2.1 et 3",
+    "it": "Costituzione della Federazione Russa, art. 67, commi 2.1 e 3",
+    "ru": "Конституция Российской Федерации, ст. 67, ч. 2.1 и 3",
+    "zh": "《俄罗斯联邦宪法》第67条第2.1款和第3款",
+    "ja": "ロシア連邦憲法第67条第2.1項及び第3項",
+    "ko": "러시아 연방 헌법 제67조 제2.1항 및 제3항"
+  },
+  "Constitution of the Republic of North Ossetia–Alania, Art. 61 parts 1 and 2": {
+    "de": "Verfassung der Republik Nordossetien-Alanien, Art. 61 Abs. 1 und 2",
+    "fr": "Constitution de la République d'Ossétie du Nord-Alanie, art. 61, par. 1 et 2",
+    "it": "Costituzione della Repubblica dell'Ossezia del Nord-Alania, art. 61, commi 1 e 2",
+    "ru": "Конституция Республики Северная Осетия — Алания, ст. 61, ч. 1 и 2",
+    "zh": "《北奥塞梯-阿兰共和国宪法》第61条第1款和第2款",
+    "ja": "北オセチア・アラニア共和国憲法第61条第1項及び第2項",
+    "ko": "북오세티야-알라니야 공화국 헌법 제61조 제1항 및 제2항"
+  },
+  "Garant: the Constitution of the Republic of North Ossetia–Alania, Art. 61, consolidated copy (not the official publication), as read": {
+    "de": "Garant: die Verfassung der Republik Nordossetien-Alanien, Art. 61, konsolidierte Kopie (nicht die amtliche Veröffentlichung)",
+    "fr": "Garant : la Constitution de la République d'Ossétie du Nord-Alanie, art. 61, copie consolidée (pas la publication officielle)",
+    "it": "Garant: la Costituzione della Repubblica dell'Ossezia del Nord-Alania, art. 61, copia consolidata (non la pubblicazione ufficiale)",
+    "ru": "«Гарант»: Конституция Республики Северная Осетия — Алания, ст. 61, консолидированная копия (не официальная публикация)",
+    "zh": "Garant：《北奥塞梯-阿兰共和国宪法》第61条，汇编本（非官方公布文本），按所阅版本",
+    "ja": "Garant:北オセチア・アラニア共和国憲法第61条、統合版(公式公布ではない)、閲覧時点",
+    "ko": "Garant: 북오세티야-알라니야 공화국 헌법 제61조, 통합본(공식 공포본 아님), 열람 기준"
+  },
+  "Constitution of the Russian Federation, Art. 104 part 1": {
+    "de": "Verfassung der Russischen Föderation, Art. 104 Abs. 1",
+    "fr": "Constitution de la Fédération de Russie, art. 104, par. 1",
+    "it": "Costituzione della Federazione Russa, art. 104, comma 1",
+    "ru": "Конституция Российской Федерации, ст. 104, ч. 1",
+    "zh": "《俄罗斯联邦宪法》第104条第1款",
+    "ja": "ロシア連邦憲法第104条第1項",
+    "ko": "러시아 연방 헌법 제104조 제1항"
+  },
+  "Constitution of the Republic of North Ossetia–Alania, Art. 76 part 1": {
+    "de": "Verfassung der Republik Nordossetien-Alanien, Art. 76 Abs. 1",
+    "fr": "Constitution de la République d'Ossétie du Nord-Alanie, art. 76, par. 1",
+    "it": "Costituzione della Repubblica dell'Ossezia del Nord-Alania, art. 76, comma 1",
+    "ru": "Конституция Республики Северная Осетия — Алания, ст. 76, ч. 1",
+    "zh": "《北奥塞梯-阿兰共和国宪法》第76条第1款",
+    "ja": "北オセチア・アラニア共和国憲法第76条第1項",
+    "ko": "북오세티야-알라니야 공화국 헌법 제76조 제1항"
+  },
+  "Garant: the Constitution of the Republic of North Ossetia–Alania, Art. 76, consolidated copy (not the official publication), as read": {
+    "de": "Garant: die Verfassung der Republik Nordossetien-Alanien, Art. 76, konsolidierte Kopie (nicht die amtliche Veröffentlichung)",
+    "fr": "Garant : la Constitution de la République d'Ossétie du Nord-Alanie, art. 76, copie consolidée (pas la publication officielle)",
+    "it": "Garant: la Costituzione della Repubblica dell'Ossezia del Nord-Alania, art. 76, copia consolidata (non la pubblicazione ufficiale)",
+    "ru": "«Гарант»: Конституция Республики Северная Осетия — Алания, ст. 76, консолидированная копия (не официальная публикация)",
+    "zh": "Garant：《北奥塞梯-阿兰共和国宪法》第76条，汇编本（非官方公布文本），按所阅版本",
+    "ja": "Garant:北オセチア・アラニア共和国憲法第76条、統合版(公式公布ではない)、閲覧時点",
+    "ko": "Garant: 북오세티야-알라니야 공화국 헌법 제76조, 통합본(공식 공포본 아님), 열람 기준"
+  },
+  "Income of a person (the Federal Tax Service's summary; Tax Code, Art. 224)": {
+    "de": "Einkommen einer Person (Zusammenfassung des Föderalen Steuerdienstes; Steuergesetzbuch, Art. 224)",
+    "fr": "Revenu d'une personne (résumé du Service fédéral des impôts ; Code des impôts, art. 224)",
+    "it": "Reddito di una persona (sintesi del Servizio fiscale federale; codice tributario, art. 224)",
+    "ru": "Доход человека (обзор Федеральной налоговой службы; Налоговый кодекс, ст. 224)",
+    "zh": "个人所得（联邦税务局摘要；《税法典》第224条）",
+    "ja": "個人の所得（連邦税務局の概要；税法典第224条）",
+    "ko": "개인 소득(연방세무청 요약; 조세법 제224조)"
+  },
+  "Federal Tax Service of Russia: the tax on the income of persons (the service's summary of the Tax Code), as read": {
+    "de": "Föderaler Steuerdienst Russlands: Einkommensteuer natürlicher Personen (Zusammenfassung des Steuergesetzbuchs durch den Dienst)",
+    "fr": "Service fédéral des impôts de Russie : impôt sur le revenu des personnes physiques (résumé du Code des impôts par le service)",
+    "it": "Servizio fiscale federale della Russia: imposta sul reddito delle persone fisiche (sintesi del codice tributario a cura del servizio)",
+    "ru": "ФНС России: налог на доходы физических лиц (обзор Налогового кодекса, составленный службой)",
+    "zh": "俄罗斯联邦税务局：个人所得税（该局对《税法典》的摘要），按所阅版本",
+    "ja": "ロシア連邦税務局：個人所得税（同局による税法典の概要）、閲覧時点",
+    "ko": "러시아 연방세무청: 개인소득세(조세법에 대한 해당 기관의 요약), 열람 기준"
+  },
+  "Profit of a company (the Federal Tax Service's summary; Tax Code, Art. 284)": {
+    "de": "Gewinn eines Unternehmens (Zusammenfassung des Föderalen Steuerdienstes; Steuergesetzbuch, Art. 284)",
+    "fr": "Bénéfice d'une entreprise (résumé du Service fédéral des impôts ; Code des impôts, art. 284)",
+    "it": "Utile di una società (sintesi del Servizio fiscale federale; codice tributario, art. 284)",
+    "ru": "Прибыль компании (обзор Федеральной налоговой службы; Налоговый кодекс, ст. 284)",
+    "zh": "公司利润（联邦税务局摘要；《税法典》第284条）",
+    "ja": "会社の利潤（連邦税務局の概要；税法典第284条）",
+    "ko": "회사 이윤(연방세무청 요약; 조세법 제284조)"
+  },
+  "Federal Tax Service of Russia: the tax on the profit of organisations (the service's summary of the Tax Code), as read": {
+    "de": "Föderaler Steuerdienst Russlands: Gewinnsteuer der Organisationen (Zusammenfassung des Steuergesetzbuchs durch den Dienst)",
+    "fr": "Service fédéral des impôts de Russie : impôt sur les bénéfices des organisations (résumé du Code des impôts par le service)",
+    "it": "Servizio fiscale federale della Russia: imposta sugli utili delle organizzazioni (sintesi del codice tributario a cura del servizio)",
+    "ru": "ФНС России: налог на прибыль организаций (обзор Налогового кодекса, составленный службой)",
+    "zh": "俄罗斯联邦税务局：组织利润税（该局对《税法典》的摘要），按所阅版本",
+    "ja": "ロシア連邦税務局：組織利潤税（同局による税法典の概要）、閲覧時点",
+    "ko": "러시아 연방세무청: 법인 이윤세(조세법에 대한 해당 기관의 요약), 열람 기준"
+  },
+  "Value added (the Federal Tax Service's summary; Tax Code, Art. 164)": {
+    "de": "Mehrwert (Zusammenfassung des Föderalen Steuerdienstes; Steuergesetzbuch, Art. 164)",
+    "fr": "Valeur ajoutée (résumé du Service fédéral des impôts ; Code des impôts, art. 164)",
+    "it": "Valore aggiunto (sintesi del Servizio fiscale federale; codice tributario, art. 164)",
+    "ru": "Добавленная стоимость (обзор Федеральной налоговой службы; Налоговый кодекс, ст. 164)",
+    "zh": "增值额（联邦税务局摘要；《税法典》第164条）",
+    "ja": "付加価値（連邦税務局の概要；税法典第164条）",
+    "ko": "부가가치(연방세무청 요약; 조세법 제164조)"
+  },
+  "Federal Tax Service of Russia: value added tax (the service's summary of the Tax Code), as read": {
+    "de": "Föderaler Steuerdienst Russlands: Mehrwertsteuer (Zusammenfassung des Steuergesetzbuchs durch den Dienst)",
+    "fr": "Service fédéral des impôts de Russie : taxe sur la valeur ajoutée (résumé du Code des impôts par le service)",
+    "it": "Servizio fiscale federale della Russia: imposta sul valore aggiunto (sintesi del codice tributario a cura del servizio)",
+    "ru": "ФНС России: налог на добавленную стоимость (обзор Налогового кодекса, составленный службой)",
+    "zh": "俄罗斯联邦税务局：增值税（该局对《税法典》的摘要），按所阅版本",
+    "ja": "ロシア連邦税務局：付加価値税（同局による税法典の概要）、閲覧時点",
+    "ko": "러시아 연방세무청: 부가가치세(조세법에 대한 해당 기관의 요약), 열람 기준"
+  },
+  "Constitution of the Russian Federation, Art. 6 parts 1 and 3": {
+    "de": "Verfassung der Russischen Föderation, Art. 6 Abs. 1 und 3",
+    "fr": "Constitution de la Fédération de Russie, art. 6, par. 1 et 3",
+    "it": "Costituzione della Federazione Russa, art. 6, commi 1 e 3",
+    "ru": "Конституция Российской Федерации, ст. 6, ч. 1 и 3",
+    "zh": "《俄罗斯联邦宪法》第6条第1款和第3款",
+    "ja": "ロシア連邦憲法第6条第1項及び第3項",
+    "ko": "러시아 연방 헌법 제6조 제1항 및 제3항"
+  },
+  "In force today, between two states: the Treaty of 18 March 2015, Art. 6 para. 1": {
+    "de": "Heute in Kraft, zwischen zwei Staaten: Vertrag vom 18. März 2015, Art. 6 Abs. 1",
+    "fr": "En vigueur aujourd'hui, entre deux États : traité du 18 mars 2015, art. 6, par. 1",
+    "it": "In vigore oggi, tra due Stati: trattato del 18 marzo 2015, art. 6, par. 1",
+    "ru": "Действует сегодня, между двумя государствами: Договор от 18 марта 2015 года, ст. 6, п. 1",
+    "zh": "现行有效，两国之间：2015年3月18日条约第6条第1款",
+    "ja": "現在有効、二国間：2015年3月18日条約第6条第1項",
+    "ko": "현재 유효, 두 국가 간: 2015년 3월 18일 조약 제6조 제1항"
+  },
+  "Constitution of the Russian Federation, Art. 27": {
+    "de": "Verfassung der Russischen Föderation, Art. 27",
+    "fr": "Constitution de la Fédération de Russie, art. 27",
+    "it": "Costituzione della Federazione Russa, art. 27",
+    "ru": "Конституция Российской Федерации, ст. 27",
+    "zh": "《俄罗斯联邦宪法》第27条",
+    "ja": "ロシア連邦憲法第27条",
+    "ko": "러시아 연방 헌법 제27조"
+  },
+  "In force today, between two states: the Treaty of 18 March 2015, Art. 3 para. 1": {
+    "de": "Heute in Kraft, zwischen zwei Staaten: Vertrag vom 18. März 2015, Art. 3 Abs. 1",
+    "fr": "En vigueur aujourd'hui, entre deux États : traité du 18 mars 2015, art. 3, par. 1",
+    "it": "In vigore oggi, tra due Stati: trattato del 18 marzo 2015, art. 3, par. 1",
+    "ru": "Действует сегодня, между двумя государствами: Договор от 18 марта 2015 года, ст. 3, п. 1",
+    "zh": "现行有效，两国之间：2015年3月18日条约第3条第1款",
+    "ja": "現在有効、二国間：2015年3月18日条約第3条第1項",
+    "ko": "현재 유효, 두 국가 간: 2015년 3월 18일 조약 제3조 제1항"
+  },
+  "Constitution of the Russian Federation, Art. 59 parts 1 and 2": {
+    "de": "Verfassung der Russischen Föderation, Art. 59 Abs. 1 und 2",
+    "fr": "Constitution de la Fédération de Russie, art. 59, par. 1 et 2",
+    "it": "Costituzione della Federazione Russa, art. 59, commi 1 e 2",
+    "ru": "Конституция Российской Федерации, ст. 59, ч. 1 и 2",
+    "zh": "《俄罗斯联邦宪法》第59条第1款和第2款",
+    "ja": "ロシア連邦憲法第59条第1項及び第2項",
+    "ko": "러시아 연방 헌법 제59조 제1항 및 제2항"
+  },
+  "In force today, between two states: the Treaty of 18 March 2015, Art. 2 para. 2": {
+    "de": "Heute in Kraft, zwischen zwei Staaten: Vertrag vom 18. März 2015, Art. 2 Abs. 2",
+    "fr": "En vigueur aujourd'hui, entre deux États : traité du 18 mars 2015, art. 2, par. 2",
+    "it": "In vigore oggi, tra due Stati: trattato del 18 marzo 2015, art. 2, par. 2",
+    "ru": "Действует сегодня, между двумя государствами: Договор от 18 марта 2015 года, ст. 2, п. 2",
+    "zh": "现行有效，两国之间：2015年3月18日条约第2条第2款",
+    "ja": "現在有効、二国間：2015年3月18日条約第2条第2項",
+    "ko": "현재 유효, 두 국가 간: 2015년 3월 18일 조약 제2조 제2항"
+  },
+  "No law read here makes South Ossetia a subject of the Russian Federation, and neither side of this comparison says it is one. Russia's Constitution lists the Federation's subjects, and South Ossetia is not among them (the list is quoted as that constitution prints it; it includes areas Ukraine's constitution counts as Ukraine's, which have comparisons of their own); the treaty of 18 March 2015 is made between two states. The question has been put: on 13 May 2022 a decree of South Ossetia's President called a referendum for 17 July 2022 on uniting with Russia. On 30 May 2022 a decree of the next President suspended it until consultations with Russia were complete; after those of 14 and 15 June, a statement said the question had first to be reworded and publicly discussed. On 26 September 2022 the President called joining the Russian Federation the end result of integration, and a step South Ossetia could not take unilaterally. Solon has read no later act that calls the referendum again. What follows is a what-if: what Russia's federal texts say on the same questions for any subject, and, as one example of a republic's own constitution inside the Federation, that of North Ossetia–Alania, which South Ossetia's statistics office names as its neighbour to the north. What form such a subject would take, and what its own constitution would say, no text read here decides.": {
+    "zh": "此处所读的任何法律都未使南奥塞梯成为俄罗斯联邦主体，本比较的双方也都未称其为主体。俄罗斯宪法列举了联邦主体，南奥塞梯不在其中（该名单按该宪法所载引用；其中包括乌克兰宪法列为乌克兰的地区，这些地区另有各自的比较）；2015年3月18日的条约是两个国家之间订立的。这一问题曾被提出：2022年5月13日，南奥塞梯总统下令于2022年7月17日就与俄罗斯合并举行全民公决。2022年5月30日，继任总统下令在与俄罗斯的磋商结束前中止该命令；6月14日至15日的磋商之后，一份声明称该问题须先重新拟定并经公众讨论。2022年9月26日，总统称加入俄罗斯联邦是一体化的最终结果，也是南奥塞梯不能单方面采取的一步。Solon未读到此后再次决定举行该全民公决的文件。以下是一种假设：俄罗斯联邦法律文本就同样的问题对任何主体如何规定，并以联邦内一个共和国自己的宪法为例，即北奥塞梯-阿兰的宪法，南奥塞梯统计机构称其为北面的邻居。这样的主体会采取何种形式、其自身宪法会如何规定，此处所读的任何文本都没有决定。",
+    "ja": "ここで読んだどの法律も南オセチアをロシア連邦の構成主体とはしておらず、この比較のいずれの側もそうであるとは述べていません。ロシアの憲法は連邦の構成主体を列挙していますが、南オセチアはその中にありません（一覧は同憲法の記載どおりに引用しています。ウクライナの憲法がウクライナに属するとする地域も含まれ、それらには別の比較があります）。2015年3月18日の条約は二つの国家の間で結ばれたものです。この問いは提起されたことがあります。2022年5月13日、南オセチア大統領の大統領令が、ロシアとの統合についての国民投票を2022年7月17日に行うと定めました。2022年5月30日、次の大統領の大統領令が、ロシアとの協議が終わるまでこれを停止しました。6月14日と15日の協議の後、声明は、問いをまず作り直し、公開で議論する必要があるとしました。2022年9月26日、大統領はロシア連邦への加入を統合の最終的な帰結とし、南オセチアが一方的に行うことのできない一歩だと述べました。国民投票を改めて実施すると定めた後の文書を、Solonは読んでいません。以下は仮定です。同じ問いについてロシアの連邦の法文がすべての構成主体について述べていること、そして連邦内の共和国自身の憲法の一例として、南オセチアの統計機関が北の隣人とする北オセチア・アラニアの憲法を示します。そのような主体がどのような形をとり、その憲法が何を定めるかは、ここで読んだどの文書も決めていません。",
+    "ko": "여기서 읽은 어떤 법률도 남오세티야를 러시아 연방의 구성 주체로 만들지 않으며, 이 비교의 어느 쪽도 그렇다고 말하지 않습니다. 러시아 헌법은 연방 주체를 열거하는데 남오세티야는 그 안에 없습니다(목록은 그 헌법에 실린 대로 인용했으며, 우크라이나 헌법이 우크라이나에 속한다고 보는 지역도 포함되어 있고 그 지역들에는 별도의 비교가 있습니다). 2015년 3월 18일 조약은 두 국가 사이에 체결된 것입니다. 이 문제는 제기된 적이 있습니다. 2022년 5월 13일 남오세티야 대통령령은 러시아와의 통합에 관한 국민투표를 2022년 7월 17일로 정했습니다. 2022년 5월 30일 다음 대통령의 대통령령은 러시아와의 협의가 끝날 때까지 이를 정지했습니다. 6월 14일과 15일의 협의 후 성명은 질문을 먼저 다시 작성하고 공개적으로 논의해야 한다고 밝혔습니다. 2022년 9월 26일 대통령은 러시아 연방 가입을 통합의 최종 결과이자 남오세티야가 일방적으로 취할 수 없는 단계라고 했습니다. Solon은 국민투표를 다시 정하는 이후의 문서를 읽지 못했습니다. 아래는 가정입니다. 같은 질문에 대해 러시아의 연방 법문이 모든 주체에 관해 말하는 내용과, 연방 안에 있는 한 공화국 자체 헌법의 예로 남오세티야 통계기관이 북쪽 이웃으로 부르는 북오세티야-알라니야의 헌법을 보여줍니다. 그러한 주체가 어떤 형태를 취하고 그 헌법이 무엇을 정할지는 여기서 읽은 어떤 문서도 결정하지 않습니다."
+  },
+  "South Ossetia is quoted from its constitution, its Tax Code (Part Two) and its law on the 2023 budget, all as its Parliament publishes them. Georgia is quoted from the Constitute Project's English translation of its constitution, and its tax rates from PwC's summary, which is not the law: the authentic Georgian texts are on matsne.gov.ge, which refused Solon's reader on the day this was read and has answered it since 31 December 2026. Georgia's State Budget for 2023 is read twice: what was allocated, from the law on it, and what was received and spent, from the report its Ministry of Finance publishes, which is not a law. Both are on Georgia's budget page, with the line for the administration Georgia's law provides for this territory (2,818.0 thousand lari paid in 2023); what else that budget spends for the territory is not broken out. The tax articles of South Ossetia are cut from the Word file its Parliament publishes, and each quote opens its article once Solon's copy has been read again. Not read yet: the statutes each constitution leaves the detail to (citizenship, military service), each side's budget in later years, an act of Georgia's Parliament on the 2023 report, Georgia's constitution and Tax Code in their authentic text, and what each side's law says about documents and property made under the other's.": {
+    "zh": "南奥塞梯部分引自其议会公布的宪法、税法典（第二部分）和2023年预算法。格鲁吉亚部分引自Constitute Project的宪法英文译本，税率引自普华永道（PwC）的摘要，该摘要并非法律：格鲁吉亚语正式文本载于matsne.gov.ge，该网站在查阅当天拒绝了Solon的读取程序，自2026年12月31日起可以读取。格鲁吉亚2023年国家预算读了两次：拨款额取自预算法，收入和支出额取自其财政部公布的报告，该报告不是法律。两者都在格鲁吉亚的预算页面上，并列有格鲁吉亚法律为该地区设立的管理局一行（2023年实付2,818.0千拉里）；该预算为该地区的其他支出没有单独列出。南奥塞梯的税法条文取自其议会公布的Word文件，Solon的副本重新读取后，每条引文即可打开其条文。尚未查阅：各自宪法交由下位法规定细节的法规（国籍、兵役）、双方以后年度的预算、格鲁吉亚议会关于2023年报告的文件、格鲁吉亚宪法和税法典的正式文本，以及双方法律对在对方管辖下形成的文件和财产如何规定。",
+    "ja": "南オセチアについては、その憲法、税法典（第2部）、2023年予算法から、いずれもその議会が公表するとおりに引用しています。ジョージアについては、Constitute Projectによる憲法の英訳から引用し、税率はPwCの概要から引用していますが、これは法律そのものではありません。ジョージア語の正文はmatsne.gov.geにあり、読み込みを行った日にはSolonの読み取りを拒否しましたが、2026年12月31日からは応答しています。ジョージアの2023年国家予算は二通りに読んでいます。配分額は予算法から、収入と支出の額は財務省が公表する報告書からで、報告書は法律ではありません。どちらもジョージアの予算のページにあり、ジョージアの法律がこの地域について設けている行政府の行（2023年に2,818.0千ラリを支払い）も示しています。その予算がこの地域にほかにいくら支出しているかは、分けて示されていません。南オセチアの税の条文は、その議会が公表するWordファイルから切り出したもので、Solonの写しが読み直されると、各引用からその条文が開きます。まだ読んでいないもの：各憲法が詳細を委ねている法律（国籍、兵役）、各側の翌年以降の予算、2023年の報告書に関するジョージア議会の文書、ジョージアの憲法と税法典の正文、そして他方の下で作成された文書や財産について各側の法律が定めていること。",
+    "ko": "남오세티야는 의회가 게시한 헌법, 조세법(제2부), 2023년 예산법에서 인용합니다. 조지아는 헌법의 경우 Constitute Project의 영어 번역에서, 세율은 PwC의 요약에서 인용하며, 이 요약은 법률이 아닙니다. 정본인 조지아어 법령은 matsne.gov.ge에 있으며, 읽은 날에는 Solon의 리더를 거부했으나 2026년 12월 31일부터 응답합니다. 조지아의 2023년 국가예산은 두 번 읽었습니다. 배정액은 예산법에서, 수입과 지출액은 재무부가 게시한 보고서에서 읽었으며, 보고서는 법률이 아닙니다. 둘 다 조지아 예산 페이지에 있고, 조지아 법이 이 지역에 대해 두는 행정청의 항목(2023년 2,818.0천 라리 지급)도 함께 있습니다. 그 예산이 이 지역에 그 밖에 얼마를 쓰는지는 따로 표시되지 않습니다. 남오세티야의 조세 조문은 의회가 게시한 Word 파일에서 잘라낸 것으로, Solon의 사본을 다시 읽으면 각 인용에서 해당 조문이 열립니다. 아직 읽지 않은 것: 각 헌법이 세부 사항을 위임한 법률(국적, 병역), 이후 연도의 각 측 예산, 2023년 보고서에 관한 조지아 의회의 문서, 조지아 헌법과 조세법의 정본, 그리고 상대측 아래에서 만들어진 문서와 재산에 대해 각 측의 법이 정하는 내용."
   }
 }

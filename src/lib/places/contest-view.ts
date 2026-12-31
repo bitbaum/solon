@@ -17,6 +17,7 @@ import type {
   ContestProvision,
   ContestQuote,
   ContestRole,
+  ContestScenario,
   ContestSide,
   ContestTopic,
 } from "./contested";

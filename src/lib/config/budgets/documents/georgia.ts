@@ -1,9 +1,17 @@
 /**
- * Georgia's State Budget for 2023 as carried out, from the report its Ministry
- * of Finance publishes (mof.ge, "შესრულების ანგარიში", 12 months): chapter I
- * for the totals, the report's summary for what the grants are made of, and
- * the report's own table of payments by function. It is a report, not a law:
- * Solon found no act of Parliament on it that this reader could open.
+ * Georgia's State Budget for 2023, in two documents kept apart because they
+ * answer different questions.
+ *
+ * As carried out: the report its Ministry of Finance publishes (mof.ge,
+ * "შესრულების ანგარიში", 12 months): chapter I for the totals, the report's
+ * summary for what the grants are made of, and the report's own table of
+ * payments by function. It is a report, not a law: Solon found no act of
+ * Parliament on it that this reader could open.
+ *
+ * As enacted: the Law on the State Budget for 2023 as last amended (6 October
+ * 2023), from the Legislative Herald (matsne.gov.ge), whose document pages a
+ * program can read since 2026-12-31 at the 10-second delay its robots.txt asks
+ * for. It prints each tax on a line of its own, which the report does not.
  *
  * Every line is the publisher's own, in its words and amounts. Where each is
  * placed on the standard taxonomies is Solon's reading, said so on the page.
@@ -75,13 +83,51 @@ const BY_FUNCTION = {
   ],
 };
 
+/** Chapter VI, a Word file (sha256 200be9d5…c8e8 on 2026-12-31): payments by programme, one line for each body the budget pays. */
+const CHAPTER_6 = {
+  publisher: `${MINISTRY}: chapter VI of the report, “2023 წლის 12 თვის სახელმწიფო ბიუჯეტის გადასახდელები პროგრამული კლასიფიკაციის მიხედვით” (a Word file), as read`,
+  url: `${FILES}/TAVI%20VI%20wliuri.docx/7f35179b-3bba-4400-8af4-ea8065c7394f`,
+  read: "2026-12-31",
+  unchecked: true as const,
+};
+
+/** The Law on the State Budget for 2023, consolidated with its amendment of 6 October 2023. */
+const LAW_2023 = {
+  publisher:
+    "Legislative Herald of Georgia: the Law of Georgia on the State Budget of Georgia for 2023 (No 2383, 15 December 2022), as amended on 6 October 2023, as read",
+  url: "https://matsne.gov.ge/ka/document/view/5652523",
+  read: "2026-12-31",
+  expect: [
+    "18,239,900.00 ათასი ლარის ოდენობით",
+    "16,710,350.00 ათასი ლარის ოდენობით",
+    "(-2,415,678.1) ათასი ლარის ოდენობით",
+    "20,855,578.1",
+    "5,486,350.0",
+    "6,804,000.0",
+    "5,712,562.0",
+    "სამხრეთ ოსეთის ადმინისტრაცია",
+    "2,830.0",
+  ],
+};
+
 const GIVERS = {
   en: "Grants, as the report calls them; it does not name who gave them",
   ka: "გრანტები",
 };
 
 const PLACEMENT = {
-  en: "The report prints the State Budget's taxes as one line, and its other revenue as one line, so neither fits a single category of the European System of Accounts: both are counted in the total only. Solon placed the budget-support grants and what public-law entities paid in as other current transfers and the grants within investment projects as capital transfers. Spending is the report's own table by function, whose ten groups are the ten divisions of the Classification of the Functions of Government (COFOG); Solon placed each on the division of the same number. That table adds up expenses (16,928,572.2 thousand lari) and the purchase of non-financial assets (3,972,798.8), so the total here is 20,901,371.0; the report's “payments” of 22,350,179.4 also count loans given and debt repaid. The balance is the report's own “overall balance”, which counts 203,359.0 from the sale of non-financial assets. The report covers the budget Georgia's own authorities carry out; it does not say what part is spent for or in the territory that is contested.",
+  en: "The report prints the State Budget's taxes as one line, and its other revenue as one line, so neither fits a single category of the European System of Accounts: both are counted in the total only. Solon placed the budget-support grants and what public-law entities paid in as other current transfers and the grants within investment projects as capital transfers. Spending is the report's own table by function, whose ten groups are the ten divisions of the Classification of the Functions of Government (COFOG); Solon placed each on the division of the same number. That table adds up expenses (16,928,572.2 thousand lari) and the purchase of non-financial assets (3,972,798.8), so the total here is 20,901,371.0; the report's “payments” of 22,350,179.4 also count loans given and debt repaid. The balance is the report's own “overall balance”, which counts 203,359.0 from the sale of non-financial assets. Chapter VI has a line for the body Georgia's law calls the “Administration of the temporary administrative-territorial unit on the territory of the former Autonomous Region of South Ossetia”: 2,818.0 thousand lari paid, of 2,830.0 allocated. What the other lines spend for people from the contested territory, or in it, the report does not say.",
+};
+
+/** Who the law says the grants come from: the headings of its Article 5. */
+const LAW_GIVERS = {
+  IO: { ka: "საერთაშორისო ორგანიზაციები", en: "International organisations" },
+  FG: { ka: "უცხო სახელმწიფოთა მთავრობები", en: "Foreign governments" },
+  FL: { ka: "უცხოეთის იურიდიული პირი", en: "A foreign legal entity" },
+};
+
+const LAW_PLACEMENT = {
+  en: "Revenue is read from Articles 4 to 6 of the law, spending from Article 9, the balance from Article 10; the number before a line's name is its article. Solon placed the taxes on income and profit as taxes on income; value added tax as such; excise and import tax as taxes on production and imports; income from property as property income; sales and fees as sales; fines, grants for current purposes and transfers not classified elsewhere as other current transfers; grants for capital purposes as capital transfers. “Other taxes” are not explained in the law and are counted in the total only. Spending is expenses (16,899,923.2 thousand lari) and the purchase of non-financial assets (3,955,654.9); the balance also counts 200,000.0 from their sale. This is what was allocated, not what was spent.",
 };
 
 /** The table's amounts are in lari; the document's unit is the thousand lari the report's chapters use. */
@@ -253,6 +299,261 @@ export const GEORGIA_BUDGETS: readonly BudgetDocumentInput[] = [
       },
     ],
     placement: PLACEMENT,
-    evidence: [GE_BUDGET_2023_REPORT, CHAPTER_1, SUMMARY, LEAFLET, BY_FUNCTION],
+    evidence: [GE_BUDGET_2023_REPORT, CHAPTER_1, SUMMARY, LEAFLET, BY_FUNCTION, CHAPTER_6],
+  },
+  {
+    key: "ge-state-2023-enacted",
+    holder: HOLDER,
+    scope: STATE_BUDGET.key,
+    year: 2023,
+    basis: "enacted",
+    currency: "GEL",
+    unit: 1000,
+    lang: "ka",
+    title: "საქართველოს კანონი „საქართველოს 2023 წლის სახელმწიფო ბიუჯეტის შესახებ“",
+    titleTranslation: {
+      en: "Law of Georgia on the State Budget of Georgia for 2023, as amended on 6 October 2023",
+    },
+    act: null,
+    quote: {
+      text: "განისაზღვროს საქართველოს სახელმწიფო ბიუჯეტის შემოსავლები 18,239,900.00 ათასი ლარის ოდენობით […] განისაზღვროს საქართველოს სახელმწიფო ბიუჯეტის მთლიანი სალდო (-2,415,678.1) ათასი ლარის ოდენობით.",
+      lang: "ka",
+      translation: {
+        en: "The revenue of the State Budget of Georgia shall be set at 18,239,900.00 thousand lari […] The overall balance of the State Budget of Georgia shall be set at (-2,415,678.1) thousand lari.",
+      },
+      evidence: [LAW_2023],
+    },
+    totals: { revenue: 18239900.0, expenditure: 20855578.1, balance: -2415678.1 },
+    lines: [
+      {
+        side: "revenue",
+        code: "4: income tax",
+        label: { ka: "საშემოსავლო გადასახადი", en: "Personal income tax" },
+        amount: 5486350.0,
+        category: "D51REC",
+        origin: "own",
+      },
+      {
+        side: "revenue",
+        code: "4: profit tax",
+        label: { ka: "მოგების გადასახადი", en: "Profit tax" },
+        amount: 2000000.0,
+        category: "D51REC",
+        origin: "own",
+      },
+      {
+        side: "revenue",
+        code: "4: value added tax",
+        label: { ka: "დამატებული ღირებულების გადასახადი", en: "Value added tax" },
+        amount: 6804000.0,
+        category: "D211REC",
+        origin: "own",
+      },
+      {
+        side: "revenue",
+        code: "4: excise",
+        label: { ka: "აქციზი", en: "Excise" },
+        amount: 2220000.0,
+        category: "D2REC",
+        origin: "own",
+      },
+      {
+        side: "revenue",
+        code: "4: import tax",
+        label: { ka: "იმპორტის გადასახადი", en: "Import tax" },
+        amount: 150000.0,
+        category: "D2REC",
+        origin: "own",
+      },
+      {
+        side: "revenue",
+        code: "4: other taxes",
+        label: { ka: "სხვა გადასახადები", en: "Other taxes" },
+        amount: 50000.0,
+        category: null,
+        origin: "own",
+      },
+      {
+        side: "revenue",
+        code: "5: international organisations, current",
+        label: {
+          ka: "საერთაშორისო ორგანიზაციებიდან მიღებული გრანტები: მიმდინარე დანიშნულების გრანტები",
+          en: "Grants from international organisations: for current purposes",
+        },
+        amount: 145300.0,
+        category: "D7REC",
+        origin: "received",
+        from: LAW_GIVERS.IO,
+      },
+      {
+        side: "revenue",
+        code: "5: international organisations, capital",
+        label: {
+          ka: "საერთაშორისო ორგანიზაციებიდან მიღებული გრანტები: კაპიტალური დანიშნულების გრანტები",
+          en: "Grants from international organisations: for capital purposes",
+        },
+        amount: 23350.0,
+        category: "D9REC",
+        origin: "received",
+        from: LAW_GIVERS.IO,
+      },
+      {
+        side: "revenue",
+        code: "5: foreign governments, current",
+        label: {
+          ka: "უცხო სახელმწიფოთა მთავრობებიდან მიღებული გრანტები: მიმდინარე დანიშნულების გრანტები",
+          en: "Grants from foreign governments: for current purposes",
+        },
+        amount: 2100.0,
+        category: "D7REC",
+        origin: "received",
+        from: LAW_GIVERS.FG,
+      },
+      {
+        side: "revenue",
+        code: "5: foreign governments, capital",
+        label: {
+          ka: "უცხო სახელმწიფოთა მთავრობებიდან მიღებული გრანტები: კაპიტალური დანიშნულების გრანტები",
+          en: "Grants from foreign governments: for capital purposes",
+        },
+        amount: 5500.0,
+        category: "D9REC",
+        origin: "received",
+        from: LAW_GIVERS.FG,
+      },
+      {
+        side: "revenue",
+        code: "5: foreign legal entity, capital",
+        label: {
+          ka: "უცხოეთის იურიდიული პირი: კაპიტალური დანიშნულების გრანტები",
+          en: "Grants from a foreign legal entity: for capital purposes",
+        },
+        amount: 3300.0,
+        category: "D9REC",
+        origin: "received",
+        from: LAW_GIVERS.FL,
+      },
+      {
+        side: "revenue",
+        code: "5: public-law entities",
+        label: {
+          ka: "მიმდინარე გრანტები ცენტრალური სსიპ-ებიდან/ა(ა)იპ-ებიდან",
+          en: "Grants: paid into the State Budget by Georgia's legal entities of public law",
+        },
+        amount: 100000.0,
+        category: "D7REC",
+        origin: "own",
+      },
+      {
+        side: "revenue",
+        code: "6: property",
+        label: { ka: "შემოსავლები საკუთრებიდან", en: "Income from property" },
+        amount: 755000.0,
+        category: "D4REC",
+        origin: "own",
+      },
+      {
+        side: "revenue",
+        code: "6: goods and services",
+        label: {
+          ka: "საქონლისა და მომსახურების რეალიზაცია",
+          en: "Sales of goods and services, and administrative fees",
+        },
+        amount: 93000.0,
+        category: "P11_P12_P131",
+        origin: "own",
+      },
+      {
+        side: "revenue",
+        code: "6: fines",
+        label: { ka: "სანქციები (ჯარიმები და საურავები)", en: "Sanctions (fines and penalties)" },
+        amount: 150000.0,
+        category: "D7REC",
+        origin: "own",
+      },
+      {
+        side: "revenue",
+        code: "6: other transfers",
+        label: {
+          ka: "ტრანსფერები, რომლებიც სხვაგან არ არის კლასიფიცირებული",
+          en: "Transfers not classified elsewhere",
+        },
+        amount: 252000.0,
+        category: "D7REC",
+        origin: "own",
+      },
+      {
+        side: "expenditure",
+        code: "7.1",
+        label: { ka: "საერთო დანიშნულების სახელმწიფო მომსახურება", en: "General public services" },
+        amount: 3065533.4,
+        category: "GF01",
+      },
+      {
+        side: "expenditure",
+        code: "7.2",
+        label: { ka: "თავდაცვა", en: "Defence" },
+        amount: 1334095.0,
+        category: "GF02",
+      },
+      {
+        side: "expenditure",
+        code: "7.3",
+        label: { ka: "საზოგადოებრივი წესრიგი და უსაფრთხოება", en: "Public order and safety" },
+        amount: 1894829.0,
+        category: "GF03",
+      },
+      {
+        side: "expenditure",
+        code: "7.4",
+        label: { ka: "ეკონომიკური საქმიანობა", en: "Economic affairs" },
+        amount: 3762505.0,
+        category: "GF04",
+      },
+      {
+        side: "expenditure",
+        code: "7.5",
+        label: { ka: "გარემოს დაცვა", en: "Environmental protection" },
+        amount: 166540.0,
+        category: "GF05",
+      },
+      {
+        side: "expenditure",
+        code: "7.6",
+        label: { ka: "საბინაო-კომუნალური მეურნეობა", en: "Housing and community amenities" },
+        amount: 328600.0,
+        category: "GF06",
+      },
+      {
+        side: "expenditure",
+        code: "7.7",
+        label: { ka: "ჯანმრთელობის დაცვა", en: "Health" },
+        amount: 1727738.0,
+        category: "GF07",
+      },
+      {
+        side: "expenditure",
+        code: "7.8",
+        label: { ka: "დასვენება, კულტურა და რელიგია", en: "Recreation, culture and religion" },
+        amount: 497503.0,
+        category: "GF08",
+      },
+      {
+        side: "expenditure",
+        code: "7.9",
+        label: { ka: "განათლება", en: "Education" },
+        amount: 2365672.7,
+        category: "GF09",
+      },
+      {
+        side: "expenditure",
+        code: "7.10",
+        label: { ka: "სოციალური დაცვა", en: "Social protection" },
+        amount: 5712562.0,
+        category: "GF10",
+      },
+    ],
+    placement: LAW_PLACEMENT,
+    evidence: [LAW_2023],
   },
 ];

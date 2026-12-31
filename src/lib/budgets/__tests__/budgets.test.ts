@@ -196,6 +196,36 @@ describe("Georgia's 2023 State Budget, from its Ministry of Finance's report on 
   });
 });
 
+describe("Georgia's 2023 State Budget, from the law on it", () => {
+  const enacted = document("ge-state-2023-enacted");
+
+  it("states the law's totals, its lines adding up to them", () => {
+    const doc = BUDGET_DOCUMENTS.find((d) => d.key === "ge-state-2023-enacted")!;
+    expect(documentProblems(doc, BUDGET_TAXONOMIES)).toEqual([]);
+    expect(enacted.revenue.get("TR")).toBe(18239900);
+    expect(enacted.expenditure.get("TOTAL")).toBe(20855578.1);
+    expect(enacted.balance).toBe(-2415678.1);
+    // Revenue less expenses less the net purchase of assets, as Article 1 prints them.
+    expect(18239900 - 16899923.2 - (3955654.9 - 200000)).toBeCloseTo(-2415678.1, 4);
+  });
+
+  it("prints each tax, which the report on its execution does not", () => {
+    expect(enacted.revenue.get("D51REC")).toBe(5486350 + 2000000);
+    expect(enacted.revenue.get("D211REC")).toBe(6804000);
+    const taxes = enacted.lines.filter((l) => l.side === "revenue" && l.code.startsWith("4:"));
+    expect(taxes.reduce((n, l) => n + l.amount, 0)).toBe(16710350);
+  });
+
+  it("is shown beside the outturn, never instead of it", () => {
+    const executed = document("ge-state-2023-executed");
+    expect(summarize([enacted, executed])!.budget.basis).toBe("executed");
+    expect(budgetSections([enacted, executed], DISPLAY).map((s) => s.basis)).toEqual([
+      "executed",
+      "enacted",
+    ]);
+  });
+});
+
 describe("budget documents", () => {
   const doc = (lines: unknown[], totals: object) =>
     budgetDocumentSchema.parse({
