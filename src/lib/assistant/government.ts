@@ -6,6 +6,7 @@
  */
 import type { Locale } from "@/i18n/routing";
 import { movesAt } from "@/lib/config/moves";
+import { moveEventsAt } from "@/lib/config/moves/events";
 import type { Move } from "@/lib/config/services/move";
 import { textIn, type TaskText } from "@/lib/config/services/types";
 import {
@@ -135,7 +136,7 @@ const movesTool = (government: Government) => ({
   type: "function" as const,
   function: {
     name: "who_moves",
-    description: `Who moves to ${government.place.en} and away from it, from and to where: people, households and income per year, and what the figures leave out. Use it for any question about people moving in or out, net migration or where they go.`,
+    description: `Who moves to ${government.place.en} and away from it, from and to where: people, households and income per year, and what the figures leave out, with dated political and tax events of those years where collected. Use it for any question about people moving in or out, net migration or where they go.`,
     parameters: { type: "object", properties: {}, required: [] as string[] },
   },
 });
@@ -168,6 +169,15 @@ export function moveStatSources(government: Government): KnownSource[] {
     latest.in.income !== null && latest.out.income !== null
       ? ` Income on their tax returns: arrivals ${source.currency} ${n(latest.in.income)}, those who left ${source.currency} ${n(latest.out.income)}.`
       : "";
+  const happened = moveEventsAt(government.path);
+  const events = happened
+    ? [
+        `Dated events follow, chosen by this rule, not by the figures. ${happened.rule} Say a figure came "after" an event, never "because of" it: nothing here shows that any event moved anybody.`,
+        ...happened.events.map(
+          (e) => `${e.effective}: ${e.title.en} (${e.actors.map((a) => a.name).join(", ")}).`,
+        ),
+      ]
+    : [];
   return pieces(
     `Who moves, ${placeOf(government)} (${source.publisher})`,
     [
@@ -179,6 +189,7 @@ export function moveStatSources(government: Government): KnownSource[] {
         .map((y) => `${y.year}: ${n(net(y, "people")!)}`)
         .join("; ")}. The data begin in ${years[0]!.year}.`,
       source.brief,
+      ...events,
     ],
     href,
   );

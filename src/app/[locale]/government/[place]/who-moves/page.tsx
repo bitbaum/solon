@@ -2,12 +2,14 @@ import { LineChart } from "@bitbaum/chartkit/react";
 import { cookies } from "next/headers";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { MarkedChart } from "@/components/government/event-marks";
 import { BackToAll } from "@/components/government/process-list";
 import Disclosure from "@/components/ui/disclosure";
 import PageLayout from "@/components/ui/page-layout";
 import { toLocale } from "@/i18n/routing";
 import { CURRENCY_COOKIE, displayCurrencyOf, RATES } from "@/lib/config/money";
 import { movesAt } from "@/lib/config/moves";
+import { moveEventsAt } from "@/lib/config/moves/events";
 import { textIn } from "@/lib/config/services/types";
 import { governmentOf, placePath } from "@/lib/government/governments";
 import { convert, formatMoney } from "@/lib/money";
@@ -48,6 +50,9 @@ export default async function WhoMovesPage({
   const latest = years.at(-1)!;
   const span = { place: name, from: String(years[0]!.year), to: String(latest.year) };
   const partners = moves.partners(latest.year);
+  const happened = moveEventsAt(government.path);
+  const eventYears = happened?.events.map((e) => Number(e.effective.slice(0, 4))) ?? [];
+  const day = new Intl.DateTimeFormat(locale, { dateStyle: "medium", timeZone: "UTC" });
   const difference = net(latest, "people")!;
 
   // Income in the reader's currency, each year at its own rate; all in the source's where a year lacks one.
@@ -72,6 +77,23 @@ export default async function WhoMovesPage({
     label,
     points: values.map((v) => ({ x: String(v.year), y: v.y, href: source.url })),
   });
+  const netSeries = [
+    line(
+      "net",
+      t("netSeries"),
+      years.map((y) => ({ year: y.year, y: net(y, "people")! })),
+    ),
+  ];
+  const incomeSeries = [
+    line(
+      "income",
+      t("netSeries"),
+      earned.map((y, i) => ({
+        year: y.year,
+        y: Math.round((income[i]?.amount ?? net(y, "income")!) / 1e7) / 100,
+      })),
+    ),
+  ];
   const chart = {
     locale,
     numbers: t("numbers"),
@@ -160,17 +182,9 @@ export default async function WhoMovesPage({
           <h2 id="moves-net" className={heading}>
             {t("net")}
           </h2>
-          <LineChart
-            {...chart}
-            unit={t("people")}
-            series={[
-              line(
-                "net",
-                t("netSeries"),
-                years.map((y) => ({ year: y.year, y: net(y, "people")! })),
-              ),
-            ]}
-          />
+          <MarkedChart series={netSeries} years={eventYears}>
+            <LineChart {...chart} unit={t("people")} series={netSeries} />
+          </MarkedChart>
         </section>
 
         {income.length > 0 && (
@@ -178,21 +192,14 @@ export default async function WhoMovesPage({
             <h2 id="moves-income" className={heading}>
               {t("netIncome")}
             </h2>
-            <LineChart
-              {...chart}
-              caption={t("caption", { ...span, from: String(earned[0]!.year) })}
-              unit={t("billions", { currency })}
-              series={[
-                line(
-                  "income",
-                  t("netSeries"),
-                  earned.map((y, i) => ({
-                    year: y.year,
-                    y: Math.round((income[i]?.amount ?? net(y, "income")!) / 1e7) / 100,
-                  })),
-                ),
-              ]}
-            />
+            <MarkedChart series={incomeSeries} years={eventYears}>
+              <LineChart
+                {...chart}
+                caption={t("caption", { ...span, from: String(earned[0]!.year) })}
+                unit={t("billions", { currency })}
+                series={incomeSeries}
+              />
+            </MarkedChart>
           </section>
         )}
 
@@ -201,6 +208,49 @@ export default async function WhoMovesPage({
             <li key={b.key}>{t(`break.${b.key}`)}</li>
           ))}
         </ul>
+
+        {happened && (
+          <section className="space-y-3" aria-labelledby="moves-events">
+            <h2 id="moves-events" className={heading}>
+              {t("events")}
+            </h2>
+            <p className="text-fg-secondary">{t("eventsNote")}</p>
+            <p lang="en" className="text-sm text-fg-secondary">
+              {happened.rule} {happened.leftOut}
+            </p>
+            <ol className="divide-y divide-subtle border-y border-subtle">
+              {happened.events.map((event) => (
+                <li key={event.slug} className="space-y-1 py-3">
+                  <time dateTime={event.effective} className="text-sm text-fg-tertiary">
+                    {day.format(new Date(event.effective))}
+                  </time>
+                  <div lang="en" className="space-y-1">
+                    <p className="font-semibold text-fg-primary">{event.title.en}</p>
+                    <p className="text-fg-secondary">{event.summary.en}</p>
+                  </div>
+                  <p className="text-sm text-fg-secondary">
+                    {t("who", { names: event.actors.map((a) => a.name).join(", ") })}
+                  </p>
+                  <ul className="text-sm text-fg-tertiary">
+                    {event.evidence.map((e) => (
+                      <li key={e.url}>
+                        <a
+                          href={e.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          lang="en"
+                          className="inline-flex min-h-11 items-center underline underline-offset-4"
+                        >
+                          {e.publisher} ↗
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </li>
+              ))}
+            </ol>
+          </section>
+        )}
 
         <div className="grid gap-8 sm:grid-cols-2">
           {(["in", "out"] as const).map((side) => (

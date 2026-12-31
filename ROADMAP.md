@@ -108,6 +108,7 @@ authority that decides, and the record says so.
 - [x] Do it elsewhere: what a move to another jurisdiction changes and what stays {#elsewhere}
 - [x] Move it to Delaware: the steps, the certificate written on the device, the way back and which way Delaware is moving {#move-to-delaware}
 - [x] Who is moving where: moves between US states from the IRS since 1991, on California's page and in the assistant {#moves-us-states}
+- [x] Dated political and tax events beside California's moves, chosen by a stated rule {#moves-events}
 - [x] San Francisco, with California and the United States: a new place is content, not code {#san-francisco}
 - [ ] A person's situation (status, work, age, money), kept on their device, shapes what they are shown {#my-situation}
 - [ ] Show what a town needs most to those who could provide it, and tell the people who asked when somebody does {#needs-met}

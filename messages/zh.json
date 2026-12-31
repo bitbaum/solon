@@ -4761,6 +4761,9 @@
   "Moves": {
     "cardTitle": "人往哪里搬",
     "cardLead": "谁搬来、谁搬走、从哪来、到哪去，逐年呈现。",
+    "events": "政治与税收事件",
+    "eventsNote": "净值图上的虚线标出有事件发生的年份。计入某一年的迁移可能发生在前一年。此列表只显示先后顺序，不说明原因。",
+    "who": "由谁：{names}",
     "title": "人往哪里搬：{place}",
     "lead": "{from} 至 {to} 年，谁搬到{place}、谁搬走，从哪来、到哪去。",
     "arrived": "{year} 年，有 {count} 人搬到{place}。",

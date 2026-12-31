@@ -466,3 +466,9 @@ body {
     display: none !important;
   }
 }
+
+/* Event marks are laid over chartkit's plot (components/government/event-marks),
+   so the gutter is fixed where they are; chartkit sets it inline. */
+.marked-chart .ck-chart-line {
+  --ck-gutter: 4rem !important;
+}
