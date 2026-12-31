@@ -12,7 +12,7 @@ import {
   type Provision,
 } from "@/lib/law/amend/changes";
 import type { Proposal } from "@/lib/law/ask/consult";
-import { useDraft } from "./draft-store";
+import { draftKeys, useDraft } from "./draft-store";
 import { LawChat } from "./law-chat";
 import { addToProgramme } from "./programme-client";
 import Redline from "./redline";
@@ -27,6 +27,8 @@ export interface DraftChange {
   base: Provision | null;
   heading: string;
   text: string;
+  /** The wording was suggested by an AI model and taken by the person: said beside it until they change it. */
+  suggested?: string;
 }
 
 interface AmendFormProps {
@@ -86,7 +88,7 @@ function toChange(draft: DraftChange): Change | null {
 export default function AmendForm(props: AmendFormProps) {
   const t = useTranslations("Amend");
   const router = useRouter();
-  const storageKey = `solon:amend:${props.act.id}:${props.forkOf ?? ""}`;
+  const storageKey = draftKeys.amend(props.act.id, props.forkOf);
   const first = useMemo(
     () => ({
       drafts: props.initial.length ? props.initial : [emptyChange()],
@@ -327,6 +329,12 @@ export default function AmendForm(props: AmendFormProps) {
                   onValueChange={(text) => update(draft.key, { text })}
                 />
               </div>
+            )}
+
+            {draft.suggested !== undefined && draft.suggested === draft.text && (
+              <p className="border-l-2 border-accent pl-3 text-sm text-fg-secondary" data-suggested>
+                {t("suggested")}
+              </p>
             )}
 
             {preview && (

@@ -115,9 +115,14 @@ export default async function ProgrammePage({ params }: { params: Params }) {
               {t(isAuthor ? "empty.yours" : "empty.theirs")}
             </p>
             {isAuthor && (
-              <Link href={`${here}/add`} className="btn-primary min-h-12 w-full sm:w-auto">
-                {t("add.first")}
-              </Link>
+              <div className="flex flex-col gap-3 sm:flex-row">
+                <Link href={`${here}/add`} className="btn-primary min-h-12 w-full sm:w-auto">
+                  {t("add.first")}
+                </Link>
+                <Link href={`${here}/suggest`} className="btn-secondary min-h-12 w-full sm:w-auto">
+                  {t("suggest.button")}
+                </Link>
+              </div>
             )}
           </section>
         ) : (
@@ -191,9 +196,14 @@ export default async function ProgrammePage({ params }: { params: Params }) {
             </ul>
             <p className="text-sm text-fg-tertiary">{t("drafts.counts")}</p>
             {isAuthor && (
-              <Link href={`${here}/add`} className="btn-secondary min-h-12 w-full sm:w-auto">
-                {t("add.another")}
-              </Link>
+              <div className="flex flex-col gap-3 sm:flex-row">
+                <Link href={`${here}/add`} className="btn-secondary min-h-12 w-full sm:w-auto">
+                  {t("add.another")}
+                </Link>
+                <Link href={`${here}/suggest`} className="btn-secondary min-h-12 w-full sm:w-auto">
+                  {t("suggest.button")}
+                </Link>
+              </div>
             )}
           </section>
         )}

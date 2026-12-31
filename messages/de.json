@@ -2497,7 +2497,8 @@
       "failed": "Das PDF konnte in diesem Browser nicht erstellt werden. Den Text oben können Sie in einen eigenen Brief kopieren.",
       "send": "Drucken, von Hand unterschreiben und an die Adresse oben senden oder dort abgeben. Sie senden ihn selbst; Solon sendet nichts in Ihrem Namen.",
       "neutral": "Solon nimmt zum Vorschlag nicht Stellung. Die gezählte Unterstützung zeigt, dass Menschen die Änderung wollen; sie ist keine Unterschriftensammlung im Sinne des Gesetzes."
-    }
+    },
+    "suggested": "Dieser Wortlaut wurde von einem KI-Modell vorgeschlagen. Lesen Sie ihn gegen den veröffentlichten Text oben und ändern Sie, was falsch ist."
   },
   "Adopt": {
     "action": "Als Vorlage für einen anderen Ort nehmen",
@@ -5081,6 +5082,42 @@
       "pickLead": "Eine Reform gilt einem Ort. Öffnen Sie zuerst das Recht des Ortes; dort steht der Weg zum Beginnen.",
       "pickButton": "Ort suchen"
     },
+    "suggest": {
+      "title": "Vorgeschlagene Entwürfe",
+      "lead": "Ein KI-Modell kann Entwürfe als Ausgangspunkt vorschlagen, aus dem Recht, das hier für {place} und für andere Orte vorliegt. Das ist kostenlos, und ansehen können Sie es ohne Konto.",
+      "button": "Entwürfe vorschlagen",
+      "again": "Neu vorschlagen",
+      "working": "Arbeitet …",
+      "steps": {
+        "plan": "Sucht die Wörter, die das Recht verwendet …",
+        "read": "Liest das Recht, das für {place} vorliegt …",
+        "choose": "Wählt aus, was zu Ihrem Satz passt …",
+        "write": "Schreibt einen Wortlaut …"
+      },
+      "failed": "Im Moment liessen sich keine Vorschläge machen: Die kostenlosen KI-Modelle haben nicht geantwortet. Es ist nichts verloren. Versuchen Sie es in ein paar Minuten noch einmal oder mit einem eigenen Modell.",
+      "limited": "Das waren viele Anfragen in kurzer Zeit. Bitte warten Sie ein paar Minuten.",
+      "nothingHere": "Im Recht, das hier für {place} vorliegt, passte nichts zu Ihrem Satz. Deshalb wird keine Änderung an einem Gesetz von {place} vorgeschlagen.",
+      "none": "Nichts von dem, was gelesen wurde, passt gut genug zu Ihrem Satz, um es vorzuschlagen.",
+      "waysWith": "Sie brauchen keinen Vorschlag.",
+      "waysLink": "Wählen Sie selbst einen der vier Wege zu einem Entwurf",
+      "waysWithout": "Sie brauchen keinen Vorschlag: Starten Sie das Programm und fügen Sie selbst Entwürfe hinzu. Ändern Sie ein Gesetz des Ortes, passen Sie eines von anderswo an, beginnen Sie mit einer Vorlage oder schreiben Sie ein neues Gesetz.",
+      "framing": "Ein Ausgangspunkt, von einem KI-Modell geschrieben. Alles davon kann falsch sein, und nichts davon ist Rechtsberatung. Lesen Sie jeden Vorschlag gegen seine Quelle. Was Sie einreichen, wird im Programm geprüft wie jeder andere Entwurf.",
+      "mark": "Von einer KI geschrieben",
+      "present": "Wie veröffentlicht",
+      "wording": "Vorgeschlagener Wortlaut",
+      "noWording": "Für diese Bestimmung wird kein Wortlaut vorgeschlagen. Sie können die Änderung selbst schreiben.",
+      "source": "Quelle: {title}",
+      "sourceNone": "Keine Quelle: eine Gliederung allein aus Ihrem Satz.",
+      "publisher": "Seite des Herausgebers",
+      "use": "Verwenden",
+      "opening": "Wird geöffnet …",
+      "signInToUse": "Anmelden und verwenden",
+      "dropped": "{count, plural, one {# Aussage des Modells wurde weggelassen} other {# Aussagen des Modells wurden weggelassen}}: Sie verwies auf einen Text, der ihm nicht gezeigt wurde, oder sagte mehr als ihre Quelle.",
+      "useNoteProgramme": "«Verwenden» öffnet die Seite für diese Art von Entwurf, mit dem Vorschlag ausgefüllt. Jedes Wort können Sie ändern, und eingereicht wird erst, wenn Sie es dort einreichen.",
+      "useNoteStart": "«Verwenden» startet Ihr Programm mit Ihrem Satz, der von da an öffentlich ist, und öffnet die Seite für diesen Entwurf, mit dem Vorschlag ausgefüllt. Der Entwurf wird erst eingereicht, wenn Sie ihn dort einreichen.",
+      "useNote": "«Verwenden» öffnet die Seite für diese Art von Entwurf, mit dem Vorschlag ausgefüllt. Der Entwurf wird Ihr eigener: Nur wer dieses Programm gestartet hat, fügt ihm Entwürfe hinzu.",
+      "kept": "Die Vorschläge bleiben nur in diesem Tab. Auf dem Server wird keiner davon gespeichert."
+    },
     "variant": {
       "lead": "Sie wollen es anders? Machen Sie Ihre eigene Variante: dasselbe Ziel, dieselben Entwürfe, von Ihnen zu ändern. Beide bleiben im Protokoll.",
       "button": "Eigene Variante machen",
@@ -5187,7 +5224,9 @@
       "title": "Ein neues Gesetz für {place}",
       "lead": "Es beginnt leer. Geben Sie ihm einen Titel und schreiben Sie dann Artikel für Artikel.",
       "titleLabel": "Wie heisst das Gesetz?",
-      "titlePlaceholder": "Sein Titel"
+      "titlePlaceholder": "Sein Titel",
+      "suggested": "Der Titel und {count, plural, one {die # Überschrift} other {die # Überschriften}} unten wurden von einem KI-Modell vorgeschlagen. Sie öffnen sich als leere Artikel, die Sie schreiben; ändern oder entfernen Sie jeden davon.",
+      "suggestedDrop": "Stattdessen leer beginnen"
     },
     "draft": {
       "articles": "{count, plural, =0 {Noch kein Artikel.} one {# Artikel.} other {# Artikel.}}",

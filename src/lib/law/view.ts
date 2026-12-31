@@ -9,6 +9,13 @@ import type { Database } from "@/lib/db/client";
 
 export const PROVISIONS_PER_PAGE = 40;
 
+/**
+ * The language a change to an act is written in where the act is held in it; otherwise the
+ * language the act is held in. One constant, because a change is pinned to the hash of the
+ * provision in that language: what prepares a change must read the same text the page does.
+ */
+export const AMEND_LANG = "de";
+
 export interface ActView {
   id: string;
   authority: string;

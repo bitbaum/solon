@@ -9,7 +9,7 @@ import { routesFor } from "@/lib/config/law/routes";
 import { entryHref } from "@/lib/auth/entry-href";
 import { db } from "@/lib/db/client";
 import { loadRevision, provisionsInForce } from "@/lib/law/amend/store";
-import { loadActContents, loadActView } from "@/lib/law/view";
+import { AMEND_LANG, loadActContents, loadActView } from "@/lib/law/view";
 
 export const dynamic = "force-dynamic";
 
@@ -41,7 +41,7 @@ export default async function AmendPage({
   setRequestLocale(locale);
   if (!UUID.test(id)) notFound();
   const query = await searchParams;
-  const act = await loadActView(db, { id, lang: "de", page: 1 });
+  const act = await loadActView(db, { id, lang: AMEND_LANG, page: 1 });
   if (!act?.version) notFound();
   const lang = act.version.lang;
   const contents = await loadActContents(db, { id, lang });

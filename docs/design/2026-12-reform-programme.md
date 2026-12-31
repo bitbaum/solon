@@ -162,6 +162,8 @@ its law states which acts are in force. A new place's content is new rows in
   drafts as one list (kind, title, standing, own support), the checks as one
   list, the place's official route (with what taking part may cost first,
   where that is recorded), support for all of it, a variant, share.
+- `/law/programmes/<id>/suggest`: suggested drafts for the programme's aim
+  (below); the same list stands under the aim on `/law/programmes/new`.
 - `/law/programmes/<id>/add`: four ways as one list. Each ends in the ordinary
   page that starts such a draft, with `?programme=` in the address so the
   context survives signing in; the draft is put into the programme when it is
@@ -186,14 +188,80 @@ pages), the same hourly limit, the same refusals.
 | `POST /programmes/<id>/support` | support all of it, or stop |
 | `GET /programmes/<id>/checks` | the checks, derived now |
 
+## Suggestions from the aim
+
+On `/law/programmes/new` and on `/law/programmes/<id>/suggest` a person can ask
+for suggested drafts from the aim sentence. It is the one part of the programme
+an AI model writes, so it is built around what the research found to go wrong
+(what is known, section F and implication 14): invented citations, weak
+amending of existing text, undisclosed authorship.
+
+**The pipeline** (`src/lib/law/reform/`). `suggest.ts` holds the three prompts
+and what is believed of each reply, `guard.ts` what a sentence may say,
+`run.ts` the run with the model and the reading of the law handed in, and
+`sources.ts` the reading. The route is `POST /api/law/suggest`, an event stream
+like a wish.
+
+1. **Words.** The model is asked for the few words the rules would use, in
+   the language the place's law is held in (read from the held versions), plus
+   English words for the subject. This is how an aim in one language finds law
+   in another, the same way the wish page and the law assistant do it. If no
+   usable words come back, the aim's own words are searched.
+2. **Reading.** The existing search (`searchProvisions`) finds provisions of
+   the place's acts, provisions of other places' acts (one for each act, never
+   a template), and the templates and the empty act held as acts. No model is
+   involved.
+3. **Choosing.** The model sees those passages, each under a handle (`P1`,
+   `E1`, `T1`), and answers by handle with one sentence of why. It may also
+   outline a new law: a title and headings, no words of law.
+4. **Wording.** For each provision chosen, the provision is read whole in the
+   language a change to its act is written in, and the model is asked to
+   reword it. The redline shown is the amendment engine's own.
+
+**What the code guarantees, whatever the model says.**
+
+- Every act id, provision path, present text and base hash in a suggestion is
+  read from the held law by code. The reply's own ids are never read.
+- A handle that stands for nothing shown is dropped. So is a provision the
+  search found that is not held whole in the language of the change.
+- A sentence (a why, a title, a heading) is refused when it carries a number,
+  the name of a place, a word with two capitals in it or a quotation that the
+  text it is about, the aim and the place's name do not carry. A wording is
+  refused when it points at an article, an act or a year the provision does
+  not carry, or names such a place or short form; it may set a new figure,
+  which is the proposal. A wording that is the same words, or far from the
+  provision's length, is no wording.
+- The page says how many things were left out, and says plainly when nothing
+  in the place's law matched; then no change to its law is suggested.
+- A reply that cannot be read, or no reply, is a failure the page says, with
+  the other ways to a draft. It is never shown as "nothing fits".
+- Nothing is written. The run has no database handle to write with, the route
+  keeps no answer, and the list lives in the reader's tab. "Use this" hands a
+  suggestion to the ordinary page for its kind in that tab: the change form
+  with the wording filled in, the adopt page for an act or a template, the
+  new-law page with the title and with the headings as articles without
+  words. Each of those marks what an AI suggested, and the person files there
+  as they would have. Looking needs no account; using one needs sign-in.
+- It runs on the free models with the wish's limit, and the reader's own
+  stronger model is offered through the same model button as every chat.
+
+**What still depends on the model, and what the code cannot see.**
+
+- Whether a chosen provision really stands in the way of the aim, whether the
+  one sentence describes it rightly, and whether a wording is good law. The
+  guard checks what a sentence names, not what it means.
+- A law named in plain lowercase words with no number and no place in it, and
+  a number written as a word, pass the guard.
+- Relevance of the search: a provision that uses none of the words found is
+  not read, and law of other places is found only where it shares the words
+  in the place's language or in English.
+- A provision longer than 4,000 characters is suggested without a wording.
+
+The page says each suggestion was written by an AI, may be wrong and is not
+legal advice; the programme's checks run on whatever is filed.
+
 ## Not built
 
-- **Suggestions from the aim.** Proposing candidate drafts from the aim
-  sentence with an AI model, over the held law and never from the model's
-  memory, is designed and not built. The feature works without it. When it is
-  built: candidates come from retrieval only, the code computes every path and
-  hash and drops what it cannot find, a suggestion is marked as AI-written and
-  nothing is stored until a person files it.
 - **Bodies and members with hand-over.** Who sits in the body a route ends at,
   and handing a programme to them.
 - **Fields and claims.** A structured statement of what a draft is expected to
