@@ -93,7 +93,8 @@ export function governmentAbout(path: string, question: string): Government | nu
   const at = governmentAt(path) ?? governmentFor(place);
   const named = governmentNamed(question);
   // On the page of a place not written out here, Zürich's offices are no answer.
-  if (!named || !at) return named ?? at ?? (place || townOf(path.split("/")[1] ?? "") ? null : ZURICH);
+  if (!named || !at)
+    return named ?? at ?? (place || townOf(path.split("/")[1] ?? "") ? null : ZURICH);
   const countryOf = (g: Government) => lineOf(g).at(-1);
   return countryOf(at) === countryOf(named) && at.level !== "country" ? at : named;
 }
