@@ -30,7 +30,7 @@ import { assistantTools, changeRoutes, nearest } from "@/lib/assistant/tools";
 import { selfOriginOf } from "@/lib/auth/actor";
 import { certificateHelp } from "@/lib/certificates/help";
 import { permitGuide, permitsIn } from "@/lib/government/permit-guide";
-import { governmentAbout, governmentAt, placePath } from "@/lib/government/governments";
+import { governmentAbout, governmentAt, lineOf, placePath } from "@/lib/government/governments";
 import { readyIn, readySaid } from "@/lib/government/ready";
 import { assistantAttachmentsSchema, PICTURE_BODY_BYTES } from "@/lib/chat/attachments";
 import { readJsonBounded } from "@/lib/chat/body";
@@ -254,7 +254,11 @@ export async function POST(req: Request) {
             ...(serving ? servingSources(serving, page.path) : []),
             ...(here ? helpSaid(question, locale, here) : []),
             // Checked rules on residence permits, so no model has to conclude one.
-            ...permitGuide(asked).map(({ text, title, url }) => ({
+            // Switzerland's permits say nothing about anybody elsewhere.
+            ...(!government || lineOf(government).some((g) => g.swissPermits)
+              ? permitGuide(asked)
+              : []
+            ).map(({ text, title, url }) => ({
               text: `${title}: ${text}`,
               href: siteHref(url),
             })),

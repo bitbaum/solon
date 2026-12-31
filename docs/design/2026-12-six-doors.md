@@ -7,6 +7,7 @@ A town's page now has six doors, and behind each a short list, the most frequent
 
 - **The same list in every town.** Only who answers differs, so a person learns Solon once and towns can be compared.
 - **Who does it here** is worked out from the plans, dealings and organisations the town already has, never typed in.
+  Each government lists which of its own answer each want (`config/services/want-ways.ts`).
 - **"We have not found anyone who does this here"** is said where that is so. It does not claim that nobody does.
 - **A need is anonymous.** One row holds the town, the want, and a keyed hash of a random word on the person's device,
   so that a device counts once and can take it back. Nothing typed is kept, so there is nothing to moderate.

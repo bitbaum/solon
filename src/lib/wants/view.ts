@@ -33,7 +33,7 @@ function waysIn(town: Town, want: Want): WayView[] {
   const government = governmentOf(town.government);
   if (!government) return among;
   const need = want.need ? needIn(government, want.need) : null;
-  const official = officialHref(government, want);
+  const official = officialHref(government, want.id);
   return [
     ...(official ? [{ kind: "official" as const, href: official }] : []),
     ...(need
