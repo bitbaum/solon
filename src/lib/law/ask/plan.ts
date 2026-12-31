@@ -7,7 +7,7 @@
  * added whatever the model says: a place the person typed is never dropped.
  */
 import { complete, type ChatMessage, type CompleteOptions } from "@bitbaum/ai-kit";
-import { countryOf, LAW_AUTHORITIES, LISTED_AUTHORITIES } from "@/lib/config/law";
+import { countryOf, LAW_AUTHORITIES, LISTED_AUTHORITIES, unionMembers } from "@/lib/config/law";
 import { authoritiesNamed } from "./places";
 import { refsOf, type ProvisionRef } from "./refs";
 
@@ -140,7 +140,9 @@ async function planOnce(turns: readonly Turn[], ask: Completer, prompt: string):
   // A union's law applies in each member: a question about Luxembourg is asked of EU law too.
   const unions = local.flatMap((key) => {
     const country = countryOf(key);
-    return LAW_AUTHORITIES.filter((a) => country && a.members?.includes(country)).map((a) => a.key);
+    return LAW_AUTHORITIES.filter((a) => country && unionMembers(a)?.includes(country)).map(
+      (a) => a.key,
+    );
   });
   const places = [...new Set([...local, ...unions])];
   // Swiss federal law applies in Switzerland: asked whenever a Swiss place is, or no place is named.

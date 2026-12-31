@@ -14,7 +14,7 @@ import { placesConfig } from "@/lib/config/places";
 import type { Database } from "@/lib/db/client";
 import { kept } from "@/lib/kept";
 import { loadSeriesFor, type PlaceSeries } from "@/lib/statistics/read";
-import { levelOf } from "./places";
+import { levelOf, type PlaceLevel } from "./places";
 
 /** Characters, spaces included, on a standard page. */
 export const PAGE_CHARACTERS = 1800;
@@ -159,7 +159,7 @@ export function linkBetween(points: readonly { x: number; y: number }[]): Link |
 }
 
 export interface ComparedPlace extends PlaceNumbers {
-  level: "country" | "region" | "commune";
+  level: Exclude<PlaceLevel, "union" | "shared">;
   population: { value: number; year: number } | null;
   /** The change in population over `GROWTH_YEARS`, 0.1 for a tenth more. */
   growth: number | null;
