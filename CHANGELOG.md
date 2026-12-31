@@ -6,6 +6,11 @@ one to read for the detail. Fixes get the same weight as features.
 
 ## 2026-12-31
 
+- **Who is moving where, for every place that has the figures:** the page is now one sentence for the year you choose,
+  one chart of arrivals above and departures below that you drag through the years, and the other places as mirrored
+  bars, each linking to its own page; people, households or income. It is at `/places/moves/…`, linked from the place's
+  page, and the old California address leads there. The counts are in the database as flows between places, so another
+  country is a source and a file, not a new page. {#moves-engine}
 - **What happened in those years:** on California's who-moves page, dated changes of governor, of the Speaker's party
   and of tax rates since 1991, chosen by a stated rule, marked on the net charts and listed with who did it and the
   official page. The assistant can name them, as what came before, never as a cause. {#moves-events}

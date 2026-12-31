@@ -109,6 +109,7 @@ authority that decides, and the record says so.
 - [x] Move it to Delaware: the steps, the certificate written on the device, the way back and which way Delaware is moving {#move-to-delaware}
 - [x] Who is moving where: moves between US states from the IRS since 1991, on California's page and in the assistant {#moves-us-states}
 - [x] Dated political and tax events beside California's moves, chosen by a stated rule {#moves-events}
+- [x] Moves as part of the places engine: a `flows` table, importer, read layer, a moves page for every place with flows and the assistant's `who_moves` for any of them {#moves-engine}
 - [x] San Francisco, with California and the United States: a new place is content, not code {#san-francisco}
 - [ ] A person's situation (status, work, age, money), kept on their device, shapes what they are shown {#my-situation}
 - [ ] Show what a town needs most to those who could provide it, and tell the people who asked when somebody does {#needs-met}
