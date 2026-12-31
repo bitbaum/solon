@@ -41,7 +41,10 @@ describe("the place tree", () => {
       else if (level === "country") {
         const parent = parentOf(a.key);
         expect(parent === null || levelOf(parent) === "union", a.key).toBe(true);
-      } else expect(parentOf(a.key), a.key).not.toBeNull();
+      }
+      // A collection of model texts is no place: it stands by itself, under nothing.
+      else if (a.models) expect(parentOf(a.key), a.key).toBeNull();
+      else expect(parentOf(a.key), a.key).not.toBeNull();
     }
   });
 

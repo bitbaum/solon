@@ -156,8 +156,12 @@ const contentOf = (
 /** File a new programme (revision 1), or a variant of another programme's revision. */
 export async function fileProgramme(db: Database, input: ProgrammeInput) {
   if (!UUID.test(input.id)) throw new AmendmentError(400, "the id is a UUID");
-  if (!LAW_AUTHORITIES.some((a) => a.key === input.authority)) {
+  const authority = LAW_AUTHORITIES.find((a) => a.key === input.authority);
+  if (!authority) {
     throw new AmendmentError(400, "the place it is for is not a known authority key");
+  }
+  if (authority.models) {
+    throw new AmendmentError(400, "a programme is for a place, not for a collection of texts");
   }
   const words = validateWords(input.title, input.aim);
   const items = await resolveItems(db, input.authority, input.items);

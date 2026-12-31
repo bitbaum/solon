@@ -239,8 +239,12 @@ async function checkTarget(
   actId: string,
   target: AdoptionTarget,
 ): Promise<NonNullable<RevisionContent["adoptedFor"]>> {
-  if (!LAW_AUTHORITIES.some((a) => a.key === target.authority)) {
+  const authority = LAW_AUTHORITIES.find((a) => a.key === target.authority);
+  if (!authority) {
     throw new AmendmentError(400, "the place it is proposed for is not a known authority key");
+  }
+  if (authority.models) {
+    throw new AmendmentError(400, "a draft is proposed for a place, not for a collection of texts");
   }
   const [model] = await db
     .select({ authority: legalActs.authority })
