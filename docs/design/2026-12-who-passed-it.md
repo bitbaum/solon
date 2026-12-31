@@ -44,6 +44,13 @@ Size: Liechtenstein is a few thousand rows. The United States Congress takes som
 thousand and more recorded votes a year; a country's whole record is tens of thousands of rows, which
 one index by act and one by authority and day serve.
 
+## Measured, 2026-12-31
+
+A full read of Liechtenstein's 339 files on a GitHub runner (63.5 MB, March 2010 to October 2026): 4,414 votes
+read and 23 refused because the names listed do not match the stated count. Fewer than 1 ballot in 100 has no
+known party. Of 418 laws whose title carries a day in that time, 276 find their vote by fixed rules. Most of the
+others either were compared under a title cut short, or were passed in a package whose record does not name them.
+
 ## What it does not say
 
 Who gains and who loses is not in a vote record. It is shown only where an official document says so
