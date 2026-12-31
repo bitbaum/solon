@@ -396,6 +396,24 @@ export default function ReformSuggest({
           </>
         )}
 
+        {!busy && shown && (shown.read?.shown ?? []).length > 0 && (
+          <details data-shown>
+            <summary className="min-h-11 cursor-pointer py-3 text-sm text-fg-secondary underline">
+              {t("shownTitle", { count: (shown.read?.shown ?? []).length })}
+            </summary>
+            <p className="text-sm text-fg-tertiary">{t("shownLead")}</p>
+            <ul className="mt-2 text-sm">
+              {(shown.read?.shown ?? []).map((text) => (
+                <li key={`${text.actId}#${text.heading}`}>
+                  <Link href={`/law/${text.actId}`} className={sourceLink}>
+                    {[text.place, text.title, text.heading].filter(Boolean).join(" · ")}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </details>
+        )}
+
         {!busy && shown && shown.dropped > 0 && (
           <p className="text-sm text-fg-tertiary" data-dropped>
             {t("dropped", { count: shown.dropped })}

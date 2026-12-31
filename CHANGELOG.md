@@ -30,6 +30,9 @@ one to read for the detail. Fixes get the same weight as features.
   adapting used the words of the place's own language and of English only, so a law held in German was never
   offered for a place whose law is in Russian. It now also searches in the languages other places' law is held in,
   and each language takes its turn in the results. {#reform-suggest-languages}
+- **Suggested drafts show everything the model was shown:** under the suggestions, one line opens the list of
+  every held text the AI model chose among, each linking to its law, so you can see what it read and did not
+  pick. {#reform-suggest-shown}
 - **Start a reform for a place:** say in one sentence what should change, and one page holds every draft for it:
   changes to laws the place has, laws of other places adapted to it, a law started from a template, a law written from
   nothing. Five checks read each draft and say passed, open or not checked, with what they found and its source; none

@@ -126,10 +126,26 @@ export type Suggestion =
 
 export type ChangeSuggestion = Extract<Suggestion, { kind: "change" }>;
 
+/** A held text that was put before the model, chosen or not, so a reader can see all it chose among. */
+export interface ShownText {
+  actId: string;
+  title: string;
+  heading: string;
+  /** The place it is law in, in the reader's language; null for the place the aim is for. */
+  place: string | null;
+}
+
+export const shownText = (hit: ProvisionHit, place: string | null): ShownText => ({
+  actId: hit.actId,
+  title: hit.title ?? hit.systematicNumber ?? "",
+  heading: hit.heading,
+  place,
+});
+
 export type SuggestEvent =
   | { type: "step"; step: "plan" | "read" | "choose" | "write" }
   /** How much held law was put before the model; `here: 0` is said plainly on the page. */
-  | { type: "read"; here: number; elsewhere: number; templates: number }
+  | { type: "read"; here: number; elsewhere: number; templates: number; shown: ShownText[] }
   | { type: "suggestions"; suggestions: Suggestion[] }
   /** The wording for one change; null when none stood. */
   | { type: "wording"; id: string; text: string | null }
