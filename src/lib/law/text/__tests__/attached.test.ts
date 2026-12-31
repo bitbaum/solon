@@ -83,6 +83,34 @@ describe("an act printed as a page that links its document", () => {
       );
     });
 
+    // Headings as the Civil Code, Part Two (parliamentrso.org/node/4933), and the law on the criminal
+    // procedure code (node/4780) print them, read from Solon's copy on 2026-12-31.
+    it("finds an article printed without a full stop, by its place in the count", () => {
+      const code = cutProvisions(
+        [
+          "Статья 481. Обязанность продавца передать товар свободным от прав третьих лиц",
+          "1. Продавец обязан передать товар.",
+          "Статья 482 Обязанности покупателя и продавца в случае предъявления иска об изъятии товара",
+          "Если третье лицо предъявит иск.",
+          "Статья 849 . Права финансового агента на суммы, полученные от должника",
+          "1. Агент.",
+        ].join("\n"),
+      );
+      // The count starts at 481: the first heading carries its full stop, so it needs no neighbour.
+      expect(code.map((p) => p.path)).toEqual(["art_481", "art_482", "art_849"]);
+
+      const law = cutProvisions(
+        [
+          "Статья 14. Аудиопротоколирование",
+          "Не применяется:",
+          "Статья 259 Уголовно-процессуального кодекса Российской Федерации в части ведения аудиопротоколирования",
+          "Статья 15. Вступление в силу",
+          "Со дня опубликования.",
+        ].join("\n"),
+      );
+      expect(law.map((p) => p.path)).toEqual(["art_14", "art_15"]);
+    });
+
     it("keeps the chapters, and no line's indentation", () => {
       expect(at("ch_viii")?.heading).toBe("Раздел VIII. Республиканские налоги");
       expect(at("ch_21")?.heading).toBe("Глава 21. Налог на добавленную стоимость");
