@@ -38,6 +38,7 @@ import {
   processById,
   processIn,
   processPath,
+  languageOf,
 } from "@/lib/government/governments";
 import { needsWith, needView } from "@/lib/government/help";
 import { officeBySlug, officeView, servicesFor, serviceView } from "@/lib/government/offices";
@@ -327,7 +328,8 @@ export default async function ProcessPage({ params }: { params: Params }) {
             ) : (
               <OfficeList offices={offices.map(officeView)} />
             )}
-            {offices.length <= 3 && sentTo[0] && (
+            {/* The letter writer writes German; other languages have none yet. */}
+            {languageOf(government) === "de" && offices.length <= 3 && sentTo[0] && (
               <Disclosure title={t("write.title")} hint={sentTo[0].name}>
                 <OfficeLetter
                   recipient={sentTo[0].recipient}

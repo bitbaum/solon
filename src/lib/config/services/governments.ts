@@ -25,6 +25,14 @@ import { FEDERAL, FEDERAL_OFFICES } from "./switzerland/federal";
 import { VIOLENCE } from "./switzerland/violence";
 import type { TaskText } from "./types";
 import type { Office } from "./zurich/parse";
+import {
+  ZURICH_WANTS,
+  CANTON_ZURICH_WANTS,
+  SWITZERLAND_WANTS,
+  VADUZ_WANTS,
+  LIECHTENSTEIN_WANTS,
+  type WantWays,
+} from "./want-ways";
 import { EVENTS, PROCESSES } from "./zurich/processes";
 import { CANTON_IDS, SWISS_IDS } from "./zurich/processes/levels";
 
@@ -42,6 +50,12 @@ export interface Government {
   /** Who should choose it. */
   hint: TaskText;
   processes: readonly Process[];
+  /** Which of its own plans and dealings answer the six doors' wants. */
+  wants?: WantWays;
+  /** The language its offices are written to in; a level inherits it from the one above. */
+  language?: "de" | "en";
+  /** Its people hold Switzerland's residence permits (permit-guide.ts). */
+  swissPermits?: true;
   /** Dealings of the levels above that this one tells for itself. */
   covers?: readonly string[];
   events?: readonly LifeEvent[];
@@ -62,6 +76,7 @@ const zurich = (test: (id: string) => boolean) => PROCESSES.filter((p) => test(p
 export const GOVERNMENTS: readonly Government[] = [
   {
     id: "zurich",
+    wants: ZURICH_WANTS,
     path: "switzerland/zurich/bezirk-zurich/zurich",
     level: "city",
     within: "canton-zurich",
@@ -116,6 +131,7 @@ export const GOVERNMENTS: readonly Government[] = [
   },
   {
     id: "canton-zurich",
+    wants: CANTON_ZURICH_WANTS,
     path: "switzerland/zurich",
     level: "canton",
     within: "switzerland",
@@ -163,6 +179,9 @@ export const GOVERNMENTS: readonly Government[] = [
   },
   {
     id: "switzerland",
+    wants: SWITZERLAND_WANTS,
+    language: "de",
+    swissPermits: true,
     path: "switzerland",
     level: "country",
     place: {
@@ -203,6 +222,7 @@ export const GOVERNMENTS: readonly Government[] = [
   },
   {
     id: "vaduz",
+    wants: VADUZ_WANTS,
     path: "liechtenstein/oberland/vaduz",
     level: "city",
     within: "liechtenstein",
@@ -244,6 +264,8 @@ export const GOVERNMENTS: readonly Government[] = [
   },
   {
     id: "liechtenstein",
+    wants: LIECHTENSTEIN_WANTS,
+    language: "de",
     path: "liechtenstein",
     level: "country",
     place: {

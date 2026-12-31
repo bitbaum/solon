@@ -3,7 +3,7 @@
  * costs and takes. Nothing is ranked, and "not found" means we have not found it.
  */
 import { GOVERNED_TOWNS, type GovernedTown, type Town } from "@/lib/config/places/towns";
-import { DOORS, wantById, type Door } from "@/lib/config/services/doors";
+import { DOORS, type Door } from "@/lib/config/services/doors";
 import { textIn } from "@/lib/config/services/types";
 import { governmentOf, processPath } from "@/lib/government/governments";
 import { officialDealing } from "@/lib/government/official";
@@ -30,7 +30,7 @@ export const comparedTown = (slug: string): GovernedTown | null =>
 
 function officialIn(town: Town, want: string, locale: string): Side["official"] {
   const government = "government" in town ? governmentOf(town.government) : null;
-  const process = government && officialDealing(government, wantById(want)?.dealings);
+  const process = government && officialDealing(government, want);
   return process
     ? {
         title: textIn(process.title, locale),

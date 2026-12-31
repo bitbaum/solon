@@ -24,6 +24,10 @@ export function lineOf(government: Government): Government[] {
   return [government, ...(above ? lineOf(above) : [])];
 }
 
+/** The language a place's offices are written to in; English where no level says. */
+export const languageOf = (government: Government): "de" | "en" =>
+  lineOf(government).find((g) => g.language)?.language ?? "en";
+
 /** What holds for the people of a place: the nearest level's first. */
 const dealings = new Map<string, Process[]>();
 export function dealingsOf(government: Government): Process[] {

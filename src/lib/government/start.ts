@@ -54,7 +54,7 @@ const wayTo = (g: Government, id: string): string | null => {
   const want = wantById(id);
   if (!want) return null;
   return (
-    officialHref(g, want) ?? (want.need && needIn(g, want.need) ? helpPath(g, want.need) : null)
+    officialHref(g, want.id) ?? (want.need && needIn(g, want.need) ? helpPath(g, want.need) : null)
   );
 };
 

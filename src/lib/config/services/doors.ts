@@ -20,8 +20,6 @@ export interface Want {
   id: string;
   door: Door;
   title: TaskText;
-  plan?: string;
-  dealings?: readonly string[];
   need?: NeedId;
   /** What it is called where more than one authority offers it (places/serving.ts). */
   matter?: Matter;
@@ -62,8 +60,6 @@ export const WANTS: readonly Want[] = [
       "집주인이나 집 문제",
     ),
     {
-      plan: "landlord-letter",
-      dealings: ["rent-notice", "home-defects", "li-tenancy"],
       need: "rent",
     },
   ),
@@ -80,13 +76,11 @@ export const WANTS: readonly Want[] = [
       "住まいを探す",
       "집 구하기",
     ),
-    { plan: "renting", dealings: ["city-flat", "vaduz-flat"] },
   ),
   w(
     "home",
     "moving",
     t("Move house", "Umziehen", "Déménager", "Traslocare", "Переехать", "搬家", "引っ越し", "이사"),
-    { plan: "moving-here", dealings: ["move-out", "vaduz-move", "li-move"] },
   ),
   w(
     "home",
@@ -101,7 +95,6 @@ export const WANTS: readonly Want[] = [
       "建てる・改装する",
       "집 짓기·수리",
     ),
-    { plan: "building", dealings: ["building-permit", "vaduz-building", "li-building-permit"] },
   ),
   w(
     "home",
@@ -130,7 +123,6 @@ export const WANTS: readonly Want[] = [
       "粗大ごみを出す",
       "대형 폐기물 버리기",
     ),
-    { dealings: ["bulky-waste", "vaduz-waste"] },
   ),
   w(
     "work",
@@ -145,7 +137,6 @@ export const WANTS: readonly Want[] = [
       "税金",
       "세금",
     ),
-    { plan: "tax-time", dealings: ["vaduz-tax", "li-tax-return"] },
   ),
   w(
     "work",
@@ -160,7 +151,6 @@ export const WANTS: readonly Want[] = [
       "仕事を失った",
       "일자리를 잃었어요",
     ),
-    { plan: "losing-a-job", dealings: ["unemployment", "li-unemployment"] },
   ),
   w(
     "work",
@@ -190,7 +180,6 @@ export const WANTS: readonly Want[] = [
       "給料が払われない",
       "월급을 못 받았어요",
     ),
-    { dealings: ["wage-claim"] },
   ),
   w(
     "work",
@@ -220,7 +209,6 @@ export const WANTS: readonly Want[] = [
       "健康保険料の補助",
       "건강보험료 지원",
     ),
-    { dealings: ["premium-reduction", "li-premium-reduction"] },
   ),
   w(
     "business",
@@ -235,7 +223,7 @@ export const WANTS: readonly Want[] = [
       "起業する",
       "창업",
     ),
-    { plan: "starting-a-business", dealings: ["sole-business", "li-business"], matter: "business" },
+    { matter: "business" },
   ),
   w(
     "business",
@@ -292,7 +280,6 @@ export const WANTS: readonly Want[] = [
       "飲食店や店を開く",
       "식당이나 가게 열기",
     ),
-    { dealings: ["restaurant", "gmbh"] },
   ),
   w(
     "business",
@@ -307,7 +294,6 @@ export const WANTS: readonly Want[] = [
       "集まりや催しの部屋",
       "모임·행사 공간",
     ),
-    { dealings: ["rent-room", "vaduz-rooms", "public-event"] },
   ),
   w(
     "papers",
@@ -322,7 +308,7 @@ export const WANTS: readonly Want[] = [
       "旅券や身分証",
       "여권이나 신분증",
     ),
-    { dealings: ["passport", "ch-passport", "li-passport"], matter: "identity" },
+    { matter: "identity" },
   ),
   w(
     "papers",
@@ -337,7 +323,6 @@ export const WANTS: readonly Want[] = [
       "滞在許可",
       "체류 허가",
     ),
-    { dealings: ["residence-permit", "li-permit-renewal"] },
   ),
   w(
     "papers",
@@ -353,7 +338,6 @@ export const WANTS: readonly Want[] = [
       "거주 증명",
     ),
     {
-      dealings: ["residence-confirmation", "vaduz-certificates", "li-residence"],
       among: "/certificates/ask/address",
     },
   ),
@@ -370,7 +354,6 @@ export const WANTS: readonly Want[] = [
       "犯罪経歴証明",
       "범죄경력 증명",
     ),
-    { dealings: ["ch-criminal-record", "li-criminal-record"] },
   ),
   w(
     "papers",
@@ -385,7 +368,6 @@ export const WANTS: readonly Want[] = [
       "車とナンバー",
       "자동차와 번호판",
     ),
-    { dealings: ["register-car", "li-car"] },
   ),
   w(
     "papers",
@@ -400,14 +382,6 @@ export const WANTS: readonly Want[] = [
       "運転免許",
       "운전면허",
     ),
-    {
-      dealings: [
-        "lost-licence",
-        "driving-licence-exchange",
-        "learner-permit",
-        "li-driving-licence",
-      ],
-    },
   ),
   w(
     "papers",
@@ -422,7 +396,7 @@ export const WANTS: readonly Want[] = [
       "出生・婚姻・家族の証明",
       "출생·혼인·가족 증명",
     ),
-    { dealings: ["civil-papers", "li-civil-papers"], matter: "birth" },
+    { matter: "birth" },
   ),
   w(
     "family",
@@ -437,7 +411,6 @@ export const WANTS: readonly Want[] = [
       "子どもが生まれる",
       "출산",
     ),
-    { plan: "having-a-baby", dealings: ["birth", "li-birth"] },
   ),
   w(
     "family",
@@ -452,7 +425,6 @@ export const WANTS: readonly Want[] = [
       "保育",
       "아이 돌봄",
     ),
-    { dealings: ["childcare-subsidy"] },
   ),
   w(
     "family",
@@ -467,13 +439,11 @@ export const WANTS: readonly Want[] = [
       "幼稚園と学校",
       "유치원과 학교",
     ),
-    { dealings: ["kindergarten", "li-school"] },
   ),
   w(
     "family",
     "marry",
     t("Marry", "Heiraten", "Se marier", "Sposarsi", "Пожениться", "结婚", "結婚する", "결혼"),
-    { plan: "marrying", dealings: ["marry", "li-marry"] },
   ),
   w(
     "family",
@@ -488,7 +458,6 @@ export const WANTS: readonly Want[] = [
       "身内が亡くなった",
       "가족의 사망",
     ),
-    { plan: "a-death", dealings: ["death", "li-death"] },
   ),
   w(
     "family",
@@ -503,7 +472,7 @@ export const WANTS: readonly Want[] = [
       "老後と介護",
       "노후와 돌봄",
     ),
-    { plan: "getting-older", dealings: ["home-care", "li-pension"], need: "age" },
+    { need: "age" },
   ),
   w(
     "help",
