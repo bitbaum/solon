@@ -104,6 +104,9 @@ authority that decides, and the record says so.
 - [x] Six buttons in every town, the same things behind them, each with who does it there {#six-doors}
 - [x] Where nobody is found, a person says they need it or offers it {#say-what-you-need}
 - [x] The Ask button on a town's pages knows the town's authorities {#assistant-knows-the-town}
+- [x] Two towns side by side, with residents' cost and waiting time, answered by the assistant too {#compare-towns}
+- [ ] San Francisco, with California and the United States: a new place is content, not code {#san-francisco}
+- [ ] A person's situation (status, work, age, money), kept on their device, shapes what they are shown {#my-situation}
 - [ ] Show what a town needs most to those who could provide it, and tell the people who asked when somebody does {#needs-met}
 - [x] On a phone Solon is an app: a bar at the thumb, a way back, one screen for one thing, and a place on the home screen {#phone-app}
 - [ ] The same app in the App Store and on Google Play: a shell around these screens, with a message when an answer is due and the file readable without a connection {#phone-stores}

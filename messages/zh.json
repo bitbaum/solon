@@ -4704,6 +4704,18 @@
     "careful": "在这里提问可能让您付出代价。请先阅读：",
     "kept": "“我需要”不保存姓名和地址。提供服务会以您选择的资料公开显示。",
     "slow": "操作太多，请几分钟后再试。",
-    "failed": "没有成功，请重试。"
+    "failed": "没有成功，请重试。",
+    "compare": "比较",
+    "compareTitle": "{a}与{b}",
+    "compareLead": "两个城镇的同样事项：官方所说的费用和时间，以及居民的实际经历。",
+    "compareWith": "与{town}比较",
+    "residents": "{count, plural, other {# 位居民说（中位数）：}}",
+    "daysSaid": "{count, plural, other {# 天。}}",
+    "tell": "您花了多少钱？",
+    "cost": "费用（{currency}）",
+    "days": "用了多少天",
+    "send": "发送",
+    "thanks": "已记录，谢谢。",
+    "emptyTakesBack": "两项留空发送即可撤回。"
   }
 }

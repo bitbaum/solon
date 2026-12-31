@@ -18,6 +18,8 @@ interface TownBase {
 /** Its name and its place in the atlas are its government's. */
 export interface GovernedTown extends TownBase {
   government: string;
+  /** What residents there pay in (ISO 4217). */
+  currency: string;
 }
 export interface SharedTown extends TownBase {
   /** The key of its entry in `serving.ts`. */
@@ -27,8 +29,8 @@ export interface SharedTown extends TownBase {
 export type Town = GovernedTown | SharedTown;
 
 export const TOWNS: readonly Town[] = [
-  { slug: "zurich", government: "zurich", photo: ["bfs_municipality:261"] },
-  { slug: "vaduz", government: "vaduz", photo: ["world:liechtenstein"] },
+  { slug: "zurich", government: "zurich", currency: "CHF", photo: ["bfs_municipality:261"] },
+  { slug: "vaduz", government: "vaduz", currency: "CHF", photo: ["world:liechtenstein"] },
   {
     slug: "yalta",
     serving: "crimea",

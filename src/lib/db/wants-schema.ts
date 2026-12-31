@@ -6,7 +6,7 @@
  * carries the public profile it was made under.
  */
 import { sql } from "drizzle-orm";
-import { check, date, pgTable, primaryKey, text } from "drizzle-orm/pg-core";
+import { check, date, integer, pgTable, primaryKey, text } from "drizzle-orm/pg-core";
 
 export const wants = pgTable(
   "wants",
@@ -20,5 +20,30 @@ export const wants = pgTable(
   (t) => [
     primaryKey({ columns: [t.town, t.want, t.kind, t.who] }),
     check("wants_kind_check", sql`${t.kind} IN ('need', 'offer')`),
+  ],
+);
+
+/**
+ * What residents say a want cost them and how long it took, as two numbers: nothing typed. One row a
+ * device for each want of a town, so it counts once and can be changed or taken back.
+ */
+export const wantReports = pgTable(
+  "want_reports",
+  {
+    town: text("town").notNull(),
+    want: text("want").notNull(),
+    who: text("who").notNull(),
+    /** In whole units of the town's currency; null where they did not say. */
+    cost: integer("cost"),
+    days: integer("days"),
+    saidOn: date("said_on", { mode: "string" }).notNull(),
+  },
+  (t) => [
+    primaryKey({ columns: [t.town, t.want, t.who] }),
+    check("want_reports_said_check", sql`${t.cost} IS NOT NULL OR ${t.days} IS NOT NULL`),
+    check(
+      "want_reports_range_check",
+      sql`coalesce(${t.cost}, 0) >= 0 AND coalesce(${t.days}, 0) >= 0`,
+    ),
   ],
 );

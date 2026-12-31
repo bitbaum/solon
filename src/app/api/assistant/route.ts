@@ -2,7 +2,7 @@ import { complete, NoVisionLinkError } from "@bitbaum/ai-kit";
 import { sseResponse } from "@bitbaum/ai-kit/sse";
 import { getTranslations } from "next-intl/server";
 import { z } from "zod";
-import { locales } from "@/i18n/routing";
+import { locales, type Locale } from "@/i18n/routing";
 import { ABOUT, conversation, instructions } from "@/lib/assistant/answer";
 import type { AssistantEvent } from "@/lib/assistant/events";
 import {
@@ -24,6 +24,7 @@ import {
 import { PAGE_TEXT_CHARS, textPieces, type KnownSource } from "@/lib/assistant/page";
 import { pageSources, siteHref } from "@/lib/assistant/page-facts";
 import { readPictures } from "@/lib/assistant/pictures";
+import { compareSources, townsNamed } from "@/lib/assistant/compare";
 import { matterAsked, servingAnswer, servingAt, servingSources } from "@/lib/assistant/serving";
 import { assistantTools, changeRoutes, nearest } from "@/lib/assistant/tools";
 import { selfOriginOf } from "@/lib/auth/actor";
@@ -38,7 +39,8 @@ import { firstToAnswer } from "@/lib/chat/first-to-answer";
 import { chainFor, modelChoiceFields } from "@/lib/chat/model-choice";
 import { checkAssistantRequest, clientIp, toHeaders } from "@/lib/chat/rate-limit";
 import { placesConfig } from "@/lib/config/places";
-import { townOf } from "@/lib/config/places/towns";
+import { townOf, townOfGovernment, type Town } from "@/lib/config/places/towns";
+import { reportsIn } from "@/lib/wants/reports";
 import { db } from "@/lib/db/client";
 import { withDeadline } from "@/lib/law/ask/guard";
 import { gather, writeReport } from "@/lib/statistics/research";
@@ -74,6 +76,12 @@ const Body = z.object({
   locale: z.enum(locales).default("en"),
   ...modelChoiceFields,
 });
+
+/** The two towns side by side, with what residents said where the database answers. */
+async function comparison(towns: [Town, Town], question: string, locale: Locale) {
+  const [a, b] = await Promise.all(towns.map((t) => reportsIn(db, t.slug).catch(() => ({}))));
+  return compareSources(towns, question, locale, [a!, b!]);
+}
 
 /** Whether a look-up asked for this dealing by its id. */
 const names = (args: Record<string, unknown>, href = ""): boolean =>
@@ -123,6 +131,8 @@ export async function POST(req: Request) {
   const danger = government ? urgent(question, locale, government) : [];
   const onMainPage =
     at !== null && (page.path === placePath(at) || townOf(page.path.slice(1)) !== null);
+  /** Two towns named, or one beside the reader's own: they are set side by side. */
+  const towns = townsNamed(question, townOfGovernment(government?.id ?? ""));
   /** Who helps beside the authorities, where the reader's words ask for it. */
   const help = here ? helpCards(question, locale, here) : [];
   const pictures = attachments.flatMap((a) => (a.kind === "image" ? [a] : []));
@@ -135,7 +145,7 @@ export async function POST(req: Request) {
           /** What the reader's own words name; a letter they sent says more than they do. */
           const named = here ? likelyDealings(question, locale, here) : [];
           // Someone who wants to die, or is being hurt, does not wait for a model.
-          if (inCrisis(question) || (onPage && !attachments.length)) {
+          if (inCrisis(question) || (onPage && !attachments.length && !towns)) {
             const written = danger.length ? writtenOut([...danger, ...named], locale, []) : null;
             if (written) {
               emit({ type: "help", ...written });
@@ -166,7 +176,9 @@ export async function POST(req: Request) {
           }
           // Something one message settles: it is written for them, and no answer to read comes first.
           const ready =
-            government && !attachments.length ? readySaid(question, government, locale) : null;
+            government && !attachments.length && !towns
+              ? readySaid(question, government, locale)
+              : null;
           if (ready && !danger.length) {
             const cards = writtenOut(named, locale, permitsIn(asked))?.cards ?? [];
             emit({ type: "help", text: ready.does, cards, ready });
@@ -181,7 +193,7 @@ export async function POST(req: Request) {
           }
           // A need said plainly has its answer on the page of who helps: nobody hungry waits for a model.
           const needed =
-            here && !attachments.length && messages.length === 1
+            here && !attachments.length && !towns && messages.length === 1
               ? needAnswered(question, named, locale, here)
               : null;
           if (needed) {
@@ -246,6 +258,7 @@ export async function POST(req: Request) {
               text: `${title}: ${text}`,
               href: siteHref(url),
             })),
+            ...(towns ? await comparison(towns, question, locale) : []),
             ABOUT,
             // The official ways to change the law of a place the question names: in hand from the
             // start, so the answer does not hang on a model thinking to look.
@@ -306,7 +319,8 @@ export async function POST(req: Request) {
               if (!all.some((x) => x.text === s.text)) all.push({ ...s, id: `F${all.length + 1}` });
             return all;
           };
-          if (onPage) {
+          // A comparison has its sources in hand; the dealings of one town would crowd them out.
+          if (onPage && !towns) {
             const found = withMore(run.sources, named);
             run =
               found.length > known.length || !onMainPage

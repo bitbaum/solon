@@ -10,6 +10,7 @@ import WithoutOffice from "@/components/site/without-office";
 import { Link } from "@/i18n/navigation";
 import { toLocale } from "@/i18n/routing";
 import { servingByKey } from "@/lib/config/places/serving";
+import { COMPARED, townName } from "@/lib/wants/compare";
 import { townHref, townOf, TOWNS } from "@/lib/config/places/towns";
 import { textIn } from "@/lib/config/services/types";
 import { PHOTOS } from "@/lib/content/photos";
@@ -65,9 +66,10 @@ export default async function TownPage({ params }: { params: Params }) {
   // Any other word: the same page as every address nobody uses.
   if (!at) notFound();
   const { town, government, serving, name } = at;
-  const [t, tp] = await Promise.all([
+  const [t, tp, tw] = await Promise.all([
     getTranslations({ locale, namespace: "Start" }),
     getTranslations({ locale, namespace: "Places" }),
+    getTranslations({ locale, namespace: "Wants" }),
   ]);
   const photo = placePhoto(town.photo);
   return (
@@ -102,6 +104,20 @@ export default async function TownPage({ params }: { params: Params }) {
       {serving && (
         <div className="section-shell py-section">
           <BothSides serving={serving} locale={locale} t={tp} />
+        </div>
+      )}
+
+      {government && (
+        <div className="section-shell pt-section">
+          <ul className="flex flex-wrap gap-3">
+            {COMPARED.filter((other) => other.slug !== town.slug).map((other) => (
+              <li key={other.slug}>
+                <Link href={`/${town.slug}/vs/${other.slug}`} className="btn-secondary min-h-12">
+                  {tw("compareWith", { town: townName(other, locale) })}
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
       )}
 
