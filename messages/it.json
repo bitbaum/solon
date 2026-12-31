@@ -2429,6 +2429,7 @@
       "chainLink": "Leggi la catena",
       "routeShare": "Firme pari al {percent}% (base: {of}); firmano: {who}",
       "routeAlsoBy": "Possono avviarla anche, senza firme: {who}",
+      "routeBodies": "Sui loro siti:",
       "realHere": "Che cosa serve qui perché diventi realtà",
       "caseRoutes": "Se avete ricevuto voi stessi una multa",
       "caseRoutesIntro": "Queste vie non cambiano la legge. Servono a una persona per contestare una multa inflitta in base a essa.",
@@ -4978,6 +4979,27 @@
       "noPairs": "La fonte non indica coppie di luoghi per il {year}.",
       "loading": "Caricamento del {year}"
     }
+  },
+  "Bodies": {
+    "title": "Chi decide qui",
+    "lead": "{place}: i suoi organi, ciascuno con il nome che si dà, con il proprio sito.",
+    "kind": {
+      "legislature": "Organo legislativo",
+      "head_of_state": "Capo dello Stato",
+      "government": "Governo",
+      "court": "Tribunali",
+      "electoral_body": "Organo elettorale",
+      "statistics_office": "Ufficio di statistica",
+      "other": "Altro organo"
+    },
+    "website": "Sito: {host}",
+    "members": "I suoi membri, sul suo sito",
+    "publishes": "Che cosa pubblica",
+    "own": "Ogni nome è quello che l’organo si dà, e ogni link porta al suo sito. {brand} non elenca persone: chi fa parte di un organo è scritto sulla sua pagina.",
+    "read": "Indirizzi aperti il {date}.",
+    "readBetween": "Indirizzi aperti tra il {from} e il {to}.",
+    "none": "Per {place} non è ancora registrato alcun organo. Significa che nessuno ha letto i loro siti per {brand}, non che il luogo non ne abbia.",
+    "noneForward": "Conosce il sito ufficiale di un organo di qui? Lo invii e verrà letto e aggiunto:"
   },
   "Reform": {
     "label": "Riforma",

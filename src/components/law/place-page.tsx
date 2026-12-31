@@ -15,6 +15,8 @@ import { listProgrammes } from "@/lib/law/programme/store";
 import { authorityOf } from "@/lib/law/places";
 import type { LawTranslator } from "./coverage-report";
 import PlaceTrail from "./place-trail";
+import PlaceBodies from "@/components/places/place-bodies";
+import { bodiesOfAuthority } from "@/lib/config/bodies";
 import { authorityName, readerAuthorityNames } from "@/lib/law/authority-names";
 
 interface PlacePageProps {
@@ -52,6 +54,10 @@ export default async function PlacePage({
     ? await listProgrammes(db, { authority, limit: 20 }).catch(() => [])
     : [];
   const reform = await getTranslations("Reform.list");
+  // Who decides here: null for an authority that speaks for no single place.
+  const bodies = bodiesOfAuthority(authority);
+  const bodiesText = await getTranslations("Bodies");
+  const locale = await getLocale();
   const href = (n: number) =>
     `/law/place/${authority}?${new URLSearchParams({ ...(title ? { q: title } : {}), page: String(n) })}`;
   return (
@@ -138,6 +144,10 @@ export default async function PlacePage({
             </nav>
           )}
         </section>
+
+        {bodies && (
+          <PlaceBodies place={name} bodies={bodies} locale={locale} t={bodiesText} sayWhenNone />
+        )}
 
         {adoptions.length > 0 && (
           <section className="space-y-3" aria-labelledby="modelled">

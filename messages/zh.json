@@ -2429,6 +2429,7 @@
       "chainLink": "查看哈希链",
       "routeShare": "签名须达到{of}的 {percent}%；签名人：{who}",
       "routeAlsoBy": "无须签名，也可由以下提出：{who}",
+      "routeBodies": "见其各自的网站：",
       "realHere": "在这里要使它成为现实需要什么",
       "caseRoutes": "如果您本人被罚款",
       "caseRoutesIntro": "这些途径不会改变法律，而是让个人对依据该法律作出的罚款提出异议。",
@@ -4978,6 +4979,27 @@
       "noPairs": "来源未给出 {year} 年的地点配对数据。",
       "loading": "正在载入 {year} 年"
     }
+  },
+  "Bodies": {
+    "title": "这里由谁决定",
+    "lead": "{place}的机构，各按其自己使用的名称列出，并附其自己的网站。",
+    "kind": {
+      "legislature": "立法机关",
+      "head_of_state": "国家元首",
+      "government": "政府",
+      "court": "法院",
+      "electoral_body": "选举机构",
+      "statistics_office": "统计机构",
+      "other": "其他机构"
+    },
+    "website": "网站：{host}",
+    "members": "其成员，见其自己的网站",
+    "publishes": "其发布的内容",
+    "own": "每个名称均为该机构自己使用的名称，每个链接都通向该机构自己的网站。{brand}不列出人员：机构的成员见其自己的页面。",
+    "read": "各地址于 {date} 打开。",
+    "readBetween": "各地址于 {from} 至 {to} 之间打开。",
+    "none": "尚未记录{place}的机构。这表示还没有人为{brand}读过它们的网站，而不是该地没有机构。",
+    "noneForward": "知道这里某个机构的官方网站吗？请发给我们，我们会阅读并添加："
   },
   "Reform": {
     "label": "改革",

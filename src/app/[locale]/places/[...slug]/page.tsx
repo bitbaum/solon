@@ -20,6 +20,8 @@ import PlaceFunds from "@/components/places/place-funds";
 import PlaceTasksList from "@/components/places/place-tasks";
 import { administrationFor, tasksFor } from "@/lib/config/services";
 import PlaceAdministrationList from "@/components/places/place-administration";
+import PlaceBodies from "@/components/places/place-bodies";
+import { bodiesOfPlace } from "@/lib/config/bodies";
 import { loadChainFunds, loadPlaceSplit } from "@/lib/places/place-fund";
 import { loadPlaceGroups, placeForGroup } from "@/lib/places/groups";
 import WorldRegionPage from "@/components/places/world-region-page";
@@ -280,6 +282,14 @@ export default async function PlacePage({ params }: { params: Params }) {
             </>
           ) : null;
         })()}
+        bodies={
+          <PlaceBodies
+            place={view.name}
+            bodies={bodiesOfPlace(view.refs)}
+            locale={locale}
+            t={await getTranslations({ locale, namespace: "Bodies" })}
+          />
+        }
         administration={(() => {
           const admin = administrationFor(view.canonicalPath);
           return admin ? (

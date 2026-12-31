@@ -736,7 +736,7 @@ export const LILEX = {
   key: "lilex",
   authority: "li",
   publisher: "Rechtsdienst der Regierung des Fürstentums Liechtenstein (Lilex)",
-  homepage: "https://www.gesetze.li",
+  homepage: LI_SYSTEMATIC_REGISTER.homepage,
   page: "https://www.gesetze.li/konso/html/",
   licenceSpdx: "LicenseRef-li-official-act",
   locale: "de",

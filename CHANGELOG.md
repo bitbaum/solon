@@ -6,6 +6,13 @@ one to read for the detail. Fixes get the same weight as features.
 
 ## 2026-12-31
 
+- **Who decides here:** a place's page and its law page now list the place's bodies, one row each and every row
+  the same: what kind of body it is, what it calls itself, its own website, the page where it lists its own members,
+  and where it publishes what it decides. To begin with: South Ossetia (Parliament, President, Government, statistics
+  office) and Liechtenstein (Landtag, Government, courts, Office of Statistics); every address was opened on the day
+  shown. Solon lists no people: who sits in a body is on the body's own page. Each name is the body's own. An
+  official route now links the bodies it names to their sites. A place with no bodies recorded says so on its law
+  page and gives the address to send one to. Design: `docs/design/2026-12-bodies.md`. {#bodies}
 - **One hierarchy of places, under the pages:** which government sits above which, what a place's level is called
   and which countries are members of a union were each written down in more than one part of Solon. They are now
   stated once, in the places, and the law and the dealings read them from there; a check fails when a second copy

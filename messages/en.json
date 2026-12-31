@@ -2429,6 +2429,7 @@
       "chainLink": "Read the chain",
       "routeShare": "Signatures from {who} equal to {percent}% of {of}",
       "routeAlsoBy": "Also started by {who}, without signatures",
+      "routeBodies": "On their own sites:",
       "realHere": "What it takes to make this real here",
       "caseRoutes": "If you were fined yourself",
       "caseRoutesIntro": "These do not change the law. They are how one person contests a fine given under it.",
@@ -4978,6 +4979,27 @@
       "noPairs": "The source states no pairs of places for {year}.",
       "loading": "Loading {year}"
     }
+  },
+  "Bodies": {
+    "title": "Who decides here",
+    "lead": "The bodies of {place}, each under the name it gives itself, with its own website.",
+    "kind": {
+      "legislature": "Legislature",
+      "head_of_state": "Head of state",
+      "government": "Government",
+      "court": "Courts",
+      "electoral_body": "Electoral body",
+      "statistics_office": "Statistics office",
+      "other": "Other body"
+    },
+    "website": "Website: {host}",
+    "members": "Its members, on its own site",
+    "publishes": "What it publishes",
+    "own": "Each name is the body’s own, and every link goes to the body’s own site. {brand} lists no people: who sits in a body is on its own page.",
+    "read": "Addresses opened on {date}.",
+    "readBetween": "Addresses opened between {from} and {to}.",
+    "none": "No bodies are recorded for {place} yet. That means nobody has read their sites for {brand}, not that the place has none.",
+    "noneForward": "Know the official website of a body here? Send it and it is read and added:"
   },
   "Reform": {
     "label": "Reform",
