@@ -4434,7 +4434,7 @@
       "readOn": "Read on {date}.",
       "paper": {
         "title": "Write the certificate",
-        "promise": "Solon writes the paper from what you type and gives no legal advice. You sign it and send it yourself. Nothing you type leaves your device.",
+        "promise": "{brand} writes the paper from what you type and gives no legal advice. You sign it and send it yourself. Nothing you type leaves your device.",
         "name": "Company name",
         "agent": "Registered agent in Delaware: name",
         "agentAddress": "Registered agent: full address in Delaware",

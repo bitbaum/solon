@@ -4434,7 +4434,7 @@
       "readOn": "Lu le {date}.",
       "paper": {
         "title": "Rédiger le certificat",
-        "promise": "Solon rédige le document à partir de ce que vous tapez et ne donne pas de conseil juridique. Vous le signez et l’envoyez vous-même. Rien de ce que vous tapez ne quitte votre appareil.",
+        "promise": "{brand} rédige le document à partir de ce que vous tapez et ne donne pas de conseil juridique. Vous le signez et l’envoyez vous-même. Rien de ce que vous tapez ne quitte votre appareil.",
         "name": "Nom de la société",
         "agent": "Agent enregistré au Delaware : nom",
         "agentAddress": "Agent enregistré : adresse complète au Delaware",

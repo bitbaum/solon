@@ -4434,7 +4434,7 @@
       "readOn": "Gelesen am {date}.",
       "paper": {
         "title": "Die Urkunde schreiben",
-        "promise": "Solon schreibt das Papier aus Ihren Angaben und gibt keine Rechtsberatung. Sie unterschreiben und schicken es selbst. Nichts, was Sie tippen, verlässt Ihr Gerät.",
+        "promise": "{brand} schreibt das Papier aus Ihren Angaben und gibt keine Rechtsberatung. Sie unterschreiben und schicken es selbst. Nichts, was Sie tippen, verlässt Ihr Gerät.",
         "name": "Name der Firma",
         "agent": "Registrierter Vertreter in Delaware: Name",
         "agentAddress": "Registrierter Vertreter: volle Adresse in Delaware",

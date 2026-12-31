@@ -3,6 +3,7 @@
 
 import { useState } from "react";
 import { useTranslations } from "next-intl";
+import { brand } from "@/lib/brand/brand";
 import type { CertificateKind } from "@/lib/config/services/move";
 import {
   certificate,
@@ -53,7 +54,7 @@ export default function CertificateMaker({ kind }: { kind: CertificateKind }) {
         void make();
       }}
     >
-      <p className="text-fg-primary">{t("promise")}</p>
+      <p className="text-fg-primary">{t("promise", { brand: brand.name })}</p>
       {FIELDS[kind].map((field) => (
         <label key={field} className="flex flex-col gap-1 text-base text-fg-primary">
           {label(field)}

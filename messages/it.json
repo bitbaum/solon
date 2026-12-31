@@ -4434,7 +4434,7 @@
       "readOn": "Letto il {date}.",
       "paper": {
         "title": "Scrivere il certificato",
-        "promise": "Solon scrive il documento da ciò che digita e non dà consulenza legale. Lo firma e lo invia lei. Nulla di ciò che digita lascia il suo dispositivo.",
+        "promise": "{brand} scrive il documento da ciò che digita e non dà consulenza legale. Lo firma e lo invia lei. Nulla di ciò che digita lascia il suo dispositivo.",
         "name": "Nome della società",
         "agent": "Agente registrato in Delaware: nome",
         "agentAddress": "Agente registrato: indirizzo completo in Delaware",
