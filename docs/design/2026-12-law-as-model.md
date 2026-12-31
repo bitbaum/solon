@@ -124,8 +124,9 @@ One action on an act's page leads to a place picker; the place resolves to the
 nearest authority that makes law there, and the page says so when that is not the
 place picked. The start screen says in one sentence what is being taken and how many
 provisions name things of the model's; signing in keeps the address. The draft page
-is one sentence of standing, then the open questions **one at a time** (other words,
-remove, keep), then what the draft still names, the redline against the model, what
+is one sentence of standing ("N changes from the model. M names still open."), then
+the names the draft still carries, each decided once (below), then the redline
+against the model, what
 it would stand beside in the target's law, the target's official route, and support.
 For a place more than one side claims, the page shows, before the route, what taking
 part may cost a person there, from the same sourced content the place's own page uses
@@ -133,6 +134,51 @@ part may cost a person there, from the same sourced content the place's own page
 
 Solon never says a draft is law. Counts say what they count. No draft is ranked or
 called better than another.
+
+### Decide once per name
+
+A constitution names its parliament in dozens of provisions; asking about each
+provision in turn is not easy. The author's main way is the list of names: one name,
+what the target has for it (from its vocabulary, or "nothing is recorded"), and three
+choices for every provision that carries it: other words everywhere (the target's own
+word is offered where it has one in the draft's language, and the person may write
+another), remove these provisions, or keep the name. The count is shown before
+anything is applied.
+
+`src/lib/law/adopt/terms.ts` is the pure part. `replaceTerm` gives the new text of
+every provision that carries the name; `changesFrom` turns the decisions into the
+next revision's changes, **one per provision** however many names were replaced in
+it, because each replacement is made in the text as it reads after the one before.
+Nothing is saved until the person saves: every changed provision is shown as a redline
+against the model, can be edited by hand and can be put back.
+
+Only the words are replaced. An ending or the rest of a compound stays as written
+(`Landtages` becomes the new word with `es`), and no article or adjective around the
+word is touched, because whether the sentence still agrees is not something this can
+know. Every provision where the name stood in another form than the plain one says
+"check the wording" and names the form. The provisions one at a time are still there
+as the second way.
+
+### The reader's language
+
+A draft is written in the model's language, and what people support is that text. A
+reader in another language is told which language the draft is in, and can ask for
+its changes in their own. This uses the law's own translation path and nothing else
+(`src/lib/law/translate.ts`, the `text_translations` cache keyed by the hash of the
+words, free models only, the `translate` rate limit, the pause after a refusal, no
+request without a person's tap, nothing for a crawler). No table or column was added.
+
+- A provision the draft leaves as the model has it has the model's hash: it is
+  translated wherever the model act's own page was, and the draft links there.
+- A provision the draft rewrites has new words. `POST
+  /api/v1/law/adoptions/<id>/translate` reads those words on the server and
+  translates the ones not yet held, 24 passages a request; each is then held for every
+  reader. They are shown under the redline, marked as a machine translation, with the
+  original above and one tap back to the original alone.
+
+What is missing: translations exist only for pages a reader has asked for, so a model
+act nobody has opened in a language is not yet held in it; and the names list and the
+author's editing are in the draft's language only.
 
 ## 5. A new model law or a new target is content only
 
@@ -169,8 +215,9 @@ part of this.
 - **One sentence that drafts changes across several laws.** That needs a grouping of
   proposals (several amendments and drafts supported as one), which does not exist:
   support binds to one revision of one amendment.
-- **Translation of a draft** into the target's language, and a provision-by-provision
-  view beside the target's own act. The page links the target's law and names the act
+- **A draft written in the target's language** (the draft stays in the model's;
+  readers get a marked machine translation of its changes), and a
+  provision-by-provision view beside the target's own act. The page links the target's law and names the act
   the draft would replace.
 - **Misfits of meaning** (a procedure the target has no body for, a reference to
   another act of the model's by number). The `act` kind names another law by its

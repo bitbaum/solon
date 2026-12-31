@@ -21,7 +21,7 @@ import {
   type FileInput,
 } from "@/lib/law/amend/store";
 import type { AmendedProvision } from "@/lib/law/amend/changes";
-import { findMisfits, type DraftProvision, type MisfitReport } from "./misfits";
+import { findMisfits, type DraftProvision, type MisfitReport, type Vocabulary } from "./misfits";
 import { loadVocabulary } from "./vocabulary";
 
 type Reader = Pick<Database, "select">;
@@ -42,6 +42,15 @@ export function draftText(amended: readonly AmendedProvision[]): DraftProvision[
   );
 }
 
+/** The two authorities' names in the language of a text: what the check reads. */
+export async function vocabulariesFor(lang: string, modelAuthority: string, forAuthority: string) {
+  const [model, target] = await Promise.all([
+    loadVocabulary(modelAuthority, lang),
+    loadVocabulary(forAuthority, lang),
+  ]);
+  return { model, target };
+}
+
 /** What a text of the model's still names that the target does not have, in the text's language. */
 export async function misfitsOf(
   provisions: readonly DraftProvision[],
@@ -49,17 +58,19 @@ export async function misfitsOf(
   modelAuthority: string,
   forAuthority: string,
 ): Promise<MisfitReport> {
-  const [model, target] = await Promise.all([
-    loadVocabulary(modelAuthority, lang),
-    loadVocabulary(forAuthority, lang),
-  ]);
-  return findMisfits({ provisions, lang, model, target });
+  return findMisfits({
+    provisions,
+    lang,
+    ...(await vocabulariesFor(lang, modelAuthority, forAuthority)),
+  });
 }
 
 export interface AdoptionView extends AmendmentView {
   adoptedFor: { authority: string; replaces: string | null };
   /** The names the latest revision's text still carries; derived now, never stored. */
   misfits: MisfitReport;
+  /** What the names were read with, so a page can read a text again as a person changes it. */
+  vocabulary: { model: Vocabulary | null; target: Vocabulary | null };
 }
 
 /** One draft with everything an amendment has, and its misfits. Null for an ordinary amendment. */
@@ -67,15 +78,16 @@ export async function loadAdoption(db: Reader, id: string): Promise<AdoptionView
   const amendment = await loadAmendment(db, id);
   if (!amendment?.adoptedFor) return null;
   const lang = amendment.revisions.at(-1)!.lang;
+  const vocabulary = await vocabulariesFor(
+    lang,
+    amendment.authority,
+    amendment.adoptedFor.authority,
+  );
   return {
     ...amendment,
     adoptedFor: amendment.adoptedFor,
-    misfits: await misfitsOf(
-      draftText(amendment.amended),
-      lang,
-      amendment.authority,
-      amendment.adoptedFor.authority,
-    ),
+    misfits: findMisfits({ provisions: draftText(amendment.amended), lang, ...vocabulary }),
+    vocabulary,
   };
 }
 

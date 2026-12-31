@@ -14,5 +14,6 @@ export async function GET(_req: Request, ctx: { params: Promise<{ id: string }> 
   const { id } = await ctx.params;
   const adoption = await loadAdoption(db, id);
   if (!adoption) return NextResponse.json({ error: "no such draft" }, { status: 404 });
-  return NextResponse.json({ adoption });
+  // The vocabularies the names were read with are the page's working data, not part of the answer.
+  return NextResponse.json({ adoption: { ...adoption, vocabulary: undefined } });
 }

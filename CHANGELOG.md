@@ -7,8 +7,9 @@ one to read for the detail. Fixes get the same weight as features.
 ## 2026-12-31
 
 - **Use a law as a model for another place:** on any law Solon holds, one button takes its text word for word and
-  proposes it for the place you choose. Solon shows, one at a time, what the text names that the other place may not
-  have, and you replace, remove or keep each. The draft shows every change from the model, the official way to change
+  proposes it for the place you choose. Solon lists what the text names that the other place may not
+  have, and you decide once per name: other words everywhere, remove, or keep. Readers in another language can have
+  the changes machine-translated. The draft shows every change from the model, the official way to change
   the law there, and who supports it; anybody can make their own variant. First example: Liechtenstein's constitution
   for South Ossetia, in German. It is a draft people propose, never law. {#law-as-model}
 - **Who is moving where, for every place that has the figures:** the page is now one sentence for the year you choose,

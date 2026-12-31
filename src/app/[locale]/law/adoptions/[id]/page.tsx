@@ -4,6 +4,7 @@ import { Link } from "@/i18n/navigation";
 import { toLocale } from "@/i18n/routing";
 import AdoptionVariant from "@/components/law/adoption-variant";
 import AdoptionWorkbench, { type OpenQuestion } from "@/components/law/adoption-workbench";
+import TranslationLoader from "@/components/law/translation-loader";
 import OfficialRoutes from "@/components/law/official-routes";
 import Redline from "@/components/law/redline";
 import SupportButton from "@/components/law/support-button";
@@ -16,6 +17,7 @@ import { textIn } from "@/lib/config/services/types";
 import { db } from "@/lib/db/client";
 import { holdsLawOf, loadAdoption } from "@/lib/law/adopt/store";
 import { careFor } from "@/lib/law/adopt/target";
+import { draftTranslation } from "@/lib/law/adopt/translation";
 import { redline, type AmendedProvision } from "@/lib/law/amend/changes";
 import { namesOn } from "@/lib/law/amend/pseudonym";
 import { loadRevision, supportsNow } from "@/lib/law/amend/store";
@@ -57,7 +59,16 @@ export async function generateMetadata({ params }: { params: Params }) {
   };
 }
 
-function ChangeCard({ p, label }: { p: AmendedProvision; label: string }) {
+function ChangeCard({
+  p,
+  label,
+  translated,
+}: {
+  p: AmendedProvision;
+  label: string;
+  /** The proposed words in the reader's language, with the line that says a machine made them. */
+  translated?: { text: string; note: string; lang: string };
+}) {
   return (
     <article className="space-y-2 border-t border-subtle pt-5">
       <div className="kicker">{label}</div>
@@ -71,6 +82,12 @@ function ChangeCard({ p, label }: { p: AmendedProvision; label: string }) {
               : redline("", p.text)
         }
       />
+      {translated && (
+        <div className="space-y-1 border-l-2 border-subtle pl-3" lang={translated.lang}>
+          <p className="text-xs text-fg-tertiary">{translated.note}</p>
+          <p className="whitespace-pre-line text-fg-secondary">{translated.text}</p>
+        </div>
+      )}
     </article>
   );
 }
@@ -82,8 +99,15 @@ function ChangeCard({ p, label }: { p: AmendedProvision; label: string }) {
  * model as a redline, the official route of the place it is for, support, and
  * the way to a variant of one's own.
  */
-export default async function AdoptionPage({ params }: { params: Params }) {
+export default async function AdoptionPage({
+  params,
+  searchParams,
+}: {
+  params: Params;
+  searchParams: Promise<{ translated?: string }>;
+}) {
   const { locale: raw, id } = await params;
+  const wantsTranslation = (await searchParams).translated === "1";
   const locale = toLocale(raw);
   setRequestLocale(locale);
   const found = await titles(id, locale);
@@ -119,7 +143,7 @@ export default async function AdoptionPage({ params }: { params: Params }) {
               base: p.status === "replaced" ? p.before.text : p.text,
               text: p.text,
               marks: m.marks.map(({ start, end }) => ({ start, end })),
-              names: m.names.map(({ name, targetCalls }) => ({ name, targetCalls })),
+              names: m.names.map(({ term, name, targetCalls }) => ({ term, name, targetCalls })),
             },
           ];
         })
@@ -133,6 +157,18 @@ export default async function AdoptionPage({ params }: { params: Params }) {
     careFor(db, target),
     holdsLawOf(db, target),
   ]);
+  // The reader's language, when it is not the draft's: the proposed words from the translation cache.
+  const foreign = latest.lang !== locale;
+  const language = (code: string) =>
+    new Intl.DisplayNames([locale], { type: "language" }).of(code) ?? code;
+  const translation =
+    foreign && wantsTranslation ? await draftTranslation(db, adoption.amended, locale) : null;
+  const inReaderLanguage = (p: AmendedProvision) => {
+    const text = p.status === "repealed" ? undefined : translation?.of.get(p.text);
+    return text
+      ? { text, lang: locale, note: t("read.machine", { to: language(locale) }) }
+      : undefined;
+  };
   const day = (iso: string) => format.dateTime(new Date(iso), { dateStyle: "medium" });
   const section = "space-y-4 border-t border-default pt-8";
   const h2 = "headline text-2xl sm:text-3xl";
@@ -158,7 +194,7 @@ export default async function AdoptionPage({ params }: { params: Params }) {
           <p className="text-xl leading-snug text-fg-secondary">
             {t("draft.standing", { changes: changed.length })}{" "}
             {report.checked
-              ? t("draft.open", { open: report.misfits.length, model })
+              ? t("draft.open", { open: report.byTerm.length, model })
               : t("start.notChecked", { model })}
           </p>
           <p className="text-sm text-fg-tertiary">
@@ -185,6 +221,14 @@ export default async function AdoptionPage({ params }: { params: Params }) {
               </>
             )}
           </p>
+          {foreign && (
+            <p className="text-sm text-fg-secondary">
+              {t("read.inLanguage", { language: language(latest.lang) })}{" "}
+              <Link href={`/law/${adoption.actId}`} className="underline">
+                {t("read.model", { to: language(locale) })}
+              </Link>
+            </p>
+          )}
           {adoption.standing.state !== "current" && (
             <p className="border-l-2 border-strong pl-3 text-fg-primary">
               {t("draft.outdated", { model })}
@@ -203,6 +247,9 @@ export default async function AdoptionPage({ params }: { params: Params }) {
               rationale={latest.rationale}
               saved={latest.changes}
               questions={questions}
+              terms={report.checked ? report.byTerm : []}
+              model={adoption.vocabulary.model}
+              target={adoption.vocabulary.target}
               place={place}
             />
           </div>
@@ -232,7 +279,7 @@ export default async function AdoptionPage({ params }: { params: Params }) {
           <p className="text-sm text-fg-tertiary">{t("draft.notLaw", { place })}</p>
         </section>
 
-        {report.checked && (
+        {report.checked && questions.length === 0 && (
           <section className={section} aria-labelledby="still">
             <h2 id="still" className={h2}>
               {t("still.title")}
@@ -270,11 +317,44 @@ export default async function AdoptionPage({ params }: { params: Params }) {
             <p className="text-fg-secondary">{t("changes.none")}</p>
           ) : (
             <>
+              {foreign && (
+                <div className="space-y-3">
+                  {translation && (
+                    <p className="text-sm text-fg-secondary">
+                      {t("read.note", { to: language(locale), from: language(latest.lang) })}
+                    </p>
+                  )}
+                  <Link
+                    href={translation ? here : `${here}?translated=1#changes`}
+                    className="inline-flex min-h-11 items-center text-fg-primary underline"
+                  >
+                    {translation
+                      ? t("read.hide", { from: language(latest.lang) })
+                      : t("read.show", { to: language(locale) })}
+                  </Link>
+                  {translation && !translation.complete && (
+                    <div>
+                      <TranslationLoader
+                        act={adoption.actId}
+                        page={1}
+                        to={locale}
+                        draft={adoption.id}
+                        labels={{
+                          translate: t("read.translate", { to: language(locale) }),
+                          translating: t("read.translating"),
+                          failed: t("read.failed", { from: language(latest.lang) }),
+                        }}
+                      />
+                    </div>
+                  )}
+                </div>
+              )}
               {changed.slice(0, SHOWN).map((p, i) => (
                 <ChangeCard
                   key={`${p.path ?? "new"}-${i}`}
                   p={p}
                   label={ta(p.status as "replaced" | "repealed" | "inserted")}
+                  translated={inReaderLanguage(p)}
                 />
               ))}
               {changed.length > SHOWN && (

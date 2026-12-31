@@ -52,8 +52,12 @@ export interface Misfit {
   provision: string;
   heading: string;
   names: MisfitName[];
-  /** Where in the provision's text the names stand, in order, never overlapping. */
-  marks: { start: number; end: number; term: string }[];
+  /**
+   * Where in the provision's text the names stand, in order, never overlapping.
+   * `stemEnd` is where the recorded form ends and an ending or the rest of a
+   * compound begins; it equals `end` where the word is the form itself.
+   */
+  marks: { start: number; end: number; stemEnd: number; term: string }[];
 }
 
 export type MisfitReport =
@@ -85,9 +89,10 @@ const shown = (form: string) => stemOf(form).stem;
 function finder(form: string): RegExp {
   const { stem, open } = stemOf(form);
   const body = escape(stem.trim()).replace(/\s+/g, "\\s+");
-  if (UNSPACED.test(stem)) return new RegExp(body, "gu");
+  // The form itself is the one group, so a match says where its ending begins.
+  if (UNSPACED.test(stem)) return new RegExp(`(${body})`, "gu");
   return new RegExp(
-    `(?<![\\p{L}\\p{N}])${body}${open ? "[\\p{L}-]*" : ""}(?![\\p{L}\\p{N}])`,
+    `(?<![\\p{L}\\p{N}])(${body})${open ? "[\\p{L}-]*" : ""}(?![\\p{L}\\p{N}])`,
     "giu",
   );
 }
@@ -152,7 +157,7 @@ export function findMisfits(input: {
         const end = start + match[0].length;
         if (marks.some((m) => start < m.end && end > m.start)) continue;
         if (term.concept && atHome.get(term.concept)?.has(match[0].toLowerCase())) continue;
-        marks.push({ start, end, term: term.key });
+        marks.push({ start, end, stemEnd: start + (match[1]?.length ?? 0), term: term.key });
         const name = names.get(term.key) ?? {
           term: term.key,
           kind: term.kind,

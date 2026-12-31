@@ -19,21 +19,24 @@ export default function TranslationLoader({
   page,
   to,
   labels,
+  draft,
 }: {
   act: string;
   page: number;
   to: string;
   labels: { translate: string; translating: string; failed: string };
+  /** A draft made from the act: its proposed words are translated, by its own route. */
+  draft?: string;
 }) {
   const router = useRouter();
   const [state, setState] = useState<"idle" | "working" | "failed">("idle");
 
   function translate() {
     setState("working");
-    fetch("/api/law/translate", {
+    fetch(draft ? `/api/v1/law/adoptions/${draft}/translate` : "/api/law/translate", {
       method: "POST",
       headers: { "content-type": "application/json" },
-      body: JSON.stringify({ act, page, to }),
+      body: JSON.stringify(draft ? { to } : { act, page, to }),
     })
       .then((r) => {
         if (r.ok) router.refresh();
