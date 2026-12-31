@@ -4416,6 +4416,41 @@
         "firm": "Entreprise",
         "office": "Office"
       }
+    },
+    "move": {
+      "changes": "Ce qui change",
+      "stays": "Ce qui reste",
+      "choose": "Que voulez-vous faire ?",
+      "who": "Qui signe ou s’en charge",
+      "fee": "Frais",
+      "deadline": "Délai",
+      "back": "Comment revenir",
+      "direction": "Dans quelle direction va le Delaware",
+      "changed": "Ce qui a changé",
+      "left": "Qui est parti",
+      "stayed": "Qui est resté ou venu",
+      "reasons": "Raisons données",
+      "notChecked": "Non vérifié",
+      "readOn": "Lu le {date}.",
+      "paper": {
+        "title": "Rédiger le certificat",
+        "promise": "{brand} rédige le document à partir de ce que vous tapez et ne donne pas de conseil juridique. Vous le signez et l’envoyez vous-même. Rien de ce que vous tapez ne quitte votre appareil.",
+        "name": "Nom de la société",
+        "agent": "Agent enregistré au Delaware : nom",
+        "agentAddress": "Agent enregistré : adresse complète au Delaware",
+        "shares": "Nombre d’actions",
+        "par": "Valeur nominale d’une action en dollars",
+        "parHint": "Laissez vide pour des actions sans valeur nominale.",
+        "incorporator": "Fondateur (incorporator) : nom",
+        "person": "Personne autorisée qui signe : nom",
+        "signerAddress": "Fondateur : adresse postale",
+        "wordCorporation": "Le nom doit contenir un mot comme Corporation, Company, Incorporated ou Limited.",
+        "wordLlc": "Le nom doit contenir « Limited Liability Company », « L.L.C. » ou « LLC ».",
+        "make": "Créer le PDF",
+        "missing": "Veuillez remplir tous les champs.",
+        "letters": "Le PDF ne peut pas écrire une de ces lettres. Utilisez des lettres latines.",
+        "failed": "Cela n’a pas fonctionné. Réessayez."
+      }
     }
   },
   "Certificates": {
@@ -4719,6 +4754,7 @@
     "emptyTakesBack": "Envoyer les deux champs vides retire votre réponse.",
     "elsewhere": "Ou le faire ailleurs",
     "notRead": "Frais pas encore lus. Voyez la page officielle.",
-    "readOn": "Lu le {date}."
+    "readOn": "Lu le {date}.",
+    "moveSteps": "Étape par étape"
   }
 }

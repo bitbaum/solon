@@ -5,6 +5,7 @@ import { wantsBehind, type Door, type Want } from "@/lib/config/services/doors";
 import { textIn, type TaskText } from "@/lib/config/services/types";
 import { governmentOf } from "@/lib/government/governments";
 import { helpPath, needIn } from "@/lib/government/help";
+import { movePath } from "@/lib/government/governments";
 import { elsewhereFor, officialHref } from "@/lib/government/official";
 
 /** `official`: the authorities' way; `help`: organisations; `among`: people, without an office. */
@@ -28,6 +29,7 @@ export interface ElsewhereView {
     cost: string | null;
     known: string | null;
     links: { label: string; url: string }[];
+    move: string | null;
   }[];
 }
 
@@ -73,6 +75,7 @@ function elsewhereIn(town: Town, want: string, locale: string): ElsewhereView | 
       cost: o.cost ? say(o.cost) : null,
       known: o.known ? say(o.known) : null,
       links: o.links.map((l) => ({ label: say(l.label), url: l.url })),
+      move: o.move ? movePath(government, o.move) : null,
     })),
   };
 }

@@ -6,6 +6,9 @@ one to read for the detail. Fixes get the same weight as features.
 
 ## 2026-12-31
 
+- **Move it to Delaware, step by step:** under Delaware, a button now shows what changes and what stays, each case in
+  order with who signs, what it costs, the deadline and the official page, the way back, and how Delaware has been
+  changing. For a new corporation or LLC, Solon writes the certificate on your own device. {#move-to-delaware}
 - **Register a company somewhere else:** from San Francisco, "Start a business" now shows Delaware, Texas, Nevada
   and Wyoming, what each asks, and what you still owe California and the city. {#elsewhere}
 - **San Francisco**, with California and the United States: its own page, the six buttons, what each thing costs where

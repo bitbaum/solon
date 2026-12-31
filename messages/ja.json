@@ -4416,6 +4416,41 @@
         "firm": "会社",
         "office": "役所"
       }
+    },
+    "move": {
+      "changes": "変わること",
+      "stays": "変わらないこと",
+      "choose": "何をしたいですか？",
+      "who": "署名・手続きをする人",
+      "fee": "手数料",
+      "deadline": "期限",
+      "back": "元に戻す方法",
+      "direction": "デラウェア州はどこへ向かっているか",
+      "changed": "何が変わったか",
+      "left": "離れた企業",
+      "stayed": "残った・来た企業",
+      "reasons": "挙げられた理由",
+      "notChecked": "未確認",
+      "readOn": "{date} に確認。",
+      "paper": {
+        "title": "証明書を作成する",
+        "promise": "{brand} は入力内容から書類を作るだけで、法的助言はしません。署名と送付はご自身で行ってください。入力内容が端末の外に出ることはありません。",
+        "name": "会社名",
+        "agent": "デラウェア州の登録代理人：名称",
+        "agentAddress": "登録代理人：デラウェア州の完全な住所",
+        "shares": "株式数",
+        "par": "1株の額面（ドル）",
+        "parHint": "無額面株式の場合は空欄にします。",
+        "incorporator": "設立者（incorporator）：氏名",
+        "person": "署名する権限者：氏名",
+        "signerAddress": "設立者：郵送先住所",
+        "wordCorporation": "名称には Corporation、Company、Incorporated、Limited などの語が必要です。",
+        "wordLlc": "名称には「Limited Liability Company」「L.L.C.」「LLC」のいずれかが必要です。",
+        "make": "PDF を作成",
+        "missing": "すべての欄を入力してください。",
+        "letters": "PDF で書けない文字があります。ラテン文字を使ってください。",
+        "failed": "うまくいきませんでした。もう一度お試しください。"
+      }
     }
   },
   "Certificates": {
@@ -4719,6 +4754,7 @@
     "emptyTakesBack": "両方を空欄で送ると取り消せます。",
     "elsewhere": "別の場所で手続きする",
     "notRead": "手数料は未確認です。公式ページをご覧ください。",
-    "readOn": "{date} に確認。"
+    "readOn": "{date} に確認。",
+    "moveSteps": "手順を見る"
   }
 }

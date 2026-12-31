@@ -4416,6 +4416,41 @@
         "firm": "公司",
         "office": "机关"
       }
+    },
+    "move": {
+      "changes": "有什么变化",
+      "stays": "什么保持不变",
+      "choose": "您想做什么？",
+      "who": "由谁签署或办理",
+      "fee": "费用",
+      "deadline": "期限",
+      "back": "如何迁回",
+      "direction": "特拉华州在朝哪个方向走",
+      "changed": "发生了哪些变化",
+      "left": "谁离开了",
+      "stayed": "谁留下或迁入",
+      "reasons": "给出的理由",
+      "notChecked": "未核实",
+      "readOn": "阅读于 {date}。",
+      "paper": {
+        "title": "生成证书",
+        "promise": "{brand} 根据您输入的内容生成文件，不提供法律意见。请您自行签署并寄出。您输入的任何内容都不会离开您的设备。",
+        "name": "公司名称",
+        "agent": "特拉华州注册代理人：名称",
+        "agentAddress": "注册代理人：特拉华州完整地址",
+        "shares": "股份数量",
+        "par": "每股面值（美元）",
+        "parHint": "无面值股份请留空。",
+        "incorporator": "发起人（incorporator）：姓名",
+        "person": "签署的授权人：姓名",
+        "signerAddress": "发起人：邮寄地址",
+        "wordCorporation": "名称须含有 Corporation、Company、Incorporated 或 Limited 之类的词。",
+        "wordLlc": "名称须含有“Limited Liability Company”“L.L.C.”或“LLC”。",
+        "make": "生成 PDF",
+        "missing": "请填写所有栏目。",
+        "letters": "PDF 无法写出其中某个字符。请使用拉丁字母。",
+        "failed": "没有成功。请再试一次。"
+      }
     }
   },
   "Certificates": {
@@ -4719,6 +4754,7 @@
     "emptyTakesBack": "两项留空发送即可撤回。",
     "elsewhere": "或者在别处办理",
     "notRead": "费用尚未查阅，请看官方页面。",
-    "readOn": "查阅日期：{date}。"
+    "readOn": "查阅日期：{date}。",
+    "moveSteps": "逐步办理"
   }
 }

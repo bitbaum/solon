@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { kept, wantsStore as store } from "@/lib/wants/device";
 import type { Said } from "@/lib/wants/store";
@@ -19,6 +19,7 @@ const QUIET =
 /** The same thing somewhere else: what stays first, so nobody thinks a move leaves it behind. */
 function Elsewhere({ found }: { found: ElsewhereView }) {
   const t = useTranslations("Wants");
+  const locale = useLocale();
   return (
     <details className="mt-3" data-elsewhere>
       <summary className="min-h-11 cursor-pointer text-fg-primary underline underline-offset-4">
@@ -31,6 +32,11 @@ function Elsewhere({ found }: { found: ElsewhereView }) {
             <h3 className="font-semibold text-fg-primary">{o.place}</h3>
             <p className="text-fg-primary">{o.cost ?? t("notRead")}</p>
             {o.known && <p className="text-sm text-fg-secondary">{o.known}</p>}
+            {o.move && (
+              <Link href={o.move} className="btn-primary my-2 flex min-h-12 w-full text-base">
+                <span lang={locale}>{t("moveSteps")}</span>
+              </Link>
+            )}
             {o.links.map((l) => (
               <a
                 key={l.url}

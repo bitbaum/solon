@@ -4416,6 +4416,41 @@
         "firm": "Firma",
         "office": "Amt"
       }
+    },
+    "move": {
+      "changes": "Was sich ändert",
+      "stays": "Was bleibt",
+      "choose": "Was möchten Sie tun?",
+      "who": "Wer unterschreibt oder erledigt es",
+      "fee": "Gebühr",
+      "deadline": "Frist",
+      "back": "So ziehen Sie zurück",
+      "direction": "Wohin Delaware sich bewegt",
+      "changed": "Was geändert wurde",
+      "left": "Wer wegging",
+      "stayed": "Wer blieb oder kam",
+      "reasons": "Genannte Gründe",
+      "notChecked": "Nicht geprüft",
+      "readOn": "Gelesen am {date}.",
+      "paper": {
+        "title": "Die Urkunde schreiben",
+        "promise": "{brand} schreibt das Papier aus Ihren Angaben und gibt keine Rechtsberatung. Sie unterschreiben und schicken es selbst. Nichts, was Sie tippen, verlässt Ihr Gerät.",
+        "name": "Name der Firma",
+        "agent": "Registrierter Vertreter in Delaware: Name",
+        "agentAddress": "Registrierter Vertreter: volle Adresse in Delaware",
+        "shares": "Anzahl Aktien",
+        "par": "Nennwert einer Aktie in Dollar",
+        "parHint": "Leer lassen für Aktien ohne Nennwert.",
+        "incorporator": "Gründer (Incorporator): Name",
+        "person": "Bevollmächtigte Person, die unterschreibt: Name",
+        "signerAddress": "Gründer: Postadresse",
+        "wordCorporation": "Der Name braucht ein Wort wie Corporation, Company, Incorporated oder Limited.",
+        "wordLlc": "Der Name braucht «Limited Liability Company», «L.L.C.» oder «LLC».",
+        "make": "PDF erstellen",
+        "missing": "Bitte füllen Sie jedes Feld aus.",
+        "letters": "Das PDF kann einen dieser Buchstaben nicht schreiben. Verwenden Sie lateinische Buchstaben.",
+        "failed": "Das hat nicht geklappt. Versuchen Sie es erneut."
+      }
     }
   },
   "Certificates": {
@@ -4719,6 +4754,7 @@
     "emptyTakesBack": "Beide Felder leer senden nimmt Ihre Angabe zurück.",
     "elsewhere": "Oder anderswo erledigen",
     "notRead": "Gebühren noch nicht gelesen. Siehe amtliche Seite.",
-    "readOn": "Gelesen am {date}."
+    "readOn": "Gelesen am {date}.",
+    "moveSteps": "Schritt für Schritt"
   }
 }

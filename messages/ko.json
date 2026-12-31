@@ -4416,6 +4416,41 @@
         "firm": "회사",
         "office": "관청"
       }
+    },
+    "move": {
+      "changes": "달라지는 것",
+      "stays": "그대로인 것",
+      "choose": "무엇을 하시겠습니까?",
+      "who": "서명하거나 처리하는 사람",
+      "fee": "수수료",
+      "deadline": "기한",
+      "back": "되돌아가는 방법",
+      "direction": "델라웨어는 어디로 가고 있나",
+      "changed": "바뀐 것",
+      "left": "떠난 곳",
+      "stayed": "남거나 들어온 곳",
+      "reasons": "밝힌 이유",
+      "notChecked": "확인하지 않음",
+      "readOn": "{date}에 확인함.",
+      "paper": {
+        "title": "증서 작성",
+        "promise": "{brand}은 입력한 내용으로 서류를 작성할 뿐 법률 자문을 하지 않습니다. 서명과 발송은 직접 하십시오. 입력한 내용은 기기 밖으로 나가지 않습니다.",
+        "name": "회사 이름",
+        "agent": "델라웨어 등록 대리인: 이름",
+        "agentAddress": "등록 대리인: 델라웨어 전체 주소",
+        "shares": "주식 수",
+        "par": "1주의 액면가(달러)",
+        "parHint": "무액면 주식은 비워 두십시오.",
+        "incorporator": "발기인(incorporator): 이름",
+        "person": "서명할 권한자: 이름",
+        "signerAddress": "발기인: 우편 주소",
+        "wordCorporation": "이름에 Corporation, Company, Incorporated, Limited 같은 단어가 필요합니다.",
+        "wordLlc": "이름에 “Limited Liability Company”, “L.L.C.” 또는 “LLC”가 필요합니다.",
+        "make": "PDF 만들기",
+        "missing": "모든 칸을 입력하십시오.",
+        "letters": "PDF에 쓸 수 없는 글자가 있습니다. 로마자를 사용하십시오.",
+        "failed": "실패했습니다. 다시 시도하십시오."
+      }
     }
   },
   "Certificates": {
@@ -4719,6 +4754,7 @@
     "emptyTakesBack": "둘 다 비워 보내면 취소됩니다.",
     "elsewhere": "또는 다른 곳에서 하기",
     "notRead": "수수료는 아직 확인하지 않았습니다. 공식 페이지를 보세요.",
-    "readOn": "{date} 확인."
+    "readOn": "{date} 확인.",
+    "moveSteps": "단계별 안내"
   }
 }

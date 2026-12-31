@@ -12,6 +12,8 @@ export interface ElsewhereOption {
   /** Why people choose it, as far as anybody has written it, saying who. */
   known?: TaskText;
   links: readonly TaskLink[];
+  /** The step-by-step move there, where the government states one (./move.ts). */
+  move?: string;
 }
 export interface Elsewhere {
   /** What still applies to somebody who keeps living or working here. */

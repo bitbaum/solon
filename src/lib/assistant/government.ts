@@ -5,6 +5,7 @@
  * rules it answers from are the pages' own (lib/config/services).
  */
 import type { Locale } from "@/i18n/routing";
+import type { Move } from "@/lib/config/services/move";
 import { textIn, type TaskText } from "@/lib/config/services/types";
 import {
   PERMIT_NAMES,
@@ -25,6 +26,8 @@ import {
   governmentAt,
   levelOf,
   lineOf,
+  moveIn,
+  movePath,
   processById,
   processIn,
   processPath,
@@ -172,6 +175,29 @@ export function onlyThePermit(
   });
 }
 
+/** A move's own page as sources: what stays first, then the steps of each case. */
+function moveSources(move: Move, locale: Locale, government: Government): KnownSource[] {
+  const say = (text: TaskText) => textIn(text, locale);
+  const href = movePath(government, move.id);
+  const title = `${say(move.title)} (${placeOf(government)})`;
+  return [
+    ...pieces(title, move.stays.map(say), href),
+    ...[...move.cases, ...move.back].flatMap((c) =>
+      pieces(
+        `${title}, ${move.back.includes(c) ? "moving back: " : ""}${say(c.title)}`,
+        [
+          ...c.alerts.map(say),
+          ...c.steps.map(
+            (s, i) =>
+              `${i + 1}. ${say(s.title)}. Signs or does it: ${say(s.who)} Fee: ${say(s.fee)} Deadline: ${say(s.deadline)}`,
+          ),
+        ],
+        href,
+      ),
+    ),
+  ];
+}
+
 /** Where the dealing answers a want that may be met elsewhere, that too, so it is offered unasked. */
 function elsewhereSources(
   process: Process,
@@ -186,18 +212,24 @@ function elsewhereSources(
   const found = want && elsewhereFor(government, want);
   if (!found) return [];
   const say = (text: TaskText) => textIn(text, locale);
-  return pieces(
-    `${title}, or in another jurisdiction`,
-    [
-      say(found.stays),
-      ...found.options.map((o) =>
-        [`${say(o.place)}:`, o.cost ? say(o.cost) : "fees not read.", o.known ? say(o.known) : ""]
-          .filter(Boolean)
-          .join(" "),
-      ),
-    ],
-    href,
-  );
+  return [
+    ...pieces(
+      `${title}, or in another jurisdiction`,
+      [
+        say(found.stays),
+        ...found.options.map((o) =>
+          [`${say(o.place)}:`, o.cost ? say(o.cost) : "fees not read.", o.known ? say(o.known) : ""]
+            .filter(Boolean)
+            .join(" "),
+        ),
+      ],
+      href,
+    ),
+    ...found.options.flatMap((o) => {
+      const move = o.move ? moveIn(government, o.move) : null;
+      return move ? moveSources(move, locale, government) : [];
+    }),
+  ];
 }
 
 /** One dealing as sources. With permits named, only their rules; else all of them. */
@@ -377,6 +409,10 @@ export function governmentPage(path: string, locale: Locale, asked = ""): KnownS
   if (kind === "help") {
     const need = id ? needIn(government, id) : null;
     return need ? needSources(need, locale, government) : [];
+  }
+  if (kind === "move" && id) {
+    const move = moveIn(government, id);
+    return move ? moveSources(move, locale, government) : [];
   }
   if (kind === "do" && id) {
     const process = processIn(government, id);

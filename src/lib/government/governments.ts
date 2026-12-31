@@ -6,6 +6,7 @@
  */
 import { GOVERNMENTS, type Government } from "@/lib/config/services/governments";
 import type { LifeEvent, PaperKind } from "@/lib/config/services/life-event";
+import type { Move } from "@/lib/config/services/move";
 import type { Process, Topic } from "@/lib/config/services/process";
 import { townOf } from "@/lib/config/places/towns";
 import { textIn } from "@/lib/config/services/types";
@@ -75,6 +76,13 @@ export const eventPath = (government: Government, id: string) =>
 /** The page that writes the papers a kind of business needs. */
 export const papersPath = (government: Government, kind: PaperKind) =>
   `${placePath(government)}/papers/${kind}`;
+/** A move to another jurisdiction, as this place or a level above it states it. */
+export const moveIn = (government: Government, id: string): Move | null =>
+  lineOf(government)
+    .flatMap((level) => level.moves ?? [])
+    .find((m) => m.id === id) ?? null;
+export const movePath = (government: Government, id: string) =>
+  `${placePath(government)}/move/${id}`;
 /** The life events a process is a step of, so a reader sees what else belongs to it. */
 export const eventsWith = (government: Government, id: string): LifeEvent[] =>
   eventsOf(government).filter((e) => e.steps.some((s) => s.process === id));
