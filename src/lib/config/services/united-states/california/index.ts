@@ -8,8 +8,6 @@ import { CALIFORNIA_WANTS } from "./wants";
 export const CALIFORNIA: Government = {
   id: "california",
   path: "united-states/california",
-  level: "state",
-  within: "united-states",
   place: en("California"),
   name: en("State of California"),
   hint: en("For every other city and county in California"),

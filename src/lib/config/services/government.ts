@@ -11,17 +11,18 @@ import type { WantWays } from "./want-ways";
 export interface Government {
   /** Its address: /government/<id>. */
   id: string;
-  /** The place it governs, as the places have it. */
+  /**
+   * The place it governs, as the places have it. Its level is that place's level in its country's
+   * pack, and the government above it is the one whose place this one lies in: both are read from
+   * this path (src/lib/government/governments.ts, place-level.ts) and stated nowhere else.
+   */
   path: string;
-  level: "country" | "canton" | "state" | "city";
   /** False where the atlas has no page for it: its record is then the level above's. */
   atlas?: false;
   /** What most people come for here, where the order of ./demand.ts (a Swiss study) does not fit. */
   most?: readonly string[];
   /** The day its organisations' pages were read, where not HELP_READ_ON (./help.ts). */
   helpReadOn?: string;
-  /** The government above it, whose dealings hold here too. */
-  within?: string;
   /** As its people call the place, and as the level that decides. */
   place: TaskText;
   name: TaskText;

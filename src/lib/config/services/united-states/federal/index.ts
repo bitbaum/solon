@@ -6,7 +6,6 @@ import { UNITED_STATES_WANTS } from "./wants";
 export const UNITED_STATES: Government = {
   id: "united-states",
   path: "united-states",
-  level: "country",
   language: "en",
   place: en("United States"),
   name: en("United States"),

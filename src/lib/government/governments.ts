@@ -19,10 +19,28 @@ export const governmentOf = (id: string): Government | null => governmentById.ge
 /** The place most of the pages were written for first, and the one a question is about unless it says. */
 export const ZURICH = governmentOf("zurich")!;
 
+/** Whether a path of the atlas lies under another: `a/b/c` under `a/b` and under `a`. */
+const liesIn = (path: string, outer: string) => path.startsWith(`${outer}/`);
+
+/**
+ * The government above one, whose dealings hold here too: the nearest whose place this one's lies
+ * in. Read from the places' own paths, so no government names its parent.
+ */
+const above = new Map(
+  GOVERNMENTS.map((g) => [
+    g.id,
+    GOVERNMENTS.filter((o) => liesIn(g.path, o.path))
+      .sort((a, b) => b.path.length - a.path.length)
+      .at(0) ?? null,
+  ]),
+);
+export const aboveOf = (government: Government): Government | null =>
+  above.get(government.id) ?? null;
+
 /** A government and those above it, the nearest first. */
 export function lineOf(government: Government): Government[] {
-  const above = government.within ? governmentOf(government.within) : null;
-  return [government, ...(above ? lineOf(above) : [])];
+  const next = aboveOf(government);
+  return [government, ...(next ? lineOf(next) : [])];
 }
 
 /** The language a place's offices are written to in; English where no level says. */
@@ -56,7 +74,7 @@ export const recordOf = (government: Government): Government =>
 /** The nearest government for a place of the atlas, by its path. */
 export const governmentFor = (path: string | null | undefined): Government | null =>
   (path
-    ? GOVERNMENTS.filter((g) => path === g.path || path.startsWith(`${g.path}/`))
+    ? GOVERNMENTS.filter((g) => path === g.path || liesIn(path, g.path))
         .sort((a, b) => b.path.length - a.path.length)
         .at(0)
     : null) ?? null;
@@ -112,7 +130,8 @@ export function governmentAbout(path: string, question: string): Government | nu
   if (!named || !at)
     return named ?? at ?? (place || townOf(path.split("/")[1] ?? "") ? null : ZURICH);
   const countryOf = (g: Government) => lineOf(g).at(-1);
-  return countryOf(at) === countryOf(named) && at.level !== "country" ? at : named;
+  // "Inside" it: on the page of the country itself, the place the question names is the answer.
+  return countryOf(at) === countryOf(named) && at !== countryOf(at) ? at : named;
 }
 
 /** A process as a row: enough to know it is the right one. Which authority decides is on its page. */
