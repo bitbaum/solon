@@ -551,7 +551,8 @@
     "lede": "All are from Wikimedia Commons, used under the licences below. None shows a Solon customer or implies one.",
     "placesTitle": "The photographs of places",
     "placesLede": "Every country's, territory's and jurisdiction's photograph, from Wikimedia Commons, each under its free licence and shown unchanged. The author and licence are also on the photograph itself.",
-    "placesPages": "Pages of place photographs"
+    "placesPages": "Pages of place photographs",
+    "dataTitle": "Data"
   },
   "Development": {
     "roadmapTitle": "Roadmap — Solon",
@@ -4756,5 +4757,47 @@
     "notRead": "Fees not read yet. See the official page.",
     "readOn": "Read on {date}.",
     "moveSteps": "Step by step"
+  },
+  "Moves": {
+    "cardTitle": "Who is moving where",
+    "cardLead": "Who arrives, who leaves, from and to where, year by year.",
+    "title": "Who is moving where: {place}",
+    "lead": "Who arrives in {place} and who leaves, from and to where, {from} to {to}.",
+    "arrived": "In {year}, {count} people moved to {place}.",
+    "left": "{count} people moved away.",
+    "more": "{count} more arrived than left.",
+    "fewer": "{count} more left than arrived.",
+    "households": "Counted as households (tax returns): {in} arrived, {out} left.",
+    "income": "The arrivals reported {in} of income, those who left {out}.",
+    "flows": "Arriving and leaving",
+    "people": "people",
+    "in": "Arrived",
+    "out": "Left",
+    "net": "Net people",
+    "netSeries": "Arrived minus left",
+    "netIncome": "Net income",
+    "billions": "billion {currency}",
+    "yearLabel": "Year",
+    "numbers": "Show the numbers",
+    "caption": "{place}, {from} to {to}",
+    "from": "Where they came from in {year}",
+    "to": "Where they went in {year}",
+    "back": "{count} went the other way",
+    "came": "{count} came the other way",
+    "all": "{count} more places",
+    "limits": "What these numbers do not show",
+    "source": "Source: {publisher}, read {date}",
+    "break": {
+      "allYear": "From 2012 the files take all returns received in the calendar year (before: up to late September) and also match spouses and dependants, so earlier years do not compare directly.",
+      "matching": "From 2023 the IRS matches returns differently: about 5% more returns are in the data."
+    },
+    "limit": {
+      "filers": "Only people on federal income tax returns are counted. Many people need not file one, so they are missing.",
+      "address": "A move is a changed mailing address between the returns of two filing years, and the year shown is the second. That address may not be where someone lives.",
+      "abroad": "Only moves between the 50 states and the District of Columbia; moves to and from abroad are left out.",
+      "people": "“People” are the exemptions claimed on the returns in older files and the individuals in newer ones: close to a head count, not the same.",
+      "hidden": "Very small flows are withheld to protect taxpayers (since the 2019 figures, under 10 returns). Totals add up the flows that are shown.",
+      "income": "Income is the adjusted gross income on the second year’s return, earned the year before, not adjusted for inflation. It is shown from 1996."
+    }
   }
 }

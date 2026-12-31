@@ -11,7 +11,9 @@ import {
   movePath,
   placePath,
   processPath,
+  whoMovesPath,
 } from "@/lib/government/governments";
+import { movesAt } from "@/lib/config/moves";
 import { helpPath, needsOf } from "@/lib/government/help";
 import { officePath, ZURICH_OFFICES } from "@/lib/government/offices";
 import { SITE } from "@/lib/law/site";
@@ -47,6 +49,7 @@ export default async function sitemap(props: {
         helpPath(g),
         ...needsOf(g).map(({ need }) => helpPath(g, need.id)),
         ...eventsOf(g).map((e) => eventPath(g, e.id)),
+        ...(movesAt(g.path) ? [whoMovesPath(g)] : []),
         ...(g.moves ?? []).map((m) => movePath(g, m.id)),
         // Each dealing once, under the level that decides it.
         ...g.processes.map((p) => processPath(p.id)),

@@ -551,7 +551,8 @@
     "lede": "Toutes proviennent de Wikimedia Commons et sont utilisées sous les licences ci-dessous. Aucune ne montre un client de Solon ni ne le laisse entendre.",
     "placesTitle": "Les photographies des lieux",
     "placesLede": "La photographie de chaque pays, territoire et juridiction, issue de Wikimedia Commons, chacune sous sa licence libre et montrée sans modification. L'auteur et la licence figurent aussi sur la photographie elle-même.",
-    "placesPages": "Pages des photographies de lieux"
+    "placesPages": "Pages des photographies de lieux",
+    "dataTitle": "Données"
   },
   "Development": {
     "roadmapTitle": "Feuille de route — Solon",
@@ -4756,5 +4757,47 @@
     "notRead": "Frais pas encore lus. Voyez la page officielle.",
     "readOn": "Lu le {date}.",
     "moveSteps": "Étape par étape"
+  },
+  "Moves": {
+    "cardTitle": "Qui déménage où",
+    "cardLead": "Qui arrive, qui part, d’où et vers où, année après année.",
+    "title": "Qui déménage où : {place}",
+    "lead": "Qui arrive et qui part ({place}), d’où et vers où, de {from} à {to}.",
+    "arrived": "En {year}, {count} personnes se sont installées : {place}.",
+    "left": "{count} personnes sont parties.",
+    "more": "Il y a eu {count} arrivées de plus que de départs.",
+    "fewer": "Il y a eu {count} départs de plus que d’arrivées.",
+    "households": "En ménages (déclarations d’impôt) : {in} arrivés, {out} partis.",
+    "income": "Les arrivants ont déclaré {in} de revenu, les partants {out}.",
+    "flows": "Arrivées et départs",
+    "people": "personnes",
+    "in": "Arrivées",
+    "out": "Départs",
+    "net": "Solde des personnes",
+    "netSeries": "Arrivées moins départs",
+    "netIncome": "Solde des revenus",
+    "billions": "milliards {currency}",
+    "yearLabel": "Année",
+    "numbers": "Afficher les chiffres",
+    "caption": "{place}, de {from} à {to}",
+    "from": "D’où ils venaient en {year}",
+    "to": "Où ils sont allés en {year}",
+    "back": "{count} dans l’autre sens",
+    "came": "{count} venus dans l’autre sens",
+    "all": "{count} autres lieux",
+    "limits": "Ce que ces chiffres ne montrent pas",
+    "source": "Source : {publisher}, lue le {date}",
+    "break": {
+      "allYear": "Depuis 2012, les fichiers prennent toutes les déclarations reçues dans l’année civile (avant : jusqu’à fin septembre) et apparient aussi conjoints et personnes à charge : les années antérieures ne se comparent pas directement.",
+      "matching": "Depuis 2023, l’IRS apparie les déclarations autrement : environ 5 % de déclarations en plus."
+    },
+    "limit": {
+      "filers": "Seules les personnes figurant sur une déclaration fédérale d’impôt sur le revenu sont comptées. Beaucoup n’ont pas à en déposer et manquent.",
+      "address": "Un déménagement est un changement d’adresse postale entre les déclarations de deux années de dépôt ; l’année indiquée est la seconde. Cette adresse n’est pas forcément le domicile.",
+      "abroad": "Seulement les déménagements entre les 50 États et le district de Columbia ; ceux depuis et vers l’étranger sont exclus.",
+      "people": "Les « personnes » sont les exemptions déclarées dans les anciens fichiers et les individus dans les récents : proche d’un nombre de têtes, sans l’être.",
+      "hidden": "Les très petits flux sont masqués pour protéger les contribuables (depuis les chiffres 2019, moins de 10 déclarations). Les totaux additionnent les flux affichés.",
+      "income": "Le revenu est le revenu brut ajusté de la déclaration de la seconde année, gagné l’année précédente, non corrigé de l’inflation. Affiché depuis 1996."
+    }
   }
 }

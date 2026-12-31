@@ -551,7 +551,8 @@
     "lede": "Provengono tutte da Wikimedia Commons e sono usate con le licenze indicate qui sotto. Nessuna mostra un cliente di Solon né lo lascia intendere.",
     "placesTitle": "Le fotografie dei luoghi",
     "placesLede": "La fotografia di ogni paese, territorio e giurisdizione, da Wikimedia Commons, ciascuna con la sua licenza libera e mostrata senza modifiche. Autore e licenza sono indicati anche sulla fotografia stessa.",
-    "placesPages": "Pagine delle fotografie dei luoghi"
+    "placesPages": "Pagine delle fotografie dei luoghi",
+    "dataTitle": "Dati"
   },
   "Development": {
     "roadmapTitle": "Roadmap — Solon",
@@ -4756,5 +4757,47 @@
     "notRead": "Costi non ancora letti. Veda la pagina ufficiale.",
     "readOn": "Letto il {date}.",
     "moveSteps": "Passo per passo"
+  },
+  "Moves": {
+    "cardTitle": "Chi si trasferisce dove",
+    "cardLead": "Chi arriva, chi parte, da dove e verso dove, anno per anno.",
+    "title": "Chi si trasferisce dove: {place}",
+    "lead": "Chi arriva e chi parte ({place}), da dove e verso dove, dal {from} al {to}.",
+    "arrived": "Nel {year}, {count} persone si sono trasferite qui: {place}.",
+    "left": "{count} persone se ne sono andate.",
+    "more": "Sono arrivate {count} persone in più di quante sono partite.",
+    "fewer": "Sono partite {count} persone in più di quante sono arrivate.",
+    "households": "In nuclei (dichiarazioni dei redditi): {in} arrivati, {out} partiti.",
+    "income": "Chi è arrivato ha dichiarato {in} di reddito, chi è partito {out}.",
+    "flows": "Arrivi e partenze",
+    "people": "persone",
+    "in": "Arrivati",
+    "out": "Partiti",
+    "net": "Saldo delle persone",
+    "netSeries": "Arrivati meno partiti",
+    "netIncome": "Saldo dei redditi",
+    "billions": "miliardi {currency}",
+    "yearLabel": "Anno",
+    "numbers": "Mostra i numeri",
+    "caption": "{place}, dal {from} al {to}",
+    "from": "Da dove venivano nel {year}",
+    "to": "Dove sono andati nel {year}",
+    "back": "{count} nella direzione opposta",
+    "came": "{count} arrivati dalla direzione opposta",
+    "all": "Altri {count} luoghi",
+    "limits": "Ciò che questi numeri non mostrano",
+    "source": "Fonte: {publisher}, letta il {date}",
+    "break": {
+      "allYear": "Dal 2012 i file includono tutte le dichiarazioni ricevute nell’anno solare (prima: fino a fine settembre) e abbinano anche coniugi e familiari a carico: gli anni precedenti non si confrontano direttamente.",
+      "matching": "Dal 2023 l’IRS abbina le dichiarazioni in modo diverso: circa il 5% di dichiarazioni in più."
+    },
+    "limit": {
+      "filers": "Sono contate solo le persone presenti nelle dichiarazioni federali dei redditi. Molti non devono presentarne e mancano.",
+      "address": "Un trasferimento è un indirizzo postale cambiato tra le dichiarazioni di due anni di presentazione; l’anno indicato è il secondo. L’indirizzo può non essere la residenza.",
+      "abroad": "Solo trasferimenti tra i 50 Stati e il Distretto di Columbia; quelli da e per l’estero sono esclusi.",
+      "people": "Le «persone» sono le esenzioni dichiarate nei file più vecchi e gli individui in quelli nuovi: vicine a un conteggio delle teste, ma non uguali.",
+      "hidden": "I flussi molto piccoli sono omessi per proteggere i contribuenti (dai dati 2019, meno di 10 dichiarazioni). I totali sommano i flussi mostrati.",
+      "income": "Il reddito è il reddito lordo rettificato della dichiarazione del secondo anno, guadagnato l’anno prima, non corretto per l’inflazione. Mostrato dal 1996."
+    }
   }
 }

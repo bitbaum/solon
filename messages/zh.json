@@ -551,7 +551,8 @@
     "lede": "所有照片均来自 Wikimedia Commons，按下列许可证使用。它们均未展示 Solon 的客户，也不暗示任何客户关系。",
     "placesTitle": "地方的照片",
     "placesLede": "每个国家、领土和司法管辖区的照片均来自 Wikimedia Commons，各自按其自由许可证使用，未作改动。作者和许可证也标注在照片上。",
-    "placesPages": "地方照片页面"
+    "placesPages": "地方照片页面",
+    "dataTitle": "数据"
   },
   "Development": {
     "roadmapTitle": "路线图 — Solon",
@@ -4756,5 +4757,47 @@
     "notRead": "费用尚未查阅，请看官方页面。",
     "readOn": "查阅日期：{date}。",
     "moveSteps": "逐步办理"
+  },
+  "Moves": {
+    "cardTitle": "人往哪里搬",
+    "cardLead": "谁搬来、谁搬走、从哪来、到哪去，逐年呈现。",
+    "title": "人往哪里搬：{place}",
+    "lead": "{from} 至 {to} 年，谁搬到{place}、谁搬走，从哪来、到哪去。",
+    "arrived": "{year} 年，有 {count} 人搬到{place}。",
+    "left": "有 {count} 人搬走。",
+    "more": "搬入比搬出多 {count} 人。",
+    "fewer": "搬出比搬入多 {count} 人。",
+    "households": "按户（纳税申报表）计：搬入 {in} 户，搬出 {out} 户。",
+    "income": "搬入者申报收入 {in}，搬出者 {out}。",
+    "flows": "搬入与搬出",
+    "people": "人",
+    "in": "搬入",
+    "out": "搬出",
+    "net": "人数净值",
+    "netSeries": "搬入减搬出",
+    "netIncome": "收入净值",
+    "billions": "十亿 {currency}",
+    "yearLabel": "年份",
+    "numbers": "显示数字",
+    "caption": "{place}，{from} 至 {to} 年",
+    "from": "{year} 年他们从哪里来",
+    "to": "{year} 年他们去了哪里",
+    "back": "反方向 {count} 人",
+    "came": "反方向来了 {count} 人",
+    "all": "另外 {count} 个地方",
+    "limits": "这些数字看不到什么",
+    "source": "来源：{publisher}，读取于 {date}",
+    "break": {
+      "allYear": "自 2012 年起，文件纳入日历年内收到的全部申报表（此前截至九月下旬），并同时匹配配偶和受抚养人，因此与更早年份不能直接比较。",
+      "matching": "自 2023 年起，IRS 改用不同的匹配方法：数据中的申报表约多 5%。"
+    },
+    "limit": {
+      "filers": "只统计出现在联邦所得税申报表上的人。很多人无需申报，因此未计入。",
+      "address": "“搬迁”指两个申报年份的申报表之间通信地址发生变化，所示年份为后一年。该地址未必是实际居住地。",
+      "abroad": "仅限 50 个州和哥伦比亚特区之间的搬迁；往返国外的搬迁未计入。",
+      "people": "“人数”在较早的文件中是申报的免税额人数（exemptions），在较新的文件中是个人数：接近实际人数，但并不相同。",
+      "hidden": "为保护纳税人，极小的流动不予公布（自 2019 年数据起为少于 10 份申报表）。合计为所显示流动之和。",
+      "income": "收入指后一年申报表上的调整后总收入（在前一年赚得），未按通胀调整。自 1996 年起显示。"
+    }
   }
 }
