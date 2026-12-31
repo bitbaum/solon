@@ -4761,6 +4761,9 @@
   "Moves": {
     "cardTitle": "Wer zieht wohin",
     "cardLead": "Wer kommt, wer geht, von wo und wohin, Jahr für Jahr.",
+    "events": "Ereignisse in Politik und Steuern",
+    "eventsNote": "Gestrichelte Linien in den Saldo-Diagrammen markieren die Jahre mit einem Ereignis. Ein unter einem Jahr gezählter Umzug kann im Vorjahr stattgefunden haben. Die Liste zeigt, was vor oder nach was kam, nicht was etwas verursacht hat.",
+    "who": "Wer: {names}",
     "title": "Wer zieht wohin: {place}",
     "lead": "Wer nach {place} zieht und wer wegzieht, von wo und wohin, {from} bis {to}.",
     "arrived": "{year} zogen {count} Personen nach {place}.",

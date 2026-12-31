@@ -4761,6 +4761,9 @@
   "Moves": {
     "cardTitle": "Qui déménage où",
     "cardLead": "Qui arrive, qui part, d’où et vers où, année après année.",
+    "events": "Événements politiques et fiscaux",
+    "eventsNote": "Les lignes en pointillés sur les graphiques de solde marquent les années comportant un événement. Un déménagement compté une année peut avoir eu lieu l’année précédente. La liste montre ce qui est venu avant ou après, pas ce qui en est la cause.",
+    "who": "Qui : {names}",
     "title": "Qui déménage où : {place}",
     "lead": "Qui arrive et qui part ({place}), d’où et vers où, de {from} à {to}.",
     "arrived": "En {year}, {count} personnes se sont installées : {place}.",

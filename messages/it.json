@@ -4761,6 +4761,9 @@
   "Moves": {
     "cardTitle": "Chi si trasferisce dove",
     "cardLead": "Chi arriva, chi parte, da dove e verso dove, anno per anno.",
+    "events": "Eventi politici e fiscali",
+    "eventsNote": "Le linee tratteggiate nei grafici del saldo segnano gli anni con un evento. Un trasferimento contato in un anno può essere avvenuto l’anno prima. L’elenco mostra che cosa è venuto prima o dopo, non che cosa ne è la causa.",
+    "who": "Chi: {names}",
     "title": "Chi si trasferisce dove: {place}",
     "lead": "Chi arriva e chi parte ({place}), da dove e verso dove, dal {from} al {to}.",
     "arrived": "Nel {year}, {count} persone si sono trasferite qui: {place}.",

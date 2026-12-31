@@ -4761,6 +4761,9 @@
   "Moves": {
     "cardTitle": "Who is moving where",
     "cardLead": "Who arrives, who leaves, from and to where, year by year.",
+    "events": "Political and tax events",
+    "eventsNote": "Dashed lines on the net charts mark the years with an event. A move counted under a year may have happened the year before. The list shows what came before or after what, not what caused it.",
+    "who": "Who: {names}",
     "title": "Who is moving where: {place}",
     "lead": "Who arrives in {place} and who leaves, from and to where, {from} to {to}.",
     "arrived": "In {year}, {count} people moved to {place}.",

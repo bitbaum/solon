@@ -6,6 +6,9 @@ one to read for the detail. Fixes get the same weight as features.
 
 ## 2026-12-31
 
+- **What happened in those years:** on California's who-moves page, dated changes of governor, of the Speaker's party
+  and of tax rates since 1991, chosen by a stated rule, marked on the net charts and listed with who did it and the
+  official page. The assistant can name them, as what came before, never as a cause. {#moves-events}
 - **Who is moving where:** from California's page, who arrives and who leaves, from and to which states, people and
   income, year by year since 1991, from the IRS's tax-return data. The assistant answers from it. {#moves-us-states}
 - **Move it to Delaware, step by step:** under Delaware, a button now shows what changes and what stays, each case in
