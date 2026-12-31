@@ -5138,7 +5138,9 @@
       "useNoteProgramme": "“Use this” opens the page for that kind of draft with the suggestion filled in. Every word is yours to change, and it is filed only when you file it there.",
       "useNoteStart": "“Use this” starts your programme with your sentence, which is public from then on, and opens the page for that draft with the suggestion filled in. The draft is filed only when you file it there.",
       "useNote": "“Use this” opens the page for that kind of draft with the suggestion filled in. The draft will be your own: only the person who started this programme adds drafts to it.",
-      "kept": "The suggestions are kept in this tab only. None of them is stored on the server."
+      "kept": "The suggestions are kept in this tab only. None of them is stored on the server.",
+      "shownTitle": "{count, plural, one {The # text the model was shown} other {The # texts the model was shown}}",
+      "shownLead": "The model chose among these texts and nothing else. A text listed here and not suggested was read and not picked."
     },
     "variant": {
       "lead": "Want it differently? Make your own variant: the same aim and the same drafts, yours to change. Both stay on the record.",

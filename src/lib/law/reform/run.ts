@@ -19,6 +19,7 @@ import {
   planFrom,
   planFromAim,
   planMessages,
+  shownText,
   templateOf,
   wordingFrom,
   wordingMessages,
@@ -107,6 +108,10 @@ export async function runSuggest(input: SuggestInput): Promise<void> {
     here: here.length,
     elsewhere: elsewhere.length,
     templates: models.templates.length,
+    shown: [
+      ...here.map((hit) => shownText(hit, null)),
+      ...elsewhere.map((hit) => shownText(hit, hit.placeName)),
+    ],
   });
   // Nothing was read and there is nothing to write on: no question is worth asking.
   if (here.length + elsewhere.length + models.templates.length === 0 && !models.blank) {

@@ -5138,7 +5138,9 @@
       "useNoteProgramme": "«Verwenden» öffnet die Seite für diese Art von Entwurf, mit dem Vorschlag ausgefüllt. Jedes Wort können Sie ändern, und eingereicht wird erst, wenn Sie es dort einreichen.",
       "useNoteStart": "«Verwenden» startet Ihr Programm mit Ihrem Satz, der von da an öffentlich ist, und öffnet die Seite für diesen Entwurf, mit dem Vorschlag ausgefüllt. Der Entwurf wird erst eingereicht, wenn Sie ihn dort einreichen.",
       "useNote": "«Verwenden» öffnet die Seite für diese Art von Entwurf, mit dem Vorschlag ausgefüllt. Der Entwurf wird Ihr eigener: Nur wer dieses Programm gestartet hat, fügt ihm Entwürfe hinzu.",
-      "kept": "Die Vorschläge bleiben nur in diesem Tab. Auf dem Server wird keiner davon gespeichert."
+      "kept": "Die Vorschläge bleiben nur in diesem Tab. Auf dem Server wird keiner davon gespeichert.",
+      "shownTitle": "{count, plural, one {Der # Text, der dem Modell gezeigt wurde} other {Die # Texte, die dem Modell gezeigt wurden}}",
+      "shownLead": "Das Modell hat nur unter diesen Texten gewählt. Ein Text, der hier steht und nicht vorgeschlagen wurde, wurde gelesen und nicht gewählt."
     },
     "variant": {
       "lead": "Sie wollen es anders? Machen Sie Ihre eigene Variante: dasselbe Ziel, dieselben Entwürfe, von Ihnen zu ändern. Beide bleiben im Protokoll.",
