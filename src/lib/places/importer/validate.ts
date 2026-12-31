@@ -5,17 +5,28 @@
  */
 import type { PlacesConfig } from "@/lib/config/places/schema";
 import { tariffProblem, type Tariff } from "@/lib/tax-model";
-import { refKey, type BatchFact, type ExternalRef, type ImportBatch } from "./batch";
+import {
+  refKey,
+  type BatchFact,
+  type BatchFlow,
+  type ExternalRef,
+  type ImportBatch,
+} from "./batch";
 
 export interface Quarantined {
   fact: BatchFact;
+  reason: string;
+}
+export interface QuarantinedFlow {
+  flow: BatchFlow;
   reason: string;
 }
 
 export interface BatchCheck {
   problems: string[];
   quarantined: Quarantined[];
-  /** The batch without its quarantined facts. */
+  quarantinedFlows: QuarantinedFlow[];
+  /** The batch without its quarantined facts and flows. */
   batch: ImportBatch;
 }
 
@@ -28,6 +39,7 @@ export function checkBatch(
 ): BatchCheck {
   const problems: string[] = [];
   const quarantined: Quarantined[] = [];
+  const quarantinedFlows: QuarantinedFlow[] = [];
   const source = config.sources.find((s) => s.key === sourceKey);
   const pack = config.packs.find((p) => p.key === batch.pack);
   if (!source) {
@@ -37,7 +49,7 @@ export function checkBatch(
   }
   if (!pack) {
     problems.push(`pack "${batch.pack}" is not in config`);
-    return { problems, quarantined, batch };
+    return { problems, quarantined, quarantinedFlows, batch };
   }
 
   const levels = new Set(pack.levels.map((l) => l.key));
@@ -144,6 +156,10 @@ export function checkBatch(
       problems.push(`${where}: metric "${fact.metricKey}" is retired`);
       continue;
     }
+    if (metric.flow) {
+      problems.push(`${where}: "${fact.metricKey}" counts what moves between two places`);
+      continue;
+    }
     if (metric.valueType === "tariff") {
       if (typeof fact.value === "number") {
         problems.push(`${where}: "${fact.metricKey}" holds a tariff, the source gave a number`);
@@ -177,7 +193,70 @@ export function checkBatch(
     }
     accepted.push(fact);
   }
-  return { problems, quarantined, batch: { ...batch, facts: accepted } };
+
+  const flowKeys = new Set<string>();
+  const acceptedFlows: BatchFlow[] = [];
+  for (const flow of batch.flows) {
+    const key = `${refKey(flow.from)} > ${refKey(flow.to)} ${flow.metricKey} ${flow.validFrom}`;
+    const where = `flow ${key}`;
+    if (flowKeys.has(key)) {
+      problems.push(`${where} appears twice`);
+    }
+    flowKeys.add(key);
+    const refs = [flow.from, flow.to].flatMap((ref) => identifierProblem(ref, where) ?? []);
+    if (refs.length > 0) {
+      problems.push(...refs);
+      continue;
+    }
+    if (refKey(flow.from) === refKey(flow.to)) {
+      problems.push(`${where}: a flow runs between two places`);
+      continue;
+    }
+    const metric = metrics.get(flow.metricKey);
+    if (!metric) {
+      problems.push(`${where}: metric "${flow.metricKey}" is not in the catalog`);
+      continue;
+    }
+    if (metric.retired) {
+      problems.push(`${where}: metric "${flow.metricKey}" is retired`);
+      continue;
+    }
+    if (!metric.flow || metric.valueType !== "number") {
+      problems.push(`${where}: "${flow.metricKey}" is a figure of one place, not a flow`);
+      continue;
+    }
+    if (!Number.isFinite(flow.value)) {
+      problems.push(`${where}: the source gave no number`);
+      continue;
+    }
+    if ((metric.unit === "currency") !== (flow.currency !== null)) {
+      problems.push(
+        metric.unit === "currency"
+          ? `${where}: an amount of money needs its currency`
+          : `${where}: "${flow.metricKey}" is not an amount of money, yet has a currency`,
+      );
+      continue;
+    }
+    if (flow.currency !== null && currencyNames.of(flow.currency) === undefined) {
+      problems.push(`${where}: "${flow.currency}" is not an ISO 4217 currency`);
+      continue;
+    }
+    const band = metric.plausible;
+    if (band && (flow.value < band.min || flow.value > band.max)) {
+      quarantinedFlows.push({
+        flow,
+        reason: `${flow.value} is outside the plausible band [${band.min}, ${band.max}] of "${flow.metricKey}"`,
+      });
+      continue;
+    }
+    acceptedFlows.push(flow);
+  }
+  return {
+    problems,
+    quarantined,
+    quarantinedFlows,
+    batch: { ...batch, facts: accepted, flows: acceptedFlows },
+  };
 }
 
 /** A geometry file and the areas drawn in it agree: one level, every feature there once. */

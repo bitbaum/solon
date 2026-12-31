@@ -4761,46 +4761,64 @@
   "Moves": {
     "cardTitle": "Qui déménage où",
     "cardLead": "Qui arrive, qui part, d’où et vers où, année après année.",
-    "events": "Événements politiques et fiscaux",
-    "eventsNote": "Les lignes en pointillés sur les graphiques de solde marquent les années comportant un événement. Un déménagement compté une année peut avoir eu lieu l’année précédente. La liste montre ce qui est venu avant ou après, pas ce qui en est la cause.",
-    "who": "Qui : {names}",
+    "cardOpen": "Voir les arrivées et les départs",
     "title": "Qui déménage où : {place}",
-    "lead": "Qui arrive et qui part ({place}), d’où et vers où, de {from} à {to}.",
-    "arrived": "En {year}, {count} personnes se sont installées : {place}.",
-    "left": "{count} personnes sont parties.",
-    "more": "Il y a eu {count} arrivées de plus que de départs.",
-    "fewer": "Il y a eu {count} départs de plus que d’arrivées.",
-    "households": "En ménages (déclarations d’impôt) : {in} arrivés, {out} partis.",
-    "income": "Les arrivants ont déclaré {in} de revenu, les partants {out}.",
-    "flows": "Arrivées et départs",
-    "people": "personnes",
-    "in": "Arrivées",
-    "out": "Départs",
-    "net": "Solde des personnes",
-    "netSeries": "Arrivées moins départs",
-    "netIncome": "Solde des revenus",
-    "billions": "milliards {currency}",
-    "yearLabel": "Année",
-    "numbers": "Afficher les chiffres",
-    "caption": "{place}, de {from} à {to}",
-    "from": "D’où ils venaient en {year}",
-    "to": "Où ils sont allés en {year}",
-    "back": "{count} dans l’autre sens",
-    "came": "{count} venus dans l’autre sens",
-    "all": "{count} autres lieux",
+    "kicker": "Qui déménage où",
+    "events": "Événements politiques et fiscaux",
+    "allEvents": "Les {count} événements, de {from} à {to}",
+    "eventsNote": "Les traits sur la ligne de base du graphique marquent les années où un événement a eu lieu. Un déménagement compté pour une année peut avoir eu lieu l’année précédente. La liste montre ce qui s’est passé avant ou après, pas ce qui en est la cause.",
+    "who": "Qui : {names}",
     "limits": "Ce que ces chiffres ne montrent pas",
     "source": "Source : {publisher}, lue le {date}",
-    "break": {
-      "allYear": "Depuis 2012, les fichiers prennent toutes les déclarations reçues dans l’année civile (avant : jusqu’à fin septembre) et apparient aussi conjoints et personnes à charge : les années antérieures ne se comparent pas directement.",
-      "matching": "Depuis 2023, l’IRS apparie les déclarations autrement : environ 5 % de déclarations en plus."
+    "converted": "Revenu en {currency}, chaque année au taux de change moyen de cette année.",
+    "none": {
+      "title": "Pas encore de comptage des déménagements pour {place}",
+      "text": "Cette page montre qui s’installe dans un lieu et qui le quitte, là où un organisme compte les déménagements d’un lieu à l’autre. Aucun comptage de ce type n’est chargé pour {place}.",
+      "above": "{place} en a un : l’ouvrir",
+      "back": "Retour à {place}"
     },
-    "limit": {
-      "filers": "Seules les personnes figurant sur une déclaration fédérale d’impôt sur le revenu sont comptées. Beaucoup n’ont pas à en déposer et manquent.",
-      "address": "Un déménagement est un changement d’adresse postale entre les déclarations de deux années de dépôt ; l’année indiquée est la seconde. Cette adresse n’est pas forcément le domicile.",
-      "abroad": "Seulement les déménagements entre les 50 États et le district de Columbia ; ceux depuis et vers l’étranger sont exclus.",
-      "people": "Les « personnes » sont les exemptions déclarées dans les anciens fichiers et les individus dans les récents : proche d’un nombre de têtes, sans l’être.",
-      "hidden": "Les très petits flux sont masqués pour protéger les contribuables (depuis les chiffres 2019, moins de 10 déclarations). Les totaux additionnent les flux affichés.",
-      "income": "Le revenu est le revenu brut ajusté de la déclaration de la seconde année, gagné l’année précédente, non corrigé de l’inflation. Affiché depuis 1996."
+    "view": {
+      "said": {
+        "people": {
+          "out": "En {year}, <n>{count} personnes de plus ont quitté</n> {place} qu’il n’en est arrivé.",
+          "in": "En {year}, <n>{count} personnes de plus sont arrivées</n> à {place} qu’il n’en est parti."
+        },
+        "households": {
+          "out": "En {year}, <n>{count} ménages de plus ont quitté</n> {place} qu’il n’en est arrivé.",
+          "in": "En {year}, <n>{count} ménages de plus sont arrivés</n> à {place} qu’il n’en est parti."
+        },
+        "income": {
+          "out": "En {year}, les personnes qui ont quitté {place} ont déclaré <n>{count} de revenu de plus</n> que celles qui sont arrivées.",
+          "in": "En {year}, les personnes arrivées à {place} ont déclaré <n>{count} de revenu de plus</n> que celles qui sont parties."
+        },
+        "even": "En {year}, il est arrivé autant à {place} qu’il en est parti.",
+        "none": "La source ne donne aucun chiffre de ce type pour {place} en {year}."
+      },
+      "counted": "Ce qui est compté",
+      "kind": {
+        "people": "Personnes",
+        "households": "Ménages",
+        "income": "Revenu"
+      },
+      "tide": "La marée",
+      "arrived": "Arrivées",
+      "left": "Départs",
+      "net": "Solde",
+      "netSaid": "Solde : arrivées moins départs.",
+      "year": "Année",
+      "chooseYear": "Année. Faites glisser, touchez ou utilisez les flèches.",
+      "marks": "Événements et changements de comptage",
+      "inYear": "En {year}",
+      "caption": "{place}, de {from} à {to}. Au-dessus de la ligne : arrivées. En dessous : départs.",
+      "captionBreaks": "Un vide avec une ligne en pointillé : à partir de cette année, la source compte autrement.",
+      "where": "Où, {year}",
+      "cameFrom": "Venus de",
+      "wentTo": "Partis vers",
+      "row": "{place} : {in} en sont venus, {out} y sont partis",
+      "showAll": "Afficher les {count} lieux",
+      "showFewer": "Afficher les {count} plus grands",
+      "noPairs": "La source ne donne aucune paire de lieux pour {year}.",
+      "loading": "Chargement de {year}"
     }
   }
 }

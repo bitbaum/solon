@@ -19,6 +19,13 @@ export const seriesNoteSchema = z.object({
   methodology: localizedTextSchema,
   /** What limits it: coverage, breaks in the series, estimates, what it leaves out. */
   reliability: localizedTextSchema,
+  /** What else it leaves out, a line each, where a page lists them one by one. */
+  limits: z.array(localizedTextSchema).default([]),
+  /**
+   * Periods from which the publisher counts differently, so the figures before do not compare
+   * directly with those from then on: the first day counted the new way, and what changed.
+   */
+  breaks: z.array(z.object({ from: z.iso.date(), says: localizedTextSchema })).default([]),
   evidence: z.array(evidenceSchema).min(1),
   /**
    * What another publisher says about the same quantity for the same place: its own figure, or

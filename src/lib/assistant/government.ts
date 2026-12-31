@@ -5,8 +5,6 @@
  * rules it answers from are the pages' own (lib/config/services).
  */
 import type { Locale } from "@/i18n/routing";
-import { movesAt } from "@/lib/config/moves";
-import { moveEventsAt } from "@/lib/config/moves/events";
 import type { Move } from "@/lib/config/services/move";
 import { textIn, type TaskText } from "@/lib/config/services/types";
 import {
@@ -34,7 +32,6 @@ import {
   processIn,
   processPath,
   type Government,
-  whoMovesPath,
 } from "@/lib/government/governments";
 import {
   dangerLine,
@@ -47,7 +44,6 @@ import {
   type NeedOf,
 } from "@/lib/government/help";
 import { elsewhereFor } from "@/lib/government/official";
-import { largest, net } from "@/lib/moves/record";
 import { officeBySlug, officePath, processesOf } from "@/lib/government/offices";
 import { askPath, CONFIRMS, confirmText } from "@/lib/certificates/confirm";
 import { PAGE_CHANGED, pageChanged } from "@/lib/government/watch";
@@ -132,75 +128,18 @@ const helpersTool = (government: Government) => ({
   },
 });
 
-const movesTool = (government: Government) => ({
-  type: "function" as const,
-  function: {
-    name: "who_moves",
-    description: `Who moves to ${government.place.en} and away from it, from and to where: people, households and income per year, and what the figures leave out, with dated political and tax events of those years where collected. Use it for any question about people moving in or out, net migration or where they go.`,
-    parameters: { type: "object", properties: {}, required: [] as string[] },
-  },
-});
-
 export const governmentTools = (government: Government) => [
   dealingsTool(government),
   helpersTool(government),
   officesTool(government),
-  ...(movesAt(government.path) ? [movesTool(government)] : []),
 ];
-
-/** Years of net figures told; the page draws them all. */
-const MOVE_YEARS = 12;
-
-/** A place's moves as sources, in the source's own currency. */
-export function moveStatSources(government: Government): KnownSource[] {
-  const found = movesAt(government.path);
-  if (!found) return [];
-  const { source, moves } = found;
-  const href = whoMovesPath(government);
-  const years = moves.years.filter((y) => net(y, "people") !== null);
-  const latest = years.at(-1)!;
-  const partners = moves.partners(latest.year);
-  const n = (value: number) => value.toLocaleString("en");
-  const top = (side: "in" | "out") =>
-    largest(partners, side, 5)
-      .map((p) => `${p.name} ${n(p[side].people!)}`)
-      .join(", ");
-  const money =
-    latest.in.income !== null && latest.out.income !== null
-      ? ` Income on their tax returns: arrivals ${source.currency} ${n(latest.in.income)}, those who left ${source.currency} ${n(latest.out.income)}.`
-      : "";
-  const happened = moveEventsAt(government.path);
-  const events = happened
-    ? [
-        `Dated events follow, chosen by this rule, not by the figures. ${happened.rule} Say a figure came "after" an event, never "because of" it: nothing here shows that any event moved anybody.`,
-        ...happened.events.map(
-          (e) => `${e.effective}: ${e.title.en} (${e.actors.map((a) => a.name).join(", ")}).`,
-        ),
-      ]
-    : [];
-  return pieces(
-    `Who moves, ${placeOf(government)} (${source.publisher})`,
-    [
-      `In ${latest.year}, ${n(latest.in.people!)} people arrived and ${n(latest.out.people!)} left: net ${n(net(latest, "people")!)} (arrived minus left).${money}`,
-      `Most arrivals in ${latest.year} came from: ${top("in")}.`,
-      `Most who left in ${latest.year} went to: ${top("out")}.`,
-      `Net people by year: ${years
-        .slice(-MOVE_YEARS)
-        .map((y) => `${y.year}: ${n(net(y, "people")!)}`)
-        .join("; ")}. The data begin in ${years[0]!.year}.`,
-      source.brief,
-      ...events,
-    ],
-    href,
-  );
-}
 
 /** Said to the model that looks things up, on a place's pages. */
 export const lookIn = (government: Government) =>
   `The reader is dealing with the authorities in ${government.place.en}. Call dealings with every dealing that bears on what they mean, even if a source in hand mentions the subject.`;
 
 /** Lines joined into as few sources as their length allows. */
-function pieces(head: string, lines: readonly string[], href: string): KnownSource[] {
+export function pieces(head: string, lines: readonly string[], href: string): KnownSource[] {
   const out: string[] = [];
   for (const line of lines.filter(Boolean)) {
     const last = out.at(-1);
@@ -467,7 +406,6 @@ export function governmentPage(path: string, locale: Locale, asked = ""): KnownS
   if (!government || !path.startsWith(`${GOVERNMENT_PATH}/`)) return null;
   const [kind, id] = path.split("/").slice(3);
   if (!kind) return []; // the page lists everything, and so does the tool
-  if (kind === "who-moves") return moveStatSources(government);
   if (kind === "help") {
     const need = id ? needIn(government, id) : null;
     return need ? needSources(need, locale, government) : [];
@@ -640,10 +578,6 @@ export function runGovernmentTool(
       summary: chosen.length ? "read who helps" : "no such need; use the ids of the list",
       sources: chosen.flatMap((n) => needSources(n, locale, government)),
     };
-  }
-  if (name === "who_moves") {
-    const sources = moveStatSources(government);
-    return { summary: sources.length ? "read who moves" : "no figures for this place", sources };
   }
   if (name === "offices") {
     const found = findIn(government, String(args.subject ?? ""), locale);

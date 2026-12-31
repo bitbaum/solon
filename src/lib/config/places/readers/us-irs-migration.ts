@@ -1,30 +1,31 @@
 /**
- * The IRS Statistics of Income state-to-state inflow files, as moves. A move
- * from A to B is B's inflow row for A. Two shapes: CSV from 2011-12, and one
- * Excel sheet per state before (as rows of cells, scripts/moves-xls-rows.py).
+ * The IRS Statistics of Income state-to-state inflow files, as counted moves
+ * between states by FIPS code. A move from A to B is B's inflow row for A. Two
+ * shapes: CSV from 2011-12, and one Excel sheet per state before (as rows of
+ * cells, scripts/moves-xls-rows.py). Read only by the generator of
+ * data/places/united-states/state-to-state-moves.json (scripts/moves-us-states.ts).
  *
  * A year is the second of the two filing years compared. Income is adjusted
  * gross income, printed in thousands and kept in dollars; the files before
  * 1995-96 print another measure ("total money income"), which is left out.
  */
-import { slugSegment } from "@/lib/places/slug";
-import type { Measure, Move } from "./record";
+import type { CountedMove } from "@/lib/places/adapters/packed-flows";
 
-export const IRS_SOURCE = "irs-soi-states";
+/** What the files count, in the order the packed file lists them. */
+export const IRS_MEASURES = ["households", "people", "income"] as const;
+type Measure = (typeof IRS_MEASURES)[number];
 
 const STATES =
   `01 Alabama,02 Alaska,04 Arizona,05 Arkansas,06 California,08 Colorado,09 Connecticut,10 Delaware,11 District of Columbia,12 Florida,13 Georgia,15 Hawaii,16 Idaho,17 Illinois,18 Indiana,19 Iowa,20 Kansas,21 Kentucky,22 Louisiana,23 Maine,24 Maryland,25 Massachusetts,26 Michigan,27 Minnesota,28 Mississippi,29 Missouri,30 Montana,31 Nebraska,32 Nevada,33 New Hampshire,34 New Jersey,35 New Mexico,36 New York,37 North Carolina,38 North Dakota,39 Ohio,40 Oklahoma,41 Oregon,42 Pennsylvania,44 Rhode Island,45 South Carolina,46 South Dakota,47 Tennessee,48 Texas,49 Utah,50 Vermont,51 Virginia,53 Washington,54 West Virginia,55 Wisconsin,56 Wyoming`
     .split(",")
-    .map((entry) => {
-      const [fips, name] = [entry.slice(0, 2), entry.slice(3)];
-      return { fips, name, path: `united-states/${slugSegment(name, true)}` };
-    });
+    .map((entry) => ({ fips: entry.slice(0, 2), name: entry.slice(3) }));
 
+/** Each state's name by its FIPS code. */
 export const US_STATE_NAMES: ReadonlyMap<string, string> = new Map(
-  STATES.map((s) => [s.path, s.name]),
+  STATES.map((s) => [s.fips, s.name]),
 );
-const byFips = new Map(STATES.map((s) => [s.fips, s.path]));
-const byName = new Map(STATES.map((s) => [s.name.toUpperCase(), s.path]));
+const byFips = new Map(STATES.map((s) => [s.fips, s.fips]));
+const byName = new Map(STATES.map((s) => [s.name.toUpperCase(), s.fips]));
 
 export type Cell = string | number;
 
@@ -39,25 +40,16 @@ function moves(
   to: string,
   year: number,
   values: Partial<Record<Measure, number | null>>,
-): Move[] {
-  return (Object.entries(values) as [Measure, number | null][]).flatMap(([what, value]) =>
+): CountedMove[] {
+  return (Object.entries(values) as [Measure, number | null][]).flatMap(([measure, value]) =>
     value === null
       ? []
-      : [
-          {
-            what,
-            from,
-            to,
-            year,
-            value: what === "income" ? value * 1000 : value,
-            source: IRS_SOURCE,
-          },
-        ],
+      : [{ measure, from, to, year, value: measure === "income" ? value * 1000 : value }],
   );
 }
 
 /** stateinflowYYZZ.csv: y2_statefips, y1_statefips, abbreviation, name, returns, people, AGI. */
-export function parseInflowCsv(text: string, year: number): Move[] {
+export function parseInflowCsv(text: string, year: number): CountedMove[] {
   const [head, ...rows] = text
     .replace(/^\uFEFF/, "")
     .trim()
@@ -87,8 +79,8 @@ function stayed(rows: readonly (readonly Cell[])[]): string | null {
     const at = row.findIndex((c) => typeof c === "string" && /non-?migrant/i.test(c));
     if (at < 0) continue;
     for (const cell of row.slice(0, at).reverse()) {
-      const path = byFips.get(String(cell).trim().padStart(2, "0"));
-      if (path) return path;
+      const fips = byFips.get(String(cell).trim().padStart(2, "0"));
+      if (fips) return fips;
     }
   }
   return null;
@@ -101,8 +93,8 @@ function destination(heading: readonly string[]): string | null {
       .replace(/TO:|INFLOW|[0-9-]/gi, "")
       .trim()
       .toUpperCase();
-    const path = byName.get(name);
-    if (path) return path;
+    const fips = byName.get(name);
+    if (fips) return fips;
   }
   return null;
 }
@@ -111,7 +103,7 @@ function destination(heading: readonly string[]): string | null {
 export function parseInflowSheet(
   rows: readonly (readonly Cell[])[],
   year: number,
-): { to: string; moves: Move[] } | null {
+): { to: string; moves: CountedMove[] } | null {
   // Everything above the first count.
   const counts = rows.findIndex((r) => r.some((c) => typeof c === "number" && c > 0));
   const heading = rows.slice(0, counts).flatMap((r) => r.filter((c) => typeof c === "string"));

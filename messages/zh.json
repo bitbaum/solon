@@ -4761,46 +4761,64 @@
   "Moves": {
     "cardTitle": "人往哪里搬",
     "cardLead": "谁搬来、谁搬走、从哪来、到哪去，逐年呈现。",
-    "events": "政治与税收事件",
-    "eventsNote": "净值图上的虚线标出有事件发生的年份。计入某一年的迁移可能发生在前一年。此列表只显示先后顺序，不说明原因。",
-    "who": "由谁：{names}",
+    "cardOpen": "查看迁入与迁出",
     "title": "人往哪里搬：{place}",
-    "lead": "{from} 至 {to} 年，谁搬到{place}、谁搬走，从哪来、到哪去。",
-    "arrived": "{year} 年，有 {count} 人搬到{place}。",
-    "left": "有 {count} 人搬走。",
-    "more": "搬入比搬出多 {count} 人。",
-    "fewer": "搬出比搬入多 {count} 人。",
-    "households": "按户（纳税申报表）计：搬入 {in} 户，搬出 {out} 户。",
-    "income": "搬入者申报收入 {in}，搬出者 {out}。",
-    "flows": "搬入与搬出",
-    "people": "人",
-    "in": "搬入",
-    "out": "搬出",
-    "net": "人数净值",
-    "netSeries": "搬入减搬出",
-    "netIncome": "收入净值",
-    "billions": "十亿 {currency}",
-    "yearLabel": "年份",
-    "numbers": "显示数字",
-    "caption": "{place}，{from} 至 {to} 年",
-    "from": "{year} 年他们从哪里来",
-    "to": "{year} 年他们去了哪里",
-    "back": "反方向 {count} 人",
-    "came": "反方向来了 {count} 人",
-    "all": "另外 {count} 个地方",
+    "kicker": "谁迁往何处",
+    "events": "政治与税收事件",
+    "allEvents": "全部 {count} 个事件，{from} 至 {to}",
+    "eventsNote": "图表基线上的短线标出有事件发生的年份。记在某一年的搬迁可能发生在前一年。列表只显示先后顺序，不说明原因。",
+    "who": "由谁：{names}",
     "limits": "这些数字看不到什么",
     "source": "来源：{publisher}，读取于 {date}",
-    "break": {
-      "allYear": "自 2012 年起，文件纳入日历年内收到的全部申报表（此前截至九月下旬），并同时匹配配偶和受抚养人，因此与更早年份不能直接比较。",
-      "matching": "自 2023 年起，IRS 改用不同的匹配方法：数据中的申报表约多 5%。"
+    "converted": "收入以 {currency} 显示，每年按当年的平均汇率换算。",
+    "none": {
+      "title": "尚无 {place} 的迁移统计",
+      "text": "本页显示谁迁入、谁迁出某地，前提是有机构逐地统计迁移。{place} 尚未载入这类统计。",
+      "above": "{place} 有统计：打开",
+      "back": "返回 {place}"
     },
-    "limit": {
-      "filers": "只统计出现在联邦所得税申报表上的人。很多人无需申报，因此未计入。",
-      "address": "“搬迁”指两个申报年份的申报表之间通信地址发生变化，所示年份为后一年。该地址未必是实际居住地。",
-      "abroad": "仅限 50 个州和哥伦比亚特区之间的搬迁；往返国外的搬迁未计入。",
-      "people": "“人数”在较早的文件中是申报的免税额人数（exemptions），在较新的文件中是个人数：接近实际人数，但并不相同。",
-      "hidden": "为保护纳税人，极小的流动不予公布（自 2019 年数据起为少于 10 份申报表）。合计为所显示流动之和。",
-      "income": "收入指后一年申报表上的调整后总收入（在前一年赚得），未按通胀调整。自 1996 年起显示。"
+    "view": {
+      "said": {
+        "people": {
+          "out": "{year} 年，离开 {place} 的人比迁入的<n>多 {count} 人</n>。",
+          "in": "{year} 年，迁入 {place} 的人比离开的<n>多 {count} 人</n>。"
+        },
+        "households": {
+          "out": "{year} 年，离开 {place} 的家庭比迁入的<n>多 {count} 户</n>。",
+          "in": "{year} 年，迁入 {place} 的家庭比离开的<n>多 {count} 户</n>。"
+        },
+        "income": {
+          "out": "{year} 年，离开 {place} 的人申报的收入比迁入的人<n>多 {count}</n>。",
+          "in": "{year} 年，迁入 {place} 的人申报的收入比离开的人<n>多 {count}</n>。"
+        },
+        "even": "{year} 年，{place} 的迁入与迁出相等。",
+        "none": "来源未给出 {place} 在 {year} 年的这类数字。"
+      },
+      "counted": "统计对象",
+      "kind": {
+        "people": "人口",
+        "households": "家庭",
+        "income": "收入"
+      },
+      "tide": "潮汐",
+      "arrived": "迁入",
+      "left": "迁出",
+      "net": "净值",
+      "netSaid": "净值为迁入减迁出。",
+      "year": "年份",
+      "chooseYear": "年份。可拖动、点按或使用方向键。",
+      "marks": "事件与统计口径变化",
+      "inYear": "{year} 年",
+      "caption": "{place}，{from} 至 {to}。线上：迁入。线下：迁出。",
+      "captionBreaks": "带虚线的断开处：自该年起来源改用不同的统计口径。",
+      "where": "来去之地，{year} 年",
+      "cameFrom": "来自",
+      "wentTo": "前往",
+      "row": "{place}：从那里迁入 {in}，迁往那里 {out}",
+      "showAll": "显示全部 {count} 个地方",
+      "showFewer": "只显示最大的 {count} 个",
+      "noPairs": "来源未给出 {year} 年的地点配对数据。",
+      "loading": "正在载入 {year} 年"
     }
   }
 }

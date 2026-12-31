@@ -38,3 +38,6 @@ export function regionHref(
     return placeHref(`${WORLD_PACK}/${region.slug}`);
   return placeHref(region.slug);
 }
+
+/** Where a place's moves are shown: who arrives and who leaves, from and to where. */
+export const movesHref = (canonicalPath: string) => `/places/moves/${canonicalPath}`;

@@ -155,13 +155,25 @@ export function assistantTools(
     asked = "",
     government,
     onPage,
-  }: { asked?: string; government: Government | null; onPage: boolean },
+    moves = null,
+  }: {
+    asked?: string;
+    government: Government | null;
+    onPage: boolean;
+    /** Who moves where: offered everywhere but on a government's pages whose place has no count. */
+    moves?: {
+      spec: unknown;
+      here: boolean;
+      run: (args: Record<string, unknown>) => Promise<ToolResult>;
+    } | null;
+  },
 ): ResearchTools {
   const theirs = onPage ? base.specs.filter((spec) => nameOf(spec) === "search_law") : base.specs;
   return {
     ...base,
     specs: [
       ...(government ? governmentTools(government) : []),
+      ...(moves && (moves.here || !onPage) ? [moves.spec] : []),
       ...theirs,
       FIND_PAGE,
       CHANGE_ROUTES,
@@ -169,6 +181,7 @@ export function assistantTools(
     run: async (name, args): Promise<ToolResult> => {
       const dealt = government && runGovernmentTool(name, args, locale, asked, government);
       if (dealt) return dealt;
+      if (name === "who_moves" && moves) return moves.run(args);
       if (name === "change_routes") {
         const routes = changeRoutes(String(args.place ?? ""), locale);
         return {

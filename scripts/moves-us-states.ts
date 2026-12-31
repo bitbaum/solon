@@ -1,5 +1,6 @@
 /**
- * Writes data/moves/us-states.json from the IRS's state-to-state files
+ * Writes data/places/united-states/state-to-state-moves.json (source
+ * `us-irs-state-migration`, adapter `packed_flows`) from the IRS's state-to-state files
  * (https://www.irs.gov/statistics/soi-tax-stats-migration-data).
  *
  * Download into an empty folder: stateinflow<yy><yy>.csv from 2011-12 on, and
@@ -14,25 +15,29 @@
 import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import {
-  IRS_SOURCE,
+  IRS_MEASURES,
   parseInflowCsv,
   parseInflowSheet,
   US_STATE_NAMES,
   type Cell,
-} from "../src/lib/moves/irs-soi";
-import { pack, type Move } from "../src/lib/moves/record";
+} from "../src/lib/config/places/readers/us-irs-migration";
+import {
+  packFlows,
+  packedFlowsText,
+  type CountedMove,
+} from "../src/lib/places/adapters/packed-flows";
 
 const [folder, sheetsFile] = process.argv.slice(2);
 if (!folder || !sheetsFile) throw new Error("usage: moves-us-states.ts <folder> <sheets.json>");
 
-const all: Move[] = [];
+const all: CountedMove[] = [];
 const seen = new Map<number, Map<string, number>>();
-function take(year: number, moves: readonly Move[]) {
+function take(year: number, moves: readonly CountedMove[]) {
   const states = seen.get(year) ?? new Map<string, number>();
   seen.set(year, states);
   for (const move of moves) {
     all.push(move);
-    if (move.what === "people") states.set(move.to, (states.get(move.to) ?? 0) + 1);
+    if (move.measure === "people") states.set(move.to, (states.get(move.to) ?? 0) + 1);
   }
 }
 
@@ -70,10 +75,6 @@ for (const [year, states] of [...seen].sort((a, b) => a[0] - b[0])) {
     throw new Error(`${year}: a state or most of its origins are missing`);
 }
 
-const packed = pack(IRS_SOURCE, all, US_STATE_NAMES);
-const rows = packed.pairs.map((p) => JSON.stringify(p)).join(",\n");
-writeFileSync(
-  "data/moves/us-states.json",
-  `{"source":${JSON.stringify(packed.source)},"years":${JSON.stringify(packed.years)},\n"places":${JSON.stringify(packed.places)},\n"pairs":[\n${rows}\n]}\n`,
-);
+const packed = packFlows(IRS_MEASURES, all, US_STATE_NAMES);
+writeFileSync("data/places/united-states/state-to-state-moves.json", packedFlowsText(packed));
 console.log(`${all.length} moves, ${packed.pairs.length} pairs`);

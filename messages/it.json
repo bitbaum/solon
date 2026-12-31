@@ -4761,46 +4761,64 @@
   "Moves": {
     "cardTitle": "Chi si trasferisce dove",
     "cardLead": "Chi arriva, chi parte, da dove e verso dove, anno per anno.",
-    "events": "Eventi politici e fiscali",
-    "eventsNote": "Le linee tratteggiate nei grafici del saldo segnano gli anni con un evento. Un trasferimento contato in un anno può essere avvenuto l’anno prima. L’elenco mostra che cosa è venuto prima o dopo, non che cosa ne è la causa.",
-    "who": "Chi: {names}",
+    "cardOpen": "Vedi arrivi e partenze",
     "title": "Chi si trasferisce dove: {place}",
-    "lead": "Chi arriva e chi parte ({place}), da dove e verso dove, dal {from} al {to}.",
-    "arrived": "Nel {year}, {count} persone si sono trasferite qui: {place}.",
-    "left": "{count} persone se ne sono andate.",
-    "more": "Sono arrivate {count} persone in più di quante sono partite.",
-    "fewer": "Sono partite {count} persone in più di quante sono arrivate.",
-    "households": "In nuclei (dichiarazioni dei redditi): {in} arrivati, {out} partiti.",
-    "income": "Chi è arrivato ha dichiarato {in} di reddito, chi è partito {out}.",
-    "flows": "Arrivi e partenze",
-    "people": "persone",
-    "in": "Arrivati",
-    "out": "Partiti",
-    "net": "Saldo delle persone",
-    "netSeries": "Arrivati meno partiti",
-    "netIncome": "Saldo dei redditi",
-    "billions": "miliardi {currency}",
-    "yearLabel": "Anno",
-    "numbers": "Mostra i numeri",
-    "caption": "{place}, dal {from} al {to}",
-    "from": "Da dove venivano nel {year}",
-    "to": "Dove sono andati nel {year}",
-    "back": "{count} nella direzione opposta",
-    "came": "{count} arrivati dalla direzione opposta",
-    "all": "Altri {count} luoghi",
+    "kicker": "Chi si trasferisce dove",
+    "events": "Eventi politici e fiscali",
+    "allEvents": "Tutti i {count} eventi, dal {from} al {to}",
+    "eventsNote": "I trattini sulla linea di base del grafico segnano gli anni con un evento. Un trasferimento contato in un anno può essere avvenuto l’anno prima. L’elenco mostra che cosa è venuto prima o dopo, non che cosa ne è la causa.",
+    "who": "Chi: {names}",
     "limits": "Ciò che questi numeri non mostrano",
     "source": "Fonte: {publisher}, letta il {date}",
-    "break": {
-      "allYear": "Dal 2012 i file includono tutte le dichiarazioni ricevute nell’anno solare (prima: fino a fine settembre) e abbinano anche coniugi e familiari a carico: gli anni precedenti non si confrontano direttamente.",
-      "matching": "Dal 2023 l’IRS abbina le dichiarazioni in modo diverso: circa il 5% di dichiarazioni in più."
+    "converted": "Reddito in {currency}, ogni anno al cambio medio di quell’anno.",
+    "none": {
+      "title": "Ancora nessun conteggio dei trasferimenti per {place}",
+      "text": "Questa pagina mostra chi arriva in un luogo e chi lo lascia, dove un ente conta i trasferimenti da luogo a luogo. Per {place} non è caricato alcun conteggio di questo tipo.",
+      "above": "{place} ne ha uno: aprilo",
+      "back": "Torna a {place}"
     },
-    "limit": {
-      "filers": "Sono contate solo le persone presenti nelle dichiarazioni federali dei redditi. Molti non devono presentarne e mancano.",
-      "address": "Un trasferimento è un indirizzo postale cambiato tra le dichiarazioni di due anni di presentazione; l’anno indicato è il secondo. L’indirizzo può non essere la residenza.",
-      "abroad": "Solo trasferimenti tra i 50 Stati e il Distretto di Columbia; quelli da e per l’estero sono esclusi.",
-      "people": "Le «persone» sono le esenzioni dichiarate nei file più vecchi e gli individui in quelli nuovi: vicine a un conteggio delle teste, ma non uguali.",
-      "hidden": "I flussi molto piccoli sono omessi per proteggere i contribuenti (dai dati 2019, meno di 10 dichiarazioni). I totali sommano i flussi mostrati.",
-      "income": "Il reddito è il reddito lordo rettificato della dichiarazione del secondo anno, guadagnato l’anno prima, non corretto per l’inflazione. Mostrato dal 1996."
+    "view": {
+      "said": {
+        "people": {
+          "out": "Nel {year} hanno lasciato {place} <n>{count} persone in più</n> di quante ne sono arrivate.",
+          "in": "Nel {year} sono arrivate a {place} <n>{count} persone in più</n> di quante ne sono partite."
+        },
+        "households": {
+          "out": "Nel {year} hanno lasciato {place} <n>{count} nuclei familiari in più</n> di quanti ne sono arrivati.",
+          "in": "Nel {year} sono arrivati a {place} <n>{count} nuclei familiari in più</n> di quanti ne sono partiti."
+        },
+        "income": {
+          "out": "Nel {year} chi ha lasciato {place} ha dichiarato <n>{count} di reddito in più</n> di chi è arrivato.",
+          "in": "Nel {year} chi è arrivato a {place} ha dichiarato <n>{count} di reddito in più</n> di chi è partito."
+        },
+        "even": "Nel {year} a {place} è arrivato quanto è partito.",
+        "none": "La fonte non indica alcun dato di questo tipo per {place} nel {year}."
+      },
+      "counted": "Che cosa si conta",
+      "kind": {
+        "people": "Persone",
+        "households": "Nuclei",
+        "income": "Reddito"
+      },
+      "tide": "La marea",
+      "arrived": "Arrivi",
+      "left": "Partenze",
+      "net": "Saldo",
+      "netSaid": "Saldo: arrivi meno partenze.",
+      "year": "Anno",
+      "chooseYear": "Anno. Trascina, tocca o usa i tasti freccia.",
+      "marks": "Eventi e cambi nel conteggio",
+      "inYear": "Nel {year}",
+      "caption": "{place}, dal {from} al {to}. Sopra la linea: arrivi. Sotto: partenze.",
+      "captionBreaks": "Un vuoto con una linea tratteggiata: da quell’anno la fonte conta in modo diverso.",
+      "where": "Dove, {year}",
+      "cameFrom": "Arrivati da",
+      "wentTo": "Partiti per",
+      "row": "{place}: {in} arrivati da lì, {out} partiti per lì",
+      "showAll": "Mostra tutti i {count} luoghi",
+      "showFewer": "Mostra i {count} maggiori",
+      "noPairs": "La fonte non indica coppie di luoghi per il {year}.",
+      "loading": "Caricamento del {year}"
     }
   }
 }

@@ -73,6 +73,7 @@ describe("checkBatch", () => {
       jurisdictions: [],
       relations: [],
       facts: [],
+      flows: [],
       postcodes: [row, { ...row, postcode: "80530" }, row],
       areas: [],
       instruments: [],

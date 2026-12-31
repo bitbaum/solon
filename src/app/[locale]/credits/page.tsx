@@ -3,7 +3,8 @@ import { useTranslations } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { toLocale } from "@/i18n/routing";
-import { MOVE_SOURCES } from "@/lib/config/moves";
+import { placesConfig } from "@/lib/config/places";
+import { flowSources } from "@/lib/config/places/schema";
 import { PHOTOS } from "@/lib/content/photos";
 import { allPlacePhotos } from "@/lib/places/place-photo";
 
@@ -70,15 +71,15 @@ export default function CreditsPage({ params, searchParams }: Params & Search) {
           {t("dataTitle")}
         </h2>
         <ul className="mt-8 divide-y divide-subtle border-y border-subtle text-sm">
-          {MOVE_SOURCES.map((s) => (
+          {flowSources(placesConfig).map((s) => (
             <li key={s.key} className="py-3">
               <a
-                href={s.url}
+                href={s.homepage}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex min-h-11 items-center text-fg-primary underline underline-offset-4"
               >
-                {s.publisher}: {s.title}
+                {s.publisher}: {s.dataset}
               </a>
             </li>
           ))}

@@ -66,4 +66,4 @@ src/lib/media/manifest.json
 .media
 
 # Written by scripts/moves-us-states.ts, one pair of places per line.
-data/moves/us-states.json
+data/places/united-states/state-to-state-moves.json
