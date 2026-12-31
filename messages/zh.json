@@ -4699,7 +4699,7 @@
     "needCount": "{count, plural, other {# 人表示需要}}",
     "offer": "我可以做",
     "offerAs": "以 {name} 的名义提供",
-    "withdraw": "撤回我的提供",
+    "withdrawAs": "撤回以 {name} 名义的提供",
     "offeredBy": "提供者：",
     "careful": "在这里提问可能让您付出代价。请先阅读：",
     "kept": "“我需要”不保存姓名和地址。提供服务会以您选择的资料公开显示。",

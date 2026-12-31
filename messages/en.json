@@ -4699,7 +4699,7 @@
     "needCount": "{count, plural, one {# person says they need this} other {# people say they need this}}",
     "offer": "I can do this",
     "offerAs": "I can do this, as {name}",
-    "withdraw": "Take my offer back",
+    "withdrawAs": "Take back my offer as {name}",
     "offeredBy": "Offered by:",
     "careful": "Asking can cost you here. Read this first:",
     "kept": "Saying you need something keeps no name and no address with it. An offer is public under the profile you choose.",

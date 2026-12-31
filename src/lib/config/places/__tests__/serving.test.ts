@@ -55,6 +55,7 @@ describe("a place two authorities claim", () => {
 
   it("does not answer from Zürich where Zürich is not meant", () => {
     expect(governmentAbout("/yalta", "I need food")).toBeNull();
+    expect(governmentAbout("/yalta/for/papers", "I need food")).toBeNull();
     expect(governmentAbout("/places/world/georgia", "I need food")).toBeNull();
     expect(governmentAbout("/yalta", "How do I register in Zürich?")).toBe(governmentOf("zurich"));
     expect(governmentAbout("/law", "I need food")).toBe(governmentOf("zurich"));

@@ -74,7 +74,10 @@ export const eventsWith = (government: Government, id: string): LifeEvent[] =>
 /** The government a page of the site is about; null for every other page. */
 export function governmentAt(path: string): Government | null {
   const [, section, id] = path.split("/");
-  return `/${section}` === GOVERNMENT_PATH && id ? governmentOf(id) : null;
+  if (`/${section}` === GOVERNMENT_PATH) return id ? governmentOf(id) : null;
+  // A town's own page (/zurich) and what lies behind it are about its government too.
+  const town = townOf(section ?? "");
+  return town && "government" in town ? governmentOf(town.government) : null;
 }
 /** The one a question names, where that is another country or city than the page's. */
 export const governmentNamed = (question: string): Government | null =>
@@ -90,7 +93,7 @@ export function governmentAbout(path: string, question: string): Government | nu
   const at = governmentAt(path) ?? governmentFor(place);
   const named = governmentNamed(question);
   // On the page of a place not written out here, Zürich's offices are no answer.
-  if (!named || !at) return named ?? at ?? (place || townOf(path.slice(1)) ? null : ZURICH);
+  if (!named || !at) return named ?? at ?? (place || townOf(path.split("/")[1] ?? "") ? null : ZURICH);
   const countryOf = (g: Government) => lineOf(g).at(-1);
   return countryOf(at) === countryOf(named) && at.level !== "country" ? at : named;
 }
