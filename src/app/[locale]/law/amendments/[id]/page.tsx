@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import { redirect } from "@/i18n/navigation";
 import { getFormatter, getTranslations, setRequestLocale } from "next-intl/server";
 import { toLocale } from "@/i18n/routing";
 import { Link } from "@/i18n/navigation";
@@ -47,6 +48,8 @@ export default async function AmendmentPage({ params }: { params: Params }) {
   if (!UUID.test(id)) notFound();
   const amendment = await loadAmendment(db, id);
   if (!amendment) notFound();
+  // A draft for another place is not a change to this act's own law: it has its own page.
+  if (amendment.adoptedFor) redirect({ href: `/law/adoptions/${amendment.id}`, locale });
   const t = await getTranslations({ locale, namespace: "Amend.amendment" });
   const format = await getFormatter({ locale });
   const act = await loadActView(db, { id: amendment.actId, lang: "de", page: 1 });

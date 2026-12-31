@@ -2499,6 +2499,127 @@
       "neutral": "Solon ne prend pas parti sur la proposition. Le soutien compté montre que des personnes veulent ce changement ; ce ne sont pas des signatures au sens de la loi."
     }
   },
+  "Adopt": {
+    "action": "Prendre comme modèle pour un autre lieu",
+    "metaTitle": "Une loi comme modèle",
+    "kicker": "Une loi comme modèle",
+    "pick": {
+      "title": "Pour quel lieu ?",
+      "lead": "Vous prenez « {act} » comme modèle. Choisissez le lieu pour lequel vous voulez le proposer. Rien ne change dans le droit dont il vient ({model}).",
+      "label": "Le lieu auquel le projet est destiné",
+      "finding": "Recherche du droit qui s’y applique …",
+      "none": "Aucune autorité qui fait le droit n’est encore connue pour ce lieu. Essayez la région ou le pays qui l’entoure.",
+      "same": "Cet acte est déjà le droit de ce lieu ({place}). Pour le modifier, ouvrez l’acte et proposez un changement.",
+      "nearest": "Aucun droit propre n’est enregistré ici pour {picked}. Le projet serait donc destiné à : {place}.",
+      "continue": "Continuer avec : {place}",
+      "failed": "Cela n’a pas fonctionné. Veuillez réessayer.",
+      "back": "Retour à « {act} »"
+    },
+    "start": {
+      "title": "{act}, comme modèle pour : {place}",
+      "provisions": "{count, plural, one {# disposition} other {# dispositions}}, mot pour mot comme publié ({model}).",
+      "misfits": "{count, plural, =0 {Aucune disposition ne nomme} one {# disposition nomme} other {# dispositions nomment}} une chose qui existe au lieu du modèle ({model}) et peut-être pas au lieu visé ({place}).",
+      "namesList": "Parmi elles : {names}.",
+      "notChecked": "Le texte n’a pas été vérifié pour les noms propres au lieu du modèle ({model}) : aucun n’est encore enregistré. Chaque disposition peut tout de même être adaptée à la main.",
+      "placesOnly": "Seuls les noms de lieux ont été recherchés. Les fonctions et les institutions du lieu du modèle ({model}) ne sont pas encore enregistrées.",
+      "targetUnknown": "Le nom que le lieu visé ({place}) donne à ses propres fonctions n’est pas encore enregistré ; chaque nom est donc montré tel quel.",
+      "yours": "Rien n’est changé à votre place. Vous les parcourez un par un et décidez : d’autres mots, supprimer la disposition ou la garder.",
+      "replaces": "Le projet prendrait la place de",
+      "replacesNone": "Aucun acte nommé",
+      "begin": "Commencer le projet",
+      "beginning": "Démarrage …",
+      "signIn": "Se connecter pour commencer le projet",
+      "public": "Le projet est public dès le départ, sous un nom créé pour ce seul projet.",
+      "failed": "Le projet n’a pas pu être commencé : {reason}",
+      "defaultTitle": "{act}, adapté pour : {place}",
+      "otherPlace": "Choisir un autre lieu"
+    },
+    "draft": {
+      "kicker": "Projet pour : {place}",
+      "title": "{act}, adapté pour : {place}",
+      "standing": "{changes, plural, =0 {Aucun changement par rapport au modèle pour l’instant.} one {# changement par rapport au modèle.} other {# changements par rapport au modèle.}}",
+      "open": "{open, plural, =0 {Plus aucune disposition ne nomme une chose} one {# disposition nomme encore une chose} other {# dispositions nomment encore une chose}} du lieu du modèle ({model}).",
+      "meta": "Modèle : <act>la loi telle que publiée ({model})</act> · révision {revision}, {date}.",
+      "variantOf": "Une variante d’<link>un autre projet</link>.",
+      "outdated": "Le modèle a changé depuis la rédaction de ce projet ({model}). Le projet montre le texte pour lequel il a été écrit.",
+      "notLaw": "Ceci est un projet que des personnes proposent. Ce n’est pas du droit en vigueur, ni au lieu visé ({place}) ni ailleurs. Le soutien exprimé ici montre que des personnes le veulent ; la voie officielle dit ce qu’il faut."
+    },
+    "work": {
+      "title": "Questions ouvertes",
+      "step": "{at} sur {total}",
+      "previous": "Question précédente",
+      "next": "Question suivante",
+      "nameThere": "« {name} » : le lieu visé ({place}) a « {there} »",
+      "nameThereLang": "« {name} » : le lieu visé ({place}) a « {there} » ({language})",
+      "nameNone": "{names} : rien d’enregistré pour le lieu visé ({place})",
+      "replace": "D’autres mots",
+      "remove": "Supprimer",
+      "keep": "Garder",
+      "editLabel": "La disposition dans vos mots",
+      "suggest": "Suggérer une formulation",
+      "suggesting": "Demande en cours …",
+      "suggested": "Cette formulation a été suggérée par un modèle d’IA. Lisez chaque mot avant de la reprendre, et corrigez ce qui est faux.",
+      "suggestStill": "Elle nomme encore : {names}.",
+      "suggestFailed": "Aucune suggestion n’a pu être faite pour l’instant. Vous pouvez l’écrire vous-même.",
+      "use": "Reprendre cette formulation",
+      "back": "Retour",
+      "unchanged": "Changez au moins un mot, ou revenez en arrière et choisissez « Garder ».",
+      "decided": {
+        "replace": "Nouvelle formulation",
+        "repeal": "Supprimée",
+        "keep": "Gardée telle quelle"
+      },
+      "undo": "Annuler",
+      "done": "Vous les avez toutes parcourues.",
+      "pending": "{count, plural, one {# décision n’est pas encore enregistrée.} other {# décisions ne sont pas encore enregistrées.}}",
+      "save": "Enregistrer comme révision {revision}",
+      "saving": "Enregistrement …",
+      "saveFailed": "L’enregistrement a échoué : {reason}",
+      "keptNote": "Une disposition gardée n’est pas un changement. Elle reste comptée comme ouverte."
+    },
+    "still": {
+      "title": "Ce que le projet nomme encore",
+      "row": "{count, plural, one {# disposition} other {# dispositions}}",
+      "more": "Montrer les {count} noms",
+      "none": "Plus rien du lieu du modèle ({model}) n’est nommé.",
+      "kinds": {
+        "office": "Fonction",
+        "institution": "Institution",
+        "place": "Lieu",
+        "currency": "Monnaie",
+        "act": "Autre loi"
+      }
+    },
+    "changes": {
+      "title": "Ce qu’il change par rapport au modèle",
+      "none": "Rien pour l’instant. Le projet se lit comme le modèle.",
+      "more": "Montrer les {count} changements"
+    },
+    "beside": {
+      "title": "À côté du droit actuel du lieu visé ({place})",
+      "replaces": "Il prendrait la place de <act>{name}</act>.",
+      "law": "Tout le droit de ce lieu enregistré ici ({place})",
+      "notHeld": "Aucun droit de ce lieu ({place}) n’est encore enregistré ici ; rien ne peut donc être mis à côté du projet."
+    },
+    "route": {
+      "title": "Comment le droit y est modifié ({place})",
+      "none": "Aucune voie officielle n’est encore connue pour une loi de ce genre dans ce lieu ({place}). Elle apparaîtra ici dès que sa source aura été lue."
+    },
+    "variant": {
+      "button": "Faire votre propre variante",
+      "signIn": "Se connecter pour faire votre variante",
+      "making": "Création …",
+      "failed": "La variante n’a pas pu être créée : {reason}"
+    },
+    "list": {
+      "usedTitle": "Pris comme modèle pour un autre lieu",
+      "forPlace": "Pour : {place}",
+      "hereTitle": "Proposé ici, sur le modèle du droit d’un autre lieu",
+      "hereNote": "Ce sont des projets que des personnes proposent, pas du droit en vigueur. Les plus récents viennent en premier.",
+      "row": "{changes, plural, =0 {aucun changement pour l’instant} one {# changement} other {# changements}} · {support}",
+      "rowFrom": "Modèle venu de : {place} · {counts}"
+    }
+  },
   "Atlas": {
     "world": "Le monde",
     "worldTitle": "Le droit du monde, pièce par pièce",

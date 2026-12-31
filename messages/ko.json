@@ -2499,6 +2499,127 @@
       "neutral": "Solon은 이 제안에 대해 편을 들지 않습니다. 여기서 세는 지지는 사람들이 그 변화를 원한다는 증거이며, 법에 따른 서명이 아닙니다."
     }
   },
+  "Adopt": {
+    "action": "다른 곳을 위한 본보기로 쓰기",
+    "metaTitle": "법률을 본보기로",
+    "kicker": "법률을 본보기로",
+    "pick": {
+      "title": "어느 곳을 위한 것인가요?",
+      "lead": "“{act}”을(를) 본보기로 삼습니다. 제안하려는 곳을 고르세요. 원래의 법({model})은 아무것도 바뀌지 않습니다.",
+      "label": "초안의 대상이 되는 곳",
+      "finding": "그곳에 누구의 법이 적용되는지 찾는 중 …",
+      "none": "이곳에 대해 법을 만드는 기관이 아직 알려져 있지 않습니다. 주변 지역이나 나라로 찾아보세요.",
+      "same": "이 법령은 이미 이곳({place})의 법입니다. 바꾸려면 법령을 열어 변경을 제안하세요.",
+      "nearest": "이곳({picked})만의 법은 여기에 기록되어 있지 않습니다. 그래서 초안의 대상은 다음과 같습니다: {place}.",
+      "continue": "다음으로 계속: {place}",
+      "failed": "되지 않았습니다. 다시 시도해 주세요.",
+      "back": "“{act}”(으)로 돌아가기"
+    },
+    "start": {
+      "title": "{act}, 다음 곳을 위한 본보기: {place}",
+      "provisions": "{count, plural, other {조항 #개}}, 공표된 그대로 한 글자도 다르지 않게({model}).",
+      "misfits": "본보기의 곳({model})에는 있고 대상 지역({place})에는 없을 수도 있는 것을 가리키는 조항이 {count, plural, =0 {없습니다.} other {#개 있습니다.}}",
+      "namesList": "그 가운데: {names}.",
+      "notChecked": "본보기의 곳({model})에 속하는 이름이 있는지 본문을 확인하지 않았습니다. 아직 기록된 이름이 없기 때문입니다. 그래도 모든 조항을 직접 고칠 수 있습니다.",
+      "placesOnly": "지명만 찾았습니다. 본보기의 곳({model})의 직위와 기관은 아직 기록되어 있지 않습니다.",
+      "targetUnknown": "대상 지역({place})이 자기 직위를 무엇이라 부르는지는 아직 기록되어 있지 않아, 모든 이름을 있는 그대로 보여 줍니다.",
+      "yours": "여러분을 대신해 바뀌는 것은 없습니다. 하나씩 살펴보고 정합니다: 다른 말로 바꾸기, 조항 빼기, 그대로 두기.",
+      "replaces": "초안이 대신하게 될 법령",
+      "replacesNone": "지정한 법령 없음",
+      "begin": "초안 시작하기",
+      "beginning": "시작하는 중 …",
+      "signIn": "로그인하고 초안 시작하기",
+      "public": "초안은 처음부터 공개되며, 이 초안만을 위해 만든 이름으로 표시됩니다.",
+      "failed": "초안을 시작할 수 없었습니다: {reason}",
+      "defaultTitle": "{act}, 다음 곳에 맞게 고침: {place}",
+      "otherPlace": "다른 곳 고르기"
+    },
+    "draft": {
+      "kicker": "초안, 대상: {place}",
+      "title": "{act}, 다음 곳에 맞게 고침: {place}",
+      "standing": "{changes, plural, =0 {본보기와 달라진 점이 아직 없습니다.} other {본보기와 달라진 점이 #개 있습니다.}}",
+      "open": "본보기의 곳({model})의 것을 가리키는 조항이 {open, plural, =0 {더는 없습니다.} other {아직 #개 있습니다.}}",
+      "meta": "본보기: <act>공표된 그대로의 법률({model})</act> · 제{revision}판, {date}.",
+      "variantOf": "<link>다른 초안</link>의 다른 판입니다.",
+      "outdated": "이 초안이 쓰인 뒤에 본보기가 바뀌었습니다({model}). 초안은 쓰일 때의 본문을 보여 줍니다.",
+      "notLaw": "이것은 사람들이 제안하는 초안입니다. 대상 지역({place})에서도, 어디에서도 법이 아닙니다. 여기의 지지는 사람들이 이를 원한다는 것을 보여 주고, 공식 절차는 무엇이 필요한지 알려 줍니다."
+    },
+    "work": {
+      "title": "남은 물음",
+      "step": "{total}개 중 {at}번째",
+      "previous": "이전 물음",
+      "next": "다음 물음",
+      "nameThere": "“{name}”: 대상 지역({place})에는 “{there}”이(가) 있습니다",
+      "nameThereLang": "“{name}”: 대상 지역({place})에는 “{there}”이(가) 있습니다({language})",
+      "nameNone": "{names}: 대상 지역({place})에 대해 기록된 것이 없습니다",
+      "replace": "다른 말로",
+      "remove": "빼기",
+      "keep": "그대로",
+      "editLabel": "여러분의 말로 쓴 조항",
+      "suggest": "문안 제안받기",
+      "suggesting": "물어보는 중 …",
+      "suggested": "이 문안은 AI 모델이 제안한 것입니다. 받아들이기 전에 한 단어씩 읽고 틀린 곳을 고치세요.",
+      "suggestStill": "아직 가리키는 것: {names}.",
+      "suggestFailed": "지금은 제안을 만들 수 없었습니다. 직접 쓰실 수 있습니다.",
+      "use": "이 문안 쓰기",
+      "back": "뒤로",
+      "unchanged": "적어도 한 단어를 바꾸거나, 뒤로 가서 “그대로”를 고르세요.",
+      "decided": {
+        "replace": "새 문안",
+        "repeal": "뺌",
+        "keep": "그대로 둠"
+      },
+      "undo": "되돌리기",
+      "done": "모두 살펴보았습니다.",
+      "pending": "{count, plural, other {결정 #개가 아직 저장되지 않았습니다.}}",
+      "save": "제{revision}판으로 저장",
+      "saving": "저장하는 중 …",
+      "saveFailed": "저장할 수 없었습니다: {reason}",
+      "keptNote": "그대로 둔 조항은 변경이 아닙니다. 남은 물음으로 계속 셉니다."
+    },
+    "still": {
+      "title": "초안이 아직 가리키는 것",
+      "row": "{count, plural, other {조항 #개}}",
+      "more": "이름 {count}개 모두 보기",
+      "none": "본보기의 곳({model})의 것은 더는 가리키지 않습니다.",
+      "kinds": {
+        "office": "직위",
+        "institution": "기관",
+        "place": "곳",
+        "currency": "돈",
+        "act": "다른 법률"
+      }
+    },
+    "changes": {
+      "title": "본보기와 달라지는 점",
+      "none": "아직 없습니다. 초안은 본보기와 똑같이 읽힙니다.",
+      "more": "달라진 점 {count}개 모두 보기"
+    },
+    "beside": {
+      "title": "대상 지역({place})의 지금 법과 나란히",
+      "replaces": "이것은 <act>{name}</act>을(를) 대신하게 됩니다.",
+      "law": "여기에 담긴 이곳의 모든 법({place})",
+      "notHeld": "이곳({place})의 법은 아직 여기에 담겨 있지 않아, 초안과 나란히 놓을 것이 없습니다."
+    },
+    "route": {
+      "title": "그곳에서 법을 바꾸는 방법({place})",
+      "none": "이곳({place})에서 이런 종류의 법률에 대한 공식 절차는 아직 알려져 있지 않습니다. 출처를 읽는 대로 여기에 나타납니다."
+    },
+    "variant": {
+      "button": "나만의 다른 판 만들기",
+      "signIn": "로그인하고 나만의 다른 판 만들기",
+      "making": "만드는 중 …",
+      "failed": "다른 판을 만들 수 없었습니다: {reason}"
+    },
+    "list": {
+      "usedTitle": "다른 곳을 위한 본보기로 쓰임",
+      "forPlace": "대상: {place}",
+      "hereTitle": "여기에 제안됨, 다른 곳의 법을 본보기로",
+      "hereNote": "사람들이 제안하는 초안이며 법이 아닙니다. 새로운 것부터 나열됩니다.",
+      "row": "{changes, plural, =0 {달라진 점 아직 없음} other {달라진 점 #개}} · {support}",
+      "rowFrom": "본보기의 출처: {place} · {counts}"
+    }
+  },
   "Atlas": {
     "world": "세계",
     "worldTitle": "세계의 법, 하나씩",

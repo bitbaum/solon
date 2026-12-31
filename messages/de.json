@@ -2499,6 +2499,127 @@
       "neutral": "Solon nimmt zum Vorschlag nicht Stellung. Die gezählte Unterstützung zeigt, dass Menschen die Änderung wollen; sie ist keine Unterschriftensammlung im Sinne des Gesetzes."
     }
   },
+  "Adopt": {
+    "action": "Als Vorlage für einen anderen Ort nehmen",
+    "metaTitle": "Ein Gesetz als Vorlage",
+    "kicker": "Ein Gesetz als Vorlage",
+    "pick": {
+      "title": "Für welchen Ort?",
+      "lead": "Sie nehmen «{act}» als Vorlage. Wählen Sie den Ort, für den Sie es vorschlagen wollen. Am Recht, aus dem es stammt ({model}), ändert sich nichts.",
+      "label": "Der Ort, für den der Entwurf ist",
+      "finding": "Wir schauen nach, wessen Recht dort gilt …",
+      "none": "Für diesen Ort ist noch keine Stelle bekannt, die Recht setzt. Versuchen Sie es mit der Region oder dem Land darum herum.",
+      "same": "Dieser Erlass ist bereits das Recht dieses Ortes ({place}). Um ihn zu ändern, öffnen Sie den Erlass und schlagen Sie eine Änderung vor.",
+      "nearest": "Für {picked} ist hier kein eigenes Recht erfasst. Der Entwurf wäre deshalb für: {place}.",
+      "continue": "Weiter mit: {place}",
+      "failed": "Das hat nicht geklappt. Bitte versuchen Sie es noch einmal.",
+      "back": "Zurück zu «{act}»"
+    },
+    "start": {
+      "title": "{act}, als Vorlage für: {place}",
+      "provisions": "{count, plural, one {# Bestimmung} other {# Bestimmungen}}, Wort für Wort wie veröffentlicht ({model}).",
+      "misfits": "{count, plural, =0 {Keine Bestimmung nennt} one {# Bestimmung nennt} other {# Bestimmungen nennen}} etwas, das es am Ort der Vorlage ({model}) gibt und am Zielort ({place}) vielleicht nicht.",
+      "namesList": "Darunter: {names}.",
+      "notChecked": "Der Text wurde nicht auf Namen geprüft, die zum Ort der Vorlage ({model}) gehören: Dafür sind noch keine erfasst. Jede Bestimmung lässt sich trotzdem von Hand anpassen.",
+      "placesOnly": "Gesucht wurde nur nach Ortsnamen. Die Ämter und Einrichtungen am Ort der Vorlage ({model}) sind noch nicht erfasst.",
+      "targetUnknown": "Wie die eigenen Ämter am Zielort ({place}) heissen, ist noch nicht erfasst. Darum wird jeder Name so gezeigt, wie er dasteht.",
+      "yours": "Nichts wird für Sie geändert. Sie gehen die Stellen einzeln durch und entscheiden: andere Worte, Bestimmung streichen oder behalten.",
+      "replaces": "Der Entwurf träte an die Stelle von",
+      "replacesNone": "Kein Erlass genannt",
+      "begin": "Entwurf beginnen",
+      "beginning": "Wird begonnen …",
+      "signIn": "Anmelden und Entwurf beginnen",
+      "public": "Der Entwurf ist von Anfang an öffentlich, unter einem Namen, der nur für diesen Entwurf gilt.",
+      "failed": "Der Entwurf konnte nicht begonnen werden: {reason}",
+      "defaultTitle": "{act}, angepasst für: {place}",
+      "otherPlace": "Anderen Ort wählen"
+    },
+    "draft": {
+      "kicker": "Entwurf für: {place}",
+      "title": "{act}, angepasst für: {place}",
+      "standing": "{changes, plural, =0 {Noch keine Änderung gegenüber der Vorlage.} one {# Änderung gegenüber der Vorlage.} other {# Änderungen gegenüber der Vorlage.}}",
+      "open": "{open, plural, =0 {Keine Bestimmung nennt mehr etwas} one {# Bestimmung nennt noch etwas} other {# Bestimmungen nennen noch etwas}} vom Ort der Vorlage ({model}).",
+      "meta": "Vorlage: <act>das Gesetz, wie es veröffentlicht ist ({model})</act> · Fassung {revision}, {date}.",
+      "variantOf": "Eine Variante <link>eines anderen Entwurfs</link>.",
+      "outdated": "Die Vorlage wurde geändert, seit dieser Entwurf geschrieben wurde ({model}). Der Entwurf zeigt den Text, für den er geschrieben wurde.",
+      "notLaw": "Das ist ein Entwurf, den Menschen vorschlagen. Er ist kein geltendes Recht, weder am Zielort ({place}) noch sonst irgendwo. Unterstützung hier zeigt, dass Menschen ihn wollen; der offizielle Weg sagt, was es dafür braucht."
+    },
+    "work": {
+      "title": "Offene Fragen",
+      "step": "{at} von {total}",
+      "previous": "Vorherige Frage",
+      "next": "Nächste Frage",
+      "nameThere": "«{name}»: Am Zielort ({place}) gibt es «{there}»",
+      "nameThereLang": "«{name}»: Am Zielort ({place}) gibt es «{there}» ({language})",
+      "nameNone": "{names}: Für den Zielort ({place}) ist nichts erfasst",
+      "replace": "Andere Worte",
+      "remove": "Streichen",
+      "keep": "Behalten",
+      "editLabel": "Die Bestimmung in Ihren Worten",
+      "suggest": "Wortlaut vorschlagen",
+      "suggesting": "Wird gefragt …",
+      "suggested": "Diesen Wortlaut hat ein KI-Modell vorgeschlagen. Lesen Sie jedes Wort, bevor Sie ihn übernehmen, und ändern Sie, was nicht stimmt.",
+      "suggestStill": "Er nennt noch: {names}.",
+      "suggestFailed": "Gerade liess sich kein Vorschlag machen. Sie können den Wortlaut selbst schreiben.",
+      "use": "Wortlaut übernehmen",
+      "back": "Zurück",
+      "unchanged": "Ändern Sie mindestens ein Wort, oder gehen Sie zurück und wählen Sie «Behalten».",
+      "decided": {
+        "replace": "Neuer Wortlaut",
+        "repeal": "Gestrichen",
+        "keep": "Unverändert behalten"
+      },
+      "undo": "Rückgängig",
+      "done": "Sie sind alle durchgegangen.",
+      "pending": "{count, plural, one {# Entscheid ist noch nicht gespeichert.} other {# Entscheide sind noch nicht gespeichert.}}",
+      "save": "Als Fassung {revision} speichern",
+      "saving": "Wird gespeichert …",
+      "saveFailed": "Das Speichern hat nicht geklappt: {reason}",
+      "keptNote": "Eine behaltene Bestimmung ist keine Änderung. Sie bleibt als offen gezählt."
+    },
+    "still": {
+      "title": "Was der Entwurf noch nennt",
+      "row": "{count, plural, one {# Bestimmung} other {# Bestimmungen}}",
+      "more": "Alle {count} Namen zeigen",
+      "none": "Vom Ort der Vorlage ({model}) wird nichts mehr genannt.",
+      "kinds": {
+        "office": "Amt",
+        "institution": "Einrichtung",
+        "place": "Ort",
+        "currency": "Geld",
+        "act": "Anderes Gesetz"
+      }
+    },
+    "changes": {
+      "title": "Was er gegenüber der Vorlage ändert",
+      "none": "Noch nichts. Der Entwurf lautet wie die Vorlage.",
+      "more": "Alle {count} Änderungen zeigen"
+    },
+    "beside": {
+      "title": "Neben dem heutigen Recht am Zielort ({place})",
+      "replaces": "Er träte an die Stelle von <act>{name}</act>.",
+      "law": "Alles hier erfasste Recht dieses Ortes ({place})",
+      "notHeld": "Von diesem Ort ({place}) ist hier noch kein Recht erfasst. Darum lässt sich dem Entwurf nichts gegenüberstellen."
+    },
+    "route": {
+      "title": "Wie dort das Recht geändert wird ({place})",
+      "none": "Für ein Gesetz dieser Art ist für diesen Ort ({place}) noch kein offizieller Weg bekannt. Er erscheint hier, sobald seine Quelle gelesen ist."
+    },
+    "variant": {
+      "button": "Eigene Variante machen",
+      "signIn": "Anmelden und eigene Variante machen",
+      "making": "Wird angelegt …",
+      "failed": "Die Variante konnte nicht angelegt werden: {reason}"
+    },
+    "list": {
+      "usedTitle": "Als Vorlage für einen anderen Ort genommen",
+      "forPlace": "Für: {place}",
+      "hereTitle": "Hier vorgeschlagen, nach dem Recht eines anderen Ortes",
+      "hereNote": "Das sind Entwürfe, die Menschen vorschlagen, kein geltendes Recht. Die neuesten stehen zuerst.",
+      "row": "{changes, plural, =0 {noch keine Änderung} one {# Änderung} other {# Änderungen}} · {support}",
+      "rowFrom": "Vorlage aus: {place} · {counts}"
+    }
+  },
   "Atlas": {
     "world": "Die Welt",
     "worldTitle": "Das Recht der Welt, Stück für Stück",

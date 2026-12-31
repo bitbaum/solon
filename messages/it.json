@@ -2499,6 +2499,127 @@
       "neutral": "Solon non prende posizione sulla proposta. Il sostegno contato mostra che delle persone vogliono il cambiamento; non sono firme ai sensi della legge."
     }
   },
+  "Adopt": {
+    "action": "Prendere come modello per un altro luogo",
+    "metaTitle": "Una legge come modello",
+    "kicker": "Una legge come modello",
+    "pick": {
+      "title": "Per quale luogo?",
+      "lead": "Lei prende «{act}» come modello. Scelga il luogo per il quale vuole proporlo. Nulla cambia nel diritto da cui proviene ({model}).",
+      "label": "Il luogo a cui è destinata la bozza",
+      "finding": "Ricerca del diritto che vi si applica …",
+      "none": "Per questo luogo non è ancora nota alcuna autorità che fa il diritto. Provi con la regione o il paese intorno.",
+      "same": "Questo atto è già il diritto di questo luogo ({place}). Per modificarlo, apra l’atto e proponga una modifica.",
+      "nearest": "Per {picked} qui non è registrato un diritto proprio. La bozza sarebbe quindi destinata a: {place}.",
+      "continue": "Continuare con: {place}",
+      "failed": "Non ha funzionato. Riprovi.",
+      "back": "Torna a «{act}»"
+    },
+    "start": {
+      "title": "{act}, come modello per: {place}",
+      "provisions": "{count, plural, one {# disposizione} other {# disposizioni}}, parola per parola come pubblicato ({model}).",
+      "misfits": "{count, plural, =0 {Nessuna disposizione nomina} one {# disposizione nomina} other {# disposizioni nominano}} qualcosa che esiste nel luogo del modello ({model}) e forse non nel luogo di destinazione ({place}).",
+      "namesList": "Tra queste: {names}.",
+      "notChecked": "Il testo non è stato controllato per i nomi propri del luogo del modello ({model}): non ne è ancora registrato nessuno. Ogni disposizione può comunque essere adattata a mano.",
+      "placesOnly": "Sono stati cercati solo i nomi di luogo. Le cariche e le istituzioni del luogo del modello ({model}) non sono ancora registrate.",
+      "targetUnknown": "Come il luogo di destinazione ({place}) chiama le proprie cariche non è ancora registrato; ogni nome è quindi mostrato così com’è.",
+      "yours": "Nulla viene cambiato al posto Suo. Le scorre una alla volta e decide: altre parole, togliere la disposizione o tenerla.",
+      "replaces": "La bozza prenderebbe il posto di",
+      "replacesNone": "Nessun atto indicato",
+      "begin": "Iniziare la bozza",
+      "beginning": "Avvio …",
+      "signIn": "Accedere per iniziare la bozza",
+      "public": "La bozza è pubblica fin dall’inizio, sotto un nome creato solo per questa bozza.",
+      "failed": "Non è stato possibile iniziare la bozza: {reason}",
+      "defaultTitle": "{act}, adattato per: {place}",
+      "otherPlace": "Scegliere un altro luogo"
+    },
+    "draft": {
+      "kicker": "Bozza per: {place}",
+      "title": "{act}, adattato per: {place}",
+      "standing": "{changes, plural, =0 {Ancora nessuna modifica rispetto al modello.} one {# modifica rispetto al modello.} other {# modifiche rispetto al modello.}}",
+      "open": "{open, plural, =0 {Nessuna disposizione nomina più qualcosa} one {# disposizione nomina ancora qualcosa} other {# disposizioni nominano ancora qualcosa}} del luogo del modello ({model}).",
+      "meta": "Modello: <act>la legge come pubblicata ({model})</act> · revisione {revision}, {date}.",
+      "variantOf": "Una variante di <link>un’altra bozza</link>.",
+      "outdated": "Il modello è cambiato da quando questa bozza è stata scritta ({model}). La bozza mostra il testo per cui è stata scritta.",
+      "notLaw": "Questa è una bozza che delle persone propongono. Non è diritto in vigore, né nel luogo di destinazione ({place}) né altrove. Il sostegno qui mostra che delle persone la vogliono; la via ufficiale dice che cosa occorre."
+    },
+    "work": {
+      "title": "Questioni aperte",
+      "step": "{at} di {total}",
+      "previous": "Questione precedente",
+      "next": "Questione successiva",
+      "nameThere": "«{name}»: il luogo di destinazione ({place}) ha «{there}»",
+      "nameThereLang": "«{name}»: il luogo di destinazione ({place}) ha «{there}» ({language})",
+      "nameNone": "{names}: nulla di registrato per il luogo di destinazione ({place})",
+      "replace": "Altre parole",
+      "remove": "Togliere",
+      "keep": "Tenere",
+      "editLabel": "La disposizione con parole Sue",
+      "suggest": "Suggerire una formulazione",
+      "suggesting": "Richiesta in corso …",
+      "suggested": "Questa formulazione è stata suggerita da un modello di IA. Legga ogni parola prima di adottarla e corregga ciò che è sbagliato.",
+      "suggestStill": "Nomina ancora: {names}.",
+      "suggestFailed": "Al momento non è stato possibile fare un suggerimento. Può scriverla Lei.",
+      "use": "Adottare questa formulazione",
+      "back": "Indietro",
+      "unchanged": "Cambi almeno una parola, oppure torni indietro e scelga «Tenere».",
+      "decided": {
+        "replace": "Nuova formulazione",
+        "repeal": "Tolta",
+        "keep": "Tenuta così com’è"
+      },
+      "undo": "Annulla",
+      "done": "Le ha scorse tutte.",
+      "pending": "{count, plural, one {# decisione non è ancora salvata.} other {# decisioni non sono ancora salvate.}}",
+      "save": "Salvare come revisione {revision}",
+      "saving": "Salvataggio …",
+      "saveFailed": "Non è stato possibile salvare: {reason}",
+      "keptNote": "Una disposizione tenuta non è una modifica. Resta contata come aperta."
+    },
+    "still": {
+      "title": "Che cosa la bozza nomina ancora",
+      "row": "{count, plural, one {# disposizione} other {# disposizioni}}",
+      "more": "Mostrare tutti i {count} nomi",
+      "none": "Nulla del luogo del modello ({model}) è più nominato.",
+      "kinds": {
+        "office": "Carica",
+        "institution": "Istituzione",
+        "place": "Luogo",
+        "currency": "Moneta",
+        "act": "Altra legge"
+      }
+    },
+    "changes": {
+      "title": "Che cosa cambia rispetto al modello",
+      "none": "Ancora nulla. La bozza si legge come il modello.",
+      "more": "Mostrare tutte le {count} modifiche"
+    },
+    "beside": {
+      "title": "Accanto al diritto attuale del luogo di destinazione ({place})",
+      "replaces": "Prenderebbe il posto di <act>{name}</act>.",
+      "law": "Tutto il diritto di questo luogo registrato qui ({place})",
+      "notHeld": "Qui non è ancora registrato alcun diritto di questo luogo ({place}); nulla può quindi essere messo accanto alla bozza."
+    },
+    "route": {
+      "title": "Come vi si modifica il diritto ({place})",
+      "none": "Per una legge di questo tipo non è ancora nota una via ufficiale in questo luogo ({place}). Apparirà qui appena la sua fonte sarà stata letta."
+    },
+    "variant": {
+      "button": "Fare la propria variante",
+      "signIn": "Accedere per fare la propria variante",
+      "making": "Creazione …",
+      "failed": "Non è stato possibile creare la variante: {reason}"
+    },
+    "list": {
+      "usedTitle": "Preso come modello per un altro luogo",
+      "forPlace": "Per: {place}",
+      "hereTitle": "Proposto qui, sul modello del diritto di un altro luogo",
+      "hereNote": "Sono bozze che delle persone propongono, non diritto in vigore. Le più recenti vengono per prime.",
+      "row": "{changes, plural, =0 {ancora nessuna modifica} one {# modifica} other {# modifiche}} · {support}",
+      "rowFrom": "Modello da: {place} · {counts}"
+    }
+  },
   "Atlas": {
     "world": "Il mondo",
     "worldTitle": "Il diritto del mondo, pezzo per pezzo",
