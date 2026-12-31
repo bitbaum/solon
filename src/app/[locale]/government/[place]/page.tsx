@@ -18,6 +18,7 @@ import {
   eventView,
   governmentOf,
   processesByTopic,
+  recordOf,
   ZURICH,
 } from "@/lib/government/governments";
 import { mostNeeded, needsOf, needView } from "@/lib/government/help";
@@ -54,6 +55,7 @@ export default async function GovernmentPage({ params }: { params: Params }) {
   const government = governmentOf(place);
   if (!government) notFound();
   const name = textIn(government.place, locale);
+  const record = recordOf(government);
   const events = eventsOf(government).map((e) => eventView(e, locale, government));
   // The canton's and the city's offices are one directory; its long list stays on the city's page.
   const needs = needsOf(government).map((n) => needView(n, locale, government));
@@ -153,8 +155,8 @@ export default async function GovernmentPage({ params }: { params: Params }) {
         )}
         <section className="space-y-3 text-sm text-fg-secondary">
           <p>
-            <Link href={placeHref(government.path)} className={out}>
-              {t("place", { place: name })}
+            <Link href={placeHref(record.path)} className={out}>
+              {t("place", { place: textIn(record.place, locale) })}
             </Link>
           </p>
           <p className="text-xs text-fg-tertiary">

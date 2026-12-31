@@ -147,7 +147,7 @@
       "myPlaces": "What is new where you live and in the places you follow",
       "yourProfiles": "The names you speak under in public, one or several",
       "groups": "Communities people chose, each with its own rules",
-      "government": "What you need, the form and the office: Zürich, Switzerland, Liechtenstein",
+      "government": "What you need, the form and the office, in the towns written out",
       "certificates": "Check one, get one, or give one to somebody. Anybody can",
       "decide": "How a group proposes, votes and carries it out, in the open"
     },
@@ -4008,7 +4008,7 @@
     "back": "← Everything in {place}",
     "backToPlaces": "← All places",
     "where": "Where do you live?",
-    "whereLead": "Every place has its own rules. Choose yours: you get what your commune, canton and country decide, together.",
+    "whereLead": "Every place has its own rules. Choose yours: you get what your town, region and country decide, together.",
     "office": {
       "online": "takes submissions online",
       "description": "{name}: contact, how to submit something and a letter you can write here.",
@@ -4048,7 +4048,7 @@
       "family": "Family, from birth to death",
       "work": "Work",
       "money": "Money, insurance and taxes",
-      "residence": "Permits and becoming Swiss",
+      "residence": "Permits and citizenship",
       "everyday": "Driving, dogs, passport and daily life",
       "business": "Business, associations and events",
       "disputes": "Disputes: rent, money, debt"

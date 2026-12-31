@@ -7,7 +7,7 @@ import { Link } from "@/i18n/navigation";
 import { toLocale } from "@/i18n/routing";
 import { textIn } from "@/lib/config/services/types";
 import { governmentOf, placePath } from "@/lib/government/governments";
-import { dangerLine, helpPath, needIn, needView } from "@/lib/government/help";
+import { dangerLine, helpPath, needIn, needView, helpReadOn } from "@/lib/government/help";
 
 type Params = Promise<{ locale: string; place: string; need: string }>;
 
@@ -65,7 +65,7 @@ export default async function NeedPage({ params }: { params: Params }) {
             {t("help.title")}
           </Link>
         </div>
-        <HelpNote />
+        <HelpNote readOn={helpReadOn(government)} />
       </div>
     </PageLayout>
   );

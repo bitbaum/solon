@@ -147,7 +147,7 @@
       "myPlaces": "Le novità dove abita e nei luoghi che segue",
       "yourProfiles": "I nomi con cui parla in pubblico, uno o più",
       "groups": "Comunità scelte, ognuna con le sue regole",
-      "government": "Ciò che Le serve, il modulo e l’ufficio: Zurigo, Svizzera, Liechtenstein",
+      "government": "Cosa serve, il modulo e l'ufficio, nei comuni già descritti",
       "certificates": "Controllarne uno, ottenerne uno o darne uno. Possono farlo tutti",
       "decide": "Come un gruppo propone, vota e realizza, alla luce del sole"
     },
@@ -4008,7 +4008,7 @@
     "back": "← Tutto: {place}",
     "backToPlaces": "← Tutti i luoghi",
     "where": "Dove abita?",
-    "whereLead": "Ogni luogo ha le sue regole. Scelga il Suo: vede insieme ciò che decidono Comune, Cantone e Paese.",
+    "whereLead": "Ogni luogo ha le sue regole. Scelga il suo: vede insieme ciò che decidono comune, regione e Paese.",
     "office": {
       "online": "accetta invii online",
       "description": "{name}: contatto, come presentare qualcosa e una lettera che può scrivere qui.",

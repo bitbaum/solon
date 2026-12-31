@@ -147,7 +147,7 @@
       "myPlaces": "Les nouveautés là où vous habitez et dans les lieux que vous suivez",
       "yourProfiles": "Les noms sous lesquels vous parlez en public, un ou plusieurs",
       "groups": "Des communautés choisies, chacune avec ses règles",
-      "government": "Ce qu’il vous faut, le formulaire et le service : Zurich, Suisse, Liechtenstein",
+      "government": "Ce qu'il vous faut, le formulaire et le service, dans les communes déjà décrites",
       "certificates": "En vérifier un, en obtenir un ou en donner un. Tout le monde peut le faire",
       "decide": "Comment un groupe propose, vote et met en œuvre, au grand jour"
     },
@@ -4008,7 +4008,7 @@
     "back": "← Tout : {place}",
     "backToPlaces": "← Tous les lieux",
     "where": "Où habitez-vous ?",
-    "whereLead": "Chaque lieu a ses règles. Choisissez le vôtre : vous voyez ensemble ce que décident votre commune, votre canton et votre pays.",
+    "whereLead": "Chaque lieu a ses règles. Choisissez le vôtre : vous voyez ensemble ce que décident la commune, la région et le pays.",
     "office": {
       "online": "accepte les dépôts en ligne",
       "description": "{name} : contact, comment déposer quelque chose et une lettre que vous pouvez rédiger ici.",
