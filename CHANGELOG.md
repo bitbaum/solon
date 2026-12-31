@@ -6,6 +6,11 @@ one to read for the detail. Fixes get the same weight as features.
 
 ## 2026-12-31
 
+- **One hierarchy of places, under the pages:** which government sits above which, what a place's level is called
+  and which countries are members of a union were each written down in more than one part of Solon. They are now
+  stated once, in the places, and the law and the dealings read them from there; a check fails when a second copy
+  appears. Nothing on any page, address or API answer changes. What is still written twice, and why, is in
+  `docs/design/2026-12-one-graph.md`. {#one-graph}
 - **Suggested drafts for a reform:** on "Start a reform", and on a programme you started, an AI model can now suggest
   drafts from your one sentence: a change to an article of a law the place has, shown as a redline against the
   published text; a law of another place worth adapting; a template that fits; or the title and outline of a new

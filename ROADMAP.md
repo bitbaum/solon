@@ -134,6 +134,8 @@ authority that decides, and the record says so.
 - [ ] The law found by meaning, not only by its words, so an everyday sentence reaches the article that settles it in any canton. Decided by a measurement: a set of everyday questions, each with the article that settles it, run against today's search; built if more than one in ten misses. It needs that question set, one reading of every provision by an open embedding model, and an index in the database Solon already has. No model has to be trained. Work and money for it can be given at Solon's OrangeCat project {#law-by-meaning}
 - [ ] The canton's own online services beside the city's
 - [ ] How each office performs: how long it really takes, from what people report and what the offices publish
+- [x] One hierarchy of places: a government's level and the government above it are read from its place, a union's members from one list the law reads too, and a check fails on a second copy (design: `docs/design/2026-12-one-graph.md`) {#one-graph}
+- [ ] Unions as places with dated, sourced memberships, and a commune's canton read from Places instead of written in the law's list {#one-graph-next}
 
 ### Contested law: one place, two sets of law, side by side {#contested}
 
