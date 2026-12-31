@@ -32,6 +32,12 @@ export const TOWNS: readonly Town[] = [
   { slug: "zurich", government: "zurich", currency: "CHF", photo: ["bfs_municipality:261"] },
   { slug: "vaduz", government: "vaduz", currency: "CHF", photo: ["world:liechtenstein"] },
   {
+    slug: "san-francisco",
+    government: "san-francisco",
+    currency: "USD",
+    photo: ["iso_3166_2:US-CA", "world:united-states"],
+  },
+  {
     slug: "yalta",
     serving: "crimea",
     photo: ["iso_3166_2:UA-43"],

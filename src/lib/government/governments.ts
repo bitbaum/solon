@@ -48,6 +48,10 @@ export const levelOf = (id: string): Government => byId.get(id)?.g ?? ZURICH;
 export const processIn = (government: Government, id: string): Process | null =>
   lineOf(government).includes(levelOf(id)) ? processById(id) : null;
 
+/** The nearest level the atlas has a page for: what "its record" leads to. */
+export const recordOf = (government: Government): Government =>
+  lineOf(government).find((g) => g.atlas !== false) ?? government;
+
 /** The nearest government for a place of the atlas, by its path. */
 export const governmentFor = (path: string | null | undefined): Government | null =>
   (path

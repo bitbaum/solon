@@ -16,6 +16,9 @@ import {
   type Helper,
 } from "./help";
 import { LIFE, LIFE_OFFICES } from "./liechtenstein/life";
+import { CALIFORNIA } from "./united-states/california";
+import { UNITED_STATES } from "./united-states/federal";
+import { SAN_FRANCISCO } from "./united-states/san-francisco";
 import { VADUZ_EVENTS, VADUZ_OFFICES, VADUZ_OWN } from "./liechtenstein/vaduz";
 import { WORK, WORK_OFFICES } from "./liechtenstein/work";
 import type { LifeEvent } from "./life-event";
@@ -41,7 +44,13 @@ export interface Government {
   id: string;
   /** The place it governs, as the places have it. */
   path: string;
-  level: "country" | "canton" | "city";
+  level: "country" | "canton" | "state" | "city";
+  /** False where the atlas has no page for it: its record is then the level above's. */
+  atlas?: false;
+  /** What most people come for here, where the order of ./demand.ts (a Swiss study) does not fit. */
+  most?: readonly string[];
+  /** The day its organisations' pages were read, where not HELP_READ_ON (./help.ts). */
+  helpReadOn?: string;
   /** The government above it, whose dealings hold here too. */
   within?: string;
   /** As its people call the place, and as the level that decides. */
@@ -302,4 +311,7 @@ export const GOVERNMENTS: readonly Government[] = [
       /liechtenstein|лихтенштейн|列支敦士登|リヒテンシュタイン|리히텐슈타인|\b(schaan|balzers|triesen(berg)?|eschen|mauren|planken|gamprin|ruggell|schellenberg)\b/iu,
     help: { police: "117", crisis: "li-emergency", violence: "li-emergency" },
   },
+  SAN_FRANCISCO,
+  CALIFORNIA,
+  UNITED_STATES,
 ];

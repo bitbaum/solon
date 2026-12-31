@@ -9,7 +9,14 @@ import {
   needAnswered,
 } from "@/lib/assistant/government";
 import { MOST_NEEDED, NEEDS } from "@/lib/config/services/help";
-import { eventsOf, GOVERNMENTS, governmentOf, processById, ZURICH } from "../governments";
+import {
+  eventsOf,
+  GOVERNMENTS,
+  governmentOf,
+  languageOf,
+  processById,
+  ZURICH,
+} from "../governments";
 import { HELPERS, helpersOf, mostNeeded, needsOf, needsSaid, needsWith } from "../help";
 import { factsOf, look, pageChanged } from "../watch";
 import { readable } from "../watch-page";
@@ -25,8 +32,9 @@ describe("who helps beside the authorities", () => {
       expect(h.id).toMatch(/^help-/);
       expect(h.needs.length, h.id).toBeGreaterThan(0);
       expect(h.needs.filter((n) => !needs.includes(n))).toEqual([]);
+      const language = languageOf(GOVERNMENTS.find((g) => g.helpers?.includes(h))!);
       for (const text of [h.does, h.terms, h.when])
-        if (text) expect(Boolean(text.en && text.de), h.id).toBe(true);
+        if (text) expect(Boolean(text.en && text[language]), h.id).toBe(true);
       for (const url of [h.url, h.source]) expect(url).toMatch(/^https:\/\//);
     }
   });
