@@ -1,5 +1,6 @@
 import { BUDGET_METRICS } from "@/lib/config/budgets/metrics";
 import { COUNTRY_METRICS } from "./country-metrics";
+import { FLOW_METRICS } from "./flow-metrics";
 import { NATIONAL_METRICS } from "./national-metrics";
 import { REGIONAL_METRICS } from "./regional-metrics";
 import type { MetricInput } from "./schema";
@@ -1074,6 +1075,9 @@ export const METRICS: readonly MetricInput[] = [
   // A place's population, area and output from Eurostat, for countries and their regions alike
   // (src/lib/config/places/regional-metrics.ts).
   ...REGIONAL_METRICS,
+
+  // What moves between two places (src/lib/config/places/flow-metrics.ts).
+  ...FLOW_METRICS,
 
   // Budgets: generated from the taxonomies (src/lib/config/budgets/metrics.ts).
   ...BUDGET_METRICS,

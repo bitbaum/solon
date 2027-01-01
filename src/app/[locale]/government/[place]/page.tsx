@@ -10,7 +10,10 @@ import Disclosure from "@/components/ui/disclosure";
 import PageLayout from "@/components/ui/page-layout";
 import { Link } from "@/i18n/navigation";
 import { toLocale } from "@/i18n/routing";
-import { placeHref } from "@/lib/places/place-href";
+import { placesConfig } from "@/lib/config/places";
+import { db } from "@/lib/db/client";
+import { flowsPlaceAt } from "@/lib/places/flows";
+import { movesHref, placeHref } from "@/lib/places/place-href";
 import { DIRECTORY_PAGE, REGISTER_PAGE } from "@/lib/config/services/zurich/parse";
 import { textIn } from "@/lib/config/services/types";
 import {
@@ -18,6 +21,7 @@ import {
   eventView,
   governmentOf,
   processesByTopic,
+  recordOf,
   ZURICH,
 } from "@/lib/government/governments";
 import { mostNeeded, needsOf, needView } from "@/lib/government/help";
@@ -32,6 +36,10 @@ import {
   ZURICH_SERVICES,
 } from "@/lib/government/offices";
 import { CONTACT_EMAIL } from "@/lib/site-config";
+
+// The page is written out in config but for one line: whether moves are counted for the place,
+// which the database says. Read again each hour, so the link appears soon after an import.
+export const revalidate = 3600;
 
 type Params = Promise<{ locale: string; place: string }>;
 
@@ -54,12 +62,16 @@ export default async function GovernmentPage({ params }: { params: Params }) {
   const government = governmentOf(place);
   if (!government) notFound();
   const name = textIn(government.place, locale);
+  const record = recordOf(government);
   const events = eventsOf(government).map((e) => eventView(e, locale, government));
   // The canton's and the city's offices are one directory; its long list stays on the city's page.
   const needs = needsOf(government).map((n) => needView(n, locale, government));
   const directory = isZurich(government);
   const offices = directory ? [] : officesIn(government).map(officeView);
   const t = await getTranslations({ locale, namespace: "Government" });
+  const moves = await getTranslations({ locale, namespace: "Moves" });
+  // Linked only where a count of moves is held for the place.
+  const movesPlace = await flowsPlaceAt(db, placesConfig, government.path);
   const out = "underline underline-offset-4";
   return (
     <PageLayout title={t("title", { place: name })} description={t("lead")}>
@@ -127,6 +139,18 @@ export default async function GovernmentPage({ params }: { params: Params }) {
             </div>
           </Disclosure>
         )}
+        {movesPlace && (
+          <section className="space-y-2">
+            <Link
+              href={movesHref(movesPlace.canonicalPath)}
+              className={`inline-flex min-h-11 items-center headline text-2xl ${out}`}
+              data-who-moves-link
+            >
+              {moves("cardTitle")}
+            </Link>
+            <p className="max-w-prose text-fg-secondary">{moves("cardLead")}</p>
+          </section>
+        )}
         {offices.length > 0 && (
           <Disclosure title={t("browseOffices")} hint={offices.length}>
             <OfficeList offices={offices} />
@@ -153,8 +177,8 @@ export default async function GovernmentPage({ params }: { params: Params }) {
         )}
         <section className="space-y-3 text-sm text-fg-secondary">
           <p>
-            <Link href={placeHref(government.path)} className={out}>
-              {t("place", { place: name })}
+            <Link href={placeHref(record.path)} className={out}>
+              {t("place", { place: textIn(record.place, locale) })}
             </Link>
           </p>
           <p className="text-xs text-fg-tertiary">

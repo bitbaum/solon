@@ -73,3 +73,27 @@ export function useDraft<T>(
   const clear = useCallback(() => write(key, null), [key]);
   return [value, set, clear];
 }
+
+/**
+ * Writes a draft from outside the page that shows it, so that page opens with
+ * it: a suggestion a person took is handed to the ordinary form this way, in
+ * their own tab, and nowhere else.
+ */
+export function putDraft<T>(key: string, update: (prev: T | null) => T | null): void {
+  const next = update(parse<T>(snapshot(key)));
+  write(key, next === null ? null : JSON.stringify(next));
+}
+
+/** Where each page keeps its draft: one definition, for the page and for what hands it a draft. */
+export const draftKeys = {
+  /** A change to an act being written (amend-form.tsx). */
+  amend: (actId: string, forkOf = "") => `solon:amend:${actId}:${forkOf}`,
+  /** A draft made from a template or from nothing, being written (draft-composer.tsx). */
+  compose: (adoptionId: string, revision: number) => `reform:compose:${adoptionId}:${revision}`,
+  /** A title and headings suggested for a law written from nothing (adopt-start.tsx). */
+  outline: (actId: string, authority: string) => `reform:outline:${actId}:${authority}`,
+  /** The aim of a programme not yet started (programme-start.tsx). */
+  aim: (authority: string) => `reform:aim:${authority}`,
+  /** The suggestions last shown for a place (reform-suggest.tsx). */
+  suggested: (authority: string) => `reform:suggested:${authority}`,
+} as const;

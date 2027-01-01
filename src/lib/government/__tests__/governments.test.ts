@@ -10,6 +10,7 @@ import {
   processById,
   processIn,
   processPath,
+  recordOf,
   ZURICH,
 } from "../governments";
 import { officeBySlug, officesIn } from "../offices";
@@ -78,6 +79,17 @@ describe("who decides what", () => {
     }
   });
 
+  it("gives San Francisco its state and country, and no Swiss dealing", () => {
+    expect(lineOf(of("san-francisco")).map((g) => g.id)).toEqual([
+      "san-francisco",
+      "california",
+      "united-states",
+    ]);
+    expect(ids("san-francisco").every((id) => /^(sf|ca|us)-/.test(id))).toBe(true);
+    expect(recordOf(of("san-francisco")).id).toBe("california");
+    expect(recordOf(ZURICH)).toBe(ZURICH);
+  });
+
   it("speaks the country's own languages", () => {
     const lacking = (place: string, languages: string[]) =>
       of(place).processes.flatMap((p) =>
@@ -97,6 +109,8 @@ describe("who decides what", () => {
 describe("whose authorities a question is about", () => {
   it.each([
     ["/government/zurich", "I need a passport", "zurich"],
+    ["/zurich", "I want to open a café", "zurich"],
+    ["/vaduz/for/home", "the rubbish is not collected", "vaduz"],
     ["/government/canton-zurich", "Anmeldung in Zürich", "canton-zurich"],
     ["/government/switzerland", "I live in Zürich and want a dog", "zurich"],
     ["/government/zurich", "how do I move to Vaduz", "vaduz"],
@@ -108,6 +122,8 @@ describe("whose authorities a question is about", () => {
     ["/places/switzerland/zurich/bezirk-winterthur/winterthur", "tax return", "canton-zurich"],
     ["/statistics", "Passport for Liechtenstein", "liechtenstein"],
     ["/statistics", "I need a passport", "zurich"],
+    ["/san-francisco", "I need a passport", "san-francisco"],
+    ["/statistics", "a dog in San Francisco", "san-francisco"],
   ])("%s, %s: %s", (path, question, place) => {
     expect(governmentAbout(path, question)?.id).toBe(place);
   });

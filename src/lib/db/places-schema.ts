@@ -40,6 +40,7 @@ import { randomUUID } from "node:crypto";
 import {
   AREA_ASSERTIONS,
   FACT_METHODS,
+  FLOW_METHODS,
   IMPORT_RUN_STATUSES,
   JURISDICTION_ORIGINS,
   JURISDICTION_RELATIONS,
@@ -50,6 +51,7 @@ import {
   type AreaAssertion,
   type FactMethod,
   type FactQuality,
+  type FlowMethod,
   FACT_QUALITIES,
   type ImportRunStatus,
   type JurisdictionOrigin,
@@ -622,6 +624,82 @@ export const facts = pgTable(
 );
 
 /**
+ * A fact's sibling: so much of something (people, households, their income)
+ * from one place to another in a period, as one source counted it. The metric
+ * says what is counted and by whom, so two publishers counting differently
+ * never share a key. Bitemporal as facts are: one current row per pair, metric
+ * and period; a changed count supersedes and never overwrites.
+ *
+ * Two indexes, both over current rows only, are the two reads that matter: a
+ * place's departures over time (the unique key, led by `from`) and its
+ * arrivals over time (led by the metric, then `to`, so the metrics in use are
+ * also read from it without scanning the table). Scale and row size:
+ * docs/design/2026-12-moves.md.
+ */
+export const flows = pgTable(
+  "flows",
+  {
+    id: text("id").primaryKey().$defaultFn(uuid),
+    fromJurisdictionId: text("from_jurisdiction_id").notNull(),
+    toJurisdictionId: text("to_jurisdiction_id").notNull(),
+    metricKey: text("metric_key").notNull(),
+    validFrom: date("valid_from").notNull(),
+    validTo: validTo(),
+    valueNumeric: numeric("value_numeric").notNull(),
+    unit: text("unit"),
+    /** ISO 4217, per flow. No currency is assumed anywhere. */
+    currency: varchar("currency", { length: 3 }),
+    sourceId: text("source_id").notNull(),
+    method: text("method").$type<FlowMethod>().notNull(),
+    quality: text("quality").$type<FactQuality>().notNull().default("normal"),
+    publisherFlag: text("publisher_flag"),
+    recordedAt: recordedAt(),
+    supersededAt: supersededAt(),
+  },
+  (t) => [
+    uniqueIndex("flows_one_current_per_key")
+      .on(t.fromJurisdictionId, t.metricKey, t.validFrom, t.toJurisdictionId)
+      .where(sql`${t.supersededAt} IS NULL`),
+    index("flows_arrivals_idx")
+      .on(t.metricKey, t.toJurisdictionId, t.validFrom)
+      .where(sql`${t.supersededAt} IS NULL`),
+    check("flows_between_two_places", sql`${t.fromJurisdictionId} <> ${t.toJurisdictionId}`),
+    check("flows_method_check", sql`${t.method} IN (${sql.raw(sqlList(FLOW_METHODS))})`),
+    check("flows_quality_check", sql`${t.quality} IN (${sql.raw(sqlList(FACT_QUALITIES))})`),
+    check("flows_currency_check", sql`${t.currency} IS NULL OR ${t.currency} ~ '^[A-Z]{3}$'`),
+    validPeriod("flows_valid_period", t.validFrom, t.validTo),
+    foreignKey({
+      columns: [t.fromJurisdictionId],
+      foreignColumns: [jurisdictions.id],
+      name: "flows_from_jurisdiction_id_fkey",
+    })
+      .onDelete("restrict")
+      .onUpdate("cascade"),
+    foreignKey({
+      columns: [t.toJurisdictionId],
+      foreignColumns: [jurisdictions.id],
+      name: "flows_to_jurisdiction_id_fkey",
+    })
+      .onDelete("restrict")
+      .onUpdate("cascade"),
+    foreignKey({
+      columns: [t.metricKey],
+      foreignColumns: [placeMetrics.key],
+      name: "flows_metric_key_fkey",
+    })
+      .onDelete("restrict")
+      .onUpdate("cascade"),
+    foreignKey({
+      columns: [t.sourceId],
+      foreignColumns: [sources.id],
+      name: "flows_source_id_fkey",
+    })
+      .onDelete("restrict")
+      .onUpdate("cascade"),
+  ],
+);
+
+/**
  * Where every state place sits: itself (depth 0) and each place it is part of
  * today, with how many steps up. A materialized view over the current `part_of`
  * relations (migration 0025), rebuilt by the importer at the end of every
@@ -747,6 +825,7 @@ export type JurisdictionName = typeof jurisdictionNames.$inferSelect;
 export type JurisdictionIdentifier = typeof jurisdictionIdentifiers.$inferSelect;
 export type JurisdictionRelationRow = typeof jurisdictionRelations.$inferSelect;
 export type Fact = typeof facts.$inferSelect;
+export type FlowRow = typeof flows.$inferSelect;
 export type Source = typeof sources.$inferSelect;
 export type PlaceImportRun = typeof placeImportRuns.$inferSelect;
 

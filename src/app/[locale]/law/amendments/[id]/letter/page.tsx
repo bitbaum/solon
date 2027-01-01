@@ -44,7 +44,8 @@ export default async function LetterPage({
   setRequestLocale(locale);
   if (!UUID.test(id)) notFound();
   const amendment = await loadAmendment(db, id);
-  if (!amendment) notFound();
+  // A letter carries a change to the authority whose act it is; a draft for another place has none yet.
+  if (!amendment || amendment.adoptedFor) notFound();
   const t = await getTranslations({ locale, namespace: "Amend.letter" });
   const latest = amendment.revisions.at(-1)!;
   const act = await loadActView(db, { id: amendment.actId, lang: latest.lang, page: 1 });

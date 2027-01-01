@@ -20,6 +20,10 @@ export const HELPERS: readonly Helper[] = [...new Set(GOVERNMENTS.flatMap((g) =>
 export const helpersOf = (government: Government): Helper[] =>
   lineOf(government).flatMap((g) => g.helpers ?? []);
 
+/** The day the organisations of a place were read; undefined where the shared day holds. */
+export const helpReadOn = (government: Government): string | undefined =>
+  lineOf(government).find((g) => g.helpReadOn)?.helpReadOn;
+
 /** Whom to call first, for the needs where somebody may be in danger; null for the others. */
 export const dangerLine = (government: Government, need: string, locale: string): string | null =>
   DANGER.needs.some((n) => n === need)
@@ -110,7 +114,8 @@ export const needView = (
 /** What most people come for, as this place has it. */
 export const mostNeeded = (government: Government, locale: string): TaskView[] => {
   const here = new Set(dealingsOf(government).map((p) => p.id));
-  return MOST_NEEDED.flatMap((ids) => {
+  const own = lineOf(government).find((g) => g.most)?.most;
+  return (own?.map((id) => [id]) ?? MOST_NEEDED).flatMap((ids) => {
     const id = ids.find((i) => here.has(i));
     const process = id ? processIn(government, id) : null;
     return process ? [taskView(process, locale, government)] : [];

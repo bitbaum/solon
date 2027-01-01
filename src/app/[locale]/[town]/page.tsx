@@ -10,10 +10,11 @@ import WithoutOffice from "@/components/site/without-office";
 import { Link } from "@/i18n/navigation";
 import { toLocale } from "@/i18n/routing";
 import { servingByKey } from "@/lib/config/places/serving";
+import { COMPARED, townName } from "@/lib/wants/compare";
 import { townHref, townOf, TOWNS } from "@/lib/config/places/towns";
 import { textIn } from "@/lib/config/services/types";
 import { PHOTOS } from "@/lib/content/photos";
-import { governmentOf, placePath } from "@/lib/government/governments";
+import { governmentOf, placePath, recordOf } from "@/lib/government/governments";
 import { withoutOffice } from "@/lib/government/start";
 import { placeHref } from "@/lib/places/place-href";
 import { placePhoto } from "@/lib/places/place-photo";
@@ -65,11 +66,13 @@ export default async function TownPage({ params }: { params: Params }) {
   // Any other word: the same page as every address nobody uses.
   if (!at) notFound();
   const { town, government, serving, name } = at;
-  const [t, tp] = await Promise.all([
+  const [t, tp, tw] = await Promise.all([
     getTranslations({ locale, namespace: "Start" }),
     getTranslations({ locale, namespace: "Places" }),
+    getTranslations({ locale, namespace: "Wants" }),
   ]);
   const photo = placePhoto(town.photo);
+  const record = government && recordOf(government);
   return (
     <main data-town={town.slug}>
       <PlaceHero
@@ -105,6 +108,20 @@ export default async function TownPage({ params }: { params: Params }) {
         </div>
       )}
 
+      {government && (
+        <div className="section-shell pt-section">
+          <ul className="flex flex-wrap gap-3">
+            {COMPARED.filter((other) => other.slug !== town.slug).map((other) => (
+              <li key={other.slug}>
+                <Link href={`/${town.slug}/vs/${other.slug}`} className="btn-secondary min-h-12">
+                  {tw("compareWith", { town: townName(other, locale) })}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+
       <WithoutOffice cards={withoutOffice(government)} />
 
       <FullBleed photo={PHOTOS.landsgemeinde} position="center 65%" daylight>
@@ -113,16 +130,14 @@ export default async function TownPage({ params }: { params: Params }) {
           <p className="mt-6 max-w-xl text-lg text-fg-primary">{t("rule.body")}</p>
           <div className="mt-9 flex flex-col gap-3 sm:flex-row">
             <Link
-              href={
-                government ? { pathname: "/change", query: { in: government.path } } : "/change"
-              }
+              href={record ? { pathname: "/change", query: { in: record.path } } : "/change"}
               className="btn-frame-accent"
             >
               {t("rule.change")}
             </Link>
-            {government ? (
-              <Link href={placeHref(government.path)} className="btn-frame">
-                {t("record", { place: name })}
+            {record ? (
+              <Link href={placeHref(record.path)} className="btn-frame">
+                {t("record", { place: textIn(record.place, locale) })}
               </Link>
             ) : (
               <Link href="/law" className="btn-frame">

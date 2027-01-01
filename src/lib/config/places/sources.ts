@@ -2094,6 +2094,42 @@ export const SOURCES: readonly SourceInput[] = [
     packs: ["united_states"],
   },
   {
+    // Who moved between the states, 1991 to 2024: the IRS Statistics of Income's
+    // state-to-state inflow files (returns, exemptions and adjusted gross income
+    // by state of origin, a year being the second of the two filing years whose
+    // addresses are compared), packed one pair of states a line by
+    // `scripts/moves-us-states.ts` from the files downloaded on 2026-12-31.
+    // What the count leaves out and the years it changed in are the source's
+    // note (config/statistics/series-notes-us.ts). States by FIPS code.
+    key: "us-irs-state-migration",
+    publisher: "IRS Statistics of Income",
+    dataset: "SOI Tax Stats: Migration Data, state-to-state inflows, 1990-1991 to 2023-2024",
+    homepage: "https://www.irs.gov/statistics/soi-tax-stats-migration-data",
+    licence: "LicenseRef-us-federal-work",
+    attribution: {
+      en: "Internal Revenue Service, Statistics of Income, U.S. population migration data",
+      de: "Internal Revenue Service (US-Bundessteuerbehörde), Statistics of Income, Migrationsdaten der US-Bevölkerung",
+      fr: "Internal Revenue Service (fisc fédéral des États-Unis), Statistics of Income, données de migration de la population",
+      it: "Internal Revenue Service (fisco federale degli Stati Uniti), Statistics of Income, dati sulla migrazione della popolazione",
+      ru: "Налоговая служба США (IRS), Statistics of Income, данные о миграции населения",
+      zh: "美国国税局（IRS）收入统计处，美国人口迁移数据",
+      ja: "米国内国歳入庁（IRS）所得統計部、米国人口移動データ",
+      ko: "미국 국세청(IRS) 소득통계국, 미국 인구 이동 데이터",
+    },
+    // Nothing to fetch: the packed file is handed in after each new year is added.
+    cadence: "0 6 5 1 *",
+    adapter: "packed_flows",
+    options: {
+      place: { scheme: "us_state_fips" },
+      measures: {
+        households: { metric: "migration.tax_returns.returns" },
+        people: { metric: "migration.tax_returns.exemptions" },
+        income: { metric: "migration.tax_returns.income", currency: "USD" },
+      },
+    },
+    packs: ["united_states"],
+  },
+  {
     // Wyoming levies no income tax: its rate is recorded as zero, not left
     // out, so a Wyoming place is estimated in full. Title 39 (Taxation and
     // Revenue), chapter 12 "Income Tax", holds one section, W.S. 39-12-101:

@@ -12,8 +12,9 @@ import {
   type Provision,
 } from "@/lib/law/amend/changes";
 import type { Proposal } from "@/lib/law/ask/consult";
-import { useDraft } from "./draft-store";
+import { draftKeys, useDraft } from "./draft-store";
 import { LawChat } from "./law-chat";
+import { addToProgramme } from "./programme-client";
 import Redline from "./redline";
 
 type Op = "replace" | "repeal" | "insert";
@@ -26,6 +27,8 @@ export interface DraftChange {
   base: Provision | null;
   heading: string;
   text: string;
+  /** The wording was suggested by an AI model and taken by the person: said beside it until they change it. */
+  suggested?: string;
 }
 
 interface AmendFormProps {
@@ -38,6 +41,8 @@ interface AmendFormProps {
   initialRationale?: string;
   /** The revision this is an alternative to, when it is one. */
   forkOf?: string;
+  /** A reform programme of the reader's the proposal goes into once it is filed. */
+  programme?: string;
   signedIn: boolean;
   /** Where "sign in" goes, carrying the reader back here. */
   signInHref: string;
@@ -83,7 +88,7 @@ function toChange(draft: DraftChange): Change | null {
 export default function AmendForm(props: AmendFormProps) {
   const t = useTranslations("Amend");
   const router = useRouter();
-  const storageKey = `solon:amend:${props.act.id}:${props.forkOf ?? ""}`;
+  const storageKey = draftKeys.amend(props.act.id, props.forkOf);
   const first = useMemo(
     () => ({
       drafts: props.initial.length ? props.initial : [emptyChange()],
@@ -188,7 +193,13 @@ export default function AmendForm(props: AmendFormProps) {
         return;
       }
       clearForm();
-      router.push(`/law/amendments/${id}`);
+      // In a programme the change goes into it, and the person is back on its page.
+      const added = props.programme ? await addToProgramme(props.programme, id) : null;
+      router.push(
+        added?.ok
+          ? `/law/programmes/${props.programme}`
+          : `/law/amendments/${id}${props.programme ? `?programme=${props.programme}&added=0` : ""}`,
+      );
     } catch {
       setError(t("failed", { reason: "network" }));
     } finally {
@@ -318,6 +329,12 @@ export default function AmendForm(props: AmendFormProps) {
                   onValueChange={(text) => update(draft.key, { text })}
                 />
               </div>
+            )}
+
+            {draft.suggested !== undefined && draft.suggested === draft.text && (
+              <p className="border-l-2 border-accent pl-3 text-sm text-fg-secondary" data-suggested>
+                {t("suggested")}
+              </p>
             )}
 
             {preview && (

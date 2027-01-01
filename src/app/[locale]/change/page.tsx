@@ -14,6 +14,8 @@ import { db } from "@/lib/db/client";
 import { loadPlaceLaw } from "@/lib/law/place-law";
 import { WISH_MAX } from "@/lib/law/wish/limits";
 import { loadVoice } from "@/lib/places/place-brief";
+import { authorityName, loadAuthorityNames } from "@/lib/law/authority-names";
+import { chainOf } from "@/lib/law/places";
 import { placeHref } from "@/lib/places/place-href";
 import { loadPlacePage } from "@/lib/places/place-page";
 
@@ -85,6 +87,17 @@ export default async function ChangePage({
       ];
     }),
   );
+  // A reform is started for the nearest authority whose law applies here.
+  const nearest = (view.lawAuthorities ?? [])
+    .map((key) => chainOf(key))
+    .sort((a, b) => b.length - a.length)[0]?.[0];
+  const reform = await getTranslations({ locale, namespace: "Reform.list" });
+  const reformFor = nearest
+    ? {
+        authority: nearest.key,
+        name: authorityName(await loadAuthorityNames(locale), nearest.key),
+      }
+    : null;
   const shared = sharedPlace(here);
   const risky = !!voice && voice.value < RISKY_VOICE;
   const states = new Intl.DisplayNames([locale], { type: "region" });
@@ -146,6 +159,14 @@ export default async function ChangePage({
                 <OfficialRoutes routes={routes} locale={locale} heading={false} />
               </Disclosure>
             ))}
+            {reformFor && (
+              <Link
+                href={`/law/programmes/new?for=${reformFor.authority}`}
+                className="btn-secondary min-h-12 w-full sm:w-auto"
+              >
+                {reform("startFor", { place: reformFor.name })}
+              </Link>
+            )}
             <Link
               href={placeHref(here)}
               className="inline-flex min-h-11 items-center text-sm underline"

@@ -65,6 +65,8 @@ describe("coverageView", () => {
         retrievedOn: "2025-06-01",
         lastRun: { status: "failed", on: "2025-07-01" },
       }),
+      // The toll houses' count of moves: a source of the pack that has not been read here.
+      expect.objectContaining({ key: "testland-moves", retrievedOn: null, lastRun: null }),
     ]);
     const never = pack(coverageView(input({ retrievals: [], runs: [] }))).sources[0]!;
     expect(never).toMatchObject({ retrievedOn: null, lastRun: null });

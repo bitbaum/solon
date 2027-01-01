@@ -60,6 +60,11 @@ export const PLACES_REPO_FILES: readonly { source: string; file: string }[] = [
   },
   { source: "us-federal-income-tax", file: "data/places/united-states/federal-income-tax.json" },
   { source: "wy-income-tax", file: "data/places/united-states/wyoming-income-tax.json" },
+  // After the states it runs between (us-census-units).
+  {
+    source: "us-irs-state-migration",
+    file: "data/places/united-states/state-to-state-moves.json",
+  },
   { source: "ch-cantonal-tax-steps", file: "data/places/switzerland/tax-steps.csv" },
   { source: "ch-church-tariffs", file: "data/places/switzerland/church-tariffs.json" },
   { source: "ch-per-head-taxes", file: "data/places/switzerland/per-head-taxes.json" },

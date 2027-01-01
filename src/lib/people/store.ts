@@ -14,6 +14,7 @@ import {
   lawAmendments,
 } from "@/lib/db/amendments-schema";
 import { profilePlaces, profileVoices, profiles } from "@/lib/db/people-schema";
+import { wants } from "@/lib/db/wants-schema";
 import { jurisdictions } from "@/lib/db/places-schema";
 import type { PlacesConfig } from "@/lib/config/places/schema";
 import { listAmendments, type AmendmentSummary } from "@/lib/law/amend/store";
@@ -224,6 +225,7 @@ export async function updateProfile(
 async function erase(tx: Tx, rows: readonly { id: string; handle: string }[]): Promise<void> {
   for (const { id, handle } of rows) {
     await tx.delete(profilePlaces).where(eq(profilePlaces.profileId, id));
+    await tx.delete(wants).where(and(eq(wants.kind, "offer"), eq(wants.who, id)));
     await tx.update(profileVoices).set({ shown: false }).where(eq(profileVoices.profileId, id));
     await tx
       .update(profiles)

@@ -8,6 +8,7 @@ import { LI_SERIES_KEY } from "@/lib/config/places/li-series";
 import { EUROSTAT_KEY, OECD_KEY, WORLD_BANK_KEY } from "@/lib/config/places/world";
 import { defineSeriesNotes } from "@/lib/statistics/series-notes";
 import { SO_SERIES_NOTES } from "./series-notes-so";
+import { US_SERIES_NOTES } from "./series-notes-us";
 
 const READ = "2026-12-27";
 const ev = (publisher: string, url: string, expect: string[]) => ({
@@ -477,6 +478,7 @@ export const SERIES_NOTES = defineSeriesNotes(
       de: " Der Anteil ist hier aus zwei Zählungen des Amtes gerechnet: elektrische Personenwagen, geteilt durch alle Personenwagen.",
     }),
     ...SO_SERIES_NOTES,
+    ...US_SERIES_NOTES,
   ],
   placesConfig,
 );

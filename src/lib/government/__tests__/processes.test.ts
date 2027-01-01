@@ -9,10 +9,13 @@ import type { TaskText } from "@/lib/config/services/types";
 import {
   eventsWith,
   GOVERNMENTS,
+  languageOf,
+  levelOf,
   processesByTopic,
   processIn,
   dealingsOf,
   ZURICH,
+  type Government,
 } from "../governments";
 import {
   officeBySlug,
@@ -25,6 +28,9 @@ import {
 
 /** Every dealing of every government. */
 const PROCESSES = GOVERNMENTS.flatMap((g) => g.processes);
+/** English, and the language of the government that says it. */
+const said = (text: TaskText, g: Government) =>
+  Boolean(text.en.trim() && text[languageOf(g)]?.trim());
 const both = (text: TaskText) => Boolean(text.en.trim() && text.de?.trim());
 
 describe("the processes written out", () => {
@@ -36,17 +42,21 @@ describe("the processes written out", () => {
     expect(["do", "life", "help", "mine"].filter((slug) => officeBySlug(slug))).toEqual([]);
   });
 
-  it.each(PROCESSES.map((p) => [p.id, p] as const))("%s is whole, in both languages", (_, p) => {
-    const texts = [p.title, p.body, p.who, p.fee, p.time, p.next, ...(p.bring ?? []), ...p.steps];
-    for (const text of texts) if (text) expect(both(text)).toBe(true);
-    expect(p.steps.length).toBeGreaterThan(0);
-    expect(TOPICS).toContain(p.topic);
-    expect(p.offices.filter((slug) => !officeBySlug(slug))).toEqual([]);
-    expect(p.links.length).toBeGreaterThan(0);
-    for (const url of [p.source, ...p.links.map((l) => l.url)]) expect(url).toMatch(/^https:\/\//);
-    expect(servicesFor(p).length).toBe(p.services?.length ?? 0);
-    expect(readOnOf(p)).toMatch(/^2026-12-/);
-  });
+  it.each(PROCESSES.map((p) => [p.id, p] as const))(
+    "%s is whole, in its place's language",
+    (_, p) => {
+      const texts = [p.title, p.body, p.who, p.fee, p.time, p.next, ...(p.bring ?? []), ...p.steps];
+      for (const text of texts) if (text) expect(said(text, levelOf(p.id))).toBe(true);
+      expect(p.steps.length).toBeGreaterThan(0);
+      expect(TOPICS).toContain(p.topic);
+      expect(p.offices.filter((slug) => !officeBySlug(slug))).toEqual([]);
+      expect(p.links.length).toBeGreaterThan(0);
+      for (const url of [p.source, ...p.links.map((l) => l.url)])
+        expect(url).toMatch(/^https:\/\//);
+      expect(servicesFor(p).length).toBe(p.services?.length ?? 0);
+      expect(readOnOf(p)).toMatch(/^2026-12-/);
+    },
+  );
 
   it("says in both languages what to do when the answer is no", () => {
     for (const r of Object.values(REMEDIES)) {
@@ -69,10 +79,10 @@ describe("life events", () => {
   it("lead only to dealings that hold in the place, and say something at each step", () => {
     expect(EVENTS.length).toBe(12);
     for (const [g, event] of EVERY) {
-      expect(both(event.title) && both(event.lead)).toBe(true);
+      expect(said(event.title, g) && said(event.lead, g)).toBe(true);
       for (const s of event.steps) {
         for (const text of [s.when, s.note, s.title, ...(s.bring ?? [])])
-          if (text) expect(both(text), `${g.id} ${text.en}`).toBe(true);
+          if (text) expect(said(text, g), `${g.id} ${text.en}`).toBe(true);
         if (s.process) expect(processIn(g, s.process), `${g.id} ${s.process}`).not.toBeNull();
         else expect(Boolean(s.note), `${g.id} ${s.when.en}`).toBe(true);
       }

@@ -14,6 +14,11 @@ const PAGES = new Set<string>([
   "/",
   ...TOWNS.map(townHref),
   ...TOWNS.flatMap((town) => DOORS.map((door) => `${townHref(town)}/for/${door}`)),
+  ...TOWNS.flatMap((a) =>
+    TOWNS.filter((b) => b !== a && "government" in a && "government" in b).map(
+      (b) => `${townHref(a)}/vs/${b.slug}`,
+    ),
+  ),
   APP_TABS.more,
   APP_TABS.file,
 ]);

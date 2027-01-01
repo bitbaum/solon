@@ -6,7 +6,7 @@ import PageLayout from "@/components/ui/page-layout";
 import { toLocale } from "@/i18n/routing";
 import { textIn } from "@/lib/config/services/types";
 import { governmentOf, placePath } from "@/lib/government/governments";
-import { needsOf, needView } from "@/lib/government/help";
+import { needsOf, needView, helpReadOn } from "@/lib/government/help";
 
 type Params = Promise<{ locale: string; place: string }>;
 
@@ -37,7 +37,7 @@ export default async function HelpPage({ params }: { params: Params }) {
       <div className="max-w-3xl space-y-10">
         <BackToAll place={{ href: placePath(government), name }} />
         <NeedRows needs={needs} />
-        <HelpNote />
+        <HelpNote readOn={helpReadOn(government)} />
       </div>
     </PageLayout>
   );

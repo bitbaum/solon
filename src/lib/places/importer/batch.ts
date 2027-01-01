@@ -100,6 +100,27 @@ export const batchFactSchema = z.object({
   publisherFlag: z.string().min(1).nullable().default(null),
 });
 
+/**
+ * So much of something from one place to another in a period (a `flows` row):
+ * both places by an identifier, as a fact names its one. A number only; an
+ * amount of money says in which currency.
+ */
+export const batchFlowSchema = z.object({
+  from: externalRefSchema,
+  to: externalRefSchema,
+  metricKey: z.string().min(1),
+  validFrom: isoDate,
+  validTo: isoDate.nullable().default(null),
+  value: z.number(),
+  currency: z
+    .string()
+    .regex(/^[A-Z]{3}$/)
+    .nullable()
+    .default(null),
+  quality: z.enum(FACT_QUALITIES).default("normal"),
+  publisherFlag: z.string().min(1).nullable().default(null),
+});
+
 /** A postcode locality and a place it lies in; one postcode may span several places. */
 export const batchPostcodeSchema = z.object({
   postcode: z.string().min(1),
@@ -168,6 +189,7 @@ export const importBatchSchema = z.object({
   jurisdictions: z.array(batchJurisdictionSchema),
   relations: z.array(batchRelationSchema).default([]),
   facts: z.array(batchFactSchema).default([]),
+  flows: z.array(batchFlowSchema).default([]),
   postcodes: z.array(batchPostcodeSchema).default([]),
   instruments: z.array(batchInstrumentSchema).default([]),
   /** A geometry source states all its areas at once, with the file they are drawn in. */
@@ -184,6 +206,9 @@ export type BatchRelation = z.infer<typeof batchRelationSchema>;
 export type BatchFact = z.infer<typeof batchFactSchema>;
 /** A fact as an adapter writes it: quality and the publisher's flag may be left out. */
 export type BatchFactInput = z.input<typeof batchFactSchema>;
+export type BatchFlow = z.infer<typeof batchFlowSchema>;
+/** A flow as an adapter writes it. */
+export type BatchFlowInput = z.input<typeof batchFlowSchema>;
 export type BatchPostcode = z.infer<typeof batchPostcodeSchema>;
 export type BatchInstrument = z.infer<typeof batchInstrumentSchema>;
 export type BatchArea = z.infer<typeof batchAreaSchema>;

@@ -147,7 +147,7 @@
       "myPlaces": "Neues von Ihrem Wohnort und den Orten, denen Sie folgen",
       "yourProfiles": "Die Namen, unter denen Sie öffentlich sprechen, einer oder mehrere",
       "groups": "Gemeinschaften, die Menschen gewählt haben, jede mit eigenen Regeln",
-      "government": "Was Sie brauchen, das Formular und das Amt: Zürich, Schweiz, Liechtenstein",
+      "government": "Was Sie brauchen, das Formular und die Stelle, in den erfassten Gemeinden",
       "certificates": "Eines prüfen, eines bekommen oder eines geben. Alle können das",
       "decide": "Wie eine Gruppe vorschlägt, abstimmt und umsetzt, für alle sichtbar"
     },
@@ -551,7 +551,8 @@
     "lede": "Alle stammen von Wikimedia Commons und werden unter den unten genannten Lizenzen verwendet. Keine zeigt eine Kundin oder einen Kunden von Solon oder deutet dies an.",
     "placesTitle": "Die Fotos der Orte",
     "placesLede": "Das Foto jedes Landes, Gebiets und Rechtsgebiets, aus Wikimedia Commons, jedes unter seiner freien Lizenz und unverändert gezeigt. Urheber und Lizenz stehen auch auf dem Foto selbst.",
-    "placesPages": "Seiten der Ortsfotos"
+    "placesPages": "Seiten der Ortsfotos",
+    "dataTitle": "Daten"
   },
   "Development": {
     "roadmapTitle": "Roadmap — Solon",
@@ -2434,6 +2435,7 @@
       "chainLink": "Die Kette lesen",
       "routeShare": "Unterschriften von {who} im Umfang von {percent} % von {of}",
       "routeAlsoBy": "Auch ohne Unterschriften einzuleiten durch {who}",
+      "routeBodies": "Auf ihren eigenen Websites:",
       "realHere": "Was es hier braucht, damit es Wirklichkeit wird",
       "caseRoutes": "Wenn Sie selbst gebüsst wurden",
       "caseRoutesIntro": "Diese Wege ändern das Gesetz nicht. Mit ihnen wehrt sich eine Person gegen eine Busse, die nach ihm ausgesprochen wurde.",
@@ -2502,6 +2504,164 @@
       "failed": "Das PDF konnte in diesem Browser nicht erstellt werden. Den Text oben können Sie in einen eigenen Brief kopieren.",
       "send": "Drucken, von Hand unterschreiben und an die Adresse oben senden oder dort abgeben. Sie senden ihn selbst; Solon sendet nichts in Ihrem Namen.",
       "neutral": "Solon nimmt zum Vorschlag nicht Stellung. Die gezählte Unterstützung zeigt, dass Menschen die Änderung wollen; sie ist keine Unterschriftensammlung im Sinne des Gesetzes."
+    },
+    "suggested": "Dieser Wortlaut wurde von einem KI-Modell vorgeschlagen. Lesen Sie ihn gegen den veröffentlichten Text oben und ändern Sie, was falsch ist."
+  },
+  "Adopt": {
+    "action": "Als Vorlage für einen anderen Ort nehmen",
+    "metaTitle": "Ein Gesetz als Vorlage",
+    "kicker": "Ein Gesetz als Vorlage",
+    "pick": {
+      "title": "Für welchen Ort?",
+      "lead": "Sie nehmen «{act}» als Vorlage. Wählen Sie den Ort, für den Sie es vorschlagen wollen. Am Recht, aus dem es stammt ({model}), ändert sich nichts.",
+      "label": "Der Ort, für den der Entwurf ist",
+      "finding": "Wir schauen nach, wessen Recht dort gilt …",
+      "none": "Für diesen Ort ist noch keine Stelle bekannt, die Recht setzt. Versuchen Sie es mit der Region oder dem Land darum herum.",
+      "same": "Dieser Erlass ist bereits das Recht dieses Ortes ({place}). Um ihn zu ändern, öffnen Sie den Erlass und schlagen Sie eine Änderung vor.",
+      "nearest": "Für {picked} ist hier kein eigenes Recht erfasst. Der Entwurf wäre deshalb für: {place}.",
+      "continue": "Weiter mit: {place}",
+      "failed": "Das hat nicht geklappt. Bitte versuchen Sie es noch einmal.",
+      "back": "Zurück zu «{act}»"
+    },
+    "start": {
+      "title": "{act}, als Vorlage für: {place}",
+      "provisions": "{count, plural, one {# Bestimmung} other {# Bestimmungen}}, Wort für Wort wie veröffentlicht ({model}).",
+      "misfits": "{count, plural, =0 {Keine Bestimmung nennt} one {# Bestimmung nennt} other {# Bestimmungen nennen}} etwas, das es am Ort der Vorlage ({model}) gibt und am Zielort ({place}) vielleicht nicht.",
+      "namesList": "Darunter: {names}.",
+      "notChecked": "Der Text wurde nicht auf Namen geprüft, die zum Ort der Vorlage ({model}) gehören: Dafür sind noch keine erfasst. Jede Bestimmung lässt sich trotzdem von Hand anpassen.",
+      "placesOnly": "Gesucht wurde nur nach Ortsnamen. Die Ämter und Einrichtungen am Ort der Vorlage ({model}) sind noch nicht erfasst.",
+      "targetUnknown": "Wie die eigenen Ämter am Zielort ({place}) heissen, ist noch nicht erfasst. Darum wird jeder Name so gezeigt, wie er dasteht.",
+      "yours": "Nichts wird für Sie geändert. Sie gehen die Stellen einzeln durch und entscheiden: andere Worte, Bestimmung streichen oder behalten.",
+      "replaces": "Der Entwurf träte an die Stelle von",
+      "replacesNone": "Kein Erlass genannt",
+      "begin": "Entwurf beginnen",
+      "beginning": "Wird begonnen …",
+      "signIn": "Anmelden und Entwurf beginnen",
+      "public": "Der Entwurf ist von Anfang an öffentlich, unter einem Namen, der nur für diesen Entwurf gilt.",
+      "failed": "Der Entwurf konnte nicht begonnen werden: {reason}",
+      "defaultTitle": "{act}, angepasst für: {place}",
+      "otherPlace": "Anderen Ort wählen"
+    },
+    "draft": {
+      "kicker": "Entwurf für: {place}",
+      "title": "{act}, angepasst für: {place}",
+      "standing": "{changes, plural, =0 {Noch keine Änderung gegenüber der Vorlage.} one {# Änderung gegenüber der Vorlage.} other {# Änderungen gegenüber der Vorlage.}}",
+      "open": "{open, plural, =0 {Kein Name} one {# Name} other {# Namen}} vom Ort der Vorlage ({model}) noch offen.",
+      "meta": "Vorlage: <act>das Gesetz, wie es veröffentlicht ist ({model})</act> · Fassung {revision}, {date}.",
+      "variantOf": "Eine Variante <link>eines anderen Entwurfs</link>.",
+      "outdated": "Die Vorlage wurde geändert, seit dieser Entwurf geschrieben wurde ({model}). Der Entwurf zeigt den Text, für den er geschrieben wurde.",
+      "notLaw": "Das ist ein Entwurf, den Menschen vorschlagen. Er ist kein geltendes Recht, weder am Zielort ({place}) noch sonst irgendwo. Unterstützung hier zeigt, dass Menschen ihn wollen; der offizielle Weg sagt, was es dafür braucht."
+    },
+    "read": {
+      "inLanguage": "Dieser Entwurf ist in der Sprache {language} geschrieben. Unterstützt wird der Text in dieser Sprache ({language}).",
+      "show": "Änderungen in dieser Sprache zeigen: {to}",
+      "hide": "Nur den Originaltext zeigen ({from})",
+      "machine": "Maschinelle Übersetzung ({to})",
+      "note": "Eine Maschine hat die Änderungen übersetzt ({to}). Das kann falsch sein; es gilt der Originaltext ({from}).",
+      "translate": "Änderungen übersetzen ({to})",
+      "translating": "Wird übersetzt …",
+      "failed": "Eine Übersetzung ist gerade nicht verfügbar. Der Originaltext bleibt ({from}).",
+      "model": "Die Vorlage in dieser Sprache lesen: {to}"
+    },
+    "work": {
+      "title": "Offene Fragen",
+      "step": "{at} von {total}",
+      "previous": "Vorherige Frage",
+      "next": "Nächste Frage",
+      "nameThere": "«{name}»: Am Zielort ({place}) gibt es «{there}»",
+      "nameThereLang": "«{name}»: Am Zielort ({place}) gibt es «{there}» ({language})",
+      "nameNone": "{names}: Für den Zielort ({place}) ist nichts erfasst",
+      "replace": "Andere Worte",
+      "remove": "Streichen",
+      "keep": "Behalten",
+      "editLabel": "Die Bestimmung in Ihren Worten",
+      "suggest": "Wortlaut vorschlagen",
+      "suggesting": "Wird gefragt …",
+      "suggested": "Diesen Wortlaut hat ein KI-Modell vorgeschlagen. Lesen Sie jedes Wort, bevor Sie ihn übernehmen, und ändern Sie, was nicht stimmt.",
+      "suggestStill": "Er nennt noch: {names}.",
+      "suggestFailed": "Gerade liess sich kein Vorschlag machen. Sie können den Wortlaut selbst schreiben.",
+      "use": "Wortlaut übernehmen",
+      "back": "Zurück",
+      "unchanged": "Ändern Sie mindestens ein Wort, oder gehen Sie zurück und wählen Sie «Behalten».",
+      "decided": {
+        "replace": "Neuer Wortlaut",
+        "repeal": "Gestrichen",
+        "keep": "Unverändert behalten"
+      },
+      "undo": "Rückgängig",
+      "done": "Sie sind alle durchgegangen.",
+      "pending": "{count, plural, one {# Entscheid ist noch nicht gespeichert.} other {# Entscheide sind noch nicht gespeichert.}}",
+      "save": "Als Fassung {revision} speichern",
+      "saving": "Wird gespeichert …",
+      "saveFailed": "Das Speichern hat nicht geklappt: {reason}",
+      "keptNote": "Eine behaltene Bestimmung ist keine Änderung. Sie bleibt als offen gezählt."
+    },
+    "terms": {
+      "open": "{count, plural, =0 {Jeder Name ist entschieden.} one {# Name ist noch offen.} other {# Namen sind noch offen.}}",
+      "lead": "Entscheiden Sie für jeden Namen einmal, überall, wo der Text ihn verwendet.",
+      "rowDone": "entschieden",
+      "rowKept": "behalten",
+      "has": "Am Zielort ({place}) gibt es dafür «{there}».",
+      "hasLang": "Am Zielort ({place}) gibt es dafür «{there}» ({language}).",
+      "hasNone": "Für den Zielort ({place}) ist dafür nichts erfasst.",
+      "names": "{count, plural, =0 {Keine Bestimmung nennt ihn mehr.} one {# Bestimmung nennt ihn.} other {# Bestimmungen nennen ihn.}}",
+      "replaceAll": "Überall andere Worte",
+      "removeAll": "Diese Bestimmungen streichen",
+      "withLabel": "Stattdessen schreiben",
+      "willChange": "{count, plural, one {Das ändert # Bestimmung.} other {Das ändert # Bestimmungen.}}",
+      "willRemove": "{count, plural, one {Das streicht # Bestimmung aus dem Entwurf.} other {Das streicht # Bestimmungen aus dem Entwurf.}}",
+      "apply": "Ändern",
+      "applyRemove": "Streichen",
+      "wordsOnly": "Ersetzt werden nur die Worte. Artikel und Endungen darum herum prüfen Sie selbst.",
+      "check": "Wortlaut prüfen: {found} stand hier in einer anderen Form.",
+      "changed": "{count, plural, one {# Bestimmung geändert, noch nicht gespeichert.} other {# Bestimmungen geändert, noch nicht gespeichert.}}",
+      "edit": "Bearbeiten",
+      "showAll": "Alle {count} zeigen",
+      "back": "Alle Namen",
+      "walk": "Die Bestimmungen einzeln durchgehen",
+      "keptNote": "Bleibt, wie es ist. Es wird weiter gezählt."
+    },
+    "still": {
+      "title": "Was der Entwurf noch nennt",
+      "row": "{count, plural, one {# Bestimmung} other {# Bestimmungen}}",
+      "more": "Alle {count} Namen zeigen",
+      "none": "Vom Ort der Vorlage ({model}) wird nichts mehr genannt.",
+      "kinds": {
+        "office": "Amt",
+        "institution": "Einrichtung",
+        "place": "Ort",
+        "currency": "Geld",
+        "act": "Anderes Gesetz"
+      }
+    },
+    "changes": {
+      "title": "Was er gegenüber der Vorlage ändert",
+      "none": "Noch nichts. Der Entwurf lautet wie die Vorlage.",
+      "more": "Alle {count} Änderungen zeigen"
+    },
+    "beside": {
+      "title": "Neben dem heutigen Recht am Zielort ({place})",
+      "replaces": "Er träte an die Stelle von <act>{name}</act>.",
+      "law": "Alles hier erfasste Recht dieses Ortes ({place})",
+      "notHeld": "Von diesem Ort ({place}) ist hier noch kein Recht erfasst. Darum lässt sich dem Entwurf nichts gegenüberstellen."
+    },
+    "route": {
+      "title": "Wie dort das Recht geändert wird ({place})",
+      "none": "Für ein Gesetz dieser Art ist für diesen Ort ({place}) noch kein offizieller Weg bekannt. Er erscheint hier, sobald seine Quelle gelesen ist."
+    },
+    "variant": {
+      "button": "Eigene Variante machen",
+      "signIn": "Anmelden und eigene Variante machen",
+      "making": "Wird angelegt …",
+      "failed": "Die Variante konnte nicht angelegt werden: {reason}"
+    },
+    "list": {
+      "usedTitle": "Als Vorlage für einen anderen Ort genommen",
+      "forPlace": "Für: {place}",
+      "hereTitle": "Hier vorgeschlagen, nach dem Recht eines anderen Ortes",
+      "hereNote": "Das sind Entwürfe, die Menschen vorschlagen, kein geltendes Recht. Die neuesten stehen zuerst.",
+      "row": "{changes, plural, =0 {noch keine Änderung} one {# Änderung} other {# Änderungen}} · {support}",
+      "rowFrom": "Vorlage aus: {place} · {counts}"
     }
   },
   "Atlas": {
@@ -4021,7 +4181,7 @@
     "back": "← Alles in {place}",
     "backToPlaces": "← Alle Orte",
     "where": "Wo wohnen Sie?",
-    "whereLead": "Jeder Ort hat eigene Regeln. Wählen Sie Ihren: Sie sehen zusammen, was Gemeinde, Kanton und Land entscheiden.",
+    "whereLead": "Jeder Ort hat eigene Regeln. Wählen Sie Ihren: Sie sehen zusammen, was Gemeinde, Region und Land bestimmen.",
     "office": {
       "online": "nimmt Eingaben online entgegen",
       "description": "{name}: Kontakt, Eingaben und ein Brief, den Sie hier schreiben können.",
@@ -4429,6 +4589,41 @@
         "firm": "Firma",
         "office": "Amt"
       }
+    },
+    "move": {
+      "changes": "Was sich ändert",
+      "stays": "Was bleibt",
+      "choose": "Was möchten Sie tun?",
+      "who": "Wer unterschreibt oder erledigt es",
+      "fee": "Gebühr",
+      "deadline": "Frist",
+      "back": "So ziehen Sie zurück",
+      "direction": "Wohin Delaware sich bewegt",
+      "changed": "Was geändert wurde",
+      "left": "Wer wegging",
+      "stayed": "Wer blieb oder kam",
+      "reasons": "Genannte Gründe",
+      "notChecked": "Nicht geprüft",
+      "readOn": "Gelesen am {date}.",
+      "paper": {
+        "title": "Die Urkunde schreiben",
+        "promise": "{brand} schreibt das Papier aus Ihren Angaben und gibt keine Rechtsberatung. Sie unterschreiben und schicken es selbst. Nichts, was Sie tippen, verlässt Ihr Gerät.",
+        "name": "Name der Firma",
+        "agent": "Registrierter Vertreter in Delaware: Name",
+        "agentAddress": "Registrierter Vertreter: volle Adresse in Delaware",
+        "shares": "Anzahl Aktien",
+        "par": "Nennwert einer Aktie in Dollar",
+        "parHint": "Leer lassen für Aktien ohne Nennwert.",
+        "incorporator": "Gründer (Incorporator): Name",
+        "person": "Bevollmächtigte Person, die unterschreibt: Name",
+        "signerAddress": "Gründer: Postadresse",
+        "wordCorporation": "Der Name braucht ein Wort wie Corporation, Company, Incorporated oder Limited.",
+        "wordLlc": "Der Name braucht «Limited Liability Company», «L.L.C.» oder «LLC».",
+        "make": "PDF erstellen",
+        "missing": "Bitte füllen Sie jedes Feld aus.",
+        "letters": "Das PDF kann einen dieser Buchstaben nicht schreiben. Verwenden Sie lateinische Buchstaben.",
+        "failed": "Das hat nicht geklappt. Versuchen Sie es erneut."
+      }
     }
   },
   "Certificates": {
@@ -4712,11 +4907,417 @@
     "needCount": "{count, plural, one {# Person braucht das} other {# Personen brauchen das}}",
     "offer": "Das kann ich anbieten",
     "offerAs": "Ich biete das an, als {name}",
-    "withdraw": "Mein Angebot zurücknehmen",
+    "withdrawAs": "Mein Angebot als {name} zurücknehmen",
     "offeredBy": "Angeboten von:",
     "careful": "Fragen kann Sie hier etwas kosten. Lesen Sie zuerst:",
     "kept": "Zu einem Bedarf speichern wir weder Namen noch Adresse. Ein Angebot ist unter dem gewählten Profil öffentlich.",
     "slow": "Zu viel auf einmal. Versuchen Sie es in ein paar Minuten.",
-    "failed": "Das hat nicht geklappt. Versuchen Sie es noch einmal."
+    "failed": "Das hat nicht geklappt. Versuchen Sie es noch einmal.",
+    "compare": "Vergleichen",
+    "compareTitle": "{a} und {b}",
+    "compareLead": "Dieselben Dinge in zwei Gemeinden: was sie laut ihnen kosten und dauern, und was Einwohner erlebt haben.",
+    "compareWith": "Mit {town} vergleichen",
+    "residents": "{count, plural, one {# Person von hier sagt:} other {# Leute von hier sagen, im Mittel:}}",
+    "daysSaid": "{count, plural, one {# Tag.} other {# Tage.}}",
+    "tell": "Was hat es Sie gekostet?",
+    "cost": "Kosten ({currency})",
+    "days": "Dauer in Tagen",
+    "send": "Senden",
+    "thanks": "Gezählt. Danke.",
+    "emptyTakesBack": "Beide Felder leer senden nimmt Ihre Angabe zurück.",
+    "elsewhere": "Oder anderswo erledigen",
+    "notRead": "Gebühren noch nicht gelesen. Siehe amtliche Seite.",
+    "readOn": "Gelesen am {date}.",
+    "moveSteps": "Schritt für Schritt"
+  },
+  "Moves": {
+    "cardTitle": "Wer zieht wohin",
+    "cardLead": "Wer kommt, wer geht, von wo und wohin, Jahr für Jahr.",
+    "cardOpen": "Zu- und Wegzüge ansehen",
+    "title": "Wer zieht wohin: {place}",
+    "kicker": "Wer wohin zieht",
+    "events": "Ereignisse in Politik und Steuern",
+    "allEvents": "Alle {count} Ereignisse, {from} bis {to}",
+    "eventsNote": "Die Striche auf der Grundlinie des Diagramms markieren die Jahre mit einem Ereignis. Ein Umzug, der unter einem Jahr gezählt ist, kann im Jahr davor stattgefunden haben. Die Liste zeigt, was vor oder nach etwas kam, nicht, was es verursacht hat.",
+    "who": "Wer: {names}",
+    "limits": "Was diese Zahlen nicht zeigen",
+    "source": "Quelle: {publisher}, gelesen am {date}",
+    "converted": "Einkommen in {currency}, jedes Jahr zum durchschnittlichen Wechselkurs dieses Jahres.",
+    "none": {
+      "title": "Noch keine Zählung der Umzüge für {place}",
+      "text": "Diese Seite zeigt, wer an einen Ort zieht und wer ihn verlässt, wo eine Stelle Umzüge von Ort zu Ort zählt. Für {place} ist keine solche Zählung geladen.",
+      "above": "Für {place} gibt es eine: öffnen",
+      "back": "Zurück zu {place}"
+    },
+    "view": {
+      "said": {
+        "people": {
+          "out": "{year} zogen <n>{count} Personen mehr</n> aus {place} weg als zu.",
+          "in": "{year} zogen <n>{count} Personen mehr</n> nach {place} als von dort weg."
+        },
+        "households": {
+          "out": "{year} zogen <n>{count} Haushalte mehr</n> aus {place} weg als zu.",
+          "in": "{year} zogen <n>{count} Haushalte mehr</n> nach {place} als von dort weg."
+        },
+        "income": {
+          "out": "{year} wiesen die aus {place} Weggezogenen <n>{count} mehr Einkommen</n> aus als die Zugezogenen.",
+          "in": "{year} wiesen die nach {place} Zugezogenen <n>{count} mehr Einkommen</n> aus als die Weggezogenen."
+        },
+        "even": "{year} kam in {place} gleich viel an, wie wegzog.",
+        "none": "Die Quelle nennt für {place} im Jahr {year} keine solche Zahl."
+      },
+      "counted": "Was gezählt wird",
+      "kind": {
+        "people": "Personen",
+        "households": "Haushalte",
+        "income": "Einkommen"
+      },
+      "tide": "Die Gezeiten",
+      "arrived": "Zugezogen",
+      "left": "Weggezogen",
+      "net": "Saldo",
+      "netSaid": "Saldo: Zuzüge minus Wegzüge.",
+      "year": "Jahr",
+      "chooseYear": "Jahr. Ziehen, tippen oder die Pfeiltasten benutzen.",
+      "marks": "Ereignisse und Änderungen der Zählung",
+      "inYear": "Im Jahr {year}",
+      "caption": "{place}, {from} bis {to}. Über der Linie: zugezogen. Darunter: weggezogen.",
+      "captionBreaks": "Lücke mit gestrichelter Linie: Ab diesem Jahr zählt die Quelle anders.",
+      "where": "Wohin und woher, {year}",
+      "cameFrom": "Kamen aus",
+      "wentTo": "Zogen nach",
+      "row": "{place}: {in} kamen von dort, {out} zogen dorthin",
+      "showAll": "Alle {count} Orte zeigen",
+      "showFewer": "Die grössten {count} zeigen",
+      "noPairs": "Die Quelle nennt für {year} keine Ortspaare.",
+      "loading": "{year} wird geladen"
+    }
+  },
+  "Bodies": {
+    "title": "Wer hier entscheidet",
+    "lead": "Die Organe von {place}, jedes unter dem Namen, den es sich selbst gibt, mit seiner eigenen Website.",
+    "kind": {
+      "legislature": "Gesetzgebung",
+      "head_of_state": "Staatsoberhaupt",
+      "government": "Regierung",
+      "court": "Gerichte",
+      "electoral_body": "Wahlbehörde",
+      "statistics_office": "Statistikamt",
+      "other": "Weiteres Organ"
+    },
+    "website": "Website: {host}",
+    "members": "Seine Mitglieder, auf seiner eigenen Website",
+    "publishes": "Was es veröffentlicht",
+    "own": "Jeder Name ist der eigene des Organs, und jeder Link führt auf dessen eigene Website. {brand} führt keine Personen auf: Wer einem Organ angehört, steht auf dessen eigener Seite.",
+    "read": "Adressen geöffnet am {date}.",
+    "readBetween": "Adressen geöffnet zwischen {from} und {to}.",
+    "none": "Für {place} sind noch keine Organe erfasst. Das heisst, dass niemand ihre Websites für {brand} gelesen hat, nicht, dass der Ort keine hat.",
+    "noneForward": "Kennen Sie die offizielle Website eines Organs hier? Schicken Sie sie, dann wird sie gelesen und aufgenommen:"
+  },
+  "Reform": {
+    "label": "Reform",
+    "metaTitle": "Reformprogramm",
+    "kicker": "Reform für {place}",
+    "standing": {
+      "drafts": "{count, plural, =0 {Noch kein Entwurf.} one {# Entwurf.} other {# Entwürfe.}}",
+      "checks": "{open, plural, =0 {Keine Prüfung ist offen.} one {# Prüfung ist offen.} other {# Prüfungen sind offen.}} {unchecked, plural, =0 {} one {# war nicht möglich.} other {# waren nicht möglich.}}",
+      "support": "{total, plural, =0 {Noch unterstützt niemand das Ganze.} one {# Person unterstützt das Ganze.} other {# Personen unterstützen das Ganze.}}"
+    },
+    "meta": "Fassung {revision}, {date}.",
+    "variantOf": "Eine Variante <link>eines anderen Programms</link>.",
+    "notLaw": "Das sind Entwürfe, die Menschen vorschlagen. Sie sind weder in {place} noch sonst irgendwo Recht. Unterstützung zeigt hier, dass Menschen sie wollen; der offizielle Weg sagt, was es braucht.",
+    "placeLaw": "Das ganze hier vorhandene Recht von {place}",
+    "revisionRow": "Fassung {revision} · {date} · {drafts, plural, =0 {keine Entwürfe} one {# Entwurf} other {# Entwürfe}}",
+    "empty": {
+      "yours": "Es enthält noch keinen Entwurf. Fügen Sie den ersten hinzu: eine Änderung an einem Gesetz, ein Gesetz von anderswo oder ein neues.",
+      "theirs": "Es enthält noch keinen Entwurf."
+    },
+    "support": {
+      "title": "Unterstützung",
+      "button": "{count, plural, one {Diesen Entwurf unterstützen} other {Alle # Entwürfe unterstützen}}",
+      "withdraw": "Meine Unterstützung für das Ganze zurückziehen",
+      "youSupport": "Sie unterstützen das Ganze.",
+      "signIn": "Anmelden und das Ganze unterstützen",
+      "failed": "Ihre Unterstützung konnte nicht erfasst werden: {reason}",
+      "what": "Ein Tippen unterstützt jeden Entwurf der Liste. Die Zahl oben zählt die Personen, die das getan haben und noch jeden Entwurf unterstützen. Wer die Entwürfe einzeln unterstützt, wird bei jedem Entwurf gezählt, nicht hier."
+    },
+    "drafts": {
+      "title": "Die Entwürfe",
+      "counts": "Jeder Entwurf hat seine eigene Zahl: alle, die diesen Entwurf unterstützen, ob sie den Rest unterstützen oder nicht."
+    },
+    "kind": {
+      "change": "Änderung an einem Gesetz hier",
+      "adapted": "Übernommen von {from}",
+      "template": "Aus einer Vorlage",
+      "new": "Neues Gesetz"
+    },
+    "item": {
+      "changes": "{count, plural, =0 {noch keine Änderung} one {# Artikel geschrieben oder geändert} other {# Artikel geschrieben oder geändert}}",
+      "choices": "{count, plural, =0 {jede Wahl getroffen} one {# Wahl offen} other {# Wahlen offen}}",
+      "names": "{count, plural, =0 {kein Name des anderen Ortes mehr} one {noch # Name des anderen Ortes} other {noch # Namen des anderen Ortes}}",
+      "outdated": "das Gesetz hat sich geändert, seit er geschrieben wurde",
+      "support": "{total, plural, =0 {Noch unterstützt niemand diesen Entwurf} one {# Person unterstützt diesen Entwurf} other {# Personen unterstützen diesen Entwurf}}",
+      "mine": "Sie auch",
+      "newer": "Das Programm enthält Fassung {held}; der Entwurf steht bei Fassung {latest}."
+    },
+    "edit": {
+      "take": "Fassung {revision} übernehmen",
+      "remove": "Herausnehmen",
+      "failed": "Das liess sich nicht ändern: {reason}"
+    },
+    "add": {
+      "title": "Entwurf hinzufügen",
+      "first": "Ersten Entwurf hinzufügen",
+      "another": "Entwurf hinzufügen",
+      "lead": "Vier Wege zu einem Entwurf für {place}. Jeder endet wieder hier.",
+      "back": "Zurück zum Programm",
+      "otherWay": "Anderen Weg wählen",
+      "notYours": "Nur wer ein Programm begonnen hat, fügt Entwürfe hinzu. Sie können eine eigene Variante davon machen und diese ändern.",
+      "ways": {
+        "existing": {
+          "title": "Ein Gesetz von {place} ändern",
+          "line": "Erlass wählen, dann Artikel neu fassen, streichen oder hinzufügen."
+        },
+        "elsewhere": {
+          "title": "Ein Gesetz von anderswo übernehmen",
+          "line": "Den Erlass eines anderen Ortes als Ausgangstext nehmen und an {place} anpassen."
+        },
+        "template": {
+          "title": "Mit einer Vorlage beginnen",
+          "line": "Ein Text, der zum Anpassen geschrieben wurde: Die Wahlmöglichkeiten sind markiert, und neben jedem Artikel steht eine Anmerkung."
+        },
+        "new": {
+          "title": "Ein neues Gesetz schreiben",
+          "line": "Ein leerer Text. Jeden Artikel schreiben Sie selbst."
+        }
+      },
+      "existingLead": "Welcher Erlass von {place} soll sich ändern?",
+      "elsewhereLead": "Suchen Sie im hier vorhandenen Recht anderer Orte nach einem Wort aus dem Titel.",
+      "templateLead": "Jede sagt, wer sie geschrieben und wer dafür bezahlt hat. Keine ist irgendwo Recht.",
+      "searchLabel": "Ein Wort aus dem Titel",
+      "existingPlaceholder": "Erlasse dieses Ortes durchsuchen",
+      "elsewherePlaceholder": "Erlasse anderer Orte durchsuchen",
+      "searchButton": "Suchen",
+      "noneFound": "Kein Erlass mit «{q}» im Titel ist hier mit seinem Text vorhanden.",
+      "noneHeld": "Von {place} ist hier noch kein Erlass mit seinem Text vorhanden. Sie können trotzdem ein Gesetz von anderswo übernehmen, mit einer Vorlage beginnen oder ein neues Gesetz schreiben.",
+      "more": "Gezeigt werden die ersten {shown}. Ein weiteres Wort grenzt die Suche ein.",
+      "templateRow": "{provisions, plural, one {# Artikel} other {# Artikel}} · {choices, plural, =0 {keine Wahl} one {# Wahl zu treffen} other {# Wahlen zu treffen}}"
+    },
+    "start": {
+      "title": "Was soll sich in {place} ändern?",
+      "lead": "Sagen Sie das Ziel in einem Satz. Danach fügen Sie Entwürfe hinzu: Änderungen an Gesetzen von {place}, Gesetze von anderswo oder neue.",
+      "aimLabel": "Das Ziel, in einem Satz",
+      "aimPlaceholder": "Ein Satz genügt.",
+      "begin": "Programm beginnen",
+      "starting": "Wird begonnen …",
+      "signIn": "Anmelden und beginnen",
+      "public": "Das Programm ist von Anfang an öffentlich, unter einem Namen, der nur dafür gemacht wird.",
+      "failed": "Das Programm konnte nicht begonnen werden: {reason}",
+      "pickTitle": "Eine Reform beginnen",
+      "pickLead": "Eine Reform gilt einem Ort. Öffnen Sie zuerst das Recht des Ortes; dort steht der Weg zum Beginnen.",
+      "pickButton": "Ort suchen"
+    },
+    "suggest": {
+      "title": "Vorgeschlagene Entwürfe",
+      "lead": "Ein KI-Modell kann Entwürfe als Ausgangspunkt vorschlagen, aus dem Recht, das hier für {place} und für andere Orte vorliegt. Das ist kostenlos, und ansehen können Sie es ohne Konto.",
+      "button": "Entwürfe vorschlagen",
+      "again": "Neu vorschlagen",
+      "working": "Arbeitet …",
+      "steps": {
+        "plan": "Sucht die Wörter, die das Recht verwendet …",
+        "read": "Liest das Recht, das für {place} vorliegt …",
+        "choose": "Wählt aus, was zu Ihrem Satz passt …",
+        "write": "Schreibt einen Wortlaut …"
+      },
+      "failed": "Im Moment liessen sich keine Vorschläge machen: Die kostenlosen KI-Modelle haben nicht geantwortet. Es ist nichts verloren. Versuchen Sie es in ein paar Minuten noch einmal oder mit einem eigenen Modell.",
+      "limited": "Das waren viele Anfragen in kurzer Zeit. Bitte warten Sie ein paar Minuten.",
+      "nothingHere": "Im Recht, das hier für {place} vorliegt, passte nichts zu Ihrem Satz. Deshalb wird keine Änderung an einem Gesetz von {place} vorgeschlagen.",
+      "none": "Nichts von dem, was gelesen wurde, passt gut genug zu Ihrem Satz, um es vorzuschlagen.",
+      "waysWith": "Sie brauchen keinen Vorschlag.",
+      "waysLink": "Wählen Sie selbst einen der vier Wege zu einem Entwurf",
+      "waysWithout": "Sie brauchen keinen Vorschlag: Starten Sie das Programm und fügen Sie selbst Entwürfe hinzu. Ändern Sie ein Gesetz des Ortes, passen Sie eines von anderswo an, beginnen Sie mit einer Vorlage oder schreiben Sie ein neues Gesetz.",
+      "framing": "Ein Ausgangspunkt, von einem KI-Modell geschrieben. Alles davon kann falsch sein, und nichts davon ist Rechtsberatung. Lesen Sie jeden Vorschlag gegen seine Quelle. Was Sie einreichen, wird im Programm geprüft wie jeder andere Entwurf.",
+      "mark": "Von einer KI geschrieben",
+      "present": "Wie veröffentlicht",
+      "wording": "Vorgeschlagener Wortlaut",
+      "noWording": "Für diese Bestimmung wird kein Wortlaut vorgeschlagen. Sie können die Änderung selbst schreiben.",
+      "source": "Quelle: {title}",
+      "sourceNone": "Keine Quelle: eine Gliederung allein aus Ihrem Satz.",
+      "publisher": "Seite des Herausgebers",
+      "use": "Verwenden",
+      "opening": "Wird geöffnet …",
+      "signInToUse": "Anmelden und verwenden",
+      "dropped": "{count, plural, one {# Aussage des Modells wurde weggelassen} other {# Aussagen des Modells wurden weggelassen}}: Sie verwies auf einen Text, der ihm nicht gezeigt wurde, oder sagte mehr als ihre Quelle.",
+      "useNoteProgramme": "«Verwenden» öffnet die Seite für diese Art von Entwurf, mit dem Vorschlag ausgefüllt. Jedes Wort können Sie ändern, und eingereicht wird erst, wenn Sie es dort einreichen.",
+      "useNoteStart": "«Verwenden» startet Ihr Programm mit Ihrem Satz, der von da an öffentlich ist, und öffnet die Seite für diesen Entwurf, mit dem Vorschlag ausgefüllt. Der Entwurf wird erst eingereicht, wenn Sie ihn dort einreichen.",
+      "useNote": "«Verwenden» öffnet die Seite für diese Art von Entwurf, mit dem Vorschlag ausgefüllt. Der Entwurf wird Ihr eigener: Nur wer dieses Programm gestartet hat, fügt ihm Entwürfe hinzu.",
+      "kept": "Die Vorschläge bleiben nur in diesem Tab. Auf dem Server wird keiner davon gespeichert.",
+      "shownTitle": "{count, plural, one {Der # Text, der dem Modell gezeigt wurde} other {Die # Texte, die dem Modell gezeigt wurden}}",
+      "shownLead": "Das Modell hat nur unter diesen Texten gewählt. Ein Text, der hier steht und nicht vorgeschlagen wurde, wurde gelesen und nicht gewählt.",
+      "shownWords": "Das Recht wurde mit diesen Wörtern durchsucht: {words}."
+    },
+    "variant": {
+      "lead": "Sie wollen es anders? Machen Sie Ihre eigene Variante: dasselbe Ziel, dieselben Entwürfe, von Ihnen zu ändern. Beide bleiben im Protokoll.",
+      "button": "Eigene Variante machen",
+      "signIn": "Anmelden und eigene Variante machen",
+      "making": "Wird gemacht …",
+      "failed": "Die Variante konnte nicht gemacht werden: {reason}"
+    },
+    "route": {
+      "title": "Wie {place} sein Recht ändert",
+      "none": "Für {place} ist noch kein offizieller Weg bekannt. Er erscheint hier, sobald seine Quelle gelesen ist.",
+      "each": "Ein Programm wird Entwurf für Entwurf eingebracht. Öffnen Sie einen Entwurf, um seinen Weg zu sehen."
+    },
+    "checks": {
+      "title": "Prüfungen",
+      "note": "Eine Prüfung liest Wörter und Zahlen. Keine sagt, ob ein Entwurf rechtmässig oder klug ist. «Nicht geprüft» heisst, es gab nichts, womit sich prüfen liess; es ist kein Bestehen.",
+      "more": "Alle {count} zeigen",
+      "name": {
+        "references": "Verweise",
+        "bodies": "Wer es anwendet",
+        "outside": "Wer es von aussen aufheben kann",
+        "capacity": "Kapazität",
+        "standing": "Was im Weg steht"
+      },
+      "outcome": {
+        "passed": "Bestanden",
+        "open": "Offen",
+        "not_checked": "Nicht geprüft"
+      },
+      "readOn": "gelesen am {date}",
+      "namesFrom": "Namen gelesen in <link>{title}</link>.",
+      "noDrafts": "Es gibt noch keinen Entwurf zu prüfen.",
+      "references": {
+        "passed": "{targets, plural, =0 {Es gab keine Änderung zu vergleichen} one {# Änderung passt zum heute vorhandenen Text} other {# Änderungen passen zum heute vorhandenen Text}}, und {references, plural, =0 {die neuen Worte nennen keinen Artikel mit Nummer} one {der # Artikel, den die neuen Worte nennen, existiert} other {die # Artikel, die die neuen Worte nennen, existieren}}.",
+        "open": "Etwas passt nicht. {targets, plural, =0 {Keine Änderung} one {# Änderung} other {# Änderungen}} und {references, plural, =0 {kein in den neuen Worten genannter Artikel} one {# in den neuen Worten genannter Artikel} other {# in den neuen Worten genannte Artikel}} wurden mit dem heute vorhandenen Text verglichen.",
+        "target": {
+          "stale_base": "«{draft}»: {where} hat sich geändert, seit der Entwurf geschrieben wurde.",
+          "unknown_path": "«{draft}»: {where} steht nicht mehr im Erlass.",
+          "unknown_anchor": "«{draft}»: Der Artikel, auf den ein neuer folgen soll ({where}), steht nicht mehr im Erlass.",
+          "duplicate_path": "«{draft}»: {where} wird zweimal geändert.",
+          "no_effect": "«{draft}»: Die Änderung an {where} ändert nichts.",
+          "no_text": "«{draft}»: Vom Erlass ist kein Text vorhanden."
+        },
+        "reference": {
+          "missing": "«{draft}», {heading}: Die Worte sagen «{reference}», und der Erlass hat keinen solchen Artikel. Ist ein Artikel eines anderen Erlasses gemeint, stimmt alles.",
+          "removed": "«{draft}», {heading}: Die Worte sagen «{reference}», und derselbe Entwurf streicht diesen Artikel."
+        },
+        "unnumbered": "{count, plural, one {In # Entwurf} other {In # Entwürfen}} tragen die Artikel des Erlasses keine Nummern; die dort genannten Artikel wurden deshalb nicht verglichen."
+      },
+      "bodies": {
+        "passed": "{checked, plural, one {# Entwurf wurde gelesen} other {# Entwürfe wurden gelesen}}. Keiner nennt eine Stelle eines anderen Ortes, und jedes neue Gesetz nennt eine für {place} erfasste Stelle.",
+        "open": "{checked, plural, one {# Entwurf wurde} other {# Entwürfe wurden}} mit den für {place} erfassten Stellen verglichen.",
+        "notChecked": "Für {place} sind in der Sprache dieser Entwürfe keine Stellen erfasst; es gab nichts zum Vergleichen.",
+        "foreign": "«{draft}» nennt noch «{name}», eine Stelle des Ortes, von dem der Text stammt, in {provisions, plural, one {# Artikel} other {# Artikeln}}.",
+        "none": "«{draft}» nennt keine für {place} erfasste Stelle. Er sagt nicht, wer ihn anwendet."
+      },
+      "outside": {
+        "passed": "Was für {place} erfasst ist, betrifft die Worte dieser Entwürfe nicht.",
+        "open": "Für {place} erfasst, jeweils mit Quelle:",
+        "not_checked": "Hier ist noch nichts dazu erfasst, wer ausserhalb von {place} dessen Recht aufheben kann: Kein Vertrag, keine Währungsordnung und keine Hilfe wurde dafür gelesen. Das heisst nicht, dass es nichts gibt."
+      },
+      "capacity": {
+        "passed": "Die Entwürfe verlangen nichts von der Liste: In ihren Worten fand sich keine neue Stelle, kein öffentliches Geld, kein Gericht und kein grosser Stromverbrauch.",
+        "open": "Die Entwürfe verlangen Dinge, von denen {place} genug haben muss. Daneben steht jeweils die für {place} vorhandene Zahl.",
+        "not_checked": "Die Entwürfe verlangen Dinge, von denen {place} genug haben muss, und keine für {place} vorhandene Zahl misst sie.",
+        "asks": "Die Entwürfe sagen: {words}.",
+        "asksMore": "Die Entwürfe sagen: {words} und {more, plural, one {# weiteres solches Wort} other {# weitere solche Wörter}}.",
+        "figure": "Für {place} vorhanden: {name}: {value} ({year}).",
+        "noFigure": "Keine für {place} vorhandene Zahl misst das."
+      },
+      "standing": {
+        "open": "Mehr als eine Behörde betrachtet {place} als das Ihre. Was das für jede Reform hier bedeutet, jeweils mit Quelle:",
+        "notChecked": "Mehr als eine Behörde betrachtet {place} als das Ihre, und hier ist noch nichts dazu erfasst, was das für eine Reform bedeutet."
+      },
+      "limit": {
+        "references": "Gelesen werden nur Artikel, die mit Nummer genannt sind («Art. 12», «§ 12»), und jeder gilt als Artikel desselben Erlasses. Ein Verweis in anderen Worten wird nicht gesehen.",
+        "bodies": "Das liest Namen. Ob die genannte Stelle tun kann, was ein Entwurf von ihr verlangt, kann es nicht wissen.",
+        "outside": "Die Liste enthält nur, was an der Quelle gelesen wurde. Sie ist nicht vollständig.",
+        "capacity": "Hier wird nichts beurteilt. Eine Zahl steht neben dem, was die Entwürfe verlangen; ob sie reicht, wägen Sie selbst ab.",
+        "standing": "Die Liste ist nicht vollständig. Was eine Teilnahme eine Person kosten kann, steht unten vor dem offiziellen Weg."
+      }
+    },
+    "template": {
+      "kicker": "Vorlage",
+      "blankKicker": "Leerer Text",
+      "notLaw": "Das ist ein Text, der zum Anpassen geschrieben wurde. Er ist nirgends Recht.",
+      "use": "Für einen Ort verwenden",
+      "useBlank": "Ein neues Gesetz für einen Ort schreiben",
+      "author": "Wer sie geschrieben hat",
+      "funding": "Wer dafür bezahlt hat",
+      "review": "Wer sie gelesen hat",
+      "facts": "Der Text",
+      "factsLine": "{provisions, plural, one {# Artikel} other {# Artikel}}, {choices, plural, =0 {keine Wahl} one {# Wahl} other {# Wahlen}} zu treffen, geschrieben auf {language} am {date}. Lizenz: {licence}.",
+      "textTitle": "Der Text, mit seinen Anmerkungen",
+      "marksNote": "Unterstrichene Worte sind Wahlmöglichkeiten: Wer die Vorlage verwendet, entscheidet jede. Die Anmerkungen neben einem Artikel gehören zur Vorlage und kommen nie in einen Entwurf.",
+      "notePolicy": "Warum ein Ort das wollen könnte",
+      "noteEnactment": "Beim Schreiben ins Recht",
+      "used": "Daraus gemachte Entwürfe",
+      "counts": "{provisions, plural, one {# Artikel} other {# Artikel}} · {choices, plural, =0 {keine Wahl} one {# Wahl zu treffen} other {# Wahlen zu treffen}}",
+      "read": "Die Vorlage mit ihren Anmerkungen lesen",
+      "pickLead": "Sie beginnen mit «{title}». Wählen Sie den Ort, für den Sie es vorschlagen wollen."
+    },
+    "newLaw": {
+      "kicker": "Neues Gesetz",
+      "title": "Ein neues Gesetz für {place}",
+      "lead": "Es beginnt leer. Geben Sie ihm einen Titel und schreiben Sie dann Artikel für Artikel.",
+      "titleLabel": "Wie heisst das Gesetz?",
+      "titlePlaceholder": "Sein Titel",
+      "suggested": "Der Titel und {count, plural, one {die # Überschrift} other {die # Überschriften}} unten wurden von einem KI-Modell vorgeschlagen. Sie öffnen sich als leere Artikel, die Sie schreiben; ändern oder entfernen Sie jeden davon.",
+      "suggestedDrop": "Stattdessen leer beginnen"
+    },
+    "draft": {
+      "articles": "{count, plural, =0 {Noch kein Artikel.} one {# Artikel.} other {# Artikel.}}",
+      "choices": "{open, plural, =0 {Jede Wahl ist getroffen.} one {Noch # Wahl offen.} other {Noch # Wahlen offen.}}",
+      "metaNew": "Aus einem leeren Text geschrieben · Fassung {revision}, {date}.",
+      "metaTemplate": "Aus der Vorlage <act>{name}</act> · Fassung {revision}, {date}.",
+      "textTitle": "Der Text",
+      "noText": "Noch ist nichts geschrieben.",
+      "openNote": "Unterstrichene Worte sind Wahlmöglichkeiten, die noch nicht entschieden sind."
+    },
+    "compose": {
+      "choicesTitle": "Wahlmöglichkeiten",
+      "left": "{count, plural, one {noch #} other {noch #}}",
+      "decide": "Entscheiden: {label}",
+      "ownLabel": "Ihre eigenen Worte",
+      "ownOr": "Oder Ihre eigenen Worte",
+      "ownUse": "Verwenden",
+      "later": "Später entscheiden",
+      "noteLabel": "Anmerkung der Vorlage. Sie gehört nicht zu Ihrem Entwurf.",
+      "notePolicy": "Warum ein Ort das wollen könnte",
+      "noteEnactment": "Beim Schreiben ins Recht",
+      "textTitle": "Der Text",
+      "empty": "Noch ist nichts geschrieben. Fügen Sie den ersten Artikel hinzu.",
+      "headingLabel": "Überschrift",
+      "textLabel": "Text",
+      "done": "Fertig",
+      "remove": "Diesen Artikel streichen",
+      "noWords": "Noch keine Worte.",
+      "edit": "Bearbeiten",
+      "add": "Artikel hinzufügen",
+      "articleHeading": "Art. {number}",
+      "unsaved": "Noch nicht gespeichert.",
+      "savedAll": "Alles ist gespeichert.",
+      "openNote": "{count, plural, one {# Wahl ist noch offen; Sie können jetzt speichern und später entscheiden.} other {# Wahlen sind noch offen; Sie können jetzt speichern und später entscheiden.}}",
+      "save": "Als Fassung {revision} speichern",
+      "saving": "Wird gespeichert …",
+      "saveFailed": "Das liess sich nicht speichern: {reason}"
+    },
+    "back": {
+      "partOf": "Teil der Reform <link>{title}</link>",
+      "others": "Er steht auch in {count, plural, one {# weiteren Programm} other {# weiteren Programmen}}.",
+      "notIn": "Dieser Entwurf ist noch nicht <link>im Programm</link>.",
+      "put": "Ins Programm aufnehmen",
+      "putting": "Wird aufgenommen …",
+      "putFailed": "Das liess sich nicht aufnehmen: {reason}"
+    },
+    "list": {
+      "hereTitle": "Hier vorgeschlagene Reformen",
+      "hereNote": "Programme, die Menschen vorschlagen, kein Recht. Die neuesten zuerst.",
+      "hereNone": "Für {place} hat hier noch niemand eine Reform begonnen.",
+      "start": "Eine Reform beginnen",
+      "startFor": "Eine Reform für {place} beginnen",
+      "row": "{drafts, plural, =0 {noch keine Entwürfe} one {# Entwurf} other {# Entwürfe}} · {total, plural, =0 {noch unterstützt niemand das Ganze} one {# Person unterstützt das Ganze} other {# Personen unterstützen das Ganze}}"
+    }
   }
 }

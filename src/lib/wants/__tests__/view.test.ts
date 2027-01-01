@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { townOf, TOWNS } from "@/lib/config/places/towns";
 import { DOORS, WANTS, wantsBehind } from "@/lib/config/services/doors";
-import { dealingsOf, eventsOf, GOVERNMENTS } from "@/lib/government/governments";
+import { GOVERNMENTS } from "@/lib/government/governments";
 import { routing } from "@/i18n/routing";
 import { wantViews } from "../view";
 
@@ -14,12 +14,19 @@ describe("the six doors", () => {
         expect(w.title[locale], `${w.id} ${locale}`).toBeTruthy();
   });
 
-  it("name only plans and dealings that some place has", () => {
-    const dealings = new Set(GOVERNMENTS.flatMap((g) => dealingsOf(g).map((p) => p.id)));
-    const plans = new Set(GOVERNMENTS.flatMap((g) => eventsOf(g).map((e) => e.id)));
-    for (const w of WANTS) {
-      if (w.plan) expect(plans.has(w.plan), `${w.id}: ${w.plan}`).toBe(true);
-      for (const d of w.dealings ?? []) expect(dealings.has(d), `${w.id}: ${d}`).toBe(true);
+  it("is answered in each government only by its own plans and dealings, for wants that exist", () => {
+    const ids = new Set(WANTS.map((w) => w.id));
+    for (const g of GOVERNMENTS) {
+      const own = new Set(g.processes.map((p) => p.id));
+      for (const [want, way] of Object.entries(g.wants ?? {})) {
+        expect(ids.has(want), `${g.id}: ${want}`).toBe(true);
+        for (const d of way.dealings ?? []) expect(own.has(d), `${g.id} ${want}: ${d}`).toBe(true);
+        if (way.plan)
+          expect(
+            g.events?.map((e) => e.id),
+            `${g.id} ${want}`,
+          ).toContain(way.plan);
+      }
     }
   });
 
@@ -31,5 +38,15 @@ describe("the six doors", () => {
     expect(zurich.find((w) => w.id === "customers")!.ways).toEqual([]);
     const yalta = wantViews(townOf("yalta")!, "papers", "en");
     expect(yalta.find((w) => w.id === "passport")!.ways[0]!.href).toBe("/yalta#matter-identity");
+  });
+});
+
+describe("doing it somewhere else", () => {
+  it("is offered where a government states it, with what stays, and nowhere else", () => {
+    const sf = wantViews(townOf("san-francisco")!, "business", "en").find((w) => w.id === "start")!;
+    expect(sf.elsewhere!.options.map((o) => o.place)).toContain("Delaware");
+    expect(sf.elsewhere!.stays).toContain("$800");
+    const zurich = wantViews(townOf("zurich")!, "business", "en").find((w) => w.id === "start")!;
+    expect(zurich.elsewhere).toBeNull();
   });
 });

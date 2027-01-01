@@ -4,34 +4,27 @@
  */
 import { askPath } from "@/lib/certificates/confirm";
 import { TOWNS, townHref, townOfGovernment } from "@/lib/config/places/towns";
+import { wantById } from "@/lib/config/services/doors";
 import { textIn } from "@/lib/config/services/types";
-import {
-  eventPath,
-  eventsOf,
-  GOVERNMENTS,
-  processIn,
-  processPath,
-  type Government,
-} from "./governments";
+import { GOVERNMENTS, processIn, processPath, type Government } from "./governments";
 import { helpPath, needIn } from "./help";
+import { officialHref } from "./official";
 
-/** The first of these that a place has: a plan, a dealing, or help with a need. */
+/**
+ * The buttons of a place without a town page: each is one of the six doors' wants, so what answers
+ * it is written once (config/services/doors.ts).
+ */
 const TILES = [
-  { key: "landlord", plan: "landlord-letter" },
-  { key: "tax", plan: "tax-time" },
-  { key: "moving", plan: "moving-here" },
-  { key: "travel", dealings: ["passport", "li-passport"] },
-  { key: "job", plan: "losing-a-job", dealings: ["unemployment", "li-unemployment"] },
-  { key: "business", plan: "starting-a-business" },
-  { key: "food", need: "food" },
-  { key: "safety", need: "safety" },
-  { key: "sleep", need: "sleep" },
-] as const satisfies readonly {
-  key: string;
-  plan?: string;
-  dealings?: readonly string[];
-  need?: string;
-}[];
+  { key: "landlord", want: "landlord" },
+  { key: "tax", want: "tax" },
+  { key: "moving", want: "moving" },
+  { key: "travel", want: "passport" },
+  { key: "job", want: "job-lost" },
+  { key: "business", want: "start" },
+  { key: "food", want: "food" },
+  { key: "safety", want: "safety" },
+  { key: "sleep", want: "sleep" },
+] as const;
 export type TileKey = (typeof TILES)[number]["key"];
 
 /** What people do among themselves here, with nobody's leave. */
@@ -57,13 +50,12 @@ export interface Tile {
   href: string | null;
 }
 
-const wayTo = (g: Government, tile: (typeof TILES)[number]): string | null => {
-  if ("plan" in tile && eventsOf(g).some((e) => e.id === tile.plan)) return eventPath(g, tile.plan);
-  if ("dealings" in tile) {
-    const id = tile.dealings.find((d) => processIn(g, d));
-    if (id) return processPath(id);
-  }
-  return "need" in tile && needIn(g, tile.need) ? helpPath(g, tile.need) : null;
+const wayTo = (g: Government, id: string): string | null => {
+  const want = wantById(id);
+  if (!want) return null;
+  return (
+    officialHref(g, want.id) ?? (want.need && needIn(g, want.need) ? helpPath(g, want.need) : null)
+  );
 };
 
 /**
@@ -74,7 +66,7 @@ const ASKED: readonly TileKey[] = ["landlord", "tax", "moving", "travel", "job",
 
 export const tilesFor = (g: Government | null): Tile[] =>
   TILES.flatMap((tile): Tile[] => {
-    const href = g && wayTo(g, tile);
+    const href = g && wayTo(g, tile.want);
     if (href) return [{ key: tile.key, href }];
     return ASKED.includes(tile.key) ? [{ key: tile.key, href: null }] : [];
   });

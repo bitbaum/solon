@@ -1,4 +1,4 @@
-import { LAW_AUTHORITIES, countryOf } from "@/lib/config/law";
+import { LAW_AUTHORITIES, countryOf, unionMembers } from "@/lib/config/law";
 import { AUTHORITY_ALIASES } from "@/lib/config/law/aliases";
 
 const plain = (text: string): string =>
@@ -40,7 +40,7 @@ export function authoritiesNamed(text: string): string[] {
   // A member state's law sits within its union's: a question about Estonia is asked of EU law too.
   for (const key of [...found]) {
     const country = countryOf(key);
-    const union = country && LAW_AUTHORITIES.find((a) => a.members?.includes(country));
+    const union = country && LAW_AUTHORITIES.find((a) => unionMembers(a)?.includes(country));
     if (union) found.add(union.key);
   }
   return [...found];

@@ -15,9 +15,79 @@ one to read for the detail. Fixes get the same weight as features.
   received and spent, from the Ministry of Finance's report. {#contested-budget-claimant}
 - **More of South Ossetia's statistics:** pensioners, the average pension, hospital beds, figures for Tskhinval and the
   four districts, and what its statistics office reports within the year. {#so-statistics-more}
+- **Who decides here:** a place's page and its law page now list the place's bodies, one row each and every row
+  the same: what kind of body it is, what it calls itself, its own website, the page where it lists its own members,
+  and where it publishes what it decides. To begin with: South Ossetia (Parliament, President, Government, statistics
+  office) and Liechtenstein (Landtag, Government, courts, Office of Statistics); every address was opened on the day
+  shown. Solon lists no people: who sits in a body is on the body's own page. Each name is the body's own. An
+  official route now links the bodies it names to their sites. A place with no bodies recorded says so on its law
+  page and gives the address to send one to. Design: `docs/design/2026-12-bodies.md`. {#bodies}
+- **One hierarchy of places, under the pages:** which government sits above which, what a place's level is called
+  and which countries are members of a union were each written down in more than one part of Solon. They are now
+  stated once, in the places, and the law and the dealings read them from there; a check fails when a second copy
+  appears. Nothing on any page, address or API answer changes. What is still written twice, and why, is in
+  `docs/design/2026-12-one-graph.md`. {#one-graph}
+- **Suggested drafts for a reform:** on "Start a reform", and on a programme you started, an AI model can now suggest
+  drafts from your one sentence: a change to an article of a law the place has, shown as a redline against the
+  published text; a law of another place worth adapting; a template that fits; or the title and outline of a new
+  law. Each is marked as written by an AI and links to the text it rests on. The model only chooses among passages
+  of law held here; a suggestion that points at a text it was not shown, or says more than its source does, is
+  left out, and the page says how many were. You can look without an account. "Use this" opens the ordinary page
+  for that draft with the suggestion filled in, and nothing is filed until you file it. Suggestions may be wrong
+  and are not legal advice. {#reform-suggest}
+- **Suggested drafts now find law written in other languages:** the search for a law of another place worth
+  adapting used the words of the place's own language and of English only, so a law held in German was never
+  offered for a place whose law is in Russian. It now also searches in the languages other places' law is held in,
+  and each language takes its turn in the results. {#reform-suggest-languages}
+- **Suggested drafts show everything the model was shown:** under the suggestions, one line opens the list of
+  every held text the AI model chose among, each linking to its law, so you can see what it read and did not
+  pick. The same list says which words the law was searched with. {#reform-suggest-shown}
+- **Suggested drafts search more exactly:** an expression of several words is now searched whole (before, "legal
+  regime" found every article that says "legal"), every search word gets its turn in what the model reads, and
+  the place's own name is no longer a search word. {#reform-suggest-search}
+- **Start a reform for a place:** say in one sentence what should change, and one page holds every draft for it:
+  changes to laws the place has, laws of other places adapted to it, a law started from a template, a law written from
+  nothing. Five checks read each draft and say passed, open or not checked, with what they found and its source; none
+  says a draft is lawful or wise. People support all of it with one tap, and the page says what that number counts
+  and what each draft's own number counts. Anyone can make their own variant. One template is there to begin with,
+  on trial permits for new services; its page says it was written with an AI model, that nobody paid for it and that
+  no lawyer has read it. A programme is drafts people propose, never law. {#reform-programme}
+- **Use a law as a model for another place:** on any law Solon holds, one button takes its text word for word and
+  proposes it for the place you choose. Solon lists what the text names that the other place may not
+  have, and you decide once per name: other words everywhere, remove, or keep. Readers in another language can have
+  the changes machine-translated. The draft shows every change from the model, the official way to change
+  the law there, and who supports it; anybody can make their own variant. First example: Liechtenstein's constitution
+  for South Ossetia, in German. It is a draft people propose, never law. {#law-as-model}
+- **Who is moving where, for every place that has the figures:** the page is now one sentence for the year you choose,
+  one chart of arrivals above and departures below that you drag through the years, and the other places as mirrored
+  bars, each linking to its own page; people, households or income. It is at `/places/moves/…`, linked from the place's
+  page, and the old California address leads there. The counts are in the database as flows between places, so another
+  country is a source and a file, not a new page. {#moves-engine}
+- **What happened in those years:** on California's who-moves page, dated changes of governor, of the Speaker's party
+  and of tax rates since 1991, chosen by a stated rule, marked on the net charts and listed with who did it and the
+  official page. The assistant can name them, as what came before, never as a cause. {#moves-events}
+- **Who is moving where:** from California's page, who arrives and who leaves, from and to which states, people and
+  income, year by year since 1991, from the IRS's tax-return data. The assistant answers from it. {#moves-us-states}
+- **Move it to Delaware, step by step:** under Delaware, a button now shows what changes and what stays, each case in
+  order with who signs, what it costs, the deadline and the official page, the way back, and how Delaware has been
+  changing. For a new corporation or LLC, Solon writes the certificate on your own device. {#move-to-delaware}
+- **Register a company somewhere else:** from San Francisco, "Start a business" now shows Delaware, Texas, Nevada
+  and Wyoming, what each asks, and what you still owe California and the city. {#elsewhere}
+- **San Francisco**, with California and the United States: its own page, the six buttons, what each thing costs where
+  an official page says, who helps, and a comparison with Zurich and Vaduz. In English. {#san-francisco}
+
+- **Zurich's passport was shown as not found** on its own buttons and in the comparison. It is there now.
+
+### Added
+
+- **Two towns side by side:** what each has for the same wants, what it says it costs and takes, and what residents
+  found it cost and how long it took. The assistant answers comparisons from it. {#compare-towns}
 
 ### Fixed
 
+- **The Ask button on a town's pages now knows the town.** The chat opened from /zurich or /vaduz had no authorities
+  to read; the question box on the page itself already did. {#assistant-knows-the-town}
+- **Offer under any of your names**, not only the first, and a deleted profile takes its offers with it.
 - South Ossetia's codes are read into every one of their articles, so each can be amended on its own; many headings in
   the Tax Code had been missed. {#contested-codes}
 

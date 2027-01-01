@@ -14,6 +14,8 @@ import {
 import { defaultSnapshotStore } from "@/lib/places/importer/snapshots";
 import { STATISTIC_RECORDS } from "@/lib/config/statistics/records";
 import { syncStatisticRecords } from "@/lib/statistics/sync";
+import { MODEL_TEXTS } from "@/lib/config/law/models";
+import { syncModelTexts } from "@/lib/law/models/sync";
 
 export const dynamic = "force-dynamic";
 
@@ -40,7 +42,8 @@ const state = globalThis as unknown as { solonImportWorker?: Promise<unknown> | 
  * Every call first writes the curated statistics records (links from series
  * to the law) into their append-only log, so a record merged reaches
  * production within the hour; a place not loaded yet leaves its record for a
- * later run.
+ * later run. The model texts held in this repository are written the same
+ * way (src/lib/law/models/sync.ts).
  */
 export async function POST(request: Request) {
   if (!isCronRequest(request.headers.get("authorization"), process.env.CRON_SECRET)) {
@@ -54,6 +57,14 @@ export async function POST(request: Request) {
     statistics = await syncStatisticRecords(db, STATISTIC_RECORDS, { gitSha });
   } catch (error) {
     statistics = { error: error instanceof Error ? error.message : String(error) };
+  }
+
+  // The model texts held in this repository, the same way: written when their words changed.
+  let models: Awaited<ReturnType<typeof syncModelTexts>> | { error: string };
+  try {
+    models = await syncModelTexts(db, MODEL_TEXTS, { snapshots: defaultSnapshotStore() });
+  } catch (error) {
+    models = { error: error instanceof Error ? error.message : String(error) };
   }
 
   const only = new URL(request.url).searchParams.get("source");
@@ -81,7 +92,7 @@ export async function POST(request: Request) {
     }
     const failed = "error" in statistics || runs.some((r) => r.status === "failed");
     return NextResponse.json(
-      { today, statistics, source: only, runs },
+      { today, statistics, models, source: only, runs },
       { status: failed ? 500 : 200 },
     );
   }
@@ -115,7 +126,7 @@ export async function POST(request: Request) {
   }
   const failed = "error" in statistics || failures.length > 0;
   return NextResponse.json(
-    { today, statistics, busy, started: start, pending, failures },
+    { today, statistics, models, busy, started: start, pending, failures },
     { status: failed ? 500 : 200 },
   );
 }

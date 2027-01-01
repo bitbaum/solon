@@ -76,11 +76,11 @@ export function NeedRows({ needs }: { needs: readonly NeedView[] }) {
 }
 
 /** Where it was read, whose it is not, and whom to tell of a mistake. */
-export function HelpNote() {
+export function HelpNote({ readOn = HELP_READ_ON }: { readOn?: string | undefined }) {
   const t = useTranslations("Government.help");
   return (
     <p className="text-xs text-fg-tertiary">
-      {t("note", { date: HELP_READ_ON })}{" "}
+      {t("note", { date: readOn })}{" "}
       <a href={`mailto:${CONTACT_EMAIL}`} className="underline underline-offset-4">
         {CONTACT_EMAIL}
       </a>

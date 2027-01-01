@@ -6,6 +6,7 @@
  */
 import { GOVERNMENTS, type Government } from "@/lib/config/services/governments";
 import type { LifeEvent, PaperKind } from "@/lib/config/services/life-event";
+import type { Move } from "@/lib/config/services/move";
 import type { Process, Topic } from "@/lib/config/services/process";
 import { townOf } from "@/lib/config/places/towns";
 import { textIn } from "@/lib/config/services/types";
@@ -18,11 +19,33 @@ export const governmentOf = (id: string): Government | null => governmentById.ge
 /** The place most of the pages were written for first, and the one a question is about unless it says. */
 export const ZURICH = governmentOf("zurich")!;
 
+/** Whether a path of the atlas lies under another: `a/b/c` under `a/b` and under `a`. */
+const liesIn = (path: string, outer: string) => path.startsWith(`${outer}/`);
+
+/**
+ * The government above one, whose dealings hold here too: the nearest whose place this one's lies
+ * in. Read from the places' own paths, so no government names its parent.
+ */
+const above = new Map(
+  GOVERNMENTS.map((g) => [
+    g.id,
+    GOVERNMENTS.filter((o) => liesIn(g.path, o.path))
+      .sort((a, b) => b.path.length - a.path.length)
+      .at(0) ?? null,
+  ]),
+);
+export const aboveOf = (government: Government): Government | null =>
+  above.get(government.id) ?? null;
+
 /** A government and those above it, the nearest first. */
 export function lineOf(government: Government): Government[] {
-  const above = government.within ? governmentOf(government.within) : null;
-  return [government, ...(above ? lineOf(above) : [])];
+  const next = aboveOf(government);
+  return [government, ...(next ? lineOf(next) : [])];
 }
+
+/** The language a place's offices are written to in; English where no level says. */
+export const languageOf = (government: Government): "de" | "en" =>
+  lineOf(government).find((g) => g.language)?.language ?? "en";
 
 /** What holds for the people of a place: the nearest level's first. */
 const dealings = new Map<string, Process[]>();
@@ -44,10 +67,14 @@ export const levelOf = (id: string): Government => byId.get(id)?.g ?? ZURICH;
 export const processIn = (government: Government, id: string): Process | null =>
   lineOf(government).includes(levelOf(id)) ? processById(id) : null;
 
+/** The nearest level the atlas has a page for: what "its record" leads to. */
+export const recordOf = (government: Government): Government =>
+  lineOf(government).find((g) => g.atlas !== false) ?? government;
+
 /** The nearest government for a place of the atlas, by its path. */
 export const governmentFor = (path: string | null | undefined): Government | null =>
   (path
-    ? GOVERNMENTS.filter((g) => path === g.path || path.startsWith(`${g.path}/`))
+    ? GOVERNMENTS.filter((g) => path === g.path || liesIn(path, g.path))
         .sort((a, b) => b.path.length - a.path.length)
         .at(0)
     : null) ?? null;
@@ -67,6 +94,13 @@ export const eventPath = (government: Government, id: string) =>
 /** The page that writes the papers a kind of business needs. */
 export const papersPath = (government: Government, kind: PaperKind) =>
   `${placePath(government)}/papers/${kind}`;
+/** A move to another jurisdiction, as this place or a level above it states it. */
+export const moveIn = (government: Government, id: string): Move | null =>
+  lineOf(government)
+    .flatMap((level) => level.moves ?? [])
+    .find((m) => m.id === id) ?? null;
+export const movePath = (government: Government, id: string) =>
+  `${placePath(government)}/move/${id}`;
 /** The life events a process is a step of, so a reader sees what else belongs to it. */
 export const eventsWith = (government: Government, id: string): LifeEvent[] =>
   eventsOf(government).filter((e) => e.steps.some((s) => s.process === id));
@@ -74,7 +108,10 @@ export const eventsWith = (government: Government, id: string): LifeEvent[] =>
 /** The government a page of the site is about; null for every other page. */
 export function governmentAt(path: string): Government | null {
   const [, section, id] = path.split("/");
-  return `/${section}` === GOVERNMENT_PATH && id ? governmentOf(id) : null;
+  if (`/${section}` === GOVERNMENT_PATH) return id ? governmentOf(id) : null;
+  // A town's own page (/zurich) and what lies behind it are about its government too.
+  const town = townOf(section ?? "");
+  return town && "government" in town ? governmentOf(town.government) : null;
 }
 /** The one a question names, where that is another country or city than the page's. */
 export const governmentNamed = (question: string): Government | null =>
@@ -90,9 +127,11 @@ export function governmentAbout(path: string, question: string): Government | nu
   const at = governmentAt(path) ?? governmentFor(place);
   const named = governmentNamed(question);
   // On the page of a place not written out here, Zürich's offices are no answer.
-  if (!named || !at) return named ?? at ?? (place || townOf(path.slice(1)) ? null : ZURICH);
+  if (!named || !at)
+    return named ?? at ?? (place || townOf(path.split("/")[1] ?? "") ? null : ZURICH);
   const countryOf = (g: Government) => lineOf(g).at(-1);
-  return countryOf(at) === countryOf(named) && at.level !== "country" ? at : named;
+  // "Inside" it: on the page of the country itself, the place the question names is the answer.
+  return countryOf(at) === countryOf(named) && at !== countryOf(at) ? at : named;
 }
 
 /** A process as a row: enough to know it is the right one. Which authority decides is on its page. */

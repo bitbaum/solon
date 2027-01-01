@@ -18,6 +18,14 @@ export interface RevisionContent {
   title: string;
   rationale: string;
   changes: readonly Change[];
+  /**
+   * Only on a draft for another place (docs/design/2026-12-law-as-model.md):
+   * the authority it is proposed for and the act there it would replace. It is
+   * part of what is hashed, so support for a revision is support for that
+   * place and no other. Left out of an ordinary amendment, whose hash is as
+   * it always was.
+   */
+  adoptedFor?: { authority: string; replaces: string | null };
 }
 
 /** sha256 of the revision's canonical JSON: what support binds to. */

@@ -10,6 +10,9 @@ import { getPathname, redirect } from "@/i18n/navigation";
 import { toLocale, type Locale } from "@/i18n/routing";
 import PlaceProfile from "@/components/places/place-profile";
 import PlacePeople from "@/components/places/place-people";
+import BudgetLinkCard from "@/components/budgets/budget-link-card";
+import { movesHref } from "@/lib/places/place-href";
+import { hasFlows } from "@/lib/places/flows";
 
 import PlaceNeeds from "@/components/places/place-needs";
 import { causiusPlace } from "@/lib/places/needs";
@@ -17,6 +20,8 @@ import PlaceFunds from "@/components/places/place-funds";
 import PlaceTasksList from "@/components/places/place-tasks";
 import { administrationFor, tasksFor } from "@/lib/config/services";
 import PlaceAdministrationList from "@/components/places/place-administration";
+import PlaceBodies from "@/components/places/place-bodies";
+import { bodiesOfPlace } from "@/lib/config/bodies";
 import { loadChainFunds, loadPlaceSplit } from "@/lib/places/place-fund";
 import { loadPlaceGroups, placeForGroup } from "@/lib/places/groups";
 import WorldRegionPage from "@/components/places/world-region-page";
@@ -209,6 +214,8 @@ export default async function PlacePage({ params }: { params: Params }) {
         ? ((await placeLabels(db, placesConfig, [view.id], locale)).get(view.id)?.code ?? null)
         : null;
     const figures = await loadProfileFigures(db, placesConfig, view.id, locale);
+    const moved = await hasFlows(db, placesConfig, view.id);
+    const movesText = await getTranslations({ locale, namespace: "Moves" });
     return (
       <PlaceProfile
         view={view}
@@ -231,14 +238,26 @@ export default async function PlacePage({ params }: { params: Params }) {
           locale,
         )}
         local={
-          <PlaceCommuneData
-            place={view.name}
-            code={code}
-            numbers={numbers}
-            votes={votes}
-            locale={locale}
-            t={t}
-          />
+          <>
+            {moved && (
+              <div data-moves-link>
+                <BudgetLinkCard
+                  title={movesText("cardTitle")}
+                  text={movesText("cardLead")}
+                  open={movesText("cardOpen")}
+                  href={movesHref(view.canonicalPath)}
+                />
+              </div>
+            )}
+            <PlaceCommuneData
+              place={view.name}
+              code={code}
+              numbers={numbers}
+              votes={votes}
+              locale={locale}
+              t={t}
+            />
+          </>
         }
         needs={
           <PlaceNeeds
@@ -263,6 +282,14 @@ export default async function PlacePage({ params }: { params: Params }) {
             </>
           ) : null;
         })()}
+        bodies={
+          <PlaceBodies
+            place={view.name}
+            bodies={bodiesOfPlace(view.refs)}
+            locale={locale}
+            t={await getTranslations({ locale, namespace: "Bodies" })}
+          />
+        }
         administration={(() => {
           const admin = administrationFor(view.canonicalPath);
           return admin ? (

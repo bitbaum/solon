@@ -4,7 +4,7 @@ import { governmentOf } from "../governments";
 import { startPlaces, tilesFor } from "../start";
 
 it("offers in each city only what is there, the same things where both have them", () => {
-  expect(startPlaces("en").map((p) => p.href)).toEqual(["/zurich", "/vaduz"]);
+  expect(startPlaces("en").map((p) => p.href)).toEqual(["/zurich", "/vaduz", "/san-francisco"]);
   expect(tilesFor(governmentOf("zurich")).map((t) => t.key)).toEqual([
     "landlord",
     "tax",

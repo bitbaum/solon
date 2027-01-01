@@ -7,7 +7,7 @@ import PageLayout from "@/components/ui/page-layout";
 import { toLocale } from "@/i18n/routing";
 import { textIn } from "@/lib/config/services/types";
 import { profileOf } from "@/lib/config/services/zurich/profiles";
-import { governmentOf, placePath, taskView } from "@/lib/government/governments";
+import { governmentOf, languageOf, placePath, taskView } from "@/lib/government/governments";
 import {
   officeBySlug,
   officesIn,
@@ -150,12 +150,17 @@ export default async function OfficePage({ params }: { params: Params }) {
             <ServiceList services={services} officeLink={false} />
           </section>
         )}
-        <section className="space-y-3" aria-labelledby="office-write">
-          <h2 id="office-write" className="headline text-2xl text-fg-primary">
-            {t("write.title")}
-          </h2>
-          <OfficeLetter recipient={[...(address ?? [office.name])]} email={office.email ?? null} />
-        </section>
+        {languageOf(government) === "de" && (
+          <section className="space-y-3" aria-labelledby="office-write">
+            <h2 id="office-write" className="headline text-2xl text-fg-primary">
+              {t("write.title")}
+            </h2>
+            <OfficeLetter
+              recipient={[...(address ?? [office.name])]}
+              email={office.email ?? null}
+            />
+          </section>
+        )}
         <p className="text-xs text-fg-tertiary">
           {t("source", { date: readOnOfOffice(slug) })}{" "}
           <a href={office.source} {...outside} className="underline">

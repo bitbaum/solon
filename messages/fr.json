@@ -147,7 +147,7 @@
       "myPlaces": "Les nouveautés là où vous habitez et dans les lieux que vous suivez",
       "yourProfiles": "Les noms sous lesquels vous parlez en public, un ou plusieurs",
       "groups": "Des communautés choisies, chacune avec ses règles",
-      "government": "Ce qu’il vous faut, le formulaire et le service : Zurich, Suisse, Liechtenstein",
+      "government": "Ce qu'il vous faut, le formulaire et le service, dans les communes déjà décrites",
       "certificates": "En vérifier un, en obtenir un ou en donner un. Tout le monde peut le faire",
       "decide": "Comment un groupe propose, vote et met en œuvre, au grand jour"
     },
@@ -551,7 +551,8 @@
     "lede": "Toutes proviennent de Wikimedia Commons et sont utilisées sous les licences ci-dessous. Aucune ne montre un client de Solon ni ne le laisse entendre.",
     "placesTitle": "Les photographies des lieux",
     "placesLede": "La photographie de chaque pays, territoire et juridiction, issue de Wikimedia Commons, chacune sous sa licence libre et montrée sans modification. L'auteur et la licence figurent aussi sur la photographie elle-même.",
-    "placesPages": "Pages des photographies de lieux"
+    "placesPages": "Pages des photographies de lieux",
+    "dataTitle": "Données"
   },
   "Development": {
     "roadmapTitle": "Feuille de route — Solon",
@@ -2434,6 +2435,7 @@
       "chainLink": "Lire la chaîne",
       "routeShare": "Signatures égales à {percent} % de {of} ; signataires : {who}",
       "routeAlsoBy": "Peut aussi être engagée, sans signatures, par {who}",
+      "routeBodies": "Sur leurs propres sites :",
       "realHere": "Ce qu'il faut ici pour que cela devienne réalité",
       "caseRoutes": "Si vous avez vous-même reçu une amende",
       "caseRoutesIntro": "Ces voies ne changent pas la loi. Elles permettent à une personne de contester une amende infligée en vertu de celle-ci.",
@@ -2502,6 +2504,164 @@
       "failed": "Le PDF n'a pas pu être créé dans ce navigateur. Vous pouvez copier le texte ci-dessus dans votre propre lettre.",
       "send": "Imprimez-la, signez-la à la main et envoyez-la à l'adresse indiquée en haut, ou déposez-la sur place. C'est vous qui l'envoyez ; Solon n'envoie rien en votre nom.",
       "neutral": "Solon ne prend pas parti sur la proposition. Le soutien compté montre que des personnes veulent ce changement ; ce ne sont pas des signatures au sens de la loi."
+    },
+    "suggested": "Ce libellé a été suggéré par un modèle d’IA. Lisez-le en regard du texte publié ci-dessus et corrigez ce qui est faux."
+  },
+  "Adopt": {
+    "action": "Prendre comme modèle pour un autre lieu",
+    "metaTitle": "Une loi comme modèle",
+    "kicker": "Une loi comme modèle",
+    "pick": {
+      "title": "Pour quel lieu ?",
+      "lead": "Vous prenez « {act} » comme modèle. Choisissez le lieu pour lequel vous voulez le proposer. Rien ne change dans le droit dont il vient ({model}).",
+      "label": "Le lieu auquel le projet est destiné",
+      "finding": "Recherche du droit qui s’y applique …",
+      "none": "Aucune autorité qui fait le droit n’est encore connue pour ce lieu. Essayez la région ou le pays qui l’entoure.",
+      "same": "Cet acte est déjà le droit de ce lieu ({place}). Pour le modifier, ouvrez l’acte et proposez un changement.",
+      "nearest": "Aucun droit propre n’est enregistré ici pour {picked}. Le projet serait donc destiné à : {place}.",
+      "continue": "Continuer avec : {place}",
+      "failed": "Cela n’a pas fonctionné. Veuillez réessayer.",
+      "back": "Retour à « {act} »"
+    },
+    "start": {
+      "title": "{act}, comme modèle pour : {place}",
+      "provisions": "{count, plural, one {# disposition} other {# dispositions}}, mot pour mot comme publié ({model}).",
+      "misfits": "{count, plural, =0 {Aucune disposition ne nomme} one {# disposition nomme} other {# dispositions nomment}} une chose qui existe au lieu du modèle ({model}) et peut-être pas au lieu visé ({place}).",
+      "namesList": "Parmi elles : {names}.",
+      "notChecked": "Le texte n’a pas été vérifié pour les noms propres au lieu du modèle ({model}) : aucun n’est encore enregistré. Chaque disposition peut tout de même être adaptée à la main.",
+      "placesOnly": "Seuls les noms de lieux ont été recherchés. Les fonctions et les institutions du lieu du modèle ({model}) ne sont pas encore enregistrées.",
+      "targetUnknown": "Le nom que le lieu visé ({place}) donne à ses propres fonctions n’est pas encore enregistré ; chaque nom est donc montré tel quel.",
+      "yours": "Rien n’est changé à votre place. Vous les parcourez un par un et décidez : d’autres mots, supprimer la disposition ou la garder.",
+      "replaces": "Le projet prendrait la place de",
+      "replacesNone": "Aucun acte nommé",
+      "begin": "Commencer le projet",
+      "beginning": "Démarrage …",
+      "signIn": "Se connecter pour commencer le projet",
+      "public": "Le projet est public dès le départ, sous un nom créé pour ce seul projet.",
+      "failed": "Le projet n’a pas pu être commencé : {reason}",
+      "defaultTitle": "{act}, adapté pour : {place}",
+      "otherPlace": "Choisir un autre lieu"
+    },
+    "draft": {
+      "kicker": "Projet pour : {place}",
+      "title": "{act}, adapté pour : {place}",
+      "standing": "{changes, plural, =0 {Aucun changement par rapport au modèle pour l’instant.} one {# changement par rapport au modèle.} other {# changements par rapport au modèle.}}",
+      "open": "{open, plural, =0 {Aucun nom} one {# nom} other {# noms}} du lieu du modèle ({model}) encore à décider.",
+      "meta": "Modèle : <act>la loi telle que publiée ({model})</act> · révision {revision}, {date}.",
+      "variantOf": "Une variante d’<link>un autre projet</link>.",
+      "outdated": "Le modèle a changé depuis la rédaction de ce projet ({model}). Le projet montre le texte pour lequel il a été écrit.",
+      "notLaw": "Ceci est un projet que des personnes proposent. Ce n’est pas du droit en vigueur, ni au lieu visé ({place}) ni ailleurs. Le soutien exprimé ici montre que des personnes le veulent ; la voie officielle dit ce qu’il faut."
+    },
+    "read": {
+      "inLanguage": "Ce projet est rédigé dans cette langue : {language}. Ce que les personnes soutiennent, c’est le texte dans cette langue ({language}).",
+      "show": "Montrer les changements dans cette langue : {to}",
+      "hide": "Montrer seulement le texte original ({from})",
+      "machine": "Traduction automatique ({to})",
+      "note": "Une machine a traduit les changements ({to}). Elle peut se tromper ; seul le texte original compte ({from}).",
+      "translate": "Traduire les changements ({to})",
+      "translating": "Traduction …",
+      "failed": "Aucune traduction n’est disponible pour l’instant. Le texte original reste ({from}).",
+      "model": "Lire le modèle dans cette langue : {to}"
+    },
+    "work": {
+      "title": "Questions ouvertes",
+      "step": "{at} sur {total}",
+      "previous": "Question précédente",
+      "next": "Question suivante",
+      "nameThere": "« {name} » : le lieu visé ({place}) a « {there} »",
+      "nameThereLang": "« {name} » : le lieu visé ({place}) a « {there} » ({language})",
+      "nameNone": "{names} : rien d’enregistré pour le lieu visé ({place})",
+      "replace": "D’autres mots",
+      "remove": "Supprimer",
+      "keep": "Garder",
+      "editLabel": "La disposition dans vos mots",
+      "suggest": "Suggérer une formulation",
+      "suggesting": "Demande en cours …",
+      "suggested": "Cette formulation a été suggérée par un modèle d’IA. Lisez chaque mot avant de la reprendre, et corrigez ce qui est faux.",
+      "suggestStill": "Elle nomme encore : {names}.",
+      "suggestFailed": "Aucune suggestion n’a pu être faite pour l’instant. Vous pouvez l’écrire vous-même.",
+      "use": "Reprendre cette formulation",
+      "back": "Retour",
+      "unchanged": "Changez au moins un mot, ou revenez en arrière et choisissez « Garder ».",
+      "decided": {
+        "replace": "Nouvelle formulation",
+        "repeal": "Supprimée",
+        "keep": "Gardée telle quelle"
+      },
+      "undo": "Annuler",
+      "done": "Vous les avez toutes parcourues.",
+      "pending": "{count, plural, one {# décision n’est pas encore enregistrée.} other {# décisions ne sont pas encore enregistrées.}}",
+      "save": "Enregistrer comme révision {revision}",
+      "saving": "Enregistrement …",
+      "saveFailed": "L’enregistrement a échoué : {reason}",
+      "keptNote": "Une disposition gardée n’est pas un changement. Elle reste comptée comme ouverte."
+    },
+    "terms": {
+      "open": "{count, plural, =0 {Chaque nom est décidé.} one {# nom encore ouvert.} other {# noms encore ouverts.}}",
+      "lead": "Décidez une fois pour chaque nom, partout où le texte l’emploie.",
+      "rowDone": "décidé",
+      "rowKept": "gardé",
+      "has": "Le lieu visé ({place}) a « {there} » pour cela.",
+      "hasLang": "Le lieu visé ({place}) a « {there} » pour cela ({language}).",
+      "hasNone": "Rien n’est enregistré pour cela au lieu visé ({place}).",
+      "names": "{count, plural, =0 {Plus aucune disposition ne le nomme.} one {# disposition le nomme.} other {# dispositions le nomment.}}",
+      "replaceAll": "D’autres mots partout",
+      "removeAll": "Supprimer ces dispositions",
+      "withLabel": "Écrire ceci à la place",
+      "willChange": "{count, plural, one {Cela change # disposition.} other {Cela change # dispositions.}}",
+      "willRemove": "{count, plural, one {Cela supprime # disposition du projet.} other {Cela supprime # dispositions du projet.}}",
+      "apply": "Les changer",
+      "applyRemove": "Les supprimer",
+      "wordsOnly": "Seuls les mots sont remplacés. Les articles et les accords autour sont à vérifier par vous.",
+      "check": "Vérifiez la formulation : {found} figurait ici sous une autre forme.",
+      "changed": "{count, plural, one {# disposition changée, pas encore enregistrée.} other {# dispositions changées, pas encore enregistrées.}}",
+      "edit": "Modifier",
+      "showAll": "Tout montrer ({count})",
+      "back": "Tous les noms",
+      "walk": "Parcourir les dispositions une par une",
+      "keptNote": "Gardé tel quel. Il reste compté."
+    },
+    "still": {
+      "title": "Ce que le projet nomme encore",
+      "row": "{count, plural, one {# disposition} other {# dispositions}}",
+      "more": "Montrer les {count} noms",
+      "none": "Plus rien du lieu du modèle ({model}) n’est nommé.",
+      "kinds": {
+        "office": "Fonction",
+        "institution": "Institution",
+        "place": "Lieu",
+        "currency": "Monnaie",
+        "act": "Autre loi"
+      }
+    },
+    "changes": {
+      "title": "Ce qu’il change par rapport au modèle",
+      "none": "Rien pour l’instant. Le projet se lit comme le modèle.",
+      "more": "Montrer les {count} changements"
+    },
+    "beside": {
+      "title": "À côté du droit actuel du lieu visé ({place})",
+      "replaces": "Il prendrait la place de <act>{name}</act>.",
+      "law": "Tout le droit de ce lieu enregistré ici ({place})",
+      "notHeld": "Aucun droit de ce lieu ({place}) n’est encore enregistré ici ; rien ne peut donc être mis à côté du projet."
+    },
+    "route": {
+      "title": "Comment le droit y est modifié ({place})",
+      "none": "Aucune voie officielle n’est encore connue pour une loi de ce genre dans ce lieu ({place}). Elle apparaîtra ici dès que sa source aura été lue."
+    },
+    "variant": {
+      "button": "Faire votre propre variante",
+      "signIn": "Se connecter pour faire votre variante",
+      "making": "Création …",
+      "failed": "La variante n’a pas pu être créée : {reason}"
+    },
+    "list": {
+      "usedTitle": "Pris comme modèle pour un autre lieu",
+      "forPlace": "Pour : {place}",
+      "hereTitle": "Proposé ici, sur le modèle du droit d’un autre lieu",
+      "hereNote": "Ce sont des projets que des personnes proposent, pas du droit en vigueur. Les plus récents viennent en premier.",
+      "row": "{changes, plural, =0 {aucun changement pour l’instant} one {# changement} other {# changements}} · {support}",
+      "rowFrom": "Modèle venu de : {place} · {counts}"
     }
   },
   "Atlas": {
@@ -4021,7 +4181,7 @@
     "back": "← Tout : {place}",
     "backToPlaces": "← Tous les lieux",
     "where": "Où habitez-vous ?",
-    "whereLead": "Chaque lieu a ses règles. Choisissez le vôtre : vous voyez ensemble ce que décident votre commune, votre canton et votre pays.",
+    "whereLead": "Chaque lieu a ses règles. Choisissez le vôtre : vous voyez ensemble ce que décident la commune, la région et le pays.",
     "office": {
       "online": "accepte les dépôts en ligne",
       "description": "{name} : contact, comment déposer quelque chose et une lettre que vous pouvez rédiger ici.",
@@ -4429,6 +4589,41 @@
         "firm": "Entreprise",
         "office": "Office"
       }
+    },
+    "move": {
+      "changes": "Ce qui change",
+      "stays": "Ce qui reste",
+      "choose": "Que voulez-vous faire ?",
+      "who": "Qui signe ou s’en charge",
+      "fee": "Frais",
+      "deadline": "Délai",
+      "back": "Comment revenir",
+      "direction": "Dans quelle direction va le Delaware",
+      "changed": "Ce qui a changé",
+      "left": "Qui est parti",
+      "stayed": "Qui est resté ou venu",
+      "reasons": "Raisons données",
+      "notChecked": "Non vérifié",
+      "readOn": "Lu le {date}.",
+      "paper": {
+        "title": "Rédiger le certificat",
+        "promise": "{brand} rédige le document à partir de ce que vous tapez et ne donne pas de conseil juridique. Vous le signez et l’envoyez vous-même. Rien de ce que vous tapez ne quitte votre appareil.",
+        "name": "Nom de la société",
+        "agent": "Agent enregistré au Delaware : nom",
+        "agentAddress": "Agent enregistré : adresse complète au Delaware",
+        "shares": "Nombre d’actions",
+        "par": "Valeur nominale d’une action en dollars",
+        "parHint": "Laissez vide pour des actions sans valeur nominale.",
+        "incorporator": "Fondateur (incorporator) : nom",
+        "person": "Personne autorisée qui signe : nom",
+        "signerAddress": "Fondateur : adresse postale",
+        "wordCorporation": "Le nom doit contenir un mot comme Corporation, Company, Incorporated ou Limited.",
+        "wordLlc": "Le nom doit contenir « Limited Liability Company », « L.L.C. » ou « LLC ».",
+        "make": "Créer le PDF",
+        "missing": "Veuillez remplir tous les champs.",
+        "letters": "Le PDF ne peut pas écrire une de ces lettres. Utilisez des lettres latines.",
+        "failed": "Cela n’a pas fonctionné. Réessayez."
+      }
     }
   },
   "Certificates": {
@@ -4712,11 +4907,417 @@
     "needCount": "{count, plural, one {# personne dit en avoir besoin} other {# personnes disent en avoir besoin}}",
     "offer": "Je peux le faire",
     "offerAs": "Je le propose, sous {name}",
-    "withdraw": "Retirer mon offre",
+    "withdrawAs": "Retirer mon offre sous {name}",
     "offeredBy": "Proposé par :",
     "careful": "Demander peut vous coûter cher ici. Lisez d'abord :",
     "kept": "Aucun nom ni adresse n'est gardé avec un besoin. Une offre est publique sous le profil choisi.",
     "slow": "Trop à la fois. Réessayez dans quelques minutes.",
-    "failed": "Cela n'a pas marché. Réessayez."
+    "failed": "Cela n'a pas marché. Réessayez.",
+    "compare": "Comparer",
+    "compareTitle": "{a} et {b}",
+    "compareLead": "Les mêmes choses dans deux communes : ce qu'elles coûtent et durent selon elles, et ce que les habitants ont vécu.",
+    "compareWith": "Comparer avec {town}",
+    "residents": "{count, plural, one {# habitant dit :} other {# habitants disent, au milieu :}}",
+    "daysSaid": "{count, plural, one {# jour.} other {# jours.}}",
+    "tell": "Combien cela vous a-t-il coûté ?",
+    "cost": "Coût ({currency})",
+    "days": "Nombre de jours",
+    "send": "Envoyer",
+    "thanks": "Compté. Merci.",
+    "emptyTakesBack": "Envoyer les deux champs vides retire votre réponse.",
+    "elsewhere": "Ou le faire ailleurs",
+    "notRead": "Frais pas encore lus. Voyez la page officielle.",
+    "readOn": "Lu le {date}.",
+    "moveSteps": "Étape par étape"
+  },
+  "Moves": {
+    "cardTitle": "Qui déménage où",
+    "cardLead": "Qui arrive, qui part, d’où et vers où, année après année.",
+    "cardOpen": "Voir les arrivées et les départs",
+    "title": "Qui déménage où : {place}",
+    "kicker": "Qui déménage où",
+    "events": "Événements politiques et fiscaux",
+    "allEvents": "Les {count} événements, de {from} à {to}",
+    "eventsNote": "Les traits sur la ligne de base du graphique marquent les années où un événement a eu lieu. Un déménagement compté pour une année peut avoir eu lieu l’année précédente. La liste montre ce qui s’est passé avant ou après, pas ce qui en est la cause.",
+    "who": "Qui : {names}",
+    "limits": "Ce que ces chiffres ne montrent pas",
+    "source": "Source : {publisher}, lue le {date}",
+    "converted": "Revenu en {currency}, chaque année au taux de change moyen de cette année.",
+    "none": {
+      "title": "Pas encore de comptage des déménagements pour {place}",
+      "text": "Cette page montre qui s’installe dans un lieu et qui le quitte, là où un organisme compte les déménagements d’un lieu à l’autre. Aucun comptage de ce type n’est chargé pour {place}.",
+      "above": "{place} en a un : l’ouvrir",
+      "back": "Retour à {place}"
+    },
+    "view": {
+      "said": {
+        "people": {
+          "out": "En {year}, <n>{count} personnes de plus ont quitté</n> {place} qu’il n’en est arrivé.",
+          "in": "En {year}, <n>{count} personnes de plus sont arrivées</n> à {place} qu’il n’en est parti."
+        },
+        "households": {
+          "out": "En {year}, <n>{count} ménages de plus ont quitté</n> {place} qu’il n’en est arrivé.",
+          "in": "En {year}, <n>{count} ménages de plus sont arrivés</n> à {place} qu’il n’en est parti."
+        },
+        "income": {
+          "out": "En {year}, les personnes qui ont quitté {place} ont déclaré <n>{count} de revenu de plus</n> que celles qui sont arrivées.",
+          "in": "En {year}, les personnes arrivées à {place} ont déclaré <n>{count} de revenu de plus</n> que celles qui sont parties."
+        },
+        "even": "En {year}, il est arrivé autant à {place} qu’il en est parti.",
+        "none": "La source ne donne aucun chiffre de ce type pour {place} en {year}."
+      },
+      "counted": "Ce qui est compté",
+      "kind": {
+        "people": "Personnes",
+        "households": "Ménages",
+        "income": "Revenu"
+      },
+      "tide": "La marée",
+      "arrived": "Arrivées",
+      "left": "Départs",
+      "net": "Solde",
+      "netSaid": "Solde : arrivées moins départs.",
+      "year": "Année",
+      "chooseYear": "Année. Faites glisser, touchez ou utilisez les flèches.",
+      "marks": "Événements et changements de comptage",
+      "inYear": "En {year}",
+      "caption": "{place}, de {from} à {to}. Au-dessus de la ligne : arrivées. En dessous : départs.",
+      "captionBreaks": "Un vide avec une ligne en pointillé : à partir de cette année, la source compte autrement.",
+      "where": "Où, {year}",
+      "cameFrom": "Venus de",
+      "wentTo": "Partis vers",
+      "row": "{place} : {in} en sont venus, {out} y sont partis",
+      "showAll": "Afficher les {count} lieux",
+      "showFewer": "Afficher les {count} plus grands",
+      "noPairs": "La source ne donne aucune paire de lieux pour {year}.",
+      "loading": "Chargement de {year}"
+    }
+  },
+  "Bodies": {
+    "title": "Qui décide ici",
+    "lead": "{place} : ses organes, chacun sous le nom qu’il se donne, avec son propre site.",
+    "kind": {
+      "legislature": "Organe législatif",
+      "head_of_state": "Chef de l’État",
+      "government": "Gouvernement",
+      "court": "Tribunaux",
+      "electoral_body": "Organe électoral",
+      "statistics_office": "Office de statistique",
+      "other": "Autre organe"
+    },
+    "website": "Site : {host}",
+    "members": "Ses membres, sur son propre site",
+    "publishes": "Ce qu’il publie",
+    "own": "Chaque nom est celui que l’organe se donne, et chaque lien mène à son propre site. {brand} ne dresse aucune liste de personnes : la composition d’un organe figure sur sa propre page.",
+    "read": "Adresses ouvertes le {date}.",
+    "readBetween": "Adresses ouvertes entre le {from} et le {to}.",
+    "none": "Aucun organe n’est encore enregistré pour {place}. Cela signifie que personne n’a lu leurs sites pour {brand}, non que le lieu n’en a pas.",
+    "noneForward": "Vous connaissez le site officiel d’un organe d’ici ? Envoyez-le, il sera lu et ajouté :"
+  },
+  "Reform": {
+    "label": "Réforme",
+    "metaTitle": "Programme de réforme",
+    "kicker": "Réforme pour {place}",
+    "standing": {
+      "drafts": "{count, plural, =0 {Aucun projet pour l’instant.} one {# projet.} other {# projets.}}",
+      "checks": "{open, plural, =0 {Aucune vérification n’est ouverte.} one {# vérification est ouverte.} other {# vérifications sont ouvertes.}} {unchecked, plural, =0 {} one {# n’a pas pu être faite.} other {# n’ont pas pu être faites.}}",
+      "support": "{total, plural, =0 {Personne ne soutient encore l’ensemble.} one {# personne soutient l’ensemble.} other {# personnes soutiennent l’ensemble.}}"
+    },
+    "meta": "Version {revision}, {date}.",
+    "variantOf": "Une variante d’<link>un autre programme</link>.",
+    "notLaw": "Ce sont des projets que des personnes proposent. Ils ne sont du droit ni à {place} ni ailleurs. Le soutien montre ici que des personnes les veulent ; la voie officielle dit ce qu’il faut.",
+    "placeLaw": "Tout le droit de {place} disponible ici",
+    "revisionRow": "Version {revision} · {date} · {drafts, plural, =0 {aucun projet} one {# projet} other {# projets}}",
+    "empty": {
+      "yours": "Il ne contient encore aucun projet. Ajoutez le premier : une modification d’une loi, une loi adaptée d’ailleurs ou une nouvelle loi.",
+      "theirs": "Il ne contient encore aucun projet."
+    },
+    "support": {
+      "title": "Soutien",
+      "button": "{count, plural, one {Soutenir ce projet} other {Soutenir les # projets}}",
+      "withdraw": "Retirer mon soutien à l’ensemble",
+      "youSupport": "Vous soutenez l’ensemble.",
+      "signIn": "Se connecter pour soutenir l’ensemble",
+      "failed": "Votre soutien n’a pas pu être enregistré : {reason}",
+      "what": "Un seul appui soutient chaque projet de la liste. Le nombre ci-dessus compte les personnes qui l’ont fait et qui soutiennent encore chaque projet. Une personne qui soutient les projets un par un est comptée pour chaque projet, pas ici."
+    },
+    "drafts": {
+      "title": "Les projets",
+      "counts": "Chaque projet a son propre nombre : toutes les personnes qui soutiennent ce projet, qu’elles soutiennent le reste ou non."
+    },
+    "kind": {
+      "change": "Modification d’une loi d’ici",
+      "adapted": "Adapté de {from}",
+      "template": "À partir d’un modèle",
+      "new": "Nouvelle loi"
+    },
+    "item": {
+      "changes": "{count, plural, =0 {aucune modification pour l’instant} one {# article écrit ou modifié} other {# articles écrits ou modifiés}}",
+      "choices": "{count, plural, =0 {tous les choix sont faits} one {# choix ouvert} other {# choix ouverts}}",
+      "names": "{count, plural, =0 {il ne reste aucun nom de l’autre lieu} one {il reste # nom de l’autre lieu} other {il reste # noms de l’autre lieu}}",
+      "outdated": "la loi a changé depuis qu’il a été écrit",
+      "support": "{total, plural, =0 {Personne ne soutient encore ce projet} one {# personne soutient ce projet} other {# personnes soutiennent ce projet}}",
+      "mine": "vous aussi",
+      "newer": "Le programme contient la version {held} ; le projet en est à la version {latest}."
+    },
+    "edit": {
+      "take": "Prendre la version {revision}",
+      "remove": "Le retirer",
+      "failed": "La modification n’a pas pu être faite : {reason}"
+    },
+    "add": {
+      "title": "Ajouter un projet",
+      "first": "Ajouter le premier projet",
+      "another": "Ajouter un projet",
+      "lead": "Quatre voies vers un projet pour {place}. Chacune ramène ici.",
+      "back": "Retour au programme",
+      "otherWay": "Choisir une autre voie",
+      "notYours": "Seule la personne qui a commencé un programme y ajoute des projets. Vous pouvez en faire votre propre variante et modifier celle-ci.",
+      "ways": {
+        "existing": {
+          "title": "Modifier une loi de {place}",
+          "line": "Choisissez l’acte, puis reformulez, supprimez ou ajoutez des articles."
+        },
+        "elsewhere": {
+          "title": "Adapter une loi d’ailleurs",
+          "line": "Prenez l’acte d’un autre lieu comme texte de départ et adaptez-le à {place}."
+        },
+        "template": {
+          "title": "Partir d’un modèle",
+          "line": "Un texte écrit pour être adapté : ses choix sont marqués, et une note figure à côté de chaque article."
+        },
+        "new": {
+          "title": "Écrire une nouvelle loi",
+          "line": "Un texte vide. Chaque article est à écrire par vous."
+        }
+      },
+      "existingLead": "Quel acte de {place} doit changer ?",
+      "elsewhereLead": "Cherchez dans les lois d’autres lieux disponibles ici, par un mot de leur titre.",
+      "templateLead": "Chacun dit qui l’a écrit et qui l’a payé. Aucun n’est du droit où que ce soit.",
+      "searchLabel": "Un mot du titre",
+      "existingPlaceholder": "Chercher dans les actes de ce lieu",
+      "elsewherePlaceholder": "Chercher dans les actes d’autres lieux",
+      "searchButton": "Chercher",
+      "noneFound": "Aucun acte dont le titre contient « {q} » n’est disponible ici avec son texte.",
+      "noneHeld": "Aucun acte de {place} n’est encore disponible ici avec son texte. Vous pouvez tout de même adapter une loi d’ailleurs, partir d’un modèle ou écrire une nouvelle loi.",
+      "more": "Les {shown} premiers sont affichés. Ajoutez un mot pour préciser la recherche.",
+      "templateRow": "{provisions, plural, one {# article} other {# articles}} · {choices, plural, =0 {aucun choix} one {# choix à faire} other {# choix à faire}}"
+    },
+    "start": {
+      "title": "Qu’est-ce qui doit changer à {place} ?",
+      "lead": "Dites le but en une phrase. Vous y ajoutez ensuite des projets : des modifications de lois de {place}, des lois adaptées d’ailleurs ou de nouvelles lois.",
+      "aimLabel": "Le but, en une phrase",
+      "aimPlaceholder": "Une phrase suffit.",
+      "begin": "Commencer le programme",
+      "starting": "Début en cours …",
+      "signIn": "Se connecter pour le commencer",
+      "public": "Le programme est public dès le début, sous un nom créé uniquement pour lui.",
+      "failed": "Le programme n’a pas pu être commencé : {reason}",
+      "pickTitle": "Commencer une réforme",
+      "pickLead": "Une réforme concerne un seul lieu. Ouvrez d’abord le droit de ce lieu ; la voie pour commencer se trouve sur cette page.",
+      "pickButton": "Trouver le lieu"
+    },
+    "suggest": {
+      "title": "Projets suggérés",
+      "lead": "Un modèle d’IA peut suggérer des projets comme point de départ, à partir du droit conservé ici pour {place} et pour d’autres lieux. C’est gratuit, et vous pouvez regarder sans compte.",
+      "button": "Suggérer des projets",
+      "again": "Suggérer à nouveau",
+      "working": "En cours …",
+      "steps": {
+        "plan": "Recherche des mots qu’emploie le droit …",
+        "read": "Lecture du droit conservé pour {place} …",
+        "choose": "Choix de ce qui correspond à votre phrase …",
+        "write": "Rédaction d’un libellé …"
+      },
+      "failed": "Aucune suggestion n’a pu être faite pour l’instant : les modèles d’IA gratuits n’ont pas répondu. Rien n’est perdu. Réessayez dans quelques minutes, ou avec votre propre modèle.",
+      "limited": "Cela fait beaucoup de demandes en peu de temps. Veuillez patienter quelques minutes.",
+      "nothingHere": "Rien dans le droit conservé ici pour {place} ne correspondait à votre phrase ; aucune modification d’une loi de {place} n’est donc suggérée.",
+      "none": "Rien de ce qui a été lu ne correspond assez bien à votre phrase pour être suggéré.",
+      "waysWith": "Vous n’avez pas besoin d’une suggestion.",
+      "waysLink": "Choisissez vous-même l’une des quatre voies vers un projet",
+      "waysWithout": "Vous n’avez pas besoin d’une suggestion : lancez le programme, puis ajoutez vous-même des projets. Modifiez une loi du lieu, adaptez-en une d’ailleurs, partez d’un modèle ou écrivez une nouvelle loi.",
+      "framing": "Un point de départ, rédigé par un modèle d’IA. Tout peut y être faux, et rien n’y est un conseil juridique. Lisez chaque suggestion en regard de sa source. Ce que vous déposez est vérifié dans le programme comme tout autre projet.",
+      "mark": "Rédigé par une IA",
+      "present": "Tel que publié",
+      "wording": "Libellé suggéré",
+      "noWording": "Aucun libellé n’est suggéré pour cette disposition. Vous pouvez rédiger la modification vous-même.",
+      "source": "Source : {title}",
+      "sourceNone": "Aucune source : un plan tiré de votre seule phrase.",
+      "publisher": "Page de l’éditeur",
+      "use": "Utiliser",
+      "opening": "Ouverture …",
+      "signInToUse": "Se connecter pour l’utiliser",
+      "dropped": "{count, plural, one {# élément avancé par le modèle a été écarté} other {# éléments avancés par le modèle ont été écartés}} : il renvoyait à un texte qui ne lui avait pas été montré, ou disait plus que sa source.",
+      "useNoteProgramme": "« Utiliser » ouvre la page de ce type de projet, la suggestion déjà remplie. Chaque mot reste à vous, et rien n’est déposé tant que vous ne le déposez pas là.",
+      "useNoteStart": "« Utiliser » lance votre programme avec votre phrase, publique dès ce moment, et ouvre la page de ce projet, la suggestion déjà remplie. Le projet n’est déposé que lorsque vous le déposez là.",
+      "useNote": "« Utiliser » ouvre la page de ce type de projet, la suggestion déjà remplie. Le projet sera le vôtre : seule la personne qui a lancé ce programme y ajoute des projets.",
+      "kept": "Les suggestions ne sont conservées que dans cet onglet. Aucune n’est enregistrée sur le serveur.",
+      "shownTitle": "{count, plural, one {Le # texte montré au modèle} other {Les # textes montrés au modèle}}",
+      "shownLead": "Le modèle a choisi parmi ces textes et rien d’autre. Un texte listé ici et non suggéré a été lu et n’a pas été retenu.",
+      "shownWords": "Le droit a été recherché avec ces mots : {words}."
+    },
+    "variant": {
+      "lead": "Vous le voulez autrement ? Faites votre propre variante : le même but et les mêmes projets, que vous pouvez modifier. Les deux restent consignés.",
+      "button": "Faire votre propre variante",
+      "signIn": "Se connecter pour faire votre propre variante",
+      "making": "Création en cours …",
+      "failed": "La variante n’a pas pu être faite : {reason}"
+    },
+    "route": {
+      "title": "Comment {place} modifie son droit",
+      "none": "Aucune voie officielle n’est encore connue pour {place}. Elle apparaîtra ici une fois sa source lue.",
+      "each": "Un programme est porté un projet à la fois. Ouvrez un projet pour voir la voie qui le concerne."
+    },
+    "checks": {
+      "title": "Vérifications",
+      "note": "Une vérification lit des mots et des chiffres. Aucune ne dit si un projet est légal ou sage. « Non vérifiée » signifie qu’il n’y avait rien avec quoi vérifier ; ce n’est pas une réussite.",
+      "name": {
+        "references": "Renvois",
+        "bodies": "Qui l’applique",
+        "outside": "Qui peut l’annuler de l’extérieur",
+        "capacity": "Capacité",
+        "standing": "Ce qui fait obstacle"
+      },
+      "outcome": {
+        "passed": "Réussie",
+        "open": "Ouverte",
+        "not_checked": "Non vérifiée"
+      },
+      "readOn": "lu le {date}",
+      "namesFrom": "Noms lus dans <link>{title}</link>.",
+      "noDrafts": "Il n’y a encore aucun projet à vérifier.",
+      "references": {
+        "passed": "{targets, plural, =0 {Il n’y avait aucune modification à comparer} one {# modification correspond au texte disponible aujourd’hui} other {# modifications correspondent au texte disponible aujourd’hui}}, et {references, plural, =0 {les nouveaux mots ne nomment aucun article par son numéro} one {# article que nomment les nouveaux mots existe} other {les # articles que nomment les nouveaux mots existent}}.",
+        "open": "Quelque chose ne correspond pas. {targets, plural, =0 {Aucune modification} one {# modification} other {# modifications}} et {references, plural, =0 {aucun article nommé dans les nouveaux mots} one {# article nommé dans les nouveaux mots} other {# articles nommés dans les nouveaux mots}} ont été comparés avec le texte disponible aujourd’hui.",
+        "target": {
+          "stale_base": "« {draft} » : {where} a changé depuis que le projet a été écrit.",
+          "unknown_path": "« {draft} » : {where} ne figure plus dans l’acte.",
+          "unknown_anchor": "« {draft} » : l’article qu’un nouvel article devait suivre ({where}) ne figure plus dans l’acte.",
+          "duplicate_path": "« {draft} » : {where} est modifié deux fois.",
+          "no_effect": "« {draft} » : la modification de {where} ne change rien.",
+          "no_text": "« {draft} » : aucun texte de l’acte n’est disponible."
+        },
+        "reference": {
+          "missing": "« {draft} », {heading} : les mots disent « {reference} », et l’acte n’a pas d’article de ce genre. S’il s’agit d’un article d’un autre acte, tout est en ordre.",
+          "removed": "« {draft} », {heading} : les mots disent « {reference} », et le même projet supprime cet article."
+        },
+        "unnumbered": "{count, plural, one {Dans # projet} other {Dans # projets}}, les articles de l’acte ne portent pas de numéro ; les articles qui y sont nommés n’ont donc pas été comparés."
+      },
+      "bodies": {
+        "passed": "{checked, plural, one {# projet a été lu} other {# projets ont été lus}}. Aucun ne nomme un organe d’un autre lieu, et chaque nouvelle loi nomme un organe enregistré pour {place}.",
+        "open": "{checked, plural, one {# projet a été comparé} other {# projets ont été comparés}} avec les organes enregistrés pour {place}.",
+        "notChecked": "Aucun organe n’est enregistré pour {place} dans la langue de ces projets ; il n’y avait donc rien avec quoi comparer.",
+        "foreign": "« {draft} » nomme encore « {name} », un organe du lieu d’où le texte a été repris, dans {provisions, plural, one {# article} other {# articles}}.",
+        "none": "« {draft} » ne nomme aucun organe enregistré pour {place}. Il ne dit pas qui l’applique."
+      },
+      "outside": {
+        "passed": "Ce qui est enregistré pour {place} ne touche pas les mots de ces projets.",
+        "open": "Enregistré pour {place}, chaque élément avec sa source :",
+        "not_checked": "Rien n’est encore enregistré ici sur qui, hors de {place}, peut annuler son droit : aucun traité, aucun arrangement monétaire ni aucune aide n’a été lu à ce sujet. Cela ne veut pas dire qu’il n’y en a pas."
+      },
+      "capacity": {
+        "passed": "Les projets ne demandent rien de ce qui figure sur la liste : aucun nouvel office, aucun argent public, aucun tribunal ni aucune grande consommation d’électricité n’a été trouvé dans leurs mots.",
+        "open": "Les projets demandent des choses dont {place} doit avoir assez. Le chiffre disponible pour {place} figure à côté de chacune.",
+        "not_checked": "Les projets demandent des choses dont {place} doit avoir assez, et aucun chiffre disponible pour {place} ne les mesure.",
+        "asks": "Les projets disent : {words}.",
+        "figure": "Disponible pour {place} : {name} : {value} ({year}).",
+        "noFigure": "Aucun chiffre disponible pour {place} ne mesure cela.",
+        "asksMore": "Les projets disent : {words}, et {more, plural, one {# autre mot de ce genre} other {# autres mots de ce genre}}."
+      },
+      "standing": {
+        "open": "Plus d’une autorité considère {place} comme sien. Ce que cela signifie pour toute réforme ici, chaque élément avec sa source :",
+        "notChecked": "Plus d’une autorité considère {place} comme sien, et rien n’est encore enregistré ici sur ce que cela signifie pour une réforme."
+      },
+      "limit": {
+        "references": "Seuls les articles nommés par leur numéro sont lus (« Art. 12 », « § 12 »), et chacun est pris pour un article du même acte. Un renvoi formulé autrement n’est pas vu.",
+        "bodies": "Cette vérification lit des noms. Elle ne peut pas savoir si l’organe nommé peut faire ce qu’un projet lui demande.",
+        "outside": "La liste ne contient que ce qui a été lu à sa source. Elle n’est pas complète.",
+        "capacity": "Rien n’est jugé ici. Un chiffre est placé à côté de ce que demandent les projets ; à vous d’apprécier s’il suffit.",
+        "standing": "La liste n’est pas complète. Ce que la participation peut coûter à une personne figure avant la voie officielle ci-dessous."
+      },
+      "more": "Tout afficher ({count})"
+    },
+    "template": {
+      "kicker": "Modèle",
+      "blankKicker": "Texte vide",
+      "notLaw": "C’est un texte écrit pour être adapté. Il n’est du droit nulle part.",
+      "use": "L’utiliser pour un lieu",
+      "useBlank": "Écrire une nouvelle loi pour un lieu",
+      "author": "Qui l’a écrit",
+      "funding": "Qui l’a payé",
+      "review": "Qui l’a lu",
+      "facts": "Le texte",
+      "factsLine": "{provisions, plural, one {# article} other {# articles}}, {choices, plural, =0 {aucun choix} one {# choix} other {# choix}} à faire, écrit en {language} le {date}. Licence : {licence}.",
+      "textTitle": "Le texte, avec ses notes",
+      "marksNote": "Les mots soulignés sont des choix : la personne qui utilise le modèle décide de chacun. Les notes à côté d’un article appartiennent au modèle et n’entrent jamais dans un projet.",
+      "notePolicy": "Pourquoi un lieu pourrait le vouloir",
+      "noteEnactment": "Au moment de l’inscrire dans le droit",
+      "used": "Projets faits à partir de ce modèle",
+      "counts": "{provisions, plural, one {# article} other {# articles}} · {choices, plural, =0 {aucun choix} one {# choix à faire} other {# choix à faire}}",
+      "read": "Lire le modèle avec ses notes",
+      "pickLead": "Vous partez de « {title} ». Choisissez le lieu pour lequel vous voulez le proposer."
+    },
+    "newLaw": {
+      "kicker": "Nouvelle loi",
+      "title": "Une nouvelle loi pour {place}",
+      "lead": "Elle commence vide. Donnez-lui un titre, puis écrivez ses articles un par un.",
+      "titleLabel": "Comment s’appelle la loi ?",
+      "titlePlaceholder": "Son titre",
+      "suggested": "Le titre et {count, plural, one {l’intitulé ci-dessous} other {les # intitulés ci-dessous}} ont été suggérés par un modèle d’IA. Ils s’ouvrent comme des articles vides, à écrire par vous ; modifiez ou retirez ceux que vous voulez.",
+      "suggestedDrop": "Commencer plutôt à vide"
+    },
+    "draft": {
+      "articles": "{count, plural, =0 {Aucun article pour l’instant.} one {# article.} other {# articles.}}",
+      "choices": "{open, plural, =0 {Tous les choix sont faits.} one {# choix encore ouvert.} other {# choix encore ouverts.}}",
+      "metaNew": "Écrit à partir d’un texte vide · version {revision}, {date}.",
+      "metaTemplate": "À partir du modèle <act>{name}</act> · version {revision}, {date}.",
+      "textTitle": "Le texte",
+      "noText": "Rien n’est encore écrit.",
+      "openNote": "Les mots soulignés sont des choix que son auteur n’a pas encore faits."
+    },
+    "compose": {
+      "choicesTitle": "Choix",
+      "left": "{count, plural, one {# restant} other {# restants}}",
+      "decide": "Décider : {label}",
+      "ownLabel": "Vos propres mots",
+      "ownOr": "Ou vos propres mots",
+      "ownUse": "Utiliser",
+      "later": "Décider de celui-ci plus tard",
+      "noteLabel": "Note du modèle. Elle ne fait pas partie de votre projet.",
+      "notePolicy": "Pourquoi un lieu pourrait le vouloir",
+      "noteEnactment": "Au moment de l’inscrire dans le droit",
+      "textTitle": "Le texte",
+      "empty": "Rien n’est encore écrit. Ajoutez le premier article.",
+      "headingLabel": "Intitulé",
+      "textLabel": "Texte",
+      "done": "Terminé",
+      "remove": "Supprimer cet article",
+      "noWords": "Pas encore de mots.",
+      "edit": "Modifier",
+      "add": "Ajouter un article",
+      "articleHeading": "Art. {number}",
+      "unsaved": "Pas encore enregistré.",
+      "savedAll": "Tout est enregistré.",
+      "openNote": "{count, plural, one {# choix est encore ouvert ; vous pouvez enregistrer maintenant et le décider plus tard.} other {# choix sont encore ouverts ; vous pouvez enregistrer maintenant et les décider plus tard.}}",
+      "save": "Enregistrer comme version {revision}",
+      "saving": "Enregistrement …",
+      "saveFailed": "L’enregistrement n’a pas pu être fait : {reason}"
+    },
+    "back": {
+      "partOf": "Fait partie de la réforme <link>{title}</link>",
+      "others": "Il figure aussi dans {count, plural, one {# autre programme} other {# autres programmes}}.",
+      "notIn": "Ce projet ne figure pas encore dans <link>le programme</link>.",
+      "put": "Le mettre dans le programme",
+      "putting": "Ajout en cours …",
+      "putFailed": "Il n’a pas pu y être mis : {reason}"
+    },
+    "list": {
+      "hereTitle": "Réformes proposées ici",
+      "hereNote": "Des programmes que des personnes proposent, pas du droit. Les plus récents en premier.",
+      "hereNone": "Personne n’a encore commencé de réforme pour {place} ici.",
+      "start": "Commencer une réforme",
+      "startFor": "Commencer une réforme pour {place}",
+      "row": "{drafts, plural, =0 {aucun projet pour l’instant} one {# projet} other {# projets}} · {total, plural, =0 {personne ne soutient encore l’ensemble} one {# personne soutient l’ensemble} other {# personnes soutiennent l’ensemble}}"
+    }
   }
 }

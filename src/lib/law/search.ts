@@ -49,6 +49,30 @@ export function termsQuery(terms: readonly string[]): string {
 }
 
 /**
+ * One expression as a prefix query: every word of it, so that "legal tender"
+ * does not find each provision that says "legal". Empty when no word is long
+ * enough to search with.
+ */
+export function expressionQuery(expression: string): string {
+  const words = (expression.toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? []).filter(
+    (word) => word.length >= 3,
+  );
+  return [...new Set(words)]
+    .map((word) => {
+      const spelt = spellings(word).map((s) => `${s}:*`);
+      return spelt.length > 1 ? `(${spelt.join(" | ")})` : (spelt[0] ?? "");
+    })
+    .filter(Boolean)
+    .join(" & ");
+}
+
+/** Any of the expressions, each whole (see `expressionQuery`). */
+export function expressionsQuery(expressions: readonly string[]): string {
+  const queries = [...new Set(expressions.map(expressionQuery).filter(Boolean))];
+  return queries.map((q) => `(${q})`).join(" | ");
+}
+
+/**
  * Groups of stems as the queries to try, most exact first. A group holds
  * alternatives for one idea (Fuchs, Wildtier); the ideas are asked for together
  * first, then the first idea alone (the thing the question is about), then all

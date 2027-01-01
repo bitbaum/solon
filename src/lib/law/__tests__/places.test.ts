@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { LAW_AUTHORITIES } from "@/lib/config/law";
+import { LAW_AUTHORITIES, unionMembers } from "@/lib/config/law";
 import { actToMarkdown } from "../markdown";
 import { chainOf, levelOf, parentOf, placeTree } from "../places";
 
@@ -41,7 +41,10 @@ describe("the place tree", () => {
       else if (level === "country") {
         const parent = parentOf(a.key);
         expect(parent === null || levelOf(parent) === "union", a.key).toBe(true);
-      } else expect(parentOf(a.key), a.key).not.toBeNull();
+      }
+      // A collection of model texts is no place: it stands by itself, under nothing.
+      else if (a.models) expect(parentOf(a.key), a.key).toBeNull();
+      else expect(parentOf(a.key), a.key).not.toBeNull();
     }
   });
 
@@ -50,7 +53,7 @@ describe("the place tree", () => {
     const union = LAW_AUTHORITIES.find((a) => a.key === "eu")!;
     // Every member state is an authority; each sits under the union, and nothing else does.
     const members = LAW_AUTHORITIES.filter(
-      (a) => a.place?.scheme === "iso_3166_1" && union.members!.includes(a.place.value),
+      (a) => a.place?.scheme === "iso_3166_1" && unionMembers(union)!.includes(a.place.value),
     ).map((a) => a.key);
     expect(eu.children.map((c) => c.key).sort()).toEqual(members.sort());
     expect(members).toEqual(expect.arrayContaining(["at", "de", "ee", "lux", "fra", "bel", "grc"]));

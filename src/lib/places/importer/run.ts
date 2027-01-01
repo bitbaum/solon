@@ -20,7 +20,8 @@
  * longer states are superseded, and so are its postcodes (a postcode source
  * states its whole directory) and its areas (a geometry source states every
  * area it draws, with the file they are drawn in) and its instruments. Facts are per period, so a batch that omits
- * an old period leaves it standing; a changed value supersedes the old one.
+ * an old period leaves it standing; a changed value supersedes the old one. Flows (so much from one
+ * place to another in a period) are diffed exactly as facts are.
  * Places this source knew and the batch omits are reported, not ended: only a
  * source can say when a place ended.
  */
@@ -33,6 +34,7 @@ import {
   areaAssertions,
   areas,
   facts,
+  flows,
   instruments,
   jurisdictionIdentifiers,
   jurisdictionNames,
@@ -96,6 +98,8 @@ export const CHANGE_KINDS = [
   "relationsSuperseded",
   "factsInserted",
   "factsSuperseded",
+  "flowsInserted",
+  "flowsSuperseded",
   "postcodesInserted",
   "postcodesSuperseded",
   "areasInserted",
@@ -311,6 +315,12 @@ export async function runImport(db: Database, options: ImportOptions): Promise<I
       fact: `${refKey(fact.jurisdiction)} ${fact.metricKey} ${fact.validFrom}`,
       reason,
     }));
+    report.quarantined.push(
+      ...check.quarantinedFlows.map(({ flow, reason }) => ({
+        fact: `${refKey(flow.from)} > ${refKey(flow.to)} ${flow.metricKey} ${flow.validFrom}`,
+        reason,
+      })),
+    );
     if (check.problems.length > 0) {
       throw new RunFailed(check.problems);
     }
@@ -469,6 +479,7 @@ async function applyBatch(
     ...batch.jurisdictions.flatMap((j) => [j.ref, ...j.identifiers]),
     ...batch.relations.flatMap((r) => [r.from, r.to]),
     ...batch.facts.map((f) => f.jurisdiction),
+    ...batch.flows.flatMap((f) => [f.from, f.to]),
     ...batch.postcodes.map((p) => p.place),
     ...batch.areas.map((a) => a.place),
     ...batch.instruments.map((i) => i.place),
@@ -971,6 +982,16 @@ async function applyBatch(
         return false;
       })
     : batch.facts;
+  // The same for what moves between two places: a flow with an end in a country not held here.
+  const placedFlows = factsOnly
+    ? batch.flows.filter((f) => {
+        const missing = [f.from, f.to].filter(
+          (ref) => !ids.has(refKey(ref)) && ref.scheme === COUNTRY_SCHEME,
+        );
+        for (const ref of missing) notHeld.set(refKey(ref), (notHeld.get(refKey(ref)) ?? 0) + 1);
+        return missing.length === 0;
+      })
+    : batch.flows;
   // One line a place, however many of its figures were left out.
   const unresolved = [...notHeld].map(([place, n]) => ({
     row: place,
@@ -1047,6 +1068,79 @@ async function applyBatch(
     await tx.insert(facts).values(rows);
   }
   counts.factsInserted += newFacts.length;
+
+  // --- Flows: as facts. Per pair of places, metric and period; a changed count supersedes. ---
+  const flowRows = placedFlows.map((flow) => ({
+    fromJurisdictionId: idOf(flow.from, `flow ${flow.metricKey}`),
+    toJurisdictionId: idOf(flow.to, `flow ${flow.metricKey}`),
+    metricKey: flow.metricKey,
+    validFrom: flow.validFrom,
+    validTo: flow.validTo,
+    valueNumeric: String(flow.value),
+    unit: metrics.get(flow.metricKey)?.unit ?? null,
+    currency: flow.currency,
+    quality: flow.quality,
+    publisherFlag: flow.publisherFlag,
+  }));
+  const flowKey = (r: {
+    fromJurisdictionId: string;
+    toJurisdictionId: string;
+    metricKey: string;
+    validFrom: string;
+  }) => `${r.fromJurisdictionId} ${r.toJurisdictionId} ${r.metricKey} ${r.validFrom}`;
+  // Read by where they leave from, through the key's own index, and only the metrics stated.
+  const flowMetrics = [...new Set(flowRows.map((f) => f.metricKey))];
+  const haveFlows = new Map<string, Omit<(typeof flowRows)[number], "unit"> & { id: string }>();
+  for (const origins of batches([...new Set(flowRows.map((f) => f.fromJurisdictionId))], 200)) {
+    const held = await tx
+      .select({
+        id: flows.id,
+        fromJurisdictionId: flows.fromJurisdictionId,
+        toJurisdictionId: flows.toJurisdictionId,
+        metricKey: flows.metricKey,
+        validFrom: flows.validFrom,
+        validTo: flows.validTo,
+        valueNumeric: flows.valueNumeric,
+        currency: flows.currency,
+        quality: flows.quality,
+        publisherFlag: flows.publisherFlag,
+      })
+      .from(flows)
+      .where(
+        and(
+          inArray(flows.fromJurisdictionId, origins),
+          inArray(flows.metricKey, flowMetrics),
+          isNull(flows.supersededAt),
+        ),
+      );
+    for (const row of held) haveFlows.set(flowKey(row), row);
+  }
+  const supersededFlows: string[] = [];
+  const newFlows: (typeof flows.$inferInsert)[] = [];
+  for (const row of flowRows) {
+    const have = haveFlows.get(flowKey(row));
+    if (have) {
+      if (
+        have.validTo === row.validTo &&
+        have.currency === row.currency &&
+        have.quality === row.quality &&
+        have.publisherFlag === row.publisherFlag &&
+        Number(have.valueNumeric) === Number(row.valueNumeric)
+      ) {
+        continue;
+      }
+      supersededFlows.push(have.id);
+    }
+    newFlows.push({ ...row, sourceId, method: "imported" });
+  }
+  for (const ids of batches(supersededFlows)) {
+    await tx.update(flows).set({ supersededAt: now }).where(inArray(flows.id, ids));
+  }
+  counts.flowsSuperseded += supersededFlows.length;
+  for (const rows of batches(newFlows)) {
+    await tx.insert(flows).values(rows);
+  }
+  counts.flowsInserted += newFlows.length;
 
   // --- Postcodes: the source's whole directory; what it no longer states is superseded. ---
   const currentPostcodes = await tx

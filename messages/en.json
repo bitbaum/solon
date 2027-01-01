@@ -147,7 +147,7 @@
       "myPlaces": "What is new where you live and in the places you follow",
       "yourProfiles": "The names you speak under in public, one or several",
       "groups": "Communities people chose, each with its own rules",
-      "government": "What you need, the form and the office: Zürich, Switzerland, Liechtenstein",
+      "government": "What you need, the form and the office, in the towns written out",
       "certificates": "Check one, get one, or give one to somebody. Anybody can",
       "decide": "How a group proposes, votes and carries it out, in the open"
     },
@@ -551,7 +551,8 @@
     "lede": "All are from Wikimedia Commons, used under the licences below. None shows a Solon customer or implies one.",
     "placesTitle": "The photographs of places",
     "placesLede": "Every country's, territory's and jurisdiction's photograph, from Wikimedia Commons, each under its free licence and shown unchanged. The author and licence are also on the photograph itself.",
-    "placesPages": "Pages of place photographs"
+    "placesPages": "Pages of place photographs",
+    "dataTitle": "Data"
   },
   "Development": {
     "roadmapTitle": "Roadmap — Solon",
@@ -2434,6 +2435,7 @@
       "chainLink": "Read the chain",
       "routeShare": "Signatures from {who} equal to {percent}% of {of}",
       "routeAlsoBy": "Also started by {who}, without signatures",
+      "routeBodies": "On their own sites:",
       "realHere": "What it takes to make this real here",
       "caseRoutes": "If you were fined yourself",
       "caseRoutesIntro": "These do not change the law. They are how one person contests a fine given under it.",
@@ -2502,6 +2504,164 @@
       "failed": "The PDF could not be made in this browser. The text above can be copied into a letter of your own.",
       "send": "Print it, sign it by hand and post it to the address at the top, or hand it in there. You send it yourself; Solon sends nothing on your behalf.",
       "neutral": "Solon takes no side on the proposal. The support it counts is evidence that people want the change, not signatures under the law."
+    },
+    "suggested": "This wording was suggested by an AI model. Read it against the published text above, and change what is wrong."
+  },
+  "Adopt": {
+    "action": "Use as a model for another place",
+    "metaTitle": "A law as a model",
+    "kicker": "A law as a model",
+    "pick": {
+      "title": "Which place is it for?",
+      "lead": "You are taking “{act}” as a model. Pick the place you want to propose it for. Nothing changes in the law it comes from ({model}).",
+      "label": "The place the draft is for",
+      "finding": "Looking up whose law applies there …",
+      "none": "No law-making authority is known for that place yet. Try the region or the country around it.",
+      "same": "This act is already the law of {place}. To change it, open the act and propose a change.",
+      "nearest": "{picked} makes no law of its own that is held here, so the draft would be for {place}.",
+      "continue": "Continue with {place}",
+      "failed": "That did not work. Please try again.",
+      "back": "Back to “{act}”"
+    },
+    "start": {
+      "title": "{act}, as a model for {place}",
+      "provisions": "{count, plural, one {# provision} other {# provisions}}, word for word as published ({model}).",
+      "misfits": "{count, plural, =0 {No provision names} one {# provision names} other {# provisions name}} something the model’s place ({model}) has and {place} may not.",
+      "namesList": "Among them: {names}.",
+      "notChecked": "The text has not been checked for names that belong to the model’s place ({model}): none are recorded for it yet. Every provision can still be adapted by hand.",
+      "placesOnly": "Only place names were looked for. The offices and institutions of the model’s place ({model}) are not recorded yet.",
+      "targetUnknown": "What {place} calls its own offices is not recorded yet, so every name is shown as it stands.",
+      "yours": "Nothing is changed for you. You go through them one at a time and decide: other words, remove the provision, or keep it.",
+      "replaces": "It would take the place of",
+      "replacesNone": "No act named",
+      "begin": "Start the draft",
+      "beginning": "Starting …",
+      "signIn": "Sign in to start the draft",
+      "public": "The draft is public from the start, under a name made for this draft only.",
+      "failed": "The draft could not be started: {reason}",
+      "defaultTitle": "{act}, adapted for {place}",
+      "otherPlace": "Choose another place"
+    },
+    "draft": {
+      "kicker": "Draft for {place}",
+      "title": "{act}, adapted for {place}",
+      "standing": "{changes, plural, =0 {No change from the model yet.} one {# change from the model.} other {# changes from the model.}}",
+      "open": "{open, plural, =0 {No name} one {# name} other {# names}} of the model’s place ({model}) still open.",
+      "meta": "Model: <act>the law as published ({model})</act> · revision {revision}, {date}.",
+      "variantOf": "A variant of <link>another draft</link>.",
+      "outdated": "The model has changed since this draft was written ({model}). The draft shows the text it was written for.",
+      "notLaw": "This is a draft that people propose. It is not law in {place} or anywhere. Support here shows that people want it; the official route says what it takes."
+    },
+    "read": {
+      "inLanguage": "This draft is written in {language}. What people support is the {language} text.",
+      "show": "Show the changes in {to}",
+      "hide": "Show only the {from} text",
+      "machine": "Machine translation into {to}",
+      "note": "A machine translated the changes into {to}. It can be wrong; the {from} text is what counts.",
+      "translate": "Translate the changes into {to}",
+      "translating": "Translating …",
+      "failed": "A translation is not available just now. The {from} text stays.",
+      "model": "Read the model in {to}"
+    },
+    "work": {
+      "title": "Open questions",
+      "step": "{at} of {total}",
+      "previous": "Previous question",
+      "next": "Next question",
+      "nameThere": "“{name}”: {place} has “{there}”",
+      "nameThereLang": "“{name}”: {place} has “{there}” ({language})",
+      "nameNone": "{names}: nothing recorded for {place}",
+      "replace": "Other words",
+      "remove": "Remove",
+      "keep": "Keep",
+      "editLabel": "The provision in your words",
+      "suggest": "Suggest a wording",
+      "suggesting": "Asking …",
+      "suggested": "This wording was suggested by an AI model. Read every word before you take it, and change what is wrong.",
+      "suggestStill": "It still names: {names}.",
+      "suggestFailed": "No suggestion could be made just now. You can write it yourself.",
+      "use": "Take this wording",
+      "back": "Back",
+      "unchanged": "Change at least one word, or go back and choose Keep.",
+      "decided": {
+        "replace": "New wording",
+        "repeal": "Removed",
+        "keep": "Kept as it is"
+      },
+      "undo": "Undo",
+      "done": "You have been through every one.",
+      "pending": "{count, plural, one {# decision is not saved yet.} other {# decisions are not saved yet.}}",
+      "save": "Save as revision {revision}",
+      "saving": "Saving …",
+      "saveFailed": "It could not be saved: {reason}",
+      "keptNote": "A kept provision is not a change. It stays counted as open."
+    },
+    "terms": {
+      "open": "{count, plural, =0 {Every name is decided.} one {# name still open.} other {# names still open.}}",
+      "lead": "Decide once for each name, wherever the text uses it.",
+      "rowDone": "decided",
+      "rowKept": "kept",
+      "has": "{place} has “{there}” for it.",
+      "hasLang": "{place} has “{there}” for it ({language}).",
+      "hasNone": "Nothing is recorded that {place} has for it.",
+      "names": "{count, plural, =0 {No provision names it now.} one {# provision names it.} other {# provisions name it.}}",
+      "replaceAll": "Other words everywhere",
+      "removeAll": "Remove these provisions",
+      "withLabel": "Write this instead",
+      "willChange": "{count, plural, one {This changes # provision.} other {This changes # provisions.}}",
+      "willRemove": "{count, plural, one {This removes # provision from the draft.} other {This removes # provisions from the draft.}}",
+      "apply": "Change them",
+      "applyRemove": "Remove them",
+      "wordsOnly": "Only the words are replaced. The articles and endings around them are yours to check.",
+      "check": "Check the wording: {found} stood here in another form.",
+      "changed": "{count, plural, one {# provision changed, not saved yet.} other {# provisions changed, not saved yet.}}",
+      "edit": "Edit",
+      "showAll": "Show all {count}",
+      "back": "All names",
+      "walk": "Go through the provisions one by one",
+      "keptNote": "Kept as it is. It stays counted."
+    },
+    "still": {
+      "title": "What it still names",
+      "row": "{count, plural, one {# provision} other {# provisions}}",
+      "more": "Show all {count} names",
+      "none": "Nothing of the model’s place ({model}) is named any more.",
+      "kinds": {
+        "office": "Office",
+        "institution": "Institution",
+        "place": "Place",
+        "currency": "Money",
+        "act": "Another law"
+      }
+    },
+    "changes": {
+      "title": "What it changes from the model",
+      "none": "Nothing yet. The draft reads as the model does.",
+      "more": "Show all {count} changes"
+    },
+    "beside": {
+      "title": "Beside the law of {place} today",
+      "replaces": "It would take the place of <act>{name}</act>.",
+      "law": "All the law of {place} held here",
+      "notHeld": "No law of {place} is held here yet, so nothing can be set beside the draft."
+    },
+    "route": {
+      "title": "How {place} changes its law",
+      "none": "No official route for a law of this kind is known for {place} yet. It appears here once its source has been read."
+    },
+    "variant": {
+      "button": "Make your own variant",
+      "signIn": "Sign in to make your own variant",
+      "making": "Making it …",
+      "failed": "The variant could not be made: {reason}"
+    },
+    "list": {
+      "usedTitle": "Used as a model for another place",
+      "forPlace": "For {place}",
+      "hereTitle": "Proposed here, modelled on another place’s law",
+      "hereNote": "These are drafts people propose, not law. They are listed newest first.",
+      "row": "{changes, plural, =0 {no changes yet} one {# change} other {# changes}} · {support}",
+      "rowFrom": "Model from {place} · {counts}"
     }
   },
   "Atlas": {
@@ -4021,7 +4181,7 @@
     "back": "← Everything in {place}",
     "backToPlaces": "← All places",
     "where": "Where do you live?",
-    "whereLead": "Every place has its own rules. Choose yours: you get what your commune, canton and country decide, together.",
+    "whereLead": "Every place has its own rules. Choose yours: you get what your town, region and country decide, together.",
     "office": {
       "online": "takes submissions online",
       "description": "{name}: contact, how to submit something and a letter you can write here.",
@@ -4061,7 +4221,7 @@
       "family": "Family, from birth to death",
       "work": "Work",
       "money": "Money, insurance and taxes",
-      "residence": "Permits and becoming Swiss",
+      "residence": "Permits and citizenship",
       "everyday": "Driving, dogs, passport and daily life",
       "business": "Business, associations and events",
       "disputes": "Disputes: rent, money, debt"
@@ -4429,6 +4589,41 @@
         "firm": "Company",
         "office": "Office"
       }
+    },
+    "move": {
+      "changes": "What changes",
+      "stays": "What stays",
+      "choose": "What do you want to do?",
+      "who": "Who signs or does it",
+      "fee": "Fee",
+      "deadline": "Deadline",
+      "back": "How to move back",
+      "direction": "Which way is Delaware moving",
+      "changed": "What changed",
+      "left": "Who left",
+      "stayed": "Who stayed or came",
+      "reasons": "Reasons given",
+      "notChecked": "Not checked",
+      "readOn": "Read on {date}.",
+      "paper": {
+        "title": "Write the certificate",
+        "promise": "{brand} writes the paper from what you type and gives no legal advice. You sign it and send it yourself. Nothing you type leaves your device.",
+        "name": "Company name",
+        "agent": "Registered agent in Delaware: name",
+        "agentAddress": "Registered agent: full address in Delaware",
+        "shares": "Number of shares",
+        "par": "Value of one share in dollars (par value)",
+        "parHint": "Leave empty for shares without a par value.",
+        "incorporator": "Incorporator: name",
+        "person": "Authorised person who signs: name",
+        "signerAddress": "Incorporator: mailing address",
+        "wordCorporation": "The name needs a word such as Corporation, Company, Incorporated or Limited.",
+        "wordLlc": "The name needs “Limited Liability Company”, “L.L.C.” or “LLC”.",
+        "make": "Make the PDF",
+        "missing": "Please fill in every field.",
+        "letters": "The PDF cannot write one of these letters. Use Latin letters.",
+        "failed": "That did not work. Try again."
+      }
     }
   },
   "Certificates": {
@@ -4712,11 +4907,417 @@
     "needCount": "{count, plural, one {# person says they need this} other {# people say they need this}}",
     "offer": "I can do this",
     "offerAs": "I can do this, as {name}",
-    "withdraw": "Take my offer back",
+    "withdrawAs": "Take back my offer as {name}",
     "offeredBy": "Offered by:",
     "careful": "Asking can cost you here. Read this first:",
     "kept": "Saying you need something keeps no name and no address with it. An offer is public under the profile you choose.",
     "slow": "Too many at once. Try again in a few minutes.",
-    "failed": "That did not work. Try again."
+    "failed": "That did not work. Try again.",
+    "compare": "Compare",
+    "compareTitle": "{a} and {b}",
+    "compareLead": "The same things in two towns: what each says it costs and takes, and what residents found.",
+    "compareWith": "Compare with {town}",
+    "residents": "{count, plural, one {# resident says:} other {# residents say, in the middle:}}",
+    "daysSaid": "{count, plural, one {# day.} other {# days.}}",
+    "tell": "What did it cost you?",
+    "cost": "Cost ({currency})",
+    "days": "Days it took",
+    "send": "Send",
+    "thanks": "Counted. Thank you.",
+    "emptyTakesBack": "Send both empty to take yours back.",
+    "elsewhere": "Or do it somewhere else",
+    "notRead": "Fees not read yet. See the official page.",
+    "readOn": "Read on {date}.",
+    "moveSteps": "Step by step"
+  },
+  "Moves": {
+    "cardTitle": "Who is moving where",
+    "cardLead": "Who arrives, who leaves, from and to where, year by year.",
+    "cardOpen": "See arrivals and departures",
+    "title": "Who is moving where: {place}",
+    "kicker": "Who is moving where",
+    "events": "Political and tax events",
+    "allEvents": "All {count} events, {from} to {to}",
+    "eventsNote": "The ticks on the chart’s baseline mark the years with an event. A move counted under a year may have happened the year before. The list shows what came before or after what, not what caused it.",
+    "who": "Who: {names}",
+    "limits": "What these numbers do not show",
+    "source": "Source: {publisher}, read {date}",
+    "converted": "Income is shown in {currency}, each year at that year’s average exchange rate.",
+    "none": {
+      "title": "No count of moves for {place} yet",
+      "text": "This page shows who moves to a place and who leaves it where a publisher counts moves from place to place. No such count is loaded for {place}.",
+      "above": "{place} has one: open it",
+      "back": "Back to {place}"
+    },
+    "view": {
+      "said": {
+        "people": {
+          "out": "In {year}, <n>{count} more people left</n> {place} than arrived.",
+          "in": "In {year}, <n>{count} more people arrived</n> in {place} than left."
+        },
+        "households": {
+          "out": "In {year}, <n>{count} more households left</n> {place} than arrived.",
+          "in": "In {year}, <n>{count} more households arrived</n> in {place} than left."
+        },
+        "income": {
+          "out": "In {year}, the people who left {place} reported <n>{count} more income</n> than those who arrived.",
+          "in": "In {year}, the people who arrived in {place} reported <n>{count} more income</n> than those who left."
+        },
+        "even": "In {year}, as much arrived in {place} as left.",
+        "none": "The source states no figure of this kind for {place} in {year}."
+      },
+      "counted": "What is counted",
+      "kind": {
+        "people": "People",
+        "households": "Households",
+        "income": "Income"
+      },
+      "tide": "The tide",
+      "arrived": "Arrived",
+      "left": "Left",
+      "net": "Net",
+      "netSaid": "Net is arrived minus left.",
+      "year": "Year",
+      "chooseYear": "Year. Drag, tap or use the arrow keys.",
+      "marks": "Events and changes in counting",
+      "inYear": "In {year}",
+      "caption": "{place}, {from} to {to}. Above the line: arrived. Below: left.",
+      "captionBreaks": "A gap with a dashed line: from that year the source counts differently.",
+      "where": "Where, {year}",
+      "cameFrom": "Came from",
+      "wentTo": "Went to",
+      "row": "{place}: {in} came from there, {out} went there",
+      "showAll": "Show all {count} places",
+      "showFewer": "Show the largest {count}",
+      "noPairs": "The source states no pairs of places for {year}.",
+      "loading": "Loading {year}"
+    }
+  },
+  "Bodies": {
+    "title": "Who decides here",
+    "lead": "The bodies of {place}, each under the name it gives itself, with its own website.",
+    "kind": {
+      "legislature": "Legislature",
+      "head_of_state": "Head of state",
+      "government": "Government",
+      "court": "Courts",
+      "electoral_body": "Electoral body",
+      "statistics_office": "Statistics office",
+      "other": "Other body"
+    },
+    "website": "Website: {host}",
+    "members": "Its members, on its own site",
+    "publishes": "What it publishes",
+    "own": "Each name is the body’s own, and every link goes to the body’s own site. {brand} lists no people: who sits in a body is on its own page.",
+    "read": "Addresses opened on {date}.",
+    "readBetween": "Addresses opened between {from} and {to}.",
+    "none": "No bodies are recorded for {place} yet. That means nobody has read their sites for {brand}, not that the place has none.",
+    "noneForward": "Know the official website of a body here? Send it and it is read and added:"
+  },
+  "Reform": {
+    "label": "Reform",
+    "metaTitle": "Reform programme",
+    "kicker": "Reform for {place}",
+    "standing": {
+      "drafts": "{count, plural, =0 {No draft yet.} one {# draft.} other {# drafts.}}",
+      "checks": "{open, plural, =0 {No check is open.} one {# check is open.} other {# checks are open.}} {unchecked, plural, =0 {} one {# could not be made.} other {# could not be made.}}",
+      "support": "{total, plural, =0 {Nobody supports all of it yet.} one {# person supports all of it.} other {# people support all of it.}}"
+    },
+    "meta": "Revision {revision}, {date}.",
+    "variantOf": "A variant of <link>another programme</link>.",
+    "notLaw": "These are drafts that people propose. They are not law in {place} or anywhere. Support here shows that people want them; the official route says what it takes.",
+    "placeLaw": "All the law of {place} held here",
+    "revisionRow": "Revision {revision} · {date} · {drafts, plural, =0 {no drafts} one {# draft} other {# drafts}}",
+    "empty": {
+      "yours": "It holds no draft yet. Add the first one: a change to a law, a law adapted from elsewhere, or a new one.",
+      "theirs": "It holds no draft yet."
+    },
+    "support": {
+      "title": "Support",
+      "button": "{count, plural, one {Support this draft} other {Support all # drafts}}",
+      "withdraw": "Withdraw my support from all of it",
+      "youSupport": "You support all of it.",
+      "signIn": "Sign in to support all of it",
+      "failed": "Your support could not be recorded: {reason}",
+      "what": "One tap supports every draft in the list. The number above counts the people who did that and still support each draft. A person who supports the drafts one by one is counted on each draft, not here."
+    },
+    "drafts": {
+      "title": "The drafts",
+      "counts": "Each draft has its own count: everybody who supports that draft, whether or not they support the rest."
+    },
+    "kind": {
+      "change": "Change to a law here",
+      "adapted": "Adapted from {from}",
+      "template": "From a template",
+      "new": "New law"
+    },
+    "item": {
+      "changes": "{count, plural, =0 {no change yet} one {# article written or changed} other {# articles written or changed}}",
+      "choices": "{count, plural, =0 {every choice made} one {# choice open} other {# choices open}}",
+      "names": "{count, plural, =0 {no name of the other place left} one {# name of the other place left} other {# names of the other place left}}",
+      "outdated": "the law has changed since it was written",
+      "support": "{total, plural, =0 {No one supports this draft yet} one {# person supports this draft} other {# people support this draft}}",
+      "mine": "you do",
+      "newer": "The programme holds revision {held}; the draft is at revision {latest}."
+    },
+    "edit": {
+      "take": "Take revision {revision}",
+      "remove": "Take it out",
+      "failed": "It could not be changed: {reason}"
+    },
+    "add": {
+      "title": "Add a draft",
+      "first": "Add the first draft",
+      "another": "Add a draft",
+      "lead": "Four ways to a draft for {place}. Each one ends back here.",
+      "back": "Back to the programme",
+      "otherWay": "Choose another way",
+      "notYours": "Only the person who started a programme adds drafts to it. You can make your own variant of it and change that.",
+      "ways": {
+        "existing": {
+          "title": "Change a law {place} has",
+          "line": "Pick the act, then reword, remove or add articles."
+        },
+        "elsewhere": {
+          "title": "Adapt a law from elsewhere",
+          "line": "Take another place’s act as the starting text and fit it to {place}."
+        },
+        "template": {
+          "title": "Start from a template",
+          "line": "A text written to be adapted: its choices are marked, and a note stands beside each article."
+        },
+        "new": {
+          "title": "Write a new law",
+          "line": "An empty text. Every article is yours to write."
+        }
+      },
+      "existingLead": "Which act of {place} should change?",
+      "elsewhereLead": "Search the laws of other places held here by a word of their title.",
+      "templateLead": "Each says who wrote it and who paid for it. None is law anywhere.",
+      "searchLabel": "A word of the title",
+      "existingPlaceholder": "Search this place’s acts",
+      "elsewherePlaceholder": "Search other places’ acts",
+      "searchButton": "Search",
+      "noneFound": "No act with “{q}” in its title is held here with its text.",
+      "noneHeld": "No act of {place} is held here with its text yet. You can still adapt a law from elsewhere, start from a template or write a new law.",
+      "more": "The first {shown} are shown. Add a word to narrow it.",
+      "templateRow": "{provisions, plural, one {# article} other {# articles}} · {choices, plural, =0 {no choices} one {# choice to make} other {# choices to make}}"
+    },
+    "start": {
+      "title": "What should change in {place}?",
+      "lead": "Say the aim in one sentence. Then you add drafts to it: changes to laws {place} has, laws adapted from elsewhere, or new ones.",
+      "aimLabel": "The aim, in one sentence",
+      "aimPlaceholder": "One sentence is enough.",
+      "begin": "Start the programme",
+      "starting": "Starting …",
+      "signIn": "Sign in to start it",
+      "public": "The programme is public from the start, under a name made for it only.",
+      "failed": "The programme could not be started: {reason}",
+      "pickTitle": "Start a reform",
+      "pickLead": "A reform is for one place. Open the place’s law first; the way to start is on that page.",
+      "pickButton": "Find the place"
+    },
+    "suggest": {
+      "title": "Suggested drafts",
+      "lead": "An AI model can suggest drafts to start from, out of the law held here for {place} and for other places. It is free, and you can look without an account.",
+      "button": "Suggest drafts",
+      "again": "Suggest again",
+      "working": "Working …",
+      "steps": {
+        "plan": "Finding the words the law uses …",
+        "read": "Reading the law held for {place} …",
+        "choose": "Choosing what fits your sentence …",
+        "write": "Writing a wording …"
+      },
+      "failed": "No suggestions could be made just now: the free AI models did not answer. Nothing is lost. Try again in a few minutes, or with a model of your own.",
+      "limited": "That was many requests in a short time. Please wait a few minutes.",
+      "nothingHere": "Nothing in the law held here for {place} matched your sentence, so no change to a law of {place} is suggested.",
+      "none": "Nothing that was read fits your sentence well enough to suggest.",
+      "waysWith": "You do not need a suggestion.",
+      "waysLink": "Choose one of the four ways to a draft yourself",
+      "waysWithout": "You do not need a suggestion: start the programme, then add drafts yourself. Change a law the place has, adapt one from elsewhere, start from a template or write a new law.",
+      "framing": "A starting point, written by an AI model. Any of it may be wrong, and none of it is legal advice. Read each one against its source. Whatever you file is checked on the programme like every other draft.",
+      "mark": "Written by an AI",
+      "present": "As published",
+      "wording": "Suggested wording",
+      "noWording": "No wording is suggested for this one. You can write the change yourself.",
+      "source": "Source: {title}",
+      "sourceNone": "No source: an outline made from your sentence alone.",
+      "publisher": "Publisher’s page",
+      "use": "Use this",
+      "opening": "Opening …",
+      "signInToUse": "Sign in to use this",
+      "dropped": "{count, plural, one {# thing the model said was left out} other {# things the model said were left out}}: it pointed at a text it was not shown, or said more than its source does.",
+      "useNoteProgramme": "“Use this” opens the page for that kind of draft with the suggestion filled in. Every word is yours to change, and it is filed only when you file it there.",
+      "useNoteStart": "“Use this” starts your programme with your sentence, which is public from then on, and opens the page for that draft with the suggestion filled in. The draft is filed only when you file it there.",
+      "useNote": "“Use this” opens the page for that kind of draft with the suggestion filled in. The draft will be your own: only the person who started this programme adds drafts to it.",
+      "kept": "The suggestions are kept in this tab only. None of them is stored on the server.",
+      "shownTitle": "{count, plural, one {The # text the model was shown} other {The # texts the model was shown}}",
+      "shownLead": "The model chose among these texts and nothing else. A text listed here and not suggested was read and not picked.",
+      "shownWords": "The law was searched with these words: {words}."
+    },
+    "variant": {
+      "lead": "Want it differently? Make your own variant: the same aim and the same drafts, yours to change. Both stay on the record.",
+      "button": "Make your own variant",
+      "signIn": "Sign in to make your own variant",
+      "making": "Making it …",
+      "failed": "The variant could not be made: {reason}"
+    },
+    "route": {
+      "title": "How {place} changes its law",
+      "none": "No official route is known for {place} yet. It appears here once its source has been read.",
+      "each": "A programme is carried one draft at a time. Open a draft to see the route for it."
+    },
+    "checks": {
+      "title": "Checks",
+      "note": "A check reads words and figures. None of them says whether a draft is lawful or wise. “Not checked” means there was nothing to check with; it is not a pass.",
+      "name": {
+        "references": "References",
+        "bodies": "Who applies it",
+        "outside": "Who outside can undo it",
+        "capacity": "Capacity",
+        "standing": "What stands in the way"
+      },
+      "outcome": {
+        "passed": "Passed",
+        "open": "Open",
+        "not_checked": "Not checked"
+      },
+      "readOn": "read {date}",
+      "namesFrom": "Names read from <link>{title}</link>.",
+      "noDrafts": "There is no draft to check yet.",
+      "references": {
+        "passed": "{targets, plural, =0 {No change was there to compare} one {# change fits the text held today} other {# changes fit the text held today}}, and {references, plural, =0 {the new words name no article by number} one {the # article the new words name exists} other {the # articles the new words name exist}}.",
+        "open": "Something does not fit. {targets, plural, =0 {No change} one {# change} other {# changes}} and {references, plural, =0 {no article named in the new words} one {# article named in the new words} other {# articles named in the new words}} were compared with the text held today.",
+        "target": {
+          "stale_base": "“{draft}”: {where} has changed since the draft was written.",
+          "unknown_path": "“{draft}”: {where} is no longer in the act.",
+          "unknown_anchor": "“{draft}”: the article a new one should follow ({where}) is no longer in the act.",
+          "duplicate_path": "“{draft}”: {where} is changed twice.",
+          "no_effect": "“{draft}”: the change to {where} changes nothing.",
+          "no_text": "“{draft}”: no text of the act is held."
+        },
+        "reference": {
+          "missing": "“{draft}”, {heading}: the words say “{reference}”, and the act has no such article. If an article of another act is meant, nothing is wrong.",
+          "removed": "“{draft}”, {heading}: the words say “{reference}”, and the same draft removes that article."
+        },
+        "unnumbered": "{count, plural, one {In # draft} other {In # drafts}} the act’s articles carry no numbers, so the articles named there were not compared."
+      },
+      "bodies": {
+        "passed": "{checked, plural, one {# draft was read} other {# drafts were read}}. None names a body of another place, and each new law names a body recorded for {place}.",
+        "open": "{checked, plural, one {# draft was read} other {# drafts were read}} against the bodies recorded for {place}.",
+        "notChecked": "No bodies are recorded for {place} in the language of these drafts, so there was nothing to compare with.",
+        "foreign": "“{draft}” still names “{name}”, a body of the place the text was taken from, in {provisions, plural, one {# article} other {# articles}}.",
+        "none": "“{draft}” names no body recorded for {place}. It does not say who applies it."
+      },
+      "outside": {
+        "passed": "What is recorded for {place} does not bear on the words of these drafts.",
+        "open": "Recorded for {place}, each with its source:",
+        "not_checked": "Nothing is recorded here yet about who outside {place} can undo its law: no treaty, currency arrangement or aid has been read for it. That is not the same as there being none."
+      },
+      "capacity": {
+        "passed": "The drafts ask for nothing on the list: no new office, public money, court or large use of electricity was found in their words.",
+        "open": "The drafts ask for things {place} must have enough of. The figure held for {place} stands beside each.",
+        "not_checked": "The drafts ask for things {place} must have enough of, and no figure held for {place} measures them.",
+        "asks": "The drafts say: {words}.",
+        "figure": "Held for {place}: {name}: {value} ({year}).",
+        "noFigure": "No figure held for {place} measures this.",
+        "asksMore": "The drafts say: {words}, and {more, plural, one {# more such word} other {# more such words}}."
+      },
+      "standing": {
+        "open": "More than one authority holds {place} to be its own. What that means for any reform here, each with its source:",
+        "notChecked": "More than one authority holds {place} to be its own, and nothing is recorded here yet about what that means for a reform."
+      },
+      "limit": {
+        "references": "Only articles named by number are read (“Art. 12”, “§ 12”), and each is taken as an article of the same act. A reference in other words is not seen.",
+        "bodies": "This reads names. Whether the body named can do what a draft asks of it is not something it can know.",
+        "outside": "The list holds only what has been read at its source. It is not complete.",
+        "capacity": "Nothing is judged here. A figure is put beside what the drafts ask for; whether it is enough is yours to weigh.",
+        "standing": "The list is not complete. What taking part may cost a person stands before the official route below."
+      },
+      "more": "Show all {count}"
+    },
+    "template": {
+      "kicker": "Template",
+      "blankKicker": "Empty text",
+      "notLaw": "This is a text written to be adapted. It is not law anywhere.",
+      "use": "Use it for a place",
+      "useBlank": "Write a new law for a place",
+      "author": "Who wrote it",
+      "funding": "Who paid for it",
+      "review": "Who has read it",
+      "facts": "The text",
+      "factsLine": "{provisions, plural, one {# article} other {# articles}}, {choices, plural, =0 {no choices} one {# choice} other {# choices}} to make, written in {language} on {date}. Licence: {licence}.",
+      "textTitle": "The text, with its notes",
+      "marksNote": "Underlined words are choices: whoever uses the template decides each one. The notes beside an article belong to the template and never enter a draft.",
+      "notePolicy": "Why a place might want this",
+      "noteEnactment": "When writing it into law",
+      "used": "Drafts made from it",
+      "counts": "{provisions, plural, one {# article} other {# articles}} · {choices, plural, =0 {no choices} one {# choice to make} other {# choices to make}}",
+      "read": "Read the template with its notes",
+      "pickLead": "You are starting from “{title}”. Pick the place you want to propose it for."
+    },
+    "newLaw": {
+      "kicker": "New law",
+      "title": "A new law for {place}",
+      "lead": "It starts empty. Give it a title, then write its articles one at a time.",
+      "titleLabel": "What is the law called?",
+      "titlePlaceholder": "Its title",
+      "suggested": "The title and {count, plural, one {# heading} other {# headings}} below were suggested by an AI model. They open as empty articles for you to write; change or remove any of them.",
+      "suggestedDrop": "Start empty instead"
+    },
+    "draft": {
+      "articles": "{count, plural, =0 {No article yet.} one {# article.} other {# articles.}}",
+      "choices": "{open, plural, =0 {Every choice is made.} one {# choice still open.} other {# choices still open.}}",
+      "metaNew": "Written from an empty text · revision {revision}, {date}.",
+      "metaTemplate": "From the template <act>{name}</act> · revision {revision}, {date}.",
+      "textTitle": "The text",
+      "noText": "Nothing is written yet.",
+      "openNote": "Underlined words are choices its author has not made yet."
+    },
+    "compose": {
+      "choicesTitle": "Choices",
+      "left": "{count, plural, one {# left} other {# left}}",
+      "decide": "Decide: {label}",
+      "ownLabel": "Your own words",
+      "ownOr": "Or your own words",
+      "ownUse": "Use",
+      "later": "Decide this one later",
+      "noteLabel": "Note of the template. It is not part of your draft.",
+      "notePolicy": "Why a place might want this",
+      "noteEnactment": "When writing it into law",
+      "textTitle": "The text",
+      "empty": "Nothing is written yet. Add the first article.",
+      "headingLabel": "Heading",
+      "textLabel": "Text",
+      "done": "Done",
+      "remove": "Remove this article",
+      "noWords": "No words yet.",
+      "edit": "Edit",
+      "add": "Add an article",
+      "articleHeading": "Art. {number}",
+      "unsaved": "Not saved yet.",
+      "savedAll": "Everything is saved.",
+      "openNote": "{count, plural, one {# choice is still open; you can save now and decide it later.} other {# choices are still open; you can save now and decide them later.}}",
+      "save": "Save as revision {revision}",
+      "saving": "Saving …",
+      "saveFailed": "It could not be saved: {reason}"
+    },
+    "back": {
+      "partOf": "Part of the reform <link>{title}</link>",
+      "others": "It is in {count, plural, one {# other programme} other {# other programmes}} too.",
+      "notIn": "This draft is not in <link>the programme</link> yet.",
+      "put": "Put it into the programme",
+      "putting": "Putting it in …",
+      "putFailed": "It could not be put in: {reason}"
+    },
+    "list": {
+      "hereTitle": "Reforms proposed here",
+      "hereNote": "Programmes that people propose, not law. Listed newest first.",
+      "hereNone": "Nobody has started a reform for {place} here yet.",
+      "start": "Start a reform",
+      "startFor": "Start a reform for {place}",
+      "row": "{drafts, plural, =0 {no drafts yet} one {# draft} other {# drafts}} · {total, plural, =0 {no one supports all of it yet} one {# person supports all of it} other {# people support all of it}}"
+    }
   }
 }

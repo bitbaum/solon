@@ -5,6 +5,7 @@
  * under src/lib/law names none of them.
  */
 
+import { unionOfKey } from "@/lib/config/places/unions";
 import { WORLD } from "@/lib/config/world";
 import { countryOf as registryCountry } from "@/lib/config/world/countries";
 import { EXTRA_PLACES } from "@/lib/config/world/kinds";
@@ -107,12 +108,19 @@ export interface LawAuthority {
    */
   topLevel?: true;
   /**
-   * A union of countries: the ISO 3166-1 codes of its members. Its law applies in each, so it is
-   * the layer above every member's own law (the European Union above Estonia and Luxembourg).
+   * Speaks for a union of countries: the union's key in Places (src/lib/config/places/unions.ts),
+   * which alone says who its members are (`unionMembers`). Its law applies in each, so it is the
+   * layer above every member's own law (the European Union above Estonia and Luxembourg).
    */
-  members?: readonly string[];
+  union?: string;
   /** The notice the publisher's terms ask a reuser to show beside the text, verbatim. */
   attribution?: string;
+  /**
+   * Publishes model texts, not law: templates anybody may start a draft from, and an empty act for
+   * a law written from nothing (src/lib/config/law/models). None of its acts is in force anywhere,
+   * a draft is never proposed *for* it, and every page of its acts says who wrote the text.
+   */
+  models?: true;
 }
 
 /** The notice the Open Government Licence v3.0 asks a reuser to show (its "Attribution" condition). */
@@ -123,6 +131,22 @@ const UKLEG_ATTRIBUTION =
 export const LISTED_AUTHORITIES: readonly LawAuthority[] = [
   { key: "ch", label: "Confederation", place: { scheme: "iso_3166_1", value: "CH" } },
   { key: "intercantonal", label: "Intercantonal", place: null },
+  // No place: the texts are templates, written to be adapted (src/lib/config/law/models).
+  {
+    key: "models",
+    label: "Model texts",
+    names: {
+      de: "Mustertexte",
+      fr: "Textes modèles",
+      it: "Testi modello",
+      ru: "Типовые тексты",
+      zh: "示范文本",
+      ja: "モデル条文",
+      ko: "모델 조문",
+    },
+    place: null,
+    models: true,
+  },
   { key: "zh", label: "Zürich", place: { scheme: "bfs_canton", value: "1" } },
   { key: "be", label: "Bern", place: { scheme: "bfs_canton", value: "2" } },
   { key: "lu", label: "Luzern", place: { scheme: "bfs_canton", value: "3" } },
@@ -179,15 +203,12 @@ export const LISTED_AUTHORITIES: readonly LawAuthority[] = [
   // Germany's federal law; the Länder's own law is a follow-up (each publishes its own).
   { key: "de", label: "Germany", place: { scheme: "iso_3166_1", value: "DE" } },
   // A union of countries: no single place; its law applies in each member, above the member's
-  // own. The 27 members since 1 February 2020, the day the United Kingdom left.
+  // own. Who its members are is Places' to say (src/lib/config/places/unions.ts).
   {
     key: "eu",
     label: "European Union",
     place: null,
-    members: [
-      ...["AT", "BE", "BG", "CY", "CZ", "DE", "DK", "EE", "ES", "FI", "FR", "GR", "HR", "HU"],
-      ...["IE", "IT", "LT", "LU", "LV", "MT", "NL", "PL", "PT", "RO", "SE", "SI", "SK"],
-    ],
+    union: "european_union",
     // EUR-Lex's legal notice: reuse is authorised provided the source is acknowledged
     // (Commission Decision 2011/833/EU on the reuse of Commission documents).
     attribution: "© European Union, https://eur-lex.europa.eu",
@@ -715,7 +736,7 @@ export const LILEX = {
   key: "lilex",
   authority: "li",
   publisher: "Rechtsdienst der Regierung des Fürstentums Liechtenstein (Lilex)",
-  homepage: "https://www.gesetze.li",
+  homepage: LI_SYSTEMATIC_REGISTER.homepage,
   page: "https://www.gesetze.li/konso/html/",
   licenceSpdx: "LicenseRef-li-official-act",
   locale: "de",
@@ -1290,6 +1311,13 @@ export const GCNH = {
    */
   pauseMs: 11_000,
 } as const;
+
+/**
+ * The members of the union an authority speaks for, as ISO 3166-1 codes; undefined for any other
+ * authority. Read from Places' list of unions: the law side keeps no list of its own.
+ */
+export const unionMembers = (authority: LawAuthority): readonly string[] | undefined =>
+  authority.union ? unionOfKey(authority.union)?.members : undefined;
 
 /**
  * The country whose law an authority's law sits within, as ISO 3166-1: a

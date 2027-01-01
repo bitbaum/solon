@@ -147,7 +147,7 @@
       "myPlaces": "您居住和关注的地方的新消息",
       "yourProfiles": "您公开发言时使用的名字，一个或多个",
       "groups": "人们自愿选择的社群，各有自己的规则",
-      "government": "您需要的事项、表格和机关：苏黎世、瑞士、列支敦士登",
+      "government": "所需材料、表格和办事机构（已收录的城镇）",
       "certificates": "查验、获取或颁发证书，人人都可以",
       "decide": "一个群体如何公开地提议、表决和执行"
     },
@@ -551,7 +551,8 @@
     "lede": "所有照片均来自 Wikimedia Commons，按下列许可证使用。它们均未展示 Solon 的客户，也不暗示任何客户关系。",
     "placesTitle": "地方的照片",
     "placesLede": "每个国家、领土和司法管辖区的照片均来自 Wikimedia Commons，各自按其自由许可证使用，未作改动。作者和许可证也标注在照片上。",
-    "placesPages": "地方照片页面"
+    "placesPages": "地方照片页面",
+    "dataTitle": "数据"
   },
   "Development": {
     "roadmapTitle": "路线图 — Solon",
@@ -2434,6 +2435,7 @@
       "chainLink": "查看哈希链",
       "routeShare": "签名须达到{of}的 {percent}%；签名人：{who}",
       "routeAlsoBy": "无须签名，也可由以下提出：{who}",
+      "routeBodies": "见其各自的网站：",
       "realHere": "在这里要使它成为现实需要什么",
       "caseRoutes": "如果您本人被罚款",
       "caseRoutesIntro": "这些途径不会改变法律，而是让个人对依据该法律作出的罚款提出异议。",
@@ -2502,6 +2504,164 @@
       "failed": "无法在此浏览器中生成 PDF。您可以把上面的文字复制到自己写的信中。",
       "send": "打印出来，亲笔签名，然后寄到顶部的地址，或到那里递交。由您自己寄送；Solon 不会代您发送任何东西。",
       "neutral": "Solon 对该提案不持立场。它统计的支持数是人们希望作出修改的证据，而不是法律意义上的签名。"
+    },
+    "suggested": "此措辞由人工智能模型建议。请对照上方已公布的条文阅读，并修改有误之处。"
+  },
+  "Adopt": {
+    "action": "用作另一个地方的范本",
+    "metaTitle": "以一部法律为范本",
+    "kicker": "以一部法律为范本",
+    "pick": {
+      "title": "为哪个地方？",
+      "lead": "您正在把“{act}”用作范本。请选择您想为之提议的地方。它所出自的法律（{model}）不会有任何改变。",
+      "label": "草案所针对的地方",
+      "finding": "正在查找那里适用谁的法律……",
+      "none": "这个地方还没有已知的立法机关。请试试它所在的地区或国家。",
+      "same": "这部法令已经是这个地方（{place}）的法律。要修改它，请打开该法令并提出修改。",
+      "nearest": "这里没有记录该地（{picked}）自己的法律，因此草案将针对：{place}。",
+      "continue": "继续：{place}",
+      "failed": "没有成功。请再试一次。",
+      "back": "返回“{act}”"
+    },
+    "start": {
+      "title": "{act}，作为范本用于：{place}",
+      "provisions": "{count, plural, other {# 条规定}}，与公布的文本逐字相同（{model}）。",
+      "misfits": "{count, plural, =0 {没有任何规定提到} other {有 # 条规定提到了}}范本所在地（{model}）有而目标地（{place}）可能没有的事物。",
+      "namesList": "其中有：{names}。",
+      "notChecked": "尚未检查文本中属于范本所在地（{model}）的名称：还没有为它记录任何名称。每一条规定仍可手动改写。",
+      "placesOnly": "只查找了地名。范本所在地（{model}）的职位和机构尚未记录。",
+      "targetUnknown": "目标地（{place}）如何称呼自己的职位尚未记录，因此每个名称都按原样显示。",
+      "yours": "不会替您做任何改动。您逐条查看并决定：换用其他词语、删去该规定，或保留。",
+      "replaces": "草案将取代",
+      "replacesNone": "未指明法令",
+      "begin": "开始草案",
+      "beginning": "正在开始……",
+      "signIn": "登录以开始草案",
+      "public": "草案从一开始就是公开的，署以仅为此草案生成的名字。",
+      "failed": "无法开始草案：{reason}",
+      "defaultTitle": "{act}，为此地改写：{place}",
+      "otherPlace": "选择另一个地方"
+    },
+    "draft": {
+      "kicker": "草案，针对：{place}",
+      "title": "{act}，为此地改写：{place}",
+      "standing": "{changes, plural, =0 {与范本相比尚无改动。} other {与范本相比有 # 处改动。}}",
+      "open": "范本所在地（{model}）的名称{open, plural, =0 {已全部决定。} other {还有 # 个待定。}}",
+      "meta": "范本：<act>公布的法律原文（{model}）</act> · 第 {revision} 版，{date}。",
+      "variantOf": "这是<link>另一份草案</link>的一个版本。",
+      "outdated": "自这份草案写成以来，范本已有改动（{model}）。草案显示的是它写作时所依据的文本。",
+      "notLaw": "这是人们提出的草案。它在目标地（{place}）或任何地方都不是法律。这里的支持表明有人希望如此；官方途径说明需要什么条件。"
+    },
+    "read": {
+      "inLanguage": "这份草案的语言是：{language}。人们支持的是该语言（{language}）的文本。",
+      "show": "用此语言显示改动：{to}",
+      "hide": "只显示原文（{from}）",
+      "machine": "机器翻译（{to}）",
+      "note": "这些改动由机器翻译（{to}），可能有误；以原文（{from}）为准。",
+      "translate": "翻译这些改动（{to}）",
+      "translating": "正在翻译……",
+      "failed": "暂时无法提供翻译。保留原文（{from}）。",
+      "model": "用此语言阅读范本：{to}"
+    },
+    "work": {
+      "title": "待解决的问题",
+      "step": "第 {at} 个，共 {total} 个",
+      "previous": "上一个问题",
+      "next": "下一个问题",
+      "nameThere": "“{name}”：目标地（{place}）有“{there}”",
+      "nameThereLang": "“{name}”：目标地（{place}）有“{there}”（{language}）",
+      "nameNone": "{names}：目标地（{place}）没有相关记录",
+      "replace": "换用词语",
+      "remove": "删去",
+      "keep": "保留",
+      "editLabel": "用您的话写这条规定",
+      "suggest": "建议措辞",
+      "suggesting": "正在询问……",
+      "suggested": "这一措辞由人工智能模型建议。采用之前请逐字阅读，并改正不对的地方。",
+      "suggestStill": "其中仍提到：{names}。",
+      "suggestFailed": "暂时无法给出建议。您可以自己撰写。",
+      "use": "采用这一措辞",
+      "back": "返回",
+      "unchanged": "请至少改动一个词，或返回并选择“保留”。",
+      "decided": {
+        "replace": "新的措辞",
+        "repeal": "已删去",
+        "keep": "原样保留"
+      },
+      "undo": "撤销",
+      "done": "您已全部看完。",
+      "pending": "{count, plural, other {有 # 项决定尚未保存。}}",
+      "save": "保存为第 {revision} 版",
+      "saving": "正在保存……",
+      "saveFailed": "无法保存：{reason}",
+      "keptNote": "保留的规定不算改动，仍计为待解决。"
+    },
+    "terms": {
+      "open": "{count, plural, =0 {每个名称都已决定。} other {还有 # 个名称待定。}}",
+      "lead": "对每个名称只决定一次，适用于文本中所有用到它的地方。",
+      "rowDone": "已决定",
+      "rowKept": "保留",
+      "has": "目标地（{place}）对应的是“{there}”。",
+      "hasLang": "目标地（{place}）对应的是“{there}”（{language}）。",
+      "hasNone": "目标地（{place}）没有对应的记录。",
+      "names": "{count, plural, =0 {已没有规定提到它。} other {有 # 条规定提到它。}}",
+      "replaceAll": "全部换用词语",
+      "removeAll": "删去这些规定",
+      "withLabel": "改写为",
+      "willChange": "{count, plural, other {这将改动 # 条规定。}}",
+      "willRemove": "{count, plural, other {这将从草案中删去 # 条规定。}}",
+      "apply": "改动",
+      "applyRemove": "删去",
+      "wordsOnly": "只替换词语本身。前后的搭配请您自行检查。",
+      "check": "请检查措辞：这里原为另一种形式：{found}。",
+      "changed": "{count, plural, other {已改动 # 条规定，尚未保存。}}",
+      "edit": "编辑",
+      "showAll": "显示全部 {count} 条",
+      "back": "全部名称",
+      "walk": "逐条查看规定",
+      "keptNote": "按原样保留，仍计入。"
+    },
+    "still": {
+      "title": "草案仍提到的名称",
+      "row": "{count, plural, other {# 条规定}}",
+      "more": "显示全部 {count} 个名称",
+      "none": "已不再提到范本所在地（{model}）的任何事物。",
+      "kinds": {
+        "office": "职位",
+        "institution": "机构",
+        "place": "地方",
+        "currency": "货币",
+        "act": "其他法律"
+      }
+    },
+    "changes": {
+      "title": "与范本相比的改动",
+      "none": "暂无。草案与范本读来相同。",
+      "more": "显示全部 {count} 处改动"
+    },
+    "beside": {
+      "title": "与目标地（{place}）现行法律对照",
+      "replaces": "它将取代<act>{name}</act>。",
+      "law": "这里收录的该地全部法律（{place}）",
+      "notHeld": "这里尚未收录该地（{place}）的任何法律，因此无法与草案对照。"
+    },
+    "route": {
+      "title": "那里如何修改法律（{place}）",
+      "none": "该地（{place}）此类法律的官方途径尚不清楚。读到其来源后会显示在这里。"
+    },
+    "variant": {
+      "button": "制作您自己的版本",
+      "signIn": "登录以制作您自己的版本",
+      "making": "正在制作……",
+      "failed": "无法制作该版本：{reason}"
+    },
+    "list": {
+      "usedTitle": "被用作另一个地方的范本",
+      "forPlace": "针对：{place}",
+      "hereTitle": "在此提议，以另一个地方的法律为范本",
+      "hereNote": "这些是人们提出的草案，不是法律。按时间由新到旧排列。",
+      "row": "{changes, plural, =0 {尚无改动} other {# 处改动}} · {support}",
+      "rowFrom": "范本来自：{place} · {counts}"
     }
   },
   "Atlas": {
@@ -4021,7 +4181,7 @@
     "back": "← {place}的全部事项",
     "backToPlaces": "← 所有地区",
     "where": "您住在哪里？",
-    "whereLead": "每个地方都有自己的规定。选择您的所在地：市镇、州和国家决定的事项会一起显示。",
+    "whereLead": "每个地方都有自己的规定。请选择您的所在地：市镇、地区和国家的规定会一起显示。",
     "office": {
       "online": "接受网上提交",
       "description": "{name}：联系方式、如何提交材料，以及可以在此撰写的信函。",
@@ -4429,6 +4589,41 @@
         "firm": "公司",
         "office": "机关"
       }
+    },
+    "move": {
+      "changes": "有什么变化",
+      "stays": "什么保持不变",
+      "choose": "您想做什么？",
+      "who": "由谁签署或办理",
+      "fee": "费用",
+      "deadline": "期限",
+      "back": "如何迁回",
+      "direction": "特拉华州在朝哪个方向走",
+      "changed": "发生了哪些变化",
+      "left": "谁离开了",
+      "stayed": "谁留下或迁入",
+      "reasons": "给出的理由",
+      "notChecked": "未核实",
+      "readOn": "阅读于 {date}。",
+      "paper": {
+        "title": "生成证书",
+        "promise": "{brand} 根据您输入的内容生成文件，不提供法律意见。请您自行签署并寄出。您输入的任何内容都不会离开您的设备。",
+        "name": "公司名称",
+        "agent": "特拉华州注册代理人：名称",
+        "agentAddress": "注册代理人：特拉华州完整地址",
+        "shares": "股份数量",
+        "par": "每股面值（美元）",
+        "parHint": "无面值股份请留空。",
+        "incorporator": "发起人（incorporator）：姓名",
+        "person": "签署的授权人：姓名",
+        "signerAddress": "发起人：邮寄地址",
+        "wordCorporation": "名称须含有 Corporation、Company、Incorporated 或 Limited 之类的词。",
+        "wordLlc": "名称须含有“Limited Liability Company”“L.L.C.”或“LLC”。",
+        "make": "生成 PDF",
+        "missing": "请填写所有栏目。",
+        "letters": "PDF 无法写出其中某个字符。请使用拉丁字母。",
+        "failed": "没有成功。请再试一次。"
+      }
     }
   },
   "Certificates": {
@@ -4712,11 +4907,417 @@
     "needCount": "{count, plural, other {# 人表示需要}}",
     "offer": "我可以做",
     "offerAs": "以 {name} 的名义提供",
-    "withdraw": "撤回我的提供",
+    "withdrawAs": "撤回以 {name} 名义的提供",
     "offeredBy": "提供者：",
     "careful": "在这里提问可能让您付出代价。请先阅读：",
     "kept": "“我需要”不保存姓名和地址。提供服务会以您选择的资料公开显示。",
     "slow": "操作太多，请几分钟后再试。",
-    "failed": "没有成功，请重试。"
+    "failed": "没有成功，请重试。",
+    "compare": "比较",
+    "compareTitle": "{a}与{b}",
+    "compareLead": "两个城镇的同样事项：官方所说的费用和时间，以及居民的实际经历。",
+    "compareWith": "与{town}比较",
+    "residents": "{count, plural, other {# 位居民说（中位数）：}}",
+    "daysSaid": "{count, plural, other {# 天。}}",
+    "tell": "您花了多少钱？",
+    "cost": "费用（{currency}）",
+    "days": "用了多少天",
+    "send": "发送",
+    "thanks": "已记录，谢谢。",
+    "emptyTakesBack": "两项留空发送即可撤回。",
+    "elsewhere": "或者在别处办理",
+    "notRead": "费用尚未查阅，请看官方页面。",
+    "readOn": "查阅日期：{date}。",
+    "moveSteps": "逐步办理"
+  },
+  "Moves": {
+    "cardTitle": "人往哪里搬",
+    "cardLead": "谁搬来、谁搬走、从哪来、到哪去，逐年呈现。",
+    "cardOpen": "查看迁入与迁出",
+    "title": "人往哪里搬：{place}",
+    "kicker": "谁迁往何处",
+    "events": "政治与税收事件",
+    "allEvents": "全部 {count} 个事件，{from} 至 {to}",
+    "eventsNote": "图表基线上的短线标出有事件发生的年份。记在某一年的搬迁可能发生在前一年。列表只显示先后顺序，不说明原因。",
+    "who": "由谁：{names}",
+    "limits": "这些数字看不到什么",
+    "source": "来源：{publisher}，读取于 {date}",
+    "converted": "收入以 {currency} 显示，每年按当年的平均汇率换算。",
+    "none": {
+      "title": "尚无 {place} 的迁移统计",
+      "text": "本页显示谁迁入、谁迁出某地，前提是有机构逐地统计迁移。{place} 尚未载入这类统计。",
+      "above": "{place} 有统计：打开",
+      "back": "返回 {place}"
+    },
+    "view": {
+      "said": {
+        "people": {
+          "out": "{year} 年，离开 {place} 的人比迁入的<n>多 {count} 人</n>。",
+          "in": "{year} 年，迁入 {place} 的人比离开的<n>多 {count} 人</n>。"
+        },
+        "households": {
+          "out": "{year} 年，离开 {place} 的家庭比迁入的<n>多 {count} 户</n>。",
+          "in": "{year} 年，迁入 {place} 的家庭比离开的<n>多 {count} 户</n>。"
+        },
+        "income": {
+          "out": "{year} 年，离开 {place} 的人申报的收入比迁入的人<n>多 {count}</n>。",
+          "in": "{year} 年，迁入 {place} 的人申报的收入比离开的人<n>多 {count}</n>。"
+        },
+        "even": "{year} 年，{place} 的迁入与迁出相等。",
+        "none": "来源未给出 {place} 在 {year} 年的这类数字。"
+      },
+      "counted": "统计对象",
+      "kind": {
+        "people": "人口",
+        "households": "家庭",
+        "income": "收入"
+      },
+      "tide": "潮汐",
+      "arrived": "迁入",
+      "left": "迁出",
+      "net": "净值",
+      "netSaid": "净值为迁入减迁出。",
+      "year": "年份",
+      "chooseYear": "年份。可拖动、点按或使用方向键。",
+      "marks": "事件与统计口径变化",
+      "inYear": "{year} 年",
+      "caption": "{place}，{from} 至 {to}。线上：迁入。线下：迁出。",
+      "captionBreaks": "带虚线的断开处：自该年起来源改用不同的统计口径。",
+      "where": "来去之地，{year} 年",
+      "cameFrom": "来自",
+      "wentTo": "前往",
+      "row": "{place}：从那里迁入 {in}，迁往那里 {out}",
+      "showAll": "显示全部 {count} 个地方",
+      "showFewer": "只显示最大的 {count} 个",
+      "noPairs": "来源未给出 {year} 年的地点配对数据。",
+      "loading": "正在载入 {year} 年"
+    }
+  },
+  "Bodies": {
+    "title": "这里由谁决定",
+    "lead": "{place}的机构，各按其自己使用的名称列出，并附其自己的网站。",
+    "kind": {
+      "legislature": "立法机关",
+      "head_of_state": "国家元首",
+      "government": "政府",
+      "court": "法院",
+      "electoral_body": "选举机构",
+      "statistics_office": "统计机构",
+      "other": "其他机构"
+    },
+    "website": "网站：{host}",
+    "members": "其成员，见其自己的网站",
+    "publishes": "其发布的内容",
+    "own": "每个名称均为该机构自己使用的名称，每个链接都通向该机构自己的网站。{brand}不列出人员：机构的成员见其自己的页面。",
+    "read": "各地址于 {date} 打开。",
+    "readBetween": "各地址于 {from} 至 {to} 之间打开。",
+    "none": "尚未记录{place}的机构。这表示还没有人为{brand}读过它们的网站，而不是该地没有机构。",
+    "noneForward": "知道这里某个机构的官方网站吗？请发给我们，我们会阅读并添加："
+  },
+  "Reform": {
+    "label": "改革",
+    "metaTitle": "改革方案",
+    "kicker": "{place} 的改革",
+    "standing": {
+      "drafts": "{count, plural, =0 {还没有草案。} other {# 份草案。}}",
+      "checks": "{open, plural, =0 {没有未决的检查。} other {# 项检查未决。}} {unchecked, plural, =0 {} other {# 项无法进行。}}",
+      "support": "{total, plural, =0 {还没有人支持全部内容。} other {# 人支持全部内容。}}"
+    },
+    "meta": "第 {revision} 版，{date}。",
+    "variantOf": "<link>另一个方案</link>的变体。",
+    "notLaw": "这些是人们提出的草案。它们在 {place} 或任何地方都不是法律。此处的支持表明人们想要它们；官方途径说明需要什么。",
+    "placeLaw": "此处收录的 {place} 全部法律",
+    "revisionRow": "第 {revision} 版 · {date} · {drafts, plural, =0 {没有草案} other {# 份草案}}",
+    "empty": {
+      "yours": "其中还没有草案。请添加第一份：对一部法律的修改、改编自其他地方的法律，或一部新法律。",
+      "theirs": "其中还没有草案。"
+    },
+    "support": {
+      "title": "支持",
+      "button": "{count, plural, =1 {支持这份草案} other {支持全部 # 份草案}}",
+      "withdraw": "撤回我对全部内容的支持",
+      "youSupport": "您支持全部内容。",
+      "signIn": "登录以支持全部内容",
+      "failed": "未能记录您的支持：{reason}",
+      "what": "点一下即支持列表中的每一份草案。上面的数字统计的是这样做过并且仍然支持每一份草案的人。逐份支持草案的人计入各份草案，不计入此处。"
+    },
+    "drafts": {
+      "title": "草案",
+      "counts": "每份草案有自己的数字：所有支持该草案的人，无论是否支持其余草案。"
+    },
+    "kind": {
+      "change": "对本地一部法律的修改",
+      "adapted": "改编自 {from}",
+      "template": "来自模板",
+      "new": "新法律"
+    },
+    "item": {
+      "changes": "{count, plural, =0 {还没有修改} other {已撰写或修改 # 条}}",
+      "choices": "{count, plural, =0 {所有选项均已决定} other {# 个选项未定}}",
+      "names": "{count, plural, =0 {已没有另一地方的名称} other {还留有 # 个另一地方的名称}}",
+      "outdated": "该法律在草案写成后已有变动",
+      "support": "{total, plural, =0 {还没有人支持这份草案} other {# 人支持这份草案}}",
+      "mine": "您也支持",
+      "newer": "方案中是第 {held} 版；草案已到第 {latest} 版。"
+    },
+    "edit": {
+      "take": "采用第 {revision} 版",
+      "remove": "移出",
+      "failed": "未能更改：{reason}"
+    },
+    "add": {
+      "title": "添加草案",
+      "first": "添加第一份草案",
+      "another": "添加草案",
+      "lead": "为 {place} 写出草案有四种方式。每一种最后都回到这里。",
+      "back": "返回方案",
+      "otherWay": "选择其他方式",
+      "notYours": "只有发起方案的人才能向其中添加草案。您可以制作自己的变体并修改它。",
+      "ways": {
+        "existing": {
+          "title": "修改 {place} 现有的一部法律",
+          "line": "选择法规，然后改写、删除或添加条文。"
+        },
+        "elsewhere": {
+          "title": "改编其他地方的法律",
+          "line": "以另一地方的法规为起始文本，使其适合 {place}。"
+        },
+        "template": {
+          "title": "从模板开始",
+          "line": "为改编而写的文本：其中的选项已标出，每条旁边都有一条说明。"
+        },
+        "new": {
+          "title": "撰写一部新法律",
+          "line": "空白文本。每一条都由您来写。"
+        }
+      },
+      "existingLead": "{place} 的哪一部法规应当修改？",
+      "elsewhereLead": "按标题中的一个词，搜索此处收录的其他地方的法律。",
+      "templateLead": "每个模板都写明由谁撰写、由谁出资。没有一个在任何地方是法律。",
+      "searchLabel": "标题中的一个词",
+      "existingPlaceholder": "搜索此地的法规",
+      "elsewherePlaceholder": "搜索其他地方的法规",
+      "searchButton": "搜索",
+      "noneFound": "此处没有收录标题含“{q}”且附有文本的法规。",
+      "noneHeld": "此处尚未收录 {place} 任何附有文本的法规。您仍然可以改编其他地方的法律、从模板开始或撰写一部新法律。",
+      "more": "显示的是前 {shown} 项。请再加一个词以缩小范围。",
+      "templateRow": "{provisions, plural, other {# 条}} · {choices, plural, =0 {没有选项} other {# 个选项待定}}"
+    },
+    "start": {
+      "title": "{place} 应当改变什么？",
+      "lead": "请用一句话说出目标。之后您向其中添加草案：对 {place} 现有法律的修改、改编自其他地方的法律，或新的法律。",
+      "aimLabel": "目标，一句话",
+      "aimPlaceholder": "一句话就够了。",
+      "begin": "发起方案",
+      "starting": "正在发起 …",
+      "signIn": "登录以发起",
+      "public": "方案从一开始就是公开的，使用专为它生成的名称。",
+      "failed": "未能发起方案：{reason}",
+      "pickTitle": "发起改革",
+      "pickLead": "一项改革针对一个地方。请先打开该地方的法律；发起的入口在那一页上。",
+      "pickButton": "查找地方"
+    },
+    "suggest": {
+      "title": "建议的草案",
+      "lead": "人工智能模型可以根据此处保存的{place}及其他地方的法律，建议可作为起点的草案。这是免费的，无需账户即可查看。",
+      "button": "建议草案",
+      "again": "重新建议",
+      "working": "正在处理…",
+      "steps": {
+        "plan": "正在查找法律所用的词语…",
+        "read": "正在阅读为{place}保存的法律…",
+        "choose": "正在挑选与您的句子相符的内容…",
+        "write": "正在撰写条文措辞…"
+      },
+      "failed": "目前无法给出建议：免费的人工智能模型没有回应。没有任何内容丢失。请几分钟后再试，或使用您自己的模型。",
+      "limited": "短时间内请求过多。请等待几分钟。",
+      "nothingHere": "此处为{place}保存的法律中，没有与您的句子相符的内容，因此不建议修改{place}的任何法律。",
+      "none": "所读到的内容中，没有足够符合您的句子、值得建议的。",
+      "waysWith": "您并不需要建议。",
+      "waysLink": "自行选择四种起草方式之一",
+      "waysWithout": "您并不需要建议：先启动方案，再自行添加草案。可以修改当地已有的法律、改编其他地方的法律、从模板开始，或撰写一部新法律。",
+      "framing": "这只是一个起点，由人工智能模型撰写。其中任何内容都可能有误，也都不构成法律意见。请对照来源阅读每一条。您提交的内容会像其他草案一样在方案中接受检查。",
+      "mark": "由人工智能撰写",
+      "present": "已公布的条文",
+      "wording": "建议的措辞",
+      "noWording": "此条没有建议的措辞。您可以自行撰写修改。",
+      "source": "来源：{title}",
+      "sourceNone": "没有来源：仅根据您的句子拟出的提纲。",
+      "publisher": "发布者页面",
+      "use": "采用",
+      "opening": "正在打开…",
+      "signInToUse": "登录后采用",
+      "dropped": "模型所说的内容有 {count, plural, other {# 处}}被略去：它指向了未向其展示的文本，或说得比来源更多。",
+      "useNoteProgramme": "“采用”会打开该类草案的页面，并填入这条建议。每个字都可由您修改，只有您在那里提交时才会提交。",
+      "useNoteStart": "“采用”会以您的句子启动您的方案（自此公开），并打开该草案的页面，填入这条建议。只有您在那里提交时，草案才会提交。",
+      "useNote": "“采用”会打开该类草案的页面，并填入这条建议。草案将属于您自己：只有启动本方案的人才能向其中添加草案。",
+      "kept": "这些建议仅保存在此标签页中，服务器上不保存其中任何一条。",
+      "shownTitle": "{count, plural, other {向模型展示的 # 段文本}}",
+      "shownLead": "模型只在这些文本中选择。列在这里而未被建议的文本，是读过而未被选中的。",
+      "shownWords": "检索法律时使用了这些词：{words}。"
+    },
+    "variant": {
+      "lead": "想要不一样的内容？请制作您自己的变体：相同的目标和相同的草案，由您修改。两者都保留在记录中。",
+      "button": "制作自己的变体",
+      "signIn": "登录以制作自己的变体",
+      "making": "正在制作 …",
+      "failed": "未能制作变体：{reason}"
+    },
+    "route": {
+      "title": "{place} 如何修改其法律",
+      "none": "目前尚不知道 {place} 的官方途径。读过其来源后，它会显示在这里。",
+      "each": "方案是一份草案一份草案地推进的。打开一份草案即可查看它的途径。"
+    },
+    "checks": {
+      "title": "检查",
+      "note": "检查只读取文字和数字。没有一项检查说明草案是否合法或明智。“未检查”表示没有可用来检查的材料；这不等于通过。",
+      "name": {
+        "references": "引用",
+        "bodies": "由谁适用",
+        "outside": "外部谁可以推翻它",
+        "capacity": "能力",
+        "standing": "有什么阻碍"
+      },
+      "outcome": {
+        "passed": "通过",
+        "open": "未决",
+        "not_checked": "未检查"
+      },
+      "readOn": "读取于 {date}",
+      "namesFrom": "名称读取自<link>{title}</link>。",
+      "noDrafts": "还没有可检查的草案。",
+      "references": {
+        "passed": "{targets, plural, =0 {没有可比对的修改} other {# 处修改与今天收录的文本相符}}，并且{references, plural, =0 {新文字没有按编号提到任何条文} other {新文字提到的 # 个条文都存在}}。",
+        "open": "有不相符之处。已与今天收录的文本比对：{targets, plural, =0 {没有修改} other {# 处修改}}，以及{references, plural, =0 {新文字中没有提到的条文} other {新文字中提到的 # 个条文}}。",
+        "target": {
+          "stale_base": "“{draft}”：{where} 在草案写成后已有变动。",
+          "unknown_path": "“{draft}”：{where} 已不在该法规中。",
+          "unknown_anchor": "“{draft}”：新条文应当接在其后的那一条（{where}）已不在该法规中。",
+          "duplicate_path": "“{draft}”：{where} 被修改了两次。",
+          "no_effect": "“{draft}”：对 {where} 的修改没有改变任何内容。",
+          "no_text": "“{draft}”：此处没有收录该法规的文本。"
+        },
+        "reference": {
+          "missing": "“{draft}”，{heading}：文字写的是“{reference}”，而该法规没有这样的条文。如果指的是另一部法规的条文，则没有问题。",
+          "removed": "“{draft}”，{heading}：文字写的是“{reference}”，而同一份草案删除了该条文。"
+        },
+        "unnumbered": "{count, plural, other {有 # 份草案}}所涉法规的条文没有编号，因此其中提到的条文未作比对。"
+      },
+      "bodies": {
+        "passed": "{checked, plural, other {已读取 # 份草案}}。没有一份提到另一地方的机构，并且每部新法律都提到了为 {place} 记录的机构。",
+        "open": "{checked, plural, other {已将 # 份草案}}与为 {place} 记录的机构作了比对。",
+        "notChecked": "没有以这些草案的语言为 {place} 记录任何机构，因此没有可比对的内容。",
+        "foreign": "“{draft}”仍然{provisions, plural, other {在 # 个条文中}}提到“{name}”，这是文本来源地的机构。",
+        "none": "“{draft}”没有提到任何为 {place} 记录的机构。它没有说明由谁适用。"
+      },
+      "outside": {
+        "passed": "为 {place} 记录的内容与这些草案的文字无关。",
+        "open": "为 {place} 记录的内容，各附来源：",
+        "not_checked": "关于 {place} 之外谁可以推翻其法律，此处尚无任何记录：还没有为此读取任何条约、货币安排或援助。这不等于不存在。"
+      },
+      "capacity": {
+        "passed": "草案没有要求清单上的任何事项：在其文字中没有发现新的机关、公共资金、法院或大量用电。",
+        "open": "草案要求的是 {place} 必须足够拥有的事物。每一项旁边列有为 {place} 收录的数字。",
+        "not_checked": "草案要求的是 {place} 必须足够拥有的事物，而为 {place} 收录的数字中没有一个衡量它们。",
+        "asks": "草案写道：{words}。",
+        "figure": "为 {place} 收录：{name}：{value}（{year}）。",
+        "noFigure": "为 {place} 收录的数字中没有一个衡量这一点。",
+        "asksMore": "草案写道：{words}，{more, plural, other {另有 # 个此类词语}}。"
+      },
+      "standing": {
+        "open": "不止一个当局认为 {place} 属于自己。这对此处任何改革意味着什么，各附来源：",
+        "notChecked": "不止一个当局认为 {place} 属于自己，而这对改革意味着什么，此处尚无任何记录。"
+      },
+      "limit": {
+        "references": "只读取按编号提到的条文（“Art. 12”“§ 12”），并且每一个都视为同一部法规的条文。用其他措辞作出的引用不会被看到。",
+        "bodies": "这项检查读取的是名称。被提到的机构能否做到草案对它的要求，它无从知道。",
+        "outside": "清单只包含已在来源处读到的内容。它并不完整。",
+        "capacity": "这里不作任何评判。只是在草案的要求旁边列出一个数字；是否足够，由您衡量。",
+        "standing": "清单并不完整。参与可能让一个人付出什么，写在下面官方途径之前。"
+      },
+      "more": "显示全部 {count} 项"
+    },
+    "template": {
+      "kicker": "模板",
+      "blankKicker": "空白文本",
+      "notLaw": "这是为改编而写的文本。它在任何地方都不是法律。",
+      "use": "用于某个地方",
+      "useBlank": "为某个地方撰写一部新法律",
+      "author": "由谁撰写",
+      "funding": "由谁出资",
+      "review": "谁读过它",
+      "facts": "文本",
+      "factsLine": "{provisions, plural, other {# 条}}，{choices, plural, =0 {没有选项待定} other {# 个选项待定}}，于 {date} 以{language}写成。许可：{licence}。",
+      "textTitle": "文本及其说明",
+      "marksNote": "带下划线的词是选项：使用模板的人决定每一个。条文旁边的说明属于模板，绝不会进入草案。",
+      "notePolicy": "一个地方为什么可能想要这个",
+      "noteEnactment": "写入法律时",
+      "used": "由它制作的草案",
+      "counts": "{provisions, plural, other {# 条}} · {choices, plural, =0 {没有选项} other {# 个选项待定}}",
+      "read": "阅读模板及其说明",
+      "pickLead": "您从“{title}”开始。请选择您想为之提出它的地方。"
+    },
+    "newLaw": {
+      "kicker": "新法律",
+      "title": "{place} 的一部新法律",
+      "lead": "它从空白开始。请给它一个标题，然后逐条撰写条文。",
+      "titleLabel": "这部法律叫什么？",
+      "titlePlaceholder": "它的标题",
+      "suggested": "标题和下面的 {count, plural, other {# 个条目标题}}由人工智能模型建议。它们会作为空白条文打开，由您撰写；任何一条都可以修改或删除。",
+      "suggestedDrop": "改为从空白开始"
+    },
+    "draft": {
+      "articles": "{count, plural, =0 {还没有条文。} other {# 条。}}",
+      "choices": "{open, plural, =0 {所有选项均已决定。} other {仍有 # 个选项未定。}}",
+      "metaNew": "从空白文本写成 · 第 {revision} 版，{date}。",
+      "metaTemplate": "来自模板<act>{name}</act> · 第 {revision} 版，{date}。",
+      "textTitle": "文本",
+      "noText": "还没有写任何内容。",
+      "openNote": "带下划线的词是作者尚未决定的选项。"
+    },
+    "compose": {
+      "choicesTitle": "选项",
+      "left": "{count, plural, other {还剩 # 个}}",
+      "decide": "决定：{label}",
+      "ownLabel": "您自己的文字",
+      "ownOr": "或者您自己的文字",
+      "ownUse": "使用",
+      "later": "这一项稍后决定",
+      "noteLabel": "模板的说明。它不是您草案的一部分。",
+      "notePolicy": "一个地方为什么可能想要这个",
+      "noteEnactment": "写入法律时",
+      "textTitle": "文本",
+      "empty": "还没有写任何内容。请添加第一条。",
+      "headingLabel": "条标",
+      "textLabel": "正文",
+      "done": "完成",
+      "remove": "删除这一条",
+      "noWords": "还没有文字。",
+      "edit": "编辑",
+      "add": "添加一条",
+      "articleHeading": "第 {number} 条",
+      "unsaved": "尚未保存。",
+      "savedAll": "全部已保存。",
+      "openNote": "{count, plural, other {仍有 # 个选项未定；您可以现在保存，稍后再决定。}}",
+      "save": "保存为第 {revision} 版",
+      "saving": "正在保存 …",
+      "saveFailed": "未能保存：{reason}"
+    },
+    "back": {
+      "partOf": "属于改革<link>{title}</link>",
+      "others": "它还在另外 {count, plural, other {# 个方案}}中。",
+      "notIn": "这份草案还不在<link>方案</link>中。",
+      "put": "放入方案",
+      "putting": "正在放入 …",
+      "putFailed": "未能放入：{reason}"
+    },
+    "list": {
+      "hereTitle": "此处提出的改革",
+      "hereNote": "人们提出的方案，不是法律。最新的排在最前。",
+      "hereNone": "此处还没有人为 {place} 发起改革。",
+      "start": "发起改革",
+      "startFor": "为 {place} 发起改革",
+      "row": "{drafts, plural, =0 {还没有草案} other {# 份草案}} · {total, plural, =0 {还没有人支持全部内容} other {# 人支持全部内容}}"
+    }
   }
 }

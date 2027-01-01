@@ -5,6 +5,7 @@
  * rules it answers from are the pages' own (lib/config/services).
  */
 import type { Locale } from "@/i18n/routing";
+import type { Move } from "@/lib/config/services/move";
 import { textIn, type TaskText } from "@/lib/config/services/types";
 import {
   PERMIT_NAMES,
@@ -21,8 +22,12 @@ import {
   eventById,
   eventPath,
   eventsOf,
+  GOVERNMENT_PATH,
   governmentAt,
   levelOf,
+  lineOf,
+  moveIn,
+  movePath,
   processById,
   processIn,
   processPath,
@@ -38,6 +43,7 @@ import {
   needsSaid,
   type NeedOf,
 } from "@/lib/government/help";
+import { elsewhereFor } from "@/lib/government/official";
 import { officeBySlug, officePath, processesOf } from "@/lib/government/offices";
 import { askPath, CONFIRMS, confirmText } from "@/lib/certificates/confirm";
 import { PAGE_CHANGED, pageChanged } from "@/lib/government/watch";
@@ -133,7 +139,7 @@ export const lookIn = (government: Government) =>
   `The reader is dealing with the authorities in ${government.place.en}. Call dealings with every dealing that bears on what they mean, even if a source in hand mentions the subject.`;
 
 /** Lines joined into as few sources as their length allows. */
-function pieces(head: string, lines: readonly string[], href: string): KnownSource[] {
+export function pieces(head: string, lines: readonly string[], href: string): KnownSource[] {
   const out: string[] = [];
   for (const line of lines.filter(Boolean)) {
     const last = out.at(-1);
@@ -167,6 +173,63 @@ export function onlyThePermit(
       `[${s.id}] says only whether the reader's permit lets them; say too what the dealing itself needs, costs and how long it takes, from ${rest.map((x) => `[${x.id}]`).join(", ")}`,
     ];
   });
+}
+
+/** A move's own page as sources: what stays first, then the steps of each case. */
+function moveSources(move: Move, locale: Locale, government: Government): KnownSource[] {
+  const say = (text: TaskText) => textIn(text, locale);
+  const href = movePath(government, move.id);
+  const title = `${say(move.title)} (${placeOf(government)})`;
+  return [
+    ...pieces(title, move.stays.map(say), href),
+    ...[...move.cases, ...move.back].flatMap((c) =>
+      pieces(
+        `${title}, ${move.back.includes(c) ? "moving back: " : ""}${say(c.title)}`,
+        [
+          ...c.alerts.map(say),
+          ...c.steps.map(
+            (s, i) =>
+              `${i + 1}. ${say(s.title)}. Signs or does it: ${say(s.who)} Fee: ${say(s.fee)} Deadline: ${say(s.deadline)}`,
+          ),
+        ],
+        href,
+      ),
+    ),
+  ];
+}
+
+/** Where the dealing answers a want that may be met elsewhere, that too, so it is offered unasked. */
+function elsewhereSources(
+  process: Process,
+  locale: Locale,
+  government: Government,
+  title: string,
+  href: string,
+): KnownSource[] {
+  const want = lineOf(government)
+    .flatMap((level) => Object.entries(level.wants ?? {}))
+    .find(([, way]) => way.dealings?.includes(process.id))?.[0];
+  const found = want && elsewhereFor(government, want);
+  if (!found) return [];
+  const say = (text: TaskText) => textIn(text, locale);
+  return [
+    ...pieces(
+      `${title}, or in another jurisdiction`,
+      [
+        say(found.stays),
+        ...found.options.map((o) =>
+          [`${say(o.place)}:`, o.cost ? say(o.cost) : "fees not read.", o.known ? say(o.known) : ""]
+            .filter(Boolean)
+            .join(" "),
+        ),
+      ],
+      href,
+    ),
+    ...found.options.flatMap((o) => {
+      const move = o.move ? moveIn(government, o.move) : null;
+      return move ? moveSources(move, locale, government) : [];
+    }),
+  ];
 }
 
 /** One dealing as sources. With permits named, only their rules; else all of them. */
@@ -223,6 +286,7 @@ export function dealingSources(
       ],
       href,
     ),
+    ...elsewhereSources(process, locale, government, title, href),
   ];
 }
 
@@ -338,12 +402,17 @@ const officeSource = (slug: string): KnownSource[] => {
 /** The page the reader is on, from the data it is drawn from; null where it is not a government's. */
 export function governmentPage(path: string, locale: Locale, asked = ""): KnownSource[] | null {
   const government = governmentAt(path);
-  if (!government) return null;
+  // A town's own page lists no dealing: it is read like any other page.
+  if (!government || !path.startsWith(`${GOVERNMENT_PATH}/`)) return null;
   const [kind, id] = path.split("/").slice(3);
   if (!kind) return []; // the page lists everything, and so does the tool
   if (kind === "help") {
     const need = id ? needIn(government, id) : null;
     return need ? needSources(need, locale, government) : [];
+  }
+  if (kind === "move" && id) {
+    const move = moveIn(government, id);
+    return move ? moveSources(move, locale, government) : [];
   }
   if (kind === "do" && id) {
     const process = processIn(government, id);

@@ -1,9 +1,12 @@
+import ModelTextPage from "@/components/law/model-text-page";
+import { modelTextOf } from "@/lib/law/models/sync";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { toLocale } from "@/i18n/routing";
 import { lawCanonical } from "@/lib/law/canonical";
 import ActViewPage from "@/components/law/act-view";
 import { db } from "@/lib/db/client";
+import { listAdoptions } from "@/lib/law/adopt/store";
 import { listAmendments } from "@/lib/law/amend/store";
 import { actTranslation } from "@/lib/law/act-translation";
 import { cachedTranslations, textHash } from "@/lib/law/translate";
@@ -64,6 +67,18 @@ export default async function ActPage({
   // shown in the reader's language from the translation cache unless they ask for the original.
   const act = await loadActView(db, { id, lang: locale, page });
   if (!act) notFound();
+  // A model text is no law of any place: it has its own page, with its author and its notes.
+  const modelText = await modelTextOf(db, id);
+  if (modelText) {
+    return (
+      <ModelTextPage
+        actId={id}
+        text={modelText}
+        adoptions={await listAdoptions(db, { modelActId: id, limit: 20 }).catch(() => [])}
+        locale={locale}
+      />
+    );
+  }
   const contents = await loadActContents(db, { id, lang: locale });
   const translation = await actTranslation(db, act, locale);
   const characters = act.version ? await versionCharacters(db, act.version.id) : 0;
@@ -81,7 +96,9 @@ export default async function ActPage({
     : contents;
   const t = await getTranslations({ locale, namespace: "Law" });
   const amend = await getTranslations({ locale, namespace: "Amend.act" });
+  const adopt = await getTranslations({ locale, namespace: "Adopt" });
   const amendments = await listAmendments(db, { actId: id, limit: 20 }).catch(() => []);
+  const adoptions = await listAdoptions(db, { modelActId: id, limit: 20 }).catch(() => []);
   return (
     <ActViewPage
       act={act}
@@ -98,6 +115,8 @@ export default async function ActPage({
         proposals: amend("proposals"),
         noProposals: amend("noProposals"),
       }}
+      adoptions={adoptions}
+      adoptLabels={{ action: adopt("action"), used: adopt("list.usedTitle") }}
     />
   );
 }

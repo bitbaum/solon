@@ -64,3 +64,6 @@ data/places/world/subdivisions.json
 # Written by pnpm run media:render; its --check compares it byte for byte.
 src/lib/media/manifest.json
 .media
+
+# Written by scripts/moves-us-states.ts, one pair of places per line.
+data/places/united-states/state-to-state-moves.json

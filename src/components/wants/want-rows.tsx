@@ -1,26 +1,11 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
-import { deviceStore } from "@/lib/device-store";
+import { kept, wantsStore as store } from "@/lib/wants/device";
 import type { Said } from "@/lib/wants/store";
-import type { WantView } from "@/lib/wants/view";
-
-/** A random word of this device's, and what it said, so a press can be taken back. */
-const store = deviceStore("solon.wants");
-interface Kept {
-  device: string;
-  said: string[];
-}
-function kept(text: string | null | undefined): Kept | null {
-  try {
-    const k = JSON.parse(text ?? "null") as Kept | null;
-    return k && typeof k.device === "string" && Array.isArray(k.said) ? k : null;
-  } catch {
-    return null;
-  }
-}
+import type { ElsewhereView, WantView } from "@/lib/wants/view";
 
 interface Answer {
   said: Record<string, Said>;
@@ -28,6 +13,84 @@ interface Answer {
 }
 
 const PRESS = "btn-secondary min-h-12 flex-1 text-base";
+const QUIET =
+  "inline-flex min-h-11 items-center text-sm text-fg-secondary underline underline-offset-4";
+
+/** The same thing somewhere else: what stays first, so nobody thinks a move leaves it behind. */
+function Elsewhere({ found }: { found: ElsewhereView }) {
+  const t = useTranslations("Wants");
+  const locale = useLocale();
+  return (
+    <details className="mt-3" data-elsewhere>
+      <summary className="min-h-11 cursor-pointer text-fg-primary underline underline-offset-4">
+        {t("elsewhere")}
+      </summary>
+      <div lang="en" className="mt-2 space-y-4">
+        <p className="text-fg-primary">{found.stays}</p>
+        {found.options.map((o) => (
+          <div key={o.place} className="border-l-2 border-default pl-3">
+            <h3 className="font-semibold text-fg-primary">{o.place}</h3>
+            <p className="text-fg-primary">{o.cost ?? t("notRead")}</p>
+            {o.known && <p className="text-sm text-fg-secondary">{o.known}</p>}
+            {o.move && (
+              <Link href={o.move} className="btn-primary my-2 flex min-h-12 w-full text-base">
+                <span lang={locale}>{t("moveSteps")}</span>
+              </Link>
+            )}
+            {o.links.map((l) => (
+              <a
+                key={l.url}
+                href={l.url}
+                rel="noreferrer"
+                target="_blank"
+                className="mr-4 inline-flex min-h-11 items-center text-sm underline underline-offset-4"
+              >
+                {l.label}
+              </a>
+            ))}
+          </div>
+        ))}
+        <p className="text-sm text-fg-secondary">{t("readOn", { date: found.readOn })}</p>
+      </div>
+    </details>
+  );
+}
+
+type Own = NonNullable<Answer["profiles"]>[number];
+
+/** "I can do this": under the one name a person has, or whichever of several they pick. */
+function Offer({
+  profiles,
+  offered,
+  send,
+}: {
+  profiles: readonly Own[];
+  offered: Said["offers"];
+  send: (profile: string, on: boolean) => void;
+}) {
+  const t = useTranslations("Wants");
+  if (!profiles.length)
+    return (
+      <Link href="/profiles" className={QUIET}>
+        {t("offer")}
+      </Link>
+    );
+  const buttons = profiles.map((p) => {
+    const on = offered.some((o) => o.handle === p.handle);
+    return (
+      <button key={p.id} type="button" onClick={() => send(p.id, !on)} className={QUIET}>
+        {on ? t("withdrawAs", { name: p.name }) : t("offerAs", { name: p.name })}
+      </button>
+    );
+  });
+  if (profiles.length === 1) return buttons;
+  return (
+    <details className="w-full">
+      <summary className={`${QUIET} cursor-pointer`}>{t("offer")}</summary>
+      <div className="flex flex-col items-start">{buttons}</div>
+    </details>
+  );
+}
 
 /**
  * The things behind one door: who answers each in this town, how many say they need it, and who
@@ -77,8 +140,6 @@ export default function WantRows({ town, wants }: { town: string; wants: readonl
         const said = answer?.said[w.id];
         const pressed = Boolean(mine?.said.includes(`${town}/${w.id}`));
         const offered = said?.offers ?? [];
-        const own = profiles?.[0];
-        const mineOffered = offered.some((o) => o.handle === own?.handle);
         return (
           <li key={w.id} className="rounded-surface border border-default bg-surface-base p-4">
             <h2 className="text-lg font-semibold text-fg-primary">{w.title}</h2>
@@ -111,6 +172,7 @@ export default function WantRows({ town, wants }: { town: string; wants: readonl
                 {t("needCount", { count: said!.need })}
               </p>
             )}
+            {w.elsewhere && <Elsewhere found={w.elsewhere} />}
             <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2">
               <button
                 type="button"
@@ -124,28 +186,11 @@ export default function WantRows({ town, wants }: { town: string; wants: readonl
               >
                 {pressed ? t("counted") : w.ways.length === 0 ? t("need") : t("needMore")}
               </button>
-              {own ? (
-                <button
-                  type="button"
-                  onClick={() =>
-                    void send({
-                      want: w.id,
-                      profile: own.id,
-                      on: !mineOffered,
-                    })
-                  }
-                  className="min-h-11 text-sm text-fg-secondary underline underline-offset-4"
-                >
-                  {mineOffered ? t("withdraw") : t("offerAs", { name: own.name })}
-                </button>
-              ) : (
-                <Link
-                  href="/profiles"
-                  className="inline-flex min-h-11 items-center text-sm text-fg-secondary underline underline-offset-4"
-                >
-                  {t("offer")}
-                </Link>
-              )}
+              <Offer
+                profiles={profiles ?? []}
+                offered={offered}
+                send={(profile, on) => void send({ want: w.id, profile, on })}
+              />
             </div>
           </li>
         );

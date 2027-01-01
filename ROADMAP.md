@@ -62,6 +62,14 @@ authority that decides, and the record says so.
   - [x] The letter for the route a person chooses, written from the proposal: a petition to the Gemeinderat or the Stadtrat, or the text of an Einzelinitiative, addressed as the authority publishes it, with the writer's details (typed on their device and never sent to Solon), the support counted and the record linked with its hash, as a PDF to print, sign and post; whoever may not take a route is shown the petition, which anyone may. First place: the City of Zürich
   - [ ] First case: the residents' parking card in Zürich (`data/law/amendments/bfs261-parkkarte-art-8.json`), filed and supportable; next, the letter for the other Zürich routes and for other places
   - [ ] Sign and send online where the authority takes it (a cantonal e-petition, an e-ID signature), still from the writer's own device
+- [x] A reform programme: one aim for a place and one page holding several drafts (changes to its acts, laws adapted from elsewhere, laws from a template or from nothing), five checks with three outcomes, support for all of it derived from the drafts' own support rows and one chain entry, variants with lineage; one insert-only table, templates held as acts of an authority that publishes model texts (`/law/programmes/<id>`, `/api/v1/law/programmes`; design: `docs/design/2026-12-reform-programme.md`) {#reform-programme}
+  - [x] Suggested drafts find law of other places in the languages it is held in, each language in turn. {#reform-suggest-languages}
+  - [x] Suggested drafts list every held text the model chose among, chosen or not. {#reform-suggest-shown}
+  - [x] Suggested drafts search an expression whole, give every search word its turn, and never search with the place's name. {#reform-suggest-search}
+  - [x] Suggested drafts from the aim sentence: an AI model chooses among passages of held law by handle, code supplies every act, path and hash, a sentence that says more than its source is refused, and nothing is stored until a person files the draft through the ordinary pages (`/api/law/suggest`; design: `docs/design/2026-12-reform-programme.md`, "Suggestions from the aim") {#reform-suggest}
+  - [ ] The people in the bodies and the hand-over to them; fields and claims; a group's charter
+- [x] Use a law as a model for another place: any held act taken word for word as a draft for another authority, the words that are the model's own shown one at a time to replace, remove or keep, the redline against the model, the target's official route, support and variants; an amendment plus one row, the target inside the signed hash (`/law/<act>/adopt`, `/api/v1/law/adoptions`; design: `docs/design/2026-12-law-as-model.md`) {#law-as-model}
+  - [ ] Evidence beside a draft, a group taking a draft as its own rules, and one sentence drafting changes across several laws (needs a grouping of proposals)
 - [x] Change a rule, starting from where a person lives: the place, the rule, who decides, the official ways open to them (`/change`) {#change-a-rule}
 - [x] My places: what is new where a person lives and in the places they follow, kept in their browser (`/my-places`) {#my-places}
 - [x] The ways and letters that were missing for Estonia, Liechtenstein, the Canton of Zürich, the Confederation and Vladikavkaz {#more-ways}
@@ -103,6 +111,15 @@ authority that decides, and the record says so.
 - [x] One sentence, one press: twelve matters where the finished message goes from the person's own mail, with no office's system needed {#say-it-once}
 - [x] Six buttons in every town, the same things behind them, each with who does it there {#six-doors}
 - [x] Where nobody is found, a person says they need it or offers it {#say-what-you-need}
+- [x] The Ask button on a town's pages knows the town's authorities {#assistant-knows-the-town}
+- [x] Two towns side by side, with residents' cost and waiting time, answered by the assistant too {#compare-towns}
+- [x] Do it elsewhere: what a move to another jurisdiction changes and what stays {#elsewhere}
+- [x] Move it to Delaware: the steps, the certificate written on the device, the way back and which way Delaware is moving {#move-to-delaware}
+- [x] Who is moving where: moves between US states from the IRS since 1991, on California's page and in the assistant {#moves-us-states}
+- [x] Dated political and tax events beside California's moves, chosen by a stated rule {#moves-events}
+- [x] Moves as part of the places engine: a `flows` table, importer, read layer, a moves page for every place with flows and the assistant's `who_moves` for any of them {#moves-engine}
+- [x] San Francisco, with California and the United States: a new place is content, not code {#san-francisco}
+- [ ] A person's situation (status, work, age, money), kept on their device, shapes what they are shown {#my-situation}
 - [ ] Show what a town needs most to those who could provide it, and tell the people who asked when somebody does {#needs-met}
 - [x] On a phone Solon is an app: a bar at the thumb, a way back, one screen for one thing, and a place on the home screen {#phone-app}
 - [ ] The same app in the App Store and on Google Play: a shell around these screens, with a message when an answer is due and the file readable without a connection {#phone-stores}
@@ -120,6 +137,10 @@ authority that decides, and the record says so.
 - [ ] The law found by meaning, not only by its words, so an everyday sentence reaches the article that settles it in any canton. Decided by a measurement: a set of everyday questions, each with the article that settles it, run against today's search; built if more than one in ten misses. It needs that question set, one reading of every provision by an open embedding model, and an index in the database Solon already has. No model has to be trained. Work and money for it can be given at Solon's OrangeCat project {#law-by-meaning}
 - [ ] The canton's own online services beside the city's
 - [ ] How each office performs: how long it really takes, from what people report and what the offices publish
+- [x] One hierarchy of places: a government's level and the government above it are read from its place, a union's members from one list the law reads too, and a check fails on a second copy (design: `docs/design/2026-12-one-graph.md`) {#one-graph}
+- [ ] Unions as places with dated, sourced memberships, and a commune's canton read from Places instead of written in the law's list {#one-graph-next}
+- [x] Who decides here: the bodies of a place in one shape (kind, its own name, its website, its members' page, where it publishes), hung off the place, on the place's page and its law page; routes link the bodies they name; South Ossetia and Liechtenstein to begin with (design: `docs/design/2026-12-bodies.md`) {#bodies}
+- [ ] Bodies next: the members of a body as data with the hand-over of a proposal and the recorded answer (needs a table), a country's ministries under its government, Switzerland and the Canton of Zürich {#bodies-next}
 
 ### Contested law: one place, two sets of law, side by side {#contested}
 
