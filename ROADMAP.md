@@ -811,7 +811,10 @@ the other languages show the English.
 Built: pensioners, the average pension and hospital beds for the territory; population, births,
 deaths, net migration and pensioners for the city of Tskhinval and the four districts, on measures
 of their own; and what the office reports within the year (January to March, to June, to September,
-2024 to 2026), shown beside the yearly series and never in it.
+2024 to 2026), shown beside the yearly series and never in it, each figure opening the compendium
+it was printed in. Two more measures the office lacks are recorded as gaps, with who publishes them,
+a proposal and the office to ask: pensions by the reason they are paid (Georgia publishes it) and
+how far hospitals are used (Germany does).
 
 Open: education, the rest of health (20 pages), agriculture, industry, trade, prices of single
 goods, the census of 2015 by nationality, and the other tables by district. Next, when someone
