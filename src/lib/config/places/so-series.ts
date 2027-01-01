@@ -12,13 +12,18 @@
  * Where the summary table and a section's table differ (registered unemployed 2022: 1903 and
  * 1902), the section's table is taken, because it names where its figures come from.
  */
+import { bodySite } from "@/lib/config/bodies";
+import type { PartYearPeriod } from "@/lib/config/statistics/part-year";
+
+/** The office's own site, read from the office's body; every file and post below is on it. */
+const OFFICE_SITE = bodySite("rso.statistics");
+
 const PLACE = { scheme: "wikidata", column: "place" } as const;
 
 /** The compendium for 2025, as the office's site serves it. */
-export const SO_COMPENDIUM =
-  "https://ugosstat.ru/wp-content/uploads/2026/06/spravochnik-za-2025-g.pdf";
+export const SO_COMPENDIUM = `${OFFICE_SITE}/wp-content/uploads/2026/06/spravochnik-za-2025-g.pdf`;
 /** The post that announces it, a page for people. */
-export const SO_COMPENDIUM_POST = "https://ugosstat.ru/statisticheskij-sbornik-za-2025-god/";
+export const SO_COMPENDIUM_POST = `${OFFICE_SITE}/statisticheskij-sbornik-za-2025-god/`;
 
 /** Thousand roubles as printed, held in millions. */
 const THOUSANDS = 1000;
@@ -161,23 +166,55 @@ export const SO_DISTRICT_SERIES = {
  * - January to September 2025 (98 pages, sha256 067c9c7a…df37): 2025 and 2024.
  */
 export const SO_PART_YEAR_COMPENDIA = {
-  jan_mar: "https://ugosstat.ru/wp-content/uploads/2026/06/spravochnik-yanv-mart-2026.pdf",
-  jan_mar_before: "https://ugosstat.ru/wp-content/uploads/2025/12/spravochnik-yanv-mart-2025.pdf",
-  jan_jun: "https://ugosstat.ru/wp-content/uploads/2025/12/spravochnik-yanv-iyun-2025.pdf",
-  jan_sep: "https://ugosstat.ru/wp-content/uploads/2025/12/spravochnik-yanv-sent-2025.pdf",
+  jan_mar: `${OFFICE_SITE}/wp-content/uploads/2026/06/spravochnik-yanv-mart-2026.pdf`,
+  jan_mar_before: `${OFFICE_SITE}/wp-content/uploads/2025/12/spravochnik-yanv-mart-2025.pdf`,
+  jan_jun: `${OFFICE_SITE}/wp-content/uploads/2025/12/spravochnik-yanv-iyun-2025.pdf`,
+  jan_sep: `${OFFICE_SITE}/wp-content/uploads/2025/12/spravochnik-yanv-sent-2025.pdf`,
 } as const;
 /** The post that announces the newest of them, a page for people. */
-export const SO_PART_YEAR_POST =
-  "https://ugosstat.ru/statisticheskij-sbornik-za-yanvar-mart-2026-goda/";
+export const SO_PART_YEAR_POST = `${OFFICE_SITE}/statisticheskij-sbornik-za-yanvar-mart-2026-goda/`;
 
-/** Each measure's table and page in the compendium for January to March 2026. */
+/**
+ * Each measure's table and its page in every compendium: the two for January to March are laid out
+ * alike, the other two are not. Where a compendium's summary and its section's table differ
+ * (people employed on 1 October 2025: 21,100 and 21,000), the section's table is taken, as above;
+ * its branches add up to it.
+ */
+const partYear = (
+  metric: string,
+  column: string,
+  table: string,
+  janMar: number,
+  janJun: number,
+  janSep: number,
+) => ({
+  metric,
+  column,
+  table,
+  pages: { jan_mar: janMar, jan_mar_before: janMar, jan_jun: janJun, jan_sep: janSep },
+});
 const PART_YEAR_SERIES = [
-  { metric: "population.births", column: "live_births", table: "1.1", page: 15 },
-  { metric: "population.deaths", column: "deaths", table: "1.1", page: 15 },
-  { metric: "population.net_migration", column: "net_migration", table: "1.2", page: 16 },
-  { metric: "crime.registered_offences", column: "registered_crimes", table: "3.1", page: 20 },
-  { metric: "work.employed", column: "employed", table: "2.1", page: 17 },
-  { metric: "work.mean_wage_rub", column: "mean_monthly_wage_rub", table: "2.3", page: 18 },
+  partYear("population.births", "live_births", "1.1", 15, 15, 16),
+  partYear("population.deaths", "deaths", "1.1", 15, 15, 16),
+  partYear("population.net_migration", "net_migration", "1.2", 16, 16, 17),
+  partYear("crime.registered_offences", "registered_crimes", "3.1", 20, 19, 22),
+  partYear("work.employed", "employed", "2.1", 17, 17, 18),
+  partYear("work.mean_wage_rub", "mean_monthly_wage_rub", "2.3", 18, 18, 19),
+];
+
+/** Which compendium each row of the file was read in. */
+const PART_YEAR_READ_IN: readonly {
+  variant: PartYearPeriod;
+  year: number;
+  compendium: keyof typeof SO_PART_YEAR_COMPENDIA;
+}[] = [
+  { variant: "jan_mar", year: 2026, compendium: "jan_mar" },
+  { variant: "jan_mar", year: 2025, compendium: "jan_mar" },
+  { variant: "jan_mar", year: 2024, compendium: "jan_mar_before" },
+  { variant: "jan_jun", year: 2025, compendium: "jan_jun" },
+  { variant: "jan_jun", year: 2024, compendium: "jan_jun" },
+  { variant: "jan_sep", year: 2025, compendium: "jan_sep" },
+  { variant: "jan_sep", year: 2024, compendium: "jan_sep" },
 ];
 
 export const SO_PART_YEAR_SERIES_KEY = "so-statistics-office-part-year";
@@ -195,7 +232,15 @@ export const SO_PART_YEAR_SERIES = {
   pages: Object.fromEntries(
     PART_YEAR_SERIES.map((s) => [
       s.metric,
-      { code: `table ${s.table}`, page: `${SO_PART_YEAR_COMPENDIA.jan_mar}#page=${s.page}` },
+      {
+        code: `table ${s.table}`,
+        page: `${SO_PART_YEAR_COMPENDIA.jan_mar}#page=${s.pages.jan_mar}`,
+        readings: PART_YEAR_READ_IN.map(({ variant, year, compendium }) => ({
+          variant,
+          year,
+          page: `${SO_PART_YEAR_COMPENDIA[compendium]}#page=${s.pages[compendium]}`,
+        })),
+      },
     ]),
   ),
 };

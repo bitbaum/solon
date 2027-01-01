@@ -7,6 +7,7 @@
  * another publisher says about the same quantity stands beside it under that publisher's name.
  * Written in English and in Russian, the language the office publishes in.
  */
+import { bodyPublisher } from "@/lib/config/bodies";
 import { SO_BUDGET_2023_LAW } from "@/lib/config/budgets/documents/south-ossetia";
 import {
   SO_COMPENDIUM,
@@ -90,15 +91,17 @@ const UN_ON_ACCESS = {
 
 /** The plan the Parliament voted for the same year, beside the office's outturn. */
 const PARLIAMENT_BUDGET_2025 = {
-  publisher: "Parliament of the Republic of South Ossetia",
+  publisher: bodyPublisher("rso.parliament"),
   says: {
     en: "The law on the State Budget for 2025, as the Parliament amended it on 14 November 2025, planned revenue of 9,262,286.38 thousand roubles, of it 7,319,686.80 in financial aid from the Russian Federation. That is the plan; the series here is what the statistics office reports as received.",
     ru: "Закон о Государственном бюджете на 2025 год в редакции, принятой Парламентом 14 ноября 2025 года, предусматривал доходы в сумме 9 262 286,38 тыс. рублей, из них 7 319 686,80 — финансовая помощь Российской Федерации. Это план; ряд здесь — фактические поступления по данным статистического управления.",
   },
   evidence: [
     {
-      publisher:
-        "Parliament of the Republic of South Ossetia: Law on amendments to the State Budget for 2025 (14 November 2025)",
+      publisher: bodyPublisher(
+        "rso.parliament",
+        "Law on amendments to the State Budget for 2025 (14 November 2025)",
+      ),
       url: "https://parliamentrso.org/node/5378",
       read: READ,
       expect: [
@@ -480,8 +483,8 @@ export const SO_SERIES_NOTES = [
       ru: "Из сборников, которые Управление государственной статистики публикует в течение года: за январь–март, январь–июнь и январь–сентябрь. В каждом счёт ведётся с 1 января до конца периода, а рядом напечатан тот же период предыдущего года. Родившиеся, умершие, миграционный прирост и зарегистрированные преступления — число с начала года; занятые — на конец периода; заработная плата — среднемесячная за период.",
     },
     reliability: {
-      en: "A part of a year is not a year: it cannot be set beside a yearly figure, only beside the same period of another year. The compendia's own title pages are marked “Для служебного пользования” (for official use); the office posts them on its public site. The parts do not lead up to the year's figure for births: 101 are printed for January to September 2025 and 308 for the whole of 2025, a count the yearly table's note takes from the Ministry of Health. Figures for a period are not revised here when a later compendium prints another. The administering authorities' own account; no outside review of it was found.",
-      ru: "Часть года — не год: её нельзя сопоставлять с годовым числом, только с тем же периодом другого года. На титульных листах самих сборников стоит пометка «Для служебного пользования»; Управление размещает их на своём общедоступном сайте. По рождениям части года не складываются в годовое число: за январь–сентябрь 2025 года напечатано 101, а за весь 2025 год — 308, причём в примечании к годовой таблице это число взято у Министерства здравоохранения. Число за период здесь не пересматривается, если в более позднем сборнике напечатано другое. Это собственные данные управляющих властей; внешней проверки не найдено.",
+      en: "A part of a year is not a year: it cannot be set beside a yearly figure, only beside the same period of another year. The compendia's own title pages are marked “Для служебного пользования” (for official use); the office posts them on its public site. The parts do not lead up to the year's figure for births: 101 are printed for January to September 2025 and 308 for the whole of 2025, a count the yearly table's note takes from the Ministry of Health. For people employed on 1 October 2025 the summary table prints 21,100 and table 2.1 prints 21,000, which its branches add up to; the second is held. Figures for a period are not revised here when a later compendium prints another. The administering authorities' own account; no outside review of it was found.",
+      ru: "Часть года — не год: её нельзя сопоставлять с годовым числом, только с тем же периодом другого года. На титульных листах самих сборников стоит пометка «Для служебного пользования»; Управление размещает их на своём общедоступном сайте. По рождениям части года не складываются в годовое число: за январь–сентябрь 2025 года напечатано 101, а за весь 2025 год — 308, причём в примечании к годовой таблице это число взято у Министерства здравоохранения. По числу занятых на 1 октября 2025 года в сводной таблице напечатано 21 100, а в таблице 2.1 — 21 000, и её отрасли в сумме дают это число; здесь взято второе. Число за период здесь не пересматривается, если в более позднем сборнике напечатано другое. Это собственные данные управляющих властей; внешней проверки не найдено.",
     },
     evidence: [
       partYearCompendium(

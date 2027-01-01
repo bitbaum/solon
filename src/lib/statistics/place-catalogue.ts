@@ -196,12 +196,15 @@ export async function loadPlaceCatalogue(
   const partYearOf = (metric: Metric, code: string | null): PartYearReading[] =>
     parts
       .filter((p) => p.metric_key === metric.key)
-      .map((p) => ({
-        period: p.variant,
-        year: Number(p.valid_from.slice(0, 4)),
-        value: Number(p.value),
-        page: figureSource(config, metric, p.source_key, code).page,
-      }))
+      .map((p) => {
+        const reading = { variant: p.variant, year: Number(p.valid_from.slice(0, 4)) };
+        return {
+          period: p.variant,
+          year: reading.year,
+          value: Number(p.value),
+          page: figureSource(config, metric, p.source_key, code, reading).page,
+        };
+      })
       .sort((a, b) => b.year - a.year || periods.indexOf(b.period) - periods.indexOf(a.period));
   const held = rows.map((r): HeldSeries => {
     const metric = metrics.get(r.metric_key)!;

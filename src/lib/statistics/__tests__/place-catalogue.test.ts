@@ -35,13 +35,21 @@ const LI = { scheme: "iso_3166_1", value: "LI" } as const;
 const SOUTH_OSSETIA = { scheme: "wikidata", value: "Q23427" } as const;
 const NOWHERE = { scheme: "wikidata", value: "Q999999999" } as const;
 /** The districts of South Ossetia's own division, by their Wikidata items, as its pack's file names them. */
-const DISTRICTS = {
-  tskhinvalCity: "Q79863",
-  tskhinvalDistrict: "Q12870952",
-  dzau: "Q2995277",
-  znaur: "Q1815665",
-  leningor: "Q1472064",
-} as const;
+/** The city and the districts as the shared hierarchy of places holds them: the units part of it. */
+const UNITS = (
+  JSON.parse(
+    readFileSync(
+      join(
+        process.cwd(),
+        PLACES_REPO_FILES.find((f) => f.source === "so-constitution-units")!.file,
+      ),
+      "utf8",
+    ),
+  ) as { relations: { from: { value: string }; to: { value: string }; relation: string }[] }
+).relations
+  .filter((r) => r.relation === "part_of" && r.to.value === SOUTH_OSSETIA.value)
+  .map((r) => r.from.value);
+const DZAU = "Q2995277";
 
 describe("a place's address", () => {
   it("is the same for a country with an ISO code and one without, and reads back", () => {
@@ -133,7 +141,7 @@ describe("what a place's page lists", () => {
       ...SOUTH_OSSETIA,
       sourceId: source,
     });
-    for (const [i, value] of Object.values(DISTRICTS).entries()) {
+    for (const [i, value] of UNITS.entries()) {
       const id = randomUUID();
       await db.insert(placesSchema.jurisdictions).values({
         id,
@@ -254,8 +262,22 @@ describe("what a place's page lists", () => {
       [2024, "jan_jun", 71],
       [2024, "jan_mar", 32],
     ]);
+    // Each opens the compendium it was printed in, not the newest one.
+    expect(births.partYear.map((p) => p.page.split("/").at(-1))).toEqual([
+      "spravochnik-yanv-mart-2026.pdf#page=15",
+      "spravochnik-yanv-sent-2025.pdf#page=16",
+      "spravochnik-yanv-iyun-2025.pdf#page=15",
+      "spravochnik-yanv-mart-2026.pdf#page=15",
+      "spravochnik-yanv-sent-2025.pdf#page=16",
+      "spravochnik-yanv-iyun-2025.pdf#page=15",
+      "spravochnik-yanv-mart-2025.pdf#page=15",
+    ]);
+    // Table 2.1, not the summary's 21,100: its branches add up to it.
+    const employed = series.find((s) => s.metric.key === "work.employed")!;
+    expect(employed.partYear.find((p) => p.year === 2025 && p.period === "jan_sep")!.value).toBe(
+      21000,
+    );
     for (const p of births.partYear) {
-      expect(p.page).toMatch(/^https:\/\/ugosstat\.ru\/.+yanv-mart-2026\.pdf#page=\d+$/);
       expect(PART_YEAR_PERIODS.map((x) => x.key)).toContain(p.period);
     }
     const stated = Object.keys(
@@ -266,6 +288,13 @@ describe("what a place's page lists", () => {
     }
     // A series of whole years reads no part of a year as its latest value.
     expect(series.find((s) => s.metric.key === "work.employed")!.value).toBe(21037);
+  });
+
+  it("names in each districts' row a unit the shared hierarchy holds, and leaves none out", () => {
+    const file = PLACES_REPO_FILES.find((f) => f.source === SO_DISTRICT_SERIES_KEY)!.file;
+    const rows = readFileSync(join(process.cwd(), file), "utf8").trim().split("\n").slice(1);
+    expect(UNITS).toHaveLength(5);
+    expect(new Set(rows.map((r) => r.split(",")[0]))).toEqual(new Set(UNITS));
   });
 
   it("lists a district on measures of its own, each with its notes and what the file leaves empty", async () => {
@@ -281,7 +310,7 @@ describe("what a place's page lists", () => {
         scheme: "wikidata",
         value,
       }))!.themes.flatMap((t) => t.series);
-    const dzau = await of(DISTRICTS.dzau);
+    const dzau = await of(DZAU);
     expect(dzau.map((s) => s.metric.key).sort()).toEqual(
       Object.keys(
         placesConfig.sources.find((s) => s.key === SO_DISTRICT_SERIES_KEY)!.pages!,
@@ -306,7 +335,7 @@ describe("what a place's page lists", () => {
     // The five units add up to what the office prints for the whole territory.
     let people = 0;
     let pensioners = 0;
-    for (const id of Object.values(DISTRICTS)) {
+    for (const id of UNITS) {
       const unit = await of(id);
       people += unit.find((s) => s.metric.key === "population.unit.residents")!.value;
       pensioners += unit.find((s) => s.metric.key === "income.unit.pensioners")!.value;

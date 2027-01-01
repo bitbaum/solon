@@ -47,14 +47,20 @@ export function figureSource(
   metric: Metric,
   sourceKey: string,
   placeCode: string | null,
+  /** A figure the publisher prints in a document of its own (`pages.readings`): which one. */
+  reading?: { variant: string; year: number },
 ): { publisher: string; page: string } {
   const source = findSource(config, sourceKey);
   const series = metric.statistic?.series;
   if (series && (!source || source.adapter === series.read)) {
     return { publisher: series.publisher, page: seriesPageFor(metric, placeCode) };
   }
+  const own = source?.pages?.[metric.key];
+  const printed = own?.readings?.find(
+    (r) => r.variant === reading?.variant && r.year === reading.year,
+  );
   return {
     publisher: source?.publisher ?? sourceKey,
-    page: source?.pages?.[metric.key]?.page ?? source?.homepage ?? "",
+    page: printed?.page ?? own?.page ?? source?.homepage ?? "",
   };
 }
