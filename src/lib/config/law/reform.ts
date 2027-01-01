@@ -8,6 +8,7 @@
  * line here comes from memory: each names the page it was read on, or the
  * document of this repository that already cites it.
  */
+import { bodyPublisher } from "@/lib/config/bodies";
 import type { TaskText } from "@/lib/config/services/types";
 import { PARLIAMENTRSO, PRESIDENTRUO } from "./index";
 
@@ -56,8 +57,10 @@ export const OUTSIDE_DEPENDENCIES: Readonly<Record<string, readonly OutsideDepen
       },
       sources: [
         {
-          title:
-            "Parliament of the Republic of South Ossetia: Law on the execution of the State Budget for 2023, with Appendix 1",
+          title: bodyPublisher(
+            "rso.parliament",
+            "Law on the execution of the State Budget for 2023, with Appendix 1",
+          ),
           url: "https://parliamentrso.org/node/4876",
           readOn: "2026-11-10",
         },
@@ -119,12 +122,12 @@ export const STANDING_OBSTACLES: Readonly<Record<string, readonly StandingObstac
       },
       sources: [
         {
-          title: "Parliament of the Republic of South Ossetia: legislation",
+          title: bodyPublisher("rso.parliament", "legislation"),
           url: PARLIAMENTRSO.homepage,
           readOn: "2026-11-10",
         },
         {
-          title: "President of the Republic of South Ossetia: documents",
+          title: bodyPublisher("rso.president", "documents"),
           url: PRESIDENTRUO.homepage,
           readOn: "2026-11-10",
         },

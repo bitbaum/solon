@@ -11,6 +11,7 @@
  * never a blank. The topics are the same for every place, so every comparison
  * has one shape.
  */
+import { bodyPublisher, bodySite } from "@/lib/config/bodies";
 import { defineContests, defineContestTopics } from "@/lib/places/contested";
 import { LEVANT_CONTESTS } from "./contests/levant";
 
@@ -159,8 +160,10 @@ export const CONTEST_TOPICS = defineContestTopics([
 const READ = "2026-11-10";
 
 const SO_CONSTITUTION = {
-  publisher:
-    "Parliament of the Republic of South Ossetia: the Constitution of the Republic of South Ossetia, as read",
+  publisher: bodyPublisher(
+    "rso.parliament",
+    "the Constitution of the Republic of South Ossetia, as read",
+  ),
   url: "https://parliamentrso.org/node/3567",
   read: READ,
   expect: [
@@ -203,8 +206,10 @@ const GE_CONSTITUTION = {
 };
 
 const SO_TAX_CODE_PAGE = {
-  publisher:
-    "Parliament of the Republic of South Ossetia: the page for the Tax Code of the Republic of South Ossetia, Part Two, as read",
+  publisher: bodyPublisher(
+    "rso.parliament",
+    "the page for the Tax Code of the Republic of South Ossetia, Part Two, as read",
+  ),
   url: "https://parliamentrso.org/node/5469",
   read: READ,
   expect: ["Налоговый кодекс Республики Южная Осетия. Часть вторая", "Текст кодекса скачать тут"],
@@ -218,8 +223,10 @@ const SO_TAX_CODE_PAGE = {
  * it. The weekly check cannot read a Word file, so it checks the page that links it.
  */
 const SO_TAX_CODE_FILE = {
-  publisher:
-    "Parliament of the Republic of South Ossetia: the Tax Code of the Republic of South Ossetia, Part Two, the Word file the page links, as read",
+  publisher: bodyPublisher(
+    "rso.parliament",
+    "the Tax Code of the Republic of South Ossetia, Part Two, the Word file the page links, as read",
+  ),
   url: "https://parliamentrso.org/sites/default/files/sites/default/files/source_images/nalogovyy_kodeks_respubliki_yuzhnaya_osetiya_ch.2_ispr_parl_0.doc",
   read: READ,
   unchecked: true as const,
@@ -707,15 +714,19 @@ const taxService = (tax: string, path: string, expect: string[]) => ({
   expect,
 });
 const TREATY_2015 = (expect: string[]) => ({
-  publisher:
-    "President of the Republic of South Ossetia: the Treaty between the Republic of South Ossetia and the Russian Federation on alliance and integration, signed in Moscow on 18 March 2015, as read",
+  publisher: bodyPublisher(
+    "rso.president",
+    "the Treaty between the Republic of South Ossetia and the Russian Federation on alliance and integration, signed in Moscow on 18 March 2015, as read",
+  ),
   url: "https://presidentruo.org/dogovor-mezhdu-respublikoj-yuzhnaya-osetiya-i-rossijskoj-federaciej/",
   read: READ_SCENARIO,
   expect,
 });
 const REFERENDUM_DECREE_2022 = {
-  publisher:
-    "President of the Republic of South Ossetia: the Decree “On calling a referendum of the Republic of South Ossetia” of 13 May 2022, as read",
+  publisher: bodyPublisher(
+    "rso.president",
+    "the Decree “On calling a referendum of the Republic of South Ossetia” of 13 May 2022, as read",
+  ),
   url: "https://presidentruo.org/ukaz-o-naznachenii-referenduma-respubliki-yuzhnaya-osetiya-2/",
   read: READ_SCENARIO,
   expect: [
@@ -724,8 +735,8 @@ const REFERENDUM_DECREE_2022 = {
   ],
 };
 const PRESIDENT_2022 = (what: string, path: string, expect: string[]) => ({
-  publisher: `President of the Republic of South Ossetia: ${what}, as read`,
-  url: `https://presidentruo.org/${path}/`,
+  publisher: bodyPublisher("rso.president", `${what}, as read`),
+  url: `${bodySite("rso.president")}/${path}/`,
   read: "2026-12-31",
   expect,
 });

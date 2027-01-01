@@ -8,6 +8,7 @@ import {
   bodiesOfKinds,
   bodiesOfPlace,
   bodyName,
+  bodyPublisher,
   bodySite,
   type BodyLink,
   type PlaceBody,
@@ -130,6 +131,27 @@ describe("the bodies of a place", () => {
       expect(typedIn, url).toHaveLength(1);
     }
   });
+
+  it("name a publisher through the body: no configuration types a body's name as one again", () => {
+    // The law readers' own rows are where two of the names are stated, and the bodies read them.
+    const owners = ["src/lib/config/law/index.ts", "src/lib/config/bodies/"];
+    const names = PLACE_BODIES.flatMap((b) => Object.values(b.name));
+    const typed = sourceFiles("src/lib/config")
+      .filter((path) => !owners.some((o) => path.startsWith(o)))
+      .flatMap((path) => {
+        const text = readFileSync(path, "utf8");
+        return names
+          .filter((n) =>
+            ['"', "`"].some((q) =>
+              ["publisher", "title"].some((f) =>
+                new RegExp(`\\b${f}:\\s*${q}${n}[:;"\`]`).test(text),
+              ),
+            ),
+          )
+          .map((n) => `${path}: ${n}`);
+      });
+    expect(typed).toEqual([]);
+  });
 });
 
 describe("asking for a place's bodies", () => {
@@ -173,6 +195,15 @@ describe("asking for a place's bodies", () => {
     const body = PLACE_BODIES[0]!;
     expect(bodySite(body.key)).toBe(body.website.url);
     expect(() => bodySite("no-such-body")).toThrow();
+  });
+
+  it("names a body as the publisher of a text, in English or its own language", () => {
+    const body = PLACE_BODIES.find((b) => b.language !== "en")!;
+    expect(bodyPublisher(body.key)).toBe(body.name.en);
+    expect(bodyPublisher(body.key, "a law")).toBe(`${body.name.en}: a law`);
+    expect(bodyPublisher(body.key, undefined, body.language)).toBe(body.name[body.language]);
+    expect(() => bodyPublisher(body.key, undefined, "xx")).toThrow(/no name/);
+    expect(() => bodyPublisher("no-such-body")).toThrow();
   });
 });
 
