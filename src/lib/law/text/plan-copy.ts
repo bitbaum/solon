@@ -9,6 +9,7 @@
  * edition, and storing it would show a reader a law that no longer applies.
  */
 import { WHOLE_ACT, type Provision } from "./fedlex";
+import { headingNumber, opensProvision, romanValue } from "./headings";
 import { blockText } from "./html-text";
 
 /** The REST address that serves a Wikisource page's rendered HTML. */
@@ -142,17 +143,6 @@ const CJK_ARTICLE = /^第([0-9０-９]+|[〇一二三四五六七八九十百千
 const CHAPTER =
   /^(Глава|Розділ|Раздел|Раздзел|Chapter|Chapitre|Titre|Title|Kapitel|Abschnitt|Titolo|Capitolo|Título|Capítulo|Rozdział|Hlava|Poglavlje|Glava|Fejezet|Bölüm|Bab|თავი|Գլուխ)\s+([IVXLCDM\d]+)\b/iu;
 
-const ROMAN: Record<string, number> = { I: 1, V: 5, X: 10, L: 50, C: 100 };
-function romanValue(text: string): number | null {
-  if (!/^[IVXLC]+$/i.test(text)) return null;
-  let total = 0;
-  const digits = text
-    .toUpperCase()
-    .split("")
-    .map((c) => ROMAN[c]!);
-  digits.forEach((d, i) => (total += d < (digits[i + 1] ?? 0) ? -d : d));
-  return total;
-}
 const KANJI: Record<string, number> = {
   〇: 0,
   一: 1,
@@ -188,6 +178,19 @@ function articleNumber(raw: string): string {
   return arabic.replace(/[.-]/g, "_");
 }
 
+/**
+ * Whether a line that begins like an article is a sentence about another act's ("Статья 259
+ * Уголовно-процессуального кодекса … не применяется."). Copies come in many layouts, and some
+ * print an article's first sentence on its heading line, so besides the shared judgement
+ * (headings.ts) the line must end like a sentence and its number be out of the count.
+ */
+function namesAnotherAct(line: string, match: RegExpExecArray, previous: number): boolean {
+  const rest = line.slice(match[0].length);
+  const number = headingNumber(match[1] ?? match[2] ?? "");
+  if (previous === 0 || number === null || number === 1 || !/[.;]$/.test(rest)) return false;
+  return !opensProvision({ number, stopped: !/^\s+[\p{L}«"(]/u.test(rest), words: rest }, previous);
+}
+
 /** A copy's text cut into its articles, chapters as headings between them. */
 export function cutArticles(text: string): Provision[] {
   const lines = text
@@ -208,9 +211,11 @@ export function cutArticles(text: string): Provision[] {
     if (current && current.text.trim()) out.push(current);
     current = null;
   };
+  let previous = 0;
   for (const line of lines) {
     const western = line.replace(/[٠-٩]/g, (d) => String(d.charCodeAt(0) - 0x0660));
-    const article = ARTICLE.exec(western) ?? (primary ? null : SECONDARY.exec(western));
+    const named = ARTICLE.exec(western) ?? (primary ? null : SECONDARY.exec(western));
+    const article = named && !namesAnotherAct(western, named, previous) ? named : null;
     const cjk = article ? null : CJK_ARTICLE.exec(line);
     const chapter = article || cjk ? null : CHAPTER.exec(line);
     if (article || cjk) {
@@ -229,6 +234,7 @@ export function cutArticles(text: string): Provision[] {
       const number = cjk
         ? String(kanjiValue(cjk[1]!))
         : articleNumber((article![1] ?? article![2])!);
+      previous = parseInt(number, 10) || previous;
       current = { path: unique(`art_${number}`), heading: line, text: line };
     } else if (chapter) {
       flush();

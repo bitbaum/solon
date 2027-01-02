@@ -16,6 +16,13 @@ one to read for the detail. Fixes get the same weight as features.
   deaths and moves give 16,525 more people, its population 5,183. Two more missing measures are listed with a
   proposal: what pupils have learned, and what each district produces. {#so-statistics-more}
 
+### Fixed
+
+- **Articles that were not articles:** seven South Ossetian laws showed a sentence about another act's article or
+  chapter ("Chapter 42 of the Criminal Procedure Code does not apply") as an article or chapter of their own. The
+  reader now tells the two apart, for every publisher read by headings; the laws already held are corrected the next
+  time their texts are cut again. {#contested-codes-recut}
+
 ## 2026-12-31
 
 ### Added
