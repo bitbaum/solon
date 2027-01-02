@@ -808,20 +808,24 @@ the other languages show the English.
 
 ### More of South Ossetia's statistics {#so-statistics-more}
 
-Built: pensioners, the average pension and hospital beds for the territory; population, births,
-deaths, net migration and pensioners for the city of Tskhinval and the four districts, on measures
-of their own; and what the office reports within the year (January to March, to June, to September,
-2024 to 2026), shown beside the yearly series and never in it, each figure opening the compendium
-it was printed in. Two more measures the office lacks are recorded as gaps, with who publishes them,
-a proposal and the office to ask: pensions by the reason they are paid (Georgia publishes it) and
-how far hospitals are used (Germany does).
+Built: 27 yearly series for the territory and 14 for the city of Tskhinval and the four districts,
+on measures of their own, from 2011 to 2025: population, births, deaths, moves, marriages, divorces,
+work, wages, pensions, housing, schooling (preschools to university), health, crime, GDP, the budget
+and cows. They are read by position from the nine yearly compendia on the office's site (2015 and
+2018 to 2025) with `pnpm run statistics:printed`, which any office that prints its figures can join
+(`src/lib/config/statistics/printed.ts`); each figure opens the book and page it was read on, and a
+figure its own table contradicts is left out and said. What the office reports within the year
+(January to March, to June, to September, 2024 to 2026) stands beside the yearly series and never
+in it. Recorded as gaps, each with who publishes it elsewhere, a proposal and the office to ask: what
+pensions are paid for, how far hospitals are used, what pupils have learned, and what each district
+produces.
 
-Open: education, the rest of health (20 pages), agriculture, industry, trade, prices of single
-goods, the census of 2015 by nationality, and the other tables by district. Next, when someone
-needs them: a reader that takes the tables from the PDF by position instead of a file kept by
-hand, so the years before 2021 (annual compendia from 2015) load as revisions; the districts'
-figures on pages of their own; the aid's share of revenue as a derived figure that names its
-inputs; the series on South Ossetia's place page as cards. Other publishers found and not yet
+Open: the rest of health (20 pages), agriculture beyond cows, industry, trade, prices of single
+goods, the census of 2015 by nationality, enterprises by district (printed as a table a year, not as
+a series). The site has no compendium for 2016 or 2017, so the districts' population is missing for
+those years and before 2015. Next, when someone needs them: the districts' figures on pages of their
+own; the aid's share of revenue as a derived figure that names its inputs; the series on South
+Ossetia's place page as cards. Other publishers found and not yet
 loaded as figures: the plan figures of each budget law (2025 and 2026 read, parliamentrso.org),
 the laws on the budget's execution for 2019 to 2022 as a series, the registered displaced persons
 Georgia's agencies and the United Nations report for all of Georgia (no figure for the territory

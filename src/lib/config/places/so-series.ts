@@ -1,19 +1,24 @@
 /**
  * South Ossetia's own series: which table of its State Statistics Office's yearly compendium
- * each national measure is copied from. The office publishes one PDF a year and no database, so
- * the figures are kept by hand in `data/places/south-ossetia/statistics-office.csv`, as printed
- * (money in thousand roubles), each column one row of one table. Every table was read in the
- * compendium for 2025 on 2026-12-28 (180 pages, sha256 9b5fd4e6…6dd2, served by the office's own
- * site); how each is counted, and what limits it, is in config/statistics/series-notes.ts.
+ * each national measure is read from. The office publishes one PDF a year and no database. Nine
+ * are on its site (2015 and 2018 to 2025), and together they print 2011 to 2025. The figures are
+ * in `data/places/south-ossetia/statistics-office.csv`, as printed (money in thousand roubles,
+ * housing in thousand square metres), each column one row of one table. The file is written by
+ * `pnpm run statistics:printed --write` from the books themselves
+ * (config/statistics/printed-so.ts), and the book and page of every figure are in
+ * `so-readings.json`; how each is counted, and what limits it, is in
+ * config/statistics/series-notes-so.ts.
  *
- * Two cells are left empty and reported at import. Net migration for 2021 is printed as -129
- * beside 768 arrivals and 129 departures, which do not give that balance. The registered
- * unemployed for 2024 are printed as "…": the table's own note says the ministry sent no figure.
- * Where the summary table and a section's table differ (registered unemployed 2022: 1903 and
- * 1902), the section's table is taken, because it names where its figures come from.
+ * A year is taken from the newest book that prints it. A cell is left empty, and reported at
+ * import, where no book prints a figure that holds: the aid received in 2020 is printed as
+ * 63,022,249 beside total revenue of 7,674,475; the housing stock of 2023 as 1,872 beside parts
+ * that add up to 1,972; the registered unemployed of 2024 as "…". The budget's table begins with
+ * 2013 and the housing table with 2012.
  */
 import { bodySite } from "@/lib/config/bodies";
 import type { PartYearPeriod } from "@/lib/config/statistics/part-year";
+import { SO_BOOKS } from "@/lib/config/statistics/printed-so";
+import READINGS from "./so-readings.json";
 
 /** The office's own site, read from the office's body; every file and post below is on it. */
 const OFFICE_SITE = bodySite("rso.statistics");
@@ -28,129 +33,149 @@ export const SO_COMPENDIUM_POST = `${OFFICE_SITE}/statisticheskij-sbornik-za-202
 /** Thousand roubles as printed, held in millions. */
 const THOUSANDS = 1000;
 
-const SERIES = [
-  // The summary table "at the end of the year"; table 1.1 gives the last figure as of 1 January 2026.
-  { metric: "population.on_31_december", column: "present_population", table: "1.1", page: 9 },
-  { metric: "population.births", column: "live_births", table: "1.7", page: 20 },
-  { metric: "population.deaths", column: "deaths", table: "1.7", page: 20 },
-  {
-    metric: "population.net_migration",
-    column: "net_migration",
-    table: "1.10",
-    page: 22,
-    mayBeBlank: true,
-  },
-  { metric: "work.employed", column: "employed", table: "2.1", page: 24 },
+interface PrintedColumn {
+  metric: string;
+  column: string;
+  /** Its table in the newest book; an older one may number it otherwise. */
+  table: string;
+  divideBy?: number;
+  /** Some year of it is printed nowhere, or only as a figure that does not hold. */
+  mayBeBlank?: boolean;
+}
+
+/** The pages a reader checks a file's figures on: every year's own, and the newest year's first. */
+const pagesOf = (columns: readonly PrintedColumn[], file: keyof typeof READINGS) => {
+  const held: Record<string, Record<string, number[]>> = READINGS[file];
+  return Object.fromEntries(
+    columns.map(({ metric, column, table }) => {
+      const readings = Object.entries(held[column]!).map(([year, [edition, page]]) => ({
+        year: Number(year),
+        page: `${SO_BOOKS.find((b) => b.year === edition)!.url}#page=${page}`,
+      }));
+      return [metric, { code: `table ${table}`, page: readings.at(-1)!.page, readings }];
+    }),
+  );
+};
+
+const optionsOf = (columns: readonly PrintedColumn[]) => ({
+  place: PLACE,
+  yearColumn: "year",
+  facts: columns.map(({ metric, column, divideBy, mayBeBlank }) => ({
+    metric,
+    column,
+    ...(divideBy ? { divideBy } : {}),
+    ...(mayBeBlank ? { mayBeBlank } : {}),
+  })),
+});
+
+const SERIES: readonly PrintedColumn[] = [
+  { metric: "population.on_31_december", column: "present_population", table: "1.1" },
+  { metric: "population.births", column: "live_births", table: "1.7" },
+  { metric: "population.deaths", column: "deaths", table: "1.7" },
+  { metric: "population.net_migration", column: "net_migration", table: "1.10" },
+  { metric: "population.marriages", column: "marriages", table: "1.7" },
+  { metric: "population.divorces", column: "divorces", table: "1.7" },
+  { metric: "work.employed", column: "employed", table: "2.1" },
   {
     metric: "work.registered_unemployed",
     column: "registered_unemployed",
     table: "2.4",
-    page: 25,
     mayBeBlank: true,
   },
-  { metric: "work.mean_wage_rub", column: "mean_monthly_wage_rub", table: "3.1", page: 28 },
-  {
-    metric: "economy.gdp_rub",
-    column: "gdp_thousand_rub",
-    table: "9",
-    page: 81,
-    divideBy: THOUSANDS,
-  },
+  { metric: "work.mean_wage_rub", column: "mean_monthly_wage_rub", table: "3.1" },
+  { metric: "income.pensioners", column: "pensioners", table: "3.2" },
+  { metric: "income.mean_pension_rub", column: "mean_monthly_pension_rub", table: "3.2" },
+  { metric: "housing.floor_space", column: "housing_thousand_m2", table: "3.3", mayBeBlank: true },
+  { metric: "education.preschool_children", column: "preschool_children", table: "4.1" },
+  { metric: "education.schools", column: "schools", table: "4.1" },
+  { metric: "education.pupils", column: "pupils", table: "4.1" },
+  { metric: "education.teachers", column: "teachers", table: "4.1" },
+  { metric: "education.school_leavers", column: "school_leavers", table: "4.1" },
+  { metric: "education.vocational_students", column: "vocational_students", table: "4.1" },
+  { metric: "education.university_students", column: "university_students", table: "4.4" },
+  { metric: "health.physicians", column: "physicians", table: "6.1" },
+  { metric: "health.hospital_beds", column: "hospital_beds", table: "6.1" },
+  { metric: "crime.registered_offences", column: "registered_crimes", table: "7.1" },
+  { metric: "economy.gdp_rub", column: "gdp_thousand_rub", table: "9", divideBy: THOUSANDS },
+  { metric: "agriculture.cows", column: "cows", table: "11.14" },
   {
     metric: "economy.government.revenue_rub",
     column: "budget_revenue_thousand_rub",
     table: "17.1",
-    page: 168,
     divideBy: THOUSANDS,
+    mayBeBlank: true,
   },
   {
     metric: "economy.government.aid_received_rub",
     column: "budget_aid_russia_thousand_rub",
     table: "17.1",
-    page: 169,
     divideBy: THOUSANDS,
+    mayBeBlank: true,
   },
   {
     metric: "economy.government.expenditure_rub",
     column: "budget_expenditure_thousand_rub",
     table: "17.1",
-    page: 169,
     divideBy: THOUSANDS,
-  },
-  { metric: "crime.registered_offences", column: "registered_crimes", table: "7.1", page: 74 },
-  { metric: "health.physicians", column: "physicians", table: "6.1", page: 56 },
-  { metric: "health.hospital_beds", column: "hospital_beds", table: "6.1", page: 56 },
-  { metric: "income.pensioners", column: "pensioners", table: "3.2", page: 29 },
-  {
-    metric: "income.mean_pension_rub",
-    column: "mean_monthly_pension_rub",
-    table: "3.2",
-    page: 29,
+    mayBeBlank: true,
   },
 ];
 
 export const SO_SERIES_KEY = "so-statistics-office";
 
-/** The source's options, and each measure's own page of the compendium for a reader. */
+/** The source's options, and each measure's own page of the book each year was read in. */
 export const SO_SERIES = {
-  options: {
-    place: PLACE,
-    yearColumn: "year",
-    facts: SERIES.map(({ metric, column, divideBy, mayBeBlank }) => ({
-      metric,
-      column,
-      ...(divideBy ? { divideBy } : {}),
-      ...(mayBeBlank ? { mayBeBlank } : {}),
-    })),
-  },
-  pages: Object.fromEntries(
-    SERIES.map((s) => [
-      s.metric,
-      { code: `table ${s.table}`, page: `${SO_COMPENDIUM}#page=${s.page}` },
-    ]),
-  ),
+  options: optionsOf(SERIES),
+  pages: pagesOf(SERIES, "statistics-office.csv"),
 };
 
 /**
- * The same compendium by district: the city of Tskhinval and the four districts, each named by
- * its Wikidata item, in `data/places/south-ossetia/statistics-office-districts.csv`. The office
+ * The same books by district: the city of Tskhinval and the four districts, each named by its
+ * Wikidata item, in `data/places/south-ossetia/statistics-office-districts.csv`. The office
  * prints the town of Kvaisa on a line of its own beside "Dzau district (without the town of
- * Kvaisa)" in tables 1.2 and 3.2; the district's figure in the file is the two lines added, and
- * the note on each series says so. Table 1.2 gives the districts' population for one day only
- * (1 January 2026), so the earlier years of that column are empty and reported at import.
+ * Kvaisa)" in tables 1.2 and 3.2, and until 2018 in table 3.3; the district's figure in the file
+ * is the two lines added, and the note on each series says so. Table 1.2 gives the districts'
+ * population for one day, the end of the book's year, so 2011 to 2014, 2016 and 2017, for which
+ * the site has no book, are empty and reported at import. Where the newest book's figures do not
+ * add up to the territory's and an older book prints the one that does, the older is taken.
  */
-const DISTRICT_SERIES = [
+const DISTRICT_SERIES: readonly PrintedColumn[] = [
+  { metric: "population.unit.residents", column: "residents", table: "1.2", mayBeBlank: true },
+  { metric: "population.unit.births", column: "live_births", table: "1.7" },
+  { metric: "population.unit.deaths", column: "deaths", table: "1.7" },
   {
-    metric: "population.unit.residents",
-    column: "residents",
-    table: "1.2",
-    page: 16,
+    metric: "population.unit.net_migration",
+    column: "net_migration",
+    table: "1.10",
     mayBeBlank: true,
   },
-  { metric: "population.unit.births", column: "live_births", table: "1.7", page: 20 },
-  { metric: "population.unit.deaths", column: "deaths", table: "1.7", page: 20 },
-  { metric: "population.unit.net_migration", column: "net_migration", table: "1.10", page: 22 },
-  { metric: "income.unit.pensioners", column: "pensioners", table: "3.2", page: 29 },
+  { metric: "population.unit.marriages", column: "marriages", table: "1.7" },
+  { metric: "population.unit.divorces", column: "divorces", table: "1.7" },
+  { metric: "income.unit.pensioners", column: "pensioners", table: "3.2", mayBeBlank: true },
+  {
+    metric: "housing.unit.floor_space",
+    column: "housing_thousand_m2",
+    table: "3.3",
+    mayBeBlank: true,
+  },
+  {
+    metric: "education.unit.preschool_children",
+    column: "preschool_children",
+    table: "4.2, 4.3",
+    mayBeBlank: true,
+  },
+  { metric: "education.unit.schools", column: "schools", table: "4.2, 4.3" },
+  { metric: "education.unit.pupils", column: "pupils", table: "4.2, 4.3" },
+  { metric: "education.unit.teachers", column: "teachers", table: "4.2, 4.3" },
+  { metric: "education.unit.school_leavers", column: "school_leavers", table: "4.2, 4.3" },
+  { metric: "agriculture.unit.cows", column: "cows", table: "11.14" },
 ];
 
 export const SO_DISTRICT_SERIES_KEY = "so-statistics-office-districts";
 
 export const SO_DISTRICT_SERIES = {
-  options: {
-    place: PLACE,
-    yearColumn: "year",
-    facts: DISTRICT_SERIES.map(({ metric, column, mayBeBlank }) => ({
-      metric,
-      column,
-      ...(mayBeBlank ? { mayBeBlank } : {}),
-    })),
-  },
-  pages: Object.fromEntries(
-    DISTRICT_SERIES.map((s) => [
-      s.metric,
-      { code: `table ${s.table}`, page: `${SO_COMPENDIUM}#page=${s.page}` },
-    ]),
-  ),
+  options: optionsOf(DISTRICT_SERIES),
+  pages: pagesOf(DISTRICT_SERIES, "statistics-office-districts.csv"),
 };
 
 /**

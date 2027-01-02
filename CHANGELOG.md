@@ -4,6 +4,18 @@ What changed for the people who use Solon, newest first. Every entry comes
 from a merged pull request in this repository; the number in brackets is the
 one to read for the detail. Fixes get the same weight as features.
 
+## 2027-01-02
+
+### Added
+
+- **South Ossetia's statistics from 2011, with education and the districts:** 27 yearly series for the territory and
+  14 for Tskhinval and the four districts, read from the nine yearly books on its statistics office's site. New are
+  marriages, divorces, housing, children in preschools, schools, pupils, teachers, school leavers, students and cows.
+  Each figure opens the book and page it was printed on. Where a printed figure contradicts its own table it is left
+  out and the note says so, and the notes say where the office's figures do not add up: from 2015 to 2025 its births,
+  deaths and moves give 16,525 more people, its population 5,183. Two more missing measures are listed with a
+  proposal: what pupils have learned, and what each district produces. {#so-statistics-more}
+
 ## 2026-12-31
 
 ### Added

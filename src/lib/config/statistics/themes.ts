@@ -24,7 +24,15 @@ export const STATISTIC_THEMES: readonly StatisticTheme[] = [
       it: "Popolazione, territorio ed economia",
       ru: "Население, территория и экономика",
     },
-    prefixes: ["population.", "geography.", "economy.gdp", "economy.unemployment", "trade."],
+    prefixes: [
+      "population.",
+      "geography.",
+      "housing.",
+      "economy.gdp",
+      "economy.unemployment",
+      "trade.",
+      "agriculture.",
+    ],
   },
   {
     key: "work",
@@ -36,6 +44,17 @@ export const STATISTIC_THEMES: readonly StatisticTheme[] = [
       ru: "Работа и доходы",
     },
     prefixes: ["work.", "income."],
+  },
+  {
+    key: "education",
+    label: {
+      en: "Education",
+      de: "Bildung",
+      fr: "Éducation",
+      it: "Istruzione",
+      ru: "Образование",
+    },
+    prefixes: ["education."],
   },
   {
     key: "health",

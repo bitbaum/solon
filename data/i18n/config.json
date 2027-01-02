@@ -7290,14 +7290,6 @@
     "ja": "国内で登録されたすべての乗用車のうち、電気だけで走る車の割合。ハイブリッド車は含まない。",
     "ko": "그 나라에 등록된 모든 승용차 가운데 전기만으로 달리는 차의 비율. 하이브리드는 포함하지 않는다."
   },
-  "State Statistics Office of the Republic of South Ossetia, Statistical compendium for 2025": {
-    "de": "Staatliches Statistikamt der Republik Südossetien, Statistisches Sammelwerk für 2025",
-    "fr": "Office national de statistique de la République d’Ossétie du Sud, Recueil statistique pour 2025",
-    "it": "Ufficio statale di statistica della Repubblica dell’Ossezia del Sud, Raccolta statistica per il 2025",
-    "zh": "南奥塞梯共和国国家统计局，《2025年统计汇编》",
-    "ja": "南オセチア共和国国家統計局『2025年統計集』",
-    "ko": "남오세티야 공화국 국가통계청, 2025년 통계집"
-  },
   "State Statistics Office of the Republic of South Ossetia": {
     "ru": "Управление государственной статистики Республики Южная Осетия",
     "de": "Staatliches Statistikamt der Republik Südossetien",
@@ -8347,5 +8339,168 @@
     "zh": "南奥塞梯部分引自其议会公布的宪法、税法典（第二部分）和2023年预算法。格鲁吉亚部分引自Constitute Project的宪法英文译本，税率引自普华永道（PwC）的摘要，该摘要并非法律：格鲁吉亚语正式文本载于matsne.gov.ge，该网站在查阅当天拒绝了Solon的读取程序，自2026年12月31日起可以读取。格鲁吉亚2023年国家预算读了两次：拨款额取自预算法，收入和支出额取自其财政部公布的报告，该报告不是法律。两者都在格鲁吉亚的预算页面上，并列有格鲁吉亚法律为该地区设立的管理局一行（2023年实付2,818.0千拉里）；该预算为该地区的其他支出没有单独列出。南奥塞梯的税法条文取自其议会公布的Word文件，Solon的副本重新读取后，每条引文即可打开其条文。尚未查阅：各自宪法交由下位法规定细节的法规（国籍、兵役）、双方以后年度的预算、格鲁吉亚议会关于2023年报告的文件、格鲁吉亚宪法和税法典的正式文本，以及双方法律对在对方管辖下形成的文件和财产如何规定。",
     "ja": "南オセチアについては、その憲法、税法典（第2部）、2023年予算法から、いずれもその議会が公表するとおりに引用しています。ジョージアについては、Constitute Projectによる憲法の英訳から引用し、税率はPwCの概要から引用していますが、これは法律そのものではありません。ジョージア語の正文はmatsne.gov.geにあり、読み込みを行った日にはSolonの読み取りを拒否しましたが、2026年12月31日からは応答しています。ジョージアの2023年国家予算は二通りに読んでいます。配分額は予算法から、収入と支出の額は財務省が公表する報告書からで、報告書は法律ではありません。どちらもジョージアの予算のページにあり、ジョージアの法律がこの地域について設けている行政府の行（2023年に2,818.0千ラリを支払い）も示しています。その予算がこの地域にほかにいくら支出しているかは、分けて示されていません。南オセチアの税の条文は、その議会が公表するWordファイルから切り出したもので、Solonの写しが読み直されると、各引用からその条文が開きます。まだ読んでいないもの：各憲法が詳細を委ねている法律（国籍、兵役）、各側の翌年以降の予算、2023年の報告書に関するジョージア議会の文書、ジョージアの憲法と税法典の正文、そして他方の下で作成された文書や財産について各側の法律が定めていること。",
     "ko": "남오세티야는 의회가 게시한 헌법, 조세법(제2부), 2023년 예산법에서 인용합니다. 조지아는 헌법의 경우 Constitute Project의 영어 번역에서, 세율은 PwC의 요약에서 인용하며, 이 요약은 법률이 아닙니다. 정본인 조지아어 법령은 matsne.gov.ge에 있으며, 읽은 날에는 Solon의 리더를 거부했으나 2026년 12월 31일부터 응답합니다. 조지아의 2023년 국가예산은 두 번 읽었습니다. 배정액은 예산법에서, 수입과 지출액은 재무부가 게시한 보고서에서 읽었으며, 보고서는 법률이 아닙니다. 둘 다 조지아 예산 페이지에 있고, 조지아 법이 이 지역에 대해 두는 행정청의 항목(2023년 2,818.0천 라리 지급)도 함께 있습니다. 그 예산이 이 지역에 그 밖에 얼마를 쓰는지는 따로 표시되지 않습니다. 남오세티야의 조세 조문은 의회가 게시한 Word 파일에서 잘라낸 것으로, Solon의 사본을 다시 읽으면 각 인용에서 해당 조문이 열립니다. 아직 읽지 않은 것: 각 헌법이 세부 사항을 위임한 법률(국적, 병역), 이후 연도의 각 측 예산, 2023년 보고서에 관한 조지아 의회의 문서, 조지아 헌법과 조세법의 정본, 그리고 상대측 아래에서 만들어진 문서와 재산에 대해 각 측의 법이 정하는 내용."
+  },
+  "Marriages in a year": {
+    "zh": "一年内结婚数",
+    "ja": "1年間の婚姻数",
+    "ko": "1년간 혼인 건수"
+  },
+  "Marriages entered in the civil register during the year, as the statistical office counts them.": {
+    "zh": "按统计局统计，一年内在民事登记中登记的婚姻。",
+    "ja": "1年間に戸籍・身分登録に記載された婚姻。統計局の数え方による。",
+    "ko": "통계청 집계 기준으로 1년 동안 신분등록부에 등록된 혼인."
+  },
+  "Marriages in a district or city in a year": {
+    "zh": "某区或某市一年内结婚数",
+    "ja": "地区または市の1年間の婚姻数",
+    "ko": "한 구역 또는 시의 1년간 혼인 건수"
+  },
+  "Divorces in a year": {
+    "zh": "一年内离婚数",
+    "ja": "1年間の離婚数",
+    "ko": "1년간 이혼 건수"
+  },
+  "Marriages legally dissolved during the year, as the statistical office counts them.": {
+    "zh": "按统计局统计，一年内依法解除的婚姻。",
+    "ja": "1年間に法律上解消された婚姻。統計局の数え方による。",
+    "ko": "통계청 집계 기준으로 1년 동안 법적으로 해소된 혼인."
+  },
+  "Divorces in a district or city in a year": {
+    "zh": "某区或某市一年内离婚数",
+    "ja": "地区または市の1年間の離婚数",
+    "ko": "한 구역 또는 시의 1년간 이혼 건수"
+  },
+  "Housing floor space (thousand square metres)": {
+    "zh": "住房面积（千平方米）",
+    "ja": "住宅の床面積（千平方メートル）",
+    "ko": "주택 면적(천 제곱미터)"
+  },
+  "Floor space of all dwellings at the end of the year, in houses and in blocks of flats, as the statistical office counts it.": {
+    "zh": "按统计局统计，年末所有住宅的面积，包括独立住宅和公寓楼。",
+    "ja": "年末時点のすべての住宅の床面積（戸建てと集合住宅）。統計局の数え方による。",
+    "ko": "통계청 집계 기준으로 연말 현재 단독주택과 공동주택을 합한 모든 주택의 면적."
+  },
+  "Housing floor space in a district or city (thousand square metres)": {
+    "zh": "某区或某市的住房面积（千平方米）",
+    "ja": "地区または市の住宅の床面積（千平方メートル）",
+    "ko": "한 구역 또는 시의 주택 면적(천 제곱미터)"
+  },
+  "Children in preschools": {
+    "zh": "学前机构在园儿童数",
+    "ja": "就学前施設の子どもの数",
+    "ko": "취학 전 교육기관의 아동 수"
+  },
+  "Children enrolled in preschool institutions at the end of the year, as the statistical office counts them.": {
+    "zh": "按统计局统计，年末在学前机构注册的儿童。",
+    "ja": "年末時点で就学前施設に在籍する子ども。統計局の数え方による。",
+    "ko": "통계청 집계 기준으로 연말 현재 취학 전 교육기관에 등록된 아동."
+  },
+  "Children in preschools in a district or city": {
+    "zh": "某区或某市学前机构在园儿童数",
+    "ja": "地区または市の就学前施設の子どもの数",
+    "ko": "한 구역 또는 시의 취학 전 교육기관 아동 수"
+  },
+  "Schools": {
+    "zh": "学校数",
+    "ja": "学校数",
+    "ko": "학교 수"
+  },
+  "Institutions of general education open at the end of the year, from primary to upper secondary, as the statistical office counts them.": {
+    "zh": "按统计局统计，年末开办的普通教育学校，从小学到高中。",
+    "ja": "年末時点で開校している普通教育の学校（初等から後期中等まで）。統計局の数え方による。",
+    "ko": "통계청 집계 기준으로 연말 현재 운영 중인 초등부터 고등 단계까지의 일반 교육 학교."
+  },
+  "Schools in a district or city": {
+    "zh": "某区或某市的学校数",
+    "ja": "地区または市の学校数",
+    "ko": "한 구역 또는 시의 학교 수"
+  },
+  "Pupils in schools": {
+    "zh": "中小学在校学生数",
+    "ja": "学校の児童・生徒数",
+    "ko": "학교 재학생 수"
+  },
+  "Pupils of every grade in schools of general education at the end of the year, in public and private schools, as the statistical office counts them.": {
+    "zh": "按统计局统计，年末公立和私立普通教育学校各年级的学生。",
+    "ja": "年末時点の公立・私立の普通教育の学校に在籍する全学年の児童・生徒。統計局の数え方による。",
+    "ko": "통계청 집계 기준으로 연말 현재 공립·사립 일반 교육 학교 전 학년의 학생."
+  },
+  "Pupils in schools in a district or city": {
+    "zh": "某区或某市的中小学在校学生数",
+    "ja": "地区または市の学校の児童・生徒数",
+    "ko": "한 구역 또는 시의 학교 재학생 수"
+  },
+  "Teachers in schools": {
+    "zh": "中小学教师数",
+    "ja": "学校の教員数",
+    "ko": "학교 교사 수"
+  },
+  "Teachers in schools of general education at the end of the year, as the statistical office counts them.": {
+    "zh": "按统计局统计，年末普通教育学校的教师。",
+    "ja": "年末時点の普通教育の学校の教員。統計局の数え方による。",
+    "ko": "통계청 집계 기준으로 연말 현재 일반 교육 학교의 교사."
+  },
+  "Teachers in schools in a district or city": {
+    "zh": "某区或某市的中小学教师数",
+    "ja": "地区または市の学校の教員数",
+    "ko": "한 구역 또는 시의 학교 교사 수"
+  },
+  "Pupils who finished secondary school in a year": {
+    "zh": "一年内中学毕业生数",
+    "ja": "1年間の中等学校卒業者数",
+    "ko": "1년간 중등학교 졸업자 수"
+  },
+  "Pupils who completed secondary school during the year, as the statistical office counts them.": {
+    "zh": "按统计局统计，一年内完成中学学业的学生。",
+    "ja": "1年間に中等学校を修了した生徒。統計局の数え方による。",
+    "ko": "통계청 집계 기준으로 1년 동안 중등학교를 마친 학생."
+  },
+  "Pupils who finished secondary school in a district or city in a year": {
+    "zh": "某区或某市一年内中学毕业生数",
+    "ja": "地区または市の1年間の中等学校卒業者数",
+    "ko": "한 구역 또는 시의 1년간 중등학교 졸업자 수"
+  },
+  "Students in vocational colleges": {
+    "zh": "职业院校学生数",
+    "ja": "職業学校の学生数",
+    "ko": "직업학교 학생 수"
+  },
+  "Students of specialised secondary institutions (vocational colleges) at the end of the year, as the statistical office counts them.": {
+    "zh": "按统计局统计，年末中等专业学校（职业院校）的学生。",
+    "ja": "年末時点の中等専門学校（職業学校）の学生。統計局の数え方による。",
+    "ko": "통계청 집계 기준으로 연말 현재 중등 전문학교(직업학교)의 학생."
+  },
+  "University students": {
+    "zh": "大学生数",
+    "ja": "大学生数",
+    "ko": "대학생 수"
+  },
+  "Students enrolled at the country's universities at the end of the year, in every form of study, as the statistical office counts them.": {
+    "zh": "按统计局统计，年末在该国大学注册的各类学习形式的学生。",
+    "ja": "年末時点で国内の大学に在籍する、あらゆる学習形態の学生。統計局の数え方による。",
+    "ko": "통계청 집계 기준으로 연말 현재 국내 대학에 등록된 모든 학습 형태의 학생."
+  },
+  "Cows": {
+    "zh": "母牛数",
+    "ja": "雌牛の頭数",
+    "ko": "암소 수"
+  },
+  "Cows kept on farms of every kind, households included, as the statistical office counts them in the year.": {
+    "zh": "按统计局当年统计，各类农场（包括农户）饲养的母牛。",
+    "ja": "その年に統計局が数えた、家庭を含むあらゆる経営体で飼われている雌牛。",
+    "ko": "통계청이 해당 연도에 집계한, 가구를 포함한 모든 유형의 농가가 기르는 암소."
+  },
+  "Cows in a district or city": {
+    "zh": "某区或某市的母牛数",
+    "ja": "地区または市の雌牛の頭数",
+    "ko": "한 구역 또는 시의 암소 수"
+  },
+  "State Statistics Office of the Republic of South Ossetia, statistical compendia for 2015 and 2018 to 2025": {
+    "de": "Staatliches Statistikamt der Republik Südossetien, Statistische Sammelwerke für 2015 und 2018 bis 2025",
+    "fr": "Office national de statistique de la République d’Ossétie du Sud, recueils statistiques pour 2015 et 2018 à 2025",
+    "it": "Ufficio statale di statistica della Repubblica dell’Ossezia del Sud, raccolte statistiche per il 2015 e dal 2018 al 2025",
+    "zh": "南奥塞梯共和国国家统计局，2015年及2018至2025年统计汇编",
+    "ja": "南オセチア共和国国家統計局、2015年および2018〜2025年の統計集",
+    "ko": "남오세티야 공화국 국가통계청, 2015년 및 2018~2025년 통계집"
   }
 }

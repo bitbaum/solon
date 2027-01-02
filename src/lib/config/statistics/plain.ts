@@ -7,6 +7,7 @@
  */
 import type { LocalizedText } from "@/lib/config/places/schema";
 import { NATIONAL_PLAIN } from "./plain-national";
+import { MORE_NATIONAL_PLAIN } from "./plain-national-more";
 
 export interface PlainWords {
   /** "What this means": two or three short sentences. */
@@ -17,6 +18,7 @@ export interface PlainWords {
 
 export const PLAIN: Readonly<Record<string, PlainWords>> = {
   ...NATIONAL_PLAIN,
+  ...MORE_NATIONAL_PLAIN,
   "economy.government.consumption": {
     plain: {
       en: "What all levels of government together spend on goods and services they use, including the pay of teachers, police officers and other staff, compared with the size of the economy (GDP). If it is 20 %, then for every 100 units of money the economy produces, government spends 20 this way.",

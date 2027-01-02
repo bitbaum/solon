@@ -47,8 +47,8 @@ export function figureSource(
   metric: Metric,
   sourceKey: string,
   placeCode: string | null,
-  /** A figure the publisher prints in a document of its own (`pages.readings`): which one. */
-  reading?: { variant: string; year: number },
+  /** Which figure, where the publisher prints it in a document of its own (`pages.readings`). */
+  reading?: { variant?: string | null; year: number },
 ): { publisher: string; page: string } {
   const source = findSource(config, sourceKey);
   const series = metric.statistic?.series;
@@ -57,7 +57,7 @@ export function figureSource(
   }
   const own = source?.pages?.[metric.key];
   const printed = own?.readings?.find(
-    (r) => r.variant === reading?.variant && r.year === reading.year,
+    (r) => r.year === reading?.year && (r.variant ?? null) === (reading.variant ?? null),
   );
   return {
     publisher: source?.publisher ?? sourceKey,

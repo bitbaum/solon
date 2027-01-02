@@ -223,14 +223,18 @@ export async function loadSeriesFor(
     const metric = metrics.get(f.metric_key)!;
     const id = `${f.metric_key} ${f.jurisdiction_id}`;
     const retrievedAt = new Date(f.retrieved_at).toISOString().slice(0, 10);
-    const originId = `${id} ${f.source_key} ${retrievedAt} ${f.url ?? ""}`;
+    const credit = figureSource(config, metric, f.source_key, place.code, {
+      year: Number(f.valid_from.slice(0, 4)),
+      variant,
+    });
+    const originId = `${id} ${f.source_key} ${retrievedAt} ${f.url ?? ""} ${credit.page}`;
     let source = origins.get(originId);
     if (!source) {
       source = {
         key: f.source_key,
         url: f.url,
         retrievedAt,
-        ...figureSource(config, metric, f.source_key, place.code),
+        ...credit,
       };
       origins.set(originId, source);
     }

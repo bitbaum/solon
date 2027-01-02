@@ -23,6 +23,7 @@ import { syncPlacesConfigIn } from "@/lib/places/sync-config";
 import { runImport } from "@/lib/places/importer/run";
 import { envelopeBytes } from "@/lib/places/importer/envelope";
 import recorded from "@/lib/places/__tests__/fixtures/liechtenstein/etab-2026-12-27.json";
+import { loadSeriesFor } from "../read";
 import {
   catalogueHrefFor,
   cataloguePathIfAny,
@@ -201,10 +202,18 @@ describe("what a place's page lists", () => {
   it("lists a place without an ISO code the same way, from its own office's file", async () => {
     expect(soReport.problems).toEqual([]);
     expect(soReport.status).toBe("applied");
-    // The two cells the compendium leaves unusable are reported, never stored as a number.
-    expect(soReport.skipped.map((x) => x.row).sort()).toEqual([
-      "wikidata:Q23427 2021 population.net_migration",
-      "wikidata:Q23427 2024 work.registered_unemployed",
+    // The cells no compendium prints, or prints against its own table, are reported, never stored.
+    expect(soReport.skipped.map((x) => x.row.replace("wikidata:Q23427 ", "")).sort()).toEqual([
+      "2011 economy.government.aid_received_rub",
+      "2011 economy.government.expenditure_rub",
+      "2011 economy.government.revenue_rub",
+      "2011 housing.floor_space",
+      "2012 economy.government.aid_received_rub",
+      "2012 economy.government.expenditure_rub",
+      "2012 economy.government.revenue_rub",
+      "2020 economy.government.aid_received_rub",
+      "2023 housing.floor_space",
+      "2024 work.registered_unemployed",
     ]);
     const found = await loadPlaceCatalogue(db, placesConfig, SERIES_NOTES, SOUTH_OSSETIA);
     expect(found!.slugPath).toBe("south-ossetia");
@@ -219,7 +228,7 @@ describe("what a place's page lists", () => {
       expect(s.page, s.metric.key).toMatch(/^https:\/\/ugosstat\.ru\/.+\.pdf#page=\d+$/);
       // Read again by this import, so the day is the run's, not the file's.
       expect(s.readOn, s.metric.key).toBe(ranOn);
-      expect([s.from <= 2022, s.to], s.metric.key).toEqual([true, 2025]);
+      expect([s.from <= 2013, s.to], s.metric.key).toEqual([true, 2025]);
       // Each says whose account it is, in English and in the language the office publishes in.
       expect(s.note?.methodology.ru && s.note.reliability.ru, s.metric.key).toBeTruthy();
       expect(s.note?.methodology.en && s.note.reliability.en, s.metric.key).toBeTruthy();
@@ -237,7 +246,23 @@ describe("what a place's page lists", () => {
       "National Statistics Office of Georgia (Geostat)",
     );
     const migration = series.find((s) => s.metric.key === "population.net_migration")!;
-    expect([migration.from, migration.to]).toEqual([2022, 2025]);
+    expect([migration.from, migration.to]).toEqual([2011, 2025]);
+    // Each year opens the book it was read in: 2021's balance is printed right only in its own.
+    const points = (await loadSeriesFor(db, placesConfig, ["population.net_migration"], "en"))
+      .get("population.net_migration")!
+      .find((x) => x.slugPath === "south-ossetia")!;
+    const pageOf = (year: number) => {
+      const point = points.points.find((p) => p.year === year)!;
+      return (point.source ?? points.source).page.split("/").at(-1);
+    };
+    expect(points.points.find((p) => p.year === 2021)!.value).toBe(639);
+    expect([pageOf(2011), pageOf(2021), pageOf(2025)]).toEqual([
+      "2015.pdf#page=21",
+      "spravochnik-yanvar-dekabr-2021.pdf#page=20",
+      "spravochnik-za-2025-g.pdf#page=22",
+    ]);
+    // The university's own table, not the 4,831 the table above it prints.
+    expect(value("education.university_students")).toBe(3621);
     // Tables 3.2 and 6.1: pensioners, the average pension and hospital beds, as printed.
     expect(value("income.pensioners")).toBe(6675);
     expect(value("income.mean_pension_rub")).toBe(9681);
@@ -300,11 +325,14 @@ describe("what a place's page lists", () => {
   it("lists a district on measures of its own, each with its notes and what the file leaves empty", async () => {
     expect(districtReport.problems).toEqual([]);
     expect(districtReport.status).toBe("applied");
-    // Table 1.2 prints the districts' population for one day only: the other years are reported.
-    expect(districtReport.skipped).toHaveLength(20);
-    for (const x of districtReport.skipped) {
-      expect(x.row).toMatch(/^wikidata:Q\d+ 202[1-4] population\.unit\.residents$/);
+    // Each book prints the districts' population for one day, and the site has none for six years.
+    const without = (metric: string) =>
+      districtReport.skipped.filter((x) => x.row.endsWith(` ${metric}`));
+    expect(without("population.unit.residents")).toHaveLength(30);
+    for (const x of without("population.unit.residents")) {
+      expect(x.row).toMatch(/^wikidata:Q\d+ 201[1-467] /);
     }
+    expect(without("population.unit.births")).toEqual([]);
     const of = async (value: string) =>
       (await loadPlaceCatalogue(db, placesConfig, SERIES_NOTES, {
         scheme: "wikidata",
@@ -321,10 +349,10 @@ describe("what a place's page lists", () => {
     expect([
       value("population.unit.residents").value,
       value("population.unit.residents").from,
-    ]).toEqual([7133, 2025]);
+    ]).toEqual([7133, 2015]);
     expect(value("income.unit.pensioners").value).toBe(756);
     expect([value("population.unit.births").from, value("population.unit.births").to]).toEqual([
-      2021, 2025,
+      2011, 2025,
     ]);
     for (const s of dzau) {
       expect(s.page, s.metric.key).toMatch(/^https:\/\/ugosstat\.ru\/.+\.pdf#page=\d+$/);

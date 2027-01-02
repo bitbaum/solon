@@ -322,13 +322,14 @@ export const sourceSchema = z.object({
         code: z.string().min(1),
         page: z.url({ protocol: /^https$/ }),
         /**
-         * Where the publisher prints a variant of the measure in a document of its own (a part of a
-         * year): the page for that variant and year, so a figure opens the document it was read in.
+         * Where the publisher prints a figure in a document of its own (a yearly book, a part of a
+         * year, which is a variant of the measure): the page for that year and variant, so a figure
+         * opens the document it was read in.
          */
         readings: z
           .array(
             z.object({
-              variant: z.string().min(1),
+              variant: z.string().min(1).optional(),
               year: z.number().int(),
               page: z.url({ protocol: /^https$/ }),
             }),
