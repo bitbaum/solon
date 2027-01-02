@@ -134,7 +134,11 @@ describe.skipIf(!RUN)("recutSoText", () => {
       return `memory/${sha}`;
     },
     async get() {
-      return new TextEncoder().encode(LAW.map((l) => `<p>${l}</p>`).join(""));
+      // The Parliament's page: the act's text in its body field.
+      const body = LAW.map((l) => `<p>${l}</p>`).join("");
+      return new TextEncoder().encode(
+        `<div class="field field-name-body"><div property="content:encoded">${body}</div></div>`,
+      );
     },
   };
   const held = (last: string) => [
@@ -186,7 +190,10 @@ describe.skipIf(!RUN)("recutSoText", () => {
   it("takes out a heading that named another act's article, and nothing when a word would change", async () => {
     const same = await store("990001", held("Текст."));
     const other = await store("990002", held("Другой текст."));
-    await recutSoText(db, { snapshots: reading });
+    const report = await recutSoText(db, { snapshots: reading });
+    expect(
+      report.failures.filter((f) => [same.version, other.version].includes(f.version)),
+    ).toEqual([]);
     const paths = async (versionId: string) =>
       (
         await db
