@@ -1491,7 +1491,13 @@
       "describedTitle": "Come lo descrivono altri",
       "describedIntro": "Con le parole dell'organo indicato sopra ogni citazione: sono parole sue, non di Solon.",
       "compareLayered": "Chi lo governa, chi lo rivendica, e il loro diritto a confronto",
-      "listsPlaces": "Le località che {side} elenca qui"
+      "listsPlaces": "Le località che {side} elenca qui",
+      "scenario": {
+        "tag": "Scenario",
+        "notClaimed": "Nessuno Stato lo rivendica per legge. È un’ipotesi, mostrata a parte rispetto alle due parti.",
+        "basisTitle": "Perché è uno scenario",
+        "gap": "Per questo scenario non è ancora stato letto nulla su questa domanda."
+      }
     },
     "profile": {
       "title": "In breve",
@@ -3516,6 +3522,13 @@
       "toGaps": "{count, plural, =0 {Che cosa manca} one {Che cosa manca: # misura} other {Che cosa manca: # misure}}",
       "back": "Altro su {place}",
       "rowHint": "{publisher} · {years} · letto il {date}",
+      "partYear": "Nel corso dell’anno",
+      "partYearHint": "Ogni cifra conta dal 1º gennaio alla fine del mese indicato. È una parte dell’anno, non un anno, e non figura nella serie qui sopra.",
+      "period": {
+        "jan_mar": "Gennaio–marzo {year}",
+        "jan_jun": "Gennaio–giugno {year}",
+        "jan_sep": "Gennaio–settembre {year}"
+      },
       "provisional": "L'editore indica come provvisoria o stimata la cifra del {year}.",
       "methodology": "Come si conta",
       "reliability": "Che cosa la limita",

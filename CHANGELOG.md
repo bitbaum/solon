@@ -6,6 +6,17 @@ one to read for the detail. Fixes get the same weight as features.
 
 ## 2026-12-31
 
+### Added
+
+- **South Ossetia as a subject of the Russian Federation, as a scenario.** Beside the comparison with Georgia, what
+  Russia's federal texts and North Ossetia–Alania's constitution say on the same six questions, marked as a what-if no
+  state claims in law, with the 2022 referendum decree and the one that suspended it. {#contested-scenarios}
+- **Georgia's State Budget for 2023 beside South Ossetia's:** what was allocated, from the law on it, and what was
+  received and spent, from the Ministry of Finance's report. {#contested-budget-claimant}
+- **More of South Ossetia's statistics:** pensioners, the average pension, hospital beds, figures for Tskhinval and the
+  four districts, and what its statistics office reports within the year, each figure opening the publication it was
+  printed in. Two more missing measures are listed with a proposal: what pensions are paid for, and how far hospitals
+  are used. {#so-statistics-more}
 - **Who decides here:** a place's page and its law page now list the place's bodies, one row each and every row
   the same: what kind of body it is, what it calls itself, its own website, the page where it lists its own members,
   and where it publishes what it decides. To begin with: South Ossetia (Parliament, President, Government, statistics
@@ -79,6 +90,8 @@ one to read for the detail. Fixes get the same weight as features.
 - **The Ask button on a town's pages now knows the town.** The chat opened from /zurich or /vaduz had no authorities
   to read; the question box on the page itself already did. {#assistant-knows-the-town}
 - **Offer under any of your names**, not only the first, and a deleted profile takes its offers with it.
+- South Ossetia's codes are read into every one of their articles, so each can be amended on its own; many headings in
+  the Tax Code had been missed. {#contested-codes}
 
 ## 2026-12-29
 

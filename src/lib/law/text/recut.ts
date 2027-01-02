@@ -7,7 +7,7 @@
  * snapshot its version cites.
  */
 import { and, eq, inArray, isNull, notInArray, sql } from "drizzle-orm";
-import { CANTONAL_DOCUMENTS, EURLEX, GII, UKLEG } from "@/lib/config/law";
+import { CANTONAL_DOCUMENTS, EURLEX, GII, PARLIAMENTRSO, UKLEG } from "@/lib/config/law";
 import type { Database } from "@/lib/db/client";
 import { legalActs, legalActVersions, legalProvisions } from "@/lib/db/law-schema";
 import { sources } from "@/lib/db/places-schema";
@@ -27,6 +27,9 @@ import { parseGiiXml } from "./gii";
 import { LILEX_IMPORTER_VERSION } from "./import-lilex";
 import { parseLilexProvisions } from "./lilex";
 import { LILEX } from "@/lib/config/law";
+import { documentText as wordText } from "./attached";
+import { SO_TEXT_IMPORTER_VERSION } from "./import-so-text";
+import { cutProvisions, linesOf, parseNode } from "./so-text";
 
 export interface RecutReport {
   status: "applied" | "dry_run";
@@ -97,6 +100,26 @@ export async function recutLilexText(db: Database, options: RecutOptions): Promi
     importerVersion: LILEX_IMPORTER_VERSION,
     authorities: [LILEX.authority],
     cut: async (bytes) => parseLilexProvisions(new TextDecoder().decode(bytes)),
+  });
+}
+
+/**
+ * The South Ossetian Parliament's acts held, cut again from what they were read from: the Word
+ * file a code's page links, or the page itself (so-text.ts). The first cut missed every heading
+ * the file indents or prints without a space ("Статья148."), so their articles sat inside the
+ * article before them.
+ */
+export async function recutSoText(db: Database, options: RecutOptions): Promise<RecutReport> {
+  return recutTexts(db, options, {
+    sourceKey: PARLIAMENTRSO.key,
+    importerVersion: SO_TEXT_IMPORTER_VERSION,
+    authorities: [PARLIAMENTRSO.authority],
+    cut: async (bytes, format) => {
+      if (format === "doc" || format === "docx") return cutProvisions(await wordText(bytes));
+      const node = parseNode(new TextDecoder().decode(bytes));
+      if (!node) throw new Error("not an act page");
+      return cutProvisions(linesOf(node.bodyHtml));
+    },
   });
 }
 

@@ -1491,7 +1491,13 @@
       "describedTitle": "How others describe it",
       "describedIntro": "In the words of the body named above each quotation: these are its words, not Solon's.",
       "compareLayered": "Who governs it, who claims it, and their law side by side",
-      "listsPlaces": "The localities {side} lists here"
+      "listsPlaces": "The localities {side} lists here",
+      "scenario": {
+        "tag": "Scenario",
+        "notClaimed": "No state claims this in law. It is a what-if, shown apart from the two sides.",
+        "basisTitle": "Why it is a scenario",
+        "gap": "Nothing has been read for this scenario on this question yet."
+      }
     },
     "profile": {
       "title": "At a glance",
@@ -3516,6 +3522,13 @@
       "toGaps": "{count, plural, =0 {What is missing} one {What is missing: # measure} other {What is missing: # measures}}",
       "back": "More about {place}",
       "rowHint": "{publisher} · {years} · read on {date}",
+      "partYear": "Within the year",
+      "partYearHint": "Each counts from 1 January to the end of the month named. It is part of a year, not a year, and is not in the series above.",
+      "period": {
+        "jan_mar": "January to March {year}",
+        "jan_jun": "January to June {year}",
+        "jan_sep": "January to September {year}"
+      },
       "provisional": "The publisher marks the figure for {year} as provisional or estimated.",
       "methodology": "How it is counted",
       "reliability": "What limits it",

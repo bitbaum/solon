@@ -456,4 +456,132 @@ export const NATIONAL_PLAIN: Readonly<
       ru: "Это число людей, а не ставок, и каждая служба сама решает, кого считать (стоматологи, администрация). Перед сравнением мест его нужно соотнести с населением.",
     },
   },
+  "income.pensioners": {
+    plain: {
+      en: "How many people are paid a pension by the country's own pension system.",
+      de: "Wie viele Menschen eine Rente aus dem eigenen Rentensystem des Landes erhalten.",
+      fr: "Combien de personnes reçoivent une pension du système de pensions propre au pays.",
+      it: "Quante persone ricevono una pensione dal sistema pensionistico proprio del paese.",
+      ru: "Сколько людей получает пенсию из собственной пенсионной системы страны.",
+    },
+    careful: {
+      en: "It counts pensions paid, not old people: someone with a pension from another state alone is not in it, and a pension can be for disability or the loss of a provider. Set it against the population of pension age.",
+      de: "Gezählt werden ausbezahlte Renten, nicht alte Menschen: Wer nur von einem anderen Staat eine Rente bezieht, fehlt, und eine Rente kann auch wegen Invalidität oder des Verlusts der versorgenden Person fliessen. Sie ist auf die Bevölkerung im Rentenalter zu beziehen.",
+      fr: "Il compte les pensions versées, non les personnes âgées: qui ne reçoit qu'une pension d'un autre État n'y figure pas, et une pension peut être d'invalidité ou de survivant. À rapporter à la population en âge de la retraite.",
+      it: "Conta le pensioni pagate, non gli anziani: chi riceve solo una pensione da un altro Stato non vi figura, e una pensione può essere di invalidità o ai superstiti. Va rapportato alla popolazione in età pensionabile.",
+      ru: "Учитываются выплачиваемые пенсии, а не пожилые люди: тот, кто получает пенсию только от другого государства, сюда не входит, а пенсия может быть по инвалидности или по потере кормильца. Число нужно соотносить с населением пенсионного возраста.",
+    },
+  },
+  "income.mean_pension_rub": {
+    plain: {
+      en: "What a pensioner is paid in a month on average by the country's own pension system, in roubles.",
+      de: "Was eine Rentnerin oder ein Rentner im Durchschnitt pro Monat aus dem eigenen Rentensystem des Landes erhält, in Rubel.",
+      fr: "Ce qu'un pensionné reçoit en moyenne par mois du système de pensions propre au pays, en roubles.",
+      it: "Quanto riceve in media un pensionato al mese dal sistema pensionistico proprio del paese, in rubli.",
+      ru: "Сколько в среднем получает пенсионер в месяц из собственной пенсионной системы страны, в рублях.",
+    },
+    careful: {
+      en: "An average over every kind of pension, not what a typical pensioner lives on: a second pension from another state is not in it. Not adjusted for prices; compare it with the subsistence minimum of the same year.",
+      de: "Ein Durchschnitt über alle Rentenarten, nicht das, wovon eine typische Rentnerin lebt: Eine zweite Rente eines anderen Staates ist nicht enthalten. Nicht preisbereinigt; zu vergleichen mit dem Existenzminimum desselben Jahres.",
+      fr: "Une moyenne sur toutes les sortes de pensions, non ce dont vit un pensionné typique: une seconde pension d'un autre État n'y figure pas. Non corrigée des prix; à comparer au minimum vital de la même année.",
+      it: "Una media su ogni tipo di pensione, non ciò di cui vive un pensionato tipico: una seconda pensione di un altro Stato non vi è compresa. Non corretta per i prezzi; da confrontare con il minimo vitale dello stesso anno.",
+      ru: "Среднее по всем видам пенсий, а не то, на что живёт типичный пенсионер: вторая пенсия от другого государства не учитывается. Без поправки на цены; сравнивать следует с прожиточным минимумом того же года.",
+    },
+  },
+  "health.hospital_beds": {
+    plain: {
+      en: "How many beds the country's hospitals have for patients who stay overnight.",
+      de: "Wie viele Betten die Spitäler des Landes für Patientinnen und Patienten haben, die über Nacht bleiben.",
+      fr: "Combien de lits les hôpitaux du pays ont pour les patients qui y passent la nuit.",
+      it: "Quanti posti letto hanno gli ospedali del paese per i pazienti che vi pernottano.",
+      ru: "Сколько коек в больницах страны для пациентов, которые остаются на ночь.",
+    },
+    careful: {
+      en: "A bed says nothing about staff, equipment or whether it is in use, and each office decides which beds count (psychiatric, care for the old). Set it against the population before comparing places.",
+      de: "Ein Bett sagt nichts über Personal, Ausstattung oder Belegung, und jedes Amt bestimmt, welche Betten zählen (Psychiatrie, Alterspflege). Vor einem Vergleich von Orten ist die Zahl auf die Bevölkerung zu beziehen.",
+      fr: "Un lit ne dit rien du personnel, de l'équipement ni de son occupation, et chaque office décide quels lits comptent (psychiatrie, soins aux personnes âgées). À rapporter à la population avant de comparer des lieux.",
+      it: "Un posto letto non dice nulla del personale, delle attrezzature o dell'occupazione, e ogni ufficio decide quali letti contare (psichiatria, assistenza agli anziani). Va rapportato alla popolazione prima di confrontare i luoghi.",
+      ru: "Койка ничего не говорит о персонале, оборудовании и о том, занята ли она, и каждая служба сама решает, какие койки считать (психиатрические, для престарелых). Перед сравнением мест число нужно соотнести с населением.",
+    },
+  },
+  "population.unit.residents": {
+    plain: {
+      en: "How many people the statistical office counts in one district or city at the end of the year.",
+      de: "Wie viele Menschen das Statistikamt am Jahresende in einem Bezirk oder einer Stadt zählt.",
+      fr: "Combien de personnes l'office statistique compte dans un district ou une ville en fin d'année.",
+      it: "Quante persone l'ufficio di statistica conta in un distretto o in una città a fine anno.",
+      ru: "Сколько людей статистическая служба учитывает в одном районе или городе на конец года.",
+    },
+    careful: {
+      en: "Who counts as living in a unit is each office's own rule, and a small unit's figure moves with a few families. Compare units of one place with each other, not with units of another place.",
+      de: "Wer als in einer Einheit wohnhaft gilt, regelt jedes Amt selbst, und in einer kleinen Einheit verändern wenige Familien die Zahl. Einheiten eines Ortes sind untereinander zu vergleichen, nicht mit Einheiten eines anderen Ortes.",
+      fr: "Chaque office a sa règle pour dire qui réside dans une unité, et dans une petite unité quelques familles suffisent à changer le chiffre. Comparer les unités d'un même lieu entre elles, non avec celles d'un autre lieu.",
+      it: "Ogni ufficio ha la sua regola per dire chi risiede in un'unità, e in un'unità piccola bastano poche famiglie a cambiare la cifra. Confrontare le unità di uno stesso luogo fra loro, non con quelle di un altro luogo.",
+      ru: "Кого считать жителем единицы, каждая служба решает по своим правилам, а в небольшой единице число меняют несколько семей. Сравнивать следует единицы одного места между собой, а не с единицами другого места.",
+    },
+  },
+  "population.unit.births": {
+    plain: {
+      en: "How many children were born alive in the year and counted for one district or city.",
+      de: "Wie viele Kinder im Jahr lebend geboren und einem Bezirk oder einer Stadt zugerechnet wurden.",
+      fr: "Combien d'enfants sont nés vivants dans l'année et ont été comptés pour un district ou une ville.",
+      it: "Quanti bambini sono nati vivi nell'anno e sono stati attribuiti a un distretto o a una città.",
+      ru: "Сколько детей родилось живыми за год и отнесено к одному району или городу.",
+    },
+    careful: {
+      en: "A birth may be counted where the hospital is, not where the parents live, so a city with the maternity hospital has more. With a few dozen a year it moves by chance.",
+      de: "Eine Geburt kann dort gezählt werden, wo das Spital steht, nicht wo die Eltern wohnen; eine Stadt mit der Geburtsklinik hat darum mehr. Bei wenigen Dutzend pro Jahr schwankt die Zahl zufällig.",
+      fr: "Une naissance peut être comptée là où se trouve l'hôpital, non là où vivent les parents: une ville qui a la maternité en compte donc davantage. Avec quelques dizaines par an, le chiffre varie au hasard.",
+      it: "Una nascita può essere contata dove si trova l'ospedale, non dove vivono i genitori: una città con il reparto maternità ne ha quindi di più. Con poche decine all'anno la cifra varia per caso.",
+      ru: "Рождение может учитываться там, где находится больница, а не там, где живут родители, поэтому в городе с роддомом их больше. При нескольких десятках в год число меняется случайно.",
+    },
+  },
+  "population.unit.deaths": {
+    plain: {
+      en: "How many deaths in the year were counted for one district or city.",
+      de: "Wie viele Todesfälle im Jahr einem Bezirk oder einer Stadt zugerechnet wurden.",
+      fr: "Combien de décès de l'année ont été comptés pour un district ou une ville.",
+      it: "Quanti decessi dell'anno sono stati attribuiti a un distretto o a una città.",
+      ru: "Сколько смертей за год отнесено к одному району или городу.",
+    },
+    careful: {
+      en: "A unit where many old people live has more deaths without worse health. With a few dozen a year it moves by chance, and it is a number, not a rate.",
+      de: "Wo viele alte Menschen leben, gibt es mehr Todesfälle ohne schlechtere Gesundheit. Bei wenigen Dutzend pro Jahr schwankt die Zahl zufällig, und es ist eine Anzahl, keine Rate.",
+      fr: "Une unité où vivent beaucoup de personnes âgées compte plus de décès sans que la santé y soit moins bonne. Avec quelques dizaines par an, le chiffre varie au hasard, et c'est un nombre, pas un taux.",
+      it: "Un'unità dove vivono molti anziani ha più decessi senza una salute peggiore. Con poche decine all'anno la cifra varia per caso, ed è un numero, non un tasso.",
+      ru: "В единице, где живёт много пожилых, смертей больше и без худшего здоровья. При нескольких десятках в год число меняется случайно, и это количество, а не коэффициент.",
+    },
+  },
+  "population.unit.net_migration": {
+    plain: {
+      en: "How many more people moved to one district or city in the year than left it. Below zero, more left than came.",
+      de: "Wie viele Menschen im Jahr mehr in einen Bezirk oder eine Stadt gezogen als weggezogen sind. Unter null sind mehr weggezogen als gekommen.",
+      fr: "De combien les arrivées dans un district ou une ville ont dépassé les départs dans l'année. En dessous de zéro, il y a eu plus de départs.",
+      it: "Di quanto gli arrivi in un distretto o in una città hanno superato le partenze nell'anno. Sotto zero, le partenze sono state di più.",
+      ru: "На сколько больше людей приехало в район или город за год, чем уехало. Ниже нуля: уехало больше.",
+    },
+    careful: {
+      en: "It is only the difference, and it counts what was registered: a move nobody registered is not in it. Whether moves between units of the same place are included differs by office.",
+      de: "Es ist nur die Differenz, und gezählt wird, was gemeldet wurde: Ein nicht gemeldeter Umzug fehlt. Ob Umzüge zwischen Einheiten desselben Ortes mitzählen, ist je nach Amt verschieden.",
+      fr: "Ce n'est que la différence, et il compte ce qui a été enregistré: un déménagement non déclaré n'y figure pas. L'inclusion des déménagements entre unités d'un même lieu varie selon l'office.",
+      it: "È solo la differenza, e conta ciò che è stato registrato: un trasferimento non registrato non vi figura. Se i trasferimenti fra unità dello stesso luogo siano compresi varia da ufficio a ufficio.",
+      ru: "Это только разница, и учитывается лишь зарегистрированное: переезд без регистрации сюда не попадает. Входят ли переезды между единицами одного места, зависит от службы.",
+    },
+  },
+  "income.unit.pensioners": {
+    plain: {
+      en: "How many people in one district or city are paid a pension.",
+      de: "Wie viele Menschen in einem Bezirk oder einer Stadt eine Rente erhalten.",
+      fr: "Combien de personnes d'un district ou d'une ville reçoivent une pension.",
+      it: "Quante persone di un distretto o di una città ricevono una pensione.",
+      ru: "Сколько людей в одном районе или городе получает пенсию.",
+    },
+    careful: {
+      en: "It counts pensions paid by one pension system where they are paid out, which need not be where the person lives. Set it against the unit's population before comparing units.",
+      de: "Gezählt werden die Renten eines Rentensystems dort, wo sie ausbezahlt werden; das muss nicht der Wohnort sein. Vor einem Vergleich ist die Zahl auf die Bevölkerung der Einheit zu beziehen.",
+      fr: "Il compte les pensions d'un système de pensions là où elles sont versées, ce qui n'est pas forcément le lieu de résidence. À rapporter à la population de l'unité avant de comparer.",
+      it: "Conta le pensioni di un sistema pensionistico dove vengono pagate, che non è per forza dove la persona vive. Va rapportato alla popolazione dell'unità prima di confrontare.",
+      ru: "Учитываются пенсии одной пенсионной системы там, где они выплачиваются, а это не обязательно место жительства. Перед сравнением число нужно соотнести с населением единицы.",
+    },
+  },
 };

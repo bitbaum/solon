@@ -26,6 +26,7 @@
  *   pnpm run law:text recut-lilex [--limit 5000] [--dry-run]   (the same for Liechtenstein's acts held: the text outside the articles)
  *   pnpm run law:text recut-gii [--limit 5000] [--dry-run]   (the same for the German federal acts held)
  *   pnpm run law:text recut-ukleg [--limit 5000] [--dry-run]   (the same for the UK acts held)
+ *   pnpm run law:text recut-so [--limit 5000] [--dry-run]   (the same for the South Ossetian Parliament's acts held: a code read from its Word file gets the articles the first cut missed)
  *   pnpm run law:text verify --authority li [--sample 30]   (read a random sample of held HTML acts again, a second apart, and report how much of each page's words the stored text holds; --limit, a batch size for the loaders, is not read here)
  *   pnpm run law:text zhlex [--limit 200] [--dry-run]
  *   pnpm run law:text municipal --publisher zurich-city|all [--history] [--limit 200] [--dry-run]
@@ -39,6 +40,7 @@ import {
   recutGiiText,
   recutLilexText,
   recutPublisherText,
+  recutSoText,
   recutUkLegText,
 } from "@/lib/law/text/recut";
 import { importLegilux } from "@/lib/law/text/import-legilux";
@@ -421,6 +423,7 @@ async function main(): Promise<number> {
     sourceKey === "recut-gii" ||
     sourceKey === "recut-lilex" ||
     sourceKey === "recut-ukleg" ||
+    sourceKey === "recut-so" ||
     sourceKey === "recut-municipal"
   ) {
     const recut =
@@ -428,13 +431,15 @@ async function main(): Promise<number> {
         ? recutCantonalText
         : sourceKey === "recut-ukleg"
           ? recutUkLegText
-          : sourceKey === "recut-gii"
-            ? recutGiiText
-            : sourceKey === "recut-lilex"
-              ? recutLilexText
-              : sourceKey === "recut-municipal"
-                ? recutPublisherText
-                : recutEurLexText;
+          : sourceKey === "recut-so"
+            ? recutSoText
+            : sourceKey === "recut-gii"
+              ? recutGiiText
+              : sourceKey === "recut-lilex"
+                ? recutLilexText
+                : sourceKey === "recut-municipal"
+                  ? recutPublisherText
+                  : recutEurLexText;
     const report = await recut(db, {
       authority: flag("authority"),
       limit: flag("limit") ? Number(flag("limit")) : undefined,

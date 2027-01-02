@@ -17,6 +17,7 @@ import type {
   ContestProvision,
   ContestQuote,
   ContestRole,
+  ContestScenario,
   ContestSide,
   ContestTopic,
 } from "./contested";
@@ -62,6 +63,21 @@ export interface ContestRow {
   cells: ContestCell[];
 }
 
+/** A what-if no side claims in law: its name, why it is one, and its texts question by question. */
+export interface ContestScenarioView {
+  key: string;
+  name: string;
+  status: string;
+  basis: ContestQuote[];
+  /** One row a question, in the comparison's order; a question with nothing read has no texts. */
+  rows: {
+    key: string;
+    label: string;
+    question: string;
+    provisions: ContestScenario["provisions"];
+  }[];
+}
+
 export interface ContestView {
   slug: string;
   name: string;
@@ -77,6 +93,8 @@ export interface ContestView {
   /** How others describe the place, each in its own words. */
   described: ContestDescription[];
   rows: ContestRow[];
+  /** What-ifs no side claims in law, shown after the comparison and labelled scenarios. */
+  scenarios: ContestScenarioView[];
   open: string | null;
   /** Questions with words from every side. */
   compared: number;
@@ -130,6 +148,25 @@ function rowsOf(
   }));
 }
 
+function scenariosOf(
+  contest: Contest | undefined,
+  locale: string,
+  topics: readonly ContestTopic[],
+): ContestScenarioView[] {
+  return (contest?.scenarios ?? []).map((x) => ({
+    key: x.key,
+    name: localized(x.name, locale),
+    status: localized(x.status, locale),
+    basis: x.basis,
+    rows: topics.map((topic) => ({
+      key: topic.key,
+      label: localized(topic.label, locale),
+      question: localized(topic.question, locale),
+      provisions: x.provisions.filter((p) => p.topic === topic.key),
+    })),
+  }));
+}
+
 /** Every claimant of a view, named as a list in the reader's language ("Russia and Ukraine"). */
 export const claimantsOf = (view: ContestView, locale: string): string =>
   new Intl.ListFormat(locale, { type: "conjunction" }).format(
@@ -173,6 +210,7 @@ function areaContestView(contest: Contest, locale: string, data: ContestData): C
     zones: [],
     described: contest.described,
     rows,
+    scenarios: scenariosOf(contest, locale, data.topics),
     open: contest.open ? localized(contest.open, locale) : null,
     compared: rows.filter((r) => r.cells.every((c) => c.provisions.length > 0)).length,
     topics: data.topics.length,
@@ -244,6 +282,7 @@ export function contestView(
     })),
     described: contest?.described ?? [],
     rows,
+    scenarios: scenariosOf(contest, locale, data.topics),
     open: contest?.open ? localized(contest.open, locale) : null,
     compared: rows.filter((r) => r.cells.every((c) => c.provisions.length > 0)).length,
     topics: data.topics.length,

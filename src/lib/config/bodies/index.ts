@@ -46,11 +46,25 @@ export function bodiesOfKinds(authority: string, kinds: readonly BodyKind[]): Pl
   return kinds.flatMap((kind) => bodies.filter((body) => body.kind === kind));
 }
 
-/** A body's website by its key, for a module that cites the site and must not type it again. */
-export function bodySite(key: string): string {
+function bodyOf(key: string): PlaceBody {
   const body = PLACE_BODIES.find((b) => b.key === key);
   if (!body) throw new Error(`No body recorded: ${key}`);
-  return body.website.url;
+  return body;
+}
+
+/** A body's website by its key, for a module that cites the site and must not type it again. */
+export const bodySite = (key: string): string => bodyOf(key).website.url;
+
+/**
+ * A body as the publisher of what was read on its site: its name, and the text when one is named
+ * ("Parliament of …: the Constitution of …"). A source or a quote names its publisher through
+ * this, so a body is called the same wherever it is cited. In English, or in a language the body
+ * has a name in.
+ */
+export function bodyPublisher(key: string, text?: string, language = "en"): string {
+  const name = bodyOf(key).name[language];
+  if (!name) throw new Error(`${key} has no name in ${language}`);
+  return text ? `${name}: ${text}` : name;
 }
 
 /**

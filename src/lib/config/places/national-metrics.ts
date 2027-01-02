@@ -20,6 +20,20 @@ const SNA_2008 = "https://unstats.un.org/unsd/nationalaccount/docs/SNA2008.pdf";
 const ICCS =
   "https://www.unodc.org/documents/data-and-analysis/statistics/crime/ICCS/ICCS_English_2016_web.pdf";
 
+/** The World Bank's definition of a hospital bed (World Development Indicators, the WHO's data), opened 2026-12-29. */
+const WDI_BEDS = "https://api.worldbank.org/v2/indicator/SH.MED.BEDS.ZS?format=json";
+/** The United Nations' metadata for indicator 1.3.1, which defines who receives a pension, opened 2026-12-29. */
+const SDG_1_3_1 = "https://unstats.un.org/sdgs/metadata/files/Metadata-01-03-01a.pdf";
+
+/** What a figure for one unit of a place's own division covers. */
+const ONE_UNIT: LocalizedText = {
+  en: "One unit of a place's own division (a district, a city), as that place's statistical office draws it. Units of different places are not alike in size or in powers.",
+  de: "Eine Einheit der eigenen Gliederung eines Ortes (ein Bezirk, eine Stadt), wie dessen Statistikamt sie abgrenzt. Einheiten verschiedener Orte sind weder in der Grösse noch in den Befugnissen gleich.",
+  fr: "Une unité du découpage propre d'un lieu (un district, une ville), telle que son office statistique la délimite. Les unités de lieux différents ne sont comparables ni en taille ni en compétences.",
+  it: "Un'unità della suddivisione propria di un luogo (un distretto, una città), come la delimita il suo ufficio di statistica. Le unità di luoghi diversi non sono simili né per dimensioni né per poteri.",
+  ru: "Одна единица собственного деления места (район, город) в границах, которые проводит его статистическая служба. Единицы разных мест не сопоставимы ни по размеру, ни по полномочиям.",
+};
+
 const WHOLE_COUNTRY: LocalizedText = {
   en: "The whole country, every region included. It says nothing about how the figure differs inside it.",
   de: "Das ganze Land, alle Regionen eingeschlossen. Wie sich die Zahl innerhalb des Landes unterscheidet, sagt sie nicht.",
@@ -36,6 +50,7 @@ const national = (
   term: string | { code: string; url: string },
   label: LocalizedText,
   definition: LocalizedText,
+  scope: LocalizedText = WHOLE_COUNTRY,
 ): MetricInput => ({
   key,
   label,
@@ -44,7 +59,7 @@ const national = (
   plausible,
   statistic: {
     definition,
-    scope: WHOLE_COUNTRY,
+    scope,
     series: {
       publisher: "National statistical offices",
       code: typeof term === "string" ? term.replaceAll("_", " ") : term.code,
@@ -617,5 +632,172 @@ export const NATIONAL_METRICS: readonly MetricInput[] = [
       it: "Medici che lavorano nei servizi sanitari del paese a fine anno, come li conta l'ufficio di statistica.",
       ru: "Врачи, работающие в здравоохранении страны на конец года, по подсчёту её статистической службы.",
     },
+  ),
+  national(
+    "income.pensioners",
+    "count",
+    { min: 0, max: 500_000_000 },
+    { code: "SDG indicator 1.3.1, persons receiving a pension", url: SDG_1_3_1 },
+    {
+      en: "People receiving a pension",
+      de: "Personen, die eine Rente beziehen",
+      fr: "Personnes percevant une pension",
+      it: "Persone che percepiscono una pensione",
+      ru: "Получатели пенсий",
+    },
+    {
+      en: "People who receive a pension at the end of the year from the country's own pension system, as its statistical office counts them.",
+      de: "Personen, die am Jahresende eine Rente aus dem eigenen Rentensystem des Landes beziehen, wie das Statistikamt sie zählt.",
+      fr: "Personnes qui perçoivent en fin d'année une pension du système de pensions propre au pays, telles que l'office statistique les compte.",
+      it: "Persone che a fine anno percepiscono una pensione dal sistema pensionistico proprio del paese, come le conta l'ufficio di statistica.",
+      ru: "Люди, получающие на конец года пенсию из собственной пенсионной системы страны, по подсчёту её статистической службы.",
+    },
+  ),
+  national(
+    "income.mean_pension_rub",
+    "currency",
+    { min: 100, max: 10_000_000 },
+    { code: "SDG indicator 1.3.1, persons receiving a pension", url: SDG_1_3_1 },
+    {
+      en: "Average monthly pension (roubles)",
+      de: "Durchschnittliche Monatsrente (Rubel)",
+      fr: "Pension mensuelle moyenne (roubles)",
+      it: "Pensione mensile media (rubli)",
+      ru: "Средний размер пенсии в месяц (рубли)",
+    },
+    {
+      en: "The average pension the country's own pension system pays a month at the end of the year, in roubles.",
+      de: "Die durchschnittliche Rente, die das eigene Rentensystem des Landes am Jahresende pro Monat zahlt, in Rubel.",
+      fr: "La pension moyenne que le système de pensions propre au pays verse par mois en fin d'année, en roubles.",
+      it: "La pensione media che il sistema pensionistico proprio del paese paga al mese a fine anno, in rubli.",
+      ru: "Средняя пенсия, которую собственная пенсионная система страны выплачивает в месяц на конец года, в рублях.",
+    },
+  ),
+  national(
+    "health.hospital_beds",
+    "count",
+    { min: 0, max: 10_000_000 },
+    { code: "World Development Indicators, hospital beds (SH.MED.BEDS.ZS)", url: WDI_BEDS },
+    {
+      en: "Hospital beds",
+      de: "Spitalbetten",
+      fr: "Lits d'hôpital",
+      it: "Posti letto ospedalieri",
+      ru: "Больничные койки",
+    },
+    {
+      en: "Beds for inpatients in the country's hospitals at the end of the year, as its statistical office counts them.",
+      de: "Betten für stationäre Patientinnen und Patienten in den Spitälern des Landes am Jahresende, wie das Statistikamt sie zählt.",
+      fr: "Lits pour patients hospitalisés dans les hôpitaux du pays en fin d'année, tels que l'office statistique les compte.",
+      it: "Posti letto per degenti negli ospedali del paese a fine anno, come li conta l'ufficio di statistica.",
+      ru: "Койки для стационарных больных в больницах страны на конец года, по подсчёту её статистической службы.",
+    },
+  ),
+  // The same counts for one unit of a place's own division: measures of their own, so a district
+  // never stands in a list of countries.
+  national(
+    "population.unit.residents",
+    "count",
+    { min: 0, max: 500_000_000 },
+    "Population_figure",
+    {
+      en: "Population of a district or city at the end of the year",
+      de: "Bevölkerung eines Bezirks oder einer Stadt am Jahresende",
+      fr: "Population d'un district ou d'une ville en fin d'année",
+      it: "Popolazione di un distretto o di una città a fine anno",
+      ru: "Население района или города на конец года",
+    },
+    {
+      en: "Everyone the statistical office counts in the unit on the last day of the year.",
+      de: "Alle, die das Statistikamt am letzten Tag des Jahres in der Einheit zählt.",
+      fr: "Toutes les personnes que l'office statistique compte dans l'unité le dernier jour de l'année.",
+      it: "Tutte le persone che l'ufficio di statistica conta nell'unità l'ultimo giorno dell'anno.",
+      ru: "Все, кого статистическая служба учитывает в единице в последний день года.",
+    },
+    ONE_UNIT,
+  ),
+  national(
+    "population.unit.births",
+    "count",
+    { min: 0, max: 50_000_000 },
+    "Live_birth",
+    {
+      en: "Live births in a district or city in a year",
+      de: "Lebendgeburten in einem Bezirk oder einer Stadt pro Jahr",
+      fr: "Naissances vivantes dans un district ou une ville par an",
+      it: "Nati vivi in un distretto o in una città all'anno",
+      ru: "Живорождения в районе или городе за год",
+    },
+    {
+      en: "Children born alive during the year whom the statistical office counts for the unit.",
+      de: "Im Lauf des Jahres lebend geborene Kinder, die das Statistikamt der Einheit zurechnet.",
+      fr: "Enfants nés vivants au cours de l'année que l'office statistique compte pour l'unité.",
+      it: "Bambini nati vivi nel corso dell'anno che l'ufficio di statistica attribuisce all'unità.",
+      ru: "Дети, родившиеся живыми в течение года, которых статистическая служба относит к единице.",
+    },
+    ONE_UNIT,
+  ),
+  national(
+    "population.unit.deaths",
+    "count",
+    { min: 0, max: 50_000_000 },
+    "Death",
+    {
+      en: "Deaths in a district or city in a year",
+      de: "Todesfälle in einem Bezirk oder einer Stadt pro Jahr",
+      fr: "Décès dans un district ou une ville par an",
+      it: "Decessi in un distretto o in una città all'anno",
+      ru: "Смерти в районе или городе за год",
+    },
+    {
+      en: "Deaths during the year that the statistical office counts for the unit, whatever the cause.",
+      de: "Todesfälle im Lauf des Jahres, die das Statistikamt der Einheit zurechnet, unabhängig von der Ursache.",
+      fr: "Décès au cours de l'année que l'office statistique compte pour l'unité, quelle qu'en soit la cause.",
+      it: "Decessi nel corso dell'anno che l'ufficio di statistica attribuisce all'unità, qualunque sia la causa.",
+      ru: "Смерти в течение года, которые статистическая служба относит к единице, по любой причине.",
+    },
+    ONE_UNIT,
+  ),
+  national(
+    "population.unit.net_migration",
+    "count",
+    { min: -20_000_000, max: 20_000_000 },
+    "Net_migration",
+    {
+      en: "Net migration of a district or city in a year",
+      de: "Wanderungssaldo eines Bezirks oder einer Stadt pro Jahr",
+      fr: "Solde migratoire d'un district ou d'une ville par an",
+      it: "Saldo migratorio annuo di un distretto o di una città",
+      ru: "Миграционное сальдо района или города за год",
+    },
+    {
+      en: "People who moved into the unit during the year minus people who moved out of it, as the statistical office counts them.",
+      de: "Personen, die im Lauf des Jahres in die Einheit gezogen sind, minus Personen, die weggezogen sind, wie das Statistikamt sie zählt.",
+      fr: "Personnes venues s'établir dans l'unité au cours de l'année, moins celles qui l'ont quittée, telles que l'office statistique les compte.",
+      it: "Persone che si sono trasferite nell'unità nel corso dell'anno, meno quelle che l'hanno lasciata, come le conta l'ufficio di statistica.",
+      ru: "Число приехавших в единицу в течение года минус число уехавших, по подсчёту статистической службы.",
+    },
+    ONE_UNIT,
+  ),
+  national(
+    "income.unit.pensioners",
+    "count",
+    { min: 0, max: 500_000_000 },
+    { code: "SDG indicator 1.3.1, persons receiving a pension", url: SDG_1_3_1 },
+    {
+      en: "People receiving a pension in a district or city",
+      de: "Personen, die in einem Bezirk oder einer Stadt eine Rente beziehen",
+      fr: "Personnes percevant une pension dans un district ou une ville",
+      it: "Persone che percepiscono una pensione in un distretto o in una città",
+      ru: "Получатели пенсий в районе или городе",
+    },
+    {
+      en: "People in the unit who receive a pension at the end of the year, as the statistical office counts them.",
+      de: "Personen in der Einheit, die am Jahresende eine Rente beziehen, wie das Statistikamt sie zählt.",
+      fr: "Personnes de l'unité qui perçoivent une pension en fin d'année, telles que l'office statistique les compte.",
+      it: "Persone dell'unità che a fine anno percepiscono una pensione, come le conta l'ufficio di statistica.",
+      ru: "Жители единицы, получающие пенсию на конец года, по подсчёту статистической службы.",
+    },
+    ONE_UNIT,
   ),
 ];

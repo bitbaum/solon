@@ -9,6 +9,7 @@
  * Every line is the publisher's own, in its words and amounts. Where each is
  * placed on the standard taxonomies is Solon's reading, said so on the page.
  */
+import { bodyPublisher } from "@/lib/config/bodies";
 import type { BudgetDocumentInput } from "@/lib/budgets/documents";
 import { STATE_BUDGET } from "../scopes";
 
@@ -16,8 +17,10 @@ const READ = "2026-11-10";
 const HOLDER = { scheme: "wikidata", value: "Q23427" };
 
 export const SO_BUDGET_2023_LAW = {
-  publisher:
-    "Parliament of the Republic of South Ossetia: the Law on the execution of the State Budget of the Republic of South Ossetia for 2023, as read",
+  publisher: bodyPublisher(
+    "rso.parliament",
+    "the Law on the execution of the State Budget of the Republic of South Ossetia for 2023, as read",
+  ),
   url: "https://parliamentrso.org/node/4876",
   read: READ,
   expect: [
@@ -30,8 +33,10 @@ export const SO_BUDGET_2023_LAW = {
 
 /** Appendix 1, the revenue lines, a spreadsheet the law's page links (sha256 6344138c…2c4a on 2026-11-10). */
 const APPENDIX_1 = {
-  publisher:
-    "Parliament of the Republic of South Ossetia: Appendix 1 to the Law on the execution of the State Budget of the Republic of South Ossetia for 2023 (the revenue lines, a spreadsheet), as read",
+  publisher: bodyPublisher(
+    "rso.parliament",
+    "Appendix 1 to the Law on the execution of the State Budget of the Republic of South Ossetia for 2023 (the revenue lines, a spreadsheet), as read",
+  ),
   url: "https://parliamentrso.org/sites/default/files/sites/default/files/source_images/prilozhenie_1_2.xlsx",
   read: READ,
   unchecked: true as const,
@@ -43,8 +48,10 @@ const APPENDIX_1 = {
  * the allocations as amended (8,952,405.3 thousand roubles), not the 9,234,425.6 spent.
  */
 const APPENDIX_3 = {
-  publisher:
-    "Parliament of the Republic of South Ossetia: Appendix 3 to the Law on the State Budget of the Republic of South Ossetia for 2023 (allocations by section, a spreadsheet the execution law's page links), as read",
+  publisher: bodyPublisher(
+    "rso.parliament",
+    "Appendix 3 to the Law on the State Budget of the Republic of South Ossetia for 2023 (allocations by section, a spreadsheet the execution law's page links), as read",
+  ),
   url: "https://parliamentrso.org/sites/default/files/sites/default/files/source_images/prilozhenie_3.xls",
   read: READ,
   unchecked: true as const,

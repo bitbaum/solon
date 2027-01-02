@@ -49,6 +49,9 @@ export default async function ContestedPlacePage({
     ...view.rows.flatMap((r) =>
       r.cells.flatMap((c) => c.provisions.flatMap((p) => (p.act ? [p.act] : []))),
     ),
+    ...view.scenarios.flatMap((x) =>
+      x.rows.flatMap((r) => r.provisions.flatMap((p) => (p.act ? [p.act] : []))),
+    ),
   ];
   const actIds = new Map<string, string>();
   for (const act of acts) {

@@ -3,10 +3,11 @@
  * (src/lib/statistics/gaps.ts): each line says what the office's compendium for 2025 prints, in
  * its own terms, and rests on words read in it on 2026-12-28. The topics another place already
  * has a line for (prices, real GDP, living conditions, crime by background) are reused, not
- * rewritten; three are new and open to any place. A proposal is this site's own and says so. Written
+ * rewritten; the others are new and open to any place. A proposal is this site's own and says so. Written
  * in English and in Russian, the language the office publishes in.
  */
 import { brand } from "@/lib/brand/brand";
+import { bodyPublisher } from "@/lib/config/bodies";
 import type { LocalizedText } from "@/lib/config/places/schema";
 import { SO_COMPENDIUM } from "@/lib/config/places/so-series";
 import { GEOSTAT_ON_THE_TERRITORY } from "./series-notes-so";
@@ -14,24 +15,32 @@ import { GEOSTAT_ON_THE_TERRITORY } from "./series-notes-so";
 const READ = "2026-12-28";
 const PLACE = { scheme: "wikidata", value: "Q23427" };
 const OFFICE = "so.state-statistics-office";
-const PUBLISHER =
-  "Управление государственной статистики Республики Южная Осетия (State Statistics Office of the Republic of South Ossetia)";
+const PUBLISHER = `${bodyPublisher("rso.statistics", undefined, "ru")} (${bodyPublisher("rso.statistics")})`;
 const AUTHOR = `${brand.name}'s configuration (2026-12-28).`;
 const PROPOSED = `${brand.name}'s configuration (2026-12-28). A possibility stated for discussion; not a recommendation to the Office and not a finding about it.`;
 
-const ev = (publisher: string, url: string, expect: string[]) => ({
+/** The pension and hospital lines, added after the series they are about, were read on this day. */
+const READ_LATER = "2027-01-01";
+const later = <T extends { author: string }>(stated: T): T => ({
+  ...stated,
+  author: stated.author.replace(READ, READ_LATER),
+});
+
+const ev = (publisher: string, url: string, expect: string[], read = READ) => ({
   publisher,
   url,
-  read: READ,
+  read,
   expect,
 });
 /** The compendium, with the words a line relies on. */
-export const compendium = (...expect: string[]) =>
+const compendiumOn = (read: string, ...expect: string[]) =>
   ev(
     "Управление государственной статистики РЮО: Статистический сборник за 2025 год",
     SO_COMPENDIUM,
     expect,
+    read,
   );
+export const compendium = (...expect: string[]) => compendiumOn(READ, ...expect);
 
 interface TopicText {
   key: string;
@@ -196,6 +205,94 @@ export const SO_TOPICS = [
       },
     ],
   }),
+  later(
+    topic({
+      key: "income.pensions_by_kind",
+      label: { en: "What a pension is paid for", ru: "За что выплачивается пенсия" },
+      question: {
+        en: "How many people are paid a pension for age, for disability and for the loss of a provider, and how many of them are also paid by another state?",
+        ru: "Сколько людей получает пенсию по старости, по инвалидности и по потере кормильца и скольким из них платит также другое государство?",
+      },
+      purposes: [
+        {
+          en: "Pensions for age, for disability and for survivors grow for different reasons. One total cannot say whether people are living longer or falling ill.",
+          ru: "Число пенсий по старости, по инвалидности и по потере кормильца растёт по разным причинам. По одному итогу не видно, стали ли люди дольше жить или чаще болеть.",
+        },
+        {
+          en: "An average says what pensioners live on only when it is known who also has a second pension.",
+          ru: "Средний размер показывает, на что живут пенсионеры, только если известно, у кого есть вторая пенсия.",
+        },
+      ],
+      measured: {
+        key: "by_reason",
+        label: {
+          en: "People paid by the pension system, by the reason they are paid",
+          ru: "Получатели пенсий и социальных выплат по основанию назначения",
+        },
+      },
+      cautions: [
+        {
+          en: "Systems draw the line differently: what one calls a disability pension another pays as a benefit under another name.",
+          ru: "Системы проводят границу по-разному: то, что в одной называется пенсией по инвалидности, в другой выплачивается как пособие под другим названием.",
+        },
+      ],
+      risks: [SMALL_NUMBERS],
+      companions: [
+        {
+          en: "The average amount for each kind, and the subsistence minimum of a pensioner.",
+          ru: "Средний размер по каждому виду и прожиточный минимум пенсионера.",
+        },
+        {
+          en: "The number of people above working age.",
+          ru: "Число людей старше трудоспособного возраста.",
+        },
+      ],
+    }),
+  ),
+  later(
+    topic({
+      key: "health.hospital_use",
+      label: { en: "How far hospitals are used", ru: "Насколько загружены больницы" },
+      question: {
+        en: "How many people are treated in hospital in a year, how long do they stay, and what share of the beds is in use?",
+        ru: "Сколько людей за год лечится в больницах, как долго они там находятся и какая доля коек занята?",
+      },
+      purposes: [
+        {
+          en: "A number of beds says what could be used, not what is. Too many empty beds and too few free ones look the same in it.",
+          ru: "Число коек показывает, чем можно пользоваться, а не чем пользуются. По нему не отличить избыток пустых коек от нехватки свободных.",
+        },
+        {
+          en: "To decide where doctors, equipment and money are needed, and which treatment people travel away for.",
+          ru: "Чтобы решать, где нужны врачи, оборудование и деньги и за каким лечением люди уезжают.",
+        },
+      ],
+      measured: {
+        key: "stays_and_occupancy",
+        label: {
+          en: "Patients treated, average length of stay and the share of beds in use",
+          ru: "Число пролеченных, средняя длительность пребывания и доля занятых коек",
+        },
+      },
+      cautions: [
+        {
+          en: "It counts stays, not people: someone admitted twice is counted twice. Treatment outside the place is not in it.",
+          ru: "Учитываются случаи, а не люди: поступивший дважды учтён дважды. Лечение за пределами территории сюда не входит.",
+        },
+      ],
+      risks: [SMALL_NUMBERS],
+      companions: [
+        {
+          en: "Day treatment and round-the-clock beds, shown apart.",
+          ru: "Дневной и круглосуточный стационар — раздельно.",
+        },
+        {
+          en: "People sent for treatment outside the place.",
+          ru: "Число направленных на лечение за пределы территории.",
+        },
+      ],
+    }),
+  ),
 ];
 
 const line = (
@@ -219,6 +316,12 @@ const line = (
   evidence,
   proposal: { collect, accompany, office: OFFICE, author: PROPOSED },
 });
+
+/** A line read on the later day, its proposal signed with that day. */
+const laterLine = (...args: Parameters<typeof line>) => {
+  const stated = line(...args);
+  return { ...stated, proposal: later(stated.proposal) };
+};
 
 export const SO_COVERAGE = [
   line(
@@ -375,6 +478,60 @@ export const SO_COVERAGE = [
       },
     ],
   ),
+  laterLine(
+    "income.pensions_by_kind",
+    "by_reason",
+    "partial",
+    {
+      en: "The compendium prints how many people are paid a pension of the Republic (6,675 at the end of 2025), by city and district, with the average and the minimum pension. It does not split them by the reason the pension is paid for, and does not say how many are also paid a pension by another state.",
+      ru: "В сборнике приведено число получателей пенсий РЮО (6 675 на конец 2025 года), по городам и районам, средний и минимальный размер пенсии. Разбивки по основанию назначения нет, и не сказано, сколько из них получает также пенсию другого государства.",
+    },
+    [
+      compendiumOn(
+        READ_LATER,
+        "Численность пенсионеров по городам и районам",
+        "Минимальный размер пенсий, руб.",
+      ),
+    ],
+    ["Whether the body that pays the pensions publishes them by kind elsewhere"],
+    {
+      en: "Print the same table 3.2 by kind of pension (age, disability, loss of a provider, other), from the records the pensions are already paid on, with the average for each kind.",
+      ru: "Публиковать ту же таблицу 3.2 по видам пенсий (по старости, по инвалидности, по потере кормильца, прочие) по тем же данным, на основании которых пенсии уже выплачиваются, со средним размером по каждому виду.",
+    },
+    [
+      {
+        en: "How many of the people counted are also paid a pension by another state, as a number or as “not known”.",
+        ru: "Сколько из учтённых получает также пенсию другого государства — числом или с пометкой «неизвестно».",
+      },
+    ],
+  ),
+  laterLine(
+    "health.hospital_use",
+    "stays_and_occupancy",
+    "not_collected",
+    {
+      en: "The compendium prints the beds of each hospital by specialisation (535 in 2025, unchanged since 2022) and the operations done (801 in round-the-clock wards in 2025). It prints no number of patients admitted, no length of stay and no share of beds in use.",
+      ru: "В сборнике приведены койки каждой больницы по специализации (535 в 2025 году, без изменений с 2022 года) и число операций (801 в круглосуточном стационаре в 2025 году). Число поступивших больных, длительность пребывания и доля занятых коек не приводятся.",
+    },
+    [
+      compendiumOn(
+        READ_LATER,
+        "Всего больничных коек в РЮО",
+        "Хирургическая работа в больничных учреждениях",
+      ),
+    ],
+    ["Whether the Ministry of Health publishes admissions elsewhere"],
+    {
+      en: "Ask each of the eight hospitals for two numbers a year, patients discharged and days they stayed, and print them beside the beds: length of stay and the share of beds in use follow from them.",
+      ru: "Запрашивать у каждой из восьми больниц два числа в год — выписанных больных и проведённых ими койко-дней — и публиковать их рядом с числом коек: из них получаются длительность пребывания и доля занятых коек.",
+    },
+    [
+      {
+        en: "Whether the beds for old people (35) are counted in.",
+        ru: "Учтены ли койки для престарелых (35).",
+      },
+    ],
+  ),
 ];
 
 const GEOSTAT = "National Statistics Office of Georgia (Geostat)";
@@ -516,6 +673,41 @@ export const SO_COMPARATORS = [
       "Geostat: Living conditions",
       "https://www.geostat.ge/en/modules/categories/192/living-conditions",
       ["Share of population under absolute poverty line, %"],
+    ),
+  ),
+  published(
+    "income.pensions_by_kind",
+    "by_reason",
+    "GE",
+    GEOSTAT,
+    {
+      en: "Georgia's office counts people paid the pension for age apart (888.5 thousand in 2025) and prints what the other payments, its “social package”, are awarded for: disability, loss of a provider, war veteran status.",
+      ru: "Статистическая служба Грузии отдельно считает получателей пенсии по старости (888,5 тысячи в 2025 году) и указывает, за что назначены остальные выплаты, «социальный пакет»: инвалидность, потеря кормильца, статус ветерана войны.",
+    },
+    ev(
+      "Geostat: Indicators of Social Protection (2025), 6 February 2026",
+      "https://geostat.ge/media/76698/INDICATORS-OF-SOCIAL-PROTECTION---%282025%29.pdf",
+      [
+        "the number of persons receiving pension was 888.5 thousand",
+        "percent are due to disability",
+      ],
+      READ_LATER,
+    ),
+  ),
+  published(
+    "health.hospital_use",
+    "stays_and_occupancy",
+    "DE",
+    "Federal Statistical Office of Germany (Destatis)",
+    {
+      en: "Germany's office publishes, for every year, the cases treated in hospitals, the average length of stay and the bed occupancy rate, beside the number of beds.",
+      ru: "Федеральное статистическое управление Германии публикует за каждый год число случаев лечения в больницах, среднюю длительность пребывания и долю занятых коек рядом с числом коек.",
+    },
+    ev(
+      "Destatis: Hospitals, hospital beds and movement of patients",
+      "https://www.destatis.de/EN/Themes/Society-Environment/Health/Hospitals/Tables/gd-hospitals-years.html",
+      ["average length of stay", "bed occupancy rate"],
+      READ_LATER,
     ),
   ),
 ];

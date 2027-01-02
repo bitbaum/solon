@@ -28,6 +28,14 @@ export const PLACES_REPO_FILES: readonly { source: string; file: string }[] = [
   { source: "ee-ehak-units", file: "data/places/estonia/administrative-units.json" },
   { source: "so-constitution-units", file: "data/places/south-ossetia/administrative-units.json" },
   { source: "so-statistics-office", file: "data/places/south-ossetia/statistics-office.csv" },
+  {
+    source: "so-statistics-office-districts",
+    file: "data/places/south-ossetia/statistics-office-districts.csv",
+  },
+  {
+    source: "so-statistics-office-part-year",
+    file: "data/places/south-ossetia/statistics-office-part-year.csv",
+  },
   { source: "il-cbs-localities", file: "data/places/israel/localities.json" },
   { source: "ee-income-tax", file: "data/places/estonia/income-tax.json" },
   { source: "us-census-units", file: "data/places/united-states/administrative-units.json" },

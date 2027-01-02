@@ -316,7 +316,26 @@ export const sourceSchema = z.object({
    * its page for people, so a figure opens its table and not the publisher's front page.
    */
   pages: z
-    .record(metricKey, z.object({ code: z.string().min(1), page: z.url({ protocol: /^https$/ }) }))
+    .record(
+      metricKey,
+      z.object({
+        code: z.string().min(1),
+        page: z.url({ protocol: /^https$/ }),
+        /**
+         * Where the publisher prints a variant of the measure in a document of its own (a part of a
+         * year): the page for that variant and year, so a figure opens the document it was read in.
+         */
+        readings: z
+          .array(
+            z.object({
+              variant: z.string().min(1),
+              year: z.number().int(),
+              page: z.url({ protocol: /^https$/ }),
+            }),
+          )
+          .optional(),
+      }),
+    )
     .optional(),
   /** SPDX identifier; must be on the licence policy or the importer does not run. */
   licence: z.string().min(1),

@@ -11,6 +11,7 @@
  * never a blank. The topics are the same for every place, so every comparison
  * has one shape.
  */
+import { bodyPublisher, bodySite } from "@/lib/config/bodies";
 import { defineContests, defineContestTopics } from "@/lib/places/contested";
 import { LEVANT_CONTESTS } from "./contests/levant";
 
@@ -159,8 +160,10 @@ export const CONTEST_TOPICS = defineContestTopics([
 const READ = "2026-11-10";
 
 const SO_CONSTITUTION = {
-  publisher:
-    "Parliament of the Republic of South Ossetia: the Constitution of the Republic of South Ossetia, as read",
+  publisher: bodyPublisher(
+    "rso.parliament",
+    "the Constitution of the Republic of South Ossetia, as read",
+  ),
   url: "https://parliamentrso.org/node/3567",
   read: READ,
   expect: [
@@ -203,21 +206,27 @@ const GE_CONSTITUTION = {
 };
 
 const SO_TAX_CODE_PAGE = {
-  publisher:
-    "Parliament of the Republic of South Ossetia: the page for the Tax Code of the Republic of South Ossetia, Part Two, as read",
+  publisher: bodyPublisher(
+    "rso.parliament",
+    "the page for the Tax Code of the Republic of South Ossetia, Part Two, as read",
+  ),
   url: "https://parliamentrso.org/node/5469",
   read: READ,
   expect: ["Налоговый кодекс Республики Южная Осетия. Часть вторая", "Текст кодекса скачать тут"],
 };
 
 /**
- * The code's text is a Word file the page links ("Текст кодекса скачать тут"), read by
- * converting it with LibreOffice (sha256 230b30c4…6672 on 2026-11-10). The weekly check
- * cannot read a Word file, so it checks the page that links it.
+ * The code's text is a Word file the page links ("Текст кодекса скачать тут"): 3,724,800 bytes,
+ * sha256 230b30c4ad7ceab3a5d139698338ed8c623b2f10dd6922902fc10c79e4cf6672 on 2026-11-10 and
+ * again on 2026-12-29. Solon's reader cuts it into Art. 146 to 469 (`law/text/attached.ts`,
+ * `so-text.ts`), and the register keeps the file's hash and address with the version read from
+ * it. The weekly check cannot read a Word file, so it checks the page that links it.
  */
 const SO_TAX_CODE_FILE = {
-  publisher:
-    "Parliament of the Republic of South Ossetia: the Tax Code of the Republic of South Ossetia, Part Two, the Word file the page links, as read",
+  publisher: bodyPublisher(
+    "rso.parliament",
+    "the Tax Code of the Republic of South Ossetia, Part Two, the Word file the page links, as read",
+  ),
   url: "https://parliamentrso.org/sites/default/files/sites/default/files/source_images/nalogovyy_kodeks_respubliki_yuzhnaya_osetiya_ch.2_ispr_parl_0.doc",
   read: READ,
   unchecked: true as const,
@@ -677,6 +686,364 @@ const AREA_CONTESTS = AREAS.map((a) => ({
   open: AREA_OPEN,
 }));
 
+/**
+ * The scenario's sources, each opened on 2026-12-29 (the President's acts and statements of
+ * 30 May, 21 June and 26 September 2022 on 2026-12-31). The Constitution of the Russian Federation
+ * is Garant's consolidated copy at constitution.garant.ru, one page an article (the President's
+ * site, kremlin.ru, carries the same text but answered Solon's reader only without encryption);
+ * the treaty of 2015 is the copy South Ossetia's President publishes; the tax rates are the
+ * Federal Tax Service's own pages on each tax, which summarise the Tax Code and name its articles.
+ */
+const READ_SCENARIO = "2026-12-29";
+const ruToday = (article: string, path: string, expect: string[]) => ({
+  publisher: `Garant: the Constitution of the Russian Federation, Art. ${article}, consolidated copy (not the official publication), as read`,
+  url: `https://constitution.garant.ru/rf/chapter/${path}/`,
+  read: READ_SCENARIO,
+  expect,
+});
+const alania = (article: string, path: string, expect: string[]) => ({
+  publisher: `Garant: the Constitution of the Republic of North Ossetia–Alania, Art. ${article}, consolidated copy (not the official publication), as read`,
+  url: `https://constitution.garant.ru/region/cons_osetiya/chapter/${path}/`,
+  read: READ_SCENARIO,
+  expect,
+});
+const taxService = (tax: string, path: string, expect: string[]) => ({
+  publisher: `Federal Tax Service of Russia: ${tax} (the service's summary of the Tax Code), as read`,
+  url: `https://www.nalog.gov.ru/rn77/taxation/taxes/${path}/`,
+  read: READ_SCENARIO,
+  expect,
+});
+const TREATY_2015 = (expect: string[]) => ({
+  publisher: bodyPublisher(
+    "rso.president",
+    "the Treaty between the Republic of South Ossetia and the Russian Federation on alliance and integration, signed in Moscow on 18 March 2015, as read",
+  ),
+  url: "https://presidentruo.org/dogovor-mezhdu-respublikoj-yuzhnaya-osetiya-i-rossijskoj-federaciej/",
+  read: READ_SCENARIO,
+  expect,
+});
+const REFERENDUM_DECREE_2022 = {
+  publisher: bodyPublisher(
+    "rso.president",
+    "the Decree “On calling a referendum of the Republic of South Ossetia” of 13 May 2022, as read",
+  ),
+  url: "https://presidentruo.org/ukaz-o-naznachenii-referenduma-respubliki-yuzhnaya-osetiya-2/",
+  read: READ_SCENARIO,
+  expect: [
+    "Назначить референдум Республики Южная Осетия по вопросу «Вы поддерживаете объединение Республики Южная Осетия и России?»",
+    "Дату проведения референдума назначить на 17 июля 2022 года",
+  ],
+};
+const PRESIDENT_2022 = (what: string, path: string, expect: string[]) => ({
+  publisher: bodyPublisher("rso.president", `${what}, as read`),
+  url: `${bodySite("rso.president")}/${path}/`,
+  read: "2026-12-31",
+  expect,
+});
+const ruQuote = <E>(text: string, en: string, evidence: E) => ({
+  text,
+  lang: "ru",
+  translation: { en },
+  evidence: [evidence],
+});
+
+/**
+ * South Ossetia as a subject of the Russian Federation: a what-if, not a side. No text read
+ * makes it so; the section says that first, then what Russia's federal texts and one
+ * republic's own constitution say on the questions every contest asks.
+ */
+const SO_AS_SUBJECT = {
+  key: "subject_of_russia",
+  name: {
+    en: "South Ossetia as a subject of the Russian Federation",
+    de: "Südossetien als Subjekt der Russischen Föderation",
+    fr: "L'Ossétie du Sud comme sujet de la Fédération de Russie",
+    it: "L'Ossezia del Sud come soggetto della Federazione Russa",
+    ru: "Южная Осетия как субъект Российской Федерации",
+    zh: "南奥塞梯作为俄罗斯联邦主体",
+    ja: "ロシア連邦の構成主体としての南オセチア",
+    ko: "러시아 연방의 구성 주체로서의 남오세티야",
+  },
+  status: {
+    en: "No law read here makes South Ossetia a subject of the Russian Federation, and neither side of this comparison says it is one. Russia's Constitution lists the Federation's subjects, and South Ossetia is not among them (the list is quoted as that constitution prints it; it includes areas Ukraine's constitution counts as Ukraine's, which have comparisons of their own); the treaty of 18 March 2015 is made between two states. The question has been put: on 13 May 2022 a decree of South Ossetia's President called a referendum for 17 July 2022 on uniting with Russia. On 30 May 2022 a decree of the next President suspended it until consultations with Russia were complete; after those of 14 and 15 June, a statement said the question had first to be reworded and publicly discussed. On 26 September 2022 the President called joining the Russian Federation the end result of integration, and a step South Ossetia could not take unilaterally. No later act that calls the referendum again was found. What follows is a what-if: what Russia's federal texts say on the same questions for any subject, and, as one example of a republic's own constitution inside the Federation, that of North Ossetia–Alania, which South Ossetia's statistics office names as its neighbour to the north. What form such a subject would take, and what its own constitution would say, no text read here decides.",
+    de: "Kein hier gelesenes Gesetz macht Südossetien zu einem Subjekt der Russischen Föderation, und keine Seite dieses Vergleichs sagt, es sei eines. Russlands Verfassung zählt die Subjekte der Föderation auf, Südossetien ist nicht darunter (die Liste ist zitiert, wie diese Verfassung sie druckt; sie enthält Gebiete, die die Verfassung der Ukraine zur Ukraine zählt und die eigene Vergleiche haben); der Vertrag vom 18. März 2015 ist zwischen zwei Staaten geschlossen. Die Frage wurde gestellt: Am 13. Mai 2022 setzte ein Erlass des Präsidenten Südossetiens für den 17. Juli 2022 ein Referendum über die Vereinigung mit Russland an. Am 30. Mai 2022 setzte ein Erlass des nächsten Präsidenten es aus, bis die Konsultationen mit Russland abgeschlossen seien; nach jenen vom 14. und 15. Juni hiess es in einer Erklärung, die Frage müsse zuerst neu formuliert und öffentlich erörtert werden. Am 26. September 2022 nannte der Präsident den Beitritt zur Russischen Föderation das Endergebnis der Integration und einen Schritt, den Südossetien nicht einseitig tun könne. Ein späterer Akt, der das Referendum erneut ansetzt, wurde nicht gefunden. Was folgt, ist ein Was-wäre-wenn: was Russlands föderale Texte zu denselben Fragen für jedes Subjekt sagen, und als ein Beispiel für die eigene Verfassung einer Republik innerhalb der Föderation jene von Nordossetien-Alanien, das Südossetiens Statistikamt als nördlichen Nachbarn nennt. Welche Form ein solches Subjekt hätte und was seine eigene Verfassung sagen würde, entscheidet kein hier gelesener Text.",
+    fr: "Aucune loi lue ici ne fait de l'Ossétie du Sud un sujet de la Fédération de Russie, et aucun des deux côtés de cette comparaison ne dit qu'elle en est un. La Constitution de la Russie énumère les sujets de la Fédération, et l'Ossétie du Sud n'y figure pas (la liste est citée telle que cette constitution l'imprime ; elle comprend des territoires que la constitution de l'Ukraine compte comme ukrainiens et qui ont leurs propres comparaisons) ; le traité du 18 mars 2015 est conclu entre deux États. La question a été posée : le 13 mai 2022, un décret du président de l'Ossétie du Sud a fixé au 17 juillet 2022 un référendum sur l'union avec la Russie. Le 30 mai 2022, un décret du président suivant l'a suspendu jusqu'à la fin de consultations avec la Russie ; après celles des 14 et 15 juin, une déclaration a dit que la question devait d'abord être reformulée et débattue publiquement. Le 26 septembre 2022, le président a qualifié l'adhésion à la Fédération de Russie de résultat final de l'intégration, et d'étape que l'Ossétie du Sud ne pouvait franchir unilatéralement. Aucun acte ultérieur convoquant de nouveau le référendum n'a été trouvé. Ce qui suit est une hypothèse : ce que les textes fédéraux russes disent sur les mêmes questions pour tout sujet, et, comme exemple de la constitution propre d'une république au sein de la Fédération, celle de l'Ossétie du Nord-Alanie, que l'office de statistique de l'Ossétie du Sud nomme comme son voisin au nord. Quelle forme prendrait un tel sujet et ce que dirait sa propre constitution, aucun texte lu ici ne le décide.",
+    it: "Nessuna legge letta qui fa dell'Ossezia del Sud un soggetto della Federazione Russa, e nessuna delle due parti di questo confronto dice che lo sia. La Costituzione della Russia elenca i soggetti della Federazione, e l'Ossezia del Sud non è tra questi (l'elenco è citato come lo stampa quella costituzione; comprende aree che la costituzione dell'Ucraina considera ucraine e che hanno confronti propri); il trattato del 18 marzo 2015 è concluso tra due Stati. La questione è stata posta: il 13 maggio 2022 un decreto del presidente dell'Ossezia del Sud ha indetto per il 17 luglio 2022 un referendum sull'unione con la Russia. Il 30 maggio 2022 un decreto del presidente successivo lo ha sospeso fino al termine delle consultazioni con la Russia; dopo quelle del 14 e 15 giugno, una dichiarazione ha detto che il quesito andava prima riformulato e discusso pubblicamente. Il 26 settembre 2022 il presidente ha definito l'ingresso nella Federazione Russa il risultato finale dell'integrazione, e un passo che l'Ossezia del Sud non poteva compiere unilateralmente. Non è stato trovato alcun atto successivo che indica di nuovo il referendum. Ciò che segue è un'ipotesi: che cosa dicono i testi federali russi sulle stesse questioni per ogni soggetto e, come esempio della costituzione propria di una repubblica all'interno della Federazione, quella dell'Ossezia del Nord-Alania, che l'ufficio di statistica dell'Ossezia del Sud indica come vicino a nord. Quale forma avrebbe un tale soggetto e che cosa direbbe la sua costituzione, nessun testo letto qui lo decide.",
+    ru: "Ни один прочитанный здесь закон не делает Южную Осетию субъектом Российской Федерации, и ни одна из сторон этого сравнения не говорит, что она им является. Конституция России перечисляет субъекты Федерации, и Южной Осетии среди них нет (перечень приведён так, как его печатает эта конституция; в нём есть территории, которые Конституция Украины относит к Украине, — для них есть отдельные сравнения); договор от 18 марта 2015 года заключён между двумя государствами. Вопрос был поставлен: 13 мая 2022 года указом Президента Южной Осетии на 17 июля 2022 года был назначен референдум об объединении с Россией. 30 мая 2022 года указом следующего Президента действие этого указа было приостановлено до завершения консультаций с Россией; после консультаций 14–15 июня в заявлении говорилось, что вопрос нужно сначала сформулировать заново и вынести на общественное обсуждение. 26 сентября 2022 года Президент назвал вступление в состав Российской Федерации конечным итогом интеграции и шагом, который Южная Осетия не может сделать в одностороннем порядке. Более позднего акта, которым референдум назначался бы снова, не найдено. Дальнейшее — предположение: что федеральные тексты России говорят по тем же вопросам о любом субъекте и, как один пример собственной конституции республики в составе Федерации, конституция Северной Осетии — Алании, которую статистическое управление Южной Осетии называет соседом на севере. Какую форму имел бы такой субъект и что говорила бы его собственная конституция, ни один прочитанный здесь текст не решает.",
+  },
+  basis: [
+    {
+      label: "Constitution of the Russian Federation, Art. 65 part 1 (the republics)",
+      quote: ruQuote(
+        "1. В составе Российской Федерации находятся субъекты Российской Федерации:\nРеспублика Адыгея (Адыгея), Республика Алтай, Республика Башкортостан, Республика Бурятия, Республика Дагестан, Донецкая Народная Республика, Республика Ингушетия, Кабардино-Балкарская Республика, Республика Калмыкия, Карачаево-Черкесская Республика, Республика Карелия, Республика Коми, Республика Крым, Луганская Народная Республика, Республика Марий Эл, Республика Мордовия, Республика Саха (Якутия), Республика Северная Осетия - Алания, Республика Татарстан (Татарстан), Республика Тыва, Удмуртская Республика, Республика Хакасия, Чеченская Республика, Чувашская Республика - Чувашия; […]",
+        "1. The Russian Federation includes the subjects of the Russian Federation:\nthe Republic of Adygea (Adygea), the Republic of Altai, the Republic of Bashkortostan, the Republic of Buryatia, the Republic of Dagestan, the Donetsk People's Republic, the Republic of Ingushetia, the Kabardino-Balkar Republic, the Republic of Kalmykia, the Karachay-Cherkess Republic, the Republic of Karelia, the Republic of Komi, the Republic of Crimea, the Luhansk People's Republic, the Republic of Mari El, the Republic of Mordovia, the Republic of Sakha (Yakutia), the Republic of North Ossetia–Alania, the Republic of Tatarstan (Tatarstan), the Republic of Tyva, the Udmurt Republic, the Republic of Khakassia, the Chechen Republic, the Chuvash Republic–Chuvashia; […]",
+        ruToday("65", "d4d1c020f5ac1ff694cd399cf1a90fc2", [
+          "В составе Российской Федерации находятся субъекты Российской Федерации",
+          "Республика Саха (Якутия), Республика Северная Осетия - Алания",
+        ]),
+      ),
+    },
+    {
+      label:
+        "Treaty between the Republic of South Ossetia and the Russian Federation on alliance and integration (18 March 2015), preamble",
+      quote: ruQuote(
+        "Республика Южная Осетия и Российская Федерация, именуемые в дальнейшем Договаривающимися Сторонами, […] совершая переход на новый уровень межгосударственных отношений, союзничества и стратегического партнерства, считая, что укрепление союзнических отношений, основанных на глубоких исторических и духовных связях, отвечает национальным интересам обоих государств, […] договорились о нижеследующем:",
+        "The Republic of South Ossetia and the Russian Federation, hereinafter the Contracting Parties, […] moving to a new level of relations between states, of alliance and of strategic partnership, considering that strengthening allied relations founded on deep historical and spiritual ties is in the national interests of both states, […] have agreed as follows:",
+        TREATY_2015([
+          "совершая переход на новый уровень межгосударственных отношений",
+          "отвечает национальным интересам обоих государств",
+        ]),
+      ),
+    },
+    {
+      label: "Decree of the President of the Republic of South Ossetia of 13 May 2022",
+      quote: ruQuote(
+        "1. Назначить референдум Республики Южная Осетия по вопросу «Вы поддерживаете объединение Республики Южная Осетия и России?».\n2. Дату проведения референдума назначить на 17 июля 2022 года.",
+        "1. To call a referendum of the Republic of South Ossetia on the question “Do you support the uniting of the Republic of South Ossetia and Russia?”.\n2. To set the date of the referendum for 17 July 2022.",
+        REFERENDUM_DECREE_2022,
+      ),
+    },
+    {
+      label:
+        "Decree No. 315 of the President of the Republic of South Ossetia of 30 May 2022, point 3",
+      quote: ruQuote(
+        "3. До завершения консультаций приостановить действие Указа Президента Республики Южная Осетия от 13 мая 2022 года «О назначении референдума Республики Южная Осетия».",
+        "3. Until the consultations are complete, to suspend the Decree of the President of the Republic of South Ossetia of 13 May 2022 “On calling a referendum of the Republic of South Ossetia”.",
+        PRESIDENT_2022(
+          "the Decree “On the paths of further integration of the Republic of South Ossetia and the Russian Federation” of 30 May 2022",
+          "ukaz-o-putyax-dalnejshej-integracii-respubliki-yuzhnaya-osetiya-i-rossijskoj-federacii",
+          [
+            "До завершения консультаций приостановить действие Указа Президента Республики Южная Осетия от 13 мая 2022 года",
+          ],
+        ),
+      ),
+    },
+    {
+      label:
+        "Statement of the delegation of the Republic of South Ossetia on its consultations with Russia (21 June 2022)",
+      quote: ruQuote(
+        "[…] участники консультаций пришли к единодушному мнению о том, что инициативной группе по проведению референдума следует сформулировать юридически выверенный вопрос (вопросы), подлежащие внесению на референдум, и обеспечить их широкое общественное обсуждение.",
+        "[…] the participants in the consultations came to the unanimous view that the initiative group for the referendum should formulate a legally sound question (or questions) to be put to the referendum, and ensure that they are widely discussed in public.",
+        PRESIDENT_2022(
+          "the statement on the results of the Russian–South Ossetian consultations of 21 June 2022",
+          "zayavlenie-po-itogam-rossijsko-yugoosetinskix-konsultacij",
+          ["следует сформулировать юридически выверенный вопрос (вопросы)"],
+        ),
+      ),
+    },
+    {
+      label: "Statement of the President of the Republic of South Ossetia of 26 September 2022",
+      quote: ruQuote(
+        "Конечным итогом интеграции мы считаем вступление в состав Российской Федерации. Но этот шаг не может быть осуществлен нами в одностороннем порядке.",
+        "We consider joining the Russian Federation the end result of integration. But this step cannot be taken by us unilaterally.",
+        PRESIDENT_2022(
+          "the statement of 26 September 2022",
+          "zayavleniem-po-referendumam-provodimym-v-luganskoj-doneczkoj-narodnyh-respublikah-zaporozhskoj-i-hersonskoj-oblastyah",
+          [
+            "Конечным итогом интеграции мы считаем вступление в состав Российской Федерации",
+            "Но этот шаг не может быть осуществлен нами в одностороннем порядке",
+          ],
+        ),
+      ),
+    },
+  ],
+  provisions: [
+    {
+      topic: "territory",
+      label: "Constitution of the Russian Federation, Art. 65 part 2",
+      act: ruAct,
+      provision: "art_65",
+      quote: ruQuote(
+        "2. Принятие в Российскую Федерацию и образование в ее составе нового субъекта осуществляются в порядке, установленном федеральным конституционным законом.",
+        "2. Admission to the Russian Federation and the forming of a new subject within it are carried out in the manner set by a federal constitutional law.",
+        ruToday("65", "d4d1c020f5ac1ff694cd399cf1a90fc2", [
+          "Принятие в Российскую Федерацию и образование в ее составе нового субъекта осуществляются в порядке, установленном федеральным конституционным законом",
+        ]),
+      ),
+    },
+    {
+      topic: "territory",
+      label: "Constitution of the Russian Federation, Art. 67 parts 2.1 and 3",
+      act: ruAct,
+      provision: "art_67",
+      quote: ruQuote(
+        "2.1. Российская Федерация обеспечивает защиту своего суверенитета и территориальной целостности. Действия (за исключением делимитации, демаркации, редемаркации государственной границы Российской Федерации с сопредельными государствами), направленные на отчуждение части территории Российской Федерации, а также призывы к таким действиям не допускаются.\n3. Границы между субъектами Российской Федерации могут быть изменены с их взаимного согласия.",
+        "2.1. The Russian Federation ensures the protection of its sovereignty and territorial integrity. Actions (except the delimitation, demarcation and redemarcation of the state border of the Russian Federation with neighbouring states) aimed at alienating part of the territory of the Russian Federation, and calls for such actions, are not permitted.\n3. The borders between subjects of the Russian Federation may be changed by their mutual consent.",
+        ruToday("67", "c7672a3a2e519cd7f61a089671f759ae", [
+          "Российская Федерация обеспечивает защиту своего суверенитета и территориальной целостности",
+          "Границы между субъектами Российской Федерации могут быть изменены с их взаимного согласия",
+        ]),
+      ),
+    },
+    {
+      topic: "territory",
+      label: "Constitution of the Republic of North Ossetia–Alania, Art. 61 parts 1 and 2",
+      act: null,
+      provision: null,
+      quote: ruQuote(
+        "1. Республика (государство) Северная Осетия-Алания является равноправным субъектом в составе Российской Федерации.\n2. Статус Республики Северная Осетия-Алания определяется Конституцией Российской Федерации и настоящей Конституцией.",
+        "1. The Republic (state) of North Ossetia–Alania is a subject with equal rights within the Russian Federation.\n2. The status of the Republic of North Ossetia–Alania is determined by the Constitution of the Russian Federation and by this Constitution.",
+        alania("61", "98c63fbcbeeb1362018330a88cb049e2", [
+          "Республика (государство) Северная Осетия-Алания является равноправным субъектом в составе Российской Федерации",
+        ]),
+      ),
+    },
+    {
+      topic: "lawmaking",
+      label: "Constitution of the Russian Federation, Art. 104 part 1",
+      act: ruAct,
+      provision: "art_104",
+      quote: ruQuote(
+        "1. Право законодательной инициативы принадлежит Президенту Российской Федерации, Совету Федерации, сенаторам Российской Федерации, депутатам Государственной Думы, Правительству Российской Федерации, законодательным (представительным) органам субъектов Российской Федерации. […]",
+        "1. The right of legislative initiative belongs to the President of the Russian Federation, the Federation Council, the senators of the Russian Federation, the deputies of the State Duma, the Government of the Russian Federation and the legislative (representative) bodies of the subjects of the Russian Federation. […]",
+        ruToday("104", "f0919a1a5b9327ff53d0b0cd9f3489ec", [
+          "Право законодательной инициативы принадлежит Президенту Российской Федерации",
+          "законодательным (представительным) органам субъектов Российской Федерации",
+        ]),
+      ),
+    },
+    {
+      topic: "lawmaking",
+      label: "Constitution of the Republic of North Ossetia–Alania, Art. 76 part 1",
+      act: null,
+      provision: null,
+      quote: ruQuote(
+        "1. Право законодательной инициативы принадлежит Главе Республики Северная Осетия-Алания, Правительству Республики Северная Осетия-Алания, депутатам Парламента Республики Северная Осетия-Алания, представительным органам местного самоуправления Республики Северная Осетия-Алания, Прокурору Республики Северная Осетия-Алания. […]",
+        "1. The right of legislative initiative belongs to the Head of the Republic of North Ossetia–Alania, the Government of the Republic of North Ossetia–Alania, the deputies of the Parliament of the Republic of North Ossetia–Alania, the representative bodies of local self-government of the Republic of North Ossetia–Alania and the Prosecutor of the Republic of North Ossetia–Alania. […]",
+        alania("76", "ef67419dbaa01e4d228acc1d3cf42314", [
+          "Право законодательной инициативы принадлежит Главе Республики Северная Осетия-Алания",
+          "представительным органам местного самоуправления Республики Северная Осетия-Алания",
+        ]),
+      ),
+    },
+    {
+      topic: "taxes",
+      label: "Income of a person (the Federal Tax Service's summary; Tax Code, Art. 224)",
+      act: null,
+      provision: null,
+      quote: ruQuote(
+        "По доходам, полученным, начиная, с 2025 года, НК РФ устанавливается новая система налоговых ставок по НДФЛ. […] ставка в размере 13% применяется, если сумма налоговых баз равна или меньше 2,4 млн руб. […] ставка в размере 15% применяется, если сумма налоговых баз превышает 2,4 млн руб. и равна или не более 5 млн руб. в год. […] ставка в размере 18% применяется, если сумма налоговых баз превышает 5 млн руб. и равна или не более 20 млн руб. в год. […] ставка в размере 20% применяется, если сумма налоговых баз превышает 20 млн руб. и равна или не более 50 млн руб. в год.",
+        "For income received from 2025 on, the Tax Code sets a new scale of rates of the tax on the income of persons. […] the rate of 13% applies if the tax bases add up to 2.4 million roubles or less. […] the rate of 15% applies if the tax bases add up to more than 2.4 million and not more than 5 million roubles a year. […] the rate of 18% applies if the tax bases add up to more than 5 million and not more than 20 million roubles a year. […] the rate of 20% applies if the tax bases add up to more than 20 million and not more than 50 million roubles a year.",
+        taxService("the tax on the income of persons", "ndfl", [
+          "По доходам, полученным, начиная, с 2025 года, НК РФ устанавливается новая система налоговых ставок по НДФЛ",
+          "ставка в размере 13% применяется, если сумма налоговых",
+          "ставка в размере 15% применяется, если сумма налоговых",
+          "ставка в размере 18% применяется, если сумма налоговых",
+          "ставка в размере 20% применяется, если сумма налоговых",
+        ]),
+      ),
+    },
+    {
+      topic: "taxes",
+      label: "Profit of a company (the Federal Tax Service's summary; Tax Code, Art. 284)",
+      act: null,
+      provision: null,
+      quote: ruQuote(
+        "Основная ставка 25%\n7% в федеральный бюджет (8% в 2025 - 2030 годах);\n18% в бюджет субъекта РФ (17 % в 2017 - 2030 годах).",
+        "Main rate 25%\n7% to the federal budget (8% in 2025–2030);\n18% to the budget of the subject of the Federation (17% in 2017–2030).",
+        taxService("the tax on the profit of organisations", "profitul", [
+          "Основная ставка",
+          "7% в федеральный бюджет (8% в 2025 - 2030 годах)",
+          "18% в бюджет субъекта РФ (17 % в 2017 - 2030 годах)",
+        ]),
+      ),
+    },
+    {
+      topic: "taxes",
+      label: "Value added (the Federal Tax Service's summary; Tax Code, Art. 164)",
+      act: null,
+      provision: null,
+      quote: ruQuote(
+        "По ставке НДС 10% налогообложение производится в случаях реализации продовольственных товаров, товаров для детей, периодических печатных изданий и книжной продукции, медицинских товаров. […] Ставка НДС 22% применяется во всех остальных случаях",
+        "Value added tax is charged at 10% on the sale of food, goods for children, periodicals and books, and medical goods. […] The rate of 22% applies in all other cases",
+        taxService("value added tax", "nds", [
+          "По ставке НДС 10% налогообложение производится в случаях реализации продовольственных товаров",
+          "Ставка НДС 22% применяется во всех остальных случаях",
+        ]),
+      ),
+    },
+    {
+      topic: "citizenship",
+      label: "Constitution of the Russian Federation, Art. 6 parts 1 and 3",
+      act: ruAct,
+      provision: "art_6",
+      quote: ruQuote(
+        "1. Гражданство Российской Федерации приобретается и прекращается в соответствии с федеральным законом, является единым и равным независимо от оснований приобретения. […]\n3. Гражданин Российской Федерации не может быть лишен своего гражданства или права изменить его.",
+        "1. Citizenship of the Russian Federation is acquired and terminated in accordance with federal law, and is single and equal whatever the grounds on which it was acquired. […]\n3. A citizen of the Russian Federation may not be deprived of their citizenship or of the right to change it.",
+        ruToday("6", "8b7b3c1c76e91f88d33c08b3736aa67a", [
+          "Гражданин Российской Федерации не может быть лишен своего гражданства или права изменить его",
+        ]),
+      ),
+    },
+    {
+      topic: "citizenship",
+      label: "In force today, between two states: the Treaty of 18 March 2015, Art. 6 para. 1",
+      act: null,
+      provision: null,
+      quote: ruQuote(
+        "1. Российская Федерация примет дополнительные меры, касающиеся упрощения процедур приобретения гражданами Республики Южная Осетия гражданства Российской Федерации и внесения в законодательство о гражданстве Российской Федерации необходимых изменений, в соответствии с которыми гражданин Республики Южная Осетия, постоянно проживающий на территории Республики Южная Осетия, может быть принят в гражданство Российской Федерации без соблюдения условия об отказе от имеющегося у него гражданства Республики Южная Осетия.",
+        "1. The Russian Federation will take further measures to simplify the procedures by which citizens of the Republic of South Ossetia acquire citizenship of the Russian Federation, and to make the necessary changes to the legislation on citizenship of the Russian Federation, under which a citizen of the Republic of South Ossetia who lives permanently on the territory of the Republic of South Ossetia may be admitted to citizenship of the Russian Federation without the condition of giving up the citizenship of the Republic of South Ossetia they hold.",
+        TREATY_2015([
+          "может быть принят в гражданство Российской Федерации без соблюдения условия об отказе от имеющегося у него гражданства Республики Южная Осетия",
+        ]),
+      ),
+    },
+    {
+      topic: "movement",
+      label: "Constitution of the Russian Federation, Art. 27",
+      act: ruAct,
+      provision: "art_27",
+      quote: ruQuote(
+        "1. Каждый, кто законно находится на территории Российской Федерации, имеет право свободно передвигаться, выбирать место пребывания и жительства.\n2. Каждый может свободно выезжать за пределы Российской Федерации. Гражданин Российской Федерации имеет право беспрепятственно возвращаться в Российскую Федерацию.",
+        "1. Everyone lawfully present on the territory of the Russian Federation has the right to move freely and to choose a place to stay and to live.\n2. Everyone may freely leave the Russian Federation. A citizen of the Russian Federation has the right to return to the Russian Federation without hindrance.",
+        ruToday("27", "3e01a7fa47957b2f627d012fe630f5c6", [
+          "Каждый может свободно выезжать за пределы Российской Федерации",
+        ]),
+      ),
+    },
+    {
+      topic: "movement",
+      label: "In force today, between two states: the Treaty of 18 March 2015, Art. 3 para. 1",
+      act: null,
+      provision: null,
+      quote: ruQuote(
+        "1. Свободное пересечение российско-югоосетинской государственной границы осуществляется с учетом ограничений, устанавливаемых по соображениям безопасности.",
+        "1. The Russian–South Ossetian state border is crossed freely, subject to restrictions set for reasons of security.",
+        TREATY_2015([
+          "Свободное пересечение российско-югоосетинской государственной границы осуществляется с учетом ограничений, устанавливаемых по соображениям безопасности",
+        ]),
+      ),
+    },
+    {
+      topic: "defence",
+      label: "Constitution of the Russian Federation, Art. 59 parts 1 and 2",
+      act: ruAct,
+      provision: "art_59",
+      quote: ruQuote(
+        "1. Защита Отечества является долгом и обязанностью гражданина Российской Федерации.\n2. Гражданин Российской Федерации несет военную службу в соответствии с федеральным законом.",
+        "1. Defence of the Fatherland is the duty and obligation of a citizen of the Russian Federation.\n2. A citizen of the Russian Federation performs military service in accordance with federal law.",
+        ruToday("59", "cfd6802f4ab1cd4e025322c20eb55836", [
+          "Защита Отечества является долгом и обязанностью гражданина Российской Федерации",
+          "Гражданин Российской Федерации несет военную службу в соответствии с федеральным законом",
+        ]),
+      ),
+    },
+    {
+      topic: "defence",
+      label: "In force today, between two states: the Treaty of 18 March 2015, Art. 2 para. 2",
+      act: null,
+      provision: null,
+      quote: ruQuote(
+        "2. Российская Федерация обеспечивает оборону и безопасность Республики Южная Осетия, включая защиту и охрану государственной границы Республики Южная Осетия. С этой целью отдельные подразделения Вооруженных Сил и органов безопасности Республики Южная Осетия входят в состав Вооруженных Сил и органов безопасности Российской Федерации по согласованию Договаривающихся Сторон.",
+        "2. The Russian Federation ensures the defence and security of the Republic of South Ossetia, including the protection and guarding of the state border of the Republic of South Ossetia. To this end, individual units of the Armed Forces and security bodies of the Republic of South Ossetia become part of the Armed Forces and security bodies of the Russian Federation, as the Contracting Parties agree.",
+        TREATY_2015([
+          "Российская Федерация обеспечивает оборону и безопасность Республики Южная Осетия, включая защиту и охрану государственной границы Республики Южная Осетия",
+        ]),
+      ),
+    },
+  ],
+};
+
 export const CONTESTS = defineContests(CONTEST_TOPICS, [
   {
     place: "south-ossetia",
@@ -684,6 +1051,7 @@ export const CONTESTS = defineContests(CONTEST_TOPICS, [
       { key: "rso", role: "governs", lawAuthority: "rso" },
       { key: "georgia", role: "claims", lawAuthority: null },
     ],
+    scenarios: [SO_AS_SUBJECT],
     provisions: [
       {
         topic: "territory",
@@ -759,7 +1127,7 @@ export const CONTESTS = defineContests(CONTEST_TOPICS, [
         side: "rso",
         label: "Tax Code, Part Two, Art. 228 (income of a person)",
         act: soTaxCode,
-        provision: null,
+        provision: "art_228",
         quote: {
           text: "1. Налоговая ставка устанавливается в размере 12 процентов, если иное не предусмотрено настоящей статьей.",
           lang: "ru",
@@ -774,7 +1142,7 @@ export const CONTESTS = defineContests(CONTEST_TOPICS, [
         side: "rso",
         label: "Tax Code, Part Two, Art. 286 (profit of a company)",
         act: soTaxCode,
-        provision: null,
+        provision: "art_286",
         quote: {
           text: "1. Налоговая ставка устанавливается в размере 20 процентов, за исключением случаев, предусмотренных пунктами 2 - 6 настоящей статьи.",
           lang: "ru",
@@ -789,7 +1157,7 @@ export const CONTESTS = defineContests(CONTEST_TOPICS, [
         side: "rso",
         label: "Tax Code, Part Two, Art. 166 para. 3 (value added)",
         act: soTaxCode,
-        provision: null,
+        provision: "art_166",
         quote: {
           text: "3. Налогообложение производится по налоговой ставке 10 процентов в случаях, не указанных в пунктах 1, 2 и 4 настоящей статьи.",
           lang: "ru",
@@ -921,11 +1289,11 @@ export const CONTESTS = defineContests(CONTEST_TOPICS, [
       },
     ],
     open: {
-      en: "South Ossetia is quoted from its constitution, its Tax Code (Part Two) and its law on the 2023 budget, all as its Parliament publishes them. Georgia is quoted from the Constitute Project's English translation of its constitution, and its tax rates from PwC's summary, which is not the law: the authentic Georgian texts are on matsne.gov.ge, which refused Solon's reader on the day this was read. Not read yet: the statutes each constitution leaves the detail to (citizenship, military service), each side's budget in later years, Georgia's state budget, and what each side's law says about documents and property made under the other's. Solon's own copy of the South Ossetian Tax Code holds only the page that links the code's Word file; reading that file into the register is work in progress.",
-      de: "Südossetien wird aus seiner Verfassung, seinem Steuergesetzbuch (zweiter Teil) und seinem Gesetz über den Haushalt 2023 zitiert, jeweils wie sein Parlament sie veröffentlicht. Georgien wird aus der englischen Übersetzung seiner Verfassung durch das Constitute Project zitiert und seine Steuersätze aus der Zusammenfassung von PwC, die nicht das Gesetz ist: die verbindlichen georgischen Texte stehen auf matsne.gov.ge, das Solons Leseprogramm am Tag der Lektüre abwies. Noch nicht gelesen: die Gesetze, denen jede Verfassung die Einzelheiten überlässt (Staatsbürgerschaft, Militärdienst), die Haushalte späterer Jahre, Georgiens Staatshaushalt und was das Recht jeder Seite über Dokumente und Eigentum sagt, die nach dem Recht der anderen entstanden sind. Solons eigene Kopie des südossetischen Steuergesetzbuchs enthält nur die Seite, die auf dessen Word-Datei verweist; diese Datei in das Register einzulesen, ist in Arbeit.",
-      fr: "L'Ossétie du Sud est citée d'après sa constitution, son code des impôts (deuxième partie) et sa loi sur le budget 2023, tels que son parlement les publie. La Géorgie est citée d'après la traduction anglaise de sa constitution par le Constitute Project, et ses taux d'imposition d'après le résumé de PwC, qui n'est pas la loi : les textes géorgiens authentiques sont sur matsne.gov.ge, qui a refusé le lecteur de Solon le jour de la lecture. Pas encore lus : les lois auxquelles chaque constitution renvoie le détail (citoyenneté, service militaire), les budgets des années suivantes, le budget de l'État géorgien, et ce que le droit de chaque côté dit des documents et biens établis sous le droit de l'autre. La copie de Solon du code des impôts sud-ossète ne contient que la page qui renvoie au fichier Word du code ; lire ce fichier dans le registre est en cours.",
-      it: "L'Ossezia del Sud è citata dalla sua costituzione, dal suo codice tributario (seconda parte) e dalla sua legge sul bilancio 2023, come li pubblica il suo parlamento. La Georgia è citata dalla traduzione inglese della sua costituzione del Constitute Project, e le sue aliquote dal riassunto di PwC, che non è la legge: i testi georgiani autentici sono su matsne.gov.ge, che ha rifiutato il lettore di Solon il giorno della lettura. Non ancora letti: le leggi a cui ciascuna costituzione rinvia i dettagli (cittadinanza, servizio militare), i bilanci degli anni successivi, il bilancio dello Stato georgiano, e ciò che il diritto di ciascuna parte dice di documenti e beni nati sotto il diritto dell'altra. La copia di Solon del codice tributario sudossetino contiene solo la pagina che rimanda al file Word del codice; leggere quel file nel registro è in corso.",
-      ru: "Южная Осетия процитирована по её Конституции, Налоговому кодексу (часть вторая) и закону об исполнении бюджета за 2023 год — так, как их публикует её Парламент. Грузия процитирована по английскому переводу её Конституции, сделанному Constitute Project, а её налоговые ставки — по обзору PwC, который не является законом: подлинные грузинские тексты опубликованы на matsne.gov.ge, который в день чтения отказал программе Solon. Пока не прочитаны: законы, которым каждая конституция оставляет подробности (гражданство, воинская служба), бюджеты следующих лет, государственный бюджет Грузии, а также что право каждой стороны говорит о документах и собственности, оформленных по праву другой. Собственная копия Налогового кодекса Южной Осетии в Solon содержит только страницу со ссылкой на файл Word; чтение этого файла в реестр — в работе.",
+      en: "South Ossetia is quoted from its constitution, its Tax Code (Part Two) and its law on the 2023 budget, all as its Parliament publishes them. Georgia is quoted from the Constitute Project's English translation of its constitution, and its tax rates from PwC's summary, which is not the law: the authentic Georgian texts are on matsne.gov.ge, which refused Solon's reader on the day this was read and has answered it since 31 December 2026. Georgia's State Budget for 2023 is read twice: what was allocated, from the law on it, and what was received and spent, from the report its Ministry of Finance publishes, which is not a law. Both are on Georgia's budget page, with the line for the administration Georgia's law provides for this territory (2,818.0 thousand lari paid in 2023); what else that budget spends for the territory is not broken out. The tax articles of South Ossetia are cut from the Word file its Parliament publishes, and each quote opens its article once Solon's copy has been read again. Not read yet: the statutes each constitution leaves the detail to (citizenship, military service), each side's budget in later years, an act of Georgia's Parliament on the 2023 report, Georgia's constitution and Tax Code in their authentic text, and what each side's law says about documents and property made under the other's.",
+      de: "Südossetien wird aus seiner Verfassung, seinem Steuergesetzbuch (zweiter Teil) und seinem Gesetz über den Haushalt 2023 zitiert, jeweils wie sein Parlament sie veröffentlicht. Georgien wird aus der englischen Übersetzung seiner Verfassung durch das Constitute Project zitiert und seine Steuersätze aus der Zusammenfassung von PwC, die nicht das Gesetz ist: die verbindlichen georgischen Texte stehen auf matsne.gov.ge, das Solons Leseprogramm am Tag der Lektüre abwies und ihm seit dem 31. Dezember 2026 antwortet. Georgiens Staatshaushalt 2023 wird zweimal gelesen: was zugewiesen wurde, aus dem Gesetz darüber, und was eingenommen und ausgegeben wurde, aus dem Bericht des Finanzministeriums, der kein Gesetz ist. Beides steht auf Georgiens Haushaltsseite, mit der Zeile für die Verwaltung, die Georgiens Recht für dieses Gebiet vorsieht (2'818,0 Tausend Lari, 2023 ausbezahlt); was dieser Haushalt sonst für das Gebiet ausgibt, ist nicht gesondert ausgewiesen. Die Steuerartikel Südossetiens werden aus der Word-Datei geschnitten, die sein Parlament veröffentlicht, und jedes Zitat öffnet seinen Artikel, sobald Solons Kopie neu eingelesen ist. Noch nicht gelesen: die Gesetze, denen jede Verfassung die Einzelheiten überlässt (Staatsbürgerschaft, Militärdienst), die Haushalte späterer Jahre, ein Akt des georgischen Parlaments zum Bericht 2023, Georgiens Verfassung und Steuergesetzbuch im verbindlichen Wortlaut, und was das Recht jeder Seite über Dokumente und Eigentum sagt, die nach dem Recht der anderen entstanden sind.",
+      fr: "L'Ossétie du Sud est citée d'après sa constitution, son code des impôts (deuxième partie) et sa loi sur le budget 2023, tels que son parlement les publie. La Géorgie est citée d'après la traduction anglaise de sa constitution par le Constitute Project, et ses taux d'imposition d'après le résumé de PwC, qui n'est pas la loi : les textes géorgiens authentiques sont sur matsne.gov.ge, qui a refusé le lecteur de Solon le jour de la lecture et lui répond depuis le 31 décembre 2026. Le budget de l'État géorgien pour 2023 est lu deux fois : ce qui a été alloué, dans la loi qui l'établit, et ce qui a été perçu et dépensé, dans le rapport que publie son ministère des Finances, qui n'est pas une loi. Les deux figurent sur la page du budget géorgien, avec la ligne de l'administration que le droit géorgien prévoit pour ce territoire (2 818,0 milliers de laris versés en 2023) ; ce que ce budget dépense d'autre pour le territoire n'est pas isolé. Les articles fiscaux de l'Ossétie du Sud sont découpés dans le fichier Word que publie son parlement, et chaque citation ouvre son article dès que la copie de Solon a été relue. Pas encore lus : les lois auxquelles chaque constitution renvoie le détail (citoyenneté, service militaire), les budgets des années suivantes, un acte du parlement géorgien sur le rapport 2023, la constitution et le code des impôts géorgiens dans leur texte authentique, et ce que le droit de chaque côté dit des documents et biens établis sous le droit de l'autre.",
+      it: "L'Ossezia del Sud è citata dalla sua costituzione, dal suo codice tributario (seconda parte) e dalla sua legge sul bilancio 2023, come li pubblica il suo parlamento. La Georgia è citata dalla traduzione inglese della sua costituzione del Constitute Project, e le sue aliquote dal riassunto di PwC, che non è la legge: i testi georgiani autentici sono su matsne.gov.ge, che ha rifiutato il lettore di Solon il giorno della lettura e gli risponde dal 31 dicembre 2026. Il bilancio dello Stato georgiano per il 2023 è letto due volte: ciò che è stato assegnato, dalla legge che lo stabilisce, e ciò che è stato incassato e speso, dal rapporto che pubblica il suo ministero delle Finanze, che non è una legge. Entrambi sono sulla pagina del bilancio della Georgia, con la riga per l'amministrazione che il diritto georgiano prevede per questo territorio (2 818,0 migliaia di lari versati nel 2023); ciò che quel bilancio spende altrimenti per il territorio non è distinto. Gli articoli tributari dell'Ossezia del Sud sono ritagliati dal file Word che pubblica il suo parlamento, e ogni citazione apre il suo articolo non appena la copia di Solon è stata riletta. Non ancora letti: le leggi a cui ciascuna costituzione rinvia i dettagli (cittadinanza, servizio militare), i bilanci degli anni successivi, un atto del parlamento georgiano sul rapporto 2023, la costituzione e il codice tributario georgiani nel testo autentico, e ciò che il diritto di ciascuna parte dice di documenti e beni nati sotto il diritto dell'altra.",
+      ru: "Южная Осетия процитирована по её Конституции, Налоговому кодексу (часть вторая) и закону об исполнении бюджета за 2023 год — так, как их публикует её Парламент. Грузия процитирована по английскому переводу её Конституции, сделанному Constitute Project, а её налоговые ставки — по обзору PwC, который не является законом: подлинные грузинские тексты опубликованы на matsne.gov.ge, который в день чтения отказал программе Solon, а с 31 декабря 2026 года ей отвечает. Государственный бюджет Грузии за 2023 год прочитан дважды: что было выделено — по закону о нём, а что получено и израсходовано — по отчёту, который публикует её Министерство финансов и который не является законом. Оба документа — на странице бюджета Грузии, вместе со строкой администрации, которую право Грузии предусматривает для этой территории (в 2023 году выплачено 2818,0 тыс. лари); что ещё этот бюджет тратит на территорию, отдельно не показано. Налоговые статьи Южной Осетии вырезаны из файла Word, который публикует её Парламент, и каждая цитата открывает свою статью, как только копия в Solon прочитана заново. Пока не прочитаны: законы, которым каждая конституция оставляет подробности (гражданство, воинская служба), бюджеты следующих лет, акт Парламента Грузии об отчёте за 2023 год, Конституция и Налоговый кодекс Грузии в подлинном тексте, а также что право каждой стороны говорит о документах и собственности, оформленных по праву другой.",
     },
   },
   ...LEVANT_CONTESTS,

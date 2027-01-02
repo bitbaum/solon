@@ -6,6 +6,7 @@ import { placesConfig } from "@/lib/config/places";
 import { WORLD } from "@/lib/config/world";
 import { breakdown, history, latestWith, pickBudget, selfReliance } from "../analysis";
 import { budgetIndexRows, budgetSections } from "../page";
+import { summarize } from "../summary";
 import { conversionOf, formatBudgetValue, ofGdp } from "../format";
 import { RATES } from "@/lib/config/money";
 
@@ -136,6 +137,92 @@ describe("South Ossetia's 2023 budget, from its own laws", () => {
     // Transfers to the extra-budgetary funds are not a function: they are the remainder.
     expect(b.rest).toBeCloseTo(128580.01, 1);
     expect(selfReliance(enacted, BUDGET_TAXONOMIES)).toBeNull();
+  });
+});
+
+describe("Georgia's 2023 State Budget, from its Ministry of Finance's report on its execution", () => {
+  const executed = document("ge-state-2023-executed");
+
+  it("states revenue and spending as the report prints them, the lines adding up", () => {
+    const doc = BUDGET_DOCUMENTS.find((d) => d.key === "ge-state-2023-executed")!;
+    expect(documentProblems(doc, BUDGET_TAXONOMIES)).toEqual([]);
+    expect(executed.revenue.get("TR")).toBe(18716484.4);
+    // The report's table by function, in lari to the tetri: ten functions, one total.
+    const spent = doc.lines.filter((l) => l.side === "expenditure");
+    expect(spent.map((l) => l.code)).toEqual([
+      "7.1",
+      "7.2",
+      "7.3",
+      "7.4",
+      "7.5",
+      "7.6",
+      "7.7",
+      "7.8",
+      "7.9",
+      "7.10",
+    ]);
+    expect(spent.reduce((n, l) => n + l.amount, 0)).toBeCloseTo(20901371.04898, 4);
+    expect(executed.expenditure.get("TOTAL")).toBeCloseTo(20901371.04898, 4);
+    expect(executed.expenditure.get("GF10")).toBeCloseTo(5735021.7924, 4);
+    // The report's own "overall balance", not revenue less the total above.
+    expect(executed.balance).toBe(-1981527.6);
+    // It is a report, not a law: no act is claimed for it.
+    expect(doc.act).toBeNull();
+    expect(doc.titleTranslation.en).toMatch(/not a law/);
+  });
+
+  it("says what it cannot place: taxes are one line in the report, so no tax category is filled", () => {
+    expect(executed.revenue.get("D5REC")).toBeUndefined();
+    expect(executed.revenue.get("D2REC")).toBeUndefined();
+    expect(executed.lines.find((l) => l.code === "taxes")?.category).toBeNull();
+  });
+
+  it("rests on its own revenue: grants are 1% of it, and what public-law entities paid in is its own", () => {
+    const r = selfReliance(executed, BUDGET_TAXONOMIES)!;
+    expect(r.own).toBeCloseTo(16994174.9 + 1396519.8 + 130324.6, 1);
+    expect(r.receivedShare).toBeCloseTo(0.0104, 3);
+    expect(r.ownCoverage).toBeCloseTo(0.886, 3);
+    expect(r.byGiver).toHaveLength(1);
+  });
+
+  it("is the budget shown for Georgia beside South Ossetia's, each in its own currency and year", () => {
+    const so = summarize([document("rso-state-2023-executed")])!;
+    const ge = summarize([executed])!;
+    expect([so.budget.year, ge.budget.year]).toEqual([2023, 2023]);
+    expect([so.budget.basis, ge.budget.basis]).toEqual(["executed", "executed"]);
+    expect(ge.reliance).not.toBeNull();
+    expect(conversionOf(executed, DISPLAY)).toMatchObject({ from: "GEL", to: "CHF", year: 2023 });
+    expect(executed.sources[0]!.publisher).toMatch(/^Ministry of Finance of Georgia/);
+  });
+});
+
+describe("Georgia's 2023 State Budget, from the law on it", () => {
+  const enacted = document("ge-state-2023-enacted");
+
+  it("states the law's totals, its lines adding up to them", () => {
+    const doc = BUDGET_DOCUMENTS.find((d) => d.key === "ge-state-2023-enacted")!;
+    expect(documentProblems(doc, BUDGET_TAXONOMIES)).toEqual([]);
+    expect(enacted.revenue.get("TR")).toBe(18239900);
+    expect(enacted.expenditure.get("TOTAL")).toBe(20855578.1);
+    expect(enacted.balance).toBe(-2415678.1);
+    // Revenue less expenses less the net purchase of assets, as Article 1 prints them.
+    expect(18239900 - 16899923.2 - (3955654.9 - 200000)).toBeCloseTo(-2415678.1, 4);
+  });
+
+  it("prints each tax, which the report on its execution does not", () => {
+    expect(enacted.revenue.get("D51REC")).toBe(5486350 + 2000000);
+    expect(enacted.revenue.get("D211REC")).toBe(6804000);
+    const taxes = enacted.lines.filter((l) => l.side === "revenue" && l.code.startsWith("4:"));
+    expect(taxes.reduce((n, l) => n + l.amount, 0)).toBe(16710350);
+  });
+
+  it("is shown beside the outturn, never instead of it", () => {
+    const executed = document("ge-state-2023-executed");
+    expect(summarize([enacted, executed])!.budget.basis).toBe("executed");
+    expect(budgetSections([enacted, executed], DISPLAY).map((s) => s.basis)).toEqual([
+      "executed",
+      "enacted",
+    ]);
   });
 });
 

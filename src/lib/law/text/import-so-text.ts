@@ -24,7 +24,8 @@ import { storeVersion } from "./store";
 import { cutProvisions, linesOf, numberOf, parseNode, postText, signedOn } from "./so-text";
 import { crawlDelayMs } from "./ukleg";
 
-export const SO_TEXT_IMPORTER_VERSION = "law-text-so-1";
+/** 2: headings a Word file indents or prints without a space are articles; a held text is cut again by `recut-so`. */
+export const SO_TEXT_IMPORTER_VERSION = "law-text-so-2";
 
 export type SoPublisher = "parliamentrso" | "presidentruo";
 
@@ -135,7 +136,6 @@ export async function importSoText(
         )
     ).map((r) => r.actId),
   );
-  // With `stubs`, an act held only as the page that links its document is read again.
   // With `stubs`, an act held only as the page that links its document is read again. Its new
   // version is dated by the day it is read, as any changed text is (refresh.ts): the stub stays
   // the record of what was held until then.

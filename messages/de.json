@@ -1491,7 +1491,13 @@
       "describedTitle": "Wie andere es beschreiben",
       "describedIntro": "In den Worten der Stelle, die über jedem Zitat genannt ist: Es sind ihre Worte, nicht die von Solon.",
       "compareLayered": "Wer es regiert, wer es beansprucht, und ihr Recht nebeneinander",
-      "listsPlaces": "Die Ortschaften, die {side} hier führt"
+      "listsPlaces": "Die Ortschaften, die {side} hier führt",
+      "scenario": {
+        "tag": "Szenario",
+        "notClaimed": "Kein Staat beansprucht das im Gesetz. Es ist ein Was-wäre-wenn, getrennt von den beiden Seiten gezeigt.",
+        "basisTitle": "Warum es ein Szenario ist",
+        "gap": "Für dieses Szenario wurde zu dieser Frage noch nichts gelesen."
+      }
     },
     "profile": {
       "title": "Auf einen Blick",
@@ -3516,6 +3522,13 @@
       "toGaps": "{count, plural, =0 {Was fehlt} one {Was fehlt: # Statistik} other {Was fehlt: # Statistiken}}",
       "back": "Mehr über {place}",
       "rowHint": "{publisher} · {years} · gelesen am {date}",
+      "partYear": "Im Lauf des Jahres",
+      "partYearHint": "Jede Angabe zählt vom 1. Januar bis zum Ende des genannten Monats. Sie ist ein Teil eines Jahres, kein Jahr, und steht nicht in der Reihe oben.",
+      "period": {
+        "jan_mar": "Januar bis März {year}",
+        "jan_jun": "Januar bis Juni {year}",
+        "jan_sep": "Januar bis September {year}"
+      },
       "provisional": "Der Herausgeber bezeichnet die Zahl für {year} als provisorisch oder geschätzt.",
       "methodology": "Wie gezählt wird",
       "reliability": "Was die Zahl begrenzt",

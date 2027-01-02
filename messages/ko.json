@@ -1491,7 +1491,13 @@
       "describedTitle": "다른 곳에서의 설명",
       "describedIntro": "각 인용문 위에 표시된 기관의 문구입니다: Solon의 말이 아니라 그 기관의 말입니다.",
       "compareLayered": "누가 통치하고 누가 영유권을 주장하는지, 그리고 그 법률을 나란히",
-      "listsPlaces": "{side}이(가) 여기에 나열한 지역"
+      "listsPlaces": "{side}이(가) 여기에 나열한 지역",
+      "scenario": {
+        "tag": "시나리오",
+        "notClaimed": "법으로 이를 주장하는 국가는 없습니다. 이것은 가정이며, 양측과 따로 보여 줍니다.",
+        "basisTitle": "이것이 시나리오인 이유",
+        "gap": "이 질문에 대해 이 시나리오를 위해 읽은 문서가 아직 없습니다."
+      }
     },
     "profile": {
       "title": "한눈에 보기",
@@ -3516,6 +3522,13 @@
       "toGaps": "{count, plural, =0 {빠진 것} other {빠진 것: #개}}",
       "back": "{place} 더 보기",
       "rowHint": "{publisher} · {years} · {date} 확인",
+      "partYear": "연중 수치",
+      "partYearHint": "각 수치는 1월 1일부터 표시된 달의 말일까지 센 것입니다. 한 해 전체가 아니라 한 해의 일부이며, 위의 계열에는 포함되지 않습니다.",
+      "period": {
+        "jan_mar": "{year}년 1월~3월",
+        "jan_jun": "{year}년 1월~6월",
+        "jan_sep": "{year}년 1월~9월"
+      },
       "provisional": "발표 기관은 {year}년 수치를 잠정치 또는 추정치로 표시합니다.",
       "methodology": "집계 방법",
       "reliability": "한계",

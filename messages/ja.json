@@ -1491,7 +1491,13 @@
       "describedTitle": "ほかの機関による記述",
       "describedIntro": "各引用の上に名前を記した機関の言葉です：これはその機関の言葉であり、Solonの言葉ではありません。",
       "compareLayered": "誰が統治し、誰が主張しているか、そしてその法令の比較",
-      "listsPlaces": "{side}がここに挙げている地区"
+      "listsPlaces": "{side}がここに挙げている地区",
+      "scenario": {
+        "tag": "シナリオ",
+        "notClaimed": "法律上これを主張している国はありません。これは仮定であり、両当事者とは別に示しています。",
+        "basisTitle": "なぜシナリオなのか",
+        "gap": "この問いについて、このシナリオのために読んだ条文はまだありません。"
+      }
     },
     "profile": {
       "title": "概要",
@@ -3516,6 +3522,13 @@
       "toGaps": "{count, plural, =0 {欠けているもの} other {欠けているもの：#件}}",
       "back": "{place}について詳しく",
       "rowHint": "{publisher} · {years} · {date}に確認",
+      "partYear": "年の途中の数値",
+      "partYearHint": "各数値は1月1日から表示の月末までの累計です。1年分ではなく年の一部であり、上の系列には含まれません。",
+      "period": {
+        "jan_mar": "{year}年1月〜3月",
+        "jan_jun": "{year}年1月〜6月",
+        "jan_sep": "{year}年1月〜9月"
+      },
       "provisional": "公表元は{year}年の値を暫定値または推計値としています。",
       "methodology": "数え方",
       "reliability": "限界",

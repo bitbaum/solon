@@ -5,6 +5,7 @@
  * what a page says, never what the office or the law is "like". What was not
  * read is listed as unread.
  */
+import { bodyPublisher } from "@/lib/config/bodies";
 import { defineGaps } from "@/lib/statistics/gaps";
 import { NATIONAL_COVERAGE, NATIONAL_TOPICS } from "./gaps-national";
 import { compendium, SO_COMPARATORS, SO_COVERAGE, SO_TOPICS } from "./gaps-so";
@@ -353,8 +354,7 @@ export const GAPS = defineGaps({
       status: "not_collected",
       office: "so.state-statistics-office",
       crossings: ["age", "sex"],
-      publisher:
-        "Управление государственной статистики Республики Южная Осетия (State Statistics Office of the Republic of South Ossetia)",
+      publisher: `${bodyPublisher("rso.statistics", undefined, "ru")} (${bodyPublisher("rso.statistics")})`,
       summary: {
         en: "The 2025 statistical compendium reports registered crimes taken on record by the Ministry of Internal Affairs, and a table of offenders by sex, age at the offence and occupation. It has no breakdown by citizenship, country of birth or origin.",
         ru: "В статистическом сборнике за 2025 год приведены зарегистрированные преступления, взятые на учёт Министерством внутренних дел, и таблица о лицах, совершивших преступления, по полу, возрасту на момент преступления и занятию. Разбивки по гражданству, стране рождения или происхождению нет.",

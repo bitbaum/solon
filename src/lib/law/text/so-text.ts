@@ -93,12 +93,33 @@ export function numberOf(text: string): string | null {
   return new RegExp(`Принят[\\s\\S]{0,120}?${NUMBER}`).exec(text.slice(0, 800))?.[1] ?? null;
 }
 
-const ARTICLE = /^Статья\s+(\d+(?:[.-]\d+)?)\.?\s*(.*)$/;
+// A Word file prints "Статья148." as readily as "Статья 148.": the space is layout, the word and number are not.
+// A heading ends its number with a full stop ("Статья 228. Налоговые ставки", "Статья 849 . …") or
+// stands alone on its line (the Constitution's "Статья 12"). The third group is a title that follows
+// the number with no full stop between them: see `isHeading`.
+const ARTICLE = /^Статья\s*(\d+(?:[.-]\d+)?)-?\s*(?:\.\s*(.*)|(\D.*))?$/;
+
+/**
+ * Whether a line that matches ARTICLE opens an article. The Civil Code prints "Статья 482 Обязанности
+ * покупателя …" after Art. 481, without a full stop: a heading. "Статья 5 Закон … «О дорожном
+ * фонде»;" at the end of Art. 469, or "Статья 259 Уголовно-процессуального кодекса …" in a law of 15
+ * articles, names another act's article. What tells them apart is the count: a heading without a
+ * full stop follows the article before it (by up to 3, since a code skips repealed numbers).
+ */
+const isHeading = (match: RegExpExecArray, previous: number): boolean => {
+  if (match[3] === undefined) return true;
+  const number = parseInt(match[1]!, 10);
+  return number >= previous && number <= previous + 3 && !match[3].trimEnd().endsWith(";");
+};
 const CHAPTER = /^(Глава|Раздел|Часть)\s+([IVXLC0-9]+(?:[.-]\d+)?)\b\.?\s*(.*)$/i;
 
 /** The text of an act cut into a preamble, chapters and articles; one provision when it has no articles. */
 export function cutProvisions(text: string): Provision[] {
-  const lines = text.split("\n").filter(Boolean);
+  // A document indents its lines with spaces and tabs (a Word file's layout); a line is its words.
+  const lines = text
+    .split("\n")
+    .map((line) => line.trim())
+    .filter(Boolean);
   const out: Provision[] = [];
   const used = new Map<string, number>();
   const unique = (path: string) => {
@@ -111,11 +132,14 @@ export function cutProvisions(text: string): Provision[] {
     if (current && current.text.trim()) out.push(current);
     current = null;
   };
+  let previous = 0;
   for (const line of lines) {
-    const article = ARTICLE.exec(line);
+    const match = ARTICLE.exec(line);
+    const article = match && isHeading(match, previous) ? match : null;
     const chapter = article ? null : CHAPTER.exec(line);
     if (article) {
       flush();
+      previous = parseInt(article[1]!, 10);
       current = { path: unique(`art_${article[1]!.replace(".", "_")}`), heading: line, text: line };
     } else if (chapter) {
       flush();
