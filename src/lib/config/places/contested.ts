@@ -14,6 +14,7 @@
 import { bodyPublisher, bodySite } from "@/lib/config/bodies";
 import { defineContests, defineContestTopics } from "@/lib/places/contested";
 import { LEVANT_CONTESTS } from "./contests/levant";
+import { RU_CITIZENSHIP, RU_SERVICE, RU_TAXES, SO_STATUTES } from "./contests/so-statutes";
 
 /** The questions every contested place is asked, in this order. */
 export const CONTEST_TOPICS = defineContestTopics([
@@ -155,6 +156,31 @@ export const CONTEST_TOPICS = defineContestTopics([
       ko: "이 문서는 국방을 의무로 규정합니까? 복무 방식은 누가 결정합니까?",
     },
   },
+  {
+    key: "public_service",
+    // Most constitutions leave it to a statute: asked where one has been read.
+    whereRead: true,
+    label: {
+      en: "Working for the state",
+      de: "Arbeit für den Staat",
+      fr: "Travailler pour l'État",
+      it: "Lavorare per lo Stato",
+      ru: "Государственная гражданская служба",
+      zh: "为国家工作",
+      ja: "国家公務員になること",
+      ko: "국가 공무원으로 일하기",
+    },
+    question: {
+      en: "Who may join the state's civil service, and may a civil servant hold another citizenship?",
+      de: "Wer darf in den zivilen Staatsdienst eintreten, und darf jemand im Staatsdienst eine weitere Staatsbürgerschaft haben?",
+      fr: "Qui peut entrer dans la fonction publique de l'État, et un fonctionnaire peut-il avoir une autre citoyenneté ?",
+      it: "Chi può entrare nel servizio civile dello Stato, e un funzionario può avere un'altra cittadinanza?",
+      ru: "Кто может поступить на государственную гражданскую службу и может ли служащий иметь другое гражданство?",
+      zh: "谁可以进入国家公务员队伍？公务员能否拥有另一国籍？",
+      ja: "誰が国家公務員になることができますか。公務員は他の国籍を持つことができますか。",
+      ko: "누가 국가 공무원이 될 수 있으며, 공무원이 다른 국적을 보유할 수 있습니까?",
+    },
+  },
 ]);
 
 const READ = "2026-11-10";
@@ -231,21 +257,6 @@ const SO_TAX_CODE_FILE = {
   read: READ,
   unchecked: true as const,
 };
-
-const PWC = (path: string, expect: string[]) => ({
-  publisher: `PwC Worldwide Tax Summaries: Georgia (reviewed 2 September 2026), a summary of the law and not the law, as read`,
-  url: `https://taxsummaries.pwc.com/georgia/${path}`,
-  read: READ,
-  expect,
-});
-const GE_PIT = PWC("individual/taxes-on-personal-income", [
-  "Personal income is subject to a flat tax rate of 20%",
-]);
-const GE_CIT = PWC("corporate/taxes-on-corporate-income", [
-  "The CIT rate is a flat 15%",
-  "Georgia adopted the Estonian model of CIT, under which retained profits are no longer taxable until they are distributed",
-]);
-const GE_VAT = PWC("corporate/other-taxes", ["The standard VAT rate is 18%"]);
 
 /** The South Ossetian Constitution as Solon's register holds it: the Parliament's node 3567. */
 const soAct = { authority: "rso", scheme: "publisher_ref", value: "parliamentrso:3567" };
@@ -691,8 +702,8 @@ const AREA_CONTESTS = AREAS.map((a) => ({
  * 30 May, 21 June and 26 September 2022 on 2026-12-31). The Constitution of the Russian Federation
  * is Garant's consolidated copy at constitution.garant.ru, one page an article (the President's
  * site, kremlin.ru, carries the same text but answered Solon's reader only without encryption);
- * the treaty of 2015 is the copy South Ossetia's President publishes; the tax rates are the
- * Federal Tax Service's own pages on each tax, which summarise the Tax Code and name its articles.
+ * the treaty of 2015 is the copy South Ossetia's President publishes. The federal statutes and the
+ * Tax Code's articles are in contests/so-statutes.ts.
  */
 const READ_SCENARIO = "2026-12-29";
 const ruToday = (article: string, path: string, expect: string[]) => ({
@@ -704,12 +715,6 @@ const ruToday = (article: string, path: string, expect: string[]) => ({
 const alania = (article: string, path: string, expect: string[]) => ({
   publisher: `Garant: the Constitution of the Republic of North Ossetia–Alania, Art. ${article}, consolidated copy (not the official publication), as read`,
   url: `https://constitution.garant.ru/region/cons_osetiya/chapter/${path}/`,
-  read: READ_SCENARIO,
-  expect,
-});
-const taxService = (tax: string, path: string, expect: string[]) => ({
-  publisher: `Federal Tax Service of Russia: ${tax} (the service's summary of the Tax Code), as read`,
-  url: `https://www.nalog.gov.ru/rn77/taxation/taxes/${path}/`,
   read: READ_SCENARIO,
   expect,
 });
@@ -916,52 +921,7 @@ const SO_AS_SUBJECT = {
         ]),
       ),
     },
-    {
-      topic: "taxes",
-      label: "Income of a person (the Federal Tax Service's summary; Tax Code, Art. 224)",
-      act: null,
-      provision: null,
-      quote: ruQuote(
-        "По доходам, полученным, начиная, с 2025 года, НК РФ устанавливается новая система налоговых ставок по НДФЛ. […] ставка в размере 13% применяется, если сумма налоговых баз равна или меньше 2,4 млн руб. […] ставка в размере 15% применяется, если сумма налоговых баз превышает 2,4 млн руб. и равна или не более 5 млн руб. в год. […] ставка в размере 18% применяется, если сумма налоговых баз превышает 5 млн руб. и равна или не более 20 млн руб. в год. […] ставка в размере 20% применяется, если сумма налоговых баз превышает 20 млн руб. и равна или не более 50 млн руб. в год.",
-        "For income received from 2025 on, the Tax Code sets a new scale of rates of the tax on the income of persons. […] the rate of 13% applies if the tax bases add up to 2.4 million roubles or less. […] the rate of 15% applies if the tax bases add up to more than 2.4 million and not more than 5 million roubles a year. […] the rate of 18% applies if the tax bases add up to more than 5 million and not more than 20 million roubles a year. […] the rate of 20% applies if the tax bases add up to more than 20 million and not more than 50 million roubles a year.",
-        taxService("the tax on the income of persons", "ndfl", [
-          "По доходам, полученным, начиная, с 2025 года, НК РФ устанавливается новая система налоговых ставок по НДФЛ",
-          "ставка в размере 13% применяется, если сумма налоговых",
-          "ставка в размере 15% применяется, если сумма налоговых",
-          "ставка в размере 18% применяется, если сумма налоговых",
-          "ставка в размере 20% применяется, если сумма налоговых",
-        ]),
-      ),
-    },
-    {
-      topic: "taxes",
-      label: "Profit of a company (the Federal Tax Service's summary; Tax Code, Art. 284)",
-      act: null,
-      provision: null,
-      quote: ruQuote(
-        "Основная ставка 25%\n7% в федеральный бюджет (8% в 2025 - 2030 годах);\n18% в бюджет субъекта РФ (17 % в 2017 - 2030 годах).",
-        "Main rate 25%\n7% to the federal budget (8% in 2025–2030);\n18% to the budget of the subject of the Federation (17% in 2017–2030).",
-        taxService("the tax on the profit of organisations", "profitul", [
-          "Основная ставка",
-          "7% в федеральный бюджет (8% в 2025 - 2030 годах)",
-          "18% в бюджет субъекта РФ (17 % в 2017 - 2030 годах)",
-        ]),
-      ),
-    },
-    {
-      topic: "taxes",
-      label: "Value added (the Federal Tax Service's summary; Tax Code, Art. 164)",
-      act: null,
-      provision: null,
-      quote: ruQuote(
-        "По ставке НДС 10% налогообложение производится в случаях реализации продовольственных товаров, товаров для детей, периодических печатных изданий и книжной продукции, медицинских товаров. […] Ставка НДС 22% применяется во всех остальных случаях",
-        "Value added tax is charged at 10% on the sale of food, goods for children, periodicals and books, and medical goods. […] The rate of 22% applies in all other cases",
-        taxService("value added tax", "nds", [
-          "По ставке НДС 10% налогообложение производится в случаях реализации продовольственных товаров",
-          "Ставка НДС 22% применяется во всех остальных случаях",
-        ]),
-      ),
-    },
+    ...RU_TAXES,
     {
       topic: "citizenship",
       label: "Constitution of the Russian Federation, Art. 6 parts 1 and 3",
@@ -975,6 +935,7 @@ const SO_AS_SUBJECT = {
         ]),
       ),
     },
+    ...RU_CITIZENSHIP,
     {
       topic: "citizenship",
       label: "In force today, between two states: the Treaty of 18 March 2015, Art. 6 para. 1",
@@ -1028,6 +989,7 @@ const SO_AS_SUBJECT = {
         ]),
       ),
     },
+    ...RU_SERVICE,
     {
       topic: "defence",
       label: "In force today, between two states: the Treaty of 18 March 2015, Art. 2 para. 2",
@@ -1168,42 +1130,6 @@ export const CONTESTS = defineContests(CONTEST_TOPICS, [
         },
       },
       {
-        topic: "taxes",
-        side: "georgia",
-        label: "Income of a person (summary)",
-        act: null,
-        provision: null,
-        quote: {
-          text: "Personal income is subject to a flat tax rate of 20%.",
-          lang: "en",
-          evidence: [GE_PIT],
-        },
-      },
-      {
-        topic: "taxes",
-        side: "georgia",
-        label: "Profit of a company (summary)",
-        act: null,
-        provision: null,
-        quote: {
-          text: "The CIT rate is a flat 15%. […] From 1 January 2017, Georgia adopted the Estonian model of CIT, under which retained profits are no longer taxable until they are distributed.",
-          lang: "en",
-          evidence: [GE_CIT],
-        },
-      },
-      {
-        topic: "taxes",
-        side: "georgia",
-        label: "Value added (summary)",
-        act: null,
-        provision: null,
-        quote: {
-          text: "The standard VAT rate is 18%",
-          lang: "en",
-          evidence: [GE_VAT],
-        },
-      },
-      {
         topic: "citizenship",
         side: "rso",
         label: "Constitution, Art. 16",
@@ -1287,13 +1213,14 @@ export const CONTESTS = defineContests(CONTEST_TOPICS, [
           evidence: [GE_CONSTITUTION],
         },
       },
+      ...SO_STATUTES,
     ],
     open: {
-      en: "South Ossetia is quoted from its constitution, its Tax Code (Part Two) and its law on the 2023 budget, all as its Parliament publishes them. Georgia is quoted from the Constitute Project's English translation of its constitution, and its tax rates from PwC's summary, which is not the law: the authentic Georgian texts are on matsne.gov.ge, which refused Solon's reader on the day this was read and has answered it since 31 December 2026. Georgia's State Budget for 2023 is read twice: what was allocated, from the law on it, and what was received and spent, from the report its Ministry of Finance publishes, which is not a law. Both are on Georgia's budget page, with the line for the administration Georgia's law provides for this territory (2,818.0 thousand lari paid in 2023); what else that budget spends for the territory is not broken out. The tax articles of South Ossetia are cut from the Word file its Parliament publishes, and each quote opens its article once Solon's copy has been read again. Not read yet: the statutes each constitution leaves the detail to (citizenship, military service), each side's budget in later years, an act of Georgia's Parliament on the 2023 report, Georgia's constitution and Tax Code in their authentic text, and what each side's law says about documents and property made under the other's.",
-      de: "Südossetien wird aus seiner Verfassung, seinem Steuergesetzbuch (zweiter Teil) und seinem Gesetz über den Haushalt 2023 zitiert, jeweils wie sein Parlament sie veröffentlicht. Georgien wird aus der englischen Übersetzung seiner Verfassung durch das Constitute Project zitiert und seine Steuersätze aus der Zusammenfassung von PwC, die nicht das Gesetz ist: die verbindlichen georgischen Texte stehen auf matsne.gov.ge, das Solons Leseprogramm am Tag der Lektüre abwies und ihm seit dem 31. Dezember 2026 antwortet. Georgiens Staatshaushalt 2023 wird zweimal gelesen: was zugewiesen wurde, aus dem Gesetz darüber, und was eingenommen und ausgegeben wurde, aus dem Bericht des Finanzministeriums, der kein Gesetz ist. Beides steht auf Georgiens Haushaltsseite, mit der Zeile für die Verwaltung, die Georgiens Recht für dieses Gebiet vorsieht (2'818,0 Tausend Lari, 2023 ausbezahlt); was dieser Haushalt sonst für das Gebiet ausgibt, ist nicht gesondert ausgewiesen. Die Steuerartikel Südossetiens werden aus der Word-Datei geschnitten, die sein Parlament veröffentlicht, und jedes Zitat öffnet seinen Artikel, sobald Solons Kopie neu eingelesen ist. Noch nicht gelesen: die Gesetze, denen jede Verfassung die Einzelheiten überlässt (Staatsbürgerschaft, Militärdienst), die Haushalte späterer Jahre, ein Akt des georgischen Parlaments zum Bericht 2023, Georgiens Verfassung und Steuergesetzbuch im verbindlichen Wortlaut, und was das Recht jeder Seite über Dokumente und Eigentum sagt, die nach dem Recht der anderen entstanden sind.",
-      fr: "L'Ossétie du Sud est citée d'après sa constitution, son code des impôts (deuxième partie) et sa loi sur le budget 2023, tels que son parlement les publie. La Géorgie est citée d'après la traduction anglaise de sa constitution par le Constitute Project, et ses taux d'imposition d'après le résumé de PwC, qui n'est pas la loi : les textes géorgiens authentiques sont sur matsne.gov.ge, qui a refusé le lecteur de Solon le jour de la lecture et lui répond depuis le 31 décembre 2026. Le budget de l'État géorgien pour 2023 est lu deux fois : ce qui a été alloué, dans la loi qui l'établit, et ce qui a été perçu et dépensé, dans le rapport que publie son ministère des Finances, qui n'est pas une loi. Les deux figurent sur la page du budget géorgien, avec la ligne de l'administration que le droit géorgien prévoit pour ce territoire (2 818,0 milliers de laris versés en 2023) ; ce que ce budget dépense d'autre pour le territoire n'est pas isolé. Les articles fiscaux de l'Ossétie du Sud sont découpés dans le fichier Word que publie son parlement, et chaque citation ouvre son article dès que la copie de Solon a été relue. Pas encore lus : les lois auxquelles chaque constitution renvoie le détail (citoyenneté, service militaire), les budgets des années suivantes, un acte du parlement géorgien sur le rapport 2023, la constitution et le code des impôts géorgiens dans leur texte authentique, et ce que le droit de chaque côté dit des documents et biens établis sous le droit de l'autre.",
-      it: "L'Ossezia del Sud è citata dalla sua costituzione, dal suo codice tributario (seconda parte) e dalla sua legge sul bilancio 2023, come li pubblica il suo parlamento. La Georgia è citata dalla traduzione inglese della sua costituzione del Constitute Project, e le sue aliquote dal riassunto di PwC, che non è la legge: i testi georgiani autentici sono su matsne.gov.ge, che ha rifiutato il lettore di Solon il giorno della lettura e gli risponde dal 31 dicembre 2026. Il bilancio dello Stato georgiano per il 2023 è letto due volte: ciò che è stato assegnato, dalla legge che lo stabilisce, e ciò che è stato incassato e speso, dal rapporto che pubblica il suo ministero delle Finanze, che non è una legge. Entrambi sono sulla pagina del bilancio della Georgia, con la riga per l'amministrazione che il diritto georgiano prevede per questo territorio (2 818,0 migliaia di lari versati nel 2023); ciò che quel bilancio spende altrimenti per il territorio non è distinto. Gli articoli tributari dell'Ossezia del Sud sono ritagliati dal file Word che pubblica il suo parlamento, e ogni citazione apre il suo articolo non appena la copia di Solon è stata riletta. Non ancora letti: le leggi a cui ciascuna costituzione rinvia i dettagli (cittadinanza, servizio militare), i bilanci degli anni successivi, un atto del parlamento georgiano sul rapporto 2023, la costituzione e il codice tributario georgiani nel testo autentico, e ciò che il diritto di ciascuna parte dice di documenti e beni nati sotto il diritto dell'altra.",
-      ru: "Южная Осетия процитирована по её Конституции, Налоговому кодексу (часть вторая) и закону об исполнении бюджета за 2023 год — так, как их публикует её Парламент. Грузия процитирована по английскому переводу её Конституции, сделанному Constitute Project, а её налоговые ставки — по обзору PwC, который не является законом: подлинные грузинские тексты опубликованы на matsne.gov.ge, который в день чтения отказал программе Solon, а с 31 декабря 2026 года ей отвечает. Государственный бюджет Грузии за 2023 год прочитан дважды: что было выделено — по закону о нём, а что получено и израсходовано — по отчёту, который публикует её Министерство финансов и который не является законом. Оба документа — на странице бюджета Грузии, вместе со строкой администрации, которую право Грузии предусматривает для этой территории (в 2023 году выплачено 2818,0 тыс. лари); что ещё этот бюджет тратит на территорию, отдельно не показано. Налоговые статьи Южной Осетии вырезаны из файла Word, который публикует её Парламент, и каждая цитата открывает свою статью, как только копия в Solon прочитана заново. Пока не прочитаны: законы, которым каждая конституция оставляет подробности (гражданство, воинская служба), бюджеты следующих лет, акт Парламента Грузии об отчёте за 2023 год, Конституция и Налоговый кодекс Грузии в подлинном тексте, а также что право каждой стороны говорит о документах и собственности, оформленных по праву другой.",
+      en: "South Ossetia is quoted from its constitution, its Tax Code (Part Two), its laws on citizenship, military duty and the civil service, and its law on the 2023 budget, all as its Parliament publishes them. Georgia is quoted from the Constitute Project's English translation of its constitution, and its statutes and Tax Code in Georgian, from the consolidated texts in force on matsne.gov.ge; the English beside them is a translation. Georgia's State Budget for 2023 is read twice: what was allocated, from the law on it, and what was received and spent, from the report its Ministry of Finance publishes, which is not a law. Both are on Georgia's budget page, with the line for the administration Georgia's law provides for this territory (2,818.0 thousand lari paid in 2023); what else that budget spends for the territory is not broken out. The tax articles of South Ossetia are cut from the Word file its Parliament publishes, and each quote opens its article once Solon's copy has been read again. The federal statutes in the scenario are quoted from ConsultantPlus's and Legalacts' copies, because Russia's official portals did not answer Solon's reader. Not read yet: how each side's statutes treat a person the other counts as its citizen or calls up, each side's budget in later years, an act of Georgia's Parliament on the 2023 report, Georgia's constitution in its authentic text, and what each side's law says about documents and property made under the other's.",
+      de: "Südossetien wird aus seiner Verfassung, seinem Steuergesetzbuch (zweiter Teil), seinen Gesetzen über Staatsbürgerschaft, Wehrpflicht und Staatsdienst und seinem Gesetz über den Haushalt 2023 zitiert, jeweils wie sein Parlament sie veröffentlicht. Georgien wird aus der englischen Übersetzung seiner Verfassung durch das Constitute Project zitiert und seine Gesetze und sein Steuergesetzbuch auf Georgisch, aus den geltenden konsolidierten Texten auf matsne.gov.ge; das Englische daneben ist eine Übersetzung. Georgiens Staatshaushalt 2023 wird zweimal gelesen: was zugewiesen wurde, aus dem Gesetz darüber, und was eingenommen und ausgegeben wurde, aus dem Bericht des Finanzministeriums, der kein Gesetz ist. Beides steht auf Georgiens Haushaltsseite, mit der Zeile für die Verwaltung, die Georgiens Recht für dieses Gebiet vorsieht (2'818,0 Tausend Lari, 2023 ausbezahlt); was dieser Haushalt sonst für das Gebiet ausgibt, ist nicht gesondert ausgewiesen. Die Steuerartikel Südossetiens werden aus der Word-Datei geschnitten, die sein Parlament veröffentlicht, und jedes Zitat öffnet seinen Artikel, sobald Solons Kopie neu eingelesen ist. Die föderalen Gesetze im Szenario werden aus den Kopien von ConsultantPlus und Legalacts zitiert, weil Russlands amtliche Portale Solons Leseprogramm nicht antworteten. Noch nicht gelesen: wie die Gesetze jeder Seite eine Person behandeln, die die andere als eigene zählt oder einberuft, die Haushalte späterer Jahre, ein Akt des georgischen Parlaments zum Bericht 2023, Georgiens Verfassung im verbindlichen Wortlaut, und was das Recht jeder Seite über Dokumente und Eigentum sagt, die nach dem Recht der anderen entstanden sind.",
+      fr: "L'Ossétie du Sud est citée d'après sa constitution, son code des impôts (deuxième partie), ses lois sur la citoyenneté, le service militaire et la fonction publique, et sa loi sur le budget 2023, tels que son parlement les publie. La Géorgie est citée d'après la traduction anglaise de sa constitution par le Constitute Project, et ses lois et son code des impôts en géorgien, d'après les textes consolidés en vigueur sur matsne.gov.ge ; l'anglais à côté est une traduction. Le budget de l'État géorgien pour 2023 est lu deux fois : ce qui a été alloué, dans la loi qui l'établit, et ce qui a été perçu et dépensé, dans le rapport que publie son ministère des Finances, qui n'est pas une loi. Les deux figurent sur la page du budget géorgien, avec la ligne de l'administration que le droit géorgien prévoit pour ce territoire (2 818,0 milliers de laris versés en 2023) ; ce que ce budget dépense d'autre pour le territoire n'est pas isolé. Les articles fiscaux de l'Ossétie du Sud sont découpés dans le fichier Word que publie son parlement, et chaque citation ouvre son article dès que la copie de Solon a été relue. Les lois fédérales du scénario sont citées d'après les copies de ConsultantPlus et de Legalacts, car les portails officiels russes n'ont pas répondu au lecteur de Solon. Pas encore lus : ce que les lois de chaque côté prévoient pour une personne que l'autre compte comme sienne ou appelle au service, les budgets des années suivantes, un acte du parlement géorgien sur le rapport 2023, la constitution géorgienne dans son texte authentique, et ce que le droit de chaque côté dit des documents et biens établis sous le droit de l'autre.",
+      it: "L'Ossezia del Sud è citata dalla sua costituzione, dal suo codice tributario (seconda parte), dalle sue leggi sulla cittadinanza, sull'obbligo militare e sul servizio civile dello Stato, e dalla sua legge sul bilancio 2023, come li pubblica il suo parlamento. La Georgia è citata dalla traduzione inglese della sua costituzione del Constitute Project, e le sue leggi e il suo codice tributario in georgiano, dai testi consolidati in vigore su matsne.gov.ge; l'inglese accanto è una traduzione. Il bilancio dello Stato georgiano per il 2023 è letto due volte: ciò che è stato assegnato, dalla legge che lo stabilisce, e ciò che è stato incassato e speso, dal rapporto che pubblica il suo ministero delle Finanze, che non è una legge. Entrambi sono sulla pagina del bilancio della Georgia, con la riga per l'amministrazione che il diritto georgiano prevede per questo territorio (2 818,0 migliaia di lari versati nel 2023); ciò che quel bilancio spende altrimenti per il territorio non è distinto. Gli articoli tributari dell'Ossezia del Sud sono ritagliati dal file Word che pubblica il suo parlamento, e ogni citazione apre il suo articolo non appena la copia di Solon è stata riletta. Le leggi federali dello scenario sono citate dalle copie di ConsultantPlus e Legalacts, perché i portali ufficiali russi non hanno risposto al lettore di Solon. Non ancora letti: come le leggi di ciascuna parte trattano una persona che l'altra conta come propria o chiama al servizio, i bilanci degli anni successivi, un atto del parlamento georgiano sul rapporto 2023, la costituzione georgiana nel testo autentico, e ciò che il diritto di ciascuna parte dice di documenti e beni nati sotto il diritto dell'altra.",
+      ru: "Южная Осетия процитирована по её Конституции, Налоговому кодексу (часть вторая), законам о гражданстве, воинской обязанности и гражданской службе и закону об исполнении бюджета за 2023 год — так, как их публикует её Парламент. Грузия процитирована по английскому переводу её Конституции, сделанному Constitute Project, а её законы и Налоговый кодекс — на грузинском языке, по действующим сводным текстам на matsne.gov.ge; английский текст рядом — перевод. Государственный бюджет Грузии за 2023 год прочитан дважды: что было выделено — по закону о нём, а что получено и израсходовано — по отчёту, который публикует её Министерство финансов и который не является законом. Оба документа — на странице бюджета Грузии, вместе со строкой администрации, которую право Грузии предусматривает для этой территории (в 2023 году выплачено 2818,0 тыс. лари); что ещё этот бюджет тратит на территорию, отдельно не показано. Налоговые статьи Южной Осетии вырезаны из файла Word, который публикует её Парламент, и каждая цитата открывает свою статью, как только копия в Solon прочитана заново. Федеральные законы в сценарии процитированы по копиям «КонсультантПлюс» и Legalacts, потому что официальные порталы России не ответили программе Solon. Пока не прочитаны: как законы каждой стороны относятся к человеку, которого другая считает своим гражданином или призывает на службу, бюджеты следующих лет, акт Парламента Грузии об отчёте за 2023 год, Конституция Грузии в подлинном тексте, а также что право каждой стороны говорит о документах и собственности, оформленных по праву другой.",
     },
   },
   ...LEVANT_CONTESTS,

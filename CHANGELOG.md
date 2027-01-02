@@ -15,6 +15,10 @@ one to read for the detail. Fixes get the same weight as features.
   out and the note says so, and the notes say where the office's figures do not add up: from 2015 to 2025 its births,
   deaths and moves give 16,525 more people, its population 5,183. Two more missing measures are listed with a
   proposal: what pupils have learned, and what each district produces. {#so-statistics-more}
+- **South Ossetia's comparison reads the statutes:** who is a citizen and may hold another citizenship, who is called up
+  and for how long, and who may work for the state, each from the article of the law itself, for South Ossetia, Georgia
+  and the Russian Federation scenario. The tax rates are now the tax codes' own articles instead of summaries of them.
+  {#contested-scenarios-statutes}
 
 ### Fixed
 

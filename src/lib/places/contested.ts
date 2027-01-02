@@ -24,6 +24,11 @@ export const contestTopicSchema = z.object({
   label: localizedTextSchema,
   /** The question asked of every side's text, the same for every place. */
   question: localizedTextSchema,
+  /**
+   * Asked only of a place where some side's text on it has been read. Left out, every place is
+   * asked, and one with nothing read shows the question as open.
+   */
+  whereRead: z.boolean().default(false),
 });
 export type ContestTopic = z.infer<typeof contestTopicSchema>;
 

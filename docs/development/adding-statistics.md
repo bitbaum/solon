@@ -13,6 +13,7 @@ Commands (all under `pnpm run`):
 | `places:fetch <source>` / `places:import <source> <file>` | Reads a source (by its adapter) and loads its figures |
 | `statistics:sync` | Writes the curated records (links, events) into the append-only log |
 | `statistics:quality` | Reports gaps, large steps, stale and provisional figures per series |
+| `statistics:printed` | Reads an office's yearly books (PDF) by position into its CSV, each figure with the book and page; `--write` saves, `--books=DIR` uses files already downloaded. An office joins with a list of books and row addresses in `src/lib/config/statistics/printed.ts` |
 | `statistics:verify` | Fetches every page the curated records cite and checks the words each is expected to hold |
 | `verify` | The whole gate: format, lint, types, design, tests |
 
