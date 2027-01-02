@@ -4,6 +4,29 @@ What changed for the people who use Solon, newest first. Every entry comes
 from a merged pull request in this repository; the number in brackets is the
 one to read for the detail. Fixes get the same weight as features.
 
+## 2027-01-02
+
+### Added
+
+- **South Ossetia's statistics from 2011, with education and the districts:** 27 yearly series for the territory and
+  14 for Tskhinval and the four districts, read from the nine yearly books on its statistics office's site. New are
+  marriages, divorces, housing, children in preschools, schools, pupils, teachers, school leavers, students and cows.
+  Each figure opens the book and page it was printed on. Where a printed figure contradicts its own table it is left
+  out and the note says so, and the notes say where the office's figures do not add up: from 2015 to 2025 its births,
+  deaths and moves give 16,525 more people, its population 5,183. Two more missing measures are listed with a
+  proposal: what pupils have learned, and what each district produces. {#so-statistics-more}
+- **South Ossetia's comparison reads the statutes:** who is a citizen and may hold another citizenship, who is called up
+  and for how long, and who may work for the state, each from the article of the law itself, for South Ossetia, Georgia
+  and the Russian Federation scenario. The tax rates are now the tax codes' own articles instead of summaries of them.
+  {#contested-scenarios-statutes}
+
+### Fixed
+
+- **Articles that were not articles:** seven South Ossetian laws showed a sentence about another act's article or
+  chapter ("Chapter 42 of the Criminal Procedure Code does not apply") as an article or chapter of their own. The
+  reader now tells the two apart, for every publisher read by headings; the laws already held are corrected the next
+  time their texts are cut again. {#contested-codes-recut}
+
 ## 2026-12-31
 
 ### Added

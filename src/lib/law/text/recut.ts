@@ -2,8 +2,9 @@
  * Cuts the acts already held again, from the bytes they were read from, when a
  * cutter improves (cantonal.ts, eurlex.ts): no publisher is asked again.
  * A version is re-cut once per reader version; its provisions are replaced
- * only when the new cut finds more of them, so a better reader can only add
- * structure, never lose it. Every provision's text still comes from the
+ * only when the new cut finds more of them, or, for a reader that judges its
+ * headings (headings.ts), when it only takes false ones out and changes no
+ * word. Every provision's text still comes from the
  * snapshot its version cites.
  */
 import { and, eq, inArray, isNull, notInArray, sql } from "drizzle-orm";
@@ -12,6 +13,7 @@ import type { Database } from "@/lib/db/client";
 import { legalActs, legalActVersions, legalProvisions } from "@/lib/db/law-schema";
 import { sources } from "@/lib/db/places-schema";
 import type { SnapshotStore } from "@/lib/places/importer/snapshots";
+import { onlyDropsHeadings } from "./headings";
 import { cleanPdfText, documentText, parseCantonalProvisions } from "./cantonal";
 import { parseEurLexHtml } from "./eurlex";
 import { UKLEG_IMPORTER_VERSION } from "./import-ukleg";
@@ -57,6 +59,11 @@ interface Reader {
   /** Other importer versions that need no cut: marks of a text read another way (OCR). */
   alsoCurrent?: string[];
   cut: (bytes: Uint8Array, format: string) => Promise<Provision[]>;
+  /**
+   * The reader tells a heading from a line that names another act's (headings.ts), so a cut with
+   * fewer provisions is the better one when all it does is take headings out.
+   */
+  judgesHeadings?: boolean;
 }
 
 export async function recutCantonalText(db: Database, options: RecutOptions): Promise<RecutReport> {
@@ -107,13 +114,15 @@ export async function recutLilexText(db: Database, options: RecutOptions): Promi
  * The South Ossetian Parliament's acts held, cut again from what they were read from: the Word
  * file a code's page links, or the page itself (so-text.ts). The first cut missed every heading
  * the file indents or prints without a space ("Статья148."), so their articles sat inside the
- * article before them.
+ * article before them; the second took a sentence about another act's article or chapter for a
+ * heading of its own.
  */
 export async function recutSoText(db: Database, options: RecutOptions): Promise<RecutReport> {
   return recutTexts(db, options, {
     sourceKey: PARLIAMENTRSO.key,
     importerVersion: SO_TEXT_IMPORTER_VERSION,
     authorities: [PARLIAMENTRSO.authority],
+    judgesHeadings: true,
     cut: async (bytes, format) => {
       if (format === "doc" || format === "docx") return cutProvisions(await wordText(bytes));
       const node = parseNode(new TextDecoder().decode(bytes));
@@ -173,6 +182,14 @@ export async function recutPublisherText(
   return total;
 }
 
+/** A version's provisions as held, in order. */
+const heldProvisions = (db: Database, versionId: string) =>
+  db
+    .select({ heading: legalProvisions.heading, text: legalProvisions.text })
+    .from(legalProvisions)
+    .where(eq(legalProvisions.versionId, versionId))
+    .orderBy(legalProvisions.ord);
+
 async function recutTexts(
   db: Database,
   options: RecutOptions,
@@ -222,7 +239,11 @@ async function recutTexts(
       const bytes = await snapshots.get(row.snapshotKey);
       const provisions = await reader.cut(bytes, row.format);
       report.provisionsBefore += row.held;
-      const better = provisions.length > row.held;
+      const better =
+        provisions.length > row.held ||
+        (reader.judgesHeadings === true &&
+          provisions.length < row.held &&
+          onlyDropsHeadings(await heldProvisions(db, row.versionId), provisions));
       report.provisionsAfter += better ? provisions.length : row.held;
       if (better) {
         report.improved++;

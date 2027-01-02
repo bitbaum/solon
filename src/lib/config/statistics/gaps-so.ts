@@ -26,6 +26,13 @@ const later = <T extends { author: string }>(stated: T): T => ({
   author: stated.author.replace(READ, READ_LATER),
 });
 
+/** The lines on schooling and on the districts' economy came with the series they are about. */
+const READ_NEWEST = "2027-01-02";
+const newest = <T extends { author: string }>(stated: T): T => ({
+  ...stated,
+  author: stated.author.replace(READ, READ_NEWEST),
+});
+
 const ev = (publisher: string, url: string, expect: string[], read = READ) => ({
   publisher,
   url,
@@ -293,6 +300,101 @@ export const SO_TOPICS = [
       ],
     }),
   ),
+  newest(
+    topic({
+      key: "education.learning_outcomes",
+      label: { en: "What pupils have learned", ru: "Чему научились ученики" },
+      question: {
+        en: "What can pupils do by the end of school, by a test that is the same in other places?",
+        ru: "Что умеют ученики к концу школы — по проверке, одинаковой с другими местами?",
+      },
+      purposes: [
+        {
+          en: "Numbers of schools, teachers and pupils say what is put into schooling. Only a test says what comes out of it.",
+          ru: "Число школ, учителей и учеников показывает, что вложено в обучение. Что оно даёт, показывает только проверка знаний.",
+        },
+        {
+          en: "To see which schools need help, above all small ones in the districts.",
+          ru: "Чтобы видеть, каким школам нужна помощь, прежде всего малым в районах.",
+        },
+      ],
+      measured: {
+        key: "comparable_test",
+        label: {
+          en: "Results of a test taken by a sample of pupils that is the same in other places",
+          ru: "Результаты проверки по выборке учеников, одинаковой с другими местами",
+        },
+      },
+      cautions: [
+        {
+          en: "A test measures what it asks. Reading and arithmetic are compared; history, music or a language spoken by few are not.",
+          ru: "Проверка измеряет то, о чём спрашивает. Сравнивают чтение и математику, но не историю, музыку или язык, на котором говорят немногие.",
+        },
+      ],
+      risks: [
+        {
+          risk: {
+            en: "Results by school become a ranking, and a school of ten pupils is judged by one bad day.",
+            ru: "Результаты по школам превращаются в рейтинг, и о школе на десять учеников судят по одному неудачному дню.",
+          },
+          safeguard: {
+            en: "Publish for the whole place and for groups of schools, never for one small school.",
+            ru: "Публиковать по всей территории и по группам школ, но не по отдельной малой школе.",
+          },
+        },
+        SMALL_NUMBERS,
+      ],
+      companions: [
+        {
+          en: "The language the test was taken in, and how many pupils were left out.",
+          ru: "Язык проверки и число учеников, которые в ней не участвовали.",
+        },
+      ],
+    }),
+  ),
+  newest(
+    topic({
+      key: "economy.by_district",
+      label: {
+        en: "What each district produces and earns",
+        ru: "Что производит и получает каждый район",
+      },
+      question: {
+        en: "How are output, jobs and wages divided between the districts of a place?",
+        ru: "Как объём производства, рабочие места и зарплаты распределены между районами?",
+      },
+      purposes: [
+        {
+          en: "An average for the whole place hides a capital that grows and districts that empty.",
+          ru: "Среднее по всей территории скрывает растущую столицу и пустеющие районы.",
+        },
+        {
+          en: "To decide where roads, schools and aid go by need, and to check afterwards that it helped.",
+          ru: "Чтобы направлять дороги, школы и помощь туда, где они нужнее, и потом проверять, помогло ли это.",
+        },
+      ],
+      measured: {
+        key: "output_by_district",
+        label: {
+          en: "Output or income of each district, every year",
+          ru: "Выпуск или доходы каждого района за каждый год",
+        },
+      },
+      cautions: [
+        {
+          en: "A firm registered in the capital reports there what it does elsewhere, so a figure by place of registration moves output to the capital.",
+          ru: "Фирма, зарегистрированная в столице, отчитывается там и о работе в других местах, поэтому учёт по месту регистрации переносит производство в столицу.",
+        },
+      ],
+      risks: [SMALL_NUMBERS],
+      companions: [
+        {
+          en: "The number of residents and of jobs in each district.",
+          ru: "Число жителей и рабочих мест в каждом районе.",
+        },
+      ],
+    }),
+  ),
 ];
 
 const line = (
@@ -321,6 +423,12 @@ const line = (
 const laterLine = (...args: Parameters<typeof line>) => {
   const stated = line(...args);
   return { ...stated, proposal: later(stated.proposal) };
+};
+
+/** A line read on the newest day, its proposal signed with that day. */
+const newestLine = (...args: Parameters<typeof line>) => {
+  const stated = line(...args);
+  return { ...stated, proposal: newest(stated.proposal) };
 };
 
 export const SO_COVERAGE = [
@@ -532,6 +640,60 @@ export const SO_COVERAGE = [
       },
     ],
   ),
+  newestLine(
+    "education.learning_outcomes",
+    "comparable_test",
+    "not_collected",
+    {
+      en: "The compendium prints schools, classes, pupils, teachers, computers and how many pupils leave school each year. It prints no result of an examination or a test.",
+      ru: "В сборнике приведены школы, классы, ученики, учителя, компьютеры и число выпускников за год. Результатов экзаменов или проверок знаний в нём нет.",
+    },
+    [
+      compendiumOn(
+        READ_NEWEST,
+        "Число учащихся в общеобразовательных школах, чел.",
+        "Число выпущенных школьников средними школами",
+      ),
+    ],
+    ["Whether the ministry responsible for education publishes examination results elsewhere"],
+    {
+      en: "Give a sample of the 46 schools' pupils a test whose questions other places already use, in the language they are taught in, and print the result for the whole territory with its margin of error.",
+      ru: "Провести среди выборки учеников 46 школ проверку по заданиям, которые уже используются в других местах, на языке обучения, и опубликовать результат по всей территории с погрешностью.",
+    },
+    [
+      {
+        en: "How many pupils took part, and the numbers of pupils and teachers beside it.",
+        ru: "Сколько учеников участвовало, а рядом — число учеников и учителей.",
+      },
+    ],
+  ),
+  newestLine(
+    "economy.by_district",
+    "output_by_district",
+    "partial",
+    {
+      en: "By city and district the compendium prints people, births, deaths, moves, pensioners, housing, schools and livestock, for each year. Its GDP and its table of people employed are for the whole territory only.",
+      ru: "По городу и районам в сборнике за каждый год приведены население, рождения, смерти, переезды, пенсионеры, жильё, школы и скот. ВВП и таблица занятых даны только по всей территории.",
+    },
+    [
+      compendiumOn(
+        READ_NEWEST,
+        "Некоторые показатели приведены в разрезе городов и районов республики",
+        "Всего занято по Южной Осетии, чел.",
+      ),
+    ],
+    ["Whether the office holds the reports of organisations by the place where the work is done"],
+    {
+      en: "Print the table of people employed and the wage table by the district where the work is done, from the same reports of organisations, and then the approximated GDP on the same basis.",
+      ru: "Публиковать таблицу занятых и таблицу зарплат по районам, где выполняется работа, по тем же отчётам организаций, а затем на той же основе — приближённый расчёт ВВП.",
+    },
+    [
+      {
+        en: "Residents of each district beside its jobs.",
+        ru: "Рядом с рабочими местами — число жителей каждого района.",
+      },
+    ],
+  ),
 ];
 
 const GEOSTAT = "National Statistics Office of Georgia (Geostat)";
@@ -708,6 +870,38 @@ export const SO_COMPARATORS = [
       "https://www.destatis.de/EN/Themes/Society-Environment/Health/Hospitals/Tables/gd-hospitals-years.html",
       ["average length of stay", "bed occupancy rate"],
       READ_LATER,
+    ),
+  ),
+  published(
+    "education.learning_outcomes",
+    "comparable_test",
+    "GE",
+    "Organisation for Economic Co-operation and Development (OECD), PISA",
+    {
+      en: "Pupils in Georgia took the OECD's PISA test in 2009, 2015 and 2018, and the World Bank lists their average result in mathematics for each.",
+      ru: "Ученики в Грузии проходили тест ОЭСР PISA в 2009, 2015 и 2018 годах; средний результат по математике за каждый год приводит Всемирный банк.",
+    },
+    ev(
+      "World Bank: Education Statistics, LO.PISA.MAT for Georgia",
+      "https://api.worldbank.org/v2/country/GEO/indicator/LO.PISA.MAT?format=json&source=12&date=2009:2018",
+      ["PISA: Mean performance on the mathematics scale", "397.586355244177"],
+      READ_NEWEST,
+    ),
+  ),
+  published(
+    "economy.by_district",
+    "output_by_district",
+    "GE",
+    GEOSTAT,
+    {
+      en: "Georgia's office publishes how the country's GDP is divided between its regions, every year. Its figures do not cover South Ossetia.",
+      ru: "Статистическая служба Грузии ежегодно публикует распределение ВВП страны по регионам. Южную Осетию её данные не охватывают.",
+    },
+    ev(
+      "Geostat: Gross Domestic Product",
+      "https://www.geostat.ge/en/modules/categories/23/gross-domestic-product-gdp",
+      ["Distribution of Gross Domestic Product of Georgia by regions at current prices"],
+      READ_NEWEST,
     ),
   ),
 ];

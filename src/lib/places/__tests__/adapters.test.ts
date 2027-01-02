@@ -328,7 +328,7 @@ describe("the canton of Zürich's municipal multipliers", () => {
   });
 });
 
-describe("South Ossetia's statistics office, kept by hand from its compendium", () => {
+describe("South Ossetia's statistics office, read from its compendia", () => {
   const skipped: { row: string; reason: string }[] = [];
   const batch = mapSource(
     "so-statistics-office",
@@ -354,7 +354,8 @@ describe("South Ossetia's statistics office, kept by hand from its compendium", 
     expect(fact("work.registered_unemployed", 2025)?.value).toBe(11);
     expect(skipped.map((s) => s.row)).toContain("wikidata:Q23427 2024 work.registered_unemployed");
     expect(skipped.every((s) => /states no value/.test(s.reason))).toBe(true);
-    expect(skipped).toHaveLength(2);
+    // 2011 and 2012 of the budget, 2011 of housing, and three figures printed against their table.
+    expect(skipped).toHaveLength(10);
   });
 });
 

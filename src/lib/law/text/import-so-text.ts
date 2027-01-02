@@ -25,7 +25,7 @@ import { cutProvisions, linesOf, numberOf, parseNode, postText, signedOn } from 
 import { crawlDelayMs } from "./ukleg";
 
 /** 2: headings a Word file indents or prints without a space are articles; a held text is cut again by `recut-so`. */
-export const SO_TEXT_IMPORTER_VERSION = "law-text-so-2";
+export const SO_TEXT_IMPORTER_VERSION = "law-text-so-3";
 
 export type SoPublisher = "parliamentrso" | "presidentruo";
 

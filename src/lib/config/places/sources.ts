@@ -2183,17 +2183,17 @@ export const SOURCES: readonly SourceInput[] = [
     packs: ["south_ossetia"],
   },
   {
-    // Kept by hand from the yearly compendium of South Ossetia's State Statistics Office
-    // (so-series.ts): the office publishes a PDF each June and no database. The figures are
+    // Read from the yearly compendia of South Ossetia's State Statistics Office
+    // (so-series.ts, `statistics:printed`): the office publishes a PDF each June and no database. The figures are
     // the office's own account, said so on every series (config/statistics/series-notes.ts).
     key: SO_SERIES_KEY,
     publisher: bodyPublisher("rso.statistics"),
-    dataset: "Statistical compendium for 2025 (Статистический сборник за 2025 год)",
+    dataset: "Statistical compendia for 2015 and 2018 to 2025 (Статистический сборник)",
     homepage: SO_COMPENDIUM_POST,
     licence: "LicenseRef-so-official-facts",
     attribution: {
-      en: `${bodyPublisher("rso.statistics")}, Statistical compendium for 2025`,
-      ru: `${bodyPublisher("rso.statistics", undefined, "ru")}, Статистический сборник за 2025 год`,
+      en: `${bodyPublisher("rso.statistics")}, statistical compendia for 2015 and 2018 to 2025`,
+      ru: `${bodyPublisher("rso.statistics", undefined, "ru")}, статистические сборники за 2015 и 2018–2025 годы`,
     },
     // Nothing to fetch: the file is handed in (`places:import`) after each edit; the office
     // publishes a year's compendium in June of the year after.
@@ -2204,16 +2204,16 @@ export const SOURCES: readonly SourceInput[] = [
     packs: ["south_ossetia"],
   },
   {
-    // The same compendium, by district (so-series.ts): the city of Tskhinval and the four
+    // The same compendia, by district (so-series.ts): the city of Tskhinval and the four
     // districts, on measures of their own, so a district never stands in a list of countries.
     key: SO_DISTRICT_SERIES_KEY,
     publisher: bodyPublisher("rso.statistics"),
-    dataset: "Statistical compendium for 2025, tables by city and district",
+    dataset: "Statistical compendia for 2015 and 2018 to 2025, tables by city and district",
     homepage: SO_COMPENDIUM_POST,
     licence: "LicenseRef-so-official-facts",
     attribution: {
-      en: `${bodyPublisher("rso.statistics")}, Statistical compendium for 2025`,
-      ru: `${bodyPublisher("rso.statistics", undefined, "ru")}, Статистический сборник за 2025 год`,
+      en: `${bodyPublisher("rso.statistics")}, statistical compendia for 2015 and 2018 to 2025`,
+      ru: `${bodyPublisher("rso.statistics", undefined, "ru")}, статистические сборники за 2015 и 2018–2025 годы`,
     },
     // Nothing to fetch: the file is handed in (`places:import`) after each edit.
     cadence: "0 6 3 7 *",

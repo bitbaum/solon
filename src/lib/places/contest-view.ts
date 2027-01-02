@@ -129,6 +129,10 @@ export function contestSlugForPack(
   return entry?.claimedBy ? entry.slug : null;
 }
 
+/** The questions asked of a place: all but those asked only where a text on them has been read. */
+const askedOf = (contest: Contest | undefined, topics: readonly ContestTopic[]) =>
+  topics.filter((t) => !t.whereRead || contest?.provisions.some((p) => p.topic === t.key));
+
 function rowsOf(
   contest: Contest | undefined,
   sides: readonly ContestSideView[],
@@ -198,7 +202,8 @@ function areaContestView(contest: Contest, locale: string, data: ContestData): C
     });
   }
   sides.sort((a, b) => a.name.localeCompare(b.name, locale));
-  const rows = rowsOf(contest, sides, locale, data.topics);
+  const topics = askedOf(contest, data.topics);
+  const rows = rowsOf(contest, sides, locale, topics);
   const first = sides[0]!;
   const view: ContestView = {
     slug: contest.place,
@@ -210,10 +215,10 @@ function areaContestView(contest: Contest, locale: string, data: ContestData): C
     zones: [],
     described: contest.described,
     rows,
-    scenarios: scenariosOf(contest, locale, data.topics),
+    scenarios: scenariosOf(contest, locale, topics),
     open: contest.open ? localized(contest.open, locale) : null,
     compared: rows.filter((r) => r.cells.every((c) => c.provisions.length > 0)).length,
-    topics: data.topics.length,
+    topics: topics.length,
   };
   return { ...view, claimant: { name: claimantsOf(view, locale), href: first.href! } };
 }
@@ -267,7 +272,8 @@ export function contestView(
         : null,
     };
   });
-  const rows = rowsOf(contest, sides, locale, data.topics);
+  const topics = askedOf(contest, data.topics);
+  const rows = rowsOf(contest, sides, locale, topics);
   return {
     slug,
     name: regionName(place, locale),
@@ -282,10 +288,10 @@ export function contestView(
     })),
     described: contest?.described ?? [],
     rows,
-    scenarios: scenariosOf(contest, locale, data.topics),
+    scenarios: scenariosOf(contest, locale, topics),
     open: contest?.open ? localized(contest.open, locale) : null,
     compared: rows.filter((r) => r.cells.every((c) => c.provisions.length > 0)).length,
-    topics: data.topics.length,
+    topics: topics.length,
   };
 }
 

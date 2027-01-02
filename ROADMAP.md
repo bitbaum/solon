@@ -155,10 +155,11 @@ substance; it never says which side is right (design:
 - [x] South Ossetia's statistics on the page every place has (`/statistics/place/wikidata-q23427`): thirteen series from its State Statistics Office's compendium for 2025 (population, births, deaths, migration, jobs, registered unemployment, wages, GDP, the state budget with the aid in it, registered crime, physicians), each with its table, its years, the day it was read, how it is counted and what limits it, as the administering authorities' own account; beside them what Geostat, the World Bank, the United Nations and the Parliament's budget law say about the same quantities, each under its own name; seven measures the office does not publish with the places that do (Georgia, Kosovo, Denmark and others), a proposal and the office's contact; linked from its place page and from the comparison with Georgia, in Russian and English, the other languages for labels and measures. Checks: `src/lib/statistics/__tests__/place-catalogue.test.ts` loads the file through the importer and reads the list back; `series-notes.test.ts` and `gaps.test.ts` fail on a series without a note or a gap without a place that publishes it; the weekly `pnpm run statistics:verify` reads every cited page again {#contested-statistics}
 - [x] South Ossetia's official route: a bill reaches the Parliament through any one deputy (Constitution, Art. 69); "propose a change" on every held article of the comparison {#contested-route}
 - [x] The codes the South Ossetian Parliament publishes as Word files cut into every article, so each can be amended on its own: the six codes held (arbitration procedure, town planning, civil parts one and two, tax parts one and two) replayed through the reader on 2026-12-31 with no article number missing; the file's hash and address stay with the version (`src/lib/law/text/so-text.ts`, `attached.ts`; design: `docs/design/2026-11-from-comparison-to-change.md` §4) {#contested-codes}
-- [ ] The held Tax Code cut again in production, so its missing articles open: run the law-text workflow with `recut-so` once this is deployed (Part One 95 to 173 provisions, Part Two 220 to 343 in the replay). The three laws that put another state's procedure code in force each hold one false article the recut keeps, since it only replaces a text with a fuller one: read those again {#contested-codes-recut}
+- [ ] The held Tax Code cut again in production, so its missing articles open: run the law-text workflow with `recut-so` once this is deployed (Part One 95 to 173 provisions, Part Two 220 to 343 in the replay). The same run takes the false articles out of the three laws that put another state's procedure code in force (criminal 16 to 13 provisions, civil 15 to 13, administrative 15 to 13) and out of four amending laws: the cutter now tells a heading from a sentence about another act's article, for every reader that cuts by headings (`src/lib/law/text/headings.ts`), and the recut accepts fewer provisions when no word changes {#contested-codes-recut}
 - [x] Proposing in the reader's language: the propose-a-change pages in Russian, French and Italian as well as German; "propose" on a comparison opens each side's law, not an organization's form; the claimant's quotes read in the reader's language {#contested-propose-law}
 - [x] A side no one claims in law yet, shown as a scenario and labelled one, on any contest by configuration: South Ossetia as a subject of the Russian Federation, on the same six questions, read from the Russian Federation's Constitution, the Federal Tax Service and North Ossetia–Alania's Constitution, with the treaty of 2015 and the 2022 referendum decree, its suspension and what followed as the reasons it is a scenario {#contested-scenarios}
-- [ ] The scenario's gaps: the federal constitutional law on admitting a subject, the federal statutes on citizenship and military service, the Tax Code's own articles instead of the tax service's summary, and what the federal budget and pensions would pay {#contested-scenarios-statutes}
+- [x] The statutes beneath the constitutions, quoted article by article and dated: citizenship, conscription and the state's civil service for South Ossetia (its Parliament's pages, each opening its article), Georgia (the Legislative Herald's consolidated Georgian texts) and the Russian Federation (copies kept by ConsultantPlus and Legalacts), and the tax codes' own rates instead of a tax service's and an accounting firm's summaries; "who may work for the state" is a new question, asked only where a text on it was read (`src/lib/config/places/contests/so-statutes.ts`) {#contested-scenarios-statutes}
+- [ ] The scenario's remaining gaps: the federal constitutional law on admitting a subject (its official copy was not reachable), what the federal budget and pensions would pay; Georgia's constitution in its authentic text; how each side's statutes treat a person the other calls up {#contested-scenarios-rest}
 - [ ] "My life under each": a salary, a household and a pension run through each side's tax and benefit law, every figure linked to its article {#contested-my-life}
 - [x] Georgia's State Budget for 2023 beside South Ossetia's: allocated, from the law on it (matsne.gov.ge, each tax on its own line), and received and spent, from the Ministry of Finance's report on its execution (a report, not a law), with the line for the administration Georgia's law provides for the territory {#contested-budget-claimant}
 - [ ] The act of Georgia's Parliament on that report (not found on 2026-12-31: matsne's search refuses a program), and both sides' later years {#contested-budget-claimant-act}
@@ -808,20 +809,24 @@ the other languages show the English.
 
 ### More of South Ossetia's statistics {#so-statistics-more}
 
-Built: pensioners, the average pension and hospital beds for the territory; population, births,
-deaths, net migration and pensioners for the city of Tskhinval and the four districts, on measures
-of their own; and what the office reports within the year (January to March, to June, to September,
-2024 to 2026), shown beside the yearly series and never in it, each figure opening the compendium
-it was printed in. Two more measures the office lacks are recorded as gaps, with who publishes them,
-a proposal and the office to ask: pensions by the reason they are paid (Georgia publishes it) and
-how far hospitals are used (Germany does).
+Built: 27 yearly series for the territory and 14 for the city of Tskhinval and the four districts,
+on measures of their own, from 2011 to 2025: population, births, deaths, moves, marriages, divorces,
+work, wages, pensions, housing, schooling (preschools to university), health, crime, GDP, the budget
+and cows. They are read by position from the nine yearly compendia on the office's site (2015 and
+2018 to 2025) with `pnpm run statistics:printed`, which any office that prints its figures can join
+(`src/lib/config/statistics/printed.ts`); each figure opens the book and page it was read on, and a
+figure its own table contradicts is left out and said. What the office reports within the year
+(January to March, to June, to September, 2024 to 2026) stands beside the yearly series and never
+in it. Recorded as gaps, each with who publishes it elsewhere, a proposal and the office to ask: what
+pensions are paid for, how far hospitals are used, what pupils have learned, and what each district
+produces.
 
-Open: education, the rest of health (20 pages), agriculture, industry, trade, prices of single
-goods, the census of 2015 by nationality, and the other tables by district. Next, when someone
-needs them: a reader that takes the tables from the PDF by position instead of a file kept by
-hand, so the years before 2021 (annual compendia from 2015) load as revisions; the districts'
-figures on pages of their own; the aid's share of revenue as a derived figure that names its
-inputs; the series on South Ossetia's place page as cards. Other publishers found and not yet
+Open: the rest of health (20 pages), agriculture beyond cows, industry, trade, prices of single
+goods, the census of 2015 by nationality, enterprises by district (printed as a table a year, not as
+a series). The site has no compendium for 2016 or 2017, so the districts' population is missing for
+those years and before 2015. Next, when someone needs them: the districts' figures on pages of their
+own; the aid's share of revenue as a derived figure that names its inputs; the series on South
+Ossetia's place page as cards. Other publishers found and not yet
 loaded as figures: the plan figures of each budget law (2025 and 2026 read, parliamentrso.org),
 the laws on the budget's execution for 2019 to 2022 as a series, the registered displaced persons
 Georgia's agencies and the United Nations report for all of Georgia (no figure for the territory

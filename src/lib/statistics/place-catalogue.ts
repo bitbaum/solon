@@ -211,7 +211,9 @@ export async function loadPlaceCatalogue(
     const code = place.scheme === "iso_3166_1" ? place.value : null;
     return {
       metric,
-      ...figureSource(config, metric, r.source_key, code),
+      ...figureSource(config, metric, r.source_key, code, {
+        year: Number(r.valid_from.slice(0, 4)),
+      }),
       from: Number(r.first_from.slice(0, 4)),
       to: Number(r.valid_from.slice(0, 4)),
       value: Number(r.value),

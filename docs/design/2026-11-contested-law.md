@@ -157,8 +157,11 @@ Art. 7), who may propose a law (SO Art. 69; GE Art. 45), citizenship and
 holding another (SO Art. 16; GE Art. 32), losing it (the same articles), moving
 and leaving (SO Art. 24; GE Art. 14), the duty to defend (SO Art. 42; GE
 Art. 70). Taxes: South Ossetia's Tax Code, Part Two (Arts. 166, 228, 286, read
-from the Word file its Parliament links), against PwC's summary of Georgia's
-rates, cited as a summary and not the law. Money: South Ossetia's law on the
+from the Word file its Parliament links), against Georgia's Tax Code (Arts. 81,
+97, 98, 166). Since 2027-01-02 the statutes the constitutions defer to are quoted too, on
+citizenship, military service and, as a question asked only where a text on it was read, the
+state's civil service (`contests/so-statutes.ts`); Georgia's in Georgian from the Legislative
+Herald, the scenario's from ConsultantPlus's and Legalacts' copies. Money: South Ossetia's law on the
 2023 budget's execution (Art. 1 and Appendix 1), held as a budget document and
 shown through the budget pages' own components (`2026-11-budgets.md`): each
 side's budget is found by its place, so Georgia's appears the day Solon holds it.
@@ -261,8 +264,8 @@ shipped with one, at the owner's request (ROADMAP `contested-layers-review`).
 2. **P2: the statutes and the codings.** Georgia's register in Solon: matsne
    through a dated archive copy read from the box (the reader already falls back
    to the Internet Archive, `src/lib/law/publishers/http.ts`), or an agreed
-   feed from the Legislative Herald. Then the statutes each constitution defers
-   to (citizenship, military service) on both sides, and the five existing
+   feed from the Legislative Herald. The statutes each constitution defers
+   to (citizenship, military service) are quoted on both sides **[2027-01-02]**. Then the five existing
    rubrics coded for both, with a second reader. The claimant's statutes that
    name the territory specifically (what it says about documents, property and
    entry issued or done there) are their own topic, **what each law says about

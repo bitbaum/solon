@@ -11,6 +11,7 @@
  * "Раздел". The cut follows those words and nothing else; an act with no
  * articles (a decree is numbered points under its preamble) is one provision.
  */
+import { headingNumber, opensProvision } from "./headings";
 import type { Provision } from "./fedlex";
 import { WHOLE_ACT } from "./fedlex";
 import { blockText, decodeEntities } from "./html-text";
@@ -96,22 +97,35 @@ export function numberOf(text: string): string | null {
 // A Word file prints "Статья148." as readily as "Статья 148.": the space is layout, the word and number are not.
 // A heading ends its number with a full stop ("Статья 228. Налоговые ставки", "Статья 849 . …") or
 // stands alone on its line (the Constitution's "Статья 12"). The third group is a title that follows
-// the number with no full stop between them: see `isHeading`.
+// the number with no full stop between them; whether it is one: headings.ts.
 const ARTICLE = /^Статья\s*(\d+(?:[.-]\d+)?)-?\s*(?:\.\s*(.*)|(\D.*))?$/;
 
-/**
- * Whether a line that matches ARTICLE opens an article. The Civil Code prints "Статья 482 Обязанности
- * покупателя …" after Art. 481, without a full stop: a heading. "Статья 5 Закон … «О дорожном
- * фонде»;" at the end of Art. 469, or "Статья 259 Уголовно-процессуального кодекса …" in a law of 15
- * articles, names another act's article. What tells them apart is the count: a heading without a
- * full stop follows the article before it (by up to 3, since a code skips repealed numbers).
- */
-const isHeading = (match: RegExpExecArray, previous: number): boolean => {
-  if (match[3] === undefined) return true;
+// "Глава 1. Общие положения", "РАЗДЕЛ II ПРЕЗИДЕНТ"; not "Глава 42 Уголовно-процессуального кодекса …".
+const CHAPTER = /^(Глава|Раздел|Часть)\s+([IVXLC0-9]+(?:[.-]\d+)?)\b\s*(\.?)\s*(.*)$/i;
+
+/** The article a line opens, or null; `previous` is the number of the article before it. */
+function articleOf(line: string, previous: number): RegExpExecArray | null {
+  const match = ARTICLE.exec(line);
+  if (!match) return null;
   const number = parseInt(match[1]!, 10);
-  return number >= previous && number <= previous + 3 && !match[3].trimEnd().endsWith(";");
-};
-const CHAPTER = /^(Глава|Раздел|Часть)\s+([IVXLC0-9]+(?:[.-]\d+)?)\b\.?\s*(.*)$/i;
+  const words = match[3] ?? "";
+  return opensProvision({ number, stopped: match[3] === undefined, words }, previous)
+    ? match
+    : null;
+}
+
+/** The chapter a line opens, or null; `chapters` is the last number of each kind of chapter. */
+function chapterOf(line: string, chapters: Map<string, number>): RegExpExecArray | null {
+  const match = CHAPTER.exec(line);
+  if (!match) return null;
+  const heading = {
+    number: headingNumber(match[2]!),
+    stopped: match[3] === ".",
+    words: match[4]!,
+  };
+  const previous = chapters.get(match[1]!.toLowerCase()) ?? 0;
+  return opensProvision(heading, previous, { restarts: true }) ? match : null;
+}
 
 /** The text of an act cut into a preamble, chapters and articles; one provision when it has no articles. */
 export function cutProvisions(text: string): Provision[] {
@@ -133,16 +147,17 @@ export function cutProvisions(text: string): Provision[] {
     current = null;
   };
   let previous = 0;
+  const chapters = new Map<string, number>();
   for (const line of lines) {
-    const match = ARTICLE.exec(line);
-    const article = match && isHeading(match, previous) ? match : null;
-    const chapter = article ? null : CHAPTER.exec(line);
+    const article = articleOf(line, previous);
+    const chapter = article ? null : chapterOf(line, chapters);
     if (article) {
       flush();
       previous = parseInt(article[1]!, 10);
       current = { path: unique(`art_${article[1]!.replace(".", "_")}`), heading: line, text: line };
     } else if (chapter) {
       flush();
+      chapters.set(chapter[1]!.toLowerCase(), headingNumber(chapter[2]!) ?? 0);
       current = { path: unique(`ch_${chapter[2]!.toLowerCase()}`), heading: line, text: line };
     } else {
       if (!current) current = { path: "preamble", heading: "", text: "" };

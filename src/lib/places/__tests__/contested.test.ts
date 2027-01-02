@@ -128,6 +128,30 @@ describe("a scenario", () => {
     expect(view.rows.every((r) => r.cells.length === 2)).toBe(true);
   });
 
+  it("reads the statutes beneath the constitutions, and a tax code's own articles, not a summary", () => {
+    const view = contestView("south-ossetia", "en")!;
+    const labels = (topic: string) =>
+      view.rows.find((r) => r.key === topic)!.cells.map((c) => c.provisions.map((p) => p.label));
+    for (const topic of ["citizenship", "defence", "public_service"]) {
+      for (const side of labels(topic)) expect(side.some((l) => /Law|Code/.test(l))).toBe(true);
+    }
+    const quoted = [
+      ...view.rows.flatMap((r) => r.cells.flatMap((c) => c.provisions)),
+      ...view.scenarios.flatMap((x) => x.rows.flatMap((r) => r.provisions)),
+    ];
+    expect(quoted.filter((p) => /summary/i.test(p.label))).toEqual([]);
+  });
+
+  it("asks a question marked so only of a place where a text on it was read", () => {
+    const asked = CONTESTS.map((c) => contestView(c.place, "en")!).filter((v) =>
+      v.rows.some((r) => r.key === "public_service"),
+    );
+    expect(asked.map((v) => v.slug)).toEqual(["south-ossetia"]);
+    const other = contestView(CONTESTS.find((c) => c.area)!.place, "en")!;
+    expect(other.topics).toBe(CONTEST_TOPICS.length - 1);
+    expect(other.rows).toHaveLength(other.topics);
+  });
+
   it("answers the same questions, each from a page that was read, in the reader's language", () => {
     const view = contestView("south-ossetia", "de")!;
     const scenario = view.scenarios[0]!;
@@ -139,7 +163,7 @@ describe("a scenario", () => {
         expect(p.quote.translation?.en, p.label).toBeTruthy();
         for (const e of p.quote.evidence) {
           expect(e.expect.length, p.label).toBeGreaterThan(0);
-          expect(e.read, p.label).toBe("2026-12-29");
+          expect(["2026-12-29", "2027-01-02"], p.label).toContain(e.read);
         }
       }
     }
